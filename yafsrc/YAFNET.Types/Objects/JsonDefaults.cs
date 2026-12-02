@@ -22,7 +22,6 @@
  * under the License.
  */
 
-using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -60,8 +59,8 @@ public static class JsonDefaults
 
     /// <summary>
     /// Gets the options of JSON files and stored JSON (e.g. the language files, the event log): indented and
-    /// only the characters that JSON requires are escaped, as Newtonsoft.Json wrote them (an "ä" stays "ä"
-    /// and not "ä", a "&lt;" stays "&lt;").
+    /// only the characters that JSON requires are escaped (<see cref="MinimalJsonEncoder"/>), as Newtonsoft.Json
+    /// wrote them: umlauts, emoji, non-breaking spaces and "&lt;" are written as they are, not as escape sequences.
     /// </summary>
     /// <remarks>
     /// Don't write JSON of these options into an HTML page without encoding it, the HTML characters aren't escaped.
@@ -70,7 +69,7 @@ public static class JsonDefaults
         options =>
         {
             options.WriteIndented = true;
-            options.Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping;
+            options.Encoder = MinimalJsonEncoder.Instance;
         });
 
     /// <summary>

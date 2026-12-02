@@ -27,13 +27,13 @@ namespace YAF.Core.Services.Localization;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Web;
 
 using Microsoft.Extensions.Logging;
 
-using Newtonsoft.Json;
-
+using YAF.Types.Objects;
 using YAF.Types.Objects.Language;
 
 /// <summary>
@@ -618,12 +618,10 @@ public class Localization : ILocalization
     /// </returns>
     public LanguageResource LoadLanguageFile(string fileName)
     {
-        using var file = File.OpenText(fileName.Replace(".xml", ".json"));
-        using var reader = new JsonTextReader(file);
-        var serializer = new JsonSerializer();
-        var languageResource = serializer.Deserialize<LanguageResource>(reader);
+        // the stream skips the byte order mark of the files
+        using var file = File.OpenRead(fileName.Replace(".xml", ".json"));
 
-        return languageResource;
+        return JsonSerializer.Deserialize<LanguageResource>(file, JsonDefaults.Default);
     }
 
     /// <summary>

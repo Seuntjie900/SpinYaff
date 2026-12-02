@@ -17,8 +17,10 @@
     <Optimize>true</Optimize>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="..\..\YetAnotherForum.NET\wwwroot\languages\english.json" Link="languages\english.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\YetAnotherForum.NET\wwwroot\languages\german-du.json" Link="languages\german-du.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- all language files, the tests load each one -->
+    <None Include="..\..\YetAnotherForum.NET\wwwroot\languages\*.json" LinkBase="languages" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the JSON resources of the forum, the tests read them into their types -->
+    <None Include="..\..\YetAnotherForum.NET\wwwroot\resources\*.json" LinkBase="resources" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <!-- the chat project references the released YAF.NET packages, its rules file is compiled here -->

@@ -122,3 +122,24 @@ Already on System.Text.Json: `PwaController`, the `GetFromJsonAsync` callers, `A
 ServiceStack.Text JSON helpers (`ToJson()` from ServiceStack, `JsConfig`) disappear on their own
 when OrmLite is removed (50-x). Do not migrate them now unless a place is found that still uses
 them after 10-03.
+
+## Implementation notes (done: 10-01 … 10-07)
+
+- **Encoder**: even `JavaScriptEncoder.UnsafeRelaxedJsonEscaping` escapes emoji (surrogate pairs) and
+  non-breaking spaces. Saved language files differed from Newtonsoft's output in 5–6 texts per file.
+  `YAFNET.Types/Objects/MinimalJsonEncoder.cs` escapes only what JSON requires. With it, saving each of the
+  25 language files is byte-identical to the old Newtonsoft save (checked once with a temporary comparison test).
+  `YAFNET.Types` now has `AllowUnsafeBlocks` for the pointer overrides of `JavaScriptEncoder`.
+- **Session**: a `Hashtable` read back by System.Text.Json has `JsonElement` values. The read times
+  (`SessionService.ForumRead`/`TopicRead`) are stored as `Dictionary<int, DateTime>` (the same JSON shape,
+  so old session values still read).
+- **CamelCaseOutput**: Newtonsoft was set up with `PreserveReferencesHandling.Objects` (`"$id"` on every
+  object). No script reads it, and the System.Text.Json equivalent would wrap arrays in `$values`, so it was
+  dropped. The models have no reference cycles (navigations only point one way).
+- **Event log**: `EventLogDescription` (Types) is the single reader/writer of the JSON. Existing quirk kept
+  on purpose: an entry **without a stack trace** shows its raw JSON in the details of Admin > Event Log / Spam
+  Log (before, the formatting threw inside a catch-all). Fix it as a separate change.
+- **YAFNET.RazorPages** compiles against the released NuGet packages (4.1.1), so its copied pages
+  (EditLanguage, EventLog, SpamLog) only compile once packages with `JsonDefaults`/`EventLogDescription` are released.
+- The unit tests now copy all language files and `wwwroot/resources/*.json` to the output, and
+  `JsonDefaultsTests.Forum_Assemblies_Do_Not_Reference_Newtonsoft` guards against Newtonsoft coming back.

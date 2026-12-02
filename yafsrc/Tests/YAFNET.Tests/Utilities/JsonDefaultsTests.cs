@@ -145,12 +145,76 @@ public class JsonDefaultsTests
     }
 
     [Test]
+    [Description("Indented writes emoji and non-breaking spaces as they are (the encoders of System.Text.Json escape them)")]
+    public void Indented_Keeps_Emoji_And_Non_Breaking_Spaces()
+    {
+        var emoji = char.ConvertFromUtf32(0x1F4F1);
+        var name = $"{emoji} Forum{(char)0xA0}gesloten {(char)0x2028}";
+
+        var json = JsonSerializer.Serialize(new Item { Name = name }, JsonDefaults.Indented);
+
+        json.Should().Contain(name);
+        JsonSerializer.Deserialize<Item>(json, JsonDefaults.Indented).Name.Should().Be(name);
+    }
+
+    [Test]
+    [Description("Indented escapes the control characters: the short escapes of JSON, the others with four lower case digits")]
+    public void Indented_Escapes_Control_Characters()
+    {
+        var name = $"a\tb\rc\bd\fe{(char)0x01}f{(char)0x1F}g";
+
+        var json = JsonSerializer.Serialize(new Item { Name = name }, JsonDefaults.Indented);
+
+        var backslash = "\\";
+        json.Should().Contain(
+            $"a{backslash}tb{backslash}rc{backslash}bd{backslash}fe{backslash}u0001f{backslash}u001fg");
+        JsonSerializer.Deserialize<Item>(json, JsonDefaults.Indented).Name.Should().Be(name);
+    }
+
+    [Test]
+    [Description("Indented writes a surrogate without its pair as the replacement character (it is not valid UTF-8)")]
+    public void Indented_Replaces_A_Lone_Surrogate()
+    {
+        var json = JsonSerializer.Serialize(new Item { Name = $"a{(char)0xD800}b" }, JsonDefaults.Indented);
+
+        JsonSerializer.Deserialize<Item>(json, JsonDefaults.Indented).Name.Should().Be($"a{(char)0xFFFD}b");
+    }
+
+    [Test]
+    [Description("Indented writes the same text into a stream (UTF-8) as into a string")]
+    public void Indented_Writes_The_Same_Into_A_Stream()
+    {
+        var item = new Item { Name = $"{char.ConvertFromUtf32(0x1F512)} Größe <b> \"q\"" };
+
+        using var stream = new System.IO.MemoryStream();
+        JsonSerializer.Serialize(stream, item, JsonDefaults.Indented);
+
+        System.Text.Encoding.UTF8.GetString(stream.ToArray()).Should().Be(JsonSerializer.Serialize(item, JsonDefaults.Indented));
+    }
+
+    [Test]
     [Description("Single-quoted JSON (read by Newtonsoft.Json) can't be read, as the remarks of JsonDefaults say")]
     public void Single_Quoted_Json_Is_Not_Read()
     {
         var read = () => JsonSerializer.Deserialize<Item>("{'Id': 1}", JsonDefaults.Default);
 
         read.Should().Throw<JsonException>();
+    }
+
+    [Test]
+    [Description("The assemblies of the forum don't use Newtonsoft.Json any more (System.Text.Json only)")]
+    public void Forum_Assemblies_Do_Not_Reference_Newtonsoft()
+    {
+        System.Reflection.Assembly[] assemblies =
+        [
+            typeof(JsonDefaults).Assembly, // YAF.Types
+            typeof(YAF.Configuration.BoardSettings).Assembly,
+            typeof(YAF.Core.Logger.DbLogger).Assembly,
+            typeof(YAF.Web.HtmlHelpers.AdminMenuHtmlHelper).Assembly
+        ];
+
+        assemblies.SelectMany(a => a.GetReferencedAssemblies().Select(r => $"{a.GetName().Name} -> {r.Name}"))
+            .Should().NotContain(r => r.Contains("Newtonsoft"));
     }
 
     /// <summary>

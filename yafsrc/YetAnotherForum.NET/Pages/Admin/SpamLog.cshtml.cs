@@ -33,9 +33,6 @@ using FarsiLibrary.Core.Utils;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-
 using StackTraceBeautify;
 
 using YAF.Core.Extensions;
@@ -43,6 +40,7 @@ using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
+using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
 
 /// <summary>
@@ -92,43 +90,41 @@ public class SpamLogModel : AdminPage
     /// <returns>System.String.</returns>
     public string FormatStackTrace(string input)
     {
+        // a description that is no JSON (an older entry) is shown as it is, and also an entry without a
+        // stack trace (as before, the formatting failed without it)
+        if (!EventLogDescription.TryParse(input, out var json) || json.ExceptionStackTrace is null)
+        {
+            return this.beautify.Beautify(this.HtmlEncode(input));
+        }
+
         try
         {
-            dynamic json = JsonConvert.DeserializeObject(input);
+            var addressLink = this.HtmlEncode(
+                string.Format(this.PageBoardContext.BoardSettings.IPInfoPageURL, json.UserIP));
 
-            try
-            {
-                var addressLink = this.HtmlEncode(
-                    string.Format(this.PageBoardContext.BoardSettings.IPInfoPageURL, (string)json.UserIP));
+            var exceptionSource = json.ExceptionSource.IsSet()
+                ? $"""<span class="badge text-light-emphasis bg-light-subtle m-1"><i class="fa-solid fa-code me-1"></i>{this.HtmlEncode(json.ExceptionSource)}</span>"""
+                : "";
 
-                var exceptionSource = ((string)json.ExceptionSource).IsSet()
-                    ? $"""<span class="badge text-light-emphasis bg-light-subtle m-1"><i class="fa-solid fa-code me-1"></i>{this.HtmlEncode((string)json.ExceptionSource)}</span>"""
-                    : "";
+            // the url of the request (path, query string) can contain any text
+            var url = json.Url.IsSet()
+                ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-globe me-1"></i>{this.HtmlEncode(json.Url)}</span>"""
+                : "";
 
-                // the url of the request (path, query string) can contain any text
-                var url = ((string)json.Url).IsSet()
-                    ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-globe me-1"></i>{this.HtmlEncode((string)json.Url)}</span>"""
-                    : "";
+            var userIp = json.UserIP.IsSet()
+                ? $"""<span class="badge text-bg-info m-1"><i class="fa-solid fa-desktop me-1"></i><a href="{addressLink}" target="_blank">{this.HtmlEncode(json.UserIP)}</a></span>"""
+                : "";
 
-                var userIp = ((string)json.UserIP).IsSet()
-                    ? $"""<span class="badge text-bg-info m-1"><i class="fa-solid fa-desktop me-1"></i><a href="{addressLink}" target="_blank">{this.HtmlEncode((string)json.UserIP)}</a></span>"""
-                    : "";
+            var userAgent = json.UserAgent.IsSet()
+                ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-computer me-1"></i>{this.HtmlEncode(json.UserAgent)}</span>"""
+                : "";
 
-                var userAgent = ((string)json.UserAgent).IsSet()
-                    ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-computer me-1"></i>{this.HtmlEncode((string)json.UserAgent)}</span>"""
-                    : "";
-
-                return $"""
-                        <h6 class="card-subtitle">{this.HtmlEncode((string)json.Message)}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}</h5><div>{this.HtmlEncode((string)json.ExceptionMessage)}</div>
-                                                 <div>{this.beautify.Beautify(this.HtmlEncode(json.ExceptionStackTrace.ToString()))}</div>
-                        """;
-            }
-            catch (Exception)
-            {
-                return this.beautify.Beautify(this.HtmlEncode(input));
-            }
+            return $"""
+                    <h6 class="card-subtitle">{this.HtmlEncode(json.Message)}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}</h5><div>{this.HtmlEncode(json.ExceptionMessage)}</div>
+                                             <div>{this.beautify.Beautify(this.HtmlEncode(json.ExceptionStackTrace))}</div>
+                    """;
         }
-        catch (JsonReaderException)
+        catch (Exception)
         {
             return this.beautify.Beautify(this.HtmlEncode(input));
         }
@@ -141,18 +137,14 @@ public class SpamLogModel : AdminPage
     /// <returns>The message, the ip address, the url, the user agent and if the entry has an exception.</returns>
     public (string Message, string UserIp, string Url, string UserAgent, bool HasException) GetSummary(string description)
     {
-        try
-        {
-            var json = JObject.Parse(description);
-
-            return ((string)json["Message"], (string)json["UserIP"], (string)json["Url"], (string)json["UserAgent"],
-                ((string)json["ExceptionMessage"]).IsSet() || ((string)json["ExceptionStackTrace"]).IsSet());
-        }
-        catch (Exception)
+        if (!EventLogDescription.TryParse(description, out var json))
         {
             // an older entry (plain text)
             return (description, null, null, null, false);
         }
+
+        return (json.Message, json.UserIP, json.Url, json.UserAgent,
+            json.ExceptionMessage.IsSet() || json.ExceptionStackTrace.IsSet());
     }
 
     /// <summary>

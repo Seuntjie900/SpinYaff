@@ -25,11 +25,9 @@
 namespace YAF.Pages.Admin;
 
 using System.Collections.Generic;
-
-using Newtonsoft.Json;
-
 using System.IO;
 using System.Linq;
+using System.Text.Json;
 
 using YAF.Core.Extensions;
 using YAF.Core.Services;
@@ -154,11 +152,12 @@ public class EditLanguageModel : AdminPage
     /// <returns>The JSON object of the button (data-set-values).</returns>
     public string GetCopyValues(int index)
     {
-        return JsonConvert.SerializeObject(
+        return JsonSerializer.Serialize(
             new Dictionary<string, string>
             {
                 [$"#Locals_{index}__LocalizedResourceText"] = this.Locals[index].OriginalResourceText ?? string.Empty
-            });
+            },
+            JsonDefaults.Default);
     }
 
     /// <summary>
@@ -246,11 +245,9 @@ public class EditLanguageModel : AdminPage
                                     : translation.OriginalResourceText;
             });
 
-        var serializer = new JsonSerializer { Formatting = Formatting.Indented };
-
-        using var sw = new StreamWriter(Path.Combine(langPath, x));
-        using JsonWriter writer = new JsonTextWriter(sw);
-        serializer.Serialize(writer, translationResource);
+        // indented and the texts as they are (an umlaut is not written as an escape sequence), as Newtonsoft.Json wrote it
+        using var file = System.IO.File.Create(Path.Combine(langPath, x));
+        JsonSerializer.Serialize(file, translationResource, JsonDefaults.Indented);
     }
 
     /// <summary>

@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using Microsoft.Extensions.Logging;
+using System.Text.Json;
 
-using Newtonsoft.Json;
+using Microsoft.Extensions.Logging;
 
 using WebEssentials.AspNetCore.Pwa.WebPush;
 using WebEssentials.AspNetCore.Pwa.WebPush.Model;
@@ -176,7 +176,7 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
             deviceSubscription.P256dh,
             deviceSubscription.Auth);
 
-        var payload = JsonConvert.SerializeObject(notification, Formatting.Indented);
+        var payload = JsonSerializer.Serialize(notification, JsonDefaults.Indented);
 
         try
         {

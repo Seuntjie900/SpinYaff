@@ -35,9 +35,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.Extensions.Logging;
 
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-
 using YAF.Configuration;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
@@ -45,6 +42,7 @@ using YAF.Types.Constants;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
+using YAF.Types.Objects;
 
 using EventLog = YAF.Types.Models.EventLog;
 
@@ -257,25 +255,16 @@ public class DbLogger : ILogger, IHaveServiceLocator
             userAgent = httpContext.Request.Headers.UserAgent.ToString();
         }
 
-        var values = new JObject
-                         {
-                             ["Message"] = message,
-                             ["UserIP"] = userIp,
-                             ["Url"] = url,
-                             ["UserAgent"] = userAgent,
-                             ["ExceptionMessage"] = exception?.Message,
-                             ["ExceptionStackTrace"] = exception?.StackTrace,
-                             ["ExceptionSource"] = exception?.Source
-                         };
-
-        var formattedDescription = JsonConvert.SerializeObject(
-            values,
-            new JsonSerializerSettings
-                {
-                    NullValueHandling = NullValueHandling.Ignore,
-                    DefaultValueHandling = DefaultValueHandling.Ignore,
-                    Formatting = Formatting.None
-                });
+        var formattedDescription = new EventLogDescription
+                                       {
+                                           Message = message,
+                                           UserIP = userIp,
+                                           Url = url,
+                                           UserAgent = userAgent,
+                                           ExceptionMessage = exception?.Message,
+                                           ExceptionStackTrace = exception?.StackTrace,
+                                           ExceptionSource = exception?.Source
+                                       }.ToJson();
 
         if (source.IsNotSet())
         {
