@@ -107,3 +107,54 @@ with each part. 20-13 makes the list empty and strict.
 - Result, actor, request info, factory and test base exist, with unit tests.
 - The ReportPost pilot is converted and tests pass.
 - The allow-list test is in place with the current 97 pages.
+
+## Implementation notes (done)
+
+What exists now and where it differs from the plan above:
+
+- **`ServiceResult`** (`YAFNET.Types/Objects/ServiceResult.cs`) has a `Failure` kind
+  (`ServiceFailure.None/Validation/NotFound/AccessDenied`) in addition to the plan. Pages need it to
+  choose between "show the error", the "invalid" info page and the access-denied page. `Succeeded` is
+  `Failure == None`. Factories: `Ok()`, `Ok<T>(value)`, `Fail(page, tag, args)`,
+  `Fail(ServiceError, severity, failure)`, `NotFound()` (`INFO.INVALID`), `AccessDenied()`
+  (`INFO.ACCESSDENIED`), `ServiceResult<T>.From(failed)`. `Error` is the first error.
+- Error text: `ILocalization.GetErrorText(ServiceError)` (`YAFNET.Types/Extensions/ServiceResultExtensions.cs`)
+  formats exactly like `GetTextFormatted` (missing args get the same `[INVALID: …]` placeholder).
+- Page side: `YAFNET.Core/Extensions/ServiceResultPageExtensions.cs` (a new file instead of
+  `PageModelExtensions.cs`): `page.NotifyIfFailed(result)` (bool) and `page.FailureResult(result)`
+  (`NotFound` → info page Invalid, `AccessDenied` → access denied, otherwise `Notify` with the first error).
+- **Actors**: interfaces in `YAFNET.Types/Interfaces/Services/` (`IForumActor`, `ICurrentForumUser`,
+  `IForumActorFactory`), implementations in `YAFNET.Core/Services/Actors/`. `CurrentForumUser` is
+  exported as both `ICurrentForumUser` and `IForumActor` and reads `BoardContext.Current` on every
+  access. `ForumActorFactory.ForUser` reads the flags from `VAccess` (the rows `ActiveAccess` is built
+  from): admin = host admin or `IsAdmin` row, moderator in any forum = `IsModerator` or
+  `ModeratorAccess` row — the same rules as `UserPageBase`. It returns `null` for an unknown user.
+  `System(boardId)` is an admin/moderator (not host admin, not guest) whose `UserId` is the board's
+  guest user (first user with the guest flag), `DisplayName` "System".
+- Board-wide permission (`ViewPermissions` board settings) for any actor: `actor.HasViewPermission(...)`
+  (`YAFNET.Types/Extensions/ForumActorExtensions.cs`), the same switch as `Permissions.Check`.
+- **`IRequestInfo`** → `YAFNET.Core/Services/RequestInfo.cs` (`RequestInfo` over `IHttpContextAccessor`,
+  empty outside a request; `NullRequestInfo.Instance` for explicit background use). `IsCrawler` uses
+  `UserAgentHelper.SearchEngineSpiderName`, `Culture` is `CultureInfo.CurrentUICulture`.
+- **Pilot**: `IMessageReportService.ReportAsync(actor, messageId, text)`
+  (`YAFNET.Types/Interfaces/Services/Moderation/`, `YAFNET.Core/Services/Moderation/MessageReportService.cs`).
+  The service loads message and topic itself and repeats the page's checks for the actor (forum read
+  access + `MessageAccessHelper.CanViewMessage` → `NotFound`, `ReportPostPermissions` → `AccessDenied`,
+  length → `REPORTPOST.REPORTTEXT_TOOLONG` with `Field = "Report"`, severity danger). Until 20-02 the
+  read/moderator rights come from a direct `VAccess` query in the service (marked in a comment);
+  20-02 replaces it with `IForumAccessService`. The page keeps its `OnPageHandlerExecuting` checks as
+  the early UX redirect.
+- `ReportPost.cshtml.cs` **stays on the allow-list**: it still loads the message author
+  (`GetRepository<User>()`) for display. That goes away with a user query service (20-05/20-07).
+- **Tests**: `TestInfrastructure/ServiceTestBase.cs` (abstract, `[NonParallelizable]`, one
+  `TestBoardContext(useDatabase: true)` per test, `RecordingMailService` as `IMailService`,
+  `FakeRequestInfo` as `IRequestInfo`, real `ForumActorFactory`; subclasses register their service in
+  `RegisterServices`), `TestActors` (guest/member/moderator/admin/host admin with access to
+  `Actors.ForumId`), `FakeRequestInfo`. `ISendNotification` is the NSubstitute of `TestBoardContext`
+  (`Board.Notifications`). Tests: `Services/Foundation/*` and `Services/Moderation/MessageReportServiceTests.cs`.
+- **Architecture test**: `Tests/YAFNET.Tests/Architecture/PageDataAccessTests.cs` scans
+  `YetAnotherForum.NET/Pages/**/*.cshtml.cs` for `GetRepository<` / `IDbAccess` and compares with
+  `Architecture/PageDataAccessAllowList.txt` (97 pages, `#` comments allowed) in both directions:
+  a new offender fails, and so does a stale entry — **remove a page from the list in the part that
+  converts it**.
+- No `Commands/` folder yet: the pilot takes plain parameters. The first command records come with 20-03.

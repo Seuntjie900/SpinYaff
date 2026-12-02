@@ -31,6 +31,7 @@ using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
+using YAF.Types.Objects;
 
 /// <summary>
 /// The form for reported post complaint text.
@@ -108,37 +109,20 @@ public class ReportPostModel : ForumPage
     {
         this.Report ??= string.Empty;
 
-        if (this.Report.Length > this.PageBoardContext.BoardSettings.MaxReportPostChars)
+        var result = await this.Get<IMessageReportService>().ReportAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageMessage.ID,
+                         this.Report);
+
+        if (!result.Succeeded)
         {
-            // the page is shown again with the author of the message
-            this.MessageAuthor = await this.GetRepository<User>().GetByIdAsync(this.PageBoardContext.PageMessage.UserID);
+            if (result.Failure == ServiceFailure.Validation)
+            {
+                // the page is shown again with the author of the message
+                this.MessageAuthor = await this.GetRepository<User>().GetByIdAsync(this.PageBoardContext.PageMessage.UserID);
+            }
 
-            return this.PageBoardContext.Notify(
-                this.GetTextFormatted("REPORTTEXT_TOOLONG", this.PageBoardContext.BoardSettings.MaxReportPostChars),
-                MessageTypes.danger);
-        }
-
-        // the moderators are notified once per user and post (reporting again only counts the report)
-        var reportedBefore = await this.GetRepository<MessageReportedAudit>().ExistsAsync(
-                                 a => a.MessageID == this.PageBoardContext.PageMessage.ID
-                                      && a.UserID == this.PageBoardContext.PageUserID);
-
-        // Save the reported message
-        await this.GetRepository<MessageReported>().ReportAsync(
-            this.PageBoardContext.PageMessage,
-            this.PageBoardContext.PageUserID,
-            DateTime.UtcNow,
-            this.Report);
-
-        // Send Notification to Mods about the Reported Post.
-        if (this.PageBoardContext.BoardSettings.EmailModeratorsOnReportedPost && !reportedBefore)
-        {
-            // not approved, notify moderators
-            await this.Get<ISendNotification>().ToModeratorsThatMessageWasReportedAsync(
-                this.PageBoardContext.PageForumID,
-                this.PageBoardContext.PageMessage.ID,
-                this.PageBoardContext.PageUserID,
-                this.Report);
+            return this.FailureResult(result);
         }
 
         this.PageBoardContext.SessionNotify(this.GetText("MSG_REPORTED"), MessageTypes.success);

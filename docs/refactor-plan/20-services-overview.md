@@ -81,8 +81,13 @@ Parts 20-02 to 20-11 only depend on 20-01 and can run in any order or in paralle
 3. Move the domain and query parts into the service method. Validation failures become
    `ServiceResult.Fail(<localization page>, <tag>, args)`, so the page keeps the exact same text.
 4. The page handler becomes: call the service, map the result to `Notify`/`ModelState`, redirect.
-5. Unit tests for the service go in `Tests/YAFNET.Tests/Services/<Area>/`, using
-   `SqliteTestProvider` / `TestDatabase` / `TestBoardContext` (they already exist). Cover each
-   validation branch and the happy path.
-6. Run `npm run copy` in `YAFNET.UI/YAFNET.RazorPages`, build all five solutions, run the UI
+   Pass `this.Get<ICurrentForumUser>()` as the actor; use `this.FailureResult(result)` /
+   `this.NotifyIfFailed(result)` (`ServiceResultPageExtensions`, 20-01) for failed results.
+5. Unit tests for the service go in `Tests/YAFNET.Tests/Services/<Area>/`: derive from
+   `ServiceTestBase` (20-01; database, `TestActors`, recording mail, fake request) and register the
+   service in `RegisterServices`. Cover each validation branch and the happy path.
+6. Run `npm run copy` in `YAFNET.UI/YAFNET.RazorPages` (without Node: copy the changed
+   `*.cshtml.cs` files to `Areas/Forums/Pages` by hand), build all five solutions, run the UI
    tests for the touched pages.
+7. Remove every page that no longer calls `GetRepository<` / `IDbAccess` from
+   `Tests/YAFNET.Tests/Architecture/PageDataAccessAllowList.txt` (the test fails on stale entries).

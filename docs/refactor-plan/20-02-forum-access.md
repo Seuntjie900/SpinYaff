@@ -54,6 +54,9 @@ public interface IForumAccessService
    `ToModeratorsThatMessageWasReportedAsync`. Find the query those use today (`grep -n
    "Moderator" YAFNET.Core/Services/SendNotification.cs`) and move it.
 
+6. Replace the direct `VAccess` query in `MessageReportService` (20-01 pilot) with
+   `CanReadMessageAsync`, and use `TestActors` / `ServiceTestBase` (20-01) for the tests.
+
 ## Tests
 
 Seed in `TestDatabase`: a forum with a custom access mask, a user in two groups, a per-user
