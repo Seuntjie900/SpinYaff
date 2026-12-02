@@ -63,3 +63,40 @@ public interface IForumQueryService
 
 Read access denied → null, paging boundaries, unread jump, guest vs member read tracking.
 Render test (UITests) for Posts after step 4.
+
+## Implementation notes
+
+### Steps 1–3 — done
+
+- `ITopicQueryService` / `TopicQueryService` and `IForumQueryService` / `ForumQueryService`
+  (`YAFNET.Types/Interfaces/Services/Queries/`, `YAFNET.Core/Services/Queries/`). No new DTOs:
+  the methods return `Topic`, `List<PagedMessage>`, `List<PagedTopic>` and `Forum` as the repositories do.
+- `ITopicQueryService`: `GetTopicAsync` (null without read access), `ShowDeletedAsync` (admin,
+  moderator of the forum or `ShowDeletedMessagesToAll`), `GetPostsAsync(actor, topic, page, size,
+  messagePosition = -1, countView = false, showDeleted = null)`, `FindMessageAsync` (the given or the
+  first unread message and its position), `MarkTopicNotificationsSeen` / `MarkMessageNotificationSeen`
+  (activity stream), `GetAdjacentTopicAsync(next)`, `GetTopicsAsync`, `GetAnnouncementsAsync`.
+  Every method returns nothing when the actor cannot read the forum.
+- `IForumQueryService`: `GetReadableForums`, `IsWatchingForumAsync`, `SetForumWatchAsync`,
+  `WatchAllForumsAsync`. The board index layout stays on `DataBroker.BoardLayoutAsync` (a cached
+  service, not page data access); `GetBoardIndexAsync` / `GetSubForumsAsync` of the plan were not needed yet.
+- The plan's `PagedList<…>` / `TopicView` / `PostView` / `FindPageOfMessageAsync` /
+  `GetFirstUnreadMessageIdAsync` / `MarkTopicReadAsync` / `IncrementViewsAsync` became the methods
+  above: read tracking stays on `IReadTrackCurrentUser` (the page calls it), the view counter is the
+  `countView` flag of `GetPostsAsync` (as in `PostListPaged`).
+- **ActiveAccess**: `Topic.ListPaged`, `ListAnnouncementsPaged` and `Forum.ListAllWithAccess` join the
+  `ActiveAccess` rows, which only exist after a page load of that user. The services call
+  `InsertPageAccess` first (a no-op when the rows exist, i.e. for the current user), so the lists
+  also work for other actors.
+- Pages converted: Posts (get, live new posts, previous/next topic, quick-reply watch option),
+  Post, PrintTopic, Topics (topics, announcements, load more, live topics, watch forum), Index
+  (readable forums, watch all). All five left the allow-list (92 pages remain).
+- Handlers that became async keep their names (`OnGetNewPostsAsync` is still handler `NewPosts`).
+- Tests: `Tests/YAFNET.Tests/Services/Queries/QueryServiceTests.cs`.
+
+### Step 4 (TopicDiscussionViewComponent) — not done
+
+Extracting the posts list, paging and quick reply of `Posts.cshtml` into a view component changes
+the rendered page. It can only be checked with the UI tests (`YAFNET.Tests.UITests`), which need
+Node.js and a running forum; they cannot run in this environment. Left for a session that can run
+them; the query service it needs is in place.

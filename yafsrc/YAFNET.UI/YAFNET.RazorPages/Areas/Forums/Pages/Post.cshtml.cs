@@ -119,7 +119,7 @@ public class PostModel : ForumPage
     /// <summary>
     /// The on get.
     /// </summary>
-    public IActionResult OnGet(string name, int m, int? p = null)
+    public async Task<IActionResult> OnGetAsync(string name, int m, int? p = null)
     {
         // in case topic is deleted or not existent
         if (this.PageBoardContext.PageTopic is null)
@@ -129,12 +129,8 @@ public class PostModel : ForumPage
 
         this.Get<ISessionService>().SetPageData(new List<PagedMessage>());
 
-        if (!this.PageBoardContext.IsGuest && this.PageBoardContext.PageUser.Activity)
-        {
-            this.GetRepository<Activity>().UpdateTopicNotification(
-                this.PageBoardContext.PageUserID,
-                this.PageBoardContext.PageTopicID);
-        }
+        // the notifications of the topic are seen (members with the activity stream)
+        this.Get<ITopicQueryService>().MarkTopicNotificationsSeen(this.Get<ICurrentForumUser>(), this.PageBoardContext.PageTopicID);
 
         if (this.PageBoardContext.IsGuest && !this.PageBoardContext.ForumReadAccess)
         {
@@ -171,7 +167,7 @@ public class PostModel : ForumPage
                                 ? $"{topicSubject} - <em>{this.Get<IBadWordReplace>().ReplaceHtml(this.HtmlEncode(this.PageBoardContext.PageTopic.Description))}</em>"
                                 : topicSubject;
 
-        return this.BindData(m, p);
+        return await this.BindDataAsync(m, p);
     }
 
     /// <summary>
@@ -185,21 +181,21 @@ public class PostModel : ForumPage
         {
             TopicWatch = !this.PageBoardContext.IsGuest
                          && (this.PageBoardContext.PageUser.AutoWatchTopics
-                             || (await this.GetRepository<WatchTopic>().CheckAsync(
-                                     this.PageBoardContext.PageUserID,
-                                     this.PageBoardContext.PageTopicID)).HasValue)
+                             || await this.Get<ITopicService>().IsWatchingAsync(
+                                 this.Get<ICurrentForumUser>(),
+                                 this.PageBoardContext.PageTopicID))
         };
     }
 
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private IActionResult BindData(int m, int? p = null)
+    private async Task<IActionResult> BindDataAsync(int m, int? p = null)
     {
         var showDeleted = this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess ||
                           this.PageBoardContext.BoardSettings.ShowDeletedMessagesToAll;
 
-        var findMessageId = this.GetFindMessageId(showDeleted, out var messagePosition, p, m);
+        var (findMessageId, messagePosition) = await this.GetFindMessageIdAsync(p, m);
 
         // the first message is on the first page, whatever page the url contains
         if (findMessageId > 0 && messagePosition == 0)
@@ -211,16 +207,14 @@ public class PostModel : ForumPage
         this.Get<IReadTrackCurrentUser>().SetTopicRead(this.PageBoardContext.PageTopicID);
         this.Size = this.PageBoardContext.BoardSettings.PostsPerPage;
 
-        var postList = this.GetRepository<Message>().PostListPaged(
+        var postList = await this.Get<ITopicQueryService>().GetPostsAsync(
+            this.Get<ICurrentForumUser>(),
             this.PageBoardContext.PageTopicID,
-            this.PageBoardContext.PageUserID,
-            !this.PageBoardContext.IsCrawler,
-            showDeleted,
-            DateTimeHelper.SqlDbMinTime(),
-            DateTime.UtcNow,
             this.PageBoardContext.PageIndex,
             this.Size,
-            messagePosition);
+            messagePosition,
+            !this.PageBoardContext.IsCrawler,
+            showDeleted);
 
         if (postList.Count == 0)
         {
@@ -288,29 +282,28 @@ public class PostModel : ForumPage
     /// <returns>
     /// The get find message id.
     /// </returns>
-    private int GetFindMessageId(
-        bool showDeleted,
-        out int messagePosition,
-        int? p = null,
-        int? m = null)
+    private async Task<(int FindMessageId, int MessagePosition)> GetFindMessageIdAsync(int? p = null, int? m = null)
     {
         var findMessageId = 0;
-        messagePosition = -1;
+        var messagePosition = -1;
+
+        var topicQuery = this.Get<ITopicQueryService>();
+        var actor = this.Get<ICurrentForumUser>();
 
         try
         {
             if (p.HasValue && !m.HasValue)
             {
-                return findMessageId;
+                return (findMessageId, messagePosition);
             }
 
             if (m.HasValue)
             {
-                var unreadFirst = this.GetRepository<Message>().FindUnread(
+                var unreadFirst = await topicQuery.FindMessageAsync(
+                    actor,
                     this.PageBoardContext.PageTopicID,
                     m.Value,
-                    DateTimeHelper.SqlDbMinTime(),
-                    showDeleted);
+                    DateTimeHelper.SqlDbMinTime());
 
                 findMessageId = unreadFirst.MessageID;
                 messagePosition = unreadFirst.MessagePosition;
@@ -326,19 +319,16 @@ public class PostModel : ForumPage
                         null,
                         null);
 
-                    var unreadFirst = this.GetRepository<Message>().FindUnread(
+                    var unreadFirst = await topicQuery.FindMessageAsync(
+                        actor,
                         this.PageBoardContext.PageTopicID,
                         null,
-                        lastRead,
-                        showDeleted);
+                        lastRead);
 
                     findMessageId = unreadFirst.MessageID;
                     messagePosition = unreadFirst.MessagePosition;
 
-                    if (this.PageBoardContext.PageUser.Activity)
-                    {
-                        this.GetRepository<Activity>().UpdateNotification(this.PageBoardContext.PageUserID, findMessageId);
-                    }
+                    topicQuery.MarkMessageNotificationSeen(actor, findMessageId);
                 }
             }
         }
@@ -347,7 +337,7 @@ public class PostModel : ForumPage
             this.Get<ILogger<PostsModel>>().Log(this.PageBoardContext.PageUserID, this, x);
         }
 
-        return findMessageId;
+        return (findMessageId, messagePosition);
     }
 
     /// <summary>

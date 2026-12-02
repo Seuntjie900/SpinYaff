@@ -68,7 +68,6 @@ DeleteMessage.cshtml.cs
 EditAlbumImages.cshtml.cs
 EditMessage.cshtml.cs
 Email.cshtml.cs
-Index.cshtml.cs
 Install/Install.cshtml.cs
 Members.cshtml.cs
 MessageHistory.cshtml.cs
@@ -83,11 +82,8 @@ MyMessages.cshtml.cs
 MyTopics.cshtml.cs
 Notification.cshtml.cs
 PollEdit.cshtml.cs
-Post.cshtml.cs
 PostMessage.cshtml.cs
 PostTopic.cshtml.cs
-Posts.cshtml.cs
-PrintTopic.cshtml.cs
 Profile/Attachments.cshtml.cs
 Profile/BlockOptions.cshtml.cs
 Profile/DeleteAccount.cshtml.cs
@@ -99,5 +95,4 @@ Profile/Subscriptions.cshtml.cs
 ReportPost.cshtml.cs
 SiteMap.cshtml.cs
 Team.cshtml.cs
-Topics.cshtml.cs
 UserProfile.cshtml.cs

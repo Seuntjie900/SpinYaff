@@ -76,16 +76,14 @@ public class PrintTopicModel : ForumPage
         }
 
         // deleted posts are never printed, the topic only shows a placeholder for them (like the feed)
-        var posts = this.GetRepository<Message>().PostListPaged(
+        var posts = await this.Get<ITopicQueryService>().GetPostsAsync(
+            this.Get<ICurrentForumUser>(),
             this.PageBoardContext.PageTopicID,
-            this.PageBoardContext.PageUserID,
-            !this.PageBoardContext.IsCrawler,
-            false,
-            DateTimeHelper.SqlDbMinTime(),
-            DateTime.UtcNow,
             0,
             500,
-            -1);
+            -1,
+            !this.PageBoardContext.IsCrawler,
+            false);
 
         // the message text is the stored bb code, it is formatted (and html encoded) like the feed messages,
         // which also removes hidden and custom bb codes

@@ -1,0 +1,135 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+namespace YAF.Types.Interfaces.Services;
+
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+using YAF.Types.Models;
+using YAF.Types.Objects.Model;
+
+/// <summary>
+/// Reading topics and their posts: what a custom page shows as the "discussion" of a topic.
+/// Every method returns nothing (<c>null</c> / empty) when the actor cannot read the forum.
+/// </summary>
+public interface ITopicQueryService
+{
+    /// <summary>
+    /// Gets a topic the actor can read.
+    /// </summary>
+    /// <param name="actor">The reader.</param>
+    /// <param name="topicId">The topic.</param>
+    /// <returns>The topic, <c>null</c> when it does not exist or the actor cannot read it.</returns>
+    Task<Topic> GetTopicAsync(IForumActor actor, int topicId);
+
+    /// <summary>
+    /// Checks if the actor sees deleted posts in a forum: admins, moderators of the forum, or everybody
+    /// when the board shows deleted messages to all.
+    /// </summary>
+    /// <param name="actor">The reader.</param>
+    /// <param name="forumId">The forum.</param>
+    /// <returns>Returns if deleted posts are shown.</returns>
+    Task<bool> ShowDeletedAsync(IForumActor actor, int forumId);
+
+    /// <summary>
+    /// Gets a page of the posts of a topic.
+    /// </summary>
+    /// <param name="actor">The reader.</param>
+    /// <param name="topicId">The topic.</param>
+    /// <param name="pageIndex">The page (0-based).</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <param name="messagePosition">The position of a message whose page is loaded instead (-1 for none).</param>
+    /// <param name="countView">Count the view of the topic.</param>
+    /// <param name="showDeleted">Show deleted posts; <c>null</c> for the rule of <see cref="ShowDeletedAsync"/>.</param>
+    /// <returns>The posts (empty when the actor cannot read the topic).</returns>
+    Task<List<PagedMessage>> GetPostsAsync(
+        IForumActor actor,
+        int topicId,
+        int pageIndex,
+        int pageSize,
+        int messagePosition = -1,
+        bool countView = false,
+        bool? showDeleted = null);
+
+    /// <summary>
+    /// Finds a message of a topic and its position: the given message, or the first message posted after
+    /// <paramref name="lastRead"/> (the first unread one).
+    /// </summary>
+    /// <param name="actor">The reader.</param>
+    /// <param name="topicId">The topic.</param>
+    /// <param name="messageId">The message, or <c>null</c> for the first unread one.</param>
+    /// <param name="lastRead">The time the actor last read the topic.</param>
+    /// <returns>The position and id of the message (id 0 when there is none or the actor cannot read the topic).</returns>
+    Task<(int MessagePosition, int MessageID)> FindMessageAsync(
+        IForumActor actor,
+        int topicId,
+        int? messageId,
+        DateTime lastRead);
+
+    /// <summary>
+    /// Marks the notifications (activity stream) of a topic as seen (members with the activity stream only).
+    /// </summary>
+    /// <param name="actor">The reader.</param>
+    /// <param name="topicId">The topic.</param>
+    void MarkTopicNotificationsSeen(IForumActor actor, int topicId);
+
+    /// <summary>
+    /// Marks the notification (activity stream) of a message as seen (members with the activity stream only).
+    /// </summary>
+    /// <param name="actor">The reader.</param>
+    /// <param name="messageId">The message.</param>
+    void MarkMessageNotificationSeen(IForumActor actor, int messageId);
+
+    /// <summary>
+    /// Gets the next or previous topic of the forum.
+    /// </summary>
+    /// <param name="actor">The reader.</param>
+    /// <param name="topicId">The topic.</param>
+    /// <param name="next">The next (<c>true</c>) or the previous topic.</param>
+    /// <returns>The topic, or <c>null</c>.</returns>
+    Task<Topic> GetAdjacentTopicAsync(IForumActor actor, int topicId, bool next);
+
+    /// <summary>
+    /// Gets a page of the (not announcement) topics of a forum.
+    /// </summary>
+    /// <param name="actor">The reader.</param>
+    /// <param name="forumId">The forum.</param>
+    /// <param name="since">Only topics with posts since this time.</param>
+    /// <param name="pageIndex">The page (0-based).</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <returns>The topics (empty when the actor cannot read the forum).</returns>
+    Task<List<PagedTopic>> GetTopicsAsync(IForumActor actor, int forumId, DateTime since, int pageIndex, int pageSize);
+
+    /// <summary>
+    /// Gets a page of the announcements of a forum.
+    /// </summary>
+    /// <param name="actor">The reader.</param>
+    /// <param name="forumId">The forum.</param>
+    /// <param name="pageIndex">The page (0-based).</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <returns>The announcements (empty when the actor cannot read the forum).</returns>
+    Task<List<PagedTopic>> GetAnnouncementsAsync(IForumActor actor, int forumId, int pageIndex, int pageSize);
+}

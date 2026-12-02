@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -175,15 +175,10 @@ public class IndexModel : ForumPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        var forums = this.ReadableForums();
-
-        var watchForums = await this.GetRepository<WatchForum>().ListAsync(this.PageBoardContext.PageUserID);
-
-        foreach (var forum in forums.Where(forum => !watchForums.Exists(
-                     w => w.ForumID == forum.ID && w.UserID == this.PageBoardContext.PageUserID)))
-        {
-            await this.GetRepository<WatchForum>().AddAsync(this.PageBoardContext.PageUserID, forum.ID);
-        }
+        // all forums the user can read (of the category of the page)
+        await this.Get<IForumQueryService>().WatchAllForumsAsync(
+            this.Get<ICurrentForumUser>(),
+            this.PageBoardContext.PageCategoryID);
 
         this.PageBoardContext.Notify(this.GetText("SAVED_NOTIFICATION_SETTING"), MessageTypes.success);
 
@@ -198,11 +193,9 @@ public class IndexModel : ForumPage
     /// <returns>Returns the forums</returns>
     private IEnumerable<Forum> ReadableForums()
     {
-        var categoryId = this.PageBoardContext.PageCategoryID;
-
-        return this.GetRepository<Forum>()
-            .ListAllWithAccess(this.PageBoardContext.PageBoardID, this.PageBoardContext.PageUserID)
-            .Select(x => x.Item1).Where(forum => categoryId == 0 || forum.CategoryID == categoryId);
+        return this.Get<IForumQueryService>().GetReadableForums(
+            this.Get<ICurrentForumUser>(),
+            this.PageBoardContext.PageCategoryID);
     }
 
     /// <summary>
