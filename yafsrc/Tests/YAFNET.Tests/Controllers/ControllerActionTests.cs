@@ -393,6 +393,9 @@ public class ControllerActionTests
     [Description("Moving a topic to another forum")]
     public async Task MoveTopic_Test()
     {
+        // the action needs the moderator access of the current forum (Authorization filter, checked by the service too)
+        this.board.PageLoad.ModeratorAccess = true;
+
         var target = this.db.AddForum("Target");
         this.board.Localization.Add("MODERATE", "MOVE_TO_DIFFERENT", "pick another forum");
 

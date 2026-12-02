@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -356,18 +356,9 @@ public class PostModel : ForumPage
     /// <returns>
     /// Returns The handle watch topic.
     /// </returns>
-    public async Task<bool> HandleWatchTopicAsync()
+    public Task<bool> HandleWatchTopicAsync()
     {
-        if (this.PageBoardContext.IsGuest)
-        {
-            return false;
-        }
-
-        var watchTopicId = await this.GetRepository<WatchTopic>().CheckAsync(
-            this.PageBoardContext.PageUserID,
-            this.PageBoardContext.PageTopicID);
-
-        // check if this forum is being watched by this user
-        return watchTopicId.HasValue;
+        // check if this topic is being watched by this user
+        return this.Get<ITopicService>().IsWatchingAsync(this.Get<ICurrentForumUser>(), this.PageBoardContext.PageTopicID);
     }
 }

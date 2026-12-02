@@ -183,25 +183,20 @@ public class DeleteMessageModel : ForumPage
     /// </summary>
     public async Task<IActionResult> OnPostDeleteAsync()
     {
-        if (!this.CanDeletePost)
+        // the options are only used for moderators (linked posts) and admins (erase), the service checks that
+        var result = await this.Get<IPostingService>().DeleteMessageAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageMessage.ID,
+                         this.ReasonEditor,
+                         this.DeleteAllPosts,
+                         this.EraseMessage);
+
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        // the options are only shown to moderators (linked posts) and admins (erase), the
-        // posted values can not be trusted: users only delete their own post
-        var isModerator = this.PageBoardContext.ForumModeratorAccess || this.PageBoardContext.IsAdmin;
-
-        await this.GetRepository<Message>().DeleteAsync(
-            this.PageBoardContext.PageForumID,
-            this.PageBoardContext.PageMessage.TopicID,
-            this.PageBoardContext.PageMessage,
-            this.PageBoardContext.PageUserID != this.PageBoardContext.PageMessage.UserID,
-            this.ReasonEditor.EncodeToLength(HttpUtility.HtmlEncode, 100),
-            this.DeleteAllPosts && isModerator,
-            this.EraseMessage && this.PageBoardContext.IsAdmin);
-
-        var topic = await this.GetRepository<Topic>().GetByIdAsync(this.PageBoardContext.PageMessage.TopicID);
+        var topic = result.Value;
 
         // If topic has been deleted, redirect to topic list for active forum, else show remaining posts for topic
         // (a topic without a post that is not deleted is not shown, e.g. after its only post was deleted)
@@ -216,21 +211,18 @@ public class DeleteMessageModel : ForumPage
     }
 
     /// <summary>
-    /// Restore Message(s).
+    /// Restores the message.
     /// </summary>
     public async Task<IActionResult> OnPostRestoreAsync()
     {
-        if (!this.CanUnDeletePost)
+        var result = await this.Get<IPostingService>().RestoreMessageAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageMessage.ID);
+
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        // only moderators restore the replies too, they could have been deleted by a moderator
-        await this.GetRepository<Message>().RestoreAsync(
-            this.PageBoardContext.PageForumID,
-            this.PageBoardContext.PageMessage.TopicID,
-            this.PageBoardContext.PageMessage,
-            this.PageBoardContext.ForumModeratorAccess || this.PageBoardContext.IsAdmin);
 
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Post,

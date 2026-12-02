@@ -62,30 +62,23 @@ public class PostsModalController : ForumBaseController
     [Authorization(AuthorizationAccess.ModeratorAccess)]
     public async Task<IActionResult> MoveTopic([FromBody] MoveTopicModal model)
     {
-        if (model.ForumListSelected == this.PageBoardContext.PageForum.ID)
-        {
-            return this.Ok(new MessageModalNotification(
-                this.GetText("MODERATE", "MOVE_TO_DIFFERENT"),
-                MessageTypes.danger));
-        }
+        var result = await this.Get<ITopicService>().MoveTopicAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageTopicID,
+                         model.ForumListSelected,
+                         model.LeavePointer,
+                         model.LinkDays);
 
-        // the topic can only be moved to a forum the user moderates (of this board)
-        if (!await this.GetRepository<ActiveAccess>().ExistsAsync(
-                x => x.UserID == this.PageBoardContext.PageUserID && x.ForumID == model.ForumListSelected &&
-                     (x.ModeratorAccess || x.IsAdmin)))
+        if (!result.Succeeded)
         {
-            return this.Ok(new MessageModalNotification(
-                this.GetText("INFO", "TITLE_ACCESSDENIED"),
-                MessageTypes.danger));
+            // the topic can only be moved to another forum the user moderates (of this board)
+            return this.Ok(
+                new MessageModalNotification(
+                    result.Failure == ServiceFailure.Validation
+                        ? this.Get<ILocalization>().GetErrorText(result.Error)
+                        : this.GetText("INFO", "TITLE_ACCESSDENIED"),
+                    MessageTypes.danger));
         }
-
-        // Ederon : 7/14/2007
-        await this.GetRepository<Topic>().MoveAsync(
-            this.PageBoardContext.PageTopic,
-            this.PageBoardContext.PageForum.ID,
-            model.ForumListSelected,
-            model.LeavePointer,
-            model.LinkDays);
 
         return this.Ok(
             this.Get<ILinkBuilder>().GetLink(

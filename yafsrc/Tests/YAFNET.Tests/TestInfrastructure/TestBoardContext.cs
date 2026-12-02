@@ -119,9 +119,12 @@ public sealed class TestBoardContext : IDisposable
             builder.RegisterGeneric(typeof(BasicRepository<>)).As(typeof(IRepository<>)).InstancePerDependency();
 
             // the business services every page relies on (they read the database)
+            // per dependency: the tests act like several requests in one container, the rights are cached per request
             builder.RegisterType<Core.Services.Access.ForumAccessService>().As<IForumAccessService>()
-                .InstancePerLifetimeScope();
+                .InstancePerDependency();
             builder.RegisterType<Core.Services.Posting.PostingService>().As<IPostingService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Posting.TopicService>().As<ITopicService>()
                 .InstancePerLifetimeScope();
         }
 

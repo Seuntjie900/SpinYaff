@@ -26,6 +26,7 @@ namespace YAF.Types.Interfaces.Services;
 
 using System.Threading.Tasks;
 
+using YAF.Types.Models;
 using YAF.Types.Objects;
 using YAF.Types.Objects.Commands.Posting;
 
@@ -117,4 +118,74 @@ public interface IPostingService
     /// <param name="messageId">The message.</param>
     /// <returns>Returns if the actor can edit the message.</returns>
     Task<bool> CanEditAsync(IForumActor actor, int messageId);
+
+    /// <summary>
+    /// Checks if the actor can delete a message: delete access, and unless a moderator: the own message
+    /// (a guest only from the same address), not locked (also by the lock period), forum and topic not locked.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="messageId">The message.</param>
+    /// <returns>Returns if the actor can delete the message.</returns>
+    Task<bool> CanDeleteAsync(IForumActor actor, int messageId);
+
+    /// <summary>
+    /// Checks if the actor can restore a deleted message: the delete rule, and a message deleted by a
+    /// moderator only moderators.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="messageId">The message.</param>
+    /// <returns>Returns if the actor can restore the message.</returns>
+    Task<bool> CanRestoreAsync(IForumActor actor, int messageId);
+
+    /// <summary>
+    /// Deletes a message. Only moderators delete the linked replies, only admins erase the message.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="messageId">The message.</param>
+    /// <param name="reason">The reason (html encoded, at most 100 characters).</param>
+    /// <param name="deleteLinkedReplies">Also delete the replies to the message (moderators).</param>
+    /// <param name="eraseMessage">Erase the message from the database (admins).</param>
+    /// <returns>The topic of the message, <c>null</c> when it was deleted with its only post.</returns>
+    Task<ServiceResult<Topic>> DeleteMessageAsync(
+        IForumActor actor,
+        int messageId,
+        string reason,
+        bool deleteLinkedReplies,
+        bool eraseMessage);
+
+    /// <summary>
+    /// Restores a deleted message (moderators also restore the replies).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="messageId">The message.</param>
+    /// <returns>The result.</returns>
+    Task<ServiceResult> RestoreMessageAsync(IForumActor actor, int messageId);
+
+    /// <summary>
+    /// Restores an old version of a message (admins and moderators of the forum).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="messageId">The message.</param>
+    /// <param name="edited">The time of the version, <c>yyyy-MM-dd HH:mm:ss.fff</c> (invariant).</param>
+    /// <returns>The result.</returns>
+    Task<ServiceResult> RestoreHistoryAsync(IForumActor actor, int messageId, string edited);
+
+    /// <summary>
+    /// Moves a message (and the messages after it) to another topic in a forum the actor moderates.
+    /// </summary>
+    /// <param name="actor">The moderator of the forum of the message.</param>
+    /// <param name="messageId">The message.</param>
+    /// <param name="targetTopicId">The topic.</param>
+    /// <returns>The target topic.</returns>
+    Task<ServiceResult<Topic>> MoveMessageAsync(IForumActor actor, int messageId, int targetTopicId);
+
+    /// <summary>
+    /// Moves a message (and the messages after it) to a new topic in a forum the actor moderates.
+    /// </summary>
+    /// <param name="actor">The moderator of the forum of the message.</param>
+    /// <param name="messageId">The message.</param>
+    /// <param name="forumId">The forum of the new topic.</param>
+    /// <param name="subject">The subject of the new topic.</param>
+    /// <returns>The id of the new topic.</returns>
+    Task<ServiceResult<int>> SplitToNewTopicAsync(IForumActor actor, int messageId, int forumId, string subject);
 }

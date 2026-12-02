@@ -97,27 +97,17 @@ public class MoveMessageModel : ForumPageRegistered
     /// </summary>
     public async Task<IActionResult> OnPostCreateAndMoveAsync()
     {
-        if (this.Input.TopicSubject.IsNotSet())
-        {
-            return this.PageBoardContext.Notify(this.GetText("Empty_Topic"), MessageTypes.warning);
-        }
-
         // the new topic can only be created in a forum the user moderates (of this board)
-        if (!await this.CanModerateAsync(this.Input.ForumListSelected))
+        var result = await this.Get<IPostingService>().SplitToNewTopicAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageMessage.ID,
+                         this.Input.ForumListSelected,
+                         this.Input.TopicSubject);
+
+        if (!result.Succeeded)
         {
-            return this.Get<ILinkBuilder>().AccessDenied();
+            return this.FailureResult(result);
         }
-
-        var topicId = await this.GetRepository<Topic>().CreateByMessageAsync(
-            this.PageBoardContext.PageMessage.ID,
-            this.Input.ForumListSelected,
-            this.Input.TopicSubject);
-
-        await this.GetRepository<Message>().MoveAsync(
-            this.PageBoardContext.PageTopic,
-            this.PageBoardContext.PageMessage,
-            topicId,
-            true);
 
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Topics,
@@ -125,48 +115,25 @@ public class MoveMessageModel : ForumPageRegistered
     }
 
     /// <summary>
-    /// Handles the Click event of the Move control.
+    /// Move the message to the selected topic.
     /// </summary>
     public async Task<IActionResult> OnPostMoveAsync()
     {
-        var moveTopicId = this.Input.TopicListSelected;
-
-        var topic = moveTopicId == 0 ? null : await this.GetRepository<Topic>().GetByIdAsync(moveTopicId);
-
         // a message can only be moved to another topic (not deleted, not the link of a moved topic)
-        if (topic is null || topic.ID == this.PageBoardContext.PageTopicID || topic.TopicFlags.IsDeleted
-            || topic.TopicMovedID.HasValue)
-        {
-            return this.PageBoardContext.Notify(this.GetText("NO_TOPIC"), MessageTypes.warning);
-        }
+        // in a forum the user moderates (of this board)
+        var result = await this.Get<IPostingService>().MoveMessageAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageMessage.ID,
+                         this.Input.TopicListSelected);
 
-        // ... in a forum the user moderates (of this board)
-        if (!await this.CanModerateAsync(topic.ForumID))
+        if (!result.Succeeded)
         {
-            return this.Get<ILinkBuilder>().AccessDenied();
+            return this.FailureResult(result);
         }
-
-        await this.GetRepository<Message>().MoveAsync(
-            this.PageBoardContext.PageTopic,
-            this.PageBoardContext.PageMessage,
-            moveTopicId,
-            true);
 
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Post,
-            new {m = this.PageBoardContext.PageMessage.ID, name = topic.TopicName});
-    }
-
-    /// <summary>
-    /// Checks if the current user is moderator (or admin) of the forum.
-    /// </summary>
-    /// <param name="forumId">The forum identifier.</param>
-    /// <returns>Returns if the user can moderate the forum</returns>
-    private Task<bool> CanModerateAsync(int forumId)
-    {
-        return this.GetRepository<ActiveAccess>().ExistsAsync(
-            x => x.UserID == this.PageBoardContext.PageUserID && x.ForumID == forumId &&
-                 (x.ModeratorAccess || x.IsAdmin));
+            new {m = this.PageBoardContext.PageMessage.ID, name = result.Value.TopicName});
     }
 
     /// <summary>

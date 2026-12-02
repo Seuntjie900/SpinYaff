@@ -143,3 +143,31 @@ Guest post with an empty/too long/member name, flood delay, duplicate subject, m
 - `TestBoardContext` (with a database) now also registers `PostingService`. The quick-reply test in
   `ControllerActionTests` seeds a real recent post for the flood delay instead of setting the page-load
   `LastPosted` (the service reads the same value from the database).
+
+### Part 2 (step 7): delete / restore / history / move / split, topic operations — done
+
+- `IPostingService` got `CanDeleteAsync`, `CanRestoreAsync`, `DeleteMessageAsync` (returns the topic,
+  `null` when it is gone), `RestoreMessageAsync`, `RestoreHistoryAsync(actor, messageId, edited)`
+  (the invariant `yyyy-MM-dd HH:mm:ss.fff` stamp of the view), `MoveMessageAsync` and
+  `SplitToNewTopicAsync` (in `PostingService.Messages.cs`, the class is `partial`).
+- New `ITopicService` / `TopicService` (`SetLockedAsync` returns whether the state changed, so the
+  bulk lock counts stay right; `DeleteTopicAsync(eraseTopic)`; `MoveTopicAsync`; `IsWatchingAsync`;
+  `SetWatchAsync`).
+- `IForumAccessService.CanModerateAsync(actor, forumId)`: the "target forum" rule of the moves
+  (`ModeratorAccess` or an admin-group row for the forum; it replaces the `ActiveAccess` queries
+  of MoveMessage, Moderate/Forums and `PostsModalController.MoveTopic`).
+- **Admins**: `Moderate/Forums` is open to board admins without moderator access
+  (`ModerateForumPage`), the Posts page buttons are not. The topic service lets admins act; the Posts
+  page keeps its own `ForumModeratorAccess` check in front, so both pages behave as before.
+- `MoveTopicAsync` checks "same forum" before the access checks (the dialog did; its test relies on it).
+- Pages converted: DeleteMessage (delete, restore), MoveMessage (move, create-and-move),
+  MessageHistory (restore), Posts (lock, unlock, delete, watch, unwatch, `HandleWatchTopicAsync`),
+  Post (`HandleWatchTopicAsync`), Moderate/Forums (move, lock/unlock, delete), PostsModalController
+  (`MoveTopic`). Handlers that became async keep their handler names (`OnPostLockTopicAsync` is still
+  handler `LockTopic`).
+- **Step 8 (PostsController answer marking, TopicController topic list) moves to 20-12** with the
+  other controllers.
+- Tests: `Services/Posting/MessageModerationTests.cs`. `TestBoardContext` registers `TopicService`
+  and `ForumAccessService` per dependency (the tests act as several requests in one container; the
+  production registration caches per request). The `MoveTopic_Test` controller test sets the moderator
+  access that the `[Authorization]` filter requires, since the service checks it as well.

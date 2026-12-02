@@ -157,6 +157,15 @@ public class ForumAccessService : IForumAccessService, IHaveServiceLocator
     }
 
     /// <inheritdoc />
+    public async Task<bool> CanModerateAsync(IForumActor actor, int forumId)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        return (await this.GetAccessAsync(actor.UserId)).Exists(
+            v => v.ForumID == forumId && (v.ModeratorAccess > 0 || v.IsAdmin > 0));
+    }
+
+    /// <inheritdoc />
     public async Task<bool> CanReadTopicAsync(IForumActor actor, int topicId)
     {
         ArgumentNullException.ThrowIfNull(actor);

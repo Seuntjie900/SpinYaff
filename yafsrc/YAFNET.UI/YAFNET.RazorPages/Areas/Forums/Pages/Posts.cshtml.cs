@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -304,16 +304,15 @@ public class PostsModel : ForumPage
     /// </summary>
     public async Task<IActionResult> OnPostTrackTopicAsync()
     {
-        // guests can't watch topics (the button is not shown to them)
-        if (this.PageBoardContext.IsGuest)
+        // guests can't watch topics (the button is not shown to them), a topic is watched once
+        var result = await this.Get<ITopicService>().SetWatchAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageTopicID,
+                         true);
+
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
-        // a topic is watched once (the page can be outdated, e.g. a second tab)
-        if (!await this.HandleWatchTopicAsync())
-        {
-            await this.GetRepository<WatchTopic>().AddAsync(this.PageBoardContext.PageUserID, this.PageBoardContext.PageTopicID);
         }
 
         this.PageBoardContext.SessionNotify(this.GetText("INFO_WATCH_TOPIC"), MessageTypes.warning);
@@ -326,10 +325,12 @@ public class PostsModel : ForumPage
     /// <summary>
     /// Un-Watch Topic
     /// </summary>
-    public IActionResult OnPostUnTrackTopic()
+    public async Task<IActionResult> OnPostUnTrackTopicAsync()
     {
-        this.GetRepository<WatchTopic>().Delete(
-            w => w.TopicID == this.PageBoardContext.PageTopicID && w.UserID == this.PageBoardContext.PageUserID);
+        await this.Get<ITopicService>().SetWatchAsync(
+            this.Get<ICurrentForumUser>(),
+            this.PageBoardContext.PageTopicID,
+            false);
 
         this.PageBoardContext.SessionNotify(this.GetText("INFO_UNWATCH_TOPIC"), MessageTypes.info);
 
@@ -341,18 +342,23 @@ public class PostsModel : ForumPage
     /// <summary>
     /// The unlock topic click.
     /// </summary>
-    public IActionResult OnPostUnlockTopic()
+    public async Task<IActionResult> OnPostUnlockTopicAsync()
     {
+        // only moderators of the forum (the service also lets board admins)
         if (!this.PageBoardContext.ForumModeratorAccess)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        var flags = this.PageBoardContext.PageTopic.TopicFlags;
+        var result = await this.Get<ITopicService>().SetLockedAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageTopicID,
+                         false);
 
-        flags.IsLocked = false;
-
-        this.GetRepository<Topic>().Lock(this.PageBoardContext.PageTopicID, flags.BitValue);
+        if (!result.Succeeded)
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
 
         this.PageBoardContext.SessionNotify(this.GetText("INFO_TOPIC_UNLOCKED"), MessageTypes.info);
 
@@ -445,12 +451,22 @@ public class PostsModel : ForumPage
     /// </summary>
     public async Task<IActionResult> OnPostDeleteTopicAsync()
     {
+        // only moderators of the forum (the service also lets board admins)
         if (!this.PageBoardContext.ForumModeratorAccess)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        await this.GetRepository<Topic>().DeleteAsync(this.PageBoardContext.PageForumID, this.PageBoardContext.PageTopicID, true);
+        // the delete button of the topic erases the topic
+        var result = await this.Get<ITopicService>().DeleteTopicAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageTopicID,
+                         true);
+
+        if (!result.Succeeded)
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
 
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Topics,
@@ -488,19 +504,24 @@ public class PostsModel : ForumPage
     /// <summary>
     /// The lock topic click.
     /// </summary>
-    public IActionResult OnPostLockTopic()
+    public async Task<IActionResult> OnPostLockTopicAsync()
     {
+        // only moderators of the forum (the service also lets board admins)
         if (!this.PageBoardContext.ForumModeratorAccess)
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        var result = await this.Get<ITopicService>().SetLockedAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageTopicID,
+                         true);
+
+        if (!result.Succeeded)
         {
             // "You are not a forum moderator.
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        var flags = this.PageBoardContext.PageTopic.TopicFlags;
-
-        flags.IsLocked = true;
-
-        this.GetRepository<Topic>().Lock(this.PageBoardContext.PageTopicID, flags.BitValue);
 
         this.PageBoardContext.SessionNotify(this.GetText("INFO_TOPIC_LOCKED"), MessageTypes.info);
 
@@ -623,19 +644,10 @@ public class PostsModel : ForumPage
     /// <returns>
     /// Returns The handle watch topic.
     /// </returns>
-    public async Task<bool> HandleWatchTopicAsync()
+    public Task<bool> HandleWatchTopicAsync()
     {
-        if (this.PageBoardContext.IsGuest)
-        {
-            return false;
-        }
-
-        var watchTopicId = await this.GetRepository<WatchTopic>().CheckAsync(
-            this.PageBoardContext.PageUserID,
-            this.PageBoardContext.PageTopicID);
-
-        // check if this forum is being watched by this user
-        return watchTopicId.HasValue;
+        // check if this topic is being watched by this user
+        return this.Get<ITopicService>().IsWatchingAsync(this.Get<ICurrentForumUser>(), this.PageBoardContext.PageTopicID);
     }
 
     /// <summary>

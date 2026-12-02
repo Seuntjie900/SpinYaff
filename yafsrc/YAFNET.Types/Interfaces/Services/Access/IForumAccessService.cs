@@ -95,6 +95,15 @@ public interface IForumAccessService
     Task<bool> CanReadTopicAsync(IForumActor actor, int topicId);
 
     /// <summary>
+    /// Checks if the actor can moderate a forum the way the moderation targets are checked (move a topic or
+    /// message into the forum): moderator access in the forum, or an admin group with access to the forum.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="forumId">The forum.</param>
+    /// <returns>Returns if the actor can moderate the forum.</returns>
+    Task<bool> CanModerateAsync(IForumActor actor, int forumId);
+
+    /// <summary>
     /// Checks if the actor can read a message: it exists, its forum is readable, and deleted and
     /// not approved messages (of others) only for moderators of the forum.
     /// </summary>

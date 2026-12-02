@@ -227,9 +227,9 @@ public class ForumsModel : ModerateForumPage
         if (this.Input.ForumListSelected != this.PageBoardContext.PageForumID)
         {
             // ... the user moderates (of this board)
-            if (!await this.GetRepository<ActiveAccess>().ExistsAsync(
-                    x => x.UserID == this.PageBoardContext.PageUserID && x.ForumID == this.Input.ForumListSelected &&
-                         (x.ModeratorAccess || x.IsAdmin)))
+            if (!await this.Get<IForumAccessService>().CanModerateAsync(
+                    this.Get<ICurrentForumUser>(),
+                    this.Input.ForumListSelected))
             {
                 return this.Get<ILinkBuilder>().AccessDenied();
             }
@@ -244,9 +244,9 @@ public class ForumsModel : ModerateForumPage
 
             foreach (var x in list)
             {
-                await this.GetRepository<Topic>().MoveAsync(
+                await this.Get<ITopicService>().MoveTopicAsync(
+                    this.Get<ICurrentForumUser>(),
                     x.TopicID,
-                    this.PageBoardContext.PageForumID,
                     this.Input.ForumListSelected,
                     this.Input.LeavePointer,
                     this.Input.LinkDays);
@@ -266,18 +266,18 @@ public class ForumsModel : ModerateForumPage
     /// Locks the selected topics.
     /// </summary>
     /// <returns>The <see cref="IActionResult"/>.</returns>
-    public IActionResult OnPostLockTopics()
+    public Task<IActionResult> OnPostLockTopicsAsync()
     {
-        return this.SetLocked(true);
+        return this.SetLockedAsync(true);
     }
 
     /// <summary>
     /// Unlocks the selected topics.
     /// </summary>
     /// <returns>The <see cref="IActionResult"/>.</returns>
-    public IActionResult OnPostUnlockTopics()
+    public Task<IActionResult> OnPostUnlockTopicsAsync()
     {
-        return this.SetLocked(false);
+        return this.SetLockedAsync(false);
     }
 
     /// <summary>
@@ -296,7 +296,7 @@ public class ForumsModel : ModerateForumPage
 
         foreach (var x in list)
         {
-            await this.GetRepository<Topic>().DeleteAsync(this.PageBoardContext.PageForumID, x.TopicID);
+            await this.Get<ITopicService>().DeleteTopicAsync(this.Get<ICurrentForumUser>(), x.TopicID, false);
         }
 
         this.PageBoardContext.SessionNotify(this.GetText("moderate", "deleted"), MessageTypes.success);
@@ -309,7 +309,7 @@ public class ForumsModel : ModerateForumPage
     /// </summary>
     /// <param name="locked">Lock (true) or unlock (false).</param>
     /// <returns>The <see cref="IActionResult"/>.</returns>
-    private IActionResult SetLocked(bool locked)
+    private async Task<IActionResult> SetLockedAsync(bool locked)
     {
         var list = this.SelectedForumTopics();
 
@@ -324,19 +324,13 @@ public class ForumsModel : ModerateForumPage
 
         foreach (var item in list)
         {
-            var topic = this.GetRepository<Topic>().GetById(item.TopicID);
-            var flags = topic.TopicFlags;
+            var result = await this.Get<ITopicService>().SetLockedAsync(this.Get<ICurrentForumUser>(), item.TopicID, locked);
 
-            if (flags.IsLocked == locked)
+            // only the topics that changed are counted
+            if (result.Succeeded && result.Value)
             {
-                continue;
+                count++;
             }
-
-            flags.IsLocked = locked;
-
-            this.GetRepository<Topic>().Lock(topic.ID, flags.BitValue);
-
-            count++;
         }
 
         this.PageBoardContext.SessionNotify(
