@@ -260,16 +260,17 @@ public class ControllerActionTests
 
         this.board.BoardSettings.MaxPostSize = 0;
         this.board.BoardSettings.PostFloodDelay = 60;
-        this.board.PageLoad.LastPosted = DateTime.UtcNow.AddSeconds(-10);
+        // the last post of the user (the flood delay reads it from the database)
+        var earlier = this.db.AddMessage(this.topic, this.bob, "earlier", DateTime.UtcNow.AddSeconds(-10));
         Notification(await this.QuickReplyAsync("again")).MessageType.Should().Be(nameof(MessageTypes.warning));
 
         // the whole remaining time (not only the seconds part of it: 90 seconds were 30)
         this.board.Localization.Add("DEFAULT", "WAIT", "wait {0} seconds");
         this.board.BoardSettings.PostFloodDelay = 120;
-        this.board.PageLoad.LastPosted = DateTime.UtcNow.AddSeconds(-30);
+        await this.Messages.UpdateOnlyAsync(() => new Message { Posted = DateTime.UtcNow.AddSeconds(-30) }, m => m.ID == earlier);
         Notification(await this.QuickReplyAsync("again")).Message.Should().Be("wait 90 seconds");
 
-        (await this.Messages.CountAsync(m => m.UserID == this.bob)).Should().Be(0);
+        (await this.Messages.CountAsync(m => m.UserID == this.bob)).Should().Be(1);
     }
 
     [Test]

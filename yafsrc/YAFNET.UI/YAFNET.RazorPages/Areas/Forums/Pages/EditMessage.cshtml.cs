@@ -32,14 +32,12 @@ using System.Threading.Tasks;
 using System.Web;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Types.Extensions;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Identity;
+using YAF.Types.Objects.Commands.Posting;
 
 /// <summary>
 /// The Edit message Page.
@@ -75,78 +73,6 @@ public class EditMessageModel : ForumPage
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Posts,
             new {t = this.PageBoardContext.PageTopicID, name = this.PageBoardContext.PageTopic.TopicName});
-    }
-
-    /// <summary>
-    /// Handles verification of the PostReply. Adds javascript message if there is a problem.
-    /// </summary>
-    /// <returns>
-    /// true if everything is verified
-    /// </returns>
-    private bool IsPostReplyVerified()
-    {
-        // To avoid posting whitespace(s) or empty messages
-        var postedMessage = HtmlTagHelper.StripHtml(BBCodeHelper.EncodeCodeBlocks(this.Input.Editor ?? string.Empty));
-
-        if (postedMessage.IsNotSet())
-        {
-            this.PageBoardContext.Notify(this.GetText("ISEMPTY"), MessageTypes.warning);
-            return false;
-        }
-
-        // No need to check whitespace if they are actually posting something
-        if (this.PageBoardContext.BoardSettings.MaxPostSize > 0
-            && this.Input.Editor.Length >= this.PageBoardContext.BoardSettings.MaxPostSize)
-        {
-            this.PageBoardContext.Notify(this.GetText("ISEXCEEDED"), MessageTypes.warning);
-            return false;
-        }
-
-        // a guest without a name posts with the name of the guest user (an empty field is not sent)
-        if (this.PageBoardContext.IsGuest && this.Input.From.IsNotSet())
-        {
-            this.Input.From = this.PageBoardContext.PageUser.DisplayOrUserName();
-        }
-
-        // Check if the Entered Guest Username is not too long
-        if (this.PageBoardContext.IsGuest && this.Input.From.Length > 100)
-        {
-            this.Input.From = this.Input.From[..100];
-
-            this.PageBoardContext.Notify(this.GetText("GUEST_NAME_TOOLONG"), MessageTypes.warning);
-
-            return false;
-        }
-
-        // a guest can't use the name of a member (the post looked like a post of the member)
-        if (this.PageBoardContext.IsGuest && UserHelper.IsMemberName(this.Input.From, this.PageBoardContext.PageBoardID))
-        {
-            this.PageBoardContext.Notify(this.GetText("POSTMESSAGE", "GUEST_NAME_EXISTS"), MessageTypes.warning);
-            return false;
-        }
-
-        if (this.PageBoardContext.PageTopic.UserID == this.PageBoardContext.PageMessage.UserID ||
-            this.PageBoardContext.ForumModeratorAccess)
-        {
-            if (this.Input.TopicSubject.IsNotSet())
-            {
-                this.PageBoardContext.Notify(this.GetText("NEED_SUBJECT"), MessageTypes.warning);
-                return false;
-            }
-
-            // a changed subject must not be the subject of another topic (the same check as for a new topic)
-            var subject = HtmlTagHelper.StripHtml(this.Input.TopicSubject).Trim();
-
-            if (!this.Get<IPermissions>().Check(this.PageBoardContext.BoardSettings.AllowCreateTopicsSameName)
-                && !subject.Equals(this.PageBoardContext.PageTopic.TopicName.Trim(), StringComparison.OrdinalIgnoreCase)
-                && this.GetRepository<Topic>().CheckForDuplicate(subject, this.PageBoardContext.PageTopicID))
-            {
-                this.PageBoardContext.Notify(this.GetText("SUBJECT_EXISTS"), MessageTypes.warning);
-                return false;
-            }
-        }
-
-        return true;
     }
 
     /// <summary>
@@ -233,98 +159,32 @@ public class EditMessageModel : ForumPage
     }
 
     /// <summary>
-    /// The post reply handle edit post.
-    /// </summary>
-    /// <returns>
-    /// Returns the Message Id
-    /// </returns>
-    private async Task<Message> PostReplyHandleEditPostAsync(bool isPossibleSpamMessage)
-    {
-        var subjectSave = string.Empty;
-        var descriptionSave = string.Empty;
-        // the topic keeps its styles when the user can not change them (the field is not shown)
-        var stylesSave = this.PageBoardContext.PageTopic.Styles;
-
-        if (this.PageBoardContext.PageTopic.UserID == this.PageBoardContext.PageMessage.UserID
-            || this.PageBoardContext.ForumModeratorAccess)
-        {
-            // the same as for a new topic: no html
-            subjectSave = HtmlTagHelper.StripHtml(this.Input.TopicSubject);
-            descriptionSave = HtmlTagHelper.StripHtml(this.Input.TopicDescription);
-        }
-
-        if (this.PageBoardContext.BoardSettings.UseStyledTopicTitles
-            && (this.PageBoardContext.ForumModeratorAccess || this.PageBoardContext.IsAdmin))
-        {
-            stylesSave = HtmlTagHelper.StripHtml(this.Input.TopicStyles);
-        }
-
-        // Mek Suggestion: This should be removed, resetting flags on edit is a bit lame.
-        // Ederon : now it should be better, but all this code around forum/topic/message flags needs revamp
-        // retrieve message flags
-        // only admins and moderators see (and change) the persistent option, the message keeps it otherwise
-        var currentFlags = this.PageBoardContext.PageMessage.MessageFlags;
-
-        var messageFlags = new MessageFlags(this.PageBoardContext.PageMessage.Flags) {
-                               IsHtml = false,
-                               IsBBCode = true,
-                               IsPersistent = this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess
-                                                  ? this.Input.Persistent
-                                                  : currentFlags.IsPersistent
-                           };
-
-        this.PageBoardContext.PageMessage.Flags = messageFlags.BitValue;
-
-        var isModeratorChanged = this.PageBoardContext.PageUserID != this.PageBoardContext.PageMessage.UserID;
-
-        var messageUser = await this.GetRepository<User>().GetByIdAsync(this.PageBoardContext.PageMessage.UserID);
-
-        var messageText = this.Input.Editor;
-
-        await this.GetRepository<Message>().UpdateAsync(
-            // without priority access (the field is not shown) the topic keeps its priority
-            this.PageBoardContext.ForumPriorityAccess
-                ? (short)Math.Clamp(this.Input.Priority, 0, 2)
-                : this.PageBoardContext.PageTopic.Priority,
-            HtmlTagHelper.StripHtml(BBCodeHelper.EncodeCodeBlocks(messageText)),
-            descriptionSave,
-            string.Empty,
-            stylesSave,
-            subjectSave,
-            this.Input.ReasonEditor.EncodeToLength(this.HtmlEncode, 100),
-            isModeratorChanged,
-            this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess,
-            this.PageBoardContext.PageTopic,
-            this.PageBoardContext.PageMessage,
-            this.PageBoardContext.PageForum,
-            messageUser,
-            this.PageBoardContext.PageUserID,
-            isPossibleSpamMessage);
-
-        // Update Topic Tags, only when the tags are shown in the form (topic starter or moderator),
-        // otherwise editing a reply would remove the tags of the topic
-        if (this.PageBoardContext.PageTopic.UserID == this.PageBoardContext.PageMessage.UserID
-            || this.PageBoardContext.ForumModeratorAccess)
-        {
-            await this.GetRepository<TopicTag>().DeleteAsync(x => x.TopicID == this.PageBoardContext.PageTopicID);
-
-            await this.GetRepository<TopicTag>().AddTagsToTopicAsync(this.Input.TagsValue, this.PageBoardContext.PageTopicID);
-
-            // the search finds the topic with the changed tags
-            await this.GetRepository<Message>().UpdateSearchIndexOfTopicAsync(this.PageBoardContext.PageTopicID);
-        }
-
-        await this.UpdateWatchTopicAsync(this.PageBoardContext.PageUserID, this.PageBoardContext.PageTopicID);
-
-        return this.PageBoardContext.PageMessage;
-    }
-
-    /// <summary>
     /// Handles the PostReply click including: Replying, Editing and New post.
     /// </summary>
     public async Task<IActionResult> OnPostPostReplyAsync()
     {
-        if (!this.IsPostReplyVerified())
+        var posting = this.Get<IPostingService>();
+        var actor = this.Get<ICurrentForumUser>();
+
+        var command = new EditMessageCommand(
+            this.PageBoardContext.PageMessage.ID,
+            this.Input.TopicSubject,
+            this.Input.TopicDescription,
+            this.Input.TopicStyles,
+            this.Input.Editor,
+            this.Input.Priority,
+            this.Input.ReasonEditor,
+            this.Input.Persistent,
+            this.Input.TopicWatch,
+            this.Input.From,
+            this.Input.TagsValue);
+
+        // the form shows the guest name the way it is posted
+        var validation = await posting.ValidateEditAsync(actor, command);
+
+        this.Input.From = validation.GuestName;
+
+        if (this.NotifyIfFailed(validation.Result))
         {
             return this.Page();
         }
@@ -334,82 +194,19 @@ public class EditMessageModel : ForumPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        var isPossibleSpamMessage = false;
+        var result = await posting.EditAsync(actor, command with { GuestName = validation.GuestName });
 
-        // Check for SPAM
-        if (!this.PageBoardContext.IsAdmin && !this.PageBoardContext.ForumModeratorAccess && this.Get<ISpamCheck>().CheckPostForSpam(
-                this.PageBoardContext.IsGuest
-                    ? this.Input.From
-                    : this.PageBoardContext.PageUser.DisplayOrUserName(),
-                this.HttpContext.GetUserRealIPAddress(),
-                BBCodeHelper.StripBBCode(HtmlTagHelper.StripHtml(HtmlTagHelper.CleanHtmlString(this.Input.Editor)))
-                    .RemoveMultipleWhitespace(),
-                this.PageBoardContext.IsGuest ? null : this.PageBoardContext.MembershipUser.Email,
-                out var spamResult))
+        if (!result.Succeeded)
         {
-            // Check content for spam
-            var description =
-                $"""
-                 Spam Check detected possible SPAM ({spamResult}) Original message: [{this.Input.Editor}]
-                                            posted by User: {(this.PageBoardContext.IsGuest ? "Guest" : this.PageBoardContext.PageUser.DisplayOrUserName())}
-                 """;
-
-            switch (this.PageBoardContext.BoardSettings.SpamPostHandling)
-            {
-                case SpamPostHandling.DoNothing:
-                    this.Get<ILogger<EditMessageModel>>().SpamMessageDetected(
-                        this.PageBoardContext.PageUserID,
-                        description);
-                    break;
-                case SpamPostHandling.FlagMessageUnapproved:
-                    isPossibleSpamMessage = true;
-                    this.Get<ILogger<EditMessageModel>>().SpamMessageDetected(
-                        this.PageBoardContext.PageUserID,
-                        $"{description}, it was flagged as unapproved post.");
-                    break;
-                case SpamPostHandling.RejectMessage:
-                    this.Get<ILogger<EditMessageModel>>().SpamMessageDetected(
-                        this.PageBoardContext.PageUserID,
-                        $"{description}, post was rejected");
-                    return this.PageBoardContext.Notify(this.GetText("SPAM_MESSAGE"), MessageTypes.danger);
-                case SpamPostHandling.DeleteBanUser:
-                    this.Get<ILogger<EditMessageModel>>().SpamMessageDetected(
-                        this.PageBoardContext.PageUserID,
-                        $"{description}, user was deleted and banned");
-
-                    await this.Get<IAspNetUsersHelper>().DeleteAndBanUserAsync(
-                        this.PageBoardContext.PageUser,
-                        this.PageBoardContext.MembershipUser,
-                        this.PageBoardContext.PageUser.IP);
-
-                    return this.Page();
-            }
+            // the spam check deleted and banned the user
+            return result.Error.Tag == PostingErrors.SpamUserDeleted ? this.Page() : this.FailureResult(result);
         }
 
-        // Edit existing post
-        var editMessage = await this.PostReplyHandleEditPostAsync(isPossibleSpamMessage);
-
-        // Check if message is approved (an edit found as spam is not approved any more)
-        var isApproved = !isPossibleSpamMessage && editMessage.MessageFlags.IsApproved;
-
-        var messageId = editMessage.ID;
-
-        // Create notification emails
-        if (isApproved)
+        if (!result.Value.NeedsApproval)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Post,
-                new {m = messageId, name = this.PageBoardContext.PageTopic.TopicName});
-        }
-
-        // Not Approved
-        if (this.PageBoardContext.BoardSettings.EmailModeratorsOnModeratedPost)
-        {
-            // not approved, notify moderators
-            await this.Get<ISendNotification>().ToModeratorsThatMessageNeedsApprovalAsync(
-                this.PageBoardContext.PageForumID,
-                messageId.ToType<int>(),
-                isPossibleSpamMessage);
+                new {m = result.Value.Message.ID, name = this.PageBoardContext.PageTopic.TopicName});
         }
 
         // Tell user that his message will have to be approved by a moderator
@@ -492,28 +289,4 @@ public class EditMessageModel : ForumPage
         this.Input.Tags = topicsList.Select(t => t.Item2.TagName);
     }
 
-    /// <summary>
-    /// Updates Watch Topic based on controls/settings for user...
-    /// </summary>
-    /// <param name="userId">
-    /// The user Id.
-    /// </param>
-    /// <param name="topicId">
-    /// The topic Id.
-    /// </param>
-    private async Task UpdateWatchTopicAsync(int userId, int topicId)
-    {
-        var topicWatchedId = await this.GetRepository<WatchTopic>().CheckAsync(userId, topicId);
-
-        if (topicWatchedId.HasValue && !this.Input.TopicWatch)
-        {
-            // unsubscribe...
-            await this.GetRepository<WatchTopic>().DeleteByIdAsync(topicWatchedId.Value);
-        }
-        else if (!topicWatchedId.HasValue && this.Input.TopicWatch)
-        {
-            // subscribe to this topic...
-            await this.GetRepository<WatchTopic>().AddAsync(userId, topicId);
-        }
-    }
 }

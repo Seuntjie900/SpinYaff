@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -23,6 +23,8 @@
  */
 
 namespace YAF.Tests.Helpers;
+
+using System.Threading.Tasks;
 
 using Autofac;
 
@@ -101,12 +103,12 @@ public class MentionHelperTests
 
     [Test]
     [Description("Mentioned and quoted users who can read the forum are notified, unknown names, the author and users without access are skipped")]
-    public void NotifyMentionedAndQuotedUsers_Test()
+    public async Task NotifyMentionedAndQuotedUsers_Test()
     {
         var text = "@[userlink]Bob[/userlink] @[userlink]Nobody[/userlink] @[userlink]Carol[/userlink] @[userlink]Alice[/userlink] "
                    + "[quote=Bob;1]a quote[/quote] [quote=Nobody;2]an old quote[/quote]";
 
-        MentionHelper.NotifyMentionedAndQuotedUsers(text, this.forum, this.topic, this.message, this.alice);
+        await MentionHelper.NotifyMentionedAndQuotedUsersAsync(text, this.forum, this.topic, this.message, this.alice);
 
         var activities = this.board.Current.GetRepository<Activity>().Get(a => a.MessageID == this.message);
 

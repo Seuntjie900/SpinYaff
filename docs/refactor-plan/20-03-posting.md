@@ -101,3 +101,45 @@ create the discussion topic in forum F as the submitting user, already approved,
 Guest post with an empty/too long/member name, flood delay, duplicate subject, moderated forum
 (admin bypass), spam flagged (each `SpamMessageHandling` mode), watch on/off,
 `SkipAccessCheck` path, notification calls recorded by the fake mail service.
+
+## Implementation notes
+
+### Part 1 (steps 1–6): create / reply / quick reply / edit — done
+
+- `IPostingService` (`YAFNET.Types/Interfaces/Services/Posting/`), `PostingService`
+  (`YAFNET.Core/Services/Posting/`), commands, `PostOutcome`, `PostValidation`, `PostingOptions`
+  and `PostingErrors` in `YAFNET.Types/Objects/Commands/Posting/PostingCommands.cs`.
+- **Validation returns the guest name** (`PostValidation(Result, GuestName)`) instead of mutating the
+  input: the page calls `Validate*` first, copies `GuestName` back into `Input.From` (the default
+  name only after the body checks passed, cut to 100 characters on `GUEST_NAME_TOOLONG`, exactly as
+  before), then calls `CreateTopicAsync` / `ReplyAsync` / `EditAsync`, which validate again
+  (rule 3; costs a second duplicate-subject / member-name query).
+- **Localization pages**: the errors keep the page the text came from — `POSTTOPIC` for new topics,
+  `POSTMESSAGE` for replies/edits. Missing tags fall back to the first page that has the tag
+  (`Localizer.GetText`), e.g. `POSTTOPIC.WAIT` shows `DELETEMESSAGE.WAIT` and `ISEMPTY`
+  `CHARACTER_CHECKER.ISEMPTY`; using the same page keeps that.
+- **Spam handling** is one private method with the per-page log texts copied verbatim (including the
+  stray `S` prefix of the PostTopic "rejected" entry and the CRLF line breaks of the raw strings). The
+  `SpamMessageDetected` entries have a fixed source, so the logger category (now `PostingService`)
+  does not show. The spam check gets `actor.User.Email` instead of the `AspNetUsers` e-mail (the
+  same value; the membership user is only loaded for "delete and ban"). "Delete and ban" returns a
+  failure with tag `PostingErrors.SpamUserDeleted`, which the callers show as nothing (as before).
+- **Quick reply** (`PostsModalController.Reply`) is its own method `QuickReplyAsync`, not
+  `ReplyAsync`: it differs in many details (spam name "Guest", stripped text for the spam check and
+  the activity stream, no persistent flag, `POSTS.EMPTY_MESSAGE`, the watch is updated before saving,
+  flag log text without the period). Moving it as is keeps the behaviour. The flood check uses
+  `GetUserLastPosted` for members too (the page used the page-load `LastPosted`, the same query).
+- The posting IP is `actor.IpAddress`, **empty for actors outside a request** (`Message.IP` is NOT NULL).
+- `PostingOptions.ForceApproved` applies to new topics and replies only, edits ignore it.
+- `MentionHelper.NotifyMentionedAndQuotedUsers` became `NotifyMentionedAndQuotedUsersAsync` and reads
+  the read right from `IForumAccessService` (20-02's deferred caller).
+- `EditMessage` keeps its `CanEditPostCheck` (page values) as the early redirect; the service has the
+  same rule (`CanEditAsync`). The page-side duplicates `IsPostReplyVerified`, `IsPostReplyDelay`,
+  `CheckForumModerateStatus`, `UpdateWatchTopicAsync` are gone from all three pages.
+- The three pages stay on the allow-list: their `OnGet` still reads `WatchTopic` / `TopicTag` /
+  quoted messages for the form (query side; moves with 20-05/20-07).
+- Tests: `Tests/YAFNET.Tests/Services/Posting/PostingServiceTests.cs` (validation branches, guest
+  names, access, locks, flood, moderated forum variants, every spam mode, watch, tags, quick reply, edit).
+- `TestBoardContext` (with a database) now also registers `PostingService`. The quick-reply test in
+  `ControllerActionTests` seeds a real recent post for the flood delay instead of setting the page-load
+  `LastPosted` (the service reads the same value from the database).

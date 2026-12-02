@@ -121,6 +121,8 @@ public sealed class TestBoardContext : IDisposable
             // the business services every page relies on (they read the database)
             builder.RegisterType<Core.Services.Access.ForumAccessService>().As<IForumAccessService>()
                 .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Posting.PostingService>().As<IPostingService>()
+                .InstancePerLifetimeScope();
         }
 
         builder.RegisterType<Core.Services.Actors.CurrentForumUser>().As<ICurrentForumUser>()

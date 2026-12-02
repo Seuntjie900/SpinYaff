@@ -159,7 +159,7 @@ public class UnapprovedPostsModel : ModerateForumPage
 
         if (author is not null && !author.UserFlags.IsGuest && author.Activity)
         {
-            MentionHelper.NotifyMentionedAndQuotedUsers(
+            await MentionHelper.NotifyMentionedAndQuotedUsersAsync(
                 message.MessageText,
                 this.PageBoardContext.PageForumID,
                 message.TopicID,
