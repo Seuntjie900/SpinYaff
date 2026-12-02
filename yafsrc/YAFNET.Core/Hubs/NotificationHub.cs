@@ -31,6 +31,7 @@ using System.Security.Claims;
 using System.Threading.Tasks;
 
 using YAF.Core.Model;
+using YAF.Core.Services.Actors;
 using YAF.Types.Models;
 
 /// <summary>
@@ -94,8 +95,9 @@ public class NotificationHub : Hub<INotificationClient>, IHaveServiceLocator
             return;
         }
 
-        var forums = (await this.GetRepository<VAccess>().GetAsync(v => v.UserID == userId.Value && v.ReadAccess > 0))
-            .Select(v => v.ForumID).Distinct();
+        var forums = await this.Get<IForumAccessService>().GetForumIdsWithRightAsync(
+                         new ForumActor { UserId = userId.Value, BoardId = BoardContext.Current.PageBoardID },
+                         ForumRight.Read);
 
         foreach (var forumId in forums)
         {

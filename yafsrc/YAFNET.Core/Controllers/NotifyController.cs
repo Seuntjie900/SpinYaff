@@ -59,7 +59,7 @@ public class NotifyController : ForumBaseController
     [ValidateAntiForgeryToken]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(GridDataSet))]
     [HttpPost("GetNotifications")]
-    public Task<ActionResult<GridDataSet>> GetNotifications([FromBody] PagedResults pagedResults)
+    public async Task<ActionResult<GridDataSet>> GetNotifications([FromBody] PagedResults pagedResults)
     {
         var userId = this.PageBoardContext.PageUserID;
         // the values come from the client
@@ -67,7 +67,7 @@ public class NotifyController : ForumBaseController
         var pageNumber = System.Math.Max(pagedResults.PageNumber, 0);
 
         // the notifications of another user and of the unlocked achievements
-        var activities = this.GetRepository<Activity>().GetPaged(
+        var activities = await this.GetRepository<Activity>().GetPagedAsync(
             a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536) && a.Notification,
             pageNumber,
             pageSize);
@@ -80,8 +80,9 @@ public class NotifyController : ForumBaseController
         var attachmentItems = new List<AttachmentItem>();
 
         // the topic name is shown: only topics the user can (still) read
-        var readableForums = this.GetRepository<VAccess>().Get(v => v.UserID == userId && v.ReadAccess > 0)
-            .Select(v => v.ForumID).ToHashSet();
+        var readableForums = (await this.Get<IForumAccessService>().GetForumIdsWithRightAsync(
+                                  this.Get<ICurrentForumUser>(),
+                                  ForumRight.Read)).ToHashSet();
 
         activities.ForEach(
             activity =>
@@ -212,21 +213,22 @@ public class NotifyController : ForumBaseController
                     attachmentItems.Add(attachment);
                 });
 
-        return Task.FromResult<ActionResult<GridDataSet>>(
-            this.Ok(
+        // the total only when the page has items
+        var totalRecords = activities.HasItems()
+                               ? (await this.GetRepository<Activity>().CountAsync(
+                                      a => a.UserID == userId
+                                           && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536)
+                                           && a.Notification)).ToType<int>()
+                               : 0;
+
+        return this.Ok(
                 new GridDataSet
                     {
                         PageNumber = pageNumber,
-                        TotalRecords =
-                            activities.HasItems()
-                                ? this.GetRepository<Activity>().Count(
-                                    a => a.UserID == userId
-                                         && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536)
-                                         && a.Notification).ToType<int>()
-                                : 0,
+                        TotalRecords = totalRecords,
                         PageSize = pageSize,
                         AttachmentList = attachmentItems
-                    }));
+                    });
     }
 
     /// <summary>

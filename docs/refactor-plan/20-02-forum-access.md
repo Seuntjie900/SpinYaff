@@ -66,3 +66,33 @@ current `BoardContext` values for the same page.
 ## Done when
 
 The service is used by the four callers above, tests pass, and no behaviour changes.
+
+## Implementation notes (done)
+
+- API as planned plus `GetUserIdsWithRightAsync(forumId, right)` (ids only, used by the watch mails) and
+  `CanReadMessageAsync(actor, message, forumId)` for a message that is already loaded.
+  `ForumRight` is in `YAFNET.Types/Constants`, `ForumRights` (with `Has(right)` and `None(forumId)`)
+  in `YAFNET.Types/Objects`, the interface in `YAFNET.Types/Interfaces/Services/Access/`, the
+  implementation in `YAFNET.Core/Services/Access/ForumAccessService.cs`.
+- **Data source differs from step 1**: every lookup reads the live `VAccess` view (cached per scope
+  by user), not `ActiveAccess`. All migrated callers read `VAccess` today, so this keeps them
+  identical; `ActiveAccess` is only a cache of the same rows (cleared on every access change).
+  The page-load values (which come from `ActiveAccess`) are used for the current user on the
+  current page's forum: `ICurrentForumUser` got `PageForumId` and `PageForumRights`.
+- `Upload` / `Download` are board-wide group flags (as in the page load); the list methods
+  throw `ArgumentOutOfRangeException` for them.
+- `GetUsersWithRightAsync(forumId, Moderate)` returns the cached moderator list
+  (`DataBroker.GetModeratorsAsync`, approved and not disabled users) in the same order, so the
+  moderator mails are unchanged. Other rights: every user the view lists.
+- The view only lists users that are in at least one group (it joins the user's groups), also for
+  per-user `UserForum` masks — tests must put a user in a group.
+- Migrated: `NotifyController.GetNotifications` (now async; `GetPagedAsync`/`CountAsync` because
+  Sonar S6966 fires in async methods), `NotificationHub.SubscribeAsync`, `SendNotification`
+  (both moderator mails and the watch-mail reader filter), `MessageReportService`.
+- **Not migrated**: `MentionHelper` (static and synchronous, called from the posting pages;
+  it moves into the posting service in 20-03 and uses `HasRightAsync` there) and
+  `AspNetUsersHelper.GetBoardUserAsync` (a join for query composition, stays until 50-x).
+  `Search.cs` keeps its `VAccess` list (filters Lucene hits, moves with 50-11).
+- `MessageAccessHelper` stays (pages still call it with page values); the service calls it.
+- Tests: `Tests/YAFNET.Tests/Services/Access/ForumAccessServiceTests.cs`. `TestBoardContext`
+  (with `useDatabase: true`) now registers `ForumAccessService`, and always `CurrentForumUser`.

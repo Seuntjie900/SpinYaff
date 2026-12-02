@@ -27,6 +27,7 @@ namespace YAF.Core.Services.Actors;
 using YAF.Types.Attributes;
 
 using YAF.Types.Models;
+using YAF.Types.Objects;
 
 /// <summary>
 /// The user of the current request: a thin adapter over <see cref="BoardContext.Current"/>,
@@ -75,4 +76,33 @@ public class CurrentForumUser : ICurrentForumUser
 
     /// <inheritdoc />
     public string DisplayName => BoardContext.Current.PageUser.DisplayOrUserName();
+
+    /// <inheritdoc />
+    public int PageForumId => BoardContext.Current.PageForumID;
+
+    /// <inheritdoc />
+    public ForumRights PageForumRights
+    {
+        get
+        {
+            var context = BoardContext.Current;
+
+            return context.PageForumID > 0
+                       ? new ForumRights(
+                           context.PageForumID,
+                           context.ForumReadAccess,
+                           context.ForumPostAccess,
+                           context.ForumReplyAccess,
+                           context.ForumPriorityAccess,
+                           context.ForumPollAccess,
+                           context.ForumVoteAccess,
+                           context.ForumModeratorAccess,
+                           context.ForumEditAccess,
+                           context.ForumDeleteAccess,
+                           context.UploadAccess,
+                           context.DownloadAccess,
+                           context.IsForumModerator)
+                       : null;
+        }
+    }
 }

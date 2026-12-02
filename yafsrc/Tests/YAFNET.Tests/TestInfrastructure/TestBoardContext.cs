@@ -117,7 +117,14 @@ public sealed class TestBoardContext : IDisposable
 
             builder.RegisterInstance(this.Database.DbAccess).As<IDbAccess>();
             builder.RegisterGeneric(typeof(BasicRepository<>)).As(typeof(IRepository<>)).InstancePerDependency();
+
+            // the business services every page relies on (they read the database)
+            builder.RegisterType<Core.Services.Access.ForumAccessService>().As<IForumAccessService>()
+                .InstancePerLifetimeScope();
         }
+
+        builder.RegisterType<Core.Services.Actors.CurrentForumUser>().As<ICurrentForumUser>()
+            .InstancePerLifetimeScope();
 
         configure?.Invoke(builder);
 

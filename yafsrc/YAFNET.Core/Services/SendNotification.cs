@@ -75,19 +75,16 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     public async Task ToModeratorsThatMessageNeedsApprovalAsync(int forumId, int newMessageId, bool isSpamMessage)
     {
         // the moderators by id (the names are only unique per board)
-        var moderatorIds = (await this.Get<DataBroker>().GetModeratorsAsync()).Where(f => f.ForumID.Equals(forumId))
-            .Select(moderator => moderator.ModeratorID).Distinct().ToList();
+        var moderators = await this.Get<IForumAccessService>().GetUsersWithRightAsync(forumId, ForumRight.Moderate);
 
         var forumLink = this.Get<ILinkBuilder>().ForumUrl;
 
         var adminLink = this.Get<ILinkBuilder>().GetAbsoluteLink(ForumPages.Moderate_UnapprovedPosts, new {f = forumId});
 
         // send each message...
-        foreach (var moderatorId in moderatorIds)
+        foreach (var user in moderators)
         {
-            var user = await this.GetRepository<User>().GetByIdAsync(moderatorId);
-
-            if (user == null || user.Email.IsNotSet())
+            if (user.Email.IsNotSet())
             {
                 continue;
             }
@@ -148,15 +145,12 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         try
         {
             // the moderators by id (the names are only unique per board)
-            var moderatorIds = (await this.Get<DataBroker>().GetModeratorsAsync())
-                .Where(f => f.ForumID.Equals(pageForumId)).Select(moderator => moderator.ModeratorID).Distinct().ToList();
+            var moderators = await this.Get<IForumAccessService>().GetUsersWithRightAsync(pageForumId, ForumRight.Moderate);
 
             // send each message...
-            foreach (var moderatorId in moderatorIds)
+            foreach (var user in moderators)
             {
-                var user = await this.GetRepository<User>().GetByIdAsync(moderatorId);
-
-                if (user == null || user.Email.IsNotSet())
+                if (user.Email.IsNotSet())
                 {
                     continue;
                 }
@@ -248,8 +242,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         // the mail contains the post, only watchers who (still) can read the forum get it
         var forumId = message.Topic.ForumID;
 
-        var readers = (await this.GetRepository<VAccess>().GetAsync(v => v.ForumID == forumId && v.ReadAccess > 0))
-            .Select(v => v.UserID).ToHashSet();
+        var readers = await this.Get<IForumAccessService>().GetUserIdsWithRightAsync(forumId, ForumRight.Read);
 
         watchUsers.RemoveAll(u => !readers.Contains(u.ID));
 

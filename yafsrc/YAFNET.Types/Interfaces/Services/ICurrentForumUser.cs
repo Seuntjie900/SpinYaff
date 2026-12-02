@@ -28,4 +28,16 @@ namespace YAF.Types.Interfaces.Services;
 /// The user of the current request as <see cref="IForumActor"/>.
 /// Page-scoped data (forum, topic of the page) is added here only where a service needs it.
 /// </summary>
-public interface ICurrentForumUser : IForumActor;
+public interface ICurrentForumUser : IForumActor
+{
+    /// <summary>
+    /// Gets the id of the forum of the current page (0 when the page has no forum).
+    /// </summary>
+    int PageForumId { get; }
+
+    /// <summary>
+    /// Gets the rights of the user in the forum of the current page, as the page load read them
+    /// (<c>null</c> when the page has no forum).
+    /// </summary>
+    Objects.ForumRights PageForumRights { get; }
+}

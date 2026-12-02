@@ -76,14 +76,7 @@ public class MessageReportService : IMessageReportService, IHaveServiceLocator
         }
 
         // the forum must be readable, deleted and not approved posts (of others) only for moderators
-        // (the same rights the page load reads from ActiveAccess, part 20-02 moves this into IForumAccessService)
-        var access = await this.GetRepository<VAccess>()
-                         .GetAsync(v => v.UserID == actor.UserId && v.ForumID == topic.ForumID);
-
-        var readAccess = access.Exists(v => v.ReadAccess > 0);
-        var moderatorAccess = access.Exists(v => v.ModeratorAccess > 0);
-
-        if (!readAccess || !MessageAccessHelper.CanViewMessage(message, actor.UserId, moderatorAccess))
+        if (!await this.Get<IForumAccessService>().CanReadMessageAsync(actor, message, topic.ForumID))
         {
             return ServiceResult.NotFound();
         }
