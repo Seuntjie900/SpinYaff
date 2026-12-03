@@ -25,7 +25,8 @@
 namespace YAF.Core.BasePages;
 
 /// <summary>
-/// The moderate forum page.
+/// The moderate forum page: only moderators (of the forum of the page, or of any forum) and admins can open it, the
+/// page security checks that (<c>ModeratorRule</c>).
 /// </summary>
 public class ModerateForumPage : ForumPage
 {
@@ -41,24 +42,5 @@ public class ModerateForumPage : ForumPage
     public ModerateForumPage(string transPage, ForumPages page)
         : base(transPage, page)
     {
-    }
-
-    /// <summary>
-    /// The on page handler executing.
-    /// </summary>
-    /// <param name="context">
-    /// The context.
-    /// </param>
-    public override void OnPageHandlerExecuting(PageHandlerExecutingContext context)
-    {
-        // Only moderators (of the forum, on the overview of any forum) or admins are allowed here
-        var isModerator = this.PageBoardContext.PageForumID > 0
-                              ? this.PageBoardContext.ForumModeratorAccess
-                              : this.PageBoardContext.IsModeratorInAnyForum;
-
-        if (!(isModerator || this.PageBoardContext.IsAdmin))
-        {
-            context.Result = this.Get<ILinkBuilder>().AccessDenied();
-        }
     }
 }

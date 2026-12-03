@@ -117,7 +117,7 @@ public class PageRegistryTests
     }
 
     [Test]
-    [Description("A custom page gets its descriptor, translation page and security flags from the registry")]
+    [Description("A custom page gets its descriptor and translation page from the registry")]
     public void Custom_Page_Model_Test()
     {
         using var board = new TestBoardContext(b => b.RegisterType<LocalizationProvider>().AsSelf().SingleInstance());
@@ -129,17 +129,15 @@ public class PageRegistryTests
         page.PageName.Should().Be(ForumPages.Custom);
         page.PageKey.Should().Be(new PageKey(TestCustomPage.Key));
         page.Descriptor.TranslationPage.Should().Be("TEST_CUSTOM");
-        page.IsRegisteredPage.Should().BeTrue();
-        page.IsAdminPage.Should().BeFalse();
-        page.IsAccountPage.Should().BeFalse();
-        page.IsProtected.Should().BeTrue();
+        page.Descriptor.Security.Audience.Should().Be(PageAudience.Registered);
+        page.Descriptor.IsAdminPage.Should().BeFalse();
         board.Current.CurrentForumPage.Should().BeSameAs(page);
         board.Resolve<LocalizationProvider>().TranslationPage.Should().Be("TEST_CUSTOM");
 
         var admin = new TestCustomAdminPage();
 
-        admin.IsAdminPage.Should().BeTrue();
-        admin.IsRegisteredPage.Should().BeTrue();
+        admin.Descriptor.IsAdminPage.Should().BeTrue();
+        admin.Descriptor.Security.Audience.Should().Be(PageAudience.Admin);
     }
 
     /// <summary>

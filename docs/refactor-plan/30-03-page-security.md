@@ -82,3 +82,49 @@ registered by extensions, for example "content section closed for maintenance".
     Audience = PageAudience.Registered, RequiredRoles = new[] { "Contributors" })]
 public class SubmitModel : CustomForumPage { … }
 ```
+
+## Implementation notes
+
+1. **Where**: `IPageSecurityRule`, `IPageSecurityPipeline`, `PageSecurityPipeline`, `PageSecurityContext` and
+   `ForumSecurityAttribute` are in `YAFNET.Core/Security` (namespace `YAF.Core.Security`), the rules in
+   `YAFNET.Core/Security/PageRules`. Deviation: not in `YAFNET.Types`, because the context carries the
+   `BoardContext`/`BoardSettings` (in `YAFNET.Core`/`YAFNET.Configuration`); a custom page assembly references Core
+   anyway for `CustomForumPage`. `PageSecurity` itself (the data) is in Types since 30-01.
+2. **Context**: `{ Page, Board (BoardContext), Http, Settings, Security, SkipPageChecks }`. The account page rule sets
+   `SkipPageChecks`; the pipeline then stops, and `ForumPage` runs the handler without the page's own
+   `OnPageHandlerExecuting` and without the post-load event, exactly as before.
+3. **Rules and order** (one class each, registered by `GeneralModule` from Core and the extension assemblies,
+   `InstancePerLifetimeScope`): 100 `HostManagedAccountsRule`, **110 `RegistrationDisabledRule`** (before the account
+   page rule: the 20-06 fix closes the POST of the register page too), 150 `AccountPageRule`, 200 `RequireLoginRule`,
+   300 `SuspensionRule`, 400 `RegisteredRule` (only `Audience = Registered`, like `IsRegisteredPage` before: a guest
+   on an admin or moderator page still gets access denied, not the login), 500 `AdminRule`, 510 `HostAdminRule`,
+   520 `ModeratorRule` (the check of `ModerateForumPage`, which no longer overrides `OnPageHandlerExecuting`), 700
+   `ViewPermissionSettingRule` (reads the `int` board setting by name), 800 `RoleRule` (the user's groups by name,
+   ignoring case; 30-04 moves it to `ForumRoleRequirement`), 850 `ForumRightRule` (`IForumAccessService.HasRightAsync`
+   on `PageForumID`; no forum = denied), 900 `PolicyRule` (`IAuthorizationService.AuthorizeAsync(HttpContext.User,
+   policy)`). Role/right/policy deny a guest with the login, others with access denied.
+   - The admin page access name is the enum name for the forum pages (`Admin_Users`, as stored today) and the key
+     for custom pages (`Content/Review`): `AdminRule.GetAccessName`. An `Audience = Admin` page that is not
+     `AdminPageAccessGrantable` is open to every admin (that is the admin index).
+4. **Parity**: `Security/PageSecurityParityTests` keeps the old checks of `ForumPage`/`ModerateForumPage` as
+   `LegacySecurityCheck` (in the test, so it stays as a regression check) and compares them with the pipeline for
+   every built-in page × {guest, member, suspended member, moderator, admin without / with page access, host admin} ×
+   {RequireLogin, HostManagesAccounts, DisableRegistrations on/off} (6,776 cases) with the real `Permissions`. It
+   passed without differences; breaking the moderator rule on purpose makes it fail. A second test checks the order.
+   The expired-suspension side effects stay covered by `ForumPageFilterTests.Suspended_User_Test`.
+5. **Flags removed, not `[Obsolete]`**: Sonar S1133 (warnings are errors) forbids `[Obsolete]`, and nothing reads the
+   flags any more, so `IsAccountPage`, `IsAdminPage`, `IsHostAdminOnly`, `IsProtected`, `IsRegisteredPage` are gone
+   from `ForumPage` and `ILocatablePage` (the public API is not published yet, 20-13 step 4). The base classes no
+   longer set them, and the `IsProtected => false` overrides of the account pages, `Cookies` and `Privacy` are removed
+   (both page trees). The layout, admin menu, page title and editor use `Descriptor.IsAdminPage`
+   (`Kind` Admin or HostAdmin: the admin section, the same pages as before).
+6. **Attribute defaults**: `ForumPageDescriptorAttribute.Audience` follows `Kind` when not set (Admin → Admin,
+   HostAdmin → HostAdmin, Moderate → Moderator, Profile → Registered), and `IsAccountPage` defaults to
+   `Kind == Account`, so `Kind = PageKind.Admin` alone is not open to everyone.
+7. **Controllers**: `[ForumSecurity(Audience = ..., RequiredRoles = ..., Policy = ...)]` (an `IAsyncActionFilter`
+   attribute) runs the pipeline with a descriptor `Api/<controller>/<action>`; a denied request gets 401 (guest) or
+   403 instead of the page redirects. Opt-in: no existing controller uses it.
+8. **Tests**: `ForumPageFilterTests` now use the real descriptors (the test page flags are gone; `Info` with
+   `isProtected: false` became `Privacy`); `PageSecurityRuleTests` cover roles, forum right, policy, custom page
+   audiences and grants by key, an extension rule (order 50, also before account pages), the attribute defaults and
+   the controller attribute.

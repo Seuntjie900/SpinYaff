@@ -41,6 +41,5 @@ public class ForumPageRegistered : ForumPage
     public ForumPageRegistered(string transPage, ForumPages page)
         : base(transPage, page)
     {
-        this.IsRegisteredPage = true;
     }
 }

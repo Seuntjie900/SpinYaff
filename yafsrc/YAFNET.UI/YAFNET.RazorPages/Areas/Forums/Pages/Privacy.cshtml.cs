@@ -16,11 +16,6 @@ public class PrivacyModel : ForumPage
     }
 
     /// <summary>
-    ///   Gets a value indicating whether IsProtected.
-    /// </summary>
-    public override bool IsProtected => false;
-
-    /// <summary>
     /// Create the Page links.
     /// </summary>
     public override void CreatePageLinks()

@@ -41,7 +41,5 @@ public class AccountPage : ForumPage
     public AccountPage(string transPage, ForumPages page)
         : base(transPage, page)
     {
-        this.IsAccountPage = true;
-        this.IsProtected = false;
     }
 }

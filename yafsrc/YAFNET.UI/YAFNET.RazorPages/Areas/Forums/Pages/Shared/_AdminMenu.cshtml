@@ -8,7 +8,7 @@
 {
 	var currentPageName = Enum.GetName(Current.CurrentForumPage.PageName);
 
-	var isAdminPage = Current.CurrentForumPage.IsAdminPage
+	var isAdminPage = Current.CurrentForumPage.Descriptor.IsAdminPage
                       && !Current.CurrentForumPage.PageName.IsHostAdminPage();
 
     if (currentPageName != null && currentPageName.StartsWith("Host_"))

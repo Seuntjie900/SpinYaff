@@ -53,14 +53,48 @@ public sealed class ForumPageDescriptorAttribute(string key) : Attribute
     public PageKind Kind { get; set; } = PageKind.Custom;
 
     /// <summary>
-    /// Gets or sets who can open the page.
+    /// Gets or sets who can open the page. Not set, it follows the <see cref="Kind"/>: admins for an admin page, the host
+    /// admin for a host admin page, moderators for a moderator page, registered users for a profile page, else everyone.
     /// </summary>
-    public PageAudience Audience { get; set; }
+    public PageAudience Audience
+    {
+        get =>
+            this.audience ?? this.Kind switch
+            {
+                PageKind.Admin => PageAudience.Admin,
+                PageKind.HostAdmin => PageAudience.HostAdmin,
+                PageKind.Moderate => PageAudience.Moderator,
+                PageKind.Profile => PageAudience.Registered,
+                _ => PageAudience.Everyone
+            };
+
+        set => this.audience = value;
+    }
+
+    /// <summary>
+    /// The audience, when it is set.
+    /// </summary>
+    private PageAudience? audience;
 
     /// <summary>
     /// Gets or sets a value indicating whether the page needs a login when the board requires one.
     /// </summary>
     public bool IsProtected { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the page is an account page (login, register...) that skips the security
+    /// checks. Not set, it is true for <see cref="PageKind.Account"/>.
+    /// </summary>
+    public bool IsAccountPage
+    {
+        get => this.isAccountPage ?? this.Kind == PageKind.Account;
+        set => this.isAccountPage = value;
+    }
+
+    /// <summary>
+    /// The account page flag, when it is set.
+    /// </summary>
+    private bool? isAccountPage;
 
     /// <summary>
     /// Gets or sets a value indicating whether the access to the (admin) page can be granted to an admin.
@@ -124,6 +158,7 @@ public sealed class ForumPageDescriptorAttribute(string key) : Attribute
                                       {
                                           Audience = this.Audience,
                                           IsProtected = this.IsProtected,
+                                          IsAccountPage = this.IsAccountPage,
                                           AdminPageAccessGrantable = this.AdminPageAccessGrantable,
                                           RequiredRoles = this.RequiredRoles,
                                           Policy = this.Policy,

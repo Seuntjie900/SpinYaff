@@ -79,6 +79,12 @@ public sealed class PageDescriptor
     public string ModuleName { get; init; }
 
     /// <summary>
+    /// Gets a value indicating whether the page is in the admin section (<see cref="PageKind.Admin"/> or
+    /// <see cref="PageKind.HostAdmin"/>): it gets the admin layout.
+    /// </summary>
+    public bool IsAdminPage => this.Kind is PageKind.Admin or PageKind.HostAdmin;
+
+    /// <summary>
     /// Gets a value indicating whether the page is a page of the forum.
     /// </summary>
     public bool IsBuiltIn => this.BuiltIn != ForumPages.Custom;

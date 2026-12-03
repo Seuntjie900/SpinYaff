@@ -15,7 +15,7 @@
 @inject BoardContext Current
 
 @{
-    var forumCss = Current.CurrentForumPage.IsAdminPage ? "forum-admin.min" : "forum.min";
+    var forumCss = Current.CurrentForumPage.Descriptor.IsAdminPage ? "forum-admin.min" : "forum.min";
     var pageName = Current.CurrentForumPage.PageName.ToString();
 }
 

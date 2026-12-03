@@ -37,8 +37,7 @@ using YAF.Types.Pages;
 /// <summary>
 /// The descriptors of the forum pages say what the page classes say: for every page model in
 /// <c>YetAnotherForum.NET/Pages</c> its base class (<c>ForumPage</c>, <c>ForumPageRegistered</c>, <c>ProfilePage</c>,
-/// <c>AccountPage</c>, <c>ModerateForumPage</c>, <c>AdminPage</c>), its translation page and an overridden
-/// <c>IsProtected</c> are read from the source.
+/// <c>AccountPage</c>, <c>ModerateForumPage</c>, <c>AdminPage</c>) and its translation page are read from the source.
 /// </summary>
 [TestFixture]
 public class BuiltInPageDescriptorTests
@@ -102,7 +101,7 @@ public class BuiltInPageDescriptorTests
     }
 
     [Test]
-    [Description("The descriptor of each page matches the base class, translation page and IsProtected of its page class")]
+    [Description("The descriptor of each page matches the base class and translation page of its page class")]
     public void Descriptor_Matches_Page_Class_Test()
     {
         var errors = new List<string>();
@@ -127,7 +126,8 @@ public class BuiltInPageDescriptorTests
             };
 
             var isAccountPage = page.BaseClass == "AccountPage";
-            var isProtected = !isAccountPage && !page.Unprotected;
+            // the cookies and privacy pages overrode IsProtected before the security came from the descriptors (30-03)
+            var isProtected = !isAccountPage && page.Page is not (ForumPages.Cookies or ForumPages.Privacy);
             var grantable = page.BaseClass == "AdminPage" && !hostAdmin && page.Page != ForumPages.Admin_Admin;
 
             Check(descriptor.Kind, kind, nameof(descriptor.Kind));
@@ -199,20 +199,16 @@ public class BuiltInPageDescriptorTests
             var translationPage = arguments.Value.Select(a => a.Expression).OfType<LiteralExpressionSyntax>()
                 .Select(l => l.Token.ValueText).FirstOrDefault();
 
-            var unprotected = type.Members.OfType<PropertyDeclarationSyntax>().Any(
-                p => p.Identifier.Text == "IsProtected" && p.ExpressionBody?.Expression.ToString() == "false");
-
             yield return new PageClass(
                 Path.GetFileName(file),
                 Enum.Parse<ForumPages>(page),
                 baseClass,
-                translationPage,
-                unprotected);
+                translationPage);
         }
     }
 
     /// <summary>
     /// A page class.
     /// </summary>
-    private sealed record PageClass(string File, ForumPages Page, string BaseClass, string TranslationPage, bool Unprotected);
+    private sealed record PageClass(string File, ForumPages Page, string BaseClass, string TranslationPage);
 }

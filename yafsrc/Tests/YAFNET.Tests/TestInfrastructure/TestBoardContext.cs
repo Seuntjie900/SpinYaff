@@ -41,6 +41,7 @@ using YAF.Core.Data;
 using YAF.Core.Extensions;
 using YAF.Core.Model;
 using YAF.Core.Services;
+using YAF.Core.Security;
 using YAF.Types;
 using YAF.Types.Flags;
 using YAF.Types.Interfaces;
@@ -111,6 +112,9 @@ public sealed class TestBoardContext : IDisposable
         builder.RegisterInstance(this.Search).As<ISearch>();
         builder.RegisterInstance(this.LinkBuilder).As<ILinkBuilder>();
         builder.RegisterInstance(TestPageRegistry.Instance).As<IPageRegistry>();
+        builder.RegisterAssemblyTypes(typeof(PageSecurityPipeline).Assembly).AssignableTo<IPageSecurityRule>()
+            .Where(t => !t.IsAbstract).As<IPageSecurityRule>().InstancePerLifetimeScope();
+        builder.RegisterType<PageSecurityPipeline>().As<IPageSecurityPipeline>().InstancePerLifetimeScope();
         builder.RegisterInstance(this.Notifications).As<ISendNotification>();
 
         if (useDatabase)

@@ -30,6 +30,7 @@ using System.Reflection;
 using YAF.Core.Data;
 using YAF.Core.Events;
 using YAF.Core.Pages;
+using YAF.Core.Security;
 using YAF.Core.Services.Cache;
 using YAF.Types.Interfaces.Events;
 
@@ -158,5 +159,10 @@ public class GeneralModule : BaseModule
         builder.RegisterType<BuiltInPageDescriptorProvider>().As<IPageDescriptorProvider>().SingleInstance();
         builder.Register(_ => new AttributePageDescriptorProvider(assemblies)).As<IPageDescriptorProvider>().SingleInstance();
         builder.RegisterType<PageRegistry>().AsSelf().As<IPageRegistry>().SingleInstance();
+
+        // the page security: the rules of the forum and of the extensions, run by the pipeline in their order
+        builder.RegisterAssemblyTypes(assemblies).AssignableTo<IPageSecurityRule>().Where(t => !t.IsAbstract)
+            .As<IPageSecurityRule>().InstancePerLifetimeScope();
+        builder.RegisterType<PageSecurityPipeline>().As<IPageSecurityPipeline>().InstancePerLifetimeScope();
     }
 }
