@@ -3779,6 +3779,14 @@
                     "#text": "Copy English text"
                 },
                 {
+                    "@tag": "EXTENSION_FALLBACK",
+                    "#text": "in English, the extension has no texts in this language"
+                },
+                {
+                    "@tag": "EXTENSION_PAGES",
+                    "#text": "Pages of extensions (read only)"
+                },
+                {
                     "@tag": "HEADER",
                     "#text": "Language Translation - <em>Current Resource Page : "
                 },

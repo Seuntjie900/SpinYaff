@@ -67,6 +67,12 @@ public class EditLanguageModel : AdminPage
     public string FileName { get; set; }
 
     /// <summary>
+    /// Gets or sets the pages of the extensions (language sources), read only: the source, whether its texts are the
+    /// English fallback, its pages.
+    /// </summary>
+    public List<(string Source, bool Fallback, List<string> Pages)> ExtensionPages { get; set; } = [];
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="EditLanguageModel"/> class.
     /// </summary>
     public EditLanguageModel()
@@ -358,6 +364,13 @@ public class EditLanguageModel : AdminPage
         this.PopulateTranslations(Path.Combine(langPath, "english.json"), Path.Combine(langPath, x));
 
         this.FileName = x;
+
+        // the pages of the extensions are not in the language files of the forum, they are shown read only
+        this.ExtensionPages = YAF.Core.Services.Localization.LanguageResourceMerger.GetSourcePages(
+            this.translations.Select(t => t.PageName).Distinct(),
+            x,
+            [.. this.Get<IEnumerable<YAF.Types.Interfaces.Services.ILanguageResourceSource>>()])
+            .Where(s => s.Pages.Count > 0).ToList();
 
         this.Locals = this.translations.FindAll(check => check.PageName.Equals(this.Input.Pages));
 

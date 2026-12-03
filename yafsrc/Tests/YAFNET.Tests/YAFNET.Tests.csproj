@@ -21,6 +21,8 @@
     <None Include="..\..\YetAnotherForum.NET\wwwroot\languages\*.json" LinkBase="languages" CopyToOutputDirectory="PreserveNewest" />
     <!-- the JSON resources of the forum, the tests read them into their types -->
     <None Include="..\..\YetAnotherForum.NET\wwwroot\resources\*.json" LinkBase="resources" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the language files of a test extension, embedded -->
+    <EmbeddedResource Include="TestInfrastructure\languages\*.json" LogicalName="YafTests.languages.%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <!-- the chat project references the released YAF.NET packages, its rules file is compiled here -->

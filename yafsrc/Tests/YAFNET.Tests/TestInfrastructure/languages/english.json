@@ -1,0 +1,9 @@
+{
+  "Resources": {
+    "@language": "English",
+    "@code": "en",
+    "page": [
+      { "@name": "EMBEDDED_PAGE", "Resource": [ { "@tag": "TITLE", "#text": "Embedded" } ] }
+    ]
+  }
+}
