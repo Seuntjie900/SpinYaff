@@ -99,7 +99,7 @@ public class Attachments : ForumBaseController
             }
 
             // AttachmentID
-            var attachment = await this.GetRepository<Attachment>().GetByIdAsync(attachmentId);
+            var attachment = await this.Get<IAttachmentService>().GetAsync(attachmentId);
 
             // an unknown attachment is no error (no event log entry)
             if (attachment is null)
@@ -124,7 +124,7 @@ public class Attachments : ForumBaseController
             // the download is counted when it is served (a refused request is no download)
             if (editor)
             {
-                await this.GetRepository<Attachment>().IncrementDownloadCounterAsync(attachment.ID);
+                await this.Get<IAttachmentService>().IncrementDownloadAsync(attachment.ID);
             }
 
             if (attachment.FileData == null)

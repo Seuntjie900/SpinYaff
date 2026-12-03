@@ -119,4 +119,46 @@ public class AttachmentService : IAttachmentService, IHaveServiceLocator
 
         return true;
     }
+
+    /// <inheritdoc />
+    public int Save(IForumActor actor, string fileName, int bytes, string contentType, byte[] fileData = null)
+    {
+        return this.GetRepository<Attachment>().Save(actor.UserId, fileName, bytes, contentType, fileData);
+    }
+
+    /// <inheritdoc />
+    public List<Attachment> GetOwnPaged(IForumActor actor, int pageIndex, int pageSize)
+    {
+        var userId = actor.UserId;
+
+        return this.GetRepository<Attachment>().GetPaged(a => a.UserID == userId, pageIndex, pageSize);
+    }
+
+    /// <inheritdoc />
+    public int CountOwn(IForumActor actor)
+    {
+        var userId = actor.UserId;
+
+        return this.GetRepository<Attachment>().Count(a => a.UserID == userId).ToType<int>();
+    }
+
+    /// <inheritdoc />
+    public List<Attachment> GetOwn(IForumActor actor, List<int> attachmentIds)
+    {
+        var userId = actor.UserId;
+
+        return [.. this.GetRepository<Attachment>().Get(a => attachmentIds.Contains(a.ID) && a.UserID == userId)];
+    }
+
+    /// <inheritdoc />
+    public Task<Attachment> GetAsync(int attachmentId)
+    {
+        return this.GetRepository<Attachment>().GetByIdAsync(attachmentId);
+    }
+
+    /// <inheritdoc />
+    public Task IncrementDownloadAsync(int attachmentId)
+    {
+        return this.GetRepository<Attachment>().IncrementDownloadCounterAsync(attachmentId);
+    }
 }

@@ -88,12 +88,7 @@ public class UserInfo : ForumBaseController
                                 new { userId })
                             : avatarUrl;
 
-            var activeUsers = this.Get<IDataCache>().GetOrSet(
-                Constants.Cache.UsersOnlineStatus,
-                () => this.GetRepository<Active>().List(
-                    this.Get<BoardSettings>().ShowCrawlersInActiveList,
-                    this.Get<BoardSettings>().ActiveListTime),
-                TimeSpan.FromMilliseconds(this.Get<BoardSettings>().OnlineStatusCacheTimeout));
+            var activeUsers = this.Get<IMemberQueryService>().GetOnlineUsers();
 
 #pragma warning disable S1125
             var userIsOnline = activeUsers.Exists(x => x.UserID == userId && x.IsActiveExcluded == false);

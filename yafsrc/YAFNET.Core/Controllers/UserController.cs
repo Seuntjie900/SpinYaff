@@ -124,13 +124,7 @@ public class UserController : ForumBaseController
                 return this.Ok(Array.Empty<object>());
             }
 
-            var boardId = this.PageBoardContext.PageBoardID;
-
-            var usersList = this.PageBoardContext.BoardSettings.EnableDisplayName
-                                ? await this.GetRepository<User>().GetAsync(
-                                      user => user.BoardID == boardId && user.DisplayName.StartsWith(searchQuery))
-                                : await this.GetRepository<User>().GetAsync(
-                                      user => user.BoardID == boardId && user.Name.StartsWith(searchQuery));
+            var usersList = await this.Get<IMemberQueryService>().FindUsersAsync(this.Get<ICurrentForumUser>(), searchQuery);
 
             var userIgnoredList = await this.Get<IUserIgnored>().UserIgnoredListAsync(BoardContext.Current.PageUserID);
 

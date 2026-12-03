@@ -63,3 +63,17 @@ returns nothing.
   `GetUserImagesPaged` and `GetUserImageCount` (`Album.Images.cs`).
 - The test board context registers `IPollService`, `IAlbum` and `IMemberQueryService`.
 - Tests: `Services/Social/SocialControllerServiceTests.cs`.
+
+### Part 3: uploads, attachments, avatars and the user search
+
+- `FileUploadController`: `IAttachmentService.Save` (the file handling stays in the controller).
+- `AttachmentController` (the list and the previews of the editor): `IAttachmentService.GetOwnPaged`, `CountOwn` and
+  `GetOwn`.
+- `AttachmentsController` (the download): `IAttachmentService.GetAsync` and `IncrementDownloadAsync`; the signed
+  link and the download access are checked in the controller as before.
+- `AvatarController`: `IMemberQueryService.GetUser`.
+- `UserController` (the mentions): `IMemberQueryService.FindUsersAsync` (the filters of ignored, deleted and not
+  approved users stay in the controller).
+- `UserInfoController`: `IMemberQueryService.GetOnlineUsers` (the cached online list).
+- The test board context registers `IAttachmentService`.
+- Tests: `Services/Profiles/UserControllerServiceTests.cs`.

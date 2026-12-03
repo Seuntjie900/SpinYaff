@@ -161,4 +161,18 @@ public interface IMemberQueryService
     /// <param name="userId">The user.</param>
     /// <returns>The user, null for an unknown user.</returns>
     User GetUser(int userId);
+
+    /// <summary>
+    /// Finds the users of the board whose (display) name starts with a text (the mentions of the editor).
+    /// </summary>
+    /// <param name="actor">The user.</param>
+    /// <param name="prefix">The start of the name.</param>
+    /// <returns>The users.</returns>
+    Task<List<User>> FindUsersAsync(IForumActor actor, string prefix);
+
+    /// <summary>
+    /// Gets the active users of the online status (cached).
+    /// </summary>
+    /// <returns>The active users.</returns>
+    List<ActiveUser> GetOnlineUsers();
 }

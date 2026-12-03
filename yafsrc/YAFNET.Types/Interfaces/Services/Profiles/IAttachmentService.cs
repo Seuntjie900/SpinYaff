@@ -71,4 +71,54 @@ public interface IAttachmentService
     /// <param name="attachmentId">The attachment.</param>
     /// <returns>False for an attachment of a user of another board.</returns>
     Task<bool> DeleteAsync(IForumActor admin, int attachmentId);
+
+    /// <summary>
+    /// Saves an uploaded attachment of the user (the file is in the database when the data is given, else in the
+    /// upload folder).
+    /// </summary>
+    /// <param name="actor">The uploader.</param>
+    /// <param name="fileName">The file name.</param>
+    /// <param name="bytes">The size.</param>
+    /// <param name="contentType">The content type.</param>
+    /// <param name="fileData">The data, null for a file in the upload folder.</param>
+    /// <returns>The new attachment.</returns>
+    int Save(IForumActor actor, string fileName, int bytes, string contentType, byte[] fileData = null);
+
+    /// <summary>
+    /// Gets a page of the attachments of the user (the attachment list of the editor).
+    /// </summary>
+    /// <param name="actor">The user.</param>
+    /// <param name="pageIndex">The page.</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <returns>The attachments.</returns>
+    List<Attachment> GetOwnPaged(IForumActor actor, int pageIndex, int pageSize);
+
+    /// <summary>
+    /// Counts the attachments of the user.
+    /// </summary>
+    /// <param name="actor">The user.</param>
+    /// <returns>The number of attachments.</returns>
+    int CountOwn(IForumActor actor);
+
+    /// <summary>
+    /// Gets attachments of the user (the previews of the editor).
+    /// </summary>
+    /// <param name="actor">The user.</param>
+    /// <param name="attachmentIds">The attachments.</param>
+    /// <returns>The attachments of the list that belong to the user.</returns>
+    List<Attachment> GetOwn(IForumActor actor, List<int> attachmentIds);
+
+    /// <summary>
+    /// Gets an attachment (the download; the link of the forum is checked by the controller).
+    /// </summary>
+    /// <param name="attachmentId">The attachment.</param>
+    /// <returns>The attachment, null for an unknown attachment.</returns>
+    Task<Attachment> GetAsync(int attachmentId);
+
+    /// <summary>
+    /// Counts a download of an attachment.
+    /// </summary>
+    /// <param name="attachmentId">The attachment.</param>
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task IncrementDownloadAsync(int attachmentId);
 }

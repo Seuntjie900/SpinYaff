@@ -251,4 +251,26 @@ public class MemberQueryService : IMemberQueryService, IHaveServiceLocator
     {
         return this.GetRepository<User>().GetById(userId);
     }
+
+    /// <inheritdoc />
+    public Task<List<User>> FindUsersAsync(IForumActor actor, string prefix)
+    {
+        var boardId = actor.BoardId;
+
+        return this.Get<BoardSettings>().EnableDisplayName
+                   ? this.GetRepository<User>().GetAsync(
+                       user => user.BoardID == boardId && user.DisplayName.StartsWith(prefix))
+                   : this.GetRepository<User>().GetAsync(user => user.BoardID == boardId && user.Name.StartsWith(prefix));
+    }
+
+    /// <inheritdoc />
+    public List<ActiveUser> GetOnlineUsers()
+    {
+        return this.Get<IDataCache>().GetOrSet(
+            Constants.Cache.UsersOnlineStatus,
+            () => this.GetRepository<Active>().List(
+                this.Get<BoardSettings>().ShowCrawlersInActiveList,
+                this.Get<BoardSettings>().ActiveListTime),
+            TimeSpan.FromMilliseconds(this.Get<BoardSettings>().OnlineStatusCacheTimeout));
+    }
 }

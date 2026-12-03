@@ -133,9 +133,11 @@ public sealed class TestBoardContext : IDisposable
             builder.RegisterType<Core.Services.Moderation.ModerationService>().As<IModerationService>()
                 .InstancePerLifetimeScope();
 
-            // the services of the social controllers (polls, albums, members)
+            // the services of the user controllers (polls, albums, attachments, members)
             builder.RegisterType<Core.Services.PollService>().AsSelf().As<IPollService>().InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Album>().As<IAlbum>().InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Profiles.AttachmentService>().As<IAttachmentService>()
+                .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Profiles.MemberQueryService>().As<IMemberQueryService>()
                 .InstancePerLifetimeScope();
 

@@ -59,8 +59,7 @@ public class AvatarController : ForumBaseController
     {
         try
         {
-            var user = this.GetRepository<User>()
-                .GetById(userId);
+            var user = this.Get<IMemberQueryService>().GetUser(userId);
 
             if (user == null)
             {
@@ -130,8 +129,7 @@ public class AvatarController : ForumBaseController
     {
         try
         {
-            var user = this.GetRepository<User>()
-                .GetById(userId);
+            var user = this.Get<IMemberQueryService>().GetUser(userId);
 
             if (user == null)
             {
