@@ -94,7 +94,7 @@ public class ReplaceWordsController : ForumBaseController
 
             var importedCount = 0;
 
-            var replaceWordsList = await this.GetRepository<ReplaceWords>().GetByBoardIdAsync();
+            var replaceWordsList = await this.Get<IWordListAdminService>().GetReplaceWordsAsync(this.Get<ICurrentForumUser>());
 
             // import any extensions that don't exist (the good words are text, without html)...
             foreach (var row in replaceWords.Tables["YafReplaceWords"].Rows.Cast<DataRow>().Where(row => !replaceWordsList.Any(
@@ -102,10 +102,11 @@ public class ReplaceWordsController : ForumBaseController
                               && w.GoodWord == HtmlTagHelper.StripHtml(row["goodword"].ToString()))))
             {
                 // add this (a bad word that is already a replace word is skipped)...
-                if (await this.GetRepository<ReplaceWords>().SaveAsync(
+                if (await this.Get<IWordListAdminService>().SaveReplaceWordAsync(
+                        this.Get<ICurrentForumUser>(),
                         null,
                         row["badword"].ToString().Trim(),
-                        HtmlTagHelper.StripHtml(row["goodword"].ToString())))
+                        row["goodword"].ToString()))
                 {
                     importedCount++;
                 }
@@ -157,11 +158,11 @@ public class ReplaceWordsController : ForumBaseController
         }
 
         // the good word is text (it is encoded in the pages), html is removed
-        if (!await this.GetRepository<ReplaceWords>()
-                .SaveAsync(
-                    model.Id,
-                    model.BadWord,
-                    HtmlTagHelper.StripHtml(model.GoodWord)))
+        if (!await this.Get<IWordListAdminService>().SaveReplaceWordAsync(
+                this.Get<ICurrentForumUser>(),
+                model.Id,
+                model.BadWord,
+                model.GoodWord))
         {
             return this.Ok(
                 new MessageModalNotification(

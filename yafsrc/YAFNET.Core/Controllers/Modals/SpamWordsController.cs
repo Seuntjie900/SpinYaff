@@ -126,7 +126,8 @@ public class SpamWordsController : ForumBaseController
                     MessageTypes.danger));
         }
 
-        if (!await this.GetRepository<SpamWords>().SaveAsync(
+        if (!await this.Get<IWordListAdminService>().SaveSpamWordAsync(
+                this.Get<ICurrentForumUser>(),
                 model.Id,
                 model.SpamWord))
         {

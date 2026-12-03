@@ -30,8 +30,12 @@ using System.Threading.Tasks;
 
 using ServiceStack.OrmLite;
 
+using YAF.Core.Extensions;
 using YAF.Types.Attributes;
+using YAF.Types.Constants;
+using YAF.Types.Modals;
 using YAF.Types.Models;
+using YAF.Types.Objects;
 
 /// <summary>
 /// The custom profile fields of the board (moved from the ProfileDefinitions page).
@@ -102,5 +106,41 @@ public class ProfileDefinitionAdminService : IProfileDefinitionAdminService, IHa
         await this.GetRepository<ProfileDefinition>().DeleteByIdAsync(id);
 
         return true;
+    }
+
+    /// <inheritdoc />
+    public async Task<ServiceResult> SaveAsync(IForumActor admin, EditProfileDefinitionModal model)
+    {
+        var id = model.Id is 0 ? null : model.Id;
+
+        // only definitions of the current board can be changed
+        if (id.HasValue && !await this.GetRepository<ProfileDefinition>().ExistsAsync(
+                p => p.ID == id.Value && p.BoardID == admin.BoardId))
+        {
+            return ServiceResult.NotFound();
+        }
+
+        if (model.Name.IsNotSet())
+        {
+            return ServiceResult.Fail("ADMIN_EDIT_PROFILEDEFINITION", "NEED_NAME");
+        }
+
+        await this.GetRepository<ProfileDefinition>().UpsertAsync(
+            new ProfileDefinition
+                {
+                    BoardID = admin.BoardId,
+                    ID = id ?? 0,
+                    Name = model.Name.Trim(),
+                    DataType = Enum.TryParse<DataType>(model.DataType, out var type) ? type.ToString() : nameof(DataType.Text),
+
+                    // the form leaves out empty fields, the column is not nullable
+                    DefaultValue = model.DefaultValue ?? string.Empty,
+                    Length = Math.Max(model.Length, 0),
+                    Required = model.Required,
+                    ShowInUserInfo = model.ShowInUserInfo,
+                    ShowOnRegisterPage = model.ShowOnRegisterPage
+                });
+
+        return ServiceResult.Ok();
     }
 }

@@ -28,6 +28,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
+using YAF.Types.Modals;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 using YAF.Types.Objects.Commands.Admin;
@@ -145,4 +146,22 @@ public interface IMedalAdminService
     /// <param name="groupId">The role.</param>
     /// <returns>False for a medal of another board.</returns>
     Task<bool> RemoveGroupAsync(IForumActor admin, int medalId, int groupId);
+
+    /// <summary>
+    /// Awards a medal of the board to a user of the board, or updates the award (the edit dialog). A new award is
+    /// mailed to the user when the board mails medal awards.
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="model">The award.</param>
+    /// <returns>Success, <c>ADMIN_EDITMEDAL</c> <c>MSG_VALID_USER</c> without a user, or not found for a medal
+    /// or user of another board.</returns>
+    Task<ServiceResult> SaveUserAwardAsync(IForumActor admin, UserMedalEditModal model);
+
+    /// <summary>
+    /// Awards a medal of the board to a role of the board, or updates the award (the edit dialog).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="model">The award.</param>
+    /// <returns>Success, or not found for a medal or role of another board.</returns>
+    ServiceResult SaveGroupAward(IForumActor admin, GroupMedalEditModal model);
 }

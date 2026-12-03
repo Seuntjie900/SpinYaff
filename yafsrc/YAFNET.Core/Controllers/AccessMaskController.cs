@@ -62,27 +62,11 @@ public class AccessMaskController : ForumBaseController
         var accessMaskId = pagedResults.PageSize;
         var roleId = pagedResults.PageNumber;
 
-        // groups and access masks are per board, the ids are sent by the client
-        var boardId = this.PageBoardContext.PageBoardID;
-
-        if (!await this.GetRepository<Group>().ExistsAsync(g => g.ID == roleId && g.BoardID == boardId)
-            || !await this.GetRepository<AccessMask>().ExistsAsync(a => a.ID == accessMaskId && a.BoardID == boardId))
+        // role, access mask and forum must belong to the board (the ids are sent by the client)
+        if (!await this.Get<IGroupAdminService>().SetForumAccessAsync(this.Get<ICurrentForumUser>(), roleId, forumId, accessMaskId))
         {
             return this.BadRequest();
         }
-
-        // the forum too (a forum belongs to the board of its category)
-        var forum = await this.GetRepository<Forum>().GetByIdAsync(forumId);
-
-        if (forum is null || !await this.GetRepository<Category>().ExistsAsync(c => c.ID == forum.CategoryID && c.BoardID == boardId))
-        {
-            return this.BadRequest();
-        }
-
-        await this.GetRepository<ForumAccess>().SaveAsync(
-            forumId,
-            roleId,
-            accessMaskId);
 
         return this.Ok();
     }

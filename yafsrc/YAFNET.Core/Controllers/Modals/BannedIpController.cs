@@ -126,23 +126,16 @@ public class BannedIpController : ForumBaseController
                     MessageTypes.warning));
         }
 
-        if (!this.GetRepository<BannedIP>().Save(
+        if (!this.Get<IBanAdminService>().Save<BannedIP>(
+                this.Get<ICurrentForumUser>(),
                 model.Id,
                 model.Mask,
-                model.BanReason.IsSet() ? model.BanReason.Trim() : model.BanReason,
-                this.PageBoardContext.PageUserID))
+                model.BanReason.IsSet() ? model.BanReason.Trim() : model.BanReason))
         {
             return this.Ok(
                 new MessageModalNotification(
                this.GetText("ADMIN_BANNEDIP", "MSG_EXIST"),
                 MessageTypes.warning));
-        }
-
-        if (this.PageBoardContext.BoardSettings.LogBannedIP)
-        {
-            this.Get<ILogger<BannedIpController>>().Log(
-                $"IP or mask {model.Mask} was saved by {this.PageBoardContext.PageUser.DisplayOrUserName()}.",
-                EventLogTypes.IpBanSet);
         }
 
         return this.Ok();

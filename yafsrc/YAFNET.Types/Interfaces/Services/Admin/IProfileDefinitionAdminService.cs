@@ -28,6 +28,8 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using YAF.Types.Models;
+using YAF.Types.Modals;
+using YAF.Types.Objects;
 
 /// <summary>
 /// The custom profile fields of the board (the ProfileDefinitions admin page).
@@ -60,4 +62,13 @@ public interface IProfileDefinitionAdminService
     /// <param name="id">The field.</param>
     /// <returns>False for a field of another board.</returns>
     Task<bool> DeleteAsync(IForumActor admin, int id);
+
+    /// <summary>
+    /// Saves a profile field of the board (the edit dialog).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="model">The profile field (an id of 0 is a new field).</param>
+    /// <returns>Success, <c>ADMIN_EDIT_PROFILEDEFINITION</c> <c>NEED_NAME</c>, or not found for a field of another
+    /// board.</returns>
+    Task<ServiceResult> SaveAsync(IForumActor admin, EditProfileDefinitionModal model);
 }

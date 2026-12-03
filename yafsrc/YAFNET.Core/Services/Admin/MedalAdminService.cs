@@ -29,11 +29,14 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
+using YAF.Configuration;
+using YAF.Core.Extensions;
 using YAF.Core.Model;
 using YAF.Types.Attributes;
 using YAF.Types.EventProxies;
 using YAF.Types.Flags;
 using YAF.Types.Interfaces.Events;
+using YAF.Types.Modals;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 using YAF.Types.Objects.Commands.Admin;
@@ -245,5 +248,96 @@ public class MedalAdminService : IMedalAdminService, IHaveServiceLocator
         this.Get<IRaiseEvent>().Raise(new ClearMedalsCacheEvent());
 
         return true;
+    }
+
+    /// <inheritdoc />
+    public async Task<ServiceResult> SaveUserAwardAsync(IForumActor admin, UserMedalEditModal model)
+    {
+        if (model.UserID == 0)
+        {
+            // no username, nor userID specified
+            return ServiceResult.Fail("ADMIN_EDITMEDAL", "MSG_VALID_USER");
+        }
+
+        // the ids are sent by the client, medal and user must belong to the board
+        if (!this.IsBoardMedal(admin, model.MedalId)
+            || !await this.GetRepository<User>().ExistsAsync(u => u.ID == model.UserID && u.BoardID == admin.BoardId))
+        {
+            return ServiceResult.NotFound();
+        }
+
+        // a medal can only be awarded once to a user, awarding it again updates the award
+        var alreadyAwarded = await this.GetRepository<UserMedal>()
+            .ExistsAsync(m => m.UserID == model.UserID && m.MedalID == model.MedalId);
+
+        if (model.UserName.IsSet() || alreadyAwarded)
+        {
+            // Add Medal to user
+            this.GetRepository<UserMedal>().Save(
+                model.UserID,
+                model.MedalId,
+                model.UserMessage,
+                model.UserHide,
+                (byte)Math.Clamp(model.UserSortOrder, 0, 255));
+        }
+        else
+        {
+            // update user medal
+            this.GetRepository<UserMedal>().SaveNew(
+                model.UserID,
+                model.MedalId,
+                model.UserMessage,
+                model.UserHide,
+                (byte)Math.Clamp(model.UserSortOrder, 0, 255));
+
+            if (this.Get<BoardSettings>().EmailUserOnMedalAward)
+            {
+                await this.Get<ISendNotification>().ToUserWithNewMedalAsync(model.UserID, model.MedalName);
+            }
+        }
+
+        // remove user from cache...
+        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.UserMedals, model.UserID));
+
+        return ServiceResult.Ok();
+    }
+
+    /// <inheritdoc />
+    public ServiceResult SaveGroupAward(IForumActor admin, GroupMedalEditModal model)
+    {
+        // the ids are sent by the client, medal and group must belong to the board
+        if (!this.IsBoardMedal(admin, model.MedalId)
+            || !this.GetRepository<Group>().Exists(g => g.ID == model.GroupId && g.BoardID == admin.BoardId))
+        {
+            return ServiceResult.NotFound();
+        }
+
+        // a medal can only be awarded once to a group, awarding it again updates the award
+        var alreadyAwarded = this.GetRepository<GroupMedal>()
+            .Exists(m => m.GroupID == model.GroupId && m.MedalID == model.MedalId);
+
+        if (model.GroupName.IsSet() || alreadyAwarded)
+        {
+            this.GetRepository<GroupMedal>().Save(
+                model.GroupId,
+                model.MedalId,
+                model.GroupMessage,
+                model.GroupHide,
+                (byte)Math.Clamp(model.GroupSortOrder, 0, 255));
+        }
+        else
+        {
+            this.GetRepository<GroupMedal>().SaveNew(
+                model.GroupId,
+                model.MedalId,
+                model.GroupMessage,
+                model.GroupHide,
+                (byte)Math.Clamp(model.GroupSortOrder, 0, 255));
+        }
+
+        // the medals of all members of the group are cached
+        this.Get<IRaiseEvent>().Raise(new ClearMedalsCacheEvent());
+
+        return ServiceResult.Ok();
     }
 }

@@ -48,48 +48,25 @@ using YAF.Types.Objects;
 public class ProfileDefinitionController : ForumBaseController
 {
     /// <summary>
-    /// Edit Server
+    /// Saves a profile field.
     /// </summary>
     /// <param name="model">The model.</param>
-    /// <returns>IActionResult.</returns>
+    /// <returns>The <see cref="IActionResult"/>.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Edit")]
     public async Task<IActionResult> Edit([FromBody] EditProfileDefinitionModal model)
     {
-        if (model.Id is 0)
-        {
-            model.Id = null;
-        }
+        var result = await this.Get<IProfileDefinitionAdminService>().SaveAsync(this.Get<ICurrentForumUser>(), model);
 
-        // only definitions of the current board can be changed
-        if (model.Id.HasValue && !await this.GetRepository<ProfileDefinition>().ExistsAsync(
-                p => p.ID == model.Id.Value && p.BoardID == this.PageBoardContext.PageBoardID))
+        if (result.Failure == ServiceFailure.NotFound)
         {
             return this.NotFound();
         }
 
-        if (model.Name.IsNotSet())
+        if (!result.Succeeded)
         {
-            return this.Ok(
-                new MessageModalNotification(
-                    this.GetText("ADMIN_EDIT_PROFILEDEFINITION", "NEED_NAME"),
-                    MessageTypes.warning));
+            return this.Ok(new MessageModalNotification(this.Get<ILocalization>().GetErrorText(result.Error), result.Severity));
         }
-
-        await this.GetRepository<ProfileDefinition>().UpsertAsync(
-            new ProfileDefinition
-                {
-                    BoardID = this.PageBoardContext.PageBoardID,
-                    ID = model.Id ?? 0,
-                    Name = model.Name.Trim(),
-                    DataType = Enum.TryParse<DataType>(model.DataType, out var type) ? type.ToString() : nameof(DataType.Text),
-                    // the form leaves out empty fields, the column is not nullable
-                    DefaultValue = model.DefaultValue ?? string.Empty,
-                    Length = Math.Max(model.Length, 0),
-                    Required = model.Required,
-                    ShowInUserInfo = model.ShowInUserInfo,
-                    ShowOnRegisterPage = model.ShowOnRegisterPage
-                });
 
         return this.Ok();
     }

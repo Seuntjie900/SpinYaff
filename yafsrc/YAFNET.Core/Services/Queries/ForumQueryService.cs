@@ -125,4 +125,23 @@ public class ForumQueryService : IForumQueryService, IHaveServiceLocator
 
         return ServiceResult.Ok();
     }
+
+    /// <inheritdoc />
+    public List<SelectGroup> SearchForumSelect(IForumActor actor, string searchTerm)
+    {
+        return this.GetRepository<Forum>().ListAllSorted(actor.BoardId, actor.UserId, searchTerm.ToLower());
+    }
+
+    /// <inheritdoc />
+    public (List<SelectGroup> Forums, int Total) GetForumSelectPage(IForumActor actor, int pageIndex, int pageSize)
+    {
+        var forums = this.GetRepository<Forum>().ListAllSorted(
+            actor.BoardId,
+            actor.UserId,
+            pageIndex,
+            pageSize,
+            out var pager);
+
+        return (forums, pager.Count);
+    }
 }

@@ -123,9 +123,11 @@ public class BannedUserAgentController : ForumBaseController
                     MessageTypes.warning));
         }
 
-        if (!this.GetRepository<BannedUserAgent>().Save(
+        if (!this.Get<IBanAdminService>().Save<BannedUserAgent>(
+                this.Get<ICurrentForumUser>(),
                 model.Id,
-                model.Mask.Trim()))
+                model.Mask.Trim(),
+                null))
         {
             return this.Ok(
                 new MessageModalNotification(

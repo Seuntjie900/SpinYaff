@@ -366,4 +366,29 @@ public class GroupAdminService : IGroupAdminService, IHaveServiceLocator
             await this.GetRepository<ForumAccess>().SaveAsync(forumId, groupId, accessMaskId);
         }
     }
+
+    /// <inheritdoc />
+    public async Task<bool> SetForumAccessAsync(IForumActor admin, int groupId, int forumId, int accessMaskId)
+    {
+        // groups and access masks are per board, the ids are sent by the client
+        var boardId = admin.BoardId;
+
+        if (!await this.GetRepository<Group>().ExistsAsync(g => g.ID == groupId && g.BoardID == boardId)
+            || !await this.GetRepository<AccessMask>().ExistsAsync(a => a.ID == accessMaskId && a.BoardID == boardId))
+        {
+            return false;
+        }
+
+        // the forum too (a forum belongs to the board of its category)
+        var forum = await this.GetRepository<Forum>().GetByIdAsync(forumId);
+
+        if (forum is null || !await this.GetRepository<Category>().ExistsAsync(c => c.ID == forum.CategoryID && c.BoardID == boardId))
+        {
+            return false;
+        }
+
+        await this.GetRepository<ForumAccess>().SaveAsync(forumId, groupId, accessMaskId);
+
+        return true;
+    }
 }

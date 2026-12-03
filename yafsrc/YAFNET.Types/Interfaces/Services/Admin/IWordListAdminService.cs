@@ -101,4 +101,23 @@ public interface IWordListAdminService
     /// <param name="id">The replace word.</param>
     /// <returns>A task.</returns>
     Task DeleteReplaceWordAsync(IForumActor admin, int id);
+
+    /// <summary>
+    /// Saves a spam word of the board (the edit dialog).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="id">The spam word, null for a new word.</param>
+    /// <param name="spamWord">The spam word (a regular expression).</param>
+    /// <returns>False when the word exists already.</returns>
+    Task<bool> SaveSpamWordAsync(IForumActor admin, int? id, string spamWord);
+
+    /// <summary>
+    /// Saves a replace word of the board (the edit and the import dialog).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="id">The replace word, null for a new word.</param>
+    /// <param name="badWord">The bad word (a regular expression).</param>
+    /// <param name="goodWord">The good word (text, html is removed).</param>
+    /// <returns>False when the bad word exists already.</returns>
+    Task<bool> SaveReplaceWordAsync(IForumActor admin, int? id, string badWord, string goodWord);
 }

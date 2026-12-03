@@ -67,4 +67,22 @@ public interface IForumQueryService
     /// <param name="categoryId">Only the forums of this category, 0 for all.</param>
     /// <returns>The result.</returns>
     Task<ServiceResult> WatchAllForumsAsync(IForumActor actor, int categoryId = 0);
+
+    /// <summary>
+    /// Gets the forums the actor can read whose name contains a text, as the groups of the forum selects.
+    /// </summary>
+    /// <param name="actor">The reader.</param>
+    /// <param name="searchTerm">The text.</param>
+    /// <returns>The categories with their forums.</returns>
+    List<SelectGroup> SearchForumSelect(IForumActor actor, string searchTerm);
+
+    /// <summary>
+    /// Gets a page of the forums the actor can read (a sub forum follows its parent), as the groups of the forum
+    /// selects.
+    /// </summary>
+    /// <param name="actor">The reader.</param>
+    /// <param name="pageIndex">The page.</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <returns>The categories with their forums and the number of all forums.</returns>
+    (List<SelectGroup> Forums, int Total) GetForumSelectPage(IForumActor actor, int pageIndex, int pageSize);
 }

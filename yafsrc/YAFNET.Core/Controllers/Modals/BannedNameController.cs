@@ -123,7 +123,8 @@ public class BannedNameController : ForumBaseController
                     MessageTypes.warning));
         }
 
-        if (!this.GetRepository<BannedName>().Save(
+        if (!this.Get<IBanAdminService>().Save<BannedName>(
+                this.Get<ICurrentForumUser>(),
                 model.Id,
                 model.Mask.Trim(),
                 model.BanReason.IsSet() ? model.BanReason.Trim() : model.BanReason))

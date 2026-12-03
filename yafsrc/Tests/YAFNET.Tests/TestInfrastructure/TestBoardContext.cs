@@ -132,6 +132,12 @@ public sealed class TestBoardContext : IDisposable
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Moderation.ModerationService>().As<IModerationService>()
                 .InstancePerLifetimeScope();
+
+            // the admin services (the admin pages and the modal controllers): each class as its interface
+            builder.RegisterAssemblyTypes(typeof(Core.Services.Admin.BanAdminService).Assembly)
+                .Where(t => t.Namespace == "YAF.Core.Services.Admin" && t.IsClass && !t.IsAbstract)
+                .As(t => t.GetInterfaces().Where(i => i.Name == $"I{t.Name}"))
+                .InstancePerLifetimeScope();
         }
 
         builder.RegisterType<Core.Services.Actors.CurrentForumUser>().As<ICurrentForumUser>()

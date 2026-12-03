@@ -35,6 +35,7 @@ using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
+using YAF.Core.Model;
 using YAF.Types.Attributes;
 using YAF.Types.Constants;
 using YAF.Types.Models;
@@ -230,5 +231,51 @@ public class BanAdminService : IBanAdminService, IHaveServiceLocator
         }
 
         return Expression.Lambda<Func<T, bool>>(body, parameter);
+    }
+
+    /// <inheritdoc />
+    public bool Save<T>(IForumActor admin, int? id, string mask, string reason)
+        where T : class, IEntity, IHaveID, IHaveBoardID, new()
+    {
+        ArgumentNullException.ThrowIfNull(admin);
+
+        if (typeof(T) == typeof(BannedIP))
+        {
+            if (!this.GetRepository<BannedIP>().Save(id, mask, reason, admin.UserId))
+            {
+                return false;
+            }
+
+            if (this.Get<BoardSettings>().LogBannedIP)
+            {
+                this.Get<ILogger<BanAdminService>>().Log(
+                    $"IP or mask {mask} was saved by {admin.User.DisplayOrUserName()}.",
+                    EventLogTypes.IpBanSet);
+            }
+
+            return true;
+        }
+
+        if (typeof(T) == typeof(BannedEmail))
+        {
+            return this.GetRepository<BannedEmail>().Save(id, mask, reason);
+        }
+
+        if (typeof(T) == typeof(BannedName))
+        {
+            return this.GetRepository<BannedName>().Save(id, mask, reason);
+        }
+
+        if (typeof(T) == typeof(BannedUserAgent))
+        {
+            return this.GetRepository<BannedUserAgent>().Save(id, mask);
+        }
+
+        if (typeof(T) == typeof(BannedCountry))
+        {
+            return this.GetRepository<BannedCountry>().Save(id, mask);
+        }
+
+        throw new NotSupportedException($"{typeof(T).Name} is no ban.");
     }
 }

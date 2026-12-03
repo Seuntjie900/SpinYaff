@@ -31,6 +31,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
+using YAF.Core.Helpers;
+using YAF.Core.Model;
 using YAF.Types.Attributes;
 using YAF.Types.Models;
 using YAF.Types.Objects.Commands.Admin;
@@ -162,5 +164,18 @@ public class WordListAdminService : IWordListAdminService, IHaveServiceLocator
         writer.Serialize(stream, element);
 
         return stream.ToArray();
+    }
+
+    /// <inheritdoc />
+    public Task<bool> SaveSpamWordAsync(IForumActor admin, int? id, string spamWord)
+    {
+        return this.GetRepository<SpamWords>().SaveAsync(id, spamWord);
+    }
+
+    /// <inheritdoc />
+    public Task<bool> SaveReplaceWordAsync(IForumActor admin, int? id, string badWord, string goodWord)
+    {
+        // the good word is text (it is encoded in the pages), html is removed
+        return this.GetRepository<ReplaceWords>().SaveAsync(id, badWord, HtmlTagHelper.StripHtml(goodWord));
     }
 }

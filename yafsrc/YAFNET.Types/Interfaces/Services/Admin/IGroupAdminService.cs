@@ -129,4 +129,14 @@ public interface IGroupAdminService
     /// <returns>The role; <c>MSG_LAST_ADMIN</c> when the last admin role would lose the admin flag,
     /// <c>MSG_GROUP_EXISTS</c> for a name of another role of the board.</returns>
     Task<ServiceResult<int>> SaveAsync(IForumActor admin, SaveGroupCommand command);
+
+    /// <summary>
+    /// Sets the access mask of a role of the board in a forum of the board (the access list of the edit page).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="groupId">The role.</param>
+    /// <param name="forumId">The forum.</param>
+    /// <param name="accessMaskId">The access mask.</param>
+    /// <returns>False for a role, mask or forum of another board.</returns>
+    Task<bool> SetForumAccessAsync(IForumActor admin, int groupId, int forumId, int accessMaskId);
 }

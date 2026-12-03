@@ -99,4 +99,16 @@ public interface IBanAdminService
     /// <param name="admin">The admin.</param>
     /// <returns>The number of imported addresses, or <c>ADMIN_BANNEDIP</c> <c>MSG_BLACKLIST_FAILED</c>.</returns>
     Task<ServiceResult<int>> ImportAbuseIpDbBlackListAsync(IForumActor admin);
+
+    /// <summary>
+    /// Saves a ban (the edit dialogs; a saved IP ban is logged when the board logs them).
+    /// </summary>
+    /// <typeparam name="T">The type of the ban.</typeparam>
+    /// <param name="admin">The admin.</param>
+    /// <param name="id">The ban, null for a new ban.</param>
+    /// <param name="mask">The mask (the country of a country ban).</param>
+    /// <param name="reason">The reason (IP, email and name bans).</param>
+    /// <returns>False when the mask is banned already.</returns>
+    bool Save<T>(IForumActor admin, int? id, string mask, string reason)
+        where T : class, IEntity, IHaveID, IHaveBoardID, new();
 }
