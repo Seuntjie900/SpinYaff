@@ -190,6 +190,69 @@ public class UserAdminServiceTests : ServiceTestBase
             Arg.Is<List<string>>(l => l.Contains(other.Name)));
     }
 
+    [Test]
+    public async Task Attachments_Of_An_Opened_User()
+    {
+        int own, other;
+
+        using (var db = this.Database.Open())
+        {
+            own = (int)db.Insert(new Attachment { UserID = this.Actors.MemberId, FileName = "a.png", ContentType = "image/png", Bytes = 3 }, true);
+            other = (int)db.Insert(new Attachment { UserID = this.Actors.ModeratorId, FileName = "b.png", ContentType = "image/png", Bytes = 3 }, true);
+        }
+
+        this.Admin.GetAttachments(this.Actors.Admin, this.Actors.MemberId, 0, 10).Select(a => a.ID).Should().Equal(own);
+        this.Admin.GetAttachments(this.Actors.Moderator, this.Actors.MemberId, 0, 10).Should().BeEmpty();
+
+        (await this.Admin.DeleteAttachmentsAsync(this.Actors.Admin, this.Actors.MemberId, [own])).Failure.Should()
+            .Be(ServiceFailure.NotFound);
+
+        await this.Admin.OpenUserAsync(this.Actors.Admin, this.Actors.MemberId);
+
+        // only the attachments of the user
+        (await this.Admin.DeleteAttachmentsAsync(this.Actors.Admin, this.Actors.MemberId, [own, other])).Value.Should().Be(1);
+
+        using (var db = this.Database.Open())
+        {
+            db.Select<Attachment>().Select(a => a.ID).Should().Equal(other);
+        }
+    }
+
+    [Test]
+    public async Task Kill_A_Spammer()
+    {
+        var topicId = this.Database.AddTopic(this.Actors.ForumId, this.Actors.ModeratorId);
+        this.Database.AddMessage(topicId, this.Actors.ModeratorId);
+        this.Database.AddMessage(topicId, this.Actors.MemberId, "Spam");
+
+        await this.Admin.OpenUserAsync(this.Actors.Admin, this.Actors.AdminId);
+        await this.Admin.OpenUserAsync(this.Actors.Admin, this.Actors.MemberId);
+
+        var noBans = new KillUserCommand(false, false, false, false, KillUserAction.None);
+
+        // not the own account and not an admin
+        (await this.Admin.KillAsync(this.Actors.Admin, this.Actors.AdminId, noBans)).Error.Tag.Should()
+            .Be("MSG_SELF_DELETE");
+
+        var (count, addresses) = this.Admin.GetPostsAndAddresses(this.Actors.Admin, this.Actors.MemberId);
+
+        count.Should().Be(1);
+        addresses.Should().Equal("127.0.0.1");
+
+        var result = await this.Admin.KillAsync(
+            this.Actors.Admin,
+            this.Actors.MemberId,
+            new KillUserCommand(true, false, true, false, KillUserAction.Suspend));
+
+        result.Value.Should().BeFalse();
+
+        using var db = this.Database.Open();
+
+        db.Count<Message>(m => m.UserID == this.Actors.MemberId).Should().Be(0);
+        db.Count<BannedName>().Should().Be(1);
+        db.SingleById<User>(this.Actors.MemberId).Suspended.Should().BeAfter(DateTime.UtcNow.AddYears(4));
+    }
+
     /// <inheritdoc />
     protected override void RegisterServices(ContainerBuilder builder)
     {

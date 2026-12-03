@@ -130,4 +130,41 @@ public interface IUserAdminService
     /// <param name="userId">The opened user.</param>
     /// <returns>The result.</returns>
     Task<ServiceResult> UnsuspendAsync(IForumActor admin, int userId);
+
+    /// <summary>
+    /// Gets a page of the attachments of a user.
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The user.</param>
+    /// <param name="pageIndex">The page index.</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <returns>The attachments.</returns>
+    List<Attachment> GetAttachments(IForumActor admin, int userId, int pageIndex, int pageSize);
+
+    /// <summary>
+    /// Deletes attachments of an opened user with their files.
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The opened user.</param>
+    /// <param name="attachmentIds">The attachments, only the ones of the user are deleted.</param>
+    /// <returns>The number of deleted attachments.</returns>
+    Task<ServiceResult<int>> DeleteAttachmentsAsync(IForumActor admin, int userId, IEnumerable<int> attachmentIds);
+
+    /// <summary>
+    /// Gets the posts and the addresses of a user (the addresses of the posts, otherwise the address of the user).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The user.</param>
+    /// <returns>The number of posts and the addresses.</returns>
+    (int PostCount, List<string> IpAddresses) GetPostsAndAddresses(IForumActor admin, int userId);
+
+    /// <summary>
+    /// Deletes all posts of an opened user (a spammer), with bans and the deletion or the suspension of the account.
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The opened user.</param>
+    /// <param name="command">The options.</param>
+    /// <returns>True when the account was deleted; the admin, the guest and admins cannot be deleted (nothing is
+    /// changed); a failed report fails after the bans and the deleted posts.</returns>
+    Task<ServiceResult<bool>> KillAsync(IForumActor admin, int userId, KillUserCommand command);
 }

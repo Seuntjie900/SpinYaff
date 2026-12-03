@@ -96,7 +96,7 @@ public class UsersGroupsModel : AdminPage
             [.. (this.UserGroups ?? []).Where(item => item.Selected).Select(item => item.GroupID)],
             this.Input.SendEmail);
 
-        if (result.Failure == ServiceFailure.NotFound)
+        if (result.Failure is ServiceFailure.NotFound or ServiceFailure.AccessDenied)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,

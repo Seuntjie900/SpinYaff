@@ -37,7 +37,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 using YAF.Core.Context;
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Core.Helpers;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces;
@@ -119,12 +118,12 @@ public class UsersAttachmentsModel : AdminPage
         }
 
         // only attachments of the edited user (the ids are sent by the client), the files are deleted too
-        var userAttachments = await this.GetRepository<Attachment>().GetAsync(
-            a => items.Contains(a.ID) && a.UserID == this.Input.UserId);
+        var deleted = await this.Get<IUserAdminService>().DeleteAttachmentsAsync(
+            this.Get<ICurrentForumUser>(),
+            this.Input.UserId,
+            items);
 
-        userAttachments.ForEach(a => this.GetRepository<Attachment>().Delete(a.ID));
-
-        this.PageBoardContext.SessionNotify(this.GetTextFormatted("DELETED", userAttachments.Count), MessageTypes.success);
+        this.PageBoardContext.SessionNotify(this.GetTextFormatted("DELETED", deleted.Value), MessageTypes.success);
 
         return this.Get<ILinkBuilder>()
             .Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View11" });
@@ -173,21 +172,15 @@ public class UsersAttachmentsModel : AdminPage
     /// <returns>Returns if the user can be edited</returns>
     private bool CanEditUser()
     {
-        return this.Get<IDataCache>()[string.Format(
-                   Constants.Cache.EditUser,
-                   $"{this.Input?.UserId}-{this.PageBoardContext.PageUserID}")] is Tuple<User, AspNetUsers, Rank, VAccess>;
+        return this.Input is not null
+               && this.Get<IUserAdminService>().GetOpenedUser(this.Get<ICurrentForumUser>(), this.Input.UserId) is not null;
     }
 
     private PageResult BindData(int userId, int page)
     {
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value), nameof(SelectListItem.Text));
 
-        var list = this.GetRepository<Attachment>().GetPaged(
-            a => a.UserID == userId,
-            page,
-            this.Size);
-
-        this.Attachments = list;
+        this.Attachments = this.Get<IUserAdminService>().GetAttachments(this.Get<ICurrentForumUser>(), userId, page, this.Size);
 
         return this.Page();
     }

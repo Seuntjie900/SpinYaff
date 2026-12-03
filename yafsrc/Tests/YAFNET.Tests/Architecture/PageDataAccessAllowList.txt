@@ -26,9 +26,7 @@ Admin/EditForum.cshtml.cs
 Admin/EditGroup.cshtml.cs
 Admin/EditMedal.cshtml.cs
 Admin/EditRank.cshtml.cs
-Admin/EditUser/UsersAttachments.cshtml.cs
 Admin/EditUser/UsersAvatar.cshtml.cs
-Admin/EditUser/UsersKill.cshtml.cs
 Admin/EditUser/UsersProfile.cshtml.cs
 Admin/EditUser/UsersSettings.cshtml.cs
 Admin/EditUser/UsersSignature.cshtml.cs

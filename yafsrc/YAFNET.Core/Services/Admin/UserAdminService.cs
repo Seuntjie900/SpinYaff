@@ -44,7 +44,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// The user management of the admins (moved from the EditUser page and its tabs).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class UserAdminService : IUserAdminService, IHaveServiceLocator
+public partial class UserAdminService : IUserAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// The source of the event log entries of the suspensions (the one of the old control).

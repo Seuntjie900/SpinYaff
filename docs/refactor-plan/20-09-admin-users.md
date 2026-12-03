@@ -64,3 +64,13 @@ are small pages, and each one is a short commit.
 - The rank list of the info tab uses `IMemberQueryService.GetRanks()`.
 - Pages: EditUser, UsersInfo, UsersGroups, UsersPoints, UsersSuspend (and the RazorPages copies).
   Tests: `Services/Admin/UserAdminServiceTests.cs`.
+
+### Part 2: attachments and the deletion of a spammer ("kill")
+
+- `GetAttachments`, `DeleteAttachmentsAsync` (only the attachments of the opened user, with their files).
+- `GetPostsAndAddresses(admin, userId)` (the post count and the addresses the tab shows; the view uses
+  `Model.PostCount` instead of the post list) and `KillAsync(admin, userId, KillUserCommand)` in
+  `UserAdminService.Kill.cs`: the checks first (`ADMIN_USERS` `MSG_SELF_DELETE`, `MSG_DELETE_GUEST`,
+  `MSG_DELETE_ADMIN`), then the bans (email, addresses without the own address of the admin, name), the
+  deleted posts, the StopForumSpam report (`BOT_REPORTED_FAILED` after the bans and deletions, as before) and
+  `KillUserAction` delete/suspend (five years). The value says whether the account was deleted.

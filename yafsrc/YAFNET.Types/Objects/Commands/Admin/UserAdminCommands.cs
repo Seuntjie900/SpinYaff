@@ -74,3 +74,34 @@ public enum SuspendUnit
     /// </summary>
     Minutes = 3
 }
+
+/// <summary>
+/// What happens to the account of a user deleted as a spammer.
+/// </summary>
+public enum KillUserAction
+{
+    /// <summary>
+    /// Only the posts are deleted (and the bans).
+    /// </summary>
+    None,
+
+    /// <summary>
+    /// The account is deleted.
+    /// </summary>
+    Delete,
+
+    /// <summary>
+    /// The account is suspended for five years.
+    /// </summary>
+    Suspend
+}
+
+/// <summary>
+/// The options of the "kill" tab of the user editor: the posts of the user are deleted.
+/// </summary>
+/// <param name="BanEmail">Bans the email address.</param>
+/// <param name="BanIps">Bans the addresses of the posts (not the own address of the admin).</param>
+/// <param name="BanName">Bans the name.</param>
+/// <param name="ReportUser">Reports the user to StopForumSpam.com (with the API key of the board).</param>
+/// <param name="Action">Deletes or suspends the account.</param>
+public record KillUserCommand(bool BanEmail, bool BanIps, bool BanName, bool ReportUser, KillUserAction Action);
