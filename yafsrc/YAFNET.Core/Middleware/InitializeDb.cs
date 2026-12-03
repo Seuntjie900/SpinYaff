@@ -31,6 +31,7 @@ namespace YAF.Core.Middleware;
 using System.Threading;
 using System.Threading.Tasks;
 
+using YAF.Core.Extensibility;
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -60,6 +61,16 @@ public class InitializeDb : IHaveServiceLocator
     /// Only one request installs the forum from the configuration.
     /// </summary>
     private readonly static SemaphoreSlim ConfigurationInstallLock = new(1, 1);
+
+    /// <summary>
+    /// The extensions were installed or upgraded for the boards (once for the app).
+    /// </summary>
+    private volatile bool extensionsInstalled;
+
+    /// <summary>
+    /// Only one request installs the extensions.
+    /// </summary>
+    private readonly static SemaphoreSlim ExtensionsInstallLock = new(1, 1);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="InitializeDb"/> class.
@@ -174,9 +185,41 @@ public class InitializeDb : IHaveServiceLocator
 
                 this.boardExists = true;
             }
+
+            if (!this.extensionsInstalled)
+            {
+                await this.InstallExtensionsAsync();
+            }
         }
 
         await this.requestDelegate(context);
+    }
+
+    /// <summary>
+    /// Installs or upgrades the extensions (<see cref="ForumExtensionInstaller"/>) once, before the first page.
+    /// </summary>
+    private async Task InstallExtensionsAsync()
+    {
+        if (ForumExtensionRegistry.Default.Extensions.Count == 0)
+        {
+            this.extensionsInstalled = true;
+            return;
+        }
+
+        await ExtensionsInstallLock.WaitAsync();
+
+        try
+        {
+            if (!this.extensionsInstalled)
+            {
+                await BoardContext.Current.ServiceLocator.Get<ForumExtensionInstaller>().RunAsync();
+                this.extensionsInstalled = true;
+            }
+        }
+        finally
+        {
+            ExtensionsInstallLock.Release();
+        }
     }
 
     /// <summary>

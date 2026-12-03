@@ -41,9 +41,16 @@ using YAF.Core.BaseModules;
 public abstract class BaseModule : Autofac.Module, IHaveSortOrder
 {
     /// <summary>
-    ///     Gets or sets ExtensionAssemblies.
+    /// The assemblies of the forum (YAF*.dll) and some libraries, loaded once.
     /// </summary>
-    protected readonly static Assembly[] ExtensionAssemblies = LoadExtensionAssemblies();
+    private readonly static Assembly[] ScannedAssemblies = LoadExtensionAssemblies();
+
+    /// <summary>
+    /// Gets the assemblies whose types are registered: the assemblies of the forum and the assemblies of the
+    /// extensions (<see cref="YAF.Core.Extensibility.ForumExtensionRegistry"/>).
+    /// </summary>
+    protected static Assembly[] ExtensionAssemblies =>
+        [.. ScannedAssemblies.Concat(YAF.Core.Extensibility.ForumExtensionRegistry.Default.Assemblies).Distinct()];
 
     /// <summary>
     /// Loads the extension assemblies.

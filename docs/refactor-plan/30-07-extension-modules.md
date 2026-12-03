@@ -69,3 +69,52 @@ builder.Services.AddYafCore(builder.Configuration, "/")
 4. Static files of an extension come from an RCL (`_content/<assembly>/…`), the standard ASP.NET
    behaviour. Document this.
 5. Docs: `docs/extensions.md` (how to build an extension).
+
+## Implementation notes
+
+1. **API** in `YAFNET.Core/Extensibility` (namespace `YAF.Core.Extensibility`).
+   - **Deviation**: the interfaces are in Core, not Types: `ConfigureContainer` needs Autofac's `ContainerBuilder`,
+     and Types has no Autofac reference.
+   - `IForumExtension` as planned, with default methods.
+   - `IForumExtensionBuilder`:
+     - also has `Extension` and `AddLanguageFiles(directory)`;
+     - does not have `AddNotificationTypes` (40-01) or `AddEntityModel` (50-x). They are added with those
+       workstreams.
+2. **Registration**:
+   - `services.AddForumExtension<T>()` or `AddForumExtension(instance, registry)`:
+     - adds the extension to `ForumExtensionRegistry.Default`. The same type twice is ignored; another
+       extension with the same name throws;
+     - registers it as a singleton `IForumExtension`;
+     - calls `ConfigureServices` with the `IConfiguration` instance of the service collection, then `ConfigureForum`.
+   - The builder:
+     - pages, navigation contributors and security rules add their assembly to the registry;
+     - languages add an `ILanguageResourceSource` singleton (30-06);
+     - policies use `AddForumAuthorization` (30-04);
+     - settings record the owning extension.
+   - `BaseModule.ExtensionAssemblies` is now a property: the scanned `YAF*.dll` assemblies (loaded once, as
+     before) together with the registry's assemblies. So `[ExportService]`, modules, pages, rules and contributors
+     of a `MySite.dll` are registered.
+   - `ForumExtensionsModule` calls each extension's `ConfigureContainer` and registers the installer.
+3. **Settings**: `IExtensionSettingsService` / `ExtensionSettingsService` ([ExportService], per scope).
+   - `Get<T>(boardId?)` / `Save<T>(settings, boardId?)` use `Registry` names `<extension>.<property>`, lower case.
+     The prefix is the type name for a type that no extension registered.
+   - A board value overrides the value of all boards (the same rule as `RegistryDictionaryOverride`). Values are
+     read from the table on each `Get`, so there is no cache to clear.
+   - **Deferred**: the generic "Extension settings" admin page (a reflection form). The service is the base for it.
+     It needs a page of its own with its own UI decisions, and it is a follow-up.
+4. **Install/upgrade**: `ForumExtensionInstaller.RunAsync()`.
+   - For each board and extension it reads `ext.<name>.version`: none → `InstallAsync`, lower → `UpgradeAsync(from)`,
+     then it stores the version. An error is logged and the version is not stored.
+   - The context has `BoardId`, `SystemActor` (`IForumActorFactory.System`) and the service locator, through which
+     the admin services are reached.
+   - It runs from the `InitializeDb` middleware once per application: on the first request after the forum's own
+     upgrade, once the board exists, with a lock. It is skipped when no extension is registered, so a forum without
+     extensions behaves as before.
+   - A board created while the application runs gets the extensions at the next start.
+5. **Static files** (RCL `_content/<assembly>/`) and the whole API are documented in `docs/extensions.md`.
+6. **Tests** (`Extensibility/ForumExtensionTests`):
+   - registration: services with the configuration, assembly, language source, policy, settings owner, dedup, and
+     a duplicate name;
+   - settings round trip with the database, the board override, a bad value, another board;
+   - install, failure and retry, no repeat, upgrade.
+   The registry is cleared around each test.
