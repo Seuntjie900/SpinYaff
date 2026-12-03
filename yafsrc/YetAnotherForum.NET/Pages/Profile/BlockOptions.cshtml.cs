@@ -29,10 +29,6 @@ namespace YAF.Pages.Profile;
 using System.Collections.Generic;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.EventProxies;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Events;
 using YAF.Types.Models;
 
 /// <summary>
@@ -95,22 +91,18 @@ public class BlockOptionsModel : ProfilePage
     /// </summary>
     public async Task<IActionResult> OnPostAsync()
     {
-        // the options of disabled features are not shown (and not sent), they keep their value
-        var settings = this.PageBoardContext.BoardSettings;
-        var currentFlags = this.PageBoardContext.PageUser.Block;
+        // the options of disabled features keep their value
+        var result = await this.Get<IUserProfileService>().UpdateBlockOptionsAsync(
+            this.Get<ICurrentForumUser>(),
+            this.PageBoardContext.PageUserID,
+            this.BlockPMs,
+            this.BlockEmails,
+            this.BlockFriendRequests);
 
-        var blockFlags = new UserBlockFlags
-                         {
-                             BlockEmails = settings.AllowEmailSending ? this.BlockEmails : currentFlags.BlockEmails,
-                             BlockFriendRequests = settings.EnableBuddyList
-                                                       ? this.BlockFriendRequests
-                                                       : currentFlags.BlockFriendRequests,
-                             BlockPMs = settings.AllowPrivateMessages ? this.BlockPMs : currentFlags.BlockPMs
-                         };
-
-        await this.GetRepository<User>().UpdateBlockFlagsAsync(this.PageBoardContext.PageUserID, blockFlags.BitValue);
-
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.PageBoardContext.PageUserID));
+        if (!result.Succeeded)
+        {
+            return this.FailureResult(result);
+        }
 
         // the page is loaded again with the saved options and a message (it was shown again without a message)
         return this.PageBoardContext.SessionNotify(
@@ -143,6 +135,6 @@ public class BlockOptionsModel : ProfilePage
         this.BlockFriendRequests = this.PageBoardContext.PageUser.Block.BlockFriendRequests;
         this.BlockEmails = this.PageBoardContext.PageUser.Block.BlockEmails;
 
-        this.Users = await this.GetRepository<IgnoreUser>().IgnoredUsersAsync(this.PageBoardContext.PageUserID);
+        this.Users = await this.Get<IUserProfileService>().GetIgnoredUsersAsync(this.Get<ICurrentForumUser>());
     }
 }

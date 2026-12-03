@@ -53,3 +53,39 @@ is only a type in this part. Storage for it is added in 30-04.
 4. `IAttachmentService` from `FileUploadController` / `AttachmentController` /
    `Profile/Attachments`.
 5. Read side: `UserProfile`, `Members`, `ActiveUsers`, `Team`, `MyAccount`.
+
+## Implementation notes
+
+### Part 1: IUserProfileService (steps 1 and 2)
+
+- `IUserProfileService` (`YAFNET.Types/Interfaces/Services/Profiles`), `UserProfileService`
+  (`YAFNET.Core/Services/Profiles`, two files: profile/settings/two factor and signature/block/avatar),
+  types in `YAFNET.Types/Objects/Commands/Profiles/ProfileCommands.cs`.
+- Pages converted (and copied to YAFNET.RazorPages): `Profile/EditProfile`, `EditSettings`, `EditSignature`,
+  `EditAvatar`, `BlockOptions`. All five are off the data access allow-list.
+- Tests: `Tests/YAFNET.Tests/Services/Profiles/UserProfileServiceTests.cs`.
+
+Deviations from the plan:
+
+- `UpdateProfileAsync` takes the existing `EditProfileInputModel` (it is in YAFNET.Types already), not a new
+  command. As before, it adds "https://" to a home page without a scheme in the model itself, so the form shows it
+  when it is shown again.
+- Profile, settings and signature return `ProfileSaveState` (Saved / UserBanned). UserBanned means the spam word
+  check deleted and banned the user. The page then redirects to the index, as before.
+- The spam word check (home page, signature) only runs when users change their own profile. Today only the
+  own-profile pages reach this code, so nothing changes. 20-09 decides what applies to admins.
+- Added to the plan's API: `GetCustomProfileAsync`, `EnableTwoFactorAsync` / `DisableTwoFactorAsync` (on the
+  settings page), `GetSignatureRulesAsync` / `ValidateSignatureAsync` (the preview), `UpdateBlockOptionsAsync`,
+  `GetIgnoredUsersAsync`, `GetAvatarGallery`, `DeleteAvatarAsync`, `SetGalleryAvatarAsync`, `UploadAvatarAsync`
+  (instead of one `SetAvatarAsync(AvatarSource)`). The avatar has no remote-url source today.
+- Rights: users change their own data, admins anyone's on the board (as 20-09 needs); other users get
+  AccessDenied and unknown ids NotFound. Two factor authentication only applies to the actor's own account.
+  Signatures: when signatures are turned off, the service still allows admins and moderators of any forum. The page
+  filter (admin or forum moderator) still applies first, so the page behaves as before.
+- The upload is copied to memory once (the page opened the form file stream several times).
+- Small, invisible differences:
+  - The signature page crashed (null reference) when the user had no rank or group row; it now does nothing.
+  - The dead load of the custom profile values in the country post (`OnPost`) is gone; the values were not used.
+  - The logger category of the moved log entries is now `UserProfileService`. The sources ("Bot Detected") are
+    the same.
+- `AvatarController`, `UserController` and `UserInfoController` stay for 20-12.

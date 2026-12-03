@@ -26,28 +26,18 @@ namespace YAF.Pages.Profile;
 
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
-using System.Web;
 
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using MimeKit;
-
 using Core.Helpers;
-using Core.Model;
 
-using Types.EventProxies;
 using Types.Extensions;
-using Types.Interfaces.Events;
-using Types.Interfaces.Identity;
-using Types.Models;
 
 using YAF.Core.Extensions;
-using YAF.Core.Identity;
 using YAF.Core.Services;
-using YAF.Types.Models.Identity;
+using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Profiles;
 
 /// <summary>
 /// The edit user Settings page
@@ -191,120 +181,38 @@ public class EditSettingsModel : ProfilePage
     /// </summary>
     public async Task<IActionResult> OnPostAsync()
     {
-        if (this.PageBoardContext.BoardSettings.AllowEmailChange && this.Email.IsSet()
-            && !this.Email.Trim().Equals(this.PageBoardContext.PageUser.Email, StringComparison.OrdinalIgnoreCase))
+        var result = await this.Get<IUserProfileService>().UpdateSettingsAsync(
+            this.Get<ICurrentForumUser>(),
+            this.PageBoardContext.PageUserID,
+            new UpdateSettingsCommand
+            {
+                Email = this.Email,
+                CurrentPassword = this.CurrentPassword,
+                TimeZone = this.TimeZone,
+                Theme = this.Theme,
+                Language = this.Language,
+                HideMe = this.HideMe,
+                Activity = this.Activity,
+                AchievementPopup = this.AchievementPopup,
+                PageSize = this.Size
+            });
+
+        if (!result.Succeeded)
         {
-            var newEmail = this.Email.Trim();
-
-            if (!ValidationHelper.IsValidEmail(newEmail))
+            if (result.Failure == ServiceFailure.Validation)
             {
                 this.BindData();
-
-                return this.PageBoardContext.Notify(this.GetText("EDIT_PROFILE", "BAD_EMAIL"), MessageTypes.warning);
             }
 
-            var userFromEmail = await this.Get<IAspNetUsersHelper>().GetUserByEmailAsync(newEmail);
+            return this.FailureResult(result);
+        }
 
-            if (userFromEmail != null)
-            {
-                this.BindData();
-
-                return this.PageBoardContext.Notify(this.GetText("EDIT_PROFILE", "DUPLICATED_EMAIL"), MessageTypes.warning);
-            }
-
-            // the password is needed, a session alone can not take over the account
-            if (!this.IsCurrentPassword(this.PageBoardContext.MembershipUser))
-            {
-                this.BindData();
-
-                return this.PageBoardContext.Notify(this.GetText("EDIT_PROFILE", "WRONG_PASSWORD"), MessageTypes.warning);
-            }
-
-            // the address is changed after it is confirmed (Approve page)
-            await this.SendChangeEmailConfirmationAsync(this.PageBoardContext.MembershipUser, newEmail);
-
+        if (result.Value.ChangeEmailSentTo is not null)
+        {
             this.PageBoardContext.SessionNotify(
-                string.Format(this.GetText("EDIT_PROFILE", "CHANGE_EMAIL_SENT"), this.HtmlEncode(newEmail)),
+                string.Format(this.GetText("EDIT_PROFILE", "CHANGE_EMAIL_SENT"), this.HtmlEncode(result.Value.ChangeEmailSentTo)),
                 MessageTypes.info);
         }
-
-        string language = null;
-        var culture = this.Language;
-        var theme = this.Theme;
-
-        // the selects of turned off options are not shown (and not sent), the user keeps the values
-        var user = this.PageBoardContext.PageUser;
-
-        if (!this.PageBoardContext.BoardSettings.AllowUserTheme)
-        {
-            theme = user.ThemeFile;
-        }
-        else if (this.Theme.IsNotSet() || StaticDataHelper.Themes().All(x => x.Value != this.Theme))
-        {
-            // only the themes of the list (the value is sent by the client)
-            theme = null;
-        }
-
-        // only the time zones of the list, otherwise the user keeps the time zone
-        var timeZone = StaticDataHelper.TimeZones().Any(x => x.Value == this.TimeZone)
-                           ? this.TimeZone
-                           : this.PageBoardContext.PageUser.TimeZone;
-
-        if (!this.PageBoardContext.BoardSettings.AllowUserLanguage)
-        {
-            language = user.LanguageFile;
-            culture = user.Culture;
-        }
-        else if (this.Language.IsNotSet())
-        {
-            culture = null;
-        }
-        else
-        {
-            StaticDataHelper.Cultures().Where(row => culture == row.CultureTag)
-                .ForEach(row => language = row.CultureFile);
-
-            // only the cultures of the list (the value is sent by the client)
-            if (language is null)
-            {
-                culture = null;
-            }
-        }
-
-        // the option is only shown when the users can hide themselves (the value is sent by the client)
-        var hideMe = this.PageBoardContext.BoardSettings.AllowUserHideHimself || this.PageBoardContext.IsAdmin
-                         ? this.HideMe
-                         : user.UserFlags.IsActiveExcluded;
-
-        var flags = this.PageBoardContext.PageUser.UserFlags;
-
-        // the option is only shown when the achievements are enabled (the value is sent by the client)
-        if (this.PageBoardContext.BoardSettings.EnableAchievements)
-        {
-            flags.IsAchievementPopupDisabled = !this.AchievementPopup;
-        }
-
-        // save remaining settings to the DB
-        await this.GetRepository<User>().SaveAsync(
-            this.PageBoardContext.PageUserID,
-            flags,
-            timeZone,
-            language,
-            culture,
-            theme,
-            hideMe,
-            this.Activity,
-            this.Size);
-
-        if (this.PageBoardContext.PageUser.UserFlags.IsGuest)
-        {
-            this.GetRepository<Registry>().Save("timezone", timeZone, this.PageBoardContext.PageBoardID);
-        }
-
-        // clear the cache for this user...
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.PageBoardContext.PageUserID));
-
-        this.Get<IDataCache>().Clear();
 
         // the page stays open (it went to the account without a message)
         return this.PageBoardContext.SessionNotify(
@@ -319,35 +227,13 @@ public class EditSettingsModel : ProfilePage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostEnableTwoFaAsync()
     {
-        // an enabled 2FA can not be replaced by a new key without the current code (disable it first)
-        if (this.PageBoardContext.MembershipUser.TwoFactorEnabled)
-        {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Profile_EditSettings);
-        }
+        var result = await this.Get<IUserProfileService>().EnableTwoFactorAsync(
+            this.Get<ICurrentForumUser>(),
+            this.TwoFactorKey,
+            this.InputCode,
+            this.CurrentPassword);
 
-        // the password is needed, a session alone can not lock the user out with an own authenticator
-        if (!this.IsCurrentPassword(this.PageBoardContext.MembershipUser))
-        {
-            this.BindData();
-
-            return this.PageBoardContext.Notify(this.GetText("EDIT_PROFILE", "WRONG_PASSWORD"), MessageTypes.warning);
-        }
-
-        if (!this.Get<ITwoFactorAuthService>().ValidatePin(this.TwoFactorKey, this.InputCode))
-        {
-            this.BindData();
-
-            return this.PageBoardContext.Notify(this.GetText("EDIT_SETTINGS", "WRONG_CODE"), MessageTypes.warning);
-        }
-
-        await this.Get<IAspNetUsersHelper>().SetTwoFactorEnabledAsync(
-            this.PageBoardContext.MembershipUser,
-            this.TwoFactorKey);
-
-        // the security stamp changed, the other logins end: this login gets the new stamp
-        await this.Get<SignInManager<AspNetUsers>>().RefreshSignInAsync(this.PageBoardContext.MembershipUser);
-
-        return this.Get<ILinkBuilder>().Redirect(ForumPages.Profile_EditSettings);
+        return this.TwoFactorResult(result);
     }
 
     /// <summary>
@@ -356,25 +242,11 @@ public class EditSettingsModel : ProfilePage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDisableTwoFaAsync()
     {
-        // the code must match the stored key of the user (the key of the form is sent by the client)
-        var userKey = this.PageBoardContext.MembershipUser.MobilePIN;
+        var result = await this.Get<IUserProfileService>().DisableTwoFactorAsync(
+            this.Get<ICurrentForumUser>(),
+            this.InputCode);
 
-        if (!this.PageBoardContext.MembershipUser.TwoFactorEnabled || userKey.IsNotSet()
-            || !this.Get<ITwoFactorAuthService>().ValidatePin(userKey, this.InputCode))
-        {
-            this.BindData();
-
-            return this.PageBoardContext.Notify(this.GetText("EDIT_SETTINGS", "WRONG_CODE"), MessageTypes.warning);
-        }
-
-        await this.Get<IAspNetUsersHelper>().SetTwoFactorDisabledAsync(
-            this.PageBoardContext.MembershipUser,
-            userKey);
-
-        // the security stamp changed, the other logins end: this login gets the new stamp
-        await this.Get<SignInManager<AspNetUsers>>().RefreshSignInAsync(this.PageBoardContext.MembershipUser);
-
-        return this.Get<ILinkBuilder>().Redirect(ForumPages.Profile_EditSettings);
+        return this.TwoFactorResult(result);
     }
 
     /// <summary>
@@ -498,53 +370,23 @@ public class EditSettingsModel : ProfilePage
     }
 
     /// <summary>
-    /// Checks the entered current password (accounts of external logins have no password).
+    /// The page after turning the two factor authentication on or off: the page again, or the form with the
+    /// message.
     /// </summary>
-    /// <param name="user">The user.</param>
-    /// <returns>Returns if the password is correct.</returns>
-    private bool IsCurrentPassword(AspNetUsers user)
+    /// <param name="result">The result.</param>
+    /// <returns>The page.</returns>
+    private IActionResult TwoFactorResult(ServiceResult result)
     {
-        if (user.PasswordHash.IsNotSet())
+        if (result.Succeeded)
         {
-            return true;
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Profile_EditSettings);
         }
 
-        return this.CurrentPassword.IsSet() && this.Get<IAspNetUsersHelper>().PasswordHasher
-                   .VerifyHashedPassword(user, user.PasswordHash, this.CurrentPassword) != PasswordVerificationResult.Failed;
-    }
+        if (result.Failure == ServiceFailure.Validation)
+        {
+            this.BindData();
+        }
 
-    /// <summary>
-    /// Sends the confirmation link for the new email address.
-    /// </summary>
-    /// <param name="user">The user.</param>
-    /// <param name="newEmail">The new email address.</param>
-    private async Task SendChangeEmailConfirmationAsync(AspNetUsers user, string newEmail)
-    {
-        var token = await this.Get<AspNetUsersManager>().GenerateChangeEmailTokenAsync(user, newEmail);
-
-        var code = HttpUtility.UrlEncode(token, Encoding.UTF8);
-
-        // only the latest request is valid
-        await this.GetRepository<CheckEmail>().DeleteAsync(c => c.UserID == this.PageBoardContext.PageUserID);
-        await this.GetRepository<CheckEmail>().SaveAsync(this.PageBoardContext.PageUserID, code, newEmail);
-
-        var userName = this.PageBoardContext.PageUser.DisplayOrUserName();
-
-        var changeEmail = new TemplateEmail("CHANGEEMAIL")
-                          {
-                              TemplateParams =
-                              {
-                                  ["{user}"] = userName,
-                                  ["{newemail}"] = newEmail,
-                                  ["{link}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
-                                      ForumPages.Account_Approve,
-                                      new { code }),
-                                  ["{key}"] = code
-                              }
-                          };
-
-        await changeEmail.SendEmailAsync(
-            new MailboxAddress(userName, newEmail),
-            string.Format(this.GetText("EDIT_PROFILE", "CHANGE_EMAIL_SUBJECT"), this.PageBoardContext.BoardSettings.Name));
+        return this.FailureResult(result);
     }
 }

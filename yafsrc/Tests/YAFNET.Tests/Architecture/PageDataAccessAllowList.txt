@@ -77,11 +77,6 @@ PollEdit.cshtml.cs
 PostMessage.cshtml.cs
 PostTopic.cshtml.cs
 Profile/Attachments.cshtml.cs
-Profile/BlockOptions.cshtml.cs
-Profile/EditAvatar.cshtml.cs
-Profile/EditProfile.cshtml.cs
-Profile/EditSettings.cshtml.cs
-Profile/EditSignature.cshtml.cs
 Profile/Subscriptions.cshtml.cs
 ReportPost.cshtml.cs
 SiteMap.cshtml.cs
