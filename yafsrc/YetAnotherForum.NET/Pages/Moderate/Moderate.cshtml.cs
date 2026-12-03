@@ -22,15 +22,12 @@
  * under the License.
  */
 
-using System.Linq;
-
 namespace YAF.Pages.Moderate;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
@@ -82,11 +79,6 @@ public class ModerateModel : ModerateForumPage
     /// </summary>
     private async Task BindDataAsync()
     {
-        this.Forums = this.GetRepository<Forum>()
-            .ModerateList(this.PageBoardContext.PageUserID, this.PageBoardContext.PageBoardID);
-
-        var categories = await this.GetRepository<Category>().GetByBoardIdAsync();
-
-        this.Categories = [.. categories.OrderBy(c => c.SortOrder)];
+        (this.Categories, this.Forums) = await this.Get<IModerationService>().GetOverviewAsync(this.Get<ICurrentForumUser>());
     }
 }

@@ -130,6 +130,8 @@ public sealed class TestBoardContext : IDisposable
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Queries.ForumQueryService>().As<IForumQueryService>()
                 .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Moderation.ModerationService>().As<IModerationService>()
+                .InstancePerLifetimeScope();
         }
 
         builder.RegisterType<Core.Services.Actors.CurrentForumUser>().As<ICurrentForumUser>()

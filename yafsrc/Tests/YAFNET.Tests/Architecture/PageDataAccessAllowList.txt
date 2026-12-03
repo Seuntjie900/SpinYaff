@@ -67,10 +67,6 @@ Email.cshtml.cs
 Install/Install.cshtml.cs
 Members.cshtml.cs
 MessageHistory.cshtml.cs
-Moderate/Forums.cshtml.cs
-Moderate/Moderate.cshtml.cs
-Moderate/ReportedPosts.cshtml.cs
-Moderate/UnapprovedPosts.cshtml.cs
 MoveMessage.cshtml.cs
 MyAccount.cshtml.cs
 MyFriends.cshtml.cs

@@ -34,7 +34,6 @@ using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
-using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Modals;
 using YAF.Types.Models;
@@ -109,11 +108,11 @@ public class ForumsModel : ModerateForumPage
     /// <param name="f">
     /// The forum Id.
     /// </param>
-    public void OnGet(int f)
+    public async Task OnGetAsync(int f)
     {
         this.Input = new ModerateForumsInputModel();
 
-        this.BindData();
+        await this.BindDataAsync();
     }
 
     /// <summary>
@@ -146,7 +145,7 @@ public class ForumsModel : ModerateForumPage
     /// <param name="userId">The user identifier.</param>
     /// <param name="f">The f.</param>
     /// <returns>PartialViewResult.</returns>
-    public IActionResult OnGetEditUser(int userId, int f)
+    public async Task<IActionResult> OnGetEditUserAsync(int userId, int f)
     {
         if (!this.PageBoardContext.IsAdmin)
         {
@@ -154,7 +153,10 @@ public class ForumsModel : ModerateForumPage
         }
 
         // Edit
-        var userForum = this.GetRepository<UserForum>().List(userId, this.PageBoardContext.PageForumID).FirstOrDefault();
+        var userForum = (await this.Get<IModerationService>().GetForumUsersAsync(
+                             this.Get<ICurrentForumUser>(),
+                             this.PageBoardContext.PageForumID,
+                             userId)).FirstOrDefault();
 
         if (userForum is null)
         {
@@ -180,9 +182,9 @@ public class ForumsModel : ModerateForumPage
     /// Called when [post].
     /// </summary>
     /// <param name="f">The f.</param>
-    public void OnPost(int f)
+    public async Task OnPostAsync(int f)
     {
-        this.BindData();
+        await this.BindDataAsync();
     }
 
     /// <summary>
@@ -190,14 +192,15 @@ public class ForumsModel : ModerateForumPage
     /// </summary>
     /// <param name="id">The identifier.</param>
     /// <param name="f">The f.</param>
-    public void OnPostRemoveUser(int id, int f)
+    public async Task OnPostRemoveUserAsync(int id, int f)
     {
-        if (this.PageBoardContext.IsAdmin)
-        {
-            this.GetRepository<UserForum>().Delete(id, this.PageBoardContext.PageForumID);
-        }
+        // only admins (nothing is done for the others)
+        await this.Get<IModerationService>().RemoveUserForumAccessAsync(
+            this.Get<ICurrentForumUser>(),
+            this.PageBoardContext.PageForumID,
+            id);
 
-        this.BindData();
+        await this.BindDataAsync();
     }
 
     /// <summary>
@@ -211,14 +214,14 @@ public class ForumsModel : ModerateForumPage
         if (this.Input.LeavePointer && this.Input.LinkDays < 1)
         {
             // the page is shown again with the topics
-            this.BindData();
+            await this.BindDataAsync();
 
             return this.PageBoardContext.Notify(this.GetText("POINTER_DAYS_INVALID"), MessageTypes.warning);
         }
 
         if (this.Input.ForumListSelected <= 0)
         {
-            this.BindData();
+            await this.BindDataAsync();
 
             return this.PageBoardContext.Notify(this.GetText("CANNOT_MOVE_TO_CATEGORY"), MessageTypes.warning);
         }
@@ -234,11 +237,11 @@ public class ForumsModel : ModerateForumPage
                 return this.Get<ILinkBuilder>().AccessDenied();
             }
 
-            var list = this.SelectedForumTopics();
+            var list = await this.SelectedForumTopicsAsync();
 
             if (list.NullOrEmpty())
             {
-                this.BindData();
+                await this.BindDataAsync();
                 return this.PageBoardContext.Notify(this.GetText("MODERATE", "NOTHING"), MessageTypes.warning);
             }
 
@@ -252,12 +255,12 @@ public class ForumsModel : ModerateForumPage
                     this.Input.LinkDays);
             }
 
-            this.BindData();
+            await this.BindDataAsync();
 
             return this.PageBoardContext.Notify(this.GetText("MODERATE", "MOVED"), MessageTypes.success);
         }
 
-        this.BindData();
+        await this.BindDataAsync();
 
         return this.PageBoardContext.Notify(this.GetText("MODERATE", "MOVE_TO_DIFFERENT"), MessageTypes.danger);
     }
@@ -285,11 +288,11 @@ public class ForumsModel : ModerateForumPage
     /// </summary>
     public async Task<IActionResult> OnPostDeleteTopicsAsync()
     {
-        var list = this.SelectedForumTopics();
+        var list = await this.SelectedForumTopicsAsync();
 
         if (list.NullOrEmpty())
         {
-            this.BindData();
+            await this.BindDataAsync();
 
             return this.PageBoardContext.Notify(this.GetText("MODERATE", "NOTHING"), MessageTypes.warning);
         }
@@ -311,11 +314,11 @@ public class ForumsModel : ModerateForumPage
     /// <returns>The <see cref="IActionResult"/>.</returns>
     private async Task<IActionResult> SetLockedAsync(bool locked)
     {
-        var list = this.SelectedForumTopics();
+        var list = await this.SelectedForumTopicsAsync();
 
         if (list.NullOrEmpty())
         {
-            this.BindData();
+            await this.BindDataAsync();
 
             return this.PageBoardContext.Notify(this.GetText("MODERATE", "NOTHING"), MessageTypes.warning);
         }
@@ -346,24 +349,24 @@ public class ForumsModel : ModerateForumPage
     /// <summary>
     /// Bind data for this control.
     /// </summary>
-    private void BindData()
+    private async Task BindDataAsync()
     {
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value), nameof(SelectListItem.Text));
 
         var baseSize = this.Size;
         var currentPageIndex = this.PageBoardContext.PageIndex;
 
-        this.TopicList = this.GetRepository<Topic>().ListPaged(
+        this.TopicList = await this.Get<IModerationService>().GetForumTopicsAsync(
+            this.Get<ICurrentForumUser>(),
             this.PageBoardContext.PageForumID,
-            this.PageBoardContext.PageUserID,
-            DateTimeHelper.SqlDbMinTime(),
             currentPageIndex,
-            baseSize,
-            this.PageBoardContext.BoardSettings.UseReadTrackingByDatabase);
+            baseSize);
 
         this.ClearPostedList(nameof(this.TopicList));
 
-        this.UserList = this.GetRepository<UserForum>().List(null, this.PageBoardContext.PageForumID);
+        this.UserList = await this.Get<IModerationService>().GetForumUsersAsync(
+            this.Get<ICurrentForumUser>(),
+            this.PageBoardContext.PageForumID);
 
         this.Input.ForumListSelected = 0;
     }
@@ -372,10 +375,18 @@ public class ForumsModel : ModerateForumPage
     /// Gets the selected topics, only the topics of the moderated forum (the list is sent by the client).
     /// </summary>
     /// <returns>Returns the selected topics</returns>
-    private List<PagedTopic> SelectedForumTopics()
+    private async Task<List<PagedTopic>> SelectedForumTopicsAsync()
     {
-        return [.. (this.TopicList ?? []).Where(
-            x => x.Selected && this.GetRepository<Topic>().Exists(
-                     t => t.ID == x.TopicID && t.ForumID == this.PageBoardContext.PageForumID))];
+        var selected = new List<PagedTopic>();
+
+        foreach (var topic in (this.TopicList ?? []).Where(x => x.Selected))
+        {
+            if (await this.Get<IModerationService>().IsTopicInForumAsync(this.PageBoardContext.PageForumID, topic.TopicID))
+            {
+                selected.Add(topic);
+            }
+        }
+
+        return selected;
     }
 }

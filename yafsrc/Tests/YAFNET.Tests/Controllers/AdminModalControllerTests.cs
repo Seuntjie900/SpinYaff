@@ -354,35 +354,35 @@ public class AdminModalControllerTests
 
     [Test]
     [Description("User forum access: a user id is required, the access mask is saved and changed")]
-    public void ModForumUser_Test()
+    public async Task ModForumUser_Test()
     {
         var first = this.AddMask(TestDatabase.BoardId);
         var second = this.AddMask(TestDatabase.BoardId);
         var controller = this.board.CreateController<ModForumUserController>();
 
-        Notification(controller.EditModForumUser(new ModForumUserModal { ForumId = this.forum, AccessMaskID = 1 })).MessageType
+        Notification(await controller.EditModForumUser(new ModForumUserModal { ForumId = this.forum, AccessMaskID = 1 })).MessageType
             .Should().Be(MessageTypes.warning.ToString());
 
-        controller.EditModForumUser(new ModForumUserModal { UserID = this.bob, ForumId = this.forum, AccessMaskID = first });
-        controller.EditModForumUser(new ModForumUserModal { UserID = this.bob, ForumId = this.forum, AccessMaskID = second });
+        await controller.EditModForumUser(new ModForumUserModal { UserID = this.bob, ForumId = this.forum, AccessMaskID = first });
+        await controller.EditModForumUser(new ModForumUserModal { UserID = this.bob, ForumId = this.forum, AccessMaskID = second });
 
         this.Repository<UserForum>().GetSingle(u => u.UserID == this.bob).AccessMaskID.Should().Be(second);
     }
 
     [Test]
     [Description("User forum access can not use users, forums or access masks of another board")]
-    public void ModForumUser_Other_Board_Test()
+    public async Task ModForumUser_Other_Board_Test()
     {
         var mask = this.AddMask(TestDatabase.BoardId);
         var otherMask = this.AddMask(2);
         var otherUser = this.db.AddUser("Other", u => u.BoardID = 2);
         var controller = this.board.CreateController<ModForumUserController>();
 
-        controller.EditModForumUser(new ModForumUserModal { UserID = this.bob, ForumId = this.forum, AccessMaskID = otherMask })
+        (await controller.EditModForumUser(new ModForumUserModal { UserID = this.bob, ForumId = this.forum, AccessMaskID = otherMask }))
             .Should().BeOfType<BadRequestResult>();
-        controller.EditModForumUser(new ModForumUserModal { UserID = otherUser, ForumId = this.forum, AccessMaskID = mask })
+        (await controller.EditModForumUser(new ModForumUserModal { UserID = otherUser, ForumId = this.forum, AccessMaskID = mask }))
             .Should().BeOfType<BadRequestResult>();
-        controller.EditModForumUser(new ModForumUserModal { UserID = this.bob, ForumId = 99999, AccessMaskID = mask })
+        (await controller.EditModForumUser(new ModForumUserModal { UserID = this.bob, ForumId = 99999, AccessMaskID = mask }))
             .Should().BeOfType<BadRequestResult>();
 
         this.Repository<UserForum>().Count(_ => true).Should().Be(0);
@@ -390,18 +390,18 @@ public class AdminModalControllerTests
 
     [Test]
     [Description("Changing a user's access in a forum drops the cached access rights, so it applies at once")]
-    public void ModForumUser_Clears_Access_Test()
+    public async Task ModForumUser_Clears_Access_Test()
     {
         this.board.GrantAccess(this.bob, this.forum);
         var first = this.AddMask(TestDatabase.BoardId);
         var second = this.AddMask(TestDatabase.BoardId);
         var controller = this.board.CreateController<ModForumUserController>();
 
-        controller.EditModForumUser(new ModForumUserModal { UserID = this.bob, ForumId = this.forum, AccessMaskID = first });
+        await controller.EditModForumUser(new ModForumUserModal { UserID = this.bob, ForumId = this.forum, AccessMaskID = first });
         this.ActiveAccessCount(this.bob).Should().Be(0, "a new user access clears the cache");
 
         this.board.RefreshActiveAccess(this.bob);
-        controller.EditModForumUser(new ModForumUserModal { UserID = this.bob, ForumId = this.forum, AccessMaskID = second });
+        await controller.EditModForumUser(new ModForumUserModal { UserID = this.bob, ForumId = this.forum, AccessMaskID = second });
         this.ActiveAccessCount(this.bob).Should().Be(0, "a changed user access clears the cache");
     }
 

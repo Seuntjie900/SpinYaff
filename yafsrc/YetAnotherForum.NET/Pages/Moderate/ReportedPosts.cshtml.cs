@@ -28,8 +28,6 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
 /// <summary>
@@ -101,15 +99,15 @@ public class ReportedPostsModel : ModerateForumPage
     /// </param>
     public async Task<IActionResult> OnPostCopyOverAsync(int messageId)
     {
-        var message = await this.GetForumMessageAsync(messageId);
+        var result = await this.Get<IModerationService>().CopyOverReportedAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageForumID,
+                         messageId);
 
-        if (message is null)
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        // update message text
-        await this.GetRepository<MessageReported>().ReportCopyOverAsync(message);
 
         // bind data
         return await this.BindDataAsync(this.PageBoardContext.PageForumID);
@@ -126,21 +124,15 @@ public class ReportedPostsModel : ModerateForumPage
     /// </param>
     public async Task<IActionResult> OnPostDeleteAsync(int messageId, int topicId)
     {
-        var message = await this.GetForumMessageAsync(messageId);
+        var result = await this.Get<IModerationService>().DeleteReportedMessageAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageForumID,
+                         messageId);
 
-        if (message is null)
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        await this.GetRepository<Message>().DeleteAsync(
-            this.PageBoardContext.PageForumID,
-            message.TopicID,
-            message,
-            true,
-            string.Empty,
-            true,
-            true);
 
         // tell user message was deleted
         this.PageBoardContext.SessionNotify(this.GetText("DELETED"), MessageTypes.info);
@@ -157,12 +149,15 @@ public class ReportedPostsModel : ModerateForumPage
     /// </param>
     public async Task<IActionResult> OnPostResolvedAsync(int messageId)
     {
-        if (await this.GetForumMessageAsync(messageId) is null)
+        var result = await this.Get<IModerationService>().ResolveReportAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageForumID,
+                         messageId);
+
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        await this.GetRepository<Message>().ReportResolveAsync(messageId, this.PageBoardContext.PageUserID);
 
         // tell user message was flagged as resolved
         this.PageBoardContext.SessionNotify(this.GetText("RESOLVEDFEEDBACK"), MessageTypes.success);
@@ -183,12 +178,15 @@ public class ReportedPostsModel : ModerateForumPage
     public async Task<IActionResult> OnPostViewAsync(int messageId)
     {
         // only the messages of the moderated forum (the topic name is in the link)
-        if (await this.GetForumMessageAsync(messageId) is null)
+        var topic = await this.Get<IModerationService>().GetMessageTopicAsync(
+                        this.Get<ICurrentForumUser>(),
+                        this.PageBoardContext.PageForumID,
+                        messageId);
+
+        if (topic is null)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        var topic = await this.GetRepository<Topic>().GetTopicFromMessageAsync(messageId);
 
         return this.Get<ILinkBuilder>().Redirect(
            ForumPages.Post,
@@ -220,7 +218,7 @@ public class ReportedPostsModel : ModerateForumPage
     private async Task<IActionResult> BindDataAsync(int f)
     {
         // get reported posts for this forum
-        var reported = await this.GetRepository<MessageReported>().ListReportedAsync(f);
+        var reported = await this.Get<IModerationService>().GetReportedAsync(this.Get<ICurrentForumUser>(), f);
 
         if (reported.Count == 0)
         {
@@ -231,24 +229,5 @@ public class ReportedPostsModel : ModerateForumPage
         this.Reported = reported;
 
         return this.Page();
-    }
-
-    /// <summary>
-    /// Gets the message, only when it is a message of the moderated forum (the id is sent by the client).
-    /// </summary>
-    /// <param name="messageId">The message identifier.</param>
-    /// <returns>Returns the message or null</returns>
-    private async Task<Message> GetForumMessageAsync(int messageId)
-    {
-        var message = await this.GetRepository<Message>().GetByIdAsync(messageId);
-
-        if (message is null)
-        {
-            return null;
-        }
-
-        var topic = await this.GetRepository<Topic>().GetByIdAsync(message.TopicID);
-
-        return topic?.ForumID == this.PageBoardContext.PageForumID ? message : null;
     }
 }

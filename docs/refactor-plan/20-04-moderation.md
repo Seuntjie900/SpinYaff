@@ -46,3 +46,36 @@ abstraction for custom content is designed in 40-05 and 60-x, and it reuses
 ## Tests
 
 Approve as a moderator / as a non-moderator (fails), approve a spam-flagged message, report → resolve, copy-over.
+
+## Implementation notes
+
+### Done
+
+- `IModerationService` (`YAFNET.Types/Interfaces/Services/Moderation`), `ModerationService`
+  (`YAFNET.Core/Services/Moderation`), events `MessageApprovedEvent` / `MessageRejectedEvent`
+  (`YAFNET.Types/EventProxies/ModerationEvents.cs`).
+- Pages converted (and copied to YAFNET.RazorPages): `Moderate/Moderate`, `Moderate/UnapprovedPosts`,
+  `Moderate/ReportedPosts`, `Moderate/Forums`. All four are off the data access allow-list.
+- `ModForumUserController.EditModForumUser` (the modal that sets a user's access to a forum) uses
+  `SetUserForumAccessAsync` now, ahead of 20-12, because it shares the logic with `Moderate/Forums`.
+- Tests: `Tests/YAFNET.Tests/Services/Moderation/ModerationServiceTests.cs`.
+
+### Deviations from the plan
+
+- The API follows what the pages do, not the sketch above:
+  - Message methods take the `forumId` (the pages have it, and the rights check needs it).
+  - `GetOverviewAsync` returns the categories and moderated forums the overview page shows
+    (no new `ModerationQueueSummary` type). The lists are not paged (they were not paged before).
+  - `ApproveMessageAsync` returns `ServiceResult<bool>`: false when the message was already approved
+    (the page then shows no "approved" notice, as before).
+  - `RejectMessageAsync` has no reason (the page never asked for one).
+  - Added: `GetMessageTopicAsync`, `DeleteReportedMessageAsync`, `GetForumTopicsAsync`,
+    `IsTopicInForumAsync`, `GetForumUsersAsync`.
+- Rights: admins pass too (`actor.IsAdmin || CanModerateAsync`), as the pages allowed before.
+  `SetUserForumAccessAsync` and `RemoveUserForumAccessAsync` need an admin, as before; ids of
+  another board give NotFound.
+- The bulk topic operations of `Moderate/Forums` stay on the page via `ITopicService` (20-03).
+  Note: `Moderate/Forums` soft-deletes topics, while the Posts page erases them. This is the existing
+  behaviour and has not changed.
+- For a non-current actor the service fills ActiveAccess before `Forum.ModerateList` and
+  `Topic.ListPaged` (both join it). For the current user this changes nothing.

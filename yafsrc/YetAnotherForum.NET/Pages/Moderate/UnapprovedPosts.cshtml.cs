@@ -28,8 +28,6 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
 
@@ -105,21 +103,15 @@ public class UnapprovedPostsModel : ModerateForumPage
     /// </param>
     public async Task<IActionResult> OnPostDeleteAsync(int messageId, int topicId)
     {
-        var message = await this.GetForumMessageAsync(messageId);
+        var result = await this.Get<IModerationService>().RejectMessageAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageForumID,
+                         messageId);
 
-        if (message is null)
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        await this.GetRepository<Message>().DeleteAsync(
-            this.PageBoardContext.PageForumID,
-            message.TopicID,
-            message,
-            true,
-            string.Empty,
-            true,
-            true);
 
         // tell user message was deleted
         this.PageBoardContext.SessionNotify(this.GetText("DELETED"), MessageTypes.info);
@@ -136,42 +128,25 @@ public class UnapprovedPostsModel : ModerateForumPage
     /// </param>
     public async Task<IActionResult> OnPostApproveAsync(int messageId)
     {
-        var message = await this.GetForumMessageAsync(messageId);
+        // counted, the mentioned, quoted and watching users are notified
+        var result = await this.Get<IModerationService>().ApproveMessageAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageForumID,
+                         messageId);
 
-        if (message is null)
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        // approved once (by another moderator, the button sent twice): the post would be counted
-        // and the users notified again
-        if (message.MessageFlags.IsApproved)
+        // approved once (by another moderator, the button sent twice): nothing is done again
+        if (!result.Value)
         {
             return await this.BindDataAsync(this.PageBoardContext.PageForumID);
         }
 
-        await this.GetRepository<Message>().ApproveAsync(
-            messageId,
-            this.PageBoardContext.PageForumID);
-
-        // the mentioned and quoted users are notified now (like for a post that doesn't need the approval)
-        var author = await this.GetRepository<User>().GetByIdAsync(message.UserID);
-
-        if (author is not null && !author.UserFlags.IsGuest && author.Activity)
-        {
-            await MentionHelper.NotifyMentionedAndQuotedUsersAsync(
-                message.MessageText,
-                this.PageBoardContext.PageForumID,
-                message.TopicID,
-                message.ID,
-                message.UserID);
-        }
-
         // tell user message was approved
         this.PageBoardContext.SessionNotify(this.GetText("APPROVED"), MessageTypes.success);
-
-        // send notification to watching users...
-        await this.Get<ISendNotification>().ToWatchingUsersAsync(messageId);
 
         // bind data
         return await this.BindDataAsync(this.PageBoardContext.PageForumID);
@@ -211,7 +186,7 @@ public class UnapprovedPostsModel : ModerateForumPage
     private async Task<IActionResult> BindDataAsync(int f)
     {
         // get reported posts for this forum
-        var messages = await this.GetRepository<Message>().UnapprovedAsync(f);
+        var messages = await this.Get<IModerationService>().GetUnapprovedAsync(this.Get<ICurrentForumUser>(), f);
 
         if (messages.NullOrEmpty())
         {
@@ -222,24 +197,5 @@ public class UnapprovedPostsModel : ModerateForumPage
         this.Messages = messages;
 
         return this.Page();
-    }
-
-    /// <summary>
-    /// Gets the message, only when it is a message of the moderated forum (the id is sent by the client).
-    /// </summary>
-    /// <param name="messageId">The message identifier.</param>
-    /// <returns>Returns the message or null</returns>
-    private async Task<Message> GetForumMessageAsync(int messageId)
-    {
-        var message = await this.GetRepository<Message>().GetByIdAsync(messageId);
-
-        if (message is null)
-        {
-            return null;
-        }
-
-        var topic = await this.GetRepository<Topic>().GetByIdAsync(message.TopicID);
-
-        return topic?.ForumID == this.PageBoardContext.PageForumID ? message : null;
     }
 }
