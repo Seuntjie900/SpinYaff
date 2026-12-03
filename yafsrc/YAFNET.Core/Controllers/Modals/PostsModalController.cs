@@ -90,10 +90,11 @@ public class PostsModalController : ForumBaseController
     /// Quick Reply
     /// </summary>
     /// <param name="model">The model.</param>
+    /// <param name="returnUrl">The local url shown after the reply instead of the new post (a page that embeds the discussion).</param>
     /// <returns>IActionResult.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("Reply")]
-    public async Task<IActionResult> Reply([FromBody] QuickReplyModal model)
+    public async Task<IActionResult> Reply([FromBody] QuickReplyModal model, [FromQuery] string returnUrl = null)
     {
         try
         {
@@ -116,6 +117,12 @@ public class PostsModalController : ForumBaseController
 
             if (!outcome.NeedsApproval)
             {
+                // a page that embeds the discussion shows itself again (only a local url)
+                if (returnUrl.IsSet() && this.Url.IsLocalUrl(returnUrl))
+                {
+                    return this.Ok(returnUrl);
+                }
+
                 // redirect to newly posted message
                 return this.Ok(this.Get<ILinkBuilder>().GetMessageLink(outcome.Topic, outcome.Message.ID));
             }

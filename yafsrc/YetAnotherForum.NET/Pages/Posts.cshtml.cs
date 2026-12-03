@@ -41,6 +41,7 @@ using YAF.Types.Extensions;
 using YAF.Types.Modals;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
+using YAF.ViewComponents;
 
 /// <summary>
 /// The Posts list page
@@ -240,16 +241,9 @@ public class PostsModel : ForumPage
     /// (the option of the dialog decides, an unchecked option removed the watch of the topic).
     /// </summary>
     /// <returns>Returns the quick reply dialog.</returns>
-    public async Task<QuickReplyModal> CreateQuickReplyAsync()
+    public Task<QuickReplyModal> CreateQuickReplyAsync()
     {
-        return new QuickReplyModal
-        {
-            TopicWatch = !this.PageBoardContext.IsGuest
-                         && (this.PageBoardContext.PageUser.AutoWatchTopics
-                             || await this.Get<ITopicService>().IsWatchingAsync(
-                                 this.Get<ICurrentForumUser>(),
-                                 this.PageBoardContext.PageTopicID))
-        };
+        return TopicDiscussionViewComponent.CreateQuickReplyAsync(this.PageBoardContext, this.PageBoardContext.PageTopicID);
     }
 
     /// <summary>

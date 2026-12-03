@@ -154,6 +154,36 @@ public class ControllerActionTests
     }
 
     [Test]
+    [Description("A page that embeds the discussion gets its local return url back, other urls are ignored")]
+    public async Task QuickReply_Return_Url_Test()
+    {
+        this.board.BoardSettings.PostFloodDelay = 0;
+
+        Task<IActionResult> ReplyAsync(string text, string returnUrl)
+        {
+            var controller = this.CreateController<PostsModalController>();
+
+            controller.Url = new Microsoft.AspNetCore.Mvc.Routing.UrlHelper(
+                new ActionContext(
+                    controller.HttpContext,
+                    new Microsoft.AspNetCore.Routing.RouteData(),
+                    new Microsoft.AspNetCore.Mvc.Abstractions.ActionDescriptor()));
+
+            return controller.Reply(new QuickReplyModal { QuickReplyEditor = text }, returnUrl);
+        }
+
+        ((OkObjectResult)await ReplyAsync("local", "/custom/discussion?x=1")).Value.Should()
+            .Be("/custom/discussion?x=1");
+
+        var external = (string)((OkObjectResult)await ReplyAsync("external", "https://evil.example/")).Value;
+        var replies = await this.Messages.GetAsync(m => m.TopicID == this.topic && m.UserID == this.bob);
+
+        external.Should().Be($"/post/{replies.Single(m => m.MessageText == "external").ID}");
+        ((string)((OkObjectResult)await ReplyAsync("protocol relative", "//evil.example/")).Value).Should()
+            .StartWith("/post/");
+    }
+
+    [Test]
     [Description("Quick reply is denied without reply access, also when the user can read the forum")]
     public async Task QuickReply_No_Reply_Access_Test()
     {

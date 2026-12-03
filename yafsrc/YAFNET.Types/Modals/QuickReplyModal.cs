@@ -41,4 +41,20 @@ public class QuickReplyModal
     /// </summary>
     /// <value><c>true</c> if [topic watch]; otherwise, <c>false</c>.</value>
     public bool TopicWatch { get; set; }
+
+    /// <summary>
+    /// Gets or sets the topic of the reply (null: the topic of the page). Not a field of the form.
+    /// </summary>
+    public int? TopicId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the forum of the topic (null: the forum of the page). Not a field of the form.
+    /// </summary>
+    public int? ForumId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the local url shown after the reply instead of the new post (e.g. the custom page that
+    /// embeds the discussion). Not a field of the form: the reply action gets it from the query.
+    /// </summary>
+    public string ReturnUrl { get; set; }
 }

@@ -94,9 +94,34 @@ Render test (UITests) for Posts after step 4.
 - Handlers that became async keep their names (`OnGetNewPostsAsync` is still handler `NewPosts`).
 - Tests: `Tests/YAFNET.Tests/Services/Queries/QueryServiceTests.cs`.
 
-### Step 4 (TopicDiscussionViewComponent) — not done
+### Step 4 (TopicDiscussionViewComponent) — done, NOT verified with the UI tests
 
-Extracting the posts list, paging and quick reply of `Posts.cshtml` into a view component changes
-the rendered page. It can only be checked with the UI tests (`YAFNET.Tests.UITests`), which need
-Node.js and a running forum; they cannot run in this environment. Left for a session that can run
-them; the query service it needs is in place.
+**Not checked with the UI tests** (`YAFNET.Tests.UITests` need Node.js and a running forum, which this
+environment does not have). The Posts render test still has to be run before this is trusted. Only the
+compile of the five web projects and the unit tests were run.
+
+- `YetAnotherForum.NET/ViewComponents/TopicDiscussionViewComponent.cs`, view
+  `Pages/Components/TopicDiscussion/default.cshtml`, model `YAFNET.Types/Objects/Model/TopicDiscussionModel.cs`
+  (copied to the RazorPages project).
+- `InvokeAsync(topicId, pageIndex, showQuickReply, returnUrl, messages, showPager)`. Two parameters more than
+  the plan: `messages` (the topic page passes the posts it loaded, because its find-message / unread jump,
+  view counting and session page data stay in the page; a custom page passes `null` and the component loads
+  them with `ITopicQueryService.GetPostsAsync`) and `showPager` (the topic page keeps its pager in the toolbar
+  next to the topic actions, so `false`; a custom page gets a pager below the posts).
+- The component renders the live-posts marker, the posts (`_DisplayPost`, connect message, ad) and the quick
+  reply, the markup moved unchanged from `Posts.cshtml`. `Url.Page("Posts", …)` became `Url.Page("/Posts", …)`
+  (same url on the topic page, also right from a page in another folder).
+- Quick reply: the component checks the rights again (board setting, reply right, locked topic/forum unless
+  moderator, via `IForumAccessService`; the same values as the page for the page's own topic).
+  `QuickReplyModal` got `TopicId`/`ForumId`/`ReturnUrl` (not form fields); `_QuickReply` posts to the topic of
+  the model (default: the page topic) and adds `returnUrl` to the action url only when it is set, so the topic
+  page's markup is unchanged. The plan's "handler" is the existing `PostsModalController.Reply` (already on
+  `IPostingService`, the box is sent by script): it got `[FromQuery] returnUrl` and answers with it instead of
+  the new post's link when `Url.IsLocalUrl` (the component checks it too). Approval still goes to the info page.
+- `PostsModel.CreateQuickReplyAsync` (quick reply dialog) uses `TopicDiscussionViewComponent.CreateQuickReplyAsync`.
+- Limits for custom pages (not needed by the topic page): `_DisplayPost` still reads the board context (post
+  numbers from the page index, moderator buttons from the page forum), so on a page without that topic in its
+  context those are the page's values; the pager builds its links for the current page. Read tracking
+  (`SetTopicRead`) stays with the host page.
+- Test: `ControllerActionTests.QuickReply_Return_Url_Test` (local url returned, external and protocol-relative
+  urls ignored). No unit test renders the component.
