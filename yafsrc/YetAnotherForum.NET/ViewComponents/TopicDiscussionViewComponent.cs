@@ -161,7 +161,7 @@ public class TopicDiscussionViewComponent : ViewComponent
 
         var forumLocked = isPageTopic
                               ? context.PageForum.ForumFlags.IsLocked
-                              : context.GetRepository<Forum>().GetById(topic.ForumID)?.ForumFlags.IsLocked ?? true;
+                              : context.Get<IForumQueryService>().GetForum(topic.ForumID)?.ForumFlags.IsLocked ?? true;
 
         return !topic.TopicFlags.IsLocked && !forumLocked
                || await access.HasRightAsync(actor, topic.ForumID, ForumRight.Moderate);

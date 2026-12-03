@@ -87,4 +87,21 @@ public interface ISubscriptionService
     /// <param name="watchIds">The ids of the watch entries.</param>
     /// <returns>The number of removed entries.</returns>
     Task<ServiceResult<int>> UnwatchTopicsAsync(IForumActor actor, IEnumerable<int> watchIds);
+
+    /// <summary>
+    /// Saves the push subscription of a device of the actor (a new one, or the renewed endpoint and keys of the
+    /// subscription of that device).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="deviceSubscription">The subscription with the device and the user agent.</param>
+    /// <returns>A task.</returns>
+    Task SaveDeviceSubscriptionAsync(IForumActor actor, DeviceSubscription deviceSubscription);
+
+    /// <summary>
+    /// Deletes the push subscription of a device of the actor (when there is one).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="device">The device.</param>
+    /// <returns>A task.</returns>
+    Task DeleteDeviceSubscriptionAsync(IForumActor actor, string device);
 }

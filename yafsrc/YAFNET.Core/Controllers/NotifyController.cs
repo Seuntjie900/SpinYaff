@@ -61,18 +61,17 @@ public class NotifyController : ForumBaseController
     [HttpPost("GetNotifications")]
     public async Task<ActionResult<GridDataSet>> GetNotifications([FromBody] PagedResults pagedResults)
     {
-        var userId = this.PageBoardContext.PageUserID;
         // the values come from the client
         var pageSize = System.Math.Clamp(pagedResults.PageSize, 1, 100);
         var pageNumber = System.Math.Max(pagedResults.PageNumber, 0);
 
-        // the notifications of another user and of the unlocked achievements
-        var activities = await this.GetRepository<Activity>().GetPagedAsync(
-            a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536) && a.Notification,
-            pageNumber,
-            pageSize);
+        // the notifications of another user and of the unlocked achievements, with their topic
+        var (notifications, totalRecords) = await this.Get<IUserNotificationService>().GetNotificationPageAsync(
+                                                this.Get<ICurrentForumUser>(),
+                                                pageNumber,
+                                                pageSize);
 
-        var achievements = activities.Exists(a => a.ActivityFlags.UnlockedAchievement)
+        var achievements = notifications.Exists(n => n.Item1.ActivityFlags.UnlockedAchievement)
                                ? this.Get<IAchievementService>().GetBoardAchievements(this.PageBoardContext.PageBoardID)
                                    .ToDictionary(a => a.ID)
                                : [];
@@ -84,9 +83,12 @@ public class NotifyController : ForumBaseController
                                   this.Get<ICurrentForumUser>(),
                                   ForumRight.Read)).ToHashSet();
 
-        activities.ForEach(
-            activity =>
+        notifications.ForEach(
+            notification =>
                 {
+                    var activity = notification.Item1;
+                    var topic = notification.Item2;
+
                     var messageHolder = new HtmlContentBuilder();
 
                     var iconLabel = new TagBuilder(HtmlTag.Span);
@@ -115,10 +117,6 @@ public class NotifyController : ForumBaseController
 
                         return;
                     }
-
-                    var topic = activity.TopicID.HasValue
-                                    ? this.GetRepository<Topic>().GetById(activity.TopicID.Value)
-                                    : null;
 
                     if (topic is null || !activity.MessageID.HasValue || topic.TopicFlags.IsDeleted
                         || !readableForums.Contains(topic.ForumID))
@@ -212,14 +210,6 @@ public class NotifyController : ForumBaseController
 
                     attachmentItems.Add(attachment);
                 });
-
-        // the total only when the page has items
-        var totalRecords = activities.HasItems()
-                               ? (await this.GetRepository<Activity>().CountAsync(
-                                      a => a.UserID == userId
-                                           && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536)
-                                           && a.Notification)).ToType<int>()
-                               : 0;
 
         return this.Ok(
                 new GridDataSet

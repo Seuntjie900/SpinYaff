@@ -59,7 +59,7 @@ public class Stats : ForumBaseController
     {
         try
         {
-           var activeUsers = await this.GetRepository<Active>().GetAsync(a => a.BoardID == this.Get<BoardSettings>().BoardId);
+            var activeUsers = await this.Get<IMemberQueryService>().GetBoardActiveAsync(this.Get<ICurrentForumUser>());
 
             var browsers = activeUsers
                 .GroupBy(u => new { u.Browser })
@@ -82,9 +82,8 @@ public class Stats : ForumBaseController
                     });
             }
 
-            var users = await this.Get<IDataCache>().GetOrSetAsync(
-                Constants.Cache.RegisteredUsersByMonth,
-                () => this.GetRepository<User>().GetRegisteredUsersByMonthAsync(this.Get<BoardSettings>().BoardId));
+            var users = await this.Get<IMemberQueryService>().GetRecentRegistrationsAsync(
+                            this.Get<ICurrentForumUser>());
 
             var registrations = users
                 .GroupBy(u => new { u.Joined.Date.Year, u.Joined.Date.Month })

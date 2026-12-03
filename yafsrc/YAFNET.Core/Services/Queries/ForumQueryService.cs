@@ -144,4 +144,18 @@ public class ForumQueryService : IForumQueryService, IHaveServiceLocator
 
         return (forums, pager.Count);
     }
+
+    /// <inheritdoc />
+    public List<SelectGroup> SearchForums(IForumActor actor, string searchTerm)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        return this.GetRepository<Forum>().ListAllSorted(actor.BoardId, actor.UserId, searchTerm.Trim());
+    }
+
+    /// <inheritdoc />
+    public Forum GetForum(int forumId)
+    {
+        return this.GetRepository<Forum>().GetById(forumId);
+    }
 }

@@ -42,10 +42,22 @@ public static class DeviceSubscriptionRepositoryExtensions
         /// (the browser renews the subscription with a new endpoint and keys).
         /// </summary>
         /// <param name="deviceSubscription">The device subscription.</param>
-        public async Task AddSubscriptionAsync(DeviceSubscription deviceSubscription )
+        public Task AddSubscriptionAsync(DeviceSubscription deviceSubscription )
         {
-            var userId = BoardContext.Current.PageUserID;
-            var boardId = BoardContext.Current.PageBoardID;
+            return repository.AddSubscriptionAsync(
+                deviceSubscription,
+                BoardContext.Current.PageUserID,
+                BoardContext.Current.PageBoardID);
+        }
+
+        /// <summary>
+        /// Adds new push subscription for a user and device, or updates the existing one.
+        /// </summary>
+        /// <param name="deviceSubscription">The device subscription.</param>
+        /// <param name="userId">The user.</param>
+        /// <param name="boardId">The board.</param>
+        public async Task AddSubscriptionAsync(DeviceSubscription deviceSubscription, int userId, int boardId)
+        {
             var device = deviceSubscription.Device;
 
             if (await repository.ExistsAsync(x => x.UserID == userId && x.BoardID == boardId && x.Device == device))
@@ -73,15 +85,25 @@ public static class DeviceSubscriptionRepositoryExtensions
         /// Deletes the existing push subscription for that user and device (if exist).
         /// </summary>
         /// <param name="userAgent">The Useragent.</param>
-        public async Task DeleteSubscriptionAsync(string userAgent)
+        public Task DeleteSubscriptionAsync(string userAgent)
         {
-            if (await repository.ExistsAsync(x =>
-                    x.UserID == BoardContext.Current.PageUserID && x.BoardID == BoardContext.Current.PageBoardID &&
-                    x.Device == userAgent))
+            return repository.DeleteSubscriptionAsync(
+                userAgent,
+                BoardContext.Current.PageUserID,
+                BoardContext.Current.PageBoardID);
+        }
+
+        /// <summary>
+        /// Deletes the existing push subscription for a user and device (if exist).
+        /// </summary>
+        /// <param name="userAgent">The device.</param>
+        /// <param name="userId">The user.</param>
+        /// <param name="boardId">The board.</param>
+        public async Task DeleteSubscriptionAsync(string userAgent, int userId, int boardId)
+        {
+            if (await repository.ExistsAsync(x => x.UserID == userId && x.BoardID == boardId && x.Device == userAgent))
             {
-                await repository.DeleteAsync(x =>
-                    x.UserID == BoardContext.Current.PageUserID && x.BoardID == BoardContext.Current.PageBoardID &&
-                    x.Device == userAgent);
+                await repository.DeleteAsync(x => x.UserID == userId && x.BoardID == boardId && x.Device == userAgent);
             }
         }
 

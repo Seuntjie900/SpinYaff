@@ -85,4 +85,19 @@ public interface IForumQueryService
     /// <param name="pageSize">The page size.</param>
     /// <returns>The categories with their forums and the number of all forums.</returns>
     (List<SelectGroup> Forums, int Total) GetForumSelectPage(IForumActor actor, int pageIndex, int pageSize);
+
+    /// <summary>
+    /// Searches the forums the actor can read for the search page (the term is trimmed, its case is kept).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="searchTerm">The search term.</param>
+    /// <returns>The forums grouped by category.</returns>
+    List<SelectGroup> SearchForums(IForumActor actor, string searchTerm);
+
+    /// <summary>
+    /// Gets a forum.
+    /// </summary>
+    /// <param name="forumId">The forum.</param>
+    /// <returns>The forum, or <c>null</c>.</returns>
+    Forum GetForum(int forumId);
 }

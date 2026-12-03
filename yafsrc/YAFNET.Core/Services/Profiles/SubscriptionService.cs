@@ -152,4 +152,23 @@ public class SubscriptionService : ISubscriptionService, IHaveServiceLocator
 
         return ServiceResult.Ok(deleted);
     }
+
+    /// <inheritdoc />
+    public Task SaveDeviceSubscriptionAsync(IForumActor actor, DeviceSubscription deviceSubscription)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        return this.GetRepository<DeviceSubscription>().AddSubscriptionAsync(
+            deviceSubscription,
+            actor.UserId,
+            actor.BoardId);
+    }
+
+    /// <inheritdoc />
+    public Task DeleteDeviceSubscriptionAsync(IForumActor actor, string device)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        return this.GetRepository<DeviceSubscription>().DeleteSubscriptionAsync(device, actor.UserId, actor.BoardId);
+    }
 }

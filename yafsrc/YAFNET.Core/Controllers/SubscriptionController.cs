@@ -71,7 +71,9 @@ public class SubscriptionController : ForumBaseController
         deviceSubscription.Device = device;
         deviceSubscription.UserAgent = userAgent;
 
-        await this.GetRepository<DeviceSubscription>().AddSubscriptionAsync(deviceSubscription);
+        await this.Get<ISubscriptionService>().SaveDeviceSubscriptionAsync(
+            this.Get<ICurrentForumUser>(),
+            deviceSubscription);
 
         return this.Ok();
     }
@@ -95,7 +97,7 @@ public class SubscriptionController : ForumBaseController
         var device = PushEndpointHelper.GetDevice(
             PushEndpointHelper.EncodeUserAgent(this.HttpContext.Request.Headers.UserAgent.ToString()));
 
-        await this.GetRepository<DeviceSubscription>().DeleteSubscriptionAsync(device);
+        await this.Get<ISubscriptionService>().DeleteDeviceSubscriptionAsync(this.Get<ICurrentForumUser>(), device);
 
         return this.Ok();
     }

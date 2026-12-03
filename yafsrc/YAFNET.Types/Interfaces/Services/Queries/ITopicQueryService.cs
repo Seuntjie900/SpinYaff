@@ -145,4 +145,37 @@ public interface ITopicQueryService
     /// <param name="pageSize">The page size.</param>
     /// <returns>The topics (empty for an unknown list).</returns>
     List<PagedTopic> GetTopicList(IForumActor actor, TopicListMode mode, DateTime since, int pageIndex, int pageSize);
+
+    /// <summary>
+    /// Checks if the actor can list the topics of a forum to move a post (admins and moderators of the forum, only
+    /// forums of the board).
+    /// </summary>
+    /// <param name="actor">The user.</param>
+    /// <param name="forumId">The forum.</param>
+    /// <returns>If the actor can list the topics.</returns>
+    bool CanListMoveTargets(IForumActor actor, int forumId);
+
+    /// <summary>
+    /// Gets all topics of a forum (cached for five minutes; the search of the move dialog).
+    /// </summary>
+    /// <param name="forumId">The forum.</param>
+    /// <returns>The topics.</returns>
+    List<Topic> GetForumTopicsCached(int forumId);
+
+    /// <summary>
+    /// Gets a page of the topics of a forum, of all times (the move dialog).
+    /// </summary>
+    /// <param name="actor">The user.</param>
+    /// <param name="forumId">The forum.</param>
+    /// <param name="pageIndex">The page.</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <returns>The topics.</returns>
+    List<PagedTopic> GetForumTopicsPaged(IForumActor actor, int forumId, int pageIndex, int pageSize);
+
+    /// <summary>
+    /// Gets the tags of the board of the actor (not cached).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <returns>The tags.</returns>
+    Task<List<Tag>> GetBoardTagsAsync(IForumActor actor);
 }

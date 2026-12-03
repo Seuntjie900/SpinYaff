@@ -26,6 +26,7 @@ namespace YAF.Types.Interfaces.Services;
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 using YAF.Types.Models;
 
@@ -60,4 +61,18 @@ public interface IUserNotificationService
     /// <param name="actor">The actor.</param>
     /// <param name="achievementId">The achievement.</param>
     void MarkAchievementRead(IForumActor actor, int achievementId);
+
+    /// <summary>
+    /// Gets a page of the notifications of the actor that another user caused, and of the unlocked achievements,
+    /// with the topic of each notification of another user (the notification list of the header).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="pageNumber">The page (0 based).</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <returns>The notifications with their topic (<c>null</c> for an achievement, or when the topic is gone), and
+    /// the total; the total is only counted when the page has items (0 otherwise).</returns>
+    Task<(List<Tuple<Activity, Topic>> Notifications, int Total)> GetNotificationPageAsync(
+        IForumActor actor,
+        int pageNumber,
+        int pageSize);
 }

@@ -27,6 +27,7 @@ namespace YAF.Types.Interfaces.Services;
 using System.Threading.Tasks;
 
 using YAF.Types.Objects;
+using YAF.Types.Objects.Model;
 
 /// <summary>
 /// Moderating and watching topics: lock, delete, move, watch.
@@ -78,4 +79,13 @@ public interface ITopicService
     /// <param name="watch">Watch the topic.</param>
     /// <returns>The result.</returns>
     Task<ServiceResult> SetWatchAsync(IForumActor actor, int topicId, bool watch);
+
+    /// <summary>
+    /// Marks a post as the answer of its topic, or removes the mark (only the owner of the topic, not for the own
+    /// posts and deleted posts; the previous answer loses its mark).
+    /// </summary>
+    /// <param name="actor">The owner of the topic.</param>
+    /// <param name="source">The post (of the page data).</param>
+    /// <returns>False when the actor can't mark the post.</returns>
+    Task<bool> ToggleAnswerAsync(IForumActor actor, PagedMessage source);
 }

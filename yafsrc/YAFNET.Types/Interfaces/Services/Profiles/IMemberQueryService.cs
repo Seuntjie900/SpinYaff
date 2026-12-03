@@ -175,4 +175,18 @@ public interface IMemberQueryService
     /// </summary>
     /// <returns>The active users.</returns>
     List<ActiveUser> GetOnlineUsers();
+
+    /// <summary>
+    /// Gets the active users and guests of the board of the actor (the browser and platform statistics).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <returns>The active entries.</returns>
+    Task<List<Active>> GetBoardActiveAsync(IForumActor actor);
+
+    /// <summary>
+    /// Gets the users of the board of the actor who registered in the last two years (cached).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <returns>The users.</returns>
+    Task<List<User>> GetRecentRegistrationsAsync(IForumActor actor);
 }

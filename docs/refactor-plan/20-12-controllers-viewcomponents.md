@@ -77,3 +77,23 @@ returns nothing.
 - `UserInfoController`: `IMemberQueryService.GetOnlineUsers` (the cached online list).
 - The test board context registers `IAttachmentService`.
 - Tests: `Services/Profiles/UserControllerServiceTests.cs`.
+
+### Part 4: posts, topics, notifications, subscriptions, stats, tags, search
+
+- `PostsController.MarkAsAnswer`: `ITopicService.ToggleAnswerAsync` (the topic starter or a moderator; the same checks
+  as before).
+- `TopicController.GetTopics` (the move targets): `ITopicQueryService.CanListMoveTargets`, `GetForumTopicsCached`
+  (the cache `TopicsList_{forumId}`, 5 minutes) and `GetForumTopicsPaged`.
+- `NotifyController`: `IUserNotificationService.GetNotificationPageAsync` (the page with the topic of each
+  notification of another user; the total only when the page has items). The rendering stays in the controller.
+- `SubscriptionController`: `ISubscriptionService.SaveDeviceSubscriptionAsync` and `DeleteDeviceSubscriptionAsync`.
+  The repository methods got overloads with the user and the board; the old ones (the board context) call them.
+- `StatsController`: `IMemberQueryService.GetBoardActiveAsync` and `GetRecentRegistrationsAsync` (the cached
+  registrations of two years). The board is the board of the actor (it was `BoardSettings.BoardId`, the same board).
+- `TagsController`: `ITopicQueryService.GetBoardTagsAsync`.
+- `SearchController`: `IForumQueryService.SearchForums` (the term is trimmed and keeps its case; `SearchForumSelect`
+  of the forum select lowercases it, so it is a separate method).
+- `TopicDiscussionViewComponent`: `IForumQueryService.GetForum`.
+- No controller or view component uses `GetRepository<` or `IDbAccess` any more.
+- The test board context registers `ISubscriptionService` and `IUserNotificationService`.
+- Tests: `Services/Queries/ControllerQueryServiceTests.cs`.

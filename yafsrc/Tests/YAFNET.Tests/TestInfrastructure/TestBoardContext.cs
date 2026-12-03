@@ -140,6 +140,10 @@ public sealed class TestBoardContext : IDisposable
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Profiles.MemberQueryService>().As<IMemberQueryService>()
                 .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Profiles.SubscriptionService>().As<ISubscriptionService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Social.UserNotificationService>().As<IUserNotificationService>()
+                .InstancePerLifetimeScope();
 
             // the admin services (the admin pages and the modal controllers): each class as its interface
             builder.RegisterAssemblyTypes(typeof(Core.Services.Admin.BanAdminService).Assembly)

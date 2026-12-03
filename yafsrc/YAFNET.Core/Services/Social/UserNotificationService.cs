@@ -26,6 +26,7 @@ namespace YAF.Core.Services.Social;
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 using YAF.Core.Model;
 using YAF.Types.Attributes;
@@ -85,5 +86,40 @@ public class UserNotificationService : IUserNotificationService, IHaveServiceLoc
         ArgumentNullException.ThrowIfNull(actor);
 
         this.GetRepository<Activity>().UpdateAchievementNotification(actor.UserId, achievementId);
+    }
+
+    /// <inheritdoc />
+    public async Task<(List<Tuple<Activity, Topic>> Notifications, int Total)> GetNotificationPageAsync(
+        IForumActor actor,
+        int pageNumber,
+        int pageSize)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        var userId = actor.UserId;
+
+        // the notifications of another user and of the unlocked achievements
+        var activities = await this.GetRepository<Activity>().GetPagedAsync(
+                             a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536)
+                                                     && a.Notification,
+                             pageNumber,
+                             pageSize);
+
+        // the topic only for the notifications of another user
+        var notifications = activities.ConvertAll(
+            activity => Tuple.Create(
+                activity,
+                !activity.ActivityFlags.UnlockedAchievement && activity.TopicID.HasValue
+                    ? this.GetRepository<Topic>().GetById(activity.TopicID.Value)
+                    : null));
+
+        // the total only when the page has items
+        var total = activities.Count > 0
+                        ? (await this.GetRepository<Activity>().CountAsync(
+                               a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536)
+                                                       && a.Notification)).ToType<int>()
+                        : 0;
+
+        return (notifications, total);
     }
 }

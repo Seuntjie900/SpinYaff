@@ -28,6 +28,8 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
+using YAF.Core.Extensions;
+using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Types.Attributes;
 using YAF.Types.Models;
@@ -248,5 +250,52 @@ public class TopicQueryService : ITopicQueryService, IHaveServiceLocator
     private Task<bool> CanReadForumAsync(IForumActor actor, int forumId)
     {
         return this.Get<IForumAccessService>().HasRightAsync(actor, forumId, ForumRight.Read);
+    }
+
+    /// <inheritdoc />
+    public bool CanListMoveTargets(IForumActor actor, int forumId)
+    {
+        // only topics of forums the user is admin or moderator of (checked for the requested forum,
+        // not the forum of the current page)
+        if (!actor.IsAdmin && !this.GetRepository<ActiveAccess>().Exists(
+                x => x.UserID == actor.UserId && x.ForumID == forumId && x.ModeratorAccess))
+        {
+            return false;
+        }
+
+        // admins only of the forums of their board
+        var forum = this.GetRepository<Forum>().GetById(forumId);
+
+        return forum is not null && this.GetRepository<Category>().Exists(
+                   c => c.ID == forum.CategoryID && c.BoardID == actor.BoardId);
+    }
+
+    /// <inheritdoc />
+    public List<Topic> GetForumTopicsCached(int forumId)
+    {
+        return this.Get<IDataCache>().GetOrSet(
+            $"TopicsList_{forumId}",
+            () => this.GetRepository<Topic>().Get(t => t.ForumID == forumId),
+            TimeSpan.FromMinutes(5));
+    }
+
+    /// <inheritdoc />
+    public List<PagedTopic> GetForumTopicsPaged(IForumActor actor, int forumId, int pageIndex, int pageSize)
+    {
+        return this.GetRepository<Topic>().ListPaged(
+            forumId,
+            actor.UserId,
+            DateTimeHelper.SqlDbMinTime(),
+            pageIndex,
+            pageSize,
+            false);
+    }
+
+    /// <inheritdoc />
+    public Task<List<Tag>> GetBoardTagsAsync(IForumActor actor)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        return this.GetRepository<Tag>().GetByBoardIdAsync(actor.BoardId);
     }
 }

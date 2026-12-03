@@ -29,8 +29,10 @@ using System.Threading.Tasks;
 
 using YAF.Core.Model;
 using YAF.Types.Attributes;
+using YAF.Types.Flags;
 using YAF.Types.Models;
 using YAF.Types.Objects;
+using YAF.Types.Objects.Model;
 
 /// <summary>
 /// Moderating and watching topics (moved from the Posts and Moderate/Forums pages and <c>PostsModalController</c>).
@@ -190,5 +192,57 @@ public class TopicService : ITopicService, IHaveServiceLocator
         return actor.IsAdmin || await this.Get<IForumAccessService>().HasRightAsync(actor, topic.ForumID, ForumRight.Moderate)
                    ? (topic, null)
                    : (null, ServiceResult.AccessDenied());
+    }
+
+    /// <inheritdoc />
+    public async Task<bool> ToggleAnswerAsync(IForumActor actor, PagedMessage source)
+    {
+        // the flags of the page data can be outdated (e.g. the post was deleted by a moderator in the meantime),
+        // writing them back would undo such changes
+        var current = await this.GetRepository<Message>().GetByIdAsync(source.MessageID);
+
+        if (current is null || current.MessageFlags.IsDeleted || actor.IsGuest
+            || !actor.UserId.Equals(source.TopicOwnerID)
+            || source.UserID.Equals(actor.UserId))
+        {
+            return false;
+        }
+
+        var messageFlags = new MessageFlags(current.Flags);
+
+        if (messageFlags.IsAnswer)
+        {
+            // Remove Current Message
+            messageFlags.IsAnswer = false;
+
+            await this.GetRepository<Message>().UpdateFlagsAsync(source.MessageID, messageFlags.BitValue);
+
+            await this.GetRepository<Topic>().RemoveAnswerMessageAsync(source.TopicID);
+        }
+        else
+        {
+            // Check for duplicates
+            var answerMessageId = this.GetRepository<Topic>().GetAnswerMessage(source.TopicID);
+
+            // the previous answer can be erased (then the topic got no new answer)
+            var message = answerMessageId is null
+                              ? null
+                              : await this.GetRepository<Message>().GetByIdAsync(answerMessageId.Value);
+
+            if (message != null)
+            {
+                var oldMessageFlags = new MessageFlags(message.Flags) { IsAnswer = false };
+
+                await this.GetRepository<Message>().UpdateFlagsAsync(message.ID, oldMessageFlags.BitValue);
+            }
+
+            messageFlags.IsAnswer = true;
+
+            await this.GetRepository<Topic>().SetAnswerMessageAsync(source.TopicID, source.MessageID);
+
+            await this.GetRepository<Message>().UpdateFlagsAsync(source.MessageID, messageFlags.BitValue);
+        }
+
+        return true;
     }
 }
