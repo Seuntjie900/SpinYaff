@@ -34,6 +34,8 @@ using YAF.Core.Extensions;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
+using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The Admin Edit Achievement page.
@@ -43,7 +45,7 @@ public class EditAchievementModel : AdminPage
     /// <summary>
     /// The highest goal and the most points.
     /// </summary>
-    public const int MaxValue = 1000000;
+    public const int MaxValue = SaveAchievementCommand.MaxValue;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="EditAchievementModel"/> class.
@@ -108,8 +110,8 @@ public class EditAchievementModel : AdminPage
                      ? argumentId
                      : this.Input?.Id;
 
-        if (id is not (null or 0) && !this.GetRepository<Achievement>()
-                .Exists(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID))
+        if (id is not (null or 0)
+            && !this.Get<IAchievementAdminService>().IsBoardAchievement(this.Get<ICurrentForumUser>(), id.Value))
         {
             context.Result = this.Get<ILinkBuilder>().AccessDenied();
         }
@@ -119,7 +121,7 @@ public class EditAchievementModel : AdminPage
     /// Shows a new or an existing achievement.
     /// </summary>
     /// <param name="achievementId">The achievement id (none for a new achievement).</param>
-    public void OnGet(int? achievementId = null)
+    public async Task OnGetAsync(int? achievementId = null)
     {
         this.Input = new EditAchievementInputModel();
 
@@ -128,7 +130,9 @@ public class EditAchievementModel : AdminPage
             return;
         }
 
-        var achievement = this.GetRepository<Achievement>().GetById(achievementId.Value);
+        var admin = this.Get<ICurrentForumUser>();
+
+        var achievement = this.Get<IAchievementAdminService>().Get(admin, achievementId.Value);
 
         if (achievement is null)
         {
@@ -150,7 +154,7 @@ public class EditAchievementModel : AdminPage
         this.Input.Rarity = achievement.Rarity;
         this.Input.IsActive = achievement.IsActive;
 
-        this.UserCount = (int)this.GetRepository<UserAchievement>().Count(u => u.AchievementID == achievement.ID);
+        this.UserCount = await this.Get<IAchievementAdminService>().GetUserCountAsync(admin, achievement.ID);
     }
 
     /// <summary>
@@ -159,108 +163,53 @@ public class EditAchievementModel : AdminPage
     /// <returns>The achievements page, or the page again with a message.</returns>
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        // a name of spaces is no name
+        // a name of spaces is no name (the form shows the values without the spaces around them)
         this.Input.Name = this.Input.Name?.Trim();
         this.Input.Description = this.Input.Description?.Trim();
 
-        var message = this.Validate();
+        var admin = this.Get<ICurrentForumUser>();
 
-        if (message != null)
+        var result = await this.Get<IAchievementAdminService>().SaveAsync(
+            admin,
+            new SaveAchievementCommand(
+                this.Input.Id,
+                this.Input.Name,
+                this.Input.Description,
+                this.Input.Icon,
+                this.Input.Type,
+                this.Input.Threshold,
+                this.Input.HasExtraGoal,
+                this.Input.ExtraType,
+                this.Input.ExtraThreshold,
+                this.Input.Points,
+                this.Input.Rarity,
+                this.Input.IsActive));
+
+        if (result.Failure == ServiceFailure.AccessDenied)
         {
-            if (this.Input.Id > 0)
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        if (!result.Succeeded)
+        {
+            // an unknown icon is replaced by the default icon
+            if (result.Error.Tag == "MSG_ICON")
             {
-                this.UserCount = (int)await this.GetRepository<UserAchievement>().CountAsync(u => u.AchievementID == this.Input.Id);
+                this.Input.Icon = AchievementIcons.Default;
             }
 
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITACHIEVEMENT", message), MessageTypes.warning);
+            if (this.Input.Id > 0)
+            {
+                this.UserCount = await this.Get<IAchievementAdminService>().GetUserCountAsync(admin, this.Input.Id);
+            }
+
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
-
-        var achievement = this.Input.Id > 0
-                              ? await this.GetRepository<Achievement>().GetByIdAsync(this.Input.Id)
-                              : new Achievement { BoardID = this.PageBoardContext.PageBoardID };
-
-        var service = this.Get<IAchievementService>();
-
-        // a default achievement keeps the texts of the language files (shown in the language of the user) until
-        // the administrator changes them
-        var defaultName = achievement.TextKey.IsSet()
-                              ? this.GetText("ACHIEVEMENT_DEFAULTS", $"{achievement.TextKey}_NAME")
-                              : null;
-        var defaultDescription = achievement.TextKey.IsSet()
-                                     ? this.GetText("ACHIEVEMENT_DEFAULTS", $"{achievement.TextKey}_DESC")
-                                     : null;
-
-        achievement.Name = this.Input.Name == defaultName ? null : this.Input.Name;
-        achievement.Description = this.Input.Description.IsNotSet() || this.Input.Description == defaultDescription
-                                      ? null
-                                      : this.Input.Description;
-
-        achievement.Icon = this.Input.Icon;
-        achievement.Type = this.Input.Type;
-        achievement.Threshold = this.Input.Threshold;
-        achievement.ExtraType = this.Input.HasExtraGoal ? this.Input.ExtraType : null;
-        achievement.ExtraThreshold = this.Input.HasExtraGoal ? this.Input.ExtraThreshold : null;
-        achievement.Points = this.Input.Points;
-        achievement.Rarity = this.Input.Rarity;
-        achievement.IsActive = this.Input.IsActive;
-
-        if (achievement.ID > 0)
-        {
-            await this.GetRepository<Achievement>().UpdateAsync(achievement);
-        }
-        else
-        {
-            await this.GetRepository<Achievement>().InsertAsync(achievement);
-        }
-
-        service.ClearBoardCache(this.PageBoardContext.PageBoardID);
 
         this.PageBoardContext.SessionNotify(
-            this.GetTextFormatted("MSG_SAVED", this.HtmlEncode(service.GetName(achievement))),
+            this.GetTextFormatted("MSG_SAVED", this.HtmlEncode(result.Value)),
             MessageTypes.success);
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Achievements);
-    }
-
-    /// <summary>
-    /// Checks the input (the values come from the client).
-    /// </summary>
-    /// <returns>The tag of the message, or null if the input is valid.</returns>
-    private string Validate()
-    {
-        if (this.Input.Name.IsNotSet())
-        {
-            return "MSG_NAME";
-        }
-
-        if (!AchievementIcons.IsValid(this.Input.Icon))
-        {
-            this.Input.Icon = AchievementIcons.Default;
-            return "MSG_ICON";
-        }
-
-        if (!Enum.IsDefined(typeof(AchievementType), this.Input.Type)
-            || this.Input.HasExtraGoal && !Enum.IsDefined(typeof(AchievementType), this.Input.ExtraType))
-        {
-            return "MSG_TYPE";
-        }
-
-        if (this.Input.HasExtraGoal && this.Input.ExtraType == this.Input.Type)
-        {
-            return "MSG_SAME_TYPE";
-        }
-
-        if (this.Input.Threshold is < 1 or > MaxValue
-            || this.Input.HasExtraGoal && this.Input.ExtraThreshold is < 1 or > MaxValue)
-        {
-            return "MSG_GOAL";
-        }
-
-        if (this.Input.Points is < 0 or > MaxValue)
-        {
-            return "MSG_POINTS";
-        }
-
-        return !Enum.IsDefined(typeof(AchievementRarity), this.Input.Rarity) ? "MSG_RARITY" : null;
     }
 }

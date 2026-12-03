@@ -35,6 +35,8 @@ using YAF.Types.EventProxies;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Events;
 using YAF.Types.Models;
+using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// Administration Page for managing medals.
@@ -44,7 +46,7 @@ public class MedalsModel : AdminPage
     /// <summary>
     /// Gets or sets the medals (only shown, a bound IOrderedEnumerable can not be created and every post failed).
     /// </summary>
-    public IOrderedEnumerable<Medal> MedalList { get; set; }
+    public List<Medal> MedalList { get; set; }
 
     /// <summary>
     /// Gets or sets the number of users of each medal.
@@ -84,17 +86,7 @@ public class MedalsModel : AdminPage
     public void OnPostDelete(int medalId)
     {
         // only medals of the board
-        if (this.GetRepository<Medal>().Exists(m => m.ID == medalId && m.BoardID == this.PageBoardContext.PageBoardID))
-        {
-            // delete medal
-            this.GetRepository<UserMedal>().Delete(m => m.MedalID == medalId);
-            this.GetRepository<GroupMedal>().Delete(m => m.MedalID == medalId);
-
-            this.GetRepository<Medal>().Delete(m => m.ID == medalId);
-
-            // the medals of the users are cached
-            this.Get<IRaiseEvent>().Raise(new ClearMedalsCacheEvent());
-        }
+        this.Get<IMedalAdminService>().Delete(this.Get<ICurrentForumUser>(), medalId);
 
         // re-bind data
         this.BindData();
@@ -152,13 +144,10 @@ public class MedalsModel : AdminPage
     private void BindData()
     {
         // list medals for this board (by category, then by name)
-        this.MedalList = this.GetRepository<Medal>().Get(m => m.BoardID == this.PageBoardContext.PageBoardID)
-            .OrderBy(m => m.Category.IsSet() ? 0 : 1).ThenBy(m => m.Category).ThenBy(m => m.Name);
+        var medals = this.Get<IMedalAdminService>().List(this.Get<ICurrentForumUser>());
 
-        foreach (var medalId in this.MedalList.Select(medal => medal.ID))
-        {
-            this.UserCounts[medalId] = (int)this.GetRepository<UserMedal>().Count(m => m.MedalID == medalId);
-            this.GroupCounts[medalId] = (int)this.GetRepository<GroupMedal>().Count(m => m.MedalID == medalId);
-        }
+        this.MedalList = medals.Medals;
+        this.UserCounts = medals.UserCounts;
+        this.GroupCounts = medals.GroupCounts;
     }
 }

@@ -29,10 +29,11 @@ namespace YAF.Pages.Admin;
 using System.Linq;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Flags;
 using YAF.Types.Models;
+using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// Add or Edit User Rank Page.
@@ -73,11 +74,7 @@ public class EditRankModel : AdminPage
     /// <returns>Returns the name or null</returns>
     public string GetOtherStartRankName()
     {
-        var id = this.Input?.Id ?? 0;
-
-        return this.GetRepository<Rank>()
-            .Get(x => x.BoardID == this.PageBoardContext.PageBoardID && (x.Flags & 1) == 1 && x.ID != id)
-            .Select(x => x.Name).FirstOrDefault();
+        return this.Get<IRankAdminService>().GetOtherStartRankName(this.Get<ICurrentForumUser>(), this.Input?.Id ?? 0);
     }
 
     /// <summary>
@@ -93,7 +90,7 @@ public class EditRankModel : AdminPage
         }
 
         var rankId = r.Value;
-        var rank = this.GetRepository<Rank>().GetById(rankId);
+        var rank = this.Get<IRankAdminService>().Get(this.Get<ICurrentForumUser>(), rankId);
 
 
         this.Input.Id = rankId;
@@ -117,53 +114,37 @@ public class EditRankModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        // the name is saved without the spaces around it, a name of spaces is no name
+        // the name is saved without the spaces around it (the form shows it so)
         this.Input.Name = this.Input.Name?.Trim();
 
-        if (this.Input.Name.IsNotSet())
+        var result = await this.Get<IRankAdminService>().SaveAsync(
+            this.Get<ICurrentForumUser>(),
+            new SaveRankCommand(
+                this.Input.Id > 0 ? this.Input.Id : null,
+                this.Input.Name,
+                this.Input.IsStart,
+                this.Input.IsLadder,
+                this.Input.MinPosts,
+                this.Input.Style,
+                this.Input.RankPriority,
+                this.Input.Description,
+                this.Input.UsrSigChars,
+                this.Input.UsrSigBBCodes,
+                this.Input.UsrAlbums,
+                this.Input.UsrAlbumImages));
+
+        if (result.Succeeded)
         {
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITRANK", "NEED_NAME"), MessageTypes.warning);
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Ranks);
         }
 
-        // Rank
-        int? rankId = null;
-
-        if (this.Input.Id > 0)
-        {
-            rankId = this.Input.Id;
-        }
-
-        // the name must be unique in the board (also when a rank is renamed), the database refuses a second one
-        if (await this.GetRepository<Rank>().ExistsAsync(
-                r => r.BoardID == this.PageBoardContext.PageBoardID && r.Name == this.Input.Name && r.ID != (rankId ?? 0)))
-        {
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITRANK", "MSG_RANK_EXISTS"), MessageTypes.warning);
-        }
-
-        // the start rank keeps the flag, the new users need a start rank (another rank can be marked as start rank)
-        if (!this.Input.IsStart && rankId.HasValue
-            && await this.GetRepository<Rank>().ExistsAsync(r => r.ID == rankId.Value && (r.Flags & 1) == 1))
+        // the start rank keeps the flag
+        if (result.Error.Tag == "MSG_START_RANK")
         {
             this.Input.IsStart = true;
-
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITRANK", "MSG_START_RANK"), MessageTypes.warning);
         }
 
-        await this.GetRepository<Rank>().SaveAsync(
-            rankId,
-            this.PageBoardContext.PageBoardID,
-            this.Input.Name,
-            new RankFlags { IsStart = this.Input.IsStart, IsLadder = this.Input.IsLadder },
-            this.Input.MinPosts,
-            this.Input.Style,
-            this.Input.RankPriority,
-            this.Input.Description,
-            this.Input.UsrSigChars,
-            this.Input.UsrSigBBCodes,
-            this.Input.UsrAlbums,
-            this.Input.UsrAlbumImages);
-
-        return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Ranks);
+        return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
     }
 
     /// <summary>
@@ -175,7 +156,7 @@ public class EditRankModel : AdminPage
         var id = context.HandlerArguments.TryGetValue("r", out var argument) && argument is int argumentId ? argumentId : this.Input?.Id;
 
         // a negative id is no new item either (it was not checked and the page failed)
-        if (id is not (null or 0) && !this.GetRepository<Rank>().Exists(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID))
+        if (id is not (null or 0) && !this.Get<IRankAdminService>().IsBoardRank(this.Get<ICurrentForumUser>(), id.Value))
         {
             context.Result = this.Get<ILinkBuilder>().AccessDenied();
         }

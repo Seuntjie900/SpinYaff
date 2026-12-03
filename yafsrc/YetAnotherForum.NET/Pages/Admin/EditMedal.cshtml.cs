@@ -31,12 +31,13 @@ using System.IO;
 using System.Linq;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Core.Services;
 using YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 using YAF.Types.Flags;
 using YAF.Types.Models;
+using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Admin;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
@@ -93,7 +94,7 @@ public class EditMedalModel : AdminPage
     public IActionResult OnGetAddUser(int medalId)
     {
         // only medals of this board
-        var medal = this.GetRepository<Medal>().GetSingle(m => m.ID == medalId && m.BoardID == this.PageBoardContext.PageBoardID);
+        var medal = this.Get<IMedalAdminService>().Get(this.Get<ICurrentForumUser>(), medalId);
 
         if (medal is null)
         {
@@ -113,7 +114,7 @@ public class EditMedalModel : AdminPage
 
     public PartialViewResult OnGetAddGroup(int medalId)
     {
-        var groupList = new SelectList(this.GetRepository<Group>().List(boardId: this.PageBoardContext.PageBoardID), nameof(Group.ID), nameof(Group.Name));
+        var groupList = new SelectList(this.Get<IMedalAdminService>().GetGroups(this.Get<ICurrentForumUser>()), nameof(Group.ID), nameof(Group.Name));
 
         return new PartialViewResult
                {
@@ -130,10 +131,10 @@ public class EditMedalModel : AdminPage
     public IActionResult OnGetEditUser(int userId, int medalId)
     {
         // Edit
-        var row = this.GetRepository<UserMedal>().List(userId, medalId).FirstOrDefault();
-
         // only awards of medals of this board
-        if (row is null || row.Item1.BoardID != this.PageBoardContext.PageBoardID)
+        var row = this.Get<IMedalAdminService>().GetUserAward(this.Get<ICurrentForumUser>(), userId, medalId);
+
+        if (row is null)
         {
             return this.NotFound();
         }
@@ -160,10 +161,10 @@ public class EditMedalModel : AdminPage
     public IActionResult OnGetEditGroup(int groupId, int medalId)
     {
         // Edit
-        var row = this.GetRepository<GroupMedal>().List(groupId, medalId).FirstOrDefault();
-
         // only awards of medals of this board
-        if (row is null || row.Item1.BoardID != this.PageBoardContext.PageBoardID)
+        var row = this.Get<IMedalAdminService>().GetGroupAward(this.Get<ICurrentForumUser>(), groupId, medalId);
+
+        if (row is null)
         {
             return this.NotFound();
         }
@@ -194,11 +195,7 @@ public class EditMedalModel : AdminPage
     /// <returns>Returns the categories</returns>
     public List<string> GetCategories()
     {
-        return
-        [
-            .. this.GetRepository<Medal>().Get(m => m.BoardID == this.PageBoardContext.PageBoardID)
-                .Select(m => m.Category).Where(c => c.IsSet()).Distinct().Order()
-        ];
+        return this.Get<IMedalAdminService>().GetCategories(this.Get<ICurrentForumUser>());
     }
 
     /// <summary>
@@ -253,18 +250,11 @@ public class EditMedalModel : AdminPage
     public async Task OnPostRemoveGroupAsync(int id)
     {
         // only awards of a medal of this board (the medal id is sent by the client)
-        if (!await this.IsBoardMedalAsync())
+        if (!await this.Get<IMedalAdminService>().RemoveGroupAsync(this.Get<ICurrentForumUser>(), this.Input?.Id ?? 0, id))
         {
             this.BindData();
             return;
         }
-
-        await this.GetRepository<GroupMedal>().DeleteAsync(
-            medal => medal.GroupID == id
-                     && medal.MedalID == this.Input.Id);
-
-        // remove all user medals...
-        this.RemoveMedalsFromCache();
 
         this.BindLists();
     }
@@ -280,61 +270,40 @@ public class EditMedalModel : AdminPage
     }
 
     /// <summary>
-    /// Removals all medals from the cache...
-    /// </summary>
-    protected void RemoveMedalsFromCache()
-    {
-        // remove all user medals...
-        this.Get<IRaiseEvent>().Raise(new ClearMedalsCacheEvent());
-    }
-
-    /// <summary>
     /// Handles save button click.
     /// </summary>
     public IActionResult OnPostSave()
     {
         this.CreateMedalImagesList();
 
-        // the name is saved without the spaces around it, a name of spaces is no name
+        // the name is saved without the spaces around it (the form shows it so)
         this.Input.Name = this.Input.Name?.Trim();
 
-        if (this.Input.Name.IsNotSet())
-        {
-            this.BindLists();
+        var result = this.Get<IMedalAdminService>().Save(
+            this.Get<ICurrentForumUser>(),
+            new SaveMedalCommand(
+                this.Input.Id,
+                this.Input.Name,
+                this.Input.Description,
+                this.Input.Message,
+                this.Input.Category,
+                this.Input.MedalImage,
+                this.Input.ShowMessage,
+                this.Input.AllowHiding,
+                [.. this.MedalImages.Where(x => x.Value.IsSet()).Select(x => x.Text)]));
 
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITMEDAL", "MSG_NAME"), MessageTypes.warning);
+        if (result.Failure == ServiceFailure.AccessDenied)
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        // only the images of the medals folder (the value is sent by the client, it is shown in the pages)
-        if (this.Input.MedalImage.IsNotSet()
-            || !this.MedalImages.Exists(x => x.Value.IsSet() && x.Text == this.Input.MedalImage))
+        if (!result.Succeeded)
         {
             // the page is shown again with the entered values (and the lists of the page)
             this.BindLists();
 
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITMEDAL", "MSG_IMAGE"), MessageTypes.warning);
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
-
-        var flags = new MedalFlags(0)
-                        {
-                            ShowMessage = this.Input.ShowMessage,
-                            AllowHiding = this.Input.AllowHiding
-                        };
-
-        var medalImage = this.Input.MedalImage;
-
-        // save medal
-        this.GetRepository<Medal>().Save(
-            this.Input.Id,
-            this.Input.Name,
-            this.Input.Description,
-            this.Input.Message,
-            this.Input.Category,
-            medalImage,
-            flags.BitValue);
-
-        // the medals of the users are cached (name, image and message)
-        this.RemoveMedalsFromCache();
 
         // go back to medals administration
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Medals);
@@ -343,33 +312,13 @@ public class EditMedalModel : AdminPage
     public async Task OnPostRemoveUserAsync(int id)
     {
         // only awards of a medal of this board (the medal id is sent by the client)
-        if (!await this.IsBoardMedalAsync())
+        if (!await this.Get<IMedalAdminService>().RemoveUserAsync(this.Get<ICurrentForumUser>(), this.Input?.Id ?? 0, id))
         {
             this.BindData();
             return;
         }
 
-        // delete user-medal
-        await this.GetRepository<UserMedal>().DeleteAsync(
-            medal => medal.UserID == id
-                     && medal.MedalID == this.Input.Id);
-
-        // clear cache...
-        this.Get<IDataCache>().Remove(
-            string.Format(Constants.Cache.UserMedals, id));
-
         this.BindLists();
-    }
-
-    /// <summary>
-    /// Checks if the medal of the form belongs to this board.
-    /// </summary>
-    /// <returns>Returns if the medal belongs to this board</returns>
-    private Task<bool> IsBoardMedalAsync()
-    {
-        var medalId = this.Input?.Id ?? 0;
-
-        return this.GetRepository<Medal>().ExistsAsync(m => m.ID == medalId && m.BoardID == this.PageBoardContext.PageBoardID);
     }
 
     /// <summary>
@@ -384,12 +333,14 @@ public class EditMedalModel : AdminPage
             return;
         }
 
+        var admin = this.Get<ICurrentForumUser>();
+
         // load users and groups who has been assigned this medal
-        this.UserList = this.GetRepository<UserMedal>().List(null, medalId.Value);
+        this.UserList = this.Get<IMedalAdminService>().GetUserAwards(admin, medalId.Value);
 
-        this.GroupList = this.GetRepository<GroupMedal>().List(null, medalId.Value);
+        this.GroupList = this.Get<IMedalAdminService>().GetGroupAwards(admin, medalId.Value);
 
-        var medal = this.GetRepository<Medal>().GetSingle(m => m.ID == medalId.Value);
+        var medal = this.Get<IMedalAdminService>().Get(admin, medalId.Value);
 
         if (medal is null)
         {
@@ -420,8 +371,10 @@ public class EditMedalModel : AdminPage
             return;
         }
 
-        this.UserList = this.GetRepository<UserMedal>().List(null, this.Input.Id);
-        this.GroupList = this.GetRepository<GroupMedal>().List(null, this.Input.Id);
+        var admin = this.Get<ICurrentForumUser>();
+
+        this.UserList = this.Get<IMedalAdminService>().GetUserAwards(admin, this.Input.Id);
+        this.GroupList = this.Get<IMedalAdminService>().GetGroupAwards(admin, this.Input.Id);
     }
 
     /// <summary>
@@ -453,7 +406,7 @@ public class EditMedalModel : AdminPage
         var id = context.HandlerArguments.TryGetValue("medalId", out var argument) && argument is int argumentId ? argumentId : this.Input?.Id;
 
         // a negative id is no new item either (it was not checked and the page failed)
-        if (id is not (null or 0) && !this.GetRepository<Medal>().Exists(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID))
+        if (id is not (null or 0) && !this.Get<IMedalAdminService>().IsBoardMedal(this.Get<ICurrentForumUser>(), id.Value))
         {
             context.Result = this.Get<ILinkBuilder>().AccessDenied();
         }
