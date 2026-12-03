@@ -56,3 +56,29 @@ pages check it); the actor gives the board. Records in `YAFNET.Types/Objects/Com
   already deny them).
 - Kept as is: deleting a rank checks the users and the start flag of any board before the delete of the board's rank;
   opening the edit dialog of a role award clears the medal cache (the page still raises the event).
+
+### Part 2: bb codes, bans, word lists, tags and profile fields
+
+- `IBBCodeAdminService` (`BBCodeAdminService.cs`): `ListPaged`, `GetDefaultNames`, `IsBoardBBCode`, `Get`,
+  `SaveAsync(SaveBBCodeCommand)` (`ADMIN_BBCODE_EDIT` `MSG_NAME`, `ADMIN_REPLACEWORDS_EDIT` `MSG_REGEX_BAD`; a
+  required extension keeps its name), `DeleteAsync` (`ADMIN_BBCODE` `MSG_REQUIRED`), `RestoreAsync` (`MSG_NO_DEFAULT`)
+  and `ExportAsync` (`MSG_NOTHING_SELECTED`; the XML file).
+- `IBanAdminService` (`BanAdminService.cs`, the plan's `IBanService`): one service for the five lists, generic over
+  `BannedIP`, `BannedName`, `BannedEmail`, `BannedUserAgent` and `BannedCountry` (the mask column of each type is
+  mapped in the service, the models have no common interface): `GetPaged` (with the search and the number of matches,
+  `PagedItems<T>`), `Get`, `Test` (IP masks with `IPHelper.IsBanned`, the others with `ValidationHelper.IsBanMatch`),
+  `ExportAsync` (one mask per line), `DeleteAsync` (null for a ban of another board; a lifted IP ban is logged when
+  `LogBannedIP` is set) and `ImportAbuseIpDbBlackListAsync` (`ADMIN_BANNEDIP` `MSG_BLACKLIST_FAILED` as danger). The
+  adding and the import of the dialogs are in the controllers (20-12). The `BanUser` event handler is not changed.
+- `IWordListAdminService` (`WordListAdminService.cs`): the paged spam words with the search, the replace words, `Get`,
+  the XML exports and the deletes (the cached lists are removed as before). The test of the replace words stays in the
+  page (`IBadWordReplace`).
+- `ITagAdminService` (`TagAdminService.cs`): `ListAsync` (the page of tags, the number of matches and the topics of
+  each listed tag) and `DeleteAsync` (false for a tag of another board; the page shows access denied).
+- `IProfileDefinitionAdminService` (`ProfileDefinitionAdminService.cs`): `ListAsync` (with the number of users with a
+  value), `Get` and `DeleteAsync` (with the values of the users). The save of the dialog is in a controller (20-12).
+- `PagedItems<T>` (`Objects/Commands/Admin/PagedItems.cs`) is the page of a list with the number of all matches.
+- Kept as is: the exports of the banned names and user agents are still called `BannedEmailsExport.txt`; the
+  logger category of a lifted IP ban is now `BanAdminService` (the source text is the same).
+- Tests: `BBCodeAdminServiceTests.cs`, `BanAdminServiceTests.cs`, `WordListAdminServiceTests.cs` (also tags and
+  profile fields).

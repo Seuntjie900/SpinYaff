@@ -128,7 +128,7 @@ public class ProfileDefinitionsModel : AdminPage
     public PartialViewResult OnGetEdit(int id)
     {
         // Edit
-        var item = this.GetRepository<ProfileDefinition>().GetSingle(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID) ?? new ProfileDefinition();
+        var item = this.Get<IProfileDefinitionAdminService>().Get(this.Get<ICurrentForumUser>(), id) ?? new ProfileDefinition();
 
         return new PartialViewResult {
                                          ViewName = "Dialogs/EditProfileDefinition",
@@ -156,12 +156,7 @@ public class ProfileDefinitionsModel : AdminPage
     public async Task OnPostDeleteAsync(int id)
     {
         // only profile definitions of the board
-        if (await this.GetRepository<ProfileDefinition>().ExistsAsync(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID))
-        {
-            await this.GetRepository<ProfileCustom>().DeleteAsync(x => x.ProfileDefinitionID == id);
-
-            await this.GetRepository<ProfileDefinition>().DeleteByIdAsync(id);
-        }
+        await this.Get<IProfileDefinitionAdminService>().DeleteAsync(this.Get<ICurrentForumUser>(), id);
 
         await this.BindDataAsync();
     }
@@ -180,22 +175,10 @@ public class ProfileDefinitionsModel : AdminPage
     /// </summary>
     private async Task BindDataAsync()
     {
-        // list all access masks for this board
-       this.List = await this.GetRepository<ProfileDefinition>().GetByBoardIdAsync();
+        // the definitions of the board and the number of the users with a value of each
+        var (list, usageCounts) = await this.Get<IProfileDefinitionAdminService>().ListAsync(this.Get<ICurrentForumUser>());
 
-       // the number of the users with a value of each definition of the board (one query)
-       var boardId = this.PageBoardContext.PageBoardID;
-
-       this.UsageCounts = await this.GetRepository<ProfileCustom>().DbAccess.ExecuteAsync(
-           db =>
-           {
-               var expression = OrmLiteConfig.DialectProvider.SqlExpression<ProfileCustom>()
-                   .Join<ProfileDefinition>((c, d) => d.ID == c.ProfileDefinitionID)
-                   .Where<ProfileDefinition>(d => d.BoardID == boardId)
-                   .GroupBy(c => c.ProfileDefinitionID)
-                   .Select(c => new { c.ProfileDefinitionID, Count = Sql.CountDistinct(c.UserID) });
-
-               return db.DictionaryAsync<int, int>(expression);
-           });
+        this.List = list;
+        this.UsageCounts = usageCounts;
     }
 }

@@ -92,23 +92,9 @@ public class ReplaceWordsModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostExportAsync()
     {
-        var spamWordList = await this.GetRepository<ReplaceWords>().GetByBoardIdAsync();
+        var file = await this.Get<IWordListAdminService>().ExportReplaceWordsAsync(this.Get<ICurrentForumUser>());
 
-        const string fileName = "ReplaceWordsExport.xml";
-
-        var element = new XElement(
-            "YafReplaceWordsList",
-            from spamWord in spamWordList
-            select new XElement(
-                "YafReplaceWords",
-                new XElement("BadWord", spamWord.BadWord),
-                new XElement("GoodWord", spamWord.GoodWord)));
-
-        var writer = new System.Xml.Serialization.XmlSerializer(element.GetType());
-        var stream = new MemoryStream();
-        writer.Serialize(stream, element);
-
-        return this.File(stream.ToArray(), "application/xml", fileName);
+        return this.File(file, "application/xml", "ReplaceWordsExport.xml");
     }
 
     /// <summary>
@@ -118,8 +104,8 @@ public class ReplaceWordsModel : AdminPage
     /// <returns>A Task representing the asynchronous operation.</returns>
     public async Task OnPostDeleteAsync(int id)
     {
-        await this.GetRepository<ReplaceWords>().DeleteAsync(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID);
-        this.Get<IObjectStore>().Remove(Constants.Cache.ReplaceWords);
+        await this.Get<IWordListAdminService>().DeleteReplaceWordAsync(this.Get<ICurrentForumUser>(), id);
+
         await this.BindDataAsync();
     }
 
@@ -160,7 +146,7 @@ public class ReplaceWordsModel : AdminPage
     public PartialViewResult OnGetEdit(int id)
     {
         // Edit
-        var replaceWord = this.GetRepository<ReplaceWords>().GetSingle(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID) ?? new ReplaceWords();
+        var replaceWord = this.Get<IWordListAdminService>().GetReplaceWord(this.Get<ICurrentForumUser>(), id) ?? new ReplaceWords();
 
         return new PartialViewResult {
                                          ViewName = "Dialogs/ReplaceWordsEdit",
@@ -192,6 +178,6 @@ public class ReplaceWordsModel : AdminPage
     /// </summary>
     private async Task BindDataAsync()
     {
-        this.List = await this.GetRepository<ReplaceWords>().GetByBoardIdAsync();
+        this.List = await this.Get<IWordListAdminService>().GetReplaceWordsAsync(this.Get<ICurrentForumUser>());
     }
 }

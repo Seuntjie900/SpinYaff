@@ -6,27 +6,16 @@
 # ReportPost: the report itself is IMessageReportService (20-01), the page still loads the message author for display.
 Admin/Admin.cshtml.cs
 Admin/Attachments.cshtml.cs
-Admin/BBCodes.cshtml.cs
 Admin/Backup.cshtml.cs
-Admin/BannedCountries.cshtml.cs
-Admin/BannedEmails.cshtml.cs
-Admin/BannedIps.cshtml.cs
-Admin/BannedNames.cshtml.cs
-Admin/BannedUserAgents.cshtml.cs
-Admin/EditBBCode.cshtml.cs
 Admin/EventLog.cshtml.cs
 Admin/HostSettings.cshtml.cs
 Admin/Mail.cshtml.cs
 Admin/Pm.cshtml.cs
-Admin/ProfileDefinitions.cshtml.cs
 Admin/ReIndex.cshtml.cs
-Admin/ReplaceWords.cshtml.cs
 Admin/Restore.cshtml.cs
 Admin/RunSql.cshtml.cs
 Admin/Settings.cshtml.cs
 Admin/SpamLog.cshtml.cs
-Admin/SpamWords.cshtml.cs
-Admin/Tags.cshtml.cs
 Admin/TestData.cshtml.cs
 DeleteMessage.cshtml.cs
 EditMessage.cshtml.cs

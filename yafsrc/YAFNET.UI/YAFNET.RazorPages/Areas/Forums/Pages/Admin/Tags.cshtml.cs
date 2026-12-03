@@ -120,16 +120,9 @@ public class TagsModel : AdminPage
     public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
         // only tags of the board
-        if (!await this.GetRepository<Tag>().ExistsAsync(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID))
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
-        await this.GetRepository<TopicTag>().DeleteAsync(x => x.TagID == id);
-
-        await this.GetRepository<Tag>().DeleteByIdAsync(id);
-
-        return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Tags);
+        return await this.Get<ITagAdminService>().DeleteAsync(this.Get<ICurrentForumUser>(), id)
+                   ? this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Tags)
+                   : this.Get<ILinkBuilder>().AccessDenied();
     }
 
     /// <summary>
@@ -140,26 +133,15 @@ public class TagsModel : AdminPage
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value),
             nameof(SelectListItem.Text));
 
-        var currentPageIndex = this.PageBoardContext.PageIndex;
+        // the tags of the board (with the search text in the name) and the number of their topics
+        var (tags, usageCounts) = await this.Get<ITagAdminService>().ListAsync(
+                                      this.Get<ICurrentForumUser>(),
+                                      this.Filter,
+                                      this.PageBoardContext.PageIndex,
+                                      this.Size);
 
-        var boardId = this.PageBoardContext.PageBoardID;
-        var filter = this.Filter?.Trim();
-
-        // the tags of the board (with the search text in the name)
-        System.Linq.Expressions.Expression<Func<Tag, bool>> where = filter.IsSet()
-                                                                         ? x => x.BoardID == boardId && x.TagName.Contains(filter)
-                                                                         : x => x.BoardID == boardId;
-
-        this.List = await this.GetRepository<Tag>().GetPagedAsync(where, currentPageIndex, this.Size);
-
-        this.Count = this.List.NullOrEmpty() ? 0 : (int)await this.GetRepository<Tag>().CountAsync(where);
-
-        // the topics of the listed tags (one query)
-        var ids = this.List.Select(x => x.ID).ToList();
-
-        this.UsageCounts = ids.Count == 0
-                               ? []
-                               : (await this.GetRepository<TopicTag>().GetAsync(x => Sql.In(x.TagID, ids)))
-                               .GroupBy(x => x.TagID).ToDictionary(g => g.Key, g => g.Count());
+        this.List = tags.Items;
+        this.Count = tags.TotalRows;
+        this.UsageCounts = usageCounts;
     }
 }

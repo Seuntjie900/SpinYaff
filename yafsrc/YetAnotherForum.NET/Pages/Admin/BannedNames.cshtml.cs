@@ -130,26 +130,11 @@ public class BannedNamesModel : AdminPage
     /// Export Banned Name(s)
     /// </summary>
     /// <returns>IActionResult.</returns>
-    public IActionResult OnPostExport()
+    public async Task<IActionResult> OnPostExportAsync()
     {
-        var bannedNames = this.GetRepository<BannedName>()
-            .Get(x => x.BoardID == this.PageBoardContext.PageBoardID);
+        var file = await this.Get<IBanAdminService>().ExportAsync<BannedName>(this.Get<ICurrentForumUser>());
 
-        const string fileName = "BannedEmailsExport.txt";
-
-        var stream = new MemoryStream();
-        var streamWriter = new StreamWriter(stream);
-
-        bannedNames.ForEach(
-            name =>
-            {
-                streamWriter.Write(name.Mask);
-                streamWriter.Write(streamWriter.NewLine);
-            });
-
-        streamWriter.Close();
-
-        return this.File(stream.ToArray(), "application/vnd.text", fileName);
+        return this.File(file, "application/vnd.text", "BannedEmailsExport.txt");
     }
 
     /// <summary>
@@ -159,7 +144,7 @@ public class BannedNamesModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
-        await this.GetRepository<BannedName>().DeleteAsync(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID);
+        await this.Get<IBanAdminService>().DeleteAsync<BannedName>(this.Get<ICurrentForumUser>(), id);
 
         this.SearchInput = string.Empty;
 
@@ -207,7 +192,7 @@ public class BannedNamesModel : AdminPage
     public PartialViewResult OnGetEdit(int id)
     {
         // Edit
-        var banned = this.GetRepository<BannedName>().GetSingle(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID) ?? new BannedName();
+        var banned = this.Get<IBanAdminService>().Get<BannedName>(this.Get<ICurrentForumUser>(), id) ?? new BannedName();
 
         return new PartialViewResult
                {
@@ -234,8 +219,7 @@ public class BannedNamesModel : AdminPage
         if (value.IsSet())
         {
             this.TestBox.Value = value;
-            this.TestBox.Matches = [.. this.GetRepository<BannedName>().Get(x => x.BoardID == this.PageBoardContext.PageBoardID)
-                .Select(x => x.Mask).Where(mask => mask.IsSet() && ValidationHelper.IsBanMatch(value, mask))];
+            this.TestBox.Matches = this.Get<IBanAdminService>().Test<BannedName>(this.Get<ICurrentForumUser>(), value);
         }
 
         return this.Page();
@@ -248,32 +232,15 @@ public class BannedNamesModel : AdminPage
     {
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value), nameof(SelectListItem.Text));
 
-        var searchText = this.SearchInput;
-
-        List<BannedName> bannedList;
-
-        if (searchText.IsSet())
-        {
-            bannedList = this.GetRepository<BannedName>().GetPaged(
-                x => x.BoardID == this.PageBoardContext.PageBoardID && x.Mask.Contains(searchText),
-                this.PageBoardContext.PageIndex,
-                this.Size);
-        }
-        else
-        {
-            bannedList = this.GetRepository<BannedName>().GetPaged(
-                x => x.BoardID == this.PageBoardContext.PageBoardID,
-                this.PageBoardContext.PageIndex,
-                this.Size);
-        }
-
-        this.List = bannedList;
+        var bans = this.Get<IBanAdminService>().GetPaged<BannedName>(
+            this.Get<ICurrentForumUser>(),
+            this.SearchInput,
+            this.PageBoardContext.PageIndex,
+            this.Size);
 
         // the search finds the entries that contain the text, the pager counts them
-        this.TotalRows = searchText.IsSet()
-            ? this.GetRepository<BannedName>()
-                .Count(x => x.BoardID == this.PageBoardContext.PageBoardID && x.Mask.Contains(searchText)).ToType<int>()
-            : this.GetRepository<BannedName>().Count(x => x.BoardID == this.PageBoardContext.PageBoardID).ToType<int>();
+        this.List = bans.Items;
+        this.TotalRows = bans.TotalRows;
 
         this.TestBox = new BanTestBox { Placeholder = this.GetText("ADMINMENU", "SPAM_TEST_NAME") };
     }
