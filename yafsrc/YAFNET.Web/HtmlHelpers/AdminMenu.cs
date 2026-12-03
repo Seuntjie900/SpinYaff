@@ -59,7 +59,7 @@ public static class AdminMenuHtmlHelper
     {
         var pagesAccess = context.Get<IDataCache>().GetOrSet(
             string.Format(Constants.Cache.AdminPageAccess, context.PageUserID),
-            () => context.GetRepository<AdminPageUserAccess>().List(context.PageUserID).ToList());
+            () => context.GetRepository<AdminPageUserAccess>().ListGranted(context.PageUserID));
 
         // Admin Admin
         content.AppendHtml(

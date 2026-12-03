@@ -69,8 +69,7 @@ public class AdminPageAccessService : IAdminPageAccessService, IHaveServiceLocat
         var admins = (await this.GetRepository<User>().ListAdminsAsync(admin.BoardId))
             .Where(u => !u.UserFlags.IsHostAdmin).ToList();
 
-        var pages = Enum.GetNames<ForumPages>()
-            .Where(p => p.StartsWith("Admin_") && !ForumPagesExtensions.HostAdminPages.Contains(p)).ToHashSet();
+        var pages = this.GetGrantablePages().ToHashSet();
 
         var granted = admins.ToDictionary(
             u => u.ID,
@@ -85,8 +84,7 @@ public class AdminPageAccessService : IAdminPageAccessService, IHaveServiceLocat
         // the granted pages of the user, the pages of the host admin are not shown
         var granted = this.GetRepository<AdminPageUserAccess>().List(userId)?.Select(a => a.PageName).ToHashSet() ?? [];
 
-        return [.. Enum.GetNames<ForumPages>()
-            .Where(page => page.StartsWith("Admin_") && !ForumPagesExtensions.HostAdminPages.Contains(page))
+        return [.. this.GetGrantablePages()
             .Select(page => new AdminPageUserAccess { UserID = userId, PageName = page, ReadAccess = granted.Contains(page) })];
     }
 
@@ -132,6 +130,49 @@ public class AdminPageAccessService : IAdminPageAccessService, IHaveServiceLocat
             .ToList().ForEach(pageName => this.GetRepository<AdminPageUserAccess>().Delete(userId, pageName));
 
         this.ClearCache(userId);
+    }
+
+    /// <inheritdoc />
+    public List<string> GetGroupAccess(int groupId)
+    {
+        return this.GetRepository<GroupPageAccess>().List(groupId);
+    }
+
+    /// <inheritdoc />
+    public void SetGroupAccess(int groupId, string pageName, bool granted)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(pageName);
+
+        // the pages of the host admin can't be granted
+        if (granted && !ForumPagesExtensions.HostAdminPages.Contains(pageName))
+        {
+            this.GetRepository<GroupPageAccess>().Save(groupId, pageName);
+        }
+        else
+        {
+            this.GetRepository<GroupPageAccess>().Delete(groupId, pageName);
+        }
+
+        // the cached page access (admin menu) of all users
+        this.Get<IDataCache>().RemoveOf<List<AdminPageUserAccess>>();
+    }
+
+    /// <summary>
+    /// The admin pages that can be granted: the admin pages of the forum (not the pages of the host admin) and the
+    /// custom admin pages whose access can be granted (<see cref="PageSecurity.AdminPageAccessGrantable"/>), by
+    /// their key.
+    /// </summary>
+    /// <returns>The names of the pages.</returns>
+    private List<string> GetGrantablePages()
+    {
+        var custom = this.Get<IPageRegistry>().All
+            .Where(d => !d.IsBuiltIn && d.Security is { Audience: PageAudience.Admin, AdminPageAccessGrantable: true })
+            .Select(d => d.Key.Value)
+            .OrderBy(key => key, StringComparer.OrdinalIgnoreCase);
+
+        return [.. Enum.GetNames<ForumPages>()
+            .Where(p => p.StartsWith("Admin_") && !ForumPagesExtensions.HostAdminPages.Contains(p))
+            .Concat(custom)];
     }
 
     /// <summary>

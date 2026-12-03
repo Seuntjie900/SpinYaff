@@ -51,7 +51,24 @@ public static class AdminPageUserAccessRepositoryExtensions
         }
 
         /// <summary>
-        /// Checks if the Admin user has Access to the Admin Page.
+        /// The pages granted to the admin or to one of the groups of the admin (e.g. for the admin menu).
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <returns>The granted pages.</returns>
+        public List<AdminPageUserAccess> ListGranted(int userId)
+        {
+            var pages = repository.List(userId).ToList();
+
+            pages.AddRange(
+                BoardContext.Current.GetRepository<GroupPageAccess>().ListForUser(userId)
+                    .Where(page => !pages.Exists(p => p.PageName == page))
+                    .Select(page => new AdminPageUserAccess { PageName = page, UserID = userId, ReadAccess = true }));
+
+            return pages;
+        }
+
+        /// <summary>
+        /// Checks if the Admin user has Access to the Admin Page (granted to the user or to one of the groups of the user).
         /// </summary>
         /// <param name="userId">
         /// The user id.
@@ -67,7 +84,8 @@ public static class AdminPageUserAccessRepositoryExtensions
         {
             var access = repository.GetSingle(a => a.UserID == userId && a.PageName == pageName);
 
-            return access != null;
+            // the page is granted to the admin or to one of the groups of the admin
+            return access != null || BoardContext.Current.GetRepository<GroupPageAccess>().HasAccess(userId, pageName);
         }
 
         /// <summary>

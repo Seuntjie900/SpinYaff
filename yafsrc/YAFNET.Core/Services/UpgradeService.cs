@@ -273,6 +273,13 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
             migrator.Run();
         }
+
+        if (prevVersion < 1009)
+        {
+            var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration1009));
+
+            migrator.Run();
+        }
     }
 
     /// <summary>
@@ -446,6 +453,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Activity>());
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<AdminPageUserAccess>());
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<Group>());
+        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<GroupPageAccess>());
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<BannedIP>());
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<BannedName>());
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<BannedEmail>());

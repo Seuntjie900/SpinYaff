@@ -32,7 +32,8 @@ using YAF.Types.Models;
 /// <summary>
 /// The admin pages (<see cref="PageAudience.Admin"/> and <see cref="PageAudience.HostAdmin"/>) need an admin. An
 /// admin who is no host admin needs the access to a page whose access can be granted
-/// (<see cref="PageSecurity.AdminPageAccessGrantable"/>).
+/// (<see cref="PageSecurity.AdminPageAccessGrantable"/>): granted to the admin or to one of the groups of the admin
+/// (<see cref="GroupPageAccess"/>).
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 public class AdminRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)

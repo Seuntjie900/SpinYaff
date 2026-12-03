@@ -70,4 +70,20 @@ public interface IAdminPageAccessService
     /// <param name="userId">The user.</param>
     /// <param name="pageNames">The pages (sent by the client).</param>
     void RevokeAll(int userId, IEnumerable<string> pageNames);
+
+    /// <summary>
+    /// The admin pages granted to a group (its admins may use them).
+    /// </summary>
+    /// <param name="groupId">The group.</param>
+    /// <returns>The names of the pages.</returns>
+    List<string> GetGroupAccess(int groupId);
+
+    /// <summary>
+    /// Grants an admin page to a group or revokes it (the pages of the host admin can't be granted). The name of a
+    /// custom page is its key (e.g. <c>Content/Review</c>).
+    /// </summary>
+    /// <param name="groupId">The group.</param>
+    /// <param name="pageName">The name of the page.</param>
+    /// <param name="granted">Grants the page, else revokes it.</param>
+    void SetGroupAccess(int groupId, string pageName, bool granted);
 }

@@ -140,9 +140,18 @@ public class PageAccessEditModel : AdminPage
     /// <summary>
     /// The readable title of an admin page (the entry of the admin menu or the title of the page).
     /// </summary>
-    /// <param name="pageName">The name of the page (e.g. Admin_Forums).</param>
+    /// <param name="pageName">The name of the page (e.g. Admin_Forums, the key of a custom page).</param>
     public string GetPageTitle(string pageName)
     {
+        // a custom admin page (its key): the title of its localization page
+        if (!pageName.StartsWith("Admin_", System.StringComparison.Ordinal)
+            && this.Get<YAF.Types.Pages.IPageRegistry>().TryGet(pageName, out var descriptor))
+        {
+            var customTitle = descriptor.TranslationPage.IsSet() ? this.GetText(descriptor.TranslationPage, "TITLE") : null;
+
+            return customTitle.IsSet() ? customTitle : pageName;
+        }
+
         var (page, tag) = PageTitles.TryGetValue(pageName, out var title) ? title : ("ADMINMENU", pageName.ToUpperInvariant());
 
         // the titles of the edit pages have the name of the item ("Edit User "{0}"")

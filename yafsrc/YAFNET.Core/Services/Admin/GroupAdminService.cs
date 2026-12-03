@@ -147,6 +147,7 @@ public class GroupAdminService : IGroupAdminService, IHaveServiceLocator
         }
 
         await this.GetRepository<GroupMedal>().DeleteAsync(g => g.GroupID == groupId);
+        await this.GetRepository<GroupPageAccess>().DeleteAsync(g => g.GroupID == groupId);
         await this.GetRepository<ForumAccess>().DeleteAsync(g => g.GroupID == groupId);
         await this.GetRepository<UserGroup>().DeleteAsync(g => g.GroupID == groupId);
         await this.GetRepository<Group>().DeleteAsync(g => g.ID == groupId);

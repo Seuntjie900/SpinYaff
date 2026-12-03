@@ -565,6 +565,7 @@ public static class BoardRepositoryExtensions
             foreach (var groupId in groups.Select(g => g.ID))
             {
                 await BoardContext.Current.GetRepository<GroupMedal>().DeleteAsync(x => x.GroupID == groupId);
+                await BoardContext.Current.GetRepository<GroupPageAccess>().DeleteAsync(x => x.GroupID == groupId);
                 await BoardContext.Current.GetRepository<ForumAccess>().DeleteAsync(x => x.GroupID == groupId);
                 await BoardContext.Current.GetRepository<UserGroup>().DeleteAsync(x => x.GroupID == groupId);
                 await BoardContext.Current.GetRepository<Group>().DeleteAsync(x => x.ID == groupId);

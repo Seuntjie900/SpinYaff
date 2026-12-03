@@ -73,6 +73,7 @@ public class Migration01 : MigrationBase
         this.Db.CreateTable<WatchTopic>();
         this.Db.CreateTable<Attachment>();
         this.Db.CreateTable<UserGroup>();
+        this.Db.CreateTable<GroupPageAccess>();
         this.Db.CreateTable<UserForum>();
         this.Db.CreateTable<PrivateMessage>();
         this.Db.CreateTable<ReplaceWords>();

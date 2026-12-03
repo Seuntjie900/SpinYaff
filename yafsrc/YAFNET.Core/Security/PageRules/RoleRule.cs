@@ -24,14 +24,13 @@
 
 namespace YAF.Core.Security.PageRules;
 
-using System;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
+using YAF.Core.Security.Authorization;
 
 /// <summary>
-/// The user must be in one of the groups of the forum (roles) of the page (<see cref="PageSecurity.RequiredRoles"/>).
+/// The user must be in one of the groups of the forum (roles) of the page (<see cref="PageSecurity.RequiredRoles"/>),
+/// checked with the <see cref="ForumRoleRequirement"/>.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 public class RoleRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
@@ -40,19 +39,19 @@ public class RoleRule(IServiceLocator serviceLocator) : PageSecurityRule(service
     public override int Order => 800;
 
     /// <inheritdoc />
-    public override Task<IActionResult> EvaluateAsync(PageSecurityContext context)
+    public override async Task<IActionResult> EvaluateAsync(PageSecurityContext context)
     {
         var roles = context.Security.RequiredRoles;
 
         if (roles is null || roles.Length == 0)
         {
-            return Task.FromResult<IActionResult>(null);
+            return null;
         }
 
-        var groups = context.Board.IsGuest ? [] : this.GetRepository<UserGroup>().List(context.Board.PageUserID);
+        var inRole = await this.Get<IForumAuthorization>().IsMetAsync(
+                         this.Get<ICurrentForumUser>(),
+                         new ForumRoleRequirement(roles));
 
-        var inRole = groups.Exists(g => roles.Contains(g.Name, StringComparer.OrdinalIgnoreCase));
-
-        return Task.FromResult(inRole ? null : this.Deny(context));
+        return inRole ? null : this.Deny(context);
     }
 }
