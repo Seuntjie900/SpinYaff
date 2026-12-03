@@ -165,26 +165,13 @@ public class AdminModel : AdminPage
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.HostAdminPermissionsAreRequired);
         }
 
-        var unApprovedUsers = await this.GetRepository<User>().GetUnApprovedUsersAsync(this.PageBoardContext.PageBoardID);
+        // only not approved users of the board
+        var result = await this.Get<IAdminDashboardService>().ResendVerificationAsync(this.Get<ICurrentForumUser>(), id);
 
-        var userUnApproved = unApprovedUsers.Find(x => x.ID == id);
-
-        if (userUnApproved is null)
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        var user = await this.Get<IAspNetUsersHelper>().GetUserByNameAsync(userUnApproved.Name);
-
-        if (user is null)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
-        // a new link (only a hash of the key is stored), the old link is no longer valid
-        await this.GetRepository<CheckEmail>().DeleteAsync(c => c.UserID == userUnApproved.ID);
-
-        await this.Get<ISendNotification>().SendVerificationEmailAsync(user, userUnApproved.Email, userUnApproved.ID);
 
         await this.BindDataAsync(p, p2);
 
@@ -205,23 +192,12 @@ public class AdminModel : AdminPage
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.HostAdminPermissionsAreRequired);
         }
 
-        if (await this.GetRepository<BannedIP>().ExistsAsync(x => x.Mask == mask))
+        // an address that is banned already is not banned again
+        if (!await this.Get<IAdminDashboardService>().BanIpAsync(this.Get<ICurrentForumUser>(), mask))
         {
             await this.BindDataAsync(p, p2);
             return this.Page();
         }
-
-        var bannedIp = new BannedIP
-        {
-            BoardID = this.PageBoardContext.PageBoardID,
-            Mask = mask,
-            Reason = "-",
-            UserID = this.PageBoardContext.PageUserID,
-            Since = DateTime.UtcNow
-        };
-
-
-        await this.GetRepository<BannedIP>().InsertAsync(bannedIp);
 
         await this.BindDataAsync(p, p2);
 
@@ -273,12 +249,7 @@ public class AdminModel : AdminPage
         }
 
         // only not approved users of the board
-        var unApprovedUsers = await this.GetRepository<User>().GetUnApprovedUsersAsync(this.PageBoardContext.PageBoardID);
-
-        if (unApprovedUsers.Exists(x => x.ID == id))
-        {
-            await this.Get<IAspNetUsersHelper>().ApproveUserAsync(id);
-        }
+        await this.Get<IAdminDashboardService>().ApproveAsync(this.Get<ICurrentForumUser>(), id);
 
         await this.BindDataAsync(p, p2);
     }
@@ -348,8 +319,7 @@ public class AdminModel : AdminPage
     /// <returns>True if the page access of the admin contains the page.</returns>
     private bool HasPageAccess(ForumPages page)
     {
-        return this.PageBoardContext.PageUser.UserFlags.IsHostAdmin
-               || this.GetRepository<AdminPageUserAccess>().HasAccess(this.PageBoardContext.PageUserID, page.ToString());
+        return this.Get<IAdminDashboardService>().HasPageAccess(this.Get<ICurrentForumUser>(), page);
     }
 
     /// <summary>
@@ -448,21 +418,11 @@ public class AdminModel : AdminPage
     /// </param>
     private void BindActiveUserData(int p)
     {
-        var activeUsers = this.GetRepository<Active>().ListUsersPaged(
-            this.PageBoardContext.PageUserID,
-            true,
-            true,
-            p,
-            this.Size);
+        var admin = this.Get<ICurrentForumUser>();
 
-        this.ActiveUserList = activeUsers;
+        this.ActiveUserList = this.Get<IAdminDashboardService>().GetActiveUsers(admin, p, this.Size);
 
-        this.ActiveUserIpList =
-        [
-            .. this.GetRepository<Active>().GetByBoardId().GroupBy(x => x.IP)
-                .Select(a => new StatsData { Label = a.Key, Data = a.Count() })
-                .OrderByDescending(x => x.Data)
-        ];
+        this.ActiveUserIpList = this.Get<IAdminDashboardService>().GetActiveIps(admin);
     }
 
 
@@ -490,8 +450,7 @@ public class AdminModel : AdminPage
         await this.BindUnverifiedUsersAsync(p2);
 
         // get stats for current board
-        var data = await this.Get<IDataCache>().GetOrSetAsync(
-            Constants.Cache.AdminStats, () => this.GetRepository<Board>().StatsAsync(this.PageBoardContext.PageBoardID));
+        var data = await this.Get<IAdminDashboardService>().GetStatsAsync(this.Get<ICurrentForumUser>());
 
         this.Stats = data;
 
@@ -520,14 +479,11 @@ public class AdminModel : AdminPage
         this.Input.DayTopics = $"{data.Topics / days:N2}";
         this.Input.DayUsers = $"{data.Users / days:N2}";
 
-        try
-        {
-            this.Input.DBSize = $"{await this.Get<IDbAccess>().GetDatabaseSizeAsync()} MB";
-        }
-        catch (Exception)
-        {
-            this.Input.DBSize = this.GetText("ADMIN_ADMIN", "ERROR_DATABASESIZE");
-        }
+        var databaseSize = await this.Get<IAdminDashboardService>().GetDatabaseSizeAsync();
+
+        this.Input.DBSize = databaseSize.HasValue
+                                ? $"{databaseSize} MB"
+                                : this.GetText("ADMIN_ADMIN", "ERROR_DATABASESIZE");
 
         this.BindActiveUserData(p);
 
@@ -544,8 +500,7 @@ public class AdminModel : AdminPage
     private async Task BindUnverifiedUsersAsync(int p2)
     {
         // the newest accounts first (a new registration was on the last page)
-        var unverifiedUsers = (await this.GetRepository<User>().GetUnApprovedUsersAsync(this.PageBoardContext.PageBoardID))
-            .OrderByDescending(u => u.Joined).ThenByDescending(u => u.ID).ToList();
+        var unverifiedUsers = await this.Get<IAdminDashboardService>().GetUnapprovedUsersAsync(this.Get<ICurrentForumUser>());
 
         var pager = new Paging {
                                    CurrentPageIndex = p2 - 1,

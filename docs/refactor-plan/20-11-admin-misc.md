@@ -116,3 +116,22 @@ pages check it); the actor gives the board. Records in `YAFNET.Types/Objects/Com
 - `IMaintenanceService.GetSqlVersionAsync(host)` for the HostSettings page. The rest of HostSettings uses
   `BoardSettingsService` and the caches as before (no data access).
 - Tests: `SettingsAdminServiceTests.cs`.
+
+### Part 5: admin dashboard and test data
+
+- `IAdminDashboardService` (`AdminDashboardService.cs`, the Admin page): the page access of the admin (host admins
+  use all pages), the unapproved users of the board (the newest first), a new verification mail (access denied for
+  another user), the approval, the IP ban of an active user (false when the address is banned already; the check
+  looks at the bans of all boards, as before), the cached statistics, the database size (null when it can't be
+  read) and the active users and their IP addresses. The delete of unapproved users stays in the page
+  (`IAspNetUsersHelper`).
+- `ITestDataService` (`TestDataService.cs`, host admins only, it throws for other users): the lists of the page and
+  `CreateAsync(host, TestDataInputModel)`, which returns a `TestDataReport` (the text and the notices, e.g. a user
+  that was not created, which the page shows in their order). The generator code of the page moved unchanged into a
+  private `Generator` class of the service (the page user is the actor). The plan's "rewrite on top of the new
+  services" was not done: the generator creates boards, forums, topics and posts in other boards, which the board
+  services don't allow, and the rewrite would change the generated data.
+- Kept as is: the logger category of the test data report is now `TestDataService`.
+- Tests: `AdminDashboardServiceTests.cs`, `TestDataServiceTests.cs`.
+- With this part the admin pages no longer access the database; the allow-list keeps the posting pages, Install
+  and SiteMap (20-12).

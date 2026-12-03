@@ -4,8 +4,6 @@
 # that no longer accesses the database. Part 20-13 empties the list.
 #
 # ReportPost: the report itself is IMessageReportService (20-01), the page still loads the message author for display.
-Admin/Admin.cshtml.cs
-Admin/TestData.cshtml.cs
 DeleteMessage.cshtml.cs
 EditMessage.cshtml.cs
 Install/Install.cshtml.cs
