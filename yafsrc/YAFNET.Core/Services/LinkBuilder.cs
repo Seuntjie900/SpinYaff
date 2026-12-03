@@ -248,20 +248,14 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </returns>
     public string GetLink(ForumPages page, object values)
     {
-        var routeValues = new RouteValueDictionary(values);
+        return this.GetLink(PageKey.From(page), values);
+    }
 
-        if (routeValues.ContainsKey("name"))
-        {
-            // the name can be missing (e.g. of a deleted user)
-            routeValues["name"] = UrlRewriteHelper.CleanStringForUrl(routeValues["name"]?.ToString() ?? string.Empty);
-        }
+    /// <inheritdoc />
+    public string GetLink(PageKey page, object values = null)
+    {
+        var routeValues = this.GetRouteValues(page, values, keepArea: true);
 
-        if (this.Get<BoardConfiguration>().Area.IsSet() && !routeValues.ContainsKey("area"))
-        {
-            routeValues.AddOrUpdate("area", this.Get<BoardConfiguration>().Area);
-        }
-
-        var pageName = page.GetPageName();
         var linkGenerator = this.Get<LinkGenerator>();
 
         // IUrlHelper requires a current HttpContext, which isn't available outside an
@@ -271,8 +265,8 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
         var httpContext = this.Get<IHttpContextAccessor>().HttpContext;
 
         return httpContext is not null
-            ? linkGenerator.GetPathByPage(httpContext, pageName, values: routeValues)
-            : linkGenerator.GetPathByPage(pageName, values: routeValues);
+            ? linkGenerator.GetPathByPage(httpContext, page.PagePath, values: routeValues)
+            : linkGenerator.GetPathByPage(page.PagePath, values: routeValues);
     }
 
     /// <summary>
@@ -302,6 +296,14 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// URL to the given page with parameters.
     /// </returns>
     public string GetAbsoluteLink(ForumPages page, object values)
+    {
+        var url = this.Get<ILinkBuilder>().GetLink(page, values);
+
+        return $"{this.Get<BoardInfo>().ForumBaseUrl}{url}";
+    }
+
+    /// <inheritdoc />
+    public string GetAbsoluteLink(PageKey page, object values = null)
     {
         var url = this.Get<ILinkBuilder>().GetLink(page, values);
 
@@ -338,33 +340,28 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// </param>
     public IActionResult Redirect(ForumPages page, object values)
     {
-        var routeValues = new RouteValueDictionary(values);
+        return this.Redirect(PageKey.From(page), values);
+    }
 
-        if (routeValues.ContainsKey("name"))
-        {
-            // the name can be missing (e.g. of a deleted user)
-            routeValues["name"] = UrlRewriteHelper.CleanStringForUrl(routeValues["name"]?.ToString() ?? string.Empty);
-        }
-
-        if (this.Get<BoardConfiguration>().Area.IsSet())
-        {
-            routeValues.AddOrUpdate("area", this.Get<BoardConfiguration>().Area);
-        }
+    /// <inheritdoc />
+    public IActionResult Redirect(PageKey page, object values = null)
+    {
+        var routeValues = this.GetRouteValues(page, values, keepArea: false);
 
         if (BoardContext.Current.CurrentForumPage is not null)
         {
-            return BoardContext.Current.CurrentForumPage.RedirectToPage(page.GetPageName(), null, routeValues);
+            return BoardContext.Current.CurrentForumPage.RedirectToPage(page.PagePath, null, routeValues);
         }
 
         if (BoardContext.Current.CurrentForumController is not null)
         {
-            return BoardContext.Current.CurrentForumController.RedirectToPage(page.GetPageName(), null, routeValues);
+            return BoardContext.Current.CurrentForumController.RedirectToPage(page.PagePath, null, routeValues);
         }
 
         // outside a page or controller (e.g. a middleware) redirect to the full link, including the values
         var link = this.GetLink(page, values);
 
-        this.Get<IHttpContextAccessor>().HttpContext?.Response.Redirect(link.IsSet() ? link : page.GetPageName());
+        this.Get<IHttpContextAccessor>().HttpContext?.Response.Redirect(link.IsSet() ? link : page.PagePath);
 
         return new EmptyResult();
     }
@@ -380,5 +377,49 @@ public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Info,
             new {info = infoMessage.ToType<int>()});
+    }
+
+    /// <summary>
+    /// The route values of a link to a page: the name is cleaned for the url, the area is the area of the page.
+    /// </summary>
+    /// <param name="page">The page.</param>
+    /// <param name="values">The values.</param>
+    /// <param name="keepArea">Keep an area in the values (the links do, the redirects replace it).</param>
+    /// <returns>The route values.</returns>
+    private RouteValueDictionary GetRouteValues(PageKey page, object values, bool keepArea)
+    {
+        var routeValues = new RouteValueDictionary(values);
+
+        if (routeValues.ContainsKey("name"))
+        {
+            // the name can be missing (e.g. of a deleted user)
+            routeValues["name"] = UrlRewriteHelper.CleanStringForUrl(routeValues["name"]?.ToString() ?? string.Empty);
+        }
+
+        var area = this.GetArea(page);
+
+        if (area is not null && (!keepArea || !routeValues.ContainsKey("area")))
+        {
+            routeValues.AddOrUpdate("area", area);
+        }
+
+        return routeValues;
+    }
+
+    /// <summary>
+    /// The area of a page: its own area (an empty one is the root of the application), else the area of the forum.
+    /// </summary>
+    /// <param name="page">The page.</param>
+    /// <returns>The area, or null when the link has no area.</returns>
+    private string GetArea(PageKey page)
+    {
+        if (this.Get<IPageRegistry>().TryGet(page, out var descriptor) && descriptor.Area is not null)
+        {
+            return descriptor.Area;
+        }
+
+        var forumArea = this.Get<BoardConfiguration>().Area;
+
+        return forumArea.IsSet() ? forumArea : null;
     }
 }

@@ -25,6 +25,7 @@
 namespace YAF.Core.Helpers;
 
 using System;
+using System.Collections.Generic;
 
 using Microsoft.AspNetCore.Mvc.ApplicationModels;
 
@@ -38,6 +39,28 @@ using YAF.Types.Extensions;
 public class ShortRouteConvention : IPageRouteModelConvention
 {
     /// <summary>
+    /// The page registry, or null (the pages of the forum only).
+    /// </summary>
+    private readonly IPageRegistry registry;
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ShortRouteConvention"/> class for the pages of the forum.
+    /// </summary>
+    public ShortRouteConvention()
+    {
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ShortRouteConvention"/> class: the segments come from the pages of
+    /// the registry (<see cref="PageDescriptor.ShortRouteSegment"/>).
+    /// </summary>
+    /// <param name="registry">The page registry.</param>
+    public ShortRouteConvention(IPageRegistry registry)
+    {
+        this.registry = registry;
+    }
+
+    /// <summary>
     /// Applies the short url segment to the routes of the page.
     /// </summary>
     /// <param name="model">The page route model.</param>
@@ -45,7 +68,12 @@ public class ShortRouteConvention : IPageRouteModelConvention
     {
         var page = model.ViewEnginePath.TrimStart('/');
 
-        if (!ForumRouteHelper.PageSegments.TryGetValue(page, out var segment))
+        // the segment of a page of the registry (also a custom page), else of the pages of the forum
+        var segment = this.registry?.TryGetByPath(model.ViewEnginePath, out var descriptor) == true
+                          ? descriptor.ShortRouteSegment
+                          : ForumRouteHelper.PageSegments.GetValueOrDefault(page);
+
+        if (segment.IsNotSet())
         {
             return;
         }

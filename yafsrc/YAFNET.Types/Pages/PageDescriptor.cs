@@ -68,7 +68,8 @@ public sealed class PageDescriptor
     public PageKind Kind { get; init; }
 
     /// <summary>
-    /// Gets the tag of the text that the active users list shows for the page (page <c>ACTIVELOCATION</c>), or null.
+    /// Gets the tag of the text that the active users list shows for the page, or null: of the page <c>ACTIVELOCATION</c>
+    /// for a page of the forum, of the <see cref="TranslationPage"/> for a custom page (without a tag it shows its title).
     /// </summary>
     public string LocationTextTag { get; init; }
 

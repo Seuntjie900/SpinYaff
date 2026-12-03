@@ -67,3 +67,16 @@ public class TestCustomAdminPage() : CustomForumPage(Key)
     /// </summary>
     public const string Key = "Test/Admin";
 }
+
+/// <summary>
+/// A custom page at the root of the application (outside the area of the forum), with a short route and a location
+/// text.
+/// </summary>
+[ForumPageDescriptor(Key, TranslationPage = "TEST_ROOT", Area = "", ShortRouteSegment = "root", LocationTextTag = "VIEWING")]
+public class TestCustomRootPage() : CustomForumPage(Key)
+{
+    /// <summary>
+    /// The key of the page.
+    /// </summary>
+    public const string Key = "Test/Root";
+}

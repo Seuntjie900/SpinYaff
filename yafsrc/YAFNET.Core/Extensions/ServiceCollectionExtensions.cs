@@ -84,7 +84,8 @@ public static class ServiceCollectionExtensionsExtensions
 
             services.AddOutputCache();
 
-            services.Configure<RazorPagesOptions>(options => options.Conventions.Add(new ShortRouteConvention()));
+            // the short routes of the pages, also of the custom pages (from the page registry in the container)
+            services.AddSingleton<IConfigureOptions<RazorPagesOptions>, ShortRouteConventionSetup>();
 
             return services;
         }

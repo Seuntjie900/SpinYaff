@@ -54,3 +54,32 @@ query or route value `t`.
 Link generation for built-in pages before and after (snapshot all enum values → the URLs must
 be identical). Custom page inside the area, custom page at the root. The active location of a
 custom page is shown on ActiveUsers.
+
+## Implementation notes
+
+1. **`ILinkBuilder`**: `GetLink`/`GetAbsoluteLink`/`Redirect(PageKey, object values = null)` next to the enum
+   overloads (adjacent, Sonar S4136). In `LinkBuilder` the enum overloads `GetLink(ForumPages, values)` and
+   `Redirect(ForumPages, values)` forward to the key ones, so there is one code path. The area is the descriptor's
+   `Area` when it is not null (an empty area is added as `area=""`, so a root page is not put into the ambient forum
+   area), else `BoardConfiguration.Area` when set. As before, a link keeps an `area` the caller passed and a redirect
+   replaces it. An unknown key gets the forum area (no exception: a link to an unregistered page still works).
+2. **Short routes**: the built-in descriptors carry the segments of `ForumRouteHelper.PageSegments` (the table stays
+   for `LegacyUrlRedirectRule`/`GetShortPath`, built-ins only). `ShortRouteConvention(IPageRegistry)` takes the segment
+   of the descriptor of the routed page (the parameterless ctor keeps the built-in table). It is registered through
+   `ShortRouteConventionSetup : IConfigureOptions<RazorPagesOptions>` (resolved from the Autofac container, which has
+   the registry), in place of `services.Configure<RazorPagesOptions>(...)` at the same position.
+3. **Tag helper**: `ForumPageLinkTagHelper`, `<a yaf-page="Content/Submit" yaf-route-id="5">` → `ILinkBuilder.GetLink`.
+   It is in `YAF.Web.TagHelpers`, which `_ViewImports.cshtml` already imports.
+4. **Active location**: the `PageTags` table moved to the built-in descriptors (`LocationTextTag`, the upper-case enum
+   name when the table has no entry, as before; `BuiltInPageDescriptorProvider.Get(page)` is a cached lookup for the
+   static helper). For a **custom page** (`TryGet(key)` finds a non-built-in descriptor) the location is: admin task for
+   `Kind` Admin/HostAdmin unless host admin, moderate for `Kind` Moderate unless admin (like the built-ins), the topic
+   when the request had `t`/`f` (route or query, `LoadPageVariablesFromQuery` already reads both, so no
+   `IPageContextOverride` was needed), else `GetText(TranslationPage, LocationTextTag ?? "TITLE")`, else the key.
+   Deviation: a custom page's `LocationTextTag` is a tag of its own translation page, not of `ACTIVELOCATION` (an
+   extension can't add to that core page, see 30-06).
+5. **Tests**: `LinkBuilderTests` (every enum value with and without an area gives the same link through the enum and
+   the key, custom page in the area / at the root / with an explicit area, redirect), `ShortUrlTests` (the convention
+   with the registry gives the same templates; a custom page's segment, also in an area), `ActiveLocationTextsTests`
+   (custom page location text, title, admin task, topic; old and new stored formats). Rendering on the real
+   ActiveUsers page is left to the host-integration tests of 30-09.
