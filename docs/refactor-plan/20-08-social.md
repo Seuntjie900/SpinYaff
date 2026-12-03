@@ -56,3 +56,35 @@ Steps: one sub-area per commit, same recipe as in the overview. Existing `I*` se
     the actor cannot write to (the checks of the page).
   - `GetLatestConversationUserAsync(actor)`.
 - `MyMessages` uses the service; the RazorPages copy is updated. Tests: `Services/Social/PrivateMessageServiceTests.cs`.
+
+### Albums
+
+- `IAlbum` is extended (the plan's `IAlbumService`); the new members are in `YAFNET.Core/Services/Album.Pages.cs`
+  (`Album` is now partial):
+  - reading: `GetAlbumOwnerAsync` (an approved user), `GetUserAlbum`, `GetAlbumsPaged` (with the image count of
+    each album), `GetImagesPaged`, `GetLimitsAsync(actor)` → `AlbumLimits(Albums, ImagesPerAlbum, AlbumsUsed)`;
+  - own albums: `IsOwnAlbum(actor, albumId)` (albums enabled, not a guest), `GetOwnAlbum`, `SetCover`
+    (null removes it, only an image of the album), `UpdateTitle` (stored html encoded), `DeleteAlbumAsync`,
+    `DeleteImageAsync` (the upload folder is resolved in the service), `UploadImagesAsync(actor, albumId, title,
+    files)` → `(AlbumId, ServiceResult)`.
+- The upload keeps its messages: `NO_FILE`, `FILEERROR`, `ALBUMS_COUNT_LIMIT`, `IMAGES_COUNT_LIMIT` (warning),
+  `ERROR_TOOBIG` (danger). An empty file or a text file fails without a message, as before: the result is a
+  failure without a tag, and the page shows only failures with a tag. Exceptions are still logged by the page.
+- `Album`, `Albums` and `EditAlbumImages` use the service; the RazorPages copies are updated.
+  `AlbumController`/`AlbumsController` move in 20-12. Tests: `Services/Social/AlbumServiceTests.cs`.
+
+### Polls
+
+- `IPollService` (`YAFNET.Types/Interfaces/Services/Social/`), implemented by the existing `PollService`
+  (partial, `PollService.Edit.cs`; registered as `IPollService` too):
+  - `GetPollEditAsync(actor, topicId, pollId)`: the form values (the poll, or empty values with as many choices
+    as allowed);
+  - `SavePollAsync(actor, topicId, input)`: changes the poll of the topic or creates one and attaches it.
+  - The access checks of the page (poll right in the forum of the topic; a new poll only for an own topic
+    without a poll, moderators any topic; a guest owns a guest topic only from the own address; a poll only
+    by its owner or a moderator) use `IForumAccessService.GetRightsAsync` for the forum of the topic.
+    Access denied and "invalid" (not found) stay as they were.
+  - The removed `CanCreatePoll` of the page was always true after the access check (the topic is known).
+  - Kept as found: an edited poll with one choice less than allowed gets no empty field (the count of the
+    old page), so the last choice cannot be added. Reported, not fixed.
+- Voting and closing stay in `PollController` until 20-12. Tests: `Services/Social/PollEditServiceTests.cs`.

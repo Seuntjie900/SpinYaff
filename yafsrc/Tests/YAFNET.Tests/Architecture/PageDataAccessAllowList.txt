@@ -57,15 +57,11 @@ Admin/SpamWords.cshtml.cs
 Admin/Tags.cshtml.cs
 Admin/TestData.cshtml.cs
 Admin/Users.cshtml.cs
-Album.cshtml.cs
-Albums.cshtml.cs
 DeleteMessage.cshtml.cs
-EditAlbumImages.cshtml.cs
 EditMessage.cshtml.cs
 Install/Install.cshtml.cs
 MessageHistory.cshtml.cs
 MoveMessage.cshtml.cs
-PollEdit.cshtml.cs
 PostMessage.cshtml.cs
 PostTopic.cshtml.cs
 ReportPost.cshtml.cs

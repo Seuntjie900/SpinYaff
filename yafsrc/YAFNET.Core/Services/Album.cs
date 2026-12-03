@@ -35,7 +35,7 @@ using Types.Models;
 /// <summary>
 /// Album Service for the current user.
 /// </summary>
-public class Album : IAlbum, IHaveServiceLocator
+public partial class Album : IAlbum, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Album"/> class.

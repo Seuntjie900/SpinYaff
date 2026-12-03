@@ -118,7 +118,7 @@ public class ServicesModule : BaseModule
             .PreserveExistingDefaults();
         builder.RegisterType<SyndicationFeeds>().AsSelf().InstancePerLifetimeScope().PreserveExistingDefaults();
 
-        builder.RegisterType<PollService>().AsSelf().InstancePerLifetimeScope()
+        builder.RegisterType<PollService>().AsSelf().As<IPollService>().InstancePerLifetimeScope()
             .PreserveExistingDefaults();
 
         builder.RegisterType<InstallService>().AsSelf().PreserveExistingDefaults();
