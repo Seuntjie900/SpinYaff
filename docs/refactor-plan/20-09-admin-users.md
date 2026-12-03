@@ -41,3 +41,26 @@ public interface IUserAdminService
 
 One EditUser tab per commit, then Users, then Import/Export. The ~3.3k lines of EditUser tabs
 are small pages, and each one is a short commit.
+
+## Implementation notes
+
+### Part 1: the user editor, info, roles, points and suspension
+
+- `IUserAdminService` (`YAFNET.Types/Interfaces/Services/Admin/`, implemented in
+  `YAFNET.Core/Services/Admin/UserAdminService.cs`); commands in `YAFNET.Types/Objects/Commands/Admin/`.
+- Every method needs `actor.IsAdmin` (access denied otherwise).
+- The "opened user" guard of the tabs stays: `OpenUserAsync` (the EditUser page) loads the user, checks
+  that only a host admin opens a host admin, and puts the user into the cache entry
+  `Constants.Cache.EditUser` of this admin. The tab methods only change a user the admin opened
+  (`GetOpenedUser`); otherwise they return "not found" and the pages redirect as before.
+- Tabs: `UpdateInfoAsync` (flags of the database user, the host admin flag only by a host admin, only a rank
+  of the board), `ApproveAsync`, `UnlockAsync`, `GetRoles`/`SetRolesAsync`, `SetPointsAsync` (`PointsOperation`
+  add/remove/set), `SuspendAsync` (`SuspendUnit`, at most 100 years; the `PROFILE` errors for admins, forum
+  moderators and the guest) and `UnsuspendAsync`. The event log entries keep their source
+  `YAF.Controls.EditUsersSuspend`.
+- `SetRolesAsync(admin, userId, groupIds, notify)` takes the selected roles and goes through all roles of the
+  board (the page sent all of them with their selection; ids of other boards were skipped). It raises the new
+  `UserRolesChangedEvent(UserId, Added, Removed)` when roles of the account changed.
+- The rank list of the info tab uses `IMemberQueryService.GetRanks()`.
+- Pages: EditUser, UsersInfo, UsersGroups, UsersPoints, UsersSuspend (and the RazorPages copies).
+  Tests: `Services/Admin/UserAdminServiceTests.cs`.

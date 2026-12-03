@@ -28,14 +28,10 @@ Admin/EditMedal.cshtml.cs
 Admin/EditRank.cshtml.cs
 Admin/EditUser/UsersAttachments.cshtml.cs
 Admin/EditUser/UsersAvatar.cshtml.cs
-Admin/EditUser/UsersGroups.cshtml.cs
-Admin/EditUser/UsersInfo.cshtml.cs
 Admin/EditUser/UsersKill.cshtml.cs
-Admin/EditUser/UsersPoints.cshtml.cs
 Admin/EditUser/UsersProfile.cshtml.cs
 Admin/EditUser/UsersSettings.cshtml.cs
 Admin/EditUser/UsersSignature.cshtml.cs
-Admin/EditUser/UsersSuspend.cshtml.cs
 Admin/EventLog.cshtml.cs
 Admin/Forums.cshtml.cs
 Admin/Groups.cshtml.cs
