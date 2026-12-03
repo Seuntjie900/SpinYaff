@@ -181,6 +181,9 @@ public static class AttachmentRepositoryExtensions
                 }
             }
 
+            // the links of extensions to the attachment
+            BoardContext.Current.GetRepository<ExternalLink>().Delete(l => l.AttachmentID == attachmentId);
+
             repository.DeleteById(attachmentId);
         }
 

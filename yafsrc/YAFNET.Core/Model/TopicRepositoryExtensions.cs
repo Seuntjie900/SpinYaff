@@ -1271,9 +1271,14 @@ public static class TopicRepositoryExtensions
                 () => new Active { TopicID = null },
                 t => t.TopicID == topicId);
 
+            List<ExternalLink> links;
+
             // -- delete messages and topics
             if (eraseTopic)
             {
+                // -- the links of extensions to the topic (an extension hears of them by the TopicDeletedEvent)
+                links = await BoardContext.Current.GetRepository<ExternalLink>().RemoveTopicAsync(topicId);
+
                 await repository.DeleteAsync(x => x.TopicMovedID == topicId);
 
                 await BoardContext.Current.GetRepository<Message>().UpdateOnlyAsync(
@@ -1306,6 +1311,8 @@ public static class TopicRepositoryExtensions
             else
             {
                 var flags = topic.TopicFlags;
+
+                links = await BoardContext.Current.GetRepository<ExternalLink>().GetAsync(l => l.TopicID == topicId);
 
                 flags.IsDeleted = true;
 
@@ -1344,6 +1351,8 @@ public static class TopicRepositoryExtensions
             }
 
             BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateForumStatsEvent(forumId));
+
+            await BoardContext.Current.Get<IRaiseEventAsync>().RaiseAsync(new TopicDeletedEvent(forumId, topicId, eraseTopic, links));
         }
 
         /// <summary>

@@ -543,6 +543,9 @@ public static class BoardRepositoryExtensions
         /// </param>
         public async Task DeleteBoardAsync(int boardId)
         {
+            // --- the links of extensions to the topics and attachments of the board
+            await BoardContext.Current.GetRepository<ExternalLink>().DeleteAsync(x => x.BoardID == boardId);
+
             // --- Delete all forums of the board
             var forums = BoardContext.Current.GetRepository<Forum>().ListAll(boardId);
 

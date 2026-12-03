@@ -291,6 +291,12 @@ public partial class PostingService : IPostingService, IHaveServiceLocator
 
         message.Topic = topic;
 
+        if (options.ExternalLink is not null)
+        {
+            // the entity of an extension that the topic discusses
+            await this.GetRepository<ExternalLink>().AddAsync(actor.BoardId, options.ExternalLink, topic.ID, null);
+        }
+
         if (command.Watch)
         {
             // subscribe to this topic...

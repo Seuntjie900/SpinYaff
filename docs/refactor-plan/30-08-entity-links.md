@@ -64,3 +64,53 @@ table keeps the core schema stable. Extensions keep their own tables (50-x `AddE
 1. Model + OrmLite migration (`Migration1009`/`1010`), repository, service, tests.
 2. Posting integration + Posts backlink.
 3. Attachment external owner + cleanup task exclusion.
+
+## Implementation notes
+
+1. **Model**: `ExternalLink` (`YAFNET.Types/Models`). Its columns are as planned, plus a FK to `Board`.
+   - **Deviation**: the unique constraint covers (ExtensionName, EntityType, EntityKey, TopicID, AttachmentID) and
+     is named `UC_ExternalLink_Entity`. The generated name was longer than the 63/64 characters PostgreSQL and MySQL
+     allow. AttachmentID is in it because SQL Server treats NULLs as equal in a unique constraint: without it, an
+     entity could have only one attachment link.
+   - The table is created by `Migration01`, `UpgradeService.CreateTablesIfNotExists` and the new `Migration1010`.
+     `BoardInfo.AppVersion` is now 1010.
+   - `ExternalLinkRef(Extension, EntityType, EntityKey)` and `ExternalBacklink(Text, Url)` are in `YAF.Types.Objects`.
+2. **Service**: `IExternalLinkService` / `ExternalLinkService` ([ExportService], per scope, current board):
+   - `LinkTopicAsync` (idempotent);
+   - `GetTopicIdAsync` and `GetByTopicAsync`;
+   - `GetBacklinkAsync(topicId)`: the first `IExternalLinkRenderer` that accepts the link and returns a backlink;
+   - `LinkAttachmentAsync` and `GetAttachmentIdsAsync`;
+   - `UnlinkAsync(entity, topicId?)`.
+   The repository extensions are `ExternalLinkRepositoryExtensions` (`AddAsync`, `ListAsync`, `RemoveTopicAsync`).
+3. **Posting**: `PostingOptions.ExternalLink`. `CreateTopicAsync` adds the link right after the topic is saved.
+   - **Deviation**: it is not in one transaction with the topic, because the forum's topic save
+     (`SaveNewAsync`) has no transaction to join.
+4. **Backlink**: `Html.TopicBacklinkAsync(topicId)` (`YAFNET.Web/HtmlHelpers/TopicBacklink.cs`) renders an info
+   alert above the posts (both `Posts.cshtml` trees). The text is the new tag `POSTS/EXTERNAL_BACKLINK` (both
+   english.json copies), followed by the renderer's text as a link. A topic without a link, or with no renderer
+   that accepts it, renders nothing, so the page is unchanged.
+5. **Delete, move, merge**:
+   - `TopicRepositoryExtensions.DeleteAsync` (all deletes go through it) now raises the new `TopicDeletedEvent`
+     (ForumId, TopicId, Erased, Links). The existing delete raised no topic event.
+   - A topic marked as deleted keeps its links.
+   - Erasing a topic removes its links before the topic row goes. A link that also has an attachment keeps the
+     attachment and loses the topic.
+   - When a topic is erased, its last post's delete erases the topic once more (existing behaviour), so the event
+     can come twice. One of the two has no links.
+   - Move and split keep the link with the original topic. The forum has no topic merge, so links are not moved.
+   - Board delete removes the board's links first.
+6. **Attachments**:
+   - An extension saves the attachment with the forum's storage (`IAttachmentService.Save` / the upload
+     controller). The attachment keeps `MessageID = 0`, and the extension links it with `LinkAttachmentAsync`.
+   - `AttachmentRepositoryExtensions.Delete` removes the attachment's links (user delete and post delete go
+     through it).
+   - There is no cleanup task for orphan `MessageID = 0` attachments (the grep finds none), so there is nothing to
+     exclude. A future cleanup must skip attachments that have an `ExternalLink`.
+   - The `AttachmentOwner` type of 20-07 was not added (20-12 kept `Save(actor, ...)`). The link table carries the
+     ownership.
+7. **Tests** (`Extensibility/ExternalLinkTests`):
+   - posting with the option;
+   - the backlink (no link, no renderer, renderer);
+   - soft delete and erase with the event;
+   - an attachment link and its removal on delete;
+   - unlink.

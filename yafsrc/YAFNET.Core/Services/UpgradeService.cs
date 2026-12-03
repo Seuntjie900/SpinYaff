@@ -280,6 +280,13 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
             migrator.Run();
         }
+
+        if (prevVersion < 1010)
+        {
+            var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration1010));
+
+            migrator.Run();
+        }
     }
 
     /// <summary>
@@ -493,6 +500,7 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<ProfileDefinition>());
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<ProfileCustom>());
         this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<DeviceSubscription>());
+        this.DbAccess.Execute(db => db.Connection.CreateTableIfNotExists<ExternalLink>());
     }
 
     /// <summary>

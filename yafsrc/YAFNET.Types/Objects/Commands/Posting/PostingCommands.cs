@@ -154,6 +154,11 @@ public class PostingOptions
     /// Gets a value indicating whether the users watching the topic / forum get a mail.
     /// </summary>
     public bool SendWatchNotifications { get; init; } = true;
+
+    /// <summary>
+    /// Gets the entity of an extension that the new topic is linked to (<see cref="Models.ExternalLink"/>), or <c>null</c>. Replies and edits ignore it.
+    /// </summary>
+    public ExternalLinkRef ExternalLink { get; init; }
 }
 
 /// <summary>

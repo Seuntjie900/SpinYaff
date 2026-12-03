@@ -13969,6 +13969,10 @@
                     "#text": "Ads"
                 },
                 {
+                    "@tag": "EXTERNAL_BACKLINK",
+                    "#text": "This topic discusses:"
+                },
+                {
                     "@tag": "AD_USERNAME",
                     "#text": "Sponsor"
                 },
