@@ -126,3 +126,36 @@ public record AdminUserSettingsCommand(
     bool Activity,
     bool AchievementPopup,
     int PageSize);
+
+/// <summary>
+/// The filter of the user list of the admins.
+/// </summary>
+/// <param name="Name">A part of the name.</param>
+/// <param name="Email">A part of the email address.</param>
+/// <param name="Since">The "since" option: days back (positive), hours back (negative), 0 for the last visit,
+/// 9999 (or a value that is not a number) for all users.</param>
+/// <param name="LastVisit">The last visit of the admin (the "since" option 0).</param>
+/// <param name="SuspendedOnly">Only suspended users.</param>
+/// <param name="GroupId">The role (0 for all).</param>
+/// <param name="RankId">The rank (0 for all).</param>
+/// <param name="PageIndex">The page index.</param>
+/// <param name="PageSize">The page size.</param>
+public record UserListQuery(
+    string Name,
+    string Email,
+    string Since,
+    DateTime? LastVisit,
+    bool SuspendedOnly,
+    int GroupId,
+    int RankId,
+    int PageIndex,
+    int PageSize);
+
+/// <summary>
+/// The result of a bulk action of the user list.
+/// </summary>
+/// <param name="Count">The number of changed users.</param>
+/// <param name="Skipped">The number of skipped users (the own user, the guest, host admins, users of other boards
+/// and, depending on the action, admins and moderators).</param>
+/// <param name="RoleName">The name of the role (the role actions).</param>
+public record BulkOutcome(int Count, int Skipped, string RoleName = null);

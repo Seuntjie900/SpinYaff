@@ -25,6 +25,7 @@
 namespace YAF.Core.Services.Admin;
 
 using System;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -40,7 +41,8 @@ using YAF.Types.Objects.Commands.Admin;
 using YAF.Types.Objects.Commands.Profiles;
 
 /// <summary>
-/// The signature, the settings and the profile of a user (moved from the UsersSignature, UsersSettings and UsersProfile tabs).
+/// The signature, the settings, the profile and the avatar of a user (moved from the UsersSignature, UsersSettings,
+/// UsersProfile and UsersAvatar tabs).
 /// </summary>
 public partial class UserAdminService
 {
@@ -271,6 +273,39 @@ public partial class UserAdminService
 
         // the checks of the own profile, with the texts of the user editor (no spam check, no required fields)
         return await this.Get<IUserProfileService>().UpdateProfileAsync(admin, userId, input, ProfileEditor.Admin);
+    }
+
+    /// <inheritdoc />
+    public async Task<ServiceResult> DeleteAvatarAsync(IForumActor admin, int userId)
+    {
+        var opened = this.CheckOpened(admin, userId, out _);
+
+        return opened ?? await this.Get<IUserProfileService>().DeleteAvatarAsync(admin, userId);
+    }
+
+    /// <inheritdoc />
+    public async Task<ServiceResult<bool>> SetGalleryAvatarAsync(IForumActor admin, int userId, string path)
+    {
+        var opened = this.CheckOpened(admin, userId, out _);
+
+        return opened is not null
+                   ? ServiceResult<bool>.From(opened)
+                   : await this.Get<IUserProfileService>().SetGalleryAvatarAsync(admin, userId, path);
+    }
+
+    /// <inheritdoc />
+    public async Task<ServiceResult<AvatarUploadOutcome>> UploadAvatarAsync(
+        IForumActor admin,
+        int userId,
+        Stream content,
+        string fileName,
+        long length)
+    {
+        var opened = this.CheckOpened(admin, userId, out _);
+
+        return opened is not null
+                   ? ServiceResult<AvatarUploadOutcome>.From(opened)
+                   : await this.Get<IUserProfileService>().UploadAvatarAsync(admin, userId, content, fileName, length);
     }
 
     /// <summary>

@@ -203,6 +203,33 @@ public class UserAdminProfileTests : ServiceTestBase
         this.membershipUser.Profile_Interests.Should().Be("Chess");
     }
 
+    [Test]
+    public async Task Avatar_Of_An_Opened_User()
+    {
+        this.Board.BoardSettings.AvatarGallery = false;
+        this.Board.BoardSettings.AvatarUpload = false;
+
+        (await this.Admin.DeleteAvatarAsync(this.Actors.Admin, this.Actors.MemberId)).Failure.Should()
+            .Be(ServiceFailure.NotFound);
+
+        await this.Admin.OpenUserAsync(this.Actors.Admin, this.Actors.MemberId);
+
+        using (var db = this.Database.Open())
+        {
+            db.UpdateOnly(() => new User { Avatar = "/avatars/a.png" }, u => u.ID == this.Actors.MemberId);
+        }
+
+        // only images of the gallery, the upload only when it is turned on
+        (await this.Admin.SetGalleryAvatarAsync(this.Actors.Admin, this.Actors.MemberId, "/avatars/b.png")).Value
+            .Should().BeFalse();
+        (await this.Admin.UploadAvatarAsync(this.Actors.Admin, this.Actors.MemberId, new MemoryStream([1]), "a.png", 1))
+            .Failure.Should().Be(ServiceFailure.AccessDenied);
+        this.User(this.Actors.MemberId).Avatar.Should().Be("/avatars/a.png");
+
+        (await this.Admin.DeleteAvatarAsync(this.Actors.Admin, this.Actors.MemberId)).Succeeded.Should().BeTrue();
+        this.User(this.Actors.MemberId).Avatar.Should().BeNull();
+    }
+
     /// <inheritdoc />
     protected override void RegisterServices(ContainerBuilder builder)
     {

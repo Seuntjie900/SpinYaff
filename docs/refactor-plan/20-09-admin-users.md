@@ -97,3 +97,30 @@ are small pages, and each one is a short commit.
 - Left as is (existing behaviour): "get location" on the profile tab reads the region of the edited user,
   which is not loaded on that post (it fails when the address has a country).
 - Tests: `Services/Admin/UserAdminProfileTests.cs`.
+
+### Part 4: avatar
+
+- `DeleteAvatarAsync`, `SetGalleryAvatarAsync` and `UploadAvatarAsync` of the opened user call the avatar methods of
+  `IUserProfileService` (the checks, the resizing and the saving of the own avatar page). The gallery comes from
+  `IUserProfileService.GetAvatarGallery()`, the page adds the "our avatars" entry.
+- The page keeps its own checks first: without the upload setting, without a file or with a file that is not an
+  image the tab is shown again without a message, as before. The texts of the warnings are the same (the
+  `WARN_*` texts exist only in `EDIT_AVATAR`; the page found them by the fallback).
+- Bug fix in its own commit before this part: the tab saved an uploaded avatar in the file table in its original
+  format with the content type `image/webp`; it is converted to webp now, like the own avatar page does.
+
+### Part 5: the user list
+
+- `UserAdminService.Users.cs`: `GetListRoles`, `GetListRanks`, `GetUsersPaged(admin, UserListQuery)` (the "since"
+  option is parsed in the service; note that "show all" is 9999 days back, as before), `DeleteUserAsync` (the
+  `ADMIN_USERS` errors `MSG_SELF_DELETE`, `MSG_DELETE_GUEST`, `MSG_DELETE_ADMIN`; not found for a user of another
+  board), the bulk actions `BulkApproveAsync`, `BulkSuspendAsync`, `BulkUnsuspendAsync`, `BulkSetRoleAsync`
+  (`BULK_NO_ROLE`) and `BulkDeleteAsync` (`BulkOutcome(Count, Skipped, RoleName)`), `LockInactiveAccountsAsync`
+  (1 to 100 years) and `GetUsersForExport` (the page writes the XML).
+- These methods don't require an admin: the access to the Users page can be given to other users (the admin
+  page checks it), and the bulk suspension and deletion skip moderators when the actor isn't an admin, as before.
+- The event log entries keep their source `YAF.Pages.Admin.UsersModel`.
+- Tests: `Services/Admin/UserAdminServiceTests.cs` (the list) and `UserAdminProfileTests.cs` (the avatar).
+- Not changed: `RegisterUser` already uses `IAccountService.RegisterAsync` (20-06); `UsersChangePass` has no
+  repository access (only the identity helper and the editor cache) and is not on the allow-list, so it stays as
+  it is.

@@ -33,6 +33,7 @@ using NSubstitute;
 
 using ServiceStack.OrmLite;
 
+using YAF.Core.Extensions;
 using YAF.Core.Services.Admin;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;
@@ -251,6 +252,89 @@ public class UserAdminServiceTests : ServiceTestBase
         db.Count<Message>(m => m.UserID == this.Actors.MemberId).Should().Be(0);
         db.Count<BannedName>().Should().Be(1);
         db.SingleById<User>(this.Actors.MemberId).Suspended.Should().BeAfter(DateTime.UtcNow.AddYears(4));
+    }
+
+    [Test]
+    public async Task Delete_A_User_Of_The_List()
+    {
+        (await this.Admin.DeleteUserAsync(this.Actors.Admin, this.Actors.AdminId)).Error.Should()
+            .BeEquivalentTo(new { Page = "ADMIN_USERS", Tag = "MSG_SELF_DELETE" });
+        (await this.Admin.DeleteUserAsync(this.Actors.Admin, this.Actors.HostAdminId)).Error.Tag.Should()
+            .Be("MSG_DELETE_ADMIN");
+        (await this.Admin.DeleteUserAsync(this.Actors.Admin, 99999)).Failure.Should().Be(ServiceFailure.NotFound);
+        await this.users.DidNotReceive().DeleteUserAsync(Arg.Any<int>());
+
+        var result = await this.Admin.DeleteUserAsync(this.Actors.Admin, this.Actors.MemberId);
+
+        result.Value.Should().Be(this.User(this.Actors.MemberId).DisplayOrUserName());
+        await this.users.Received(1).DeleteUserAsync(this.Actors.MemberId);
+    }
+
+    [Test]
+    public async Task Bulk_Actions_Skip_The_Own_User_And_Admins()
+    {
+        var selected = new[] { this.Actors.AdminId, this.Actors.HostAdminId, this.Actors.MemberId, this.Actors.ModeratorId, 99999 };
+
+        var suspended = await this.Admin.BulkSuspendAsync(this.Actors.Admin, selected, 0, SuspendUnit.Hours, " Spam ");
+
+        suspended.Should().Be(new BulkOutcome(2, 3));
+        this.User(this.Actors.MemberId).SuspendedReason.Should().Be("Spam");
+        this.User(this.Actors.MemberId).Suspended.Should().BeCloseTo(DateTime.UtcNow.AddHours(1), TimeSpan.FromMinutes(1));
+
+        (await this.Admin.BulkUnsuspendAsync(this.Actors.Admin, selected)).Should().Be(new BulkOutcome(2, 3));
+        this.User(this.Actors.MemberId).Suspended.Should().BeNull();
+
+        (await this.Admin.BulkSetRoleAsync(this.Actors.Admin, selected, 99999, true)).Error.Should()
+            .BeEquivalentTo(new { Page = "ADMIN_USERS", Tag = "BULK_NO_ROLE" });
+
+        this.users.DeleteUserAsync(Arg.Any<int>()).Returns(true);
+
+        (await this.Admin.BulkDeleteAsync(this.Actors.Admin, selected)).Should().Be(new BulkOutcome(2, 3));
+    }
+
+    [Test]
+    public async Task The_List_Filter_And_The_Locking_Of_Inactive_Accounts()
+    {
+        // a "since" value that is not a number is 9999 days back (the "show all" option)
+        this.Admin.GetUsersPaged(
+            this.Actors.Admin,
+            new UserListQuery("a", null, "x", null, true, 0, TestDatabase.RankId, 2, 20));
+
+        this.users.Received(1).GetUsersPaged(
+            TestDatabase.BoardId,
+            2,
+            20,
+            "a",
+            null,
+            Arg.Is<DateTime?>(d => d < DateTime.UtcNow.AddDays(-9998)),
+            true,
+            null,
+            TestDatabase.RankId,
+            true,
+            true);
+
+        var lastVisit = DateTime.UtcNow.AddDays(-3);
+
+        this.Admin.GetUsersPaged(this.Actors.Admin, new UserListQuery(null, null, "0", lastVisit, false, 0, 0, 0, 10));
+
+        this.users.Received(1).GetUsersPaged(
+            TestDatabase.BoardId,
+            0,
+            10,
+            null,
+            null,
+            lastVisit,
+            false,
+            null,
+            null,
+            true,
+            true);
+
+        this.users.LockInactiveAccountsAsync(Arg.Any<DateTime>()).Returns(4);
+
+        (await this.Admin.LockInactiveAccountsAsync(this.Actors.Admin, 0)).Should().Be(4);
+        await this.users.Received(1).LockInactiveAccountsAsync(
+            Arg.Is<DateTime>(d => d > DateTime.UtcNow.AddYears(-1).AddMinutes(-1) && d < DateTime.UtcNow.AddYears(-1).AddMinutes(1)));
     }
 
     /// <inheritdoc />

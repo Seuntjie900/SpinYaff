@@ -25,6 +25,7 @@
 namespace YAF.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
 
 using YAF.Types.InputModels;
@@ -33,13 +34,15 @@ using YAF.Types.Models.Identity;
 using YAF.Types.Objects;
 using YAF.Types.Objects.Commands.Admin;
 using YAF.Types.Objects.Commands.Profiles;
+using YAF.Types.Objects.Model;
 
 /// <summary>
 /// The user management of the admins (the user editor and its tabs).
 /// </summary>
 /// <remarks>
 /// The user editor opens a user (<see cref="OpenUserAsync"/>), the tabs change only an opened user of the
-/// admin: a user that is not opened is not found. Every method needs an admin.
+/// admin: a user that is not opened is not found. Every method of the user editor needs an admin; the methods of
+/// the user list do not (the access to that page can be given to other users, the page checks it).
 /// </remarks>
 public interface IUserAdminService
 {
@@ -206,4 +209,132 @@ public interface IUserAdminService
     /// <param name="input">The profile.</param>
     /// <returns>The result (texts of the user editor for the lengths of the name and the fields).</returns>
     Task<ServiceResult<ProfileSaveState>> UpdateProfileAsync(IForumActor admin, int userId, EditProfileInputModel input);
+
+    /// <summary>
+    /// Removes the avatar of an opened user.
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The opened user.</param>
+    /// <returns>The result.</returns>
+    Task<ServiceResult> DeleteAvatarAsync(IForumActor admin, int userId);
+
+    /// <summary>
+    /// Sets an image of the avatar gallery as the avatar of an opened user.
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The opened user.</param>
+    /// <param name="path">The path of the image.</param>
+    /// <returns>False when the path is not an image of the gallery (nothing is saved).</returns>
+    Task<ServiceResult<bool>> SetGalleryAvatarAsync(IForumActor admin, int userId, string path);
+
+    /// <summary>
+    /// Uploads the avatar of an opened user (the checks and the resizing of the own avatar).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The opened user.</param>
+    /// <param name="content">The file.</param>
+    /// <param name="fileName">The file name.</param>
+    /// <param name="length">The length of the file.</param>
+    /// <returns>The size of a resized image; access denied with the upload turned off.</returns>
+    Task<ServiceResult<AvatarUploadOutcome>> UploadAvatarAsync(
+        IForumActor admin,
+        int userId,
+        Stream content,
+        string fileName,
+        long length);
+
+    /// <summary>
+    /// Gets the roles of the board for the filter and the role actions of the user list.
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <returns>The roles.</returns>
+    List<Group> GetListRoles(IForumActor admin);
+
+    /// <summary>
+    /// Gets the ranks of the board for the filter of the user list (sorted).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <returns>The ranks.</returns>
+    List<Rank> GetListRanks(IForumActor admin);
+
+    /// <summary>
+    /// Gets a page of the users of the board (with the users that are not approved).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="query">The filter.</param>
+    /// <returns>The users.</returns>
+    List<PagedUser> GetUsersPaged(IForumActor admin, UserListQuery query);
+
+    /// <summary>
+    /// Deletes a user of the list (not the own user, the guest or admins).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The user.</param>
+    /// <returns>The name of the deleted user; not found for a user of another board or a deleted user.</returns>
+    Task<ServiceResult<string>> DeleteUserAsync(IForumActor admin, int userId);
+
+    /// <summary>
+    /// Approves the selected users.
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userIds">The selected users.</param>
+    /// <returns>The number of approved and skipped users.</returns>
+    Task<BulkOutcome> BulkApproveAsync(IForumActor admin, IEnumerable<int> userIds);
+
+    /// <summary>
+    /// Suspends the selected users (not admins; moderators only by an admin).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userIds">The selected users.</param>
+    /// <param name="count">The duration (at most 100 years).</param>
+    /// <param name="unit">The unit of the duration.</param>
+    /// <param name="reason">The reason.</param>
+    /// <returns>The number of suspended and skipped users.</returns>
+    Task<BulkOutcome> BulkSuspendAsync(
+        IForumActor admin,
+        IEnumerable<int> userIds,
+        int count,
+        SuspendUnit unit,
+        string reason);
+
+    /// <summary>
+    /// Removes the suspension of the selected users.
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userIds">The selected users.</param>
+    /// <returns>The number of changed and skipped users.</returns>
+    Task<BulkOutcome> BulkUnsuspendAsync(IForumActor admin, IEnumerable<int> userIds);
+
+    /// <summary>
+    /// Adds a role to the selected users or removes it (a user keeps at least one role).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userIds">The selected users.</param>
+    /// <param name="roleId">The role.</param>
+    /// <param name="add">True to add the role.</param>
+    /// <returns>The number of changed and skipped users with the name of the role; a role of another board fails.</returns>
+    Task<ServiceResult<BulkOutcome>> BulkSetRoleAsync(IForumActor admin, IEnumerable<int> userIds, int roleId, bool add);
+
+    /// <summary>
+    /// Deletes the selected users (not admins; moderators only by an admin).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userIds">The selected users.</param>
+    /// <returns>The number of deleted and skipped users.</returns>
+    Task<BulkOutcome> BulkDeleteAsync(IForumActor admin, IEnumerable<int> userIds);
+
+    /// <summary>
+    /// Locks the accounts without a visit for the given years (1 to 100).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="years">The years.</param>
+    /// <returns>The number of locked accounts.</returns>
+    Task<int> LockInactiveAccountsAsync(IForumActor admin, int years);
+
+    /// <summary>
+    /// Gets all users of the board (the export of the list).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <returns>The users.</returns>
+    List<User> GetUsersForExport(IForumActor admin);
 }

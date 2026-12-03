@@ -26,7 +26,6 @@ Admin/EditForum.cshtml.cs
 Admin/EditGroup.cshtml.cs
 Admin/EditMedal.cshtml.cs
 Admin/EditRank.cshtml.cs
-Admin/EditUser/UsersAvatar.cshtml.cs
 Admin/EventLog.cshtml.cs
 Admin/Forums.cshtml.cs
 Admin/Groups.cshtml.cs
@@ -47,7 +46,6 @@ Admin/SpamLog.cshtml.cs
 Admin/SpamWords.cshtml.cs
 Admin/Tags.cshtml.cs
 Admin/TestData.cshtml.cs
-Admin/Users.cshtml.cs
 DeleteMessage.cshtml.cs
 EditMessage.cshtml.cs
 Install/Install.cshtml.cs
