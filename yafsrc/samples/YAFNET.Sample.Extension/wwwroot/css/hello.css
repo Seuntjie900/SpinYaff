@@ -1,0 +1,4 @@
+/* the static files of an extension are served at _content/<assembly name>/ */
+.hello-greeting {
+    font-size: 1.25rem;
+}

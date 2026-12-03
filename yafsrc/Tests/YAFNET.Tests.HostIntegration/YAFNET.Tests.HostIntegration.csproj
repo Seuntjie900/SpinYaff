@@ -14,6 +14,8 @@
     <!-- the forum pages of the application the CI build tests, with the SQLite data provider -->
     <ProjectReference Include="..\..\YetAnotherForum.NET\YAF-SqlServer.csproj" />
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" />
+    <!-- the sample extension, registered with AddForumExtension -->
+    <ProjectReference Include="..\..\samples\YAFNET.Sample.Extension\YAFNET.Sample.Extension.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AngleSharp" Version="1.11.0" />

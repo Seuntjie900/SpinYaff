@@ -60,8 +60,12 @@ default of `WebApplication.CreateBuilder`); otherwise it is `null`.
 Razor pages with a `[ForumPageDescriptor("Content/Review")]` attribute (see the 30-01 page registry) become forum
 pages: links (`LinkBuilder`), short routes, the active menu entry and the page security
 (`Audience`, `RequiredRoles`, `RequiredForumRight`, `Policy`) work like for the forum's own pages. Pages in a
-Razor class library (RCL) referenced by the website are found by ASP.NET Core; `AddPages` adds the assembly to the
-forum's page registry.
+Razor class library (RCL) are added as an application part by `AddPages` (unless the website references the
+library already and ASP.NET Core found it), and the assembly is added to the forum's page registry. The pages of
+an RCL are compiled with the library's own `Pages/_ViewImports.cshtml`, not the website's: add the tag helpers
+there (`@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers`, `@addTagHelper YAF.Web.TagHelpers.*, YAF.Web`). The
+layout of the forum (`_ViewStart`) applies. Put the pages where the forum's pages are: `Pages/` for a forum at the
+root, `Areas/Forums/Pages/` for a forum in an area. See `yafsrc/samples/YAFNET.Sample.Extension`.
 
 ## Menu entries
 

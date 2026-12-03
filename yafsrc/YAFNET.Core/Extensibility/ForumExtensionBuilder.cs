@@ -28,6 +28,7 @@ using System;
 using System.Reflection;
 
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.ApplicationParts;
 using Microsoft.Extensions.DependencyInjection;
 
 using YAF.Core.Security;
@@ -51,6 +52,23 @@ public sealed class ForumExtensionBuilder(IForumExtension extension, IServiceCol
     public IForumExtensionBuilder AddPages(Assembly assembly)
     {
         registry.AddAssembly(assembly);
+
+        // the pages and views of the assembly (a Razor class library): an application part, unless the website
+        // references it already (then ASP.NET Core found it)
+        services.AddMvcCore().ConfigureApplicationPartManager(
+            manager =>
+            {
+                if (manager.ApplicationParts.OfType<AssemblyPart>().Any(p => p.Assembly == assembly))
+                {
+                    return;
+                }
+
+                foreach (var part in ApplicationPartFactory.GetApplicationPartFactory(assembly).GetApplicationParts(assembly))
+                {
+                    manager.ApplicationParts.Add(part);
+                }
+            });
+
         return this;
     }
 
