@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -26,15 +26,8 @@ namespace YAF.Pages;
 
 using System.Threading.Tasks;
 
-using Microsoft.Extensions.Caching.Memory;
-using Microsoft.Extensions.Logging;
-
-using MimeKit;
-
 using YAF.Core.Extensions;
-using YAF.Core.Helpers;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models;
 
 /// <summary>
@@ -43,28 +36,11 @@ using YAF.Types.Models;
 public class EmailModel : ForumPage
 {
     /// <summary>
-    /// How many emails a user can send in the time window (the same as for "email this topic").
+    /// Initializes a new instance of the <see cref="EmailModel"/> class.
     /// </summary>
-    private const int MaxEmailsPerWindow = 5;
-
-    /// <summary>
-    /// The time window of the email limit.
-    /// </summary>
-    private readonly static TimeSpan EmailWindow = TimeSpan.FromHours(1);
-
-    /// <summary>
-    /// The memory cache that keeps the sent emails of the users.
-    /// </summary>
-    private readonly IMemoryCache memoryCache;
-
-    /// <summary>
-    ///   Initializes a new instance of the <see cref = "EmailModel" /> class.
-    /// </summary>
-    /// <param name="memoryCache">The memory cache.</param>
-    public EmailModel(IMemoryCache memoryCache)
+    public EmailModel()
         : base("IM_EMAIL", ForumPages.Email)
     {
-        this.memoryCache = memoryCache;
     }
 
     /// <summary>
@@ -84,7 +60,7 @@ public class EmailModel : ForumPage
     /// <param name="u">
     /// The u.
     /// </param>
-    public IActionResult OnGet(int? u)
+    public async Task<IActionResult> OnGetAsync(int? u)
     {
         if (!u.HasValue)
         {
@@ -92,9 +68,9 @@ public class EmailModel : ForumPage
         }
 
         // get user data...
-        this.EmailUser = this.GetRepository<User>().GetById(u.Value);
+        this.EmailUser = await this.GetRecipientAsync(u.Value);
 
-        if (!this.CanSendEmailTo(this.EmailUser))
+        if (this.EmailUser is null)
         {
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
@@ -114,68 +90,33 @@ public class EmailModel : ForumPage
     public async Task<IActionResult> OnPostAsync(int u)
     {
         // the same checks as for the page, the user id is sent by the client
-        this.EmailUser = await this.GetRepository<User>().GetByIdAsync(u);
+        this.EmailUser = await this.GetRecipientAsync(u);
 
-        if (!this.CanSendEmailTo(this.EmailUser))
+        if (this.EmailUser is null)
         {
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
 
-        if (this.Input?.Subject.IsNotSet() != false)
+        var result = await this.Get<IUserMailService>().SendToUserAsync(
+            this.Get<ICurrentForumUser>(),
+            u,
+            this.Input?.Subject,
+            this.Input?.Body);
+
+        if (!result.Succeeded)
         {
-            return this.PageBoardContext.Notify(this.GetText("EMAILTOPIC", "NEED_SUBJECT"), MessageTypes.warning);
+            return this.FailureResult(result);
         }
 
-        if (this.Input.Body.IsNotSet())
-        {
-            return this.PageBoardContext.Notify(this.GetText("EMAILTOPIC", "NEED_MESSAGE"), MessageTypes.warning);
-        }
+        // the email was sent without a message
+        this.PageBoardContext.SessionNotify(
+            this.GetTextFormatted("SENT", this.HtmlEncode(this.EmailUser.DisplayOrUserName())),
+            MessageTypes.success);
 
-        // the forum must not be used to send many emails (spam)
-        if (!SendLimitHelper.TryCount(
-                this.memoryCache,
-                $"Email_{this.PageBoardContext.PageUserID}",
-                MaxEmailsPerWindow,
-                EmailWindow))
-        {
-            return this.PageBoardContext.Notify(this.GetText("EMAILTOPIC", "TOO_MANY"), MessageTypes.warning);
-        }
-
-        try
-        {
-            // get "to" user...
-            var toUser = await this.Get<IAspNetUsersHelper>().GetMembershipUserByIdAsync(u);
-
-            // send it...
-            await this.Get<IMailService>().SendAsync(
-                new MailboxAddress(
-                    this.PageBoardContext.MembershipUser.UserName,
-                    this.PageBoardContext.MembershipUser.Email),
-                new MailboxAddress(toUser.UserName.Trim(), toUser.Email.Trim()),
-                new MailboxAddress(
-                    this.PageBoardContext.BoardSettings.Name,
-                    this.PageBoardContext.BoardSettings.ForumEmail),
-                this.Input.Subject.Trim(),
-                this.Input.Body.Trim());
-
-            // the email was sent without a message
-            this.PageBoardContext.SessionNotify(
-                this.GetTextFormatted("SENT", this.HtmlEncode(this.EmailUser.DisplayOrUserName())),
-                MessageTypes.success);
-
-            // redirect to profile page...
-            return this.Get<ILinkBuilder>().Redirect(
-                ForumPages.UserProfile,
-                new { u, name = this.Get<IUserDisplayName>().GetNameById(u) });
-        }
-        catch (Exception x)
-        {
-            this.Get<ILogger<EmailModel>>().Log(this.PageBoardContext.PageUserID, this, x);
-
-            return this.PageBoardContext.Notify(
-                this.PageBoardContext.IsAdmin ? x.Message : this.GetText("ERROR"),
-                MessageTypes.danger);
-        }
+        // redirect to profile page...
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.UserProfile,
+            new { u, name = this.Get<IUserDisplayName>().GetNameById(u) });
     }
 
     /// <summary>
@@ -185,31 +126,11 @@ public class EmailModel : ForumPage
     /// </summary>
     /// <param name="user">The user.</param>
     /// <returns>Returns if an email can be sent.</returns>
-    private bool CanSendEmailTo(User user)
+    private async Task<User> GetRecipientAsync(int userId)
     {
-        if (this.AspNetUser is null || !this.PageBoardContext.BoardSettings.AllowEmailSending)
-        {
-            return false;
-        }
-
-        if (user is null || user.ID == this.PageBoardContext.PageUserID || user.BoardID != this.PageBoardContext.PageBoardID
-            || user.UserFlags.IsGuest || !user.UserFlags.IsApproved || user.UserFlags.IsDeleted)
-        {
-            return false;
-        }
-
-        if (this.PageBoardContext.IsAdmin)
-        {
-            return true;
-        }
-
-        if (this.GetRepository<IgnoreUser>().Exists(
-                i => i.UserID == user.ID && i.IgnoredUserID == this.PageBoardContext.PageUserID))
-        {
-            return false;
-        }
-
-        return !user.Block.BlockEmails || this.GetRepository<Buddy>().Exists(
-                   b => b.FromUserID == user.ID && b.ToUserID == this.PageBoardContext.PageUserID && b.Approved);
+        // only signed in users with an account can send emails
+        return this.AspNetUser is null
+                   ? null
+                   : await this.Get<IUserMailService>().GetRecipientAsync(this.Get<ICurrentForumUser>(), userId);
     }
 }

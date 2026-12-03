@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -35,9 +35,7 @@ using YAF.Types.Objects.Model;
 using System.Collections.Generic;
 using System.Linq;
 
-using YAF.Core.Model;
 using YAF.Types.Extensions;
-using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
@@ -143,7 +141,7 @@ public class FriendsModel : ForumPageRegistered
     public IActionResult OnPostRemove(int userId)
     {
         this.PageBoardContext.SessionNotify(
-            string.Format(this.GetText("REMOVEBUDDY_NOTIFICATION"), this.HtmlEncode(this.Get<IFriends>().Remove(userId))),
+            string.Format(this.GetText("REMOVEBUDDY_NOTIFICATION"), this.HtmlEncode(this.Get<IFriends>().Remove(this.Get<ICurrentForumUser>(), userId))),
             MessageTypes.success);
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.MyFriends, new { mode = FriendMode.Friends.ToInt() });
@@ -156,7 +154,7 @@ public class FriendsModel : ForumPageRegistered
     /// <returns>IActionResult.</returns>
     public IActionResult OnPostRemoveRequest(int userId)
     {
-        this.GetRepository<Buddy>().RemoveRequest(userId);
+        this.Get<IFriends>().RemoveRequest(this.Get<ICurrentForumUser>(), userId);
 
         this.PageBoardContext.SessionNotify(this.GetText("NOTIFICATION_REQUESTREMOVED"), MessageTypes.success);
 
@@ -170,10 +168,10 @@ public class FriendsModel : ForumPageRegistered
     /// <returns>IActionResult.</returns>
     public IActionResult OnPostApproveAdd(int userId)
     {
-        var user = this.GetRepository<User>().GetById(userId);
-
         // only an existing request of that user can be approved
-        if (user is null || !this.Get<IFriends>().ApproveRequest(new BuddyUser { UserID = user.ID, Activity = user.Activity }))
+        var userName = this.Get<IFriends>().ApproveRequest(this.Get<ICurrentForumUser>(), userId);
+
+        if (userName is null)
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.MyFriends, new { mode = FriendMode.ReceivedRequests.ToInt() });
         }
@@ -181,7 +179,7 @@ public class FriendsModel : ForumPageRegistered
         this.PageBoardContext.SessionNotify(
             string.Format(
                 this.GetText("NOTIFICATION_BUDDYAPPROVED_MUTUAL"),
-                this.HtmlEncode(user.DisplayOrUserName())),
+                this.HtmlEncode(userName)),
             MessageTypes.success);
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.MyFriends, new { mode = FriendMode.ReceivedRequests.ToInt() });
@@ -193,7 +191,7 @@ public class FriendsModel : ForumPageRegistered
     /// <returns>IActionResult.</returns>
     public IActionResult OnPostApproveAddAll()
     {
-        this.Get<IFriends>().ApproveAllRequests();
+        this.Get<IFriends>().ApproveAllRequests(this.Get<ICurrentForumUser>());
 
         this.PageBoardContext.SessionNotify(this.GetText("NOTIFICATION_ALL_APPROVED_ADDED"), MessageTypes.success);
 
@@ -207,7 +205,7 @@ public class FriendsModel : ForumPageRegistered
     /// <returns>IActionResult.</returns>
     public IActionResult OnPostDeny(int userId)
     {
-        this.Get<IFriends>().DenyRequest(userId);
+        this.Get<IFriends>().DenyRequest(this.Get<ICurrentForumUser>(), userId);
 
         this.PageBoardContext.SessionNotify(this.GetText("NOTIFICATION_BUDDYDENIED"), MessageTypes.info);
 
@@ -220,7 +218,7 @@ public class FriendsModel : ForumPageRegistered
     /// <returns>IActionResult.</returns>
     public IActionResult OnPostDenyAll()
     {
-        this.Get<IFriends>().DenyAllRequests();
+        this.Get<IFriends>().DenyAllRequests(this.Get<ICurrentForumUser>());
 
         this.PageBoardContext.SessionNotify(this.GetText("NOTIFICATION_ALL_DENIED"), MessageTypes.info);
 
@@ -248,9 +246,9 @@ public class FriendsModel : ForumPageRegistered
         // the lists of all tabs (the tabs show the number of the entries)
         var lists = new Dictionary<FriendMode, List<BuddyUser>>
         {
-            [FriendMode.Friends] = this.GetRepository<Buddy>().GetAllFriends(this.PageBoardContext.PageUserID),
-            [FriendMode.ReceivedRequests] = this.GetRepository<Buddy>().GetReceivedRequests(this.PageBoardContext.PageUserID),
-            [FriendMode.SendRequests] = this.GetRepository<Buddy>().GetSendRequests(this.PageBoardContext.PageUserID)
+            [FriendMode.Friends] = this.Get<IFriends>().GetFriends(this.Get<ICurrentForumUser>()),
+            [FriendMode.ReceivedRequests] = this.Get<IFriends>().GetReceivedRequests(this.Get<ICurrentForumUser>()),
+            [FriendMode.SendRequests] = this.Get<IFriends>().GetSentRequests(this.Get<ICurrentForumUser>())
         };
 
         this.Counts = lists.ToDictionary(x => x.Key, x => x.Value.Count);

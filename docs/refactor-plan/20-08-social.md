@@ -16,3 +16,20 @@ Prerequisite: 20-01. Low priority for the website goal. Do it after 20-02..20-07
 
 Steps: one sub-area per commit, same recipe as in the overview. Existing `I*` services get
 **new overloads that take `IForumActor`**. Keep the old signatures until 20-13, then remove them.
+
+## Implementation notes
+
+### Friends and email to a user
+
+- `IFriends` has actor-based overloads of every method, plus `RemoveRequest`, `ApproveRequest(actor, userId)`
+  (it returns the name, or null when there was no request), `GetFriends`, `GetReceivedRequests` and
+  `GetSentRequests`. The old methods without an actor call the new ones with `ICurrentForumUser` (same behaviour).
+  20-13 removes them. Sonar's S4136 wants overloads next to each other, so the members are grouped by name.
+- `IUserMailService` / `UserMailService` (`Services/Social`): `GetRecipientAsync` holds the checks of the
+  email page, and `SendToUserAsync` sends the email (subject and text, at most 5 emails an hour, the error
+  message for admins). The log source stays "YAF.Pages.EmailModel". The page keeps its own check that the user is
+  signed in with an account (`AspNetUser`). The service also refuses guests.
+- Pages converted (and copied to YAFNET.RazorPages): `MyFriends`, `Email` (off the allow-list). The email page no
+  longer takes `IMemoryCache` in its constructor.
+- `IgnoredUserController`, `FriendsController` and the other controllers of this part are left for 20-12.
+- Tests: `Tests/YAFNET.Tests/Services/Social/FriendsAndMailServiceTests.cs`.
