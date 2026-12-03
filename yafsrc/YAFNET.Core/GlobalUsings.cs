@@ -41,4 +41,5 @@ global using YAF.Types.Interfaces.Events;
 global using YAF.Types.Interfaces.Identity;
 global using YAF.Types.Interfaces.Services;
 global using YAF.Types.Interfaces.Tasks;
+global using YAF.Types.Pages;
 global using YAF.Types.Models.Identity;

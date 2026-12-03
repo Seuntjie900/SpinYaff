@@ -50,6 +50,7 @@ using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
+using YAF.Types.Pages;
 
 /// <summary>
 /// Builds a minimal Autofac container and wires it into <see cref="BoardContext.Current"/>
@@ -109,6 +110,7 @@ public sealed class TestBoardContext : IDisposable
         builder.RegisterType<CurrentBoardId>().As<IHaveBoardID>().SingleInstance();
         builder.RegisterInstance(this.Search).As<ISearch>();
         builder.RegisterInstance(this.LinkBuilder).As<ILinkBuilder>();
+        builder.RegisterInstance(TestPageRegistry.Instance).As<IPageRegistry>();
         builder.RegisterInstance(this.Notifications).As<ISendNotification>();
 
         if (useDatabase)

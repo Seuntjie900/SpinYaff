@@ -56,9 +56,9 @@ public class ActiveLocationTextsTests
         var page = json!["Resources"]!["page"]!.AsArray().First(p => p!["@name"]!.GetValue<string>() == "ACTIVELOCATION");
         var tags = page!["Resource"]!.AsArray().Select(r => r!["@tag"]!.GetValue<string>().ToUpperInvariant()).ToHashSet();
 
-        // the pages with their own texts (the board index, the albums, the profile and the forums), the host pages
+        // the pages with their own texts (the board index, the albums, the profile and the forums) and the custom pages, the host pages
         // are admin tasks
-        var ownTexts = new[] { ForumPages.Index, ForumPages.Albums, ForumPages.Album, ForumPages.UserProfile, ForumPages.Topics };
+        var ownTexts = new[] { ForumPages.Index, ForumPages.Albums, ForumPages.Album, ForumPages.UserProfile, ForumPages.Topics, ForumPages.Custom };
 
         var missing = Enum.GetValues<ForumPages>().Except(ownTexts)
             .Where(p => !p.ToString().StartsWith("Host_", StringComparison.Ordinal))
@@ -67,6 +67,7 @@ public class ActiveLocationTextsTests
 
         missing.Should().BeEmpty();
         ActiveLocationHtmlHelper.LocationTag("Profile_EditProfile").Should().Be("EDIT_PROFILE");
+        ActiveLocationHtmlHelper.LocationTag("Profile/EditProfile").Should().Be("EDIT_PROFILE", "the page is stored as its key");
         ActiveLocationHtmlHelper.LocationTag("Members").Should().Be("MEMBERS");
     }
 }

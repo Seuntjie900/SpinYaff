@@ -224,6 +224,51 @@ public abstract class ForumPage : PageModel,
 
         this.Get<IInjectServices>().Inject(this);
 
+        this.Descriptor = this.Get<IPageRegistry>().Get(page);
+
+        this.unicodeEncoder = new UnicodeEncoder();
+
+        this.Initialize(transPage);
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ForumPage"/> class for a custom page: its descriptor comes from the
+    /// <see cref="IPageRegistry"/> (it is registered with a <see cref="ForumPageDescriptorAttribute"/> or an
+    /// <see cref="IPageDescriptorProvider"/>), the texts from its translation page and its security flags from its
+    /// <see cref="PageSecurity"/>.
+    /// </summary>
+    /// <param name="key">
+    /// The key of the page.
+    /// </param>
+    protected ForumPage(PageKey key)
+    {
+        this.Get<IInjectServices>().Inject(this);
+
+        this.Descriptor = this.Get<IPageRegistry>().Get(key);
+
+        this.PageName = this.Descriptor.BuiltIn;
+
+        var security = this.Descriptor.Security ?? PageSecurity.Default;
+
+        this.IsAccountPage = security.IsAccountPage;
+        this.IsProtected = security.IsProtected;
+        this.IsRegisteredPage = security.Audience != PageAudience.Everyone;
+        this.IsAdminPage = security.Audience is PageAudience.Admin or PageAudience.HostAdmin;
+        this.IsHostAdminOnly = security.Audience == PageAudience.HostAdmin;
+
+        this.unicodeEncoder = new UnicodeEncoder();
+
+        this.Initialize(this.Descriptor.TranslationPage);
+    }
+
+    /// <summary>
+    /// Sets up the page: the current page of the board context, the translation page, the title and the page links.
+    /// </summary>
+    /// <param name="transPage">
+    /// The translation page.
+    /// </param>
+    private void Initialize(string transPage)
+    {
         // set the BoardContext ForumPage...
         BoardContext.Current.CurrentForumPage = this;
 
@@ -233,8 +278,6 @@ public abstract class ForumPage : PageModel,
         this.Size = BoardContext.Current.PageUser.PageSize;
 
         this.PageTitle = this.Localization.GetText(transPage, "TITLE");
-
-        this.unicodeEncoder = new UnicodeEncoder();
 
         this.PageBoardContext.PageLinks.AddRoot();
 
@@ -318,9 +361,19 @@ public abstract class ForumPage : PageModel,
     }
 
     /// <summary>
-    ///   Gets or sets the PageName.
+    ///   Gets or sets the PageName, <see cref="ForumPages.Custom"/> for a custom page.
     /// </summary>
     public ForumPages PageName { get; set; }
+
+    /// <summary>
+    /// Gets the descriptor of the page (its identity, texts and security).
+    /// </summary>
+    public PageDescriptor Descriptor { get; }
+
+    /// <summary>
+    /// Gets the key of the page.
+    /// </summary>
+    public PageKey PageKey => this.Descriptor.Key;
 
     /// <summary>
     /// Gets or sets the Page Size. The value is sent by the client (the lists offer at most 50 entries),

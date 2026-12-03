@@ -29,6 +29,7 @@ using System.Reflection;
 
 using YAF.Core.Data;
 using YAF.Core.Events;
+using YAF.Core.Pages;
 using YAF.Core.Services.Cache;
 using YAF.Types.Interfaces.Events;
 
@@ -151,5 +152,11 @@ public class GeneralModule : BaseModule
 
         builder.RegisterAssemblyTypes(assemblies).AssignableTo<ILocatablePage>().AsImplementedInterfaces()
             .SingleInstance();
+
+        // the page registry: the pages of the forum and the custom pages (with a ForumPageDescriptor attribute, or from
+        // an IPageDescriptorProvider service)
+        builder.RegisterType<BuiltInPageDescriptorProvider>().As<IPageDescriptorProvider>().SingleInstance();
+        builder.Register(_ => new AttributePageDescriptorProvider(assemblies)).As<IPageDescriptorProvider>().SingleInstance();
+        builder.RegisterType<PageRegistry>().AsSelf().As<IPageRegistry>().SingleInstance();
     }
 }

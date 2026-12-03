@@ -209,6 +209,25 @@ public class LoadPageFromDatabaseTests
             .ForumPage.Should().Be("Posts");
     }
 
+    [TestCase("/Admin/Users", "Admin/Users")]
+    [TestCase("/Test/Custom", "Test/Custom")]
+    [TestCase("/Admin/EditUser/UsersInfo", "")]
+    [Description("The page is stored as its key from the page registry (also a custom page), an unregistered page as empty")]
+    public void Page_Key_Of_Routed_Page_Test(string viewEnginePath, string expected)
+    {
+        this.board.HttpContext.Request.Path = viewEnginePath;
+        this.board.HttpContext.SetEndpoint(
+            new Endpoint(
+                _ => System.Threading.Tasks.Task.CompletedTask,
+                new EndpointMetadataCollection(new PageActionDescriptor { ViewEnginePath = viewEnginePath }),
+                $"Page: {viewEnginePath}"));
+
+        this.Handler().Handle(this.NewEvent());
+
+        (this.board.Current.GetRepository<Active>().GetSingle(a => a.SessionID == this.board.HttpContext.Session.Id)
+             .ForumPage ?? string.Empty).Should().Be(expected);
+    }
+
     [Test]
     [Description("The page name comes from the matching endpoint, the country from the GeoIP database")]
     public void Page_Name_And_Country_Test()

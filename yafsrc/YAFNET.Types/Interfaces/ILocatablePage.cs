@@ -55,4 +55,14 @@ public interface ILocatablePage
     ///   Gets PageName.
     /// </summary>
     ForumPages PageName { get; }
+
+    /// <summary>
+    /// Gets the descriptor of the page.
+    /// </summary>
+    YAF.Types.Pages.PageDescriptor Descriptor { get; }
+
+    /// <summary>
+    /// Gets the key of the page.
+    /// </summary>
+    YAF.Types.Pages.PageKey PageKey { get; }
 }

@@ -38,3 +38,7 @@ Last part of workstream 20.
 4. **Not done: publishing `YAFNET.Types` as the public API and making leaked types `internal`.** That changes what
    custom page assemblies can compile against and needs decisions about versioning and which types are public, so
    it is left for a separate decision.
+
+   **Deferred until after workstreams 30 and 40** (owner decision, 2026-12-03): both add public types to
+   `YAFNET.Types` (page registry, page security, navigation, extensions, notification types), so the public API is
+   settled once they are done.

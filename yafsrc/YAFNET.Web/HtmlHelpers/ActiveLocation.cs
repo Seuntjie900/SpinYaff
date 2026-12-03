@@ -97,6 +97,9 @@ public static class ActiveLocationHtmlHelper
     /// <returns>Returns the tag.</returns>
     public static string LocationTag(string forumPage)
     {
+        // the page is stored as its key (Admin/Users), before as the name of the enum value (Admin_Users)
+        forumPage = forumPage?.Replace('/', '_');
+
         return Enum.TryParse<ForumPages>(forumPage, true, out var page) && PageTags.TryGetValue(page, out var tag)
                    ? tag
                    : forumPage.ToUpper();
@@ -151,6 +154,9 @@ public static class ActiveLocationHtmlHelper
         bool lastLinkOnly)
     {
         var content = new HtmlContentBuilder();
+
+        // the page is stored as its key (Admin/Users), before as the name of the enum value (Admin_Users)
+        forumPage = forumPage?.Replace('/', '_');
 
         var context = BoardContext.Current;
 
