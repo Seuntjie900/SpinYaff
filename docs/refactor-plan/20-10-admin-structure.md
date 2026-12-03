@@ -79,3 +79,24 @@ public interface IAdminPageAccessService { /* list/grant/revoke page access per 
 - `FindByNameAsync` of the plan was not needed by the pages and is not added (30-x can add it).
 - The page keeps no cache invalidation of its own: as before, the repository methods clear what they need.
 - Tests: `Services/Admin/GroupAdminServiceTests.cs`.
+
+### Part 3: categories and forums
+
+- `ICategoryAdminService` (`CategoryAdminService.cs`): `List`, `IsBoardCategory`, `GetNextSortOrder`,
+  `SaveAsync(SaveCategoryCommand)` (`ADMIN_EDITCATEGORY` `MSG_CATEGORY_EXISTS`), `DeleteAsync` (access denied for a
+  category of another board, `ADMIN_FORUMS` `MSG_NOT_DELETE`, the name for the message), `SaveOrderAsync` (the order
+  of all categories of the board) and `SortAll`.
+- `IForumAdminService` (`ForumAdminService.cs`): `ListAll`, `IsBoardForum`, `Get`, `GetSubForumCount`,
+  `GetNextSortOrder`, `GetParentForums`, `GetAccess` (the posted access masks with the names of the roles, the
+  access of the forum, or all roles with the default mask), `SaveAsync(SaveForumCommand)` (the `ADMIN_EDITFORUM`
+  checks `MSG_CATEGORY`, `MSG_PARENT_SELF`, `MSG_CHILD_PARENT`, `MSG_FORUMNAME_EXISTS`, then the forum and the access
+  of the roles), `SaveOrderAsync` (forums of one level), `SortAll` and `DeleteAsync` (the `ADMIN_DELETEFORUM`
+  checks, then `ForumDeleteTask` as before; the service waits for the task like the page did).
+- The plan's `GetAccessAsync`/`SetAccessAsync` are `GetAccess` and the access list of `SaveAsync` (the page saves the
+  access only together with the forum).
+- Kept as is: the sort order of a new forum is 1 when the board has a category without forums (the old
+  `MaxBy` failed on it and the page used 1); the access masks of the roles are saved as posted (the ids of the
+  roles and masks are not checked against the board, as before).
+- The page access of the editors stays in the pages (`OnPageHandlerExecuting`), now with `IsBoardForum` and
+  `IsBoardCategory`. The image lists of the editors read the folders as before (no data access).
+- Tests: `Services/Admin/ForumAdminServiceTests.cs`.

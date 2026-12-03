@@ -15,16 +15,12 @@ Admin/BannedIps.cshtml.cs
 Admin/BannedNames.cshtml.cs
 Admin/BannedUserAgents.cshtml.cs
 Admin/Boards.cshtml.cs
-Admin/DeleteForum.cshtml.cs
 Admin/EditAchievement.cshtml.cs
 Admin/EditBBCode.cshtml.cs
 Admin/EditBoard.cshtml.cs
-Admin/EditCategory.cshtml.cs
-Admin/EditForum.cshtml.cs
 Admin/EditMedal.cshtml.cs
 Admin/EditRank.cshtml.cs
 Admin/EventLog.cshtml.cs
-Admin/Forums.cshtml.cs
 Admin/HostSettings.cshtml.cs
 Admin/Mail.cshtml.cs
 Admin/Medals.cshtml.cs
