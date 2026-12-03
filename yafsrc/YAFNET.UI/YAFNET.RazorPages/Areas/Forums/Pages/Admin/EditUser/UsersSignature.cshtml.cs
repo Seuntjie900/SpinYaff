@@ -258,7 +258,8 @@ public class UsersSignatureModel : AdminPage
             }
         }
 
-        if (this.Signature.Length <= this.AllowedNumberOfCharacters)
+        // an empty preview has no signature (null)
+        if ((this.Signature ?? string.Empty).Length <= this.AllowedNumberOfCharacters)
         {
             this.Signature = this.Get<IBadWordReplace>().Replace(body);
 
