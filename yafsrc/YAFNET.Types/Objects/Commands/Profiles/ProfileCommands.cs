@@ -110,3 +110,19 @@ public record SignatureRules(string AllowedBbCodes, int AllowedCharacters);
 /// </summary>
 /// <param name="ResizedFrom">The size of the uploaded image when it was too big and was resized.</param>
 public record AvatarUploadOutcome((int Width, int Height)? ResizedFrom);
+
+/// <summary>
+/// The page that saves a profile.
+/// </summary>
+public enum ProfileEditor
+{
+    /// <summary>
+    /// The own profile (the edit profile page).
+    /// </summary>
+    Own,
+
+    /// <summary>
+    /// The user editor of the admins.
+    /// </summary>
+    Admin
+}

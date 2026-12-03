@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 BjÃ¸rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -22,22 +22,15 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Pages.Admin.EditUser;
 
+using System.Threading.Tasks;
+
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Extensions.Logging;
 
 using YAF.Core.Context;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Pages.Profile;
-using YAF.Types.EventProxies;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using YAF.Types.Objects;
 
 /// <summary>
 /// Class UsersSignatureModel.
@@ -94,17 +87,21 @@ public class UsersSignatureModel : AdminPage
             UserId = userId
         };
 
-        return await this.BindDataAsync(userId, true);
+        return await this.BindDataAsync(userId);
     }
 
     /// <summary>
     /// Preview Signature
     /// </summary>
-    public IActionResult OnPostPreview()
+    public async Task<IActionResult> OnPostPreviewAsync()
     {
-        this.ValidateSignature();
+        // the rules of the user are taken from the database (forbidden bb codes or a too long signature are shown)
+        var result = await this.Get<IUserAdminService>().ValidateSignatureAsync(
+            this.Get<ICurrentForumUser>(),
+            this.Input.UserId,
+            this.Signature);
 
-        return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new {u = this.Input.UserId, tab = "View5"});
+        return this.Redirect(result);
     }
 
     /// <summary>
@@ -112,8 +109,23 @@ public class UsersSignatureModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        // an empty field removes the signature, forbidden bb codes or a too long signature are not saved
+        var result = await this.Get<IUserAdminService>().UpdateSignatureAsync(
+            this.Get<ICurrentForumUser>(),
+            this.Input.UserId,
+            this.Signature);
+
+        return this.Redirect(result);
+    }
+
+    /// <summary>
+    /// Shows the failure and goes back to the tab (a user that is not opened opens the user editor).
+    /// </summary>
+    /// <param name="result">The result.</param>
+    /// <returns>The redirect.</returns>
+    private IActionResult Redirect(ServiceResult result)
+    {
+        if (result.Failure is ServiceFailure.NotFound or ServiceFailure.AccessDenied)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -122,83 +134,22 @@ public class UsersSignatureModel : AdminPage
                 });
         }
 
-        // the limits of the user (they are not sent with the form)
-        await this.BindDataAsync(this.Input.UserId, false);
-
-        // an empty field is not sent (null), the signature is removed
-        if (this.Signature.IsSet())
+        if (!result.Succeeded)
         {
-            // forbidden bb codes or a too long signature are not saved (like the own signature page)
-            if (!this.ValidateSignature())
-            {
-                return this.Get<ILinkBuilder>().Redirect(
-                    ForumPages.Admin_EditUser,
-                    new {u = this.Input.UserId, tab = "View5"});
-            }
-
-            if (this.Signature.Length <= this.AllowedNumberOfCharacters)
-            {
-                if (user.Item1.NumPosts <
-                    this.PageBoardContext.BoardSettings.IgnoreSpamWordCheckPostCount && this.Get<ISpamWordCheck>().CheckForSpamWord(this.Signature, out var result))
-                {
-                    // Check for spam
-                    switch (this.PageBoardContext.BoardSettings.BotHandlingOnRegister)
-                    {
-                        // Log and Send Message to Admins
-                        case 1:
-                            this.Get<ILogger<EditSignatureModel>>().SpamBotDetected(
-                                this.Input.UserId,
-                                $"""
-                                 Internal Spam Word Check detected a SPAM BOT: (user name : '{user.Item1.Name}', user id : '{this.Input.UserId}') 
-                                 after the user included a spam word in his/her signature: {result}
-                                 """);
-                            break;
-                        case 2:
-                        {
-                            this.Get<ILogger<EditSignatureModel>>().SpamBotDetected(
-                                this.Input.UserId,
-                                $"""
-                                 Internal Spam Word Check detected a SPAM BOT: (
-                                                                                        user name : '{user.Item1.Name}',
-                                                                                        user id : '{this.Input.UserId}')
-                                                                                  after the user included a spam word in his/her signature: {result}, user was deleted and the name, email and IP Address are banned.
-                                 """);
-
-                            break;
-                        }
-                    }
-                }
-
-                await this.GetRepository<User>().SaveSignatureAsync(
-                    this.Input.UserId,
-                    this.Signature);
-            }
-            else
-            {
-                this.PageBoardContext.SessionNotify(
-                    this.GetTextFormatted("SIGNATURE_MAX", this.AllowedNumberOfCharacters),
-                    MessageTypes.warning);
-            }
-        }
-        else
-        {
-            await this.GetRepository<User>().SaveSignatureAsync(this.Input.UserId, null);
+            this.PageBoardContext.SessionNotify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
 
-        // clear the cache for this user...
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.Input.UserId));
-
-        return this.Get<ILinkBuilder>().Redirect(
-            ForumPages.Admin_EditUser,
-            new { u = this.Input.UserId, tab = "View5" });
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View5" });
     }
 
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private async Task<IActionResult> BindDataAsync(int userId, bool loadSignature)
+    private async Task<IActionResult> BindDataAsync(int userId)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not Tuple<User, AspNetUsers, Rank, VAccess> user)
+        var user = this.Get<IUserAdminService>().GetOpenedUser(this.Get<ICurrentForumUser>(), userId);
+
+        if (user is null)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -207,69 +158,19 @@ public class UsersSignatureModel : AdminPage
                 });
         }
 
-        if (loadSignature)
-        {
-            this.Signature = user.Item1.Signature;
-        }
+        this.Signature = user.Item1.Signature;
 
-        var data = await this.GetRepository<User>().SignatureDataAsync(
-            userId,
-            this.PageBoardContext.PageBoardID);
+        var rules = await this.Get<IUserProfileService>().GetSignatureRulesAsync(userId, this.PageBoardContext.PageBoardID);
 
-        if (data is null)
+        if (rules is null)
         {
             return this.Page();
         }
 
-        this.AllowedBbcodes = (string)data.UsrSigBBCodes.Trim().Trim(',').Trim();
+        this.AllowedBbcodes = rules.AllowedBbCodes;
 
-        this.AllowedNumberOfCharacters = (int)data.UsrSigChars;
+        this.AllowedNumberOfCharacters = rules.AllowedCharacters;
 
         return this.Page();
-    }
-
-    /// <summary>
-    /// The validate signature.
-    /// </summary>
-    private bool ValidateSignature()
-    {
-        // prepared like the own signature page (no html, the content of code blocks is encoded)
-        var body = HtmlTagHelper.StripHtml(BBCodeHelper.EncodeCodeBlocks(this.Signature ?? string.Empty));
-
-        // find forbidden BBCodes in signature
-        var detectedBbCode = this.Get<IFormatMessage>().BBCodeForbiddenDetector(body, this.AllowedBbcodes ?? string.Empty, ',');
-
-        if ((this.AllowedBbcodes ?? string.Empty).IndexOf("ALL", StringComparison.Ordinal) < 0)
-        {
-            if (detectedBbCode.IsSet() && detectedBbCode != "ALL")
-            {
-                this.PageBoardContext.SessionNotify(
-                    this.GetTextFormatted("SIGNATURE_BBCODE_WRONG", detectedBbCode),
-                    MessageTypes.warning);
-
-                return false;
-            }
-
-            if (detectedBbCode.IsSet() && detectedBbCode == "ALL")
-            {
-                this.PageBoardContext.SessionNotify(this.GetText("BBCODE_FORBIDDEN"), MessageTypes.warning);
-
-                return false;
-            }
-        }
-
-        // an empty preview has no signature (null)
-        if ((this.Signature ?? string.Empty).Length <= this.AllowedNumberOfCharacters)
-        {
-            this.Signature = this.Get<IBadWordReplace>().Replace(body);
-
-            return true;
-        }
-
-        this.PageBoardContext.SessionNotify(
-            this.GetTextFormatted("SIGNATURE_MAX", this.AllowedNumberOfCharacters),
-            MessageTypes.warning);
-
-        return false;
     }
 }

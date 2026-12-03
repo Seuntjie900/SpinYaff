@@ -61,8 +61,13 @@ public interface IUserProfileService
     /// <param name="actor">The actor.</param>
     /// <param name="userId">The user.</param>
     /// <param name="input">The profile.</param>
+    /// <param name="editor">The page of the profile (the user editor of the admins has its texts, no spam check and no required fields).</param>
     /// <returns>The result.</returns>
-    Task<ServiceResult<ProfileSaveState>> UpdateProfileAsync(IForumActor actor, int userId, EditProfileInputModel input);
+    Task<ServiceResult<ProfileSaveState>> UpdateProfileAsync(
+        IForumActor actor,
+        int userId,
+        EditProfileInputModel input,
+        ProfileEditor editor = ProfileEditor.Own);
 
     /// <summary>
     /// Saves the settings (the edit settings page). A new email address is changed after it is confirmed.

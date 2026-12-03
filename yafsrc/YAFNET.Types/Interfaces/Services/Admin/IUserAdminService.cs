@@ -27,10 +27,12 @@ namespace YAF.Types.Interfaces.Services;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
+using YAF.Types.InputModels;
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
 using YAF.Types.Objects;
 using YAF.Types.Objects.Commands.Admin;
+using YAF.Types.Objects.Commands.Profiles;
 
 /// <summary>
 /// The user management of the admins (the user editor and its tabs).
@@ -167,4 +169,41 @@ public interface IUserAdminService
     /// <returns>True when the account was deleted; the admin, the guest and admins cannot be deleted (nothing is
     /// changed); a failed report fails after the bans and the deleted posts.</returns>
     Task<ServiceResult<bool>> KillAsync(IForumActor admin, int userId, KillUserCommand command);
+
+    /// <summary>
+    /// Checks a signature for an opened user (the bb codes and the length of the rules of the user).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The opened user.</param>
+    /// <param name="signature">The signature.</param>
+    /// <returns>The prepared signature (no html, bad words replaced), or the failure (texts of the user editor).</returns>
+    Task<ServiceResult<string>> ValidateSignatureAsync(IForumActor admin, int userId, string signature);
+
+    /// <summary>
+    /// Saves the signature of an opened user, an empty signature removes it.
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The opened user.</param>
+    /// <param name="signature">The signature.</param>
+    /// <returns>The result, an invalid signature is not saved.</returns>
+    Task<ServiceResult> UpdateSignatureAsync(IForumActor admin, int userId, string signature);
+
+    /// <summary>
+    /// Saves the settings tab of an opened user.
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The opened user.</param>
+    /// <param name="command">The values.</param>
+    /// <returns>The result; an invalid or used email address is not saved (nothing is saved).</returns>
+    Task<ServiceResult> UpdateSettingsAsync(IForumActor admin, int userId, AdminUserSettingsCommand command);
+
+    /// <summary>
+    /// Saves the profile tab of an opened user (the checks of the own profile, without the spam check and the
+    /// required custom fields).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The opened user.</param>
+    /// <param name="input">The profile.</param>
+    /// <returns>The result (texts of the user editor for the lengths of the name and the fields).</returns>
+    Task<ServiceResult<ProfileSaveState>> UpdateProfileAsync(IForumActor admin, int userId, EditProfileInputModel input);
 }

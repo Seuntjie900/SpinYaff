@@ -105,3 +105,24 @@ public enum KillUserAction
 /// <param name="ReportUser">Reports the user to StopForumSpam.com (with the API key of the board).</param>
 /// <param name="Action">Deletes or suspends the account.</param>
 public record KillUserCommand(bool BanEmail, bool BanIps, bool BanName, bool ReportUser, KillUserAction Action);
+
+/// <summary>
+/// The values of the settings tab of the user editor (the options turned off by the board keep the values of the user).
+/// </summary>
+/// <param name="Email">The email address (changed with the setting of the board).</param>
+/// <param name="TimeZone">The time zone.</param>
+/// <param name="Theme">The theme.</param>
+/// <param name="Language">The culture.</param>
+/// <param name="HideMe">The user is hidden in the active users.</param>
+/// <param name="Activity">The user gets activity notifications.</param>
+/// <param name="AchievementPopup">The user sees the achievement popup.</param>
+/// <param name="PageSize">The page size.</param>
+public record AdminUserSettingsCommand(
+    string Email,
+    string TimeZone,
+    string Theme,
+    string Language,
+    bool HideMe,
+    bool Activity,
+    bool AchievementPopup,
+    int PageSize);

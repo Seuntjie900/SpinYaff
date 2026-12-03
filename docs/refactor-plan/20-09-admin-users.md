@@ -74,3 +74,26 @@ are small pages, and each one is a short commit.
   `MSG_DELETE_ADMIN`), then the bans (email, addresses without the own address of the admin, name), the
   deleted posts, the StopForumSpam report (`BOT_REPORTED_FAILED` after the bans and deletions, as before) and
   `KillUserAction` delete/suspend (five years). The value says whether the account was deleted.
+
+### Part 3: signature, settings and profile
+
+- `ValidateSignatureAsync`, `UpdateSignatureAsync` and `UpdateSettingsAsync(admin, userId,
+  AdminUserSettingsCommand)` in `UserAdminService.Profile.cs`. The signature rules of the user come from
+  `IUserProfileService.GetSignatureRulesAsync` (without rules nothing is allowed, as before); the texts stay
+  those of `ADMIN_EDITUSER`. The preview now checks against the rules in the database, not the values the
+  form sent back (the same for an honest client). The spam word log of the signature keeps its wording
+  ("user was deleted" in case 2, although nobody is deleted here); its logger category is now the service.
+- `UpdateProfileAsync(admin, userId, EditProfileInputModel)` calls `IUserProfileService.UpdateProfileAsync`
+  with the new `ProfileEditor.Admin`: the texts of the user editor for the name and field lengths, no spam
+  check of the home page and no required custom fields (the old admin page did the same). The page maps its
+  `UsersProfileInputModel` (it keeps its own length attributes) to the input of the profile. Differences: the
+  user and the membership user are read from the database instead of the cached editor entry (the cache is
+  cleared after a save anyway), and the name of an invalid custom field is encoded with the XSS encoder of the
+  profile service instead of `HtmlEncode`.
+- Settings: a missing database user goes to the "invalid" info page as before; a user that is not opened goes
+  back to the user editor.
+- Bug fix in its own commit before this part: the preview of an empty signature failed with a
+  NullReferenceException.
+- Left as is (existing behaviour): "get location" on the profile tab reads the region of the edited user,
+  which is not loaded on that post (it fails when the address has a country).
+- Tests: `Services/Admin/UserAdminProfileTests.cs`.

@@ -122,10 +122,15 @@ public partial class UserProfileService : IUserProfileService, IHaveServiceLocat
     public async Task<ServiceResult<ProfileSaveState>> UpdateProfileAsync(
         IForumActor actor,
         int userId,
-        EditProfileInputModel input)
+        EditProfileInputModel input,
+        ProfileEditor editor = ProfileEditor.Own)
     {
         ArgumentNullException.ThrowIfNull(actor);
         ArgumentNullException.ThrowIfNull(input);
+
+        // the user editor of the admins: its texts, no spam check and the required fields are not needed
+        var isOwnEditor = editor == ProfileEditor.Own;
+        var textPage = isOwnEditor ? EditProfilePage : "ADMIN_EDITUSER";
 
         var target = await this.GetTargetAsync(actor, userId);
 
@@ -155,7 +160,7 @@ public partial class UserProfileService : IUserProfileService, IHaveServiceLocat
             }
 
             // Check for spam (the own profile)
-            if (actor.UserId == user.ID && user.NumPosts < this.BoardSettings.IgnoreSpamWordCheckPostCount
+            if (isOwnEditor && actor.UserId == user.ID && user.NumPosts < this.BoardSettings.IgnoreSpamWordCheckPostCount
                                         && this.Get<ISpamWordCheck>().CheckForSpamWord(input.HomePage, out _))
             {
                 switch (this.BoardSettings.BotHandlingOnRegister)
@@ -199,13 +204,13 @@ public partial class UserProfileService : IUserProfileService, IHaveServiceLocat
             // Check if name matches the required minimum length
             if (newDisplayName.Length < this.BoardSettings.DisplayNameMinLength)
             {
-                return Invalid<ProfileSaveState>(EditProfilePage, "USERNAME_TOOSMALL", this.BoardSettings.DisplayNameMinLength);
+                return Invalid<ProfileSaveState>(textPage, "USERNAME_TOOSMALL", this.BoardSettings.DisplayNameMinLength);
             }
 
             // Check if name matches the required maximum length
             if (newDisplayName.Length > this.BoardSettings.UserNameMaxLength)
             {
-                return Invalid<ProfileSaveState>(EditProfilePage, "USERNAME_TOOLONG", this.BoardSettings.UserNameMaxLength);
+                return Invalid<ProfileSaveState>(textPage, "USERNAME_TOOLONG", this.BoardSettings.UserNameMaxLength);
             }
 
             if (newDisplayName != user.DisplayName)
@@ -227,12 +232,12 @@ public partial class UserProfileService : IUserProfileService, IHaveServiceLocat
 
         if (input.Interests.IsSet() && input.Interests.Trim().Length > 4000)
         {
-            return Invalid<ProfileSaveState>(EditProfilePage, "FIELD_TOOLONG", this.GetText(EditProfilePage, "INTERESTS"), 4000);
+            return Invalid<ProfileSaveState>(textPage, "FIELD_TOOLONG", this.GetText(EditProfilePage, "INTERESTS"), 4000);
         }
 
         if (input.Occupation.IsSet() && input.Occupation.Trim().Length > 400)
         {
-            return Invalid<ProfileSaveState>(EditProfilePage, "FIELD_TOOLONG", this.GetText(EditProfilePage, "OCCUPATION"), 400);
+            return Invalid<ProfileSaveState>(textPage, "FIELD_TOOLONG", this.GetText(EditProfilePage, "OCCUPATION"), 400);
         }
 
         // the columns have 255 characters (the homepage with the "https://" added above)
@@ -244,13 +249,13 @@ public partial class UserProfileService : IUserProfileService, IHaveServiceLocat
 
         if (tooLongField is not null)
         {
-            return Invalid<ProfileSaveState>(EditProfilePage, "FIELD_TOOLONG", this.GetText(EditProfilePage, tooLongField), 255);
+            return Invalid<ProfileSaveState>(textPage, "FIELD_TOOLONG", this.GetText(EditProfilePage, tooLongField), 255);
         }
 
         // the required fields and the types are taken from the database (the client can leave out fields)
         var definitions = await this.GetRepository<ProfileDefinition>().GetByBoardIdAsync(actor.BoardId);
 
-        var invalidField = CustomProfileHelper.FindInvalidField(definitions, input.CustomProfile, true, out var isNumberError);
+        var invalidField = CustomProfileHelper.FindInvalidField(definitions, input.CustomProfile, isOwnEditor, out var isNumberError);
 
         if (invalidField is not null)
         {
