@@ -102,3 +102,17 @@ pages check it); the actor gives the board. Records in `YAFNET.Types/Objects/Com
   `GetBoardAttachments` and an admin `DeleteAsync` (false for an attachment of a user of another board).
 - Tests: `MaintenanceServiceTests.cs` (host check, RunSql, event log, mail), `RecycleBinServiceTests.cs` (recycle
   bin, attachments and private messages of the board).
+
+### Part 4: board settings, host settings and the backup settings
+
+- `ISettingsAdminService` (`SettingsAdminService.cs`): the board, the access masks of the board, the default access
+  mask of new forums and `Save(SaveBoardSettingsCommand)` (`ADMIN_EDITBOARD` `MSG_NAME_BOARD`, `ADMIN_BOARDSETTINGS`
+  `MSG_DIGEST_HOURS`; the name, the culture with its language file, the save of the registry and the reset of the
+  cached settings). As the plan says, the mapping of the fields stays in the page: the command carries an
+  `Action<BoardSettings>` that sets them. The interface and the command are in `YAFNET.Core/Services/Admin`
+  (namespace `YAF.Core.Services.Admin`), not in YAFNET.Types, because `BoardSettings` is in YAFNET.Configuration.
+- `IDatabaseBackupService.SaveSettings(host, enabled, keep)`: the host settings of the nightly backup (an invalid
+  number, `null`, keeps the setting) and the start of the backup task; it throws for other users.
+- `IMaintenanceService.GetSqlVersionAsync(host)` for the HostSettings page. The rest of HostSettings uses
+  `BoardSettingsService` and the caches as before (no data access).
+- Tests: `SettingsAdminServiceTests.cs`.

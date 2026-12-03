@@ -52,6 +52,14 @@ public interface IMaintenanceService
     Task<int?> GetDatabaseSizeAsync(IForumActor host);
 
     /// <summary>
+    /// Gets the version of the database server.
+    /// </summary>
+    /// <param name="host">The host admin.</param>
+    /// <returns>The version text.</returns>
+    /// <exception cref="System.UnauthorizedAccessException">The actor is no host admin.</exception>
+    Task<string> GetSqlVersionAsync(IForumActor host);
+
+    /// <summary>
     /// Gets the fragmentation of the indexes.
     /// </summary>
     /// <param name="host">The host admin.</param>

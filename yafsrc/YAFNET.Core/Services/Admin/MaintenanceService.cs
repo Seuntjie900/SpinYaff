@@ -77,6 +77,14 @@ public class MaintenanceService : IMaintenanceService, IHaveServiceLocator
     }
 
     /// <inheritdoc />
+    public Task<string> GetSqlVersionAsync(IForumActor host)
+    {
+        CheckHost(host);
+
+        return this.Get<IDbAccess>().GetSqlVersionAsync();
+    }
+
+    /// <inheritdoc />
     public async Task<int?> GetDatabaseSizeAsync(IForumActor host)
     {
         CheckHost(host);

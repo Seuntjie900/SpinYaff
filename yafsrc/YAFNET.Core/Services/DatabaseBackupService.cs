@@ -37,7 +37,9 @@ using Autofac.Features.Indexed;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 
+using YAF.Configuration;
 using YAF.Core.Model;
+using YAF.Core.Tasks;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 
@@ -469,5 +471,38 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
         {
             this.Get<ILogger<DatabaseBackupService>>().Warn("Could not delete {0}: {1}", path, ex.Message);
         }
+    }
+
+    /// <inheritdoc />
+    public int SaveSettings(IForumActor host, bool enabled, int? keep)
+    {
+        if (!host.IsHostAdmin)
+        {
+            throw new UnauthorizedAccessException("Only host admins change the database backup.");
+        }
+
+        var boardSettings = this.Get<BoardSettings>();
+
+        boardSettings.DatabaseBackupEnabled = enabled;
+
+        if (keep.HasValue)
+        {
+            boardSettings.DatabaseBackupKeep = Math.Max(0, keep.Value);
+        }
+
+        // host settings (for all boards)
+        this.GetRepository<Registry>().Save(
+            nameof(BoardSettings.DatabaseBackupEnabled),
+            boardSettings.Registry[nameof(BoardSettings.DatabaseBackupEnabled)]);
+        this.GetRepository<Registry>().Save(
+            nameof(BoardSettings.DatabaseBackupKeep),
+            boardSettings.Registry[nameof(BoardSettings.DatabaseBackupKeep)]);
+
+        if (enabled)
+        {
+            this.Get<ITaskModuleManager>().StartTask(nameof(DatabaseBackupTask), () => new DatabaseBackupTask());
+        }
+
+        return boardSettings.DatabaseBackupKeep;
     }
 }

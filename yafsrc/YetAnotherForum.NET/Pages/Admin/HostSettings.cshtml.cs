@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -666,7 +666,8 @@ public class HostSettingsModel : AdminPage
 
         this.Input.EditorEnterMode = this.PageBoardContext.BoardSettings.EditorEnterMode.ToInt();
 
-        this.Input.SQLVersion = this.HtmlEncode(await this.Get<IDbAccess>().GetSqlVersionAsync());
+        this.Input.SQLVersion = this.HtmlEncode(
+            await this.Get<IMaintenanceService>().GetSqlVersionAsync(this.Get<ICurrentForumUser>()));
 
         this.Input.AppCores = SystemInfo.Processors;
         this.Input.AppMemory =
