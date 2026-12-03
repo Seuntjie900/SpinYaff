@@ -33,3 +33,13 @@ Steps: one sub-area per commit, same recipe as in the overview. Existing `I*` se
   longer takes `IMemoryCache` in its constructor.
 - `IgnoredUserController`, `FriendsController` and the other controllers of this part are left for 20-12.
 - Tests: `Tests/YAFNET.Tests/Services/Social/FriendsAndMailServiceTests.cs`.
+
+### Notifications and topic lists of the account
+
+- `IUserNotificationService` / `UserNotificationService` (`Services/Social`): the notification page's list and
+  its mark-as-read actions. This is a stop-gap until the notification inbox of 40-x replaces it.
+- `ITopicQueryService.GetTopicList(actor, TopicListMode, since, pageIndex, pageSize)`: the active, unanswered,
+  watched and own topics of the `MyTopics` page. An unknown mode gives an empty list, as before. The lists join
+  ActiveAccess, so the service fills it for the actor.
+- Pages converted (and copied): `Notification`, `MyTopics` (off the allow-list).
+- Tests: `Services/Social/UserNotificationServiceTests.cs`, `QueryServiceTests.Topic_Lists_Of_The_Account`.

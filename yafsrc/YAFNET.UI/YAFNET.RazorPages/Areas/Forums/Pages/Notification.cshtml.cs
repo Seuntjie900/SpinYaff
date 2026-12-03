@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -29,13 +29,9 @@ using System.Linq;
 
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
-using Core.Model;
-
 using Types.Models;
 
 using YAF.Core.Extensions;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces.Events;
 
 /// <summary>
 /// The privacy model.
@@ -137,9 +133,7 @@ public class NotificationModel : ForumPageRegistered
     /// </summary>
     public void OnPostMarkAll()
     {
-        this.GetRepository<Activity>().MarkAllAsRead(this.PageBoardContext.PageUserID);
-
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.PageBoardContext.PageUserID));
+        this.Get<IUserNotificationService>().MarkAllRead(this.Get<ICurrentForumUser>());
 
         this.BindData();
     }
@@ -168,7 +162,7 @@ public class NotificationModel : ForumPageRegistered
     /// </summary>
     public void OnPostMarkRead(int id)
     {
-        this.GetRepository<Activity>().UpdateNotification(this.PageBoardContext.PageUserID, id);
+        this.Get<IUserNotificationService>().MarkRead(this.Get<ICurrentForumUser>(), id);
 
         this.BindData();
     }
@@ -179,7 +173,7 @@ public class NotificationModel : ForumPageRegistered
     /// <param name="id">The achievement id.</param>
     public void OnPostMarkAchievementRead(int id)
     {
-        this.GetRepository<Activity>().UpdateAchievementNotification(this.PageBoardContext.PageUserID, id);
+        this.Get<IUserNotificationService>().MarkAchievementRead(this.Get<ICurrentForumUser>(), id);
 
         this.BindData();
     }
@@ -239,7 +233,7 @@ public class NotificationModel : ForumPageRegistered
         bool becomeFriends,
         bool unlockedAchievement)
     {
-        var stream = this.GetRepository<Activity>().Notifications(this.PageBoardContext.PageUserID);
+        var stream = this.Get<IUserNotificationService>().GetNotifications(this.Get<ICurrentForumUser>());
 
         if (!wasMentioned)
         {

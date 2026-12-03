@@ -208,6 +208,27 @@ public class TopicQueryService : ITopicQueryService, IHaveServiceLocator
             this.BoardSettings.UseReadTrackingByDatabase);
     }
 
+    /// <inheritdoc />
+    public List<PagedTopic> GetTopicList(IForumActor actor, TopicListMode mode, DateTime since, int pageIndex, int pageSize)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        // the lists join the access of the actor
+        this.EnsureActiveAccess(actor);
+
+        var repository = this.GetRepository<Topic>();
+        var readTracking = this.BoardSettings.UseReadTrackingByDatabase;
+
+        return mode switch
+            {
+                TopicListMode.Active => repository.ListActivePaged(actor.UserId, since, DateTime.UtcNow, pageIndex, pageSize, readTracking),
+                TopicListMode.Unanswered => repository.ListUnansweredPaged(actor.UserId, since, DateTime.UtcNow, pageIndex, pageSize, readTracking),
+                TopicListMode.Watch => repository.ListWatchedPaged(actor.UserId, since, DateTime.UtcNow, pageIndex, pageSize, readTracking),
+                TopicListMode.User => repository.ListByUserPaged(actor.UserId, since, DateTime.UtcNow, pageIndex, pageSize, readTracking),
+                _ => []
+            };
+    }
+
     /// <summary>
     /// The topic lists read the ActiveAccess rows of the user, they are created by the page load of the user
     /// (here for any user; nothing happens when they exist).

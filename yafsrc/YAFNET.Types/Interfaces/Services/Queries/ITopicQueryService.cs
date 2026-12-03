@@ -28,6 +28,7 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
+using YAF.Types.Constants;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
@@ -132,4 +133,16 @@ public interface ITopicQueryService
     /// <param name="pageSize">The page size.</param>
     /// <returns>The announcements (empty when the actor cannot read the forum).</returns>
     Task<List<PagedTopic>> GetAnnouncementsAsync(IForumActor actor, int forumId, int pageIndex, int pageSize);
+
+    /// <summary>
+    /// Gets a page of the topics of a list of the actor (the topics page of the account: active, unanswered,
+    /// watched or own topics) in the forums the actor can read.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="mode">The list.</param>
+    /// <param name="since">The topics since this date.</param>
+    /// <param name="pageIndex">The page index.</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <returns>The topics (empty for an unknown list).</returns>
+    List<PagedTopic> GetTopicList(IForumActor actor, TopicListMode mode, DateTime since, int pageIndex, int pageSize);
 }

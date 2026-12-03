@@ -33,6 +33,7 @@ using ServiceStack.OrmLite;
 using YAF.Core.Extensions;
 using YAF.Core.Model;
 using YAF.Tests.TestInfrastructure;
+using YAF.Types.Constants;
 using YAF.Types.Flags;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Services;
@@ -200,6 +201,19 @@ public class QueryServiceTests : ServiceTestBase
 
         (await this.Board.Current.GetRepository<WatchForum>().GetAsync(w => w.UserID == this.Actors.MemberId))
             .Select(w => w.ForumID).Should().Equal(this.Actors.ForumId);
+    }
+
+    [Test]
+    public void Topic_Lists_Of_The_Account()
+    {
+        var hiddenTopic = this.Database.AddTopic(this.hiddenForum, this.Actors.MemberId, "Secret");
+        this.Database.AddMessage(hiddenTopic, this.Actors.MemberId, "Secret post");
+
+        var own = this.Topics.GetTopicList(this.Actors.Member, TopicListMode.User, DateTime.MinValue, 0, 20);
+
+        own.Select(t => t.Subject).Should().Contain("Discussion").And.NotContain("Secret");
+
+        this.Topics.GetTopicList(this.Actors.Member, (TopicListMode)99, DateTime.MinValue, 0, 20).Should().BeEmpty();
     }
 
     /// <inheritdoc />
