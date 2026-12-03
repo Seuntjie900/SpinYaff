@@ -115,6 +115,10 @@ public sealed class TestBoardContext : IDisposable
         builder.RegisterAssemblyTypes(typeof(PageSecurityPipeline).Assembly).AssignableTo<IPageSecurityRule>()
             .Where(t => !t.IsAbstract).As<IPageSecurityRule>().InstancePerLifetimeScope();
         builder.RegisterType<PageSecurityPipeline>().As<IPageSecurityPipeline>().InstancePerLifetimeScope();
+        builder.RegisterType<Core.Navigation.CoreNavigationContributor>().As<Types.Navigation.INavigationContributor>()
+            .InstancePerLifetimeScope();
+        builder.RegisterType<Core.Navigation.NavigationService>().As<Types.Navigation.INavigationService>()
+            .InstancePerLifetimeScope();
         builder.RegisterType<Core.Security.Authorization.ForumAuthorization>().As<Core.Security.Authorization.IForumAuthorization>()
             .InstancePerLifetimeScope();
         builder.RegisterInstance(this.Notifications).As<ISendNotification>();

@@ -164,5 +164,11 @@ public class GeneralModule : BaseModule
         builder.RegisterAssemblyTypes(assemblies).AssignableTo<IPageSecurityRule>().Where(t => !t.IsAbstract)
             .As<IPageSecurityRule>().InstancePerLifetimeScope();
         builder.RegisterType<PageSecurityPipeline>().As<IPageSecurityPipeline>().InstancePerLifetimeScope();
+
+        // the menus: the entries of the forum and of the extensions
+        builder.RegisterAssemblyTypes(assemblies).AssignableTo<YAF.Types.Navigation.INavigationContributor>()
+            .Where(t => !t.IsAbstract).As<YAF.Types.Navigation.INavigationContributor>().InstancePerLifetimeScope();
+        builder.RegisterType<YAF.Core.Navigation.NavigationService>().As<YAF.Types.Navigation.INavigationService>()
+            .InstancePerLifetimeScope();
     }
 }

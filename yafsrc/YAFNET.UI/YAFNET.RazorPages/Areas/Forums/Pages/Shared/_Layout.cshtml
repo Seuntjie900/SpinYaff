@@ -110,6 +110,8 @@
 			                    </li>
 		                    }
 
+		                    @await Html.PartialAsync("_NavItems", YAF.Types.Navigation.NavMenu.Main)
+
 		                    @await Html.PartialAsync("_LoginPartial")
 
 		                    @if (Current.IsModeratorInAnyForum || Current.IsAdmin)
