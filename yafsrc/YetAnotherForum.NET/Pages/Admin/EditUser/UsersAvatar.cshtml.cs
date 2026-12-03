@@ -367,12 +367,12 @@ public class UsersAvatarModel : AdminPage
     {
         if (resized is null)
         {
-            using var codec = SKCodec.Create(this.Upload.OpenReadStream());
-            using var image = SKBitmap.Decode(codec);
+            using var image = SKBitmap.Decode(this.Upload.OpenReadStream());
 
             var memoryStream = new MemoryStream();
 
-            ImageHelper.Save(image, codec.EncodedFormat, memoryStream);
+            // saved as webp, like the content type (and the own avatar page)
+            ImageHelper.SaveAsWebp(image, memoryStream);
 
             await this.GetRepository<User>().SaveAvatarAsync(
                 this.Input.UserId,
