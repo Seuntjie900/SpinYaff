@@ -21,12 +21,10 @@ Admin/EditBBCode.cshtml.cs
 Admin/EditBoard.cshtml.cs
 Admin/EditCategory.cshtml.cs
 Admin/EditForum.cshtml.cs
-Admin/EditGroup.cshtml.cs
 Admin/EditMedal.cshtml.cs
 Admin/EditRank.cshtml.cs
 Admin/EventLog.cshtml.cs
 Admin/Forums.cshtml.cs
-Admin/Groups.cshtml.cs
 Admin/HostSettings.cshtml.cs
 Admin/Mail.cshtml.cs
 Admin/Medals.cshtml.cs

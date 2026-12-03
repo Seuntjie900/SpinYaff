@@ -63,3 +63,19 @@ public interface IAdminPageAccessService { /* list/grant/revoke page access per 
 - The admin services of the board structure don't require `IsAdmin`: the access to the admin pages can be given
   to users (the pages check it), the actor gives the board. Records in `Objects/Commands/Admin/AccessCommands.cs`.
 - Tests: `Services/Admin/AccessMaskAdminServiceTests.cs`, `AdminPageAccessServiceTests.cs`.
+
+### Part 2: roles (groups)
+
+- `IGroupAdminService` (`GroupAdminService.cs`): `SyncRolesAsync`, `GetList` (the roles of the board, their member
+  counts and the provider roles without a role of the board, `GroupList`), `AddAsync` (a role for a provider role,
+  with the default access mask of new forums), `DeleteProviderRoleAsync` (only a provider role that is no role of
+  any board), `DeleteAsync` (not the guest or admin role, not a role of another board; with medals, forum access
+  and members), `IsBoardGroup`, `Get`, `GetAccessMasks`, `GetForumAccess`, `GetForumAccessTree` and
+  `SaveAsync(SaveGroupCommand)`.
+- `SaveAsync` keeps the checks of the page (`ADMIN_EDITGROUP` `MSG_LAST_ADMIN`, `MSG_GROUP_EXISTS`), the guest flag
+  of the stored role, the changed access masks of the forums (only forums and masks of the board) and the rename or
+  creation of the provider role. It also refuses a role of another board (the page handler did that before).
+  The page still reads the posted `AccessMasks[i]` fields and passes them as `ForumAccessMasks`.
+- `FindByNameAsync` of the plan was not needed by the pages and is not added (30-x can add it).
+- The page keeps no cache invalidation of its own: as before, the repository methods clear what they need.
+- Tests: `Services/Admin/GroupAdminServiceTests.cs`.
