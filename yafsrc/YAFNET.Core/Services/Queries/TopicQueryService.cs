@@ -298,4 +298,42 @@ public class TopicQueryService : ITopicQueryService, IHaveServiceLocator
 
         return this.GetRepository<Tag>().GetByBoardIdAsync(actor.BoardId);
     }
+
+    /// <inheritdoc />
+    public List<MessageHistoryTopic> GetMessageRevisions(int messageId, int daysToLog)
+    {
+        return this.GetRepository<MessageHistory>().List(messageId, daysToLog);
+    }
+
+    /// <inheritdoc />
+    public bool CanReadMessage(IForumActor actor, int messageId)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        return this.GetRepository<Message>().GetMessageWithAccess(messageId, actor.UserId) is not null;
+    }
+
+    /// <inheritdoc />
+    public List<Message> GetReplies(int messageId)
+    {
+        return this.GetRepository<Message>().Replies(messageId);
+    }
+
+    /// <inheritdoc />
+    public List<Tuple<TopicTag, Tag>> GetTopicTags(int topicId)
+    {
+        return this.GetRepository<TopicTag>().List(topicId);
+    }
+
+    /// <inheritdoc />
+    public Message GetMessage(int messageId)
+    {
+        return this.GetRepository<Message>().GetMessage(messageId);
+    }
+
+    /// <inheritdoc />
+    public List<Message> GetMessages(IEnumerable<int> messageIds)
+    {
+        return this.GetRepository<Message>().GetByIds(messageIds);
+    }
 }

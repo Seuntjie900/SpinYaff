@@ -158,4 +158,10 @@ public class ForumQueryService : IForumQueryService, IHaveServiceLocator
     {
         return this.GetRepository<Forum>().GetById(forumId);
     }
+
+    /// <inheritdoc />
+    public List<Tuple<Forum, Category, ActiveAccess>> GetForumsWithAccess(int boardId, int userId)
+    {
+        return this.GetRepository<Forum>().ListAllWithAccess(boardId, userId);
+    }
 }

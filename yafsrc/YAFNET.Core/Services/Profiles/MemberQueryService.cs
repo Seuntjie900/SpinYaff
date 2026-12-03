@@ -293,4 +293,10 @@ public class MemberQueryService : IMemberQueryService, IHaveServiceLocator
             Constants.Cache.RegisteredUsersByMonth,
             () => this.GetRepository<User>().GetRegisteredUsersByMonthAsync(actor.BoardId));
     }
+
+    /// <inheritdoc />
+    public Task<User> GetUserAsync(int userId)
+    {
+        return this.GetRepository<User>().GetByIdAsync(userId);
+    }
 }

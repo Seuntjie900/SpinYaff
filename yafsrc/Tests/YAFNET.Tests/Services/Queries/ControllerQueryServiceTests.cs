@@ -135,6 +135,48 @@ public class ControllerQueryServiceTests : ServiceTestBase
         forums.GetForum(9999).Should().BeNull();
     }
 
+    [Test]
+    public async Task The_Messages_Tags_And_Authors_Of_The_Posting_Pages()
+    {
+        var topics = this.Resolve<ITopicQueryService>();
+
+        var hidden = this.Database.AddForum("Hidden");
+        var topic = this.Database.AddTopic(this.Actors.ForumId, this.Actors.ModeratorId, "Visible");
+        var hiddenTopic = this.Database.AddTopic(hidden, this.Actors.ModeratorId, "Hidden");
+        var first = this.Database.AddMessage(topic, this.Actors.ModeratorId, "First");
+        var reply = this.Database.AddMessage(topic, this.Actors.MemberId, "Reply", replyTo: first);
+        var hiddenMessage = this.Database.AddMessage(hiddenTopic, this.Actors.ModeratorId, "Hidden");
+
+        this.Board.GrantAccess(this.Actors.MemberId, this.Actors.ForumId);
+
+        topics.GetMessage(first).MessageText.Should().Be("First");
+        topics.GetMessage(9999).Should().BeNull();
+        topics.GetMessages([first, reply, 9999]).Select(m => m.ID).Should().BeEquivalentTo([first, reply]);
+        topics.GetReplies(first).Select(m => m.ID).Should().Equal(reply);
+
+        topics.CanReadMessage(this.Actors.Member, first).Should().BeTrue();
+        topics.CanReadMessage(this.Actors.Member, hiddenMessage).Should().BeFalse();
+
+        using (var db = this.Database.Open())
+        {
+            var tag = (int)db.Insert(new Tag { BoardID = TestDatabase.BoardId, TagName = "Tagged" }, selectIdentity: true);
+            db.Insert(new TopicTag { TopicID = topic, TagID = tag });
+        }
+
+        topics.GetTopicTags(topic).Select(t => t.Item2.TagName).Should().Equal("Tagged");
+        topics.GetTopicTags(hiddenTopic).Should().BeEmpty();
+
+        (await this.Resolve<IMemberQueryService>().GetUserAsync(this.Actors.MemberId)).ID.Should().Be(this.Actors.MemberId);
+        (await this.Resolve<IMemberQueryService>().GetUserAsync(9999)).Should().BeNull();
+
+        // the site map: the forums the guest can read
+        this.Board.GrantAccess(this.Actors.GuestId, this.Actors.ForumId);
+
+        this.Resolve<IForumQueryService>().GetForumsWithAccess(TestDatabase.BoardId, this.Actors.GuestId)
+            .Select(f => f.Item1.ID).Should().Contain(this.Actors.ForumId)
+            .And.NotContain(hidden);
+    }
+
     /// <inheritdoc />
     protected override void RegisterServices(ContainerBuilder builder)
     {

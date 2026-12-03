@@ -2,14 +2,3 @@
 # Workstream 20 moves their logic into services: remove a page from this list when it no longer
 # accesses the database. PageDataAccessTests fails for a page that is missing here and for an entry
 # that no longer accesses the database. Part 20-13 empties the list.
-#
-# ReportPost: the report itself is IMessageReportService (20-01), the page still loads the message author for display.
-DeleteMessage.cshtml.cs
-EditMessage.cshtml.cs
-Install/Install.cshtml.cs
-MessageHistory.cshtml.cs
-MoveMessage.cshtml.cs
-PostMessage.cshtml.cs
-PostTopic.cshtml.cs
-ReportPost.cshtml.cs
-SiteMap.cshtml.cs

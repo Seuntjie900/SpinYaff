@@ -124,11 +124,9 @@ public class EditMessageModel : ForumPage
         {
             if (this.PageBoardContext.PageTopicID > 0)
             {
-                var item = await this.GetRepository<WatchTopic>().CheckAsync(
-                    this.PageBoardContext.PageUserID,
-                    this.PageBoardContext.PageTopicID);
-
-                this.Input.TopicWatch = item.HasValue;
+                this.Input.TopicWatch = await this.Get<ITopicService>().IsWatchingAsync(
+                                            this.Get<ICurrentForumUser>(),
+                                            this.PageBoardContext.PageTopicID);
             }
             else
             {
@@ -278,7 +276,7 @@ public class EditMessageModel : ForumPage
         this.Input.ReasonEditor = HttpUtility.HtmlDecode(this.PageBoardContext.PageMessage.EditReason);
         this.Input.Persistent = this.PageBoardContext.PageMessage.MessageFlags.IsPersistent;
 
-        var topicsList = this.GetRepository<TopicTag>().List(this.PageBoardContext.PageTopicID);
+        var topicsList = this.Get<ITopicQueryService>().GetTopicTags(this.PageBoardContext.PageTopicID);
 
         if (topicsList.Count == 0)
         {

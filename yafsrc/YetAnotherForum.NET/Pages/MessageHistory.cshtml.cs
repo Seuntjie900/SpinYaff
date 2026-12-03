@@ -260,7 +260,7 @@ public class MessageHistoryModel : ForumPageRegistered
     private IActionResult BindData()
     {
         // Fill revisions list repeater.
-        this.RevisionsList = this.GetRepository<MessageHistory>().List(
+        this.RevisionsList = this.Get<ITopicQueryService>().GetMessageRevisions(
             this.PageBoardContext.PageMessage.ID,
             this.PageBoardContext.BoardSettings.MessageHistoryDaysToLog);
 
@@ -269,10 +269,10 @@ public class MessageHistoryModel : ForumPageRegistered
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
 
-        var originalMessage = this.GetRepository<Message>().GetMessageWithAccess(
-            this.PageBoardContext.PageMessage.ID,
-            this.PageBoardContext.PageUserID);
+        var canRead = this.Get<ITopicQueryService>().CanReadMessage(
+            this.Get<ICurrentForumUser>(),
+            this.PageBoardContext.PageMessage.ID);
 
-        return originalMessage is null ? this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid) : this.Page();
+        return !canRead ? this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid) : this.Page();
     }
 }

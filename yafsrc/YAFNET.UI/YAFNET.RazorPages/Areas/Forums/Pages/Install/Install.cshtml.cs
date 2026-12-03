@@ -46,14 +46,6 @@ using YAF.Types.Modals;
 public class InstallModel : InstallPage
 {
     /// <summary>
-    /// Gets the database access.
-    /// </summary>
-    /// <value>
-    /// The database access.
-    /// </value>
-    public IDbAccess DbAccess => this.Get<IDbAccess>();
-
-    /// <summary>
     /// Called when [get].
     /// </summary>
     /// <returns>IActionResult.</returns>

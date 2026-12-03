@@ -140,11 +140,9 @@ public class PostTopicModel : ForumPage
 
         if (this.PageBoardContext.PageTopicID > 0)
         {
-            var check = await this.GetRepository<WatchTopic>().CheckAsync(
-                this.PageBoardContext.PageUserID,
-                this.PageBoardContext.PageTopicID);
-
-            this.Input.TopicWatch = check.HasValue;
+            this.Input.TopicWatch = await this.Get<ITopicService>().IsWatchingAsync(
+                                        this.Get<ICurrentForumUser>(),
+                                        this.PageBoardContext.PageTopicID);
         }
         else
         {

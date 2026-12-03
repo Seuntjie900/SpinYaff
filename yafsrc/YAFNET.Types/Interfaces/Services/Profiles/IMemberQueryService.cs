@@ -189,4 +189,11 @@ public interface IMemberQueryService
     /// <param name="actor">The actor.</param>
     /// <returns>The users.</returns>
     Task<List<User>> GetRecentRegistrationsAsync(IForumActor actor);
+
+    /// <summary>
+    /// Gets a user.
+    /// </summary>
+    /// <param name="userId">The user.</param>
+    /// <returns>The user, or <c>null</c>.</returns>
+    Task<User> GetUserAsync(int userId);
 }

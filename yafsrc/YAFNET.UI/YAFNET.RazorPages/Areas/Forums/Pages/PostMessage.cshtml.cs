@@ -146,7 +146,7 @@ public class PostMessageModel : ForumPage
         // we reply to a post with a quote
         if (q.HasValue)
         {
-            this.quotedMessage = this.GetRepository<Message>().GetMessage(q.Value);
+            this.quotedMessage = this.Get<ITopicQueryService>().GetMessage(q.Value);
 
             if (this.quotedMessage != null)
             {
@@ -170,9 +170,9 @@ public class PostMessageModel : ForumPage
             // "topics I post to" (auto watch) also for the replies (it was only used without a topic)
             this.Input.TopicWatch = this.PageBoardContext.PageUser.AutoWatchTopics
                                     || this.PageBoardContext.PageTopicID > 0
-                                    && (await this.GetRepository<WatchTopic>().CheckAsync(
-                                            this.PageBoardContext.PageUserID,
-                                            this.PageBoardContext.PageTopicID)).HasValue;
+                                    && await this.Get<ITopicService>().IsWatchingAsync(
+                                           this.Get<ICurrentForumUser>(),
+                                           this.PageBoardContext.PageTopicID);
         }
 
         if (this.quotedMessage != null && q.HasValue)
@@ -189,7 +189,7 @@ public class PostMessageModel : ForumPage
                 }
 
                 // the ids of the multi quote list come from the client, only quote what can be quoted here
-                var messages = this.GetRepository<Message>().GetByIds(
+                var messages = this.Get<ITopicQueryService>().GetMessages(
                     this.Get<ISessionService>().MultiQuoteIds.Select(i => i.MessageID)).Where(this.CanQuoteMessage);
 
                 foreach (var quoted in messages)

@@ -178,4 +178,49 @@ public interface ITopicQueryService
     /// <param name="actor">The actor.</param>
     /// <returns>The tags.</returns>
     Task<List<Tag>> GetBoardTagsAsync(IForumActor actor);
+
+    /// <summary>
+    /// Gets the revisions of a message (the message history page); the revisions older than the days to log are
+    /// deleted first.
+    /// </summary>
+    /// <param name="messageId">The message.</param>
+    /// <param name="daysToLog">The days the revisions are kept.</param>
+    /// <returns>The revisions.</returns>
+    List<MessageHistoryTopic> GetMessageRevisions(int messageId, int daysToLog);
+
+    /// <summary>
+    /// Gets whether the actor can read a message (its forum).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="messageId">The message.</param>
+    /// <returns><c>true</c> when the message is found with read access.</returns>
+    bool CanReadMessage(IForumActor actor, int messageId);
+
+    /// <summary>
+    /// Gets the replies to a message (the replies that quote or answer it).
+    /// </summary>
+    /// <param name="messageId">The message.</param>
+    /// <returns>The replies.</returns>
+    List<Message> GetReplies(int messageId);
+
+    /// <summary>
+    /// Gets the tags of a topic.
+    /// </summary>
+    /// <param name="topicId">The topic.</param>
+    /// <returns>The topic tags with their tag.</returns>
+    List<Tuple<TopicTag, Tag>> GetTopicTags(int topicId);
+
+    /// <summary>
+    /// Gets a message (the quoted message of a reply).
+    /// </summary>
+    /// <param name="messageId">The message.</param>
+    /// <returns>The message, or <c>null</c>.</returns>
+    Message GetMessage(int messageId);
+
+    /// <summary>
+    /// Gets messages by their ids (the multi quote list).
+    /// </summary>
+    /// <param name="messageIds">The messages.</param>
+    /// <returns>The found messages.</returns>
+    List<Message> GetMessages(IEnumerable<int> messageIds);
 }

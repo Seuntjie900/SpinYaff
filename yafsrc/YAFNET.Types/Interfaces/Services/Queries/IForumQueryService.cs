@@ -100,4 +100,12 @@ public interface IForumQueryService
     /// <param name="forumId">The forum.</param>
     /// <returns>The forum, or <c>null</c>.</returns>
     Forum GetForum(int forumId);
+
+    /// <summary>
+    /// Gets the forums of a board with the access of a user (the site map lists the forums of the guest).
+    /// </summary>
+    /// <param name="boardId">The board.</param>
+    /// <param name="userId">The user.</param>
+    /// <returns>The forums with their category and the access.</returns>
+    List<Tuple<Forum, Category, ActiveAccess>> GetForumsWithAccess(int boardId, int userId);
 }

@@ -119,7 +119,8 @@ public class ReportPostModel : ForumPage
             if (result.Failure == ServiceFailure.Validation)
             {
                 // the page is shown again with the author of the message
-                this.MessageAuthor = await this.GetRepository<User>().GetByIdAsync(this.PageBoardContext.PageMessage.UserID);
+                this.MessageAuthor = await this.Get<IMemberQueryService>().GetUserAsync(
+                                         this.PageBoardContext.PageMessage.UserID);
             }
 
             return this.FailureResult(result);
@@ -150,7 +151,7 @@ public class ReportPostModel : ForumPage
                 return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
             }
 
-            this.MessageAuthor = this.GetRepository<User>().GetById(this.PageBoardContext.PageMessage.UserID);
+            this.MessageAuthor = this.Get<IMemberQueryService>().GetUser(this.PageBoardContext.PageMessage.UserID);
         }
         catch (Exception)
         {

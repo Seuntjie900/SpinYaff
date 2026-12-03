@@ -63,7 +63,7 @@ public class SiteMapModel : ForumPage
     {
         var siteMap = new SiteMap();
 
-        var forumList = BoardContext.Current.GetRepository<Forum>().ListAllWithAccess(
+        var forumList = BoardContext.Current.Get<IForumQueryService>().GetForumsWithAccess(
             BoardContext.Current.BoardSettings.BoardId,
             BoardContext.Current.GuestUserID);
 

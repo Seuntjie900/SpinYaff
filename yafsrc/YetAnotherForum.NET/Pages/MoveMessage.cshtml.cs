@@ -56,7 +56,7 @@ public class MoveMessageModel : ForumPageRegistered
     public User MessageAuthor =>
         this.messageAuthor ??= this.PageBoardContext.PageMessage is null
                                    ? null
-                                   : this.GetRepository<User>().GetById(this.PageBoardContext.PageMessage.UserID);
+                                   : this.Get<IMemberQueryService>().GetUser(this.PageBoardContext.PageMessage.UserID);
 
     /// <summary>
     ///   Initializes a new instance of the <see cref = "MoveMessageModel" /> class.

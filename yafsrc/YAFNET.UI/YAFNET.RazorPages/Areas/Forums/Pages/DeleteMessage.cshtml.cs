@@ -59,7 +59,7 @@ public class DeleteMessageModel : ForumPage
     public User MessageAuthor =>
         this.messageAuthor ??= this.PageBoardContext.PageMessage is null
                                    ? null
-                                   : this.GetRepository<User>().GetById(this.PageBoardContext.PageMessage.UserID);
+                                   : this.Get<IMemberQueryService>().GetUser(this.PageBoardContext.PageMessage.UserID);
 
     [BindProperty]
     public bool DeleteAllPosts { get; set; } = true;
@@ -150,7 +150,7 @@ public class DeleteMessageModel : ForumPage
         }
 
         // delete message...
-        var replies = this.GetRepository<Message>().Replies(this.PageBoardContext.PageMessage.ID);
+        var replies = this.Get<ITopicQueryService>().GetReplies(this.PageBoardContext.PageMessage.ID);
 
         if (replies.Count != 0 && (this.PageBoardContext.ForumModeratorAccess || this.PageBoardContext.IsAdmin))
         {

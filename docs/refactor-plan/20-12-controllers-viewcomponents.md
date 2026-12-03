@@ -97,3 +97,20 @@ returns nothing.
 - No controller or view component uses `GetRepository<` or `IDbAccess` any more.
 - The test board context registers `ISubscriptionService` and `IUserNotificationService`.
 - Tests: `Services/Queries/ControllerQueryServiceTests.cs`.
+
+### Part 5: the posting pages, the site map and the install page
+
+The last pages of the allow-list (they were left for 20-12):
+
+- `ReportPost`, `DeleteMessage`, `MoveMessage`: the author of the message through `IMemberQueryService.GetUser` /
+  `GetUserAsync`.
+- `MessageHistory`: `ITopicQueryService.GetMessageRevisions` (it deletes the revisions older than the days to log
+  first, as the repository method did) and `CanReadMessage`.
+- `DeleteMessage`: the linked replies through `ITopicQueryService.GetReplies`.
+- `EditMessage`, `PostMessage`, `PostTopic`: the watch check through `ITopicService.IsWatchingAsync` (false for a
+  guest; every call is behind a guest check already); the tags of the topic through `ITopicQueryService.GetTopicTags`;
+  the quoted and the multi-quoted messages through `GetMessage` and `GetMessages`.
+- `SiteMap`: `IForumQueryService.GetForumsWithAccess` (the board and the guest of the board context, as before).
+- `Install`: the unused public `DbAccess` property was removed.
+- The RazorPages copies were updated, and `PageDataAccessAllowList.txt` is empty.
+- Tests: `Services/Queries/ControllerQueryServiceTests.cs`.
