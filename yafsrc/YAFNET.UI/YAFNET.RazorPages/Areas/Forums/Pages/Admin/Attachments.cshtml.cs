@@ -112,15 +112,8 @@ public class AttachmentsModel : AdminPage
     /// <param name="id">The identifier.</param>
     public async Task OnPostDeleteAsync(int id)
     {
-        // only attachments of users of the board
-        var attachment = await this.GetRepository<Attachment>().GetByIdAsync(id);
-
-        if (attachment != null
-            && await this.GetRepository<User>().ExistsAsync(u => u.ID == attachment.UserID && u.BoardID == this.PageBoardContext.PageBoardID))
-        {
-            // the file is deleted too
-            this.GetRepository<Attachment>().Delete(id);
-        }
+        // only attachments of users of the board (the file is deleted too)
+        await this.Get<IAttachmentService>().DeleteAsync(this.Get<ICurrentForumUser>(), id);
 
         // re-bind controls
         this.BindData();
@@ -184,15 +177,9 @@ public class AttachmentsModel : AdminPage
             nameof(SelectListItem.Text));
 
         // list event for this board
-        this.List = this.GetRepository<Attachment>().GetByBoardPaged(
-            out var count,
-            this.PageBoardContext.PageBoardID,
+        (this.List, this.Count, this.Usages) = this.Get<IAttachmentService>().GetBoardAttachments(
+            this.Get<ICurrentForumUser>(),
             this.PageBoardContext.PageIndex,
             this.Size);
-
-        this.Count = count;
-
-        // the posts with the attachments (the search index found the number in any post, and only after an update)
-        this.Usages = this.GetRepository<Attachment>().GetUsages([.. this.List.Select(x => x.Item2.ID)]);
     }
 }

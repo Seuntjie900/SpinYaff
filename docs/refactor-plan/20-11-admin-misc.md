@@ -82,3 +82,23 @@ pages check it); the actor gives the board. Records in `YAFNET.Types/Objects/Com
   logger category of a lifted IP ban is now `BanAdminService` (the source text is the same).
 - Tests: `BBCodeAdminServiceTests.cs`, `BanAdminServiceTests.cs`, `WordListAdminServiceTests.cs` (also tags and
   profile fields).
+
+### Part 3: maintenance, mail, event log, recycle bin, private messages and attachments
+
+- `IMaintenanceService` (`MaintenanceService.cs`, host admins only): the server info, the database size, the index
+  fragmentation, the recovery mode, the reindex and the shrink (the ReIndex page) and `RunSql` (the RunSql page;
+  `ServiceResult<RunSqlResult>`, access denied for other users; the timeout is `Config.SqlCommandTimeout`). The
+  methods of the ReIndex page throw `UnauthorizedAccessException` for other users (the page is host only). The
+  error texts are the same: a provider without the feature gives the exception text as a warning, other errors
+  `ADMIN_REINDEX` `INDEX_STATS_FAIL`.
+- `IMailAdminService` (`MailAdminService.cs`): the roles of the board with the number of recipients and
+  `SendToRoleAsync` (`ADMIN_MAIL` `MSG_NO_RECIPIENTS`; the mail server error text, logged as before). The test mail
+  stays in the page (`IMailService`).
+- `IEventLogService` (`EventLogService.cs`): the paged entries with the filters (also the spam log, `spamOnly`), the
+  counts by type and the deletes (one entry or all; host admins also see the entries without a board).
+- `IRecycleBinService` (`RecycleBinService.cs`, the Restore page; the plan named `IDatabaseBackupService`): the deleted
+  topics and posts, restoring and erasing one topic or post (false for one of another board), and the bulk erases.
+- `IPrivateMessageService` gets `CountBoardMessages` and `PruneAllAsync` (the Pm page), `IAttachmentService`
+  `GetBoardAttachments` and an admin `DeleteAsync` (false for an attachment of a user of another board).
+- Tests: `MaintenanceServiceTests.cs` (host check, RunSql, event log, mail), `RecycleBinServiceTests.cs` (recycle
+  bin, attachments and private messages of the board).

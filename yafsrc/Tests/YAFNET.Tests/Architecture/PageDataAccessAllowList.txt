@@ -5,17 +5,9 @@
 #
 # ReportPost: the report itself is IMessageReportService (20-01), the page still loads the message author for display.
 Admin/Admin.cshtml.cs
-Admin/Attachments.cshtml.cs
 Admin/Backup.cshtml.cs
-Admin/EventLog.cshtml.cs
 Admin/HostSettings.cshtml.cs
-Admin/Mail.cshtml.cs
-Admin/Pm.cshtml.cs
-Admin/ReIndex.cshtml.cs
-Admin/Restore.cshtml.cs
-Admin/RunSql.cshtml.cs
 Admin/Settings.cshtml.cs
-Admin/SpamLog.cshtml.cs
 Admin/TestData.cshtml.cs
 DeleteMessage.cshtml.cs
 EditMessage.cshtml.cs

@@ -153,10 +153,7 @@ public class SpamLogModel : AdminPage
     public async Task OnPostDeleteAllAsync()
     {
         // only the spam entries of this board (not the whole event log)
-        await this.GetRepository<EventLog>().DeleteBoardEntriesAsync(
-            this.PageBoardContext.PageBoardID,
-            spamOnly: true,
-            includeGlobal: this.PageBoardContext.PageUser.UserFlags.IsHostAdmin);
+        await this.Get<IEventLogService>().DeleteAsync(this.Get<ICurrentForumUser>(), null, spamOnly: true);
 
         // re-bind controls
         this.BindData();
@@ -169,11 +166,7 @@ public class SpamLogModel : AdminPage
     public async Task OnPostDeleteAsync(int id)
     {
         // delete just this particular log entry (a spam entry of this board, the id is sent by the client)
-        await this.GetRepository<EventLog>().DeleteBoardEntriesAsync(
-            this.PageBoardContext.PageBoardID,
-            id,
-            true,
-            this.PageBoardContext.PageUser.UserFlags.IsHostAdmin);
+        await this.Get<IEventLogService>().DeleteAsync(this.Get<ICurrentForumUser>(), id, spamOnly: true);
 
         // re-bind controls
         this.BindData();
@@ -288,16 +281,13 @@ public class SpamLogModel : AdminPage
         }
 
         // list event for this board
-        this.List = this.GetRepository<EventLog>()
-            .ListPaged(
-                this.PageBoardContext.PageBoardID,
-                this.PageBoardContext.BoardSettings.EventLogMaxMessages,
-                this.PageBoardContext.BoardSettings.EventLogMaxDays,
-                currentPageIndex,
-                this.Size,
-                sinceDate,
-                toDate.AddDays(1).AddMinutes(-1),
-                null,
-                true);
+        this.List = this.Get<IEventLogService>().ListPaged(
+            this.Get<ICurrentForumUser>(),
+            currentPageIndex,
+            this.Size,
+            sinceDate,
+            toDate.AddDays(1).AddMinutes(-1),
+            null,
+            spamOnly: true);
     }
 }

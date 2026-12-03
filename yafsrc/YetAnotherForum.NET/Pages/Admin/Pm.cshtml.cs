@@ -73,7 +73,7 @@ public class PmModel : AdminPage
     /// </summary>
     private void BindData()
     {
-        this.Input.Count = this.GetRepository<PrivateMessage>().CountBoardMessages(this.PageBoardContext.PageBoardID).ToString();
+        this.Input.Count = this.Get<IPrivateMessageService>().CountBoardMessages(this.Get<ICurrentForumUser>()).ToString();
     }
 
     /// <summary>
@@ -81,7 +81,7 @@ public class PmModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostCommitAsync()
     {
-        var count = await this.GetRepository<PrivateMessage>().PruneAllAsync(this.PageBoardContext.PageBoardID, this.Input.Days2);
+        var count = await this.Get<IPrivateMessageService>().PruneAllAsync(this.Get<ICurrentForumUser>(), this.Input.Days2);
 
         // the entered days are kept (they were reset to 180), the number of the deleted messages is shown
         this.BindData();

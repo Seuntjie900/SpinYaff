@@ -87,4 +87,36 @@ public class AttachmentService : IAttachmentService, IHaveServiceLocator
 
         return ServiceResult.Ok(ownAttachments.Count);
     }
+
+    /// <inheritdoc />
+    public (List<Tuple<User, Attachment>> Attachments, int Count, Dictionary<int, List<(int MessageId, int TopicId, string TopicName)>> Usages)
+        GetBoardAttachments(IForumActor admin, int pageIndex, int pageSize)
+    {
+        ArgumentNullException.ThrowIfNull(admin);
+
+        var list = this.GetRepository<Attachment>().GetByBoardPaged(out var count, admin.BoardId, pageIndex, pageSize);
+
+        // the posts with the attachments (the search index found the number in any post, and only after an update)
+        return (list, count, this.GetRepository<Attachment>().GetUsages([.. list.Select(x => x.Item2.ID)]));
+    }
+
+    /// <inheritdoc />
+    public async Task<bool> DeleteAsync(IForumActor admin, int attachmentId)
+    {
+        ArgumentNullException.ThrowIfNull(admin);
+
+        // only attachments of users of the board
+        var attachment = await this.GetRepository<Attachment>().GetByIdAsync(attachmentId);
+
+        if (attachment is null
+            || !await this.GetRepository<User>().ExistsAsync(u => u.ID == attachment.UserID && u.BoardID == admin.BoardId))
+        {
+            return false;
+        }
+
+        // the file is deleted too
+        this.GetRepository<Attachment>().Delete(attachmentId);
+
+        return true;
+    }
 }

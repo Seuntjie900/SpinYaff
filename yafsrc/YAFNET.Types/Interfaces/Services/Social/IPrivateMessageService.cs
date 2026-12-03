@@ -56,4 +56,19 @@ public interface IPrivateMessageService
     /// <param name="actor">The actor.</param>
     /// <returns>The user (null: no conversation).</returns>
     Task<User> GetLatestConversationUserAsync(IForumActor actor);
+
+    /// <summary>
+    /// Gets the number of the private messages of the users of the board (the admin page).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <returns>The number of messages.</returns>
+    long CountBoardMessages(IForumActor admin);
+
+    /// <summary>
+    /// Deletes the private messages of the users of the board that are older than the days (the admin page).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="days">The days (at least 1).</param>
+    /// <returns>The number of deleted messages.</returns>
+    Task<int> PruneAllAsync(IForumActor admin, int days);
 }

@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -149,9 +149,7 @@ public class EventLogModel : AdminPage
     public async Task OnPostDeleteAllAsync()
     {
         // only the entries of this board (like they are listed)
-        await this.GetRepository<EventLog>().DeleteBoardEntriesAsync(
-            this.PageBoardContext.PageBoardID,
-            includeGlobal: this.PageBoardContext.PageUser.UserFlags.IsHostAdmin);
+        await this.Get<IEventLogService>().DeleteAsync(this.Get<ICurrentForumUser>(), null);
 
         // re-bind controls
         this.BindData();
@@ -271,10 +269,7 @@ public class EventLogModel : AdminPage
     public async Task OnPostDeleteAsync(int id)
     {
         // delete just this particular log entry (of this board, the id is sent by the client)
-        await this.GetRepository<EventLog>().DeleteBoardEntriesAsync(
-            this.PageBoardContext.PageBoardID,
-            id,
-            includeGlobal: this.PageBoardContext.PageUser.UserFlags.IsHostAdmin);
+        await this.Get<IEventLogService>().DeleteAsync(this.Get<ICurrentForumUser>(), id);
 
         // re-bind controls
         this.BindData();
@@ -356,22 +351,19 @@ public class EventLogModel : AdminPage
                                                   || this.Input.ToDate != defaultToDate;
 
         // the chips of the types count the entries of the period
-        this.TypeCounts = this.GetRepository<EventLog>().CountByType(
-            this.PageBoardContext.PageBoardID,
+        this.TypeCounts = this.Get<IEventLogService>().CountByType(
+            this.Get<ICurrentForumUser>(),
             sinceDate,
             toDate.AddDays(1).AddMinutes(-1));
 
         // list event for this board
-        this.List = this.GetRepository<EventLog>()
-            .ListPaged(
-                this.PageBoardContext.PageBoardID,
-                this.PageBoardContext.BoardSettings.EventLogMaxMessages,
-                this.PageBoardContext.BoardSettings.EventLogMaxDays,
-                currentPageIndex,
-                this.Size,
-                sinceDate,
-                toDate.AddDays(1).AddMinutes(-1),
-                this.Input.Type.Equals(-1) ? null : this.Input.Type);
+        this.List = this.Get<IEventLogService>().ListPaged(
+            this.Get<ICurrentForumUser>(),
+            currentPageIndex,
+            this.Size,
+            sinceDate,
+            toDate.AddDays(1).AddMinutes(-1),
+            this.Input.Type.Equals(-1) ? null : this.Input.Type);
     }
 
     /// <summary>

@@ -153,4 +153,20 @@ public class PrivateMessageService : IPrivateMessageService, IHaveServiceLocator
 
         return messages.ToDictionary(p => p.FromUserId == userId ? p.ToUserId : p.FromUserId);
     }
+
+    /// <inheritdoc />
+    public long CountBoardMessages(IForumActor admin)
+    {
+        ArgumentNullException.ThrowIfNull(admin);
+
+        return this.GetRepository<PrivateMessage>().CountBoardMessages(admin.BoardId);
+    }
+
+    /// <inheritdoc />
+    public Task<int> PruneAllAsync(IForumActor admin, int days)
+    {
+        ArgumentNullException.ThrowIfNull(admin);
+
+        return this.GetRepository<PrivateMessage>().PruneAllAsync(admin.BoardId, days);
+    }
 }

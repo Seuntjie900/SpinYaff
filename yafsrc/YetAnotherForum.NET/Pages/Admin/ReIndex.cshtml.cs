@@ -124,14 +124,9 @@ public class ReIndexModel : AdminPage
     {
         await this.BindDataAsync();
 
-        try
-        {
-            this.IndexStatistics = await this.Get<IDbAccess>().GetDatabaseFragmentationInfoAsync();
-        }
-        catch (Exception ex)
-        {
-            this.IndexStatistics = $"Failure: {ex}";
-        }
+        var result = await this.Get<IMaintenanceService>().GetFragmentationInfoAsync(this.Get<ICurrentForumUser>());
+
+        this.IndexStatistics = result.Succeeded ? result.Value : this.Localization.GetErrorText(result.Error);
     }
 
     /// <summary>
@@ -141,27 +136,13 @@ public class ReIndexModel : AdminPage
     {
         await this.BindDataAsync();
 
-        const string result = "Done";
-
         this.IndexStatistics = string.Empty;
 
-        try
-        {
-            var stats = await this.Get<IDbAccess>().ChangeRecoveryModeAsync(this.RecoveryMode);
+        var result = await this.Get<IMaintenanceService>().ChangeRecoveryModeAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.RecoveryMode);
 
-            return this.PageBoardContext.Notify(stats.IsSet() ? stats : result, MessageTypes.success);
-        }
-        catch (NotSupportedException error)
-        {
-            return this.PageBoardContext.Notify(error.Message, MessageTypes.warning);
-        }
-        catch (Exception error)
-        {
-            // e.g. the database user is not allowed to change it (it was shown as a success)
-            return this.PageBoardContext.Notify(
-                this.GetTextFormatted("INDEX_STATS_FAIL", error.Message),
-                MessageTypes.danger);
-        }
+        return this.NotifyResult(result);
     }
 
     /// <summary>
@@ -171,27 +152,9 @@ public class ReIndexModel : AdminPage
     {
         await this.BindDataAsync();
 
-        const string result = "Done";
-
         this.IndexStatistics = string.Empty;
 
-        try
-        {
-            var stats = await this.Get<IDbAccess>().ReIndexDatabaseAsync(this.Get<BoardConfiguration>().DatabaseObjectQualifier);
-
-            return this.PageBoardContext.Notify(stats.IsSet() ? stats : result, MessageTypes.success);
-        }
-        catch (NotSupportedException error)
-        {
-            return this.PageBoardContext.Notify(error.Message, MessageTypes.warning);
-        }
-        catch (Exception error)
-        {
-            // e.g. the database user is not allowed to re-index
-            return this.PageBoardContext.Notify(
-                this.GetTextFormatted("INDEX_STATS_FAIL", error.Message),
-                MessageTypes.danger);
-        }
+        return this.NotifyResult(await this.Get<IMaintenanceService>().ReIndexAsync(this.Get<ICurrentForumUser>()));
     }
 
     /// <summary>
@@ -202,35 +165,38 @@ public class ReIndexModel : AdminPage
     {
         await this.BindDataAsync();
 
-        try
+        var shrink = await this.Get<IMaintenanceService>().ShrinkAsync(this.Get<ICurrentForumUser>());
+
+        if (!shrink.Succeeded)
         {
-            var result = new StringBuilder();
-
-            result.Append(await this.Get<IDbAccess>().ShrinkDatabaseAsync(this.Get<BoardConfiguration>().DatabaseObjectQualifier));
-
-            result.Append("&nbsp;");
-
-            result.AppendLine(this.GetTextFormatted("INDEX_SHRINK", await this.Get<IDbAccess>().GetDatabaseSizeAsync()));
-
-            result.Append("&nbsp;");
-
-            this.IndexStatistics = string.Empty;
-
-            // the size after the shrink
-            await this.BindDataAsync();
-
-            return this.PageBoardContext.Notify(result.ToString(), MessageTypes.success);
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(shrink.Error), shrink.Severity);
         }
-        catch (NotSupportedException error)
-        {
-            return this.PageBoardContext.Notify(error.Message, MessageTypes.warning);
-        }
-        catch (Exception error)
-        {
-            return this.PageBoardContext.Notify(
-                this.GetTextFormatted("INDEX_STATS_FAIL", error.Message),
-                MessageTypes.danger);
-        }
+
+        var result = new StringBuilder();
+
+        result.Append(shrink.Value.Output);
+        result.Append("&nbsp;");
+        result.AppendLine(this.GetTextFormatted("INDEX_SHRINK", shrink.Value.Size));
+        result.Append("&nbsp;");
+
+        this.IndexStatistics = string.Empty;
+
+        // the size after the shrink
+        await this.BindDataAsync();
+
+        return this.PageBoardContext.Notify(result.ToString(), MessageTypes.success);
+    }
+
+    /// <summary>
+    /// Shows the output of an operation of the database ("Done" without output) or the error.
+    /// </summary>
+    /// <param name="result">The result.</param>
+    /// <returns>The page with the message.</returns>
+    private IActionResult NotifyResult(ServiceResult<string> result)
+    {
+        return result.Succeeded
+                   ? this.PageBoardContext.Notify(result.Value.IsSet() ? result.Value : "Done", MessageTypes.success)
+                   : this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
     }
 
     /// <summary>
@@ -238,29 +204,11 @@ public class ReIndexModel : AdminPage
     /// </summary>
     private async Task BindDataAsync()
     {
-        var dialect = OrmLiteConfig.DialectProvider;
+        var host = this.Get<ICurrentForumUser>();
 
-        this.ServerName = dialect.SQLServerName();
+        (this.ServerName, this.SupportsRecoveryMode) = this.Get<IMaintenanceService>().GetServerInfo(host);
 
-        try
-        {
-            // the statement is only made, not run (an empty statement: the database has no recovery mode)
-            this.SupportsRecoveryMode = dialect.ChangeRecoveryMode(string.Empty, "FULL").IsSet();
-        }
-        catch (NotImplementedException)
-        {
-            this.SupportsRecoveryMode = false;
-        }
-
-        try
-        {
-            this.DatabaseSize = await this.Get<IDbAccess>().GetDatabaseSizeAsync();
-        }
-        catch (Exception)
-        {
-            // e.g. the database user can't read the size
-            this.DatabaseSize = null;
-        }
+        this.DatabaseSize = await this.Get<IMaintenanceService>().GetDatabaseSizeAsync(host);
 
         this.RecoveryModes = [
             new SelectListItem(this.GetText("ADMIN_REINDEX", "RECOVERY1"), "FULL", true),

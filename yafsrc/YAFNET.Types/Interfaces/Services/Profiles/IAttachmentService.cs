@@ -53,4 +53,22 @@ public interface IAttachmentService
     /// <param name="attachmentIds">The attachments.</param>
     /// <returns>The number of deleted attachments.</returns>
     Task<ServiceResult<int>> DeleteOwnAsync(IForumActor actor, IEnumerable<int> attachmentIds);
+
+    /// <summary>
+    /// Gets a page of the attachments of the users of the board with the posts that show them (the admin page).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="pageIndex">The page index.</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <returns>The attachments with their users, the number of all attachments and the posts of each attachment.</returns>
+    (List<Tuple<User, Attachment>> Attachments, int Count, Dictionary<int, List<(int MessageId, int TopicId, string TopicName)>> Usages)
+        GetBoardAttachments(IForumActor admin, int pageIndex, int pageSize);
+
+    /// <summary>
+    /// Deletes an attachment of a user of the board and its file (the admin page).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="attachmentId">The attachment.</param>
+    /// <returns>False for an attachment of a user of another board.</returns>
+    Task<bool> DeleteAsync(IForumActor admin, int attachmentId);
 }

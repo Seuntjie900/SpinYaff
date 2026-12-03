@@ -35,11 +35,9 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using MimeKit;
-
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Types.Models;
+using YAF.Types.Objects;
 
 /// <summary>
 ///     Admin Interface to send Mass email's to user groups.
@@ -95,47 +93,23 @@ public class MailModel : AdminPage
     public async Task<IActionResult> OnPostSendAsync()
     {
         // only groups of the board
-        if (!await this.GetRepository<Group>().ExistsAsync(g => g.ID == this.Input.ToListItem && g.BoardID == this.PageBoardContext.PageBoardID))
+        var result = await this.Get<IMailAdminService>().SendToRoleAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.Input.ToListItem,
+                         this.Input.Subject,
+                         this.Input.Body);
+
+        if (result.Failure == ServiceFailure.AccessDenied)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        var emails = await this.GetRepository<User>().GroupEmailsAsync(this.Input.ToListItem);
-
-        var from = new MailboxAddress(
-            this.PageBoardContext.BoardSettings.Name,
-            this.PageBoardContext.BoardSettings.ForumEmail);
-
-        var mails = emails.Select(
-            email =>
-            {
-                var mail = new MimeMessage();
-
-                mail.Populate(from, new MailboxAddress(email, email), from, this.Input.Subject, this.Input.Body, null);
-
-                return mail;
-            }).ToList();
-
-        // nobody to send to (it was reported as "Mails queued.")
-        if (mails.Count == 0)
+        if (!result.Succeeded)
         {
+            // nobody to send to, or the error of the mail server
             this.BindData();
 
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_MAIL", "MSG_NO_RECIPIENTS"), MessageTypes.warning);
-        }
-
-        // all mails in one connection: a refused mail does not stop the other mails
-        try
-        {
-            await this.Get<IMailService>().SendAllAsync(mails);
-        }
-        catch (Exception x)
-        {
-            this.Get<ILogger<MailModel>>().Error(x, x.Message);
-
-            this.BindData();
-
-            return this.PageBoardContext.Notify(x.Message, MessageTypes.danger);
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
 
         // the fields are empty after the mail was sent (the posted values were shown again, a second click sent the
@@ -150,7 +124,7 @@ public class MailModel : AdminPage
 
         // the mails are sent directly, not queued
         return this.PageBoardContext.Notify(
-            this.GetTextFormatted("MSG_QUEUED", mails.Count),
+            this.GetTextFormatted("MSG_QUEUED", result.Value),
             MessageTypes.success);
     }
 
@@ -190,14 +164,10 @@ public class MailModel : AdminPage
     /// </summary>
     private void BindData()
     {
-        var groups = this.GetRepository<Group>().List(boardId: this.PageBoardContext.PageBoardID)
-            .Where(g => !g.GroupFlags.IsGuest).ToList();
+        // the roles of the board without the guests
+        this.Roles = this.Get<IMailAdminService>().GetRoles(this.Get<ICurrentForumUser>());
 
-        this.List = [..new SelectList(groups, nameof(Group.ID), nameof(Group.Name))];
-
-        var counts = this.GetRepository<User>().GroupEmailCounts(this.PageBoardContext.PageBoardID);
-
-        this.Roles = [.. groups.Select(g => (g.ID, g.Name, counts.GetValueOrDefault(g.ID)))];
+        this.List = [.. this.Roles.Select(r => new SelectListItem(r.Name, r.Id.ToString()))];
 
         this.Input.TestSubject = this.GetText("TEST_SUBJECT");
         this.Input.TestBody = this.GetText("TEST_BODY");
