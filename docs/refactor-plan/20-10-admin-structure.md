@@ -46,3 +46,20 @@ public interface IAdminPageAccessService { /* list/grant/revoke page access per 
 - Custom websites will often want a **dedicated forum category per content type** (for
   example "Submissions"). `IForumAdminService.SaveAsync` lets a custom module create it at
   startup (see 30-05 "module install hooks").
+
+## Implementation notes
+
+### Part 1: access masks and admin page access
+
+- `IAccessMaskAdminService` (`YAFNET.Types/Interfaces/Services/Admin/`, `YAFNET.Core/Services/Admin/AccessMaskAdminService.cs`):
+  `ListAsync` (the masks with the number of roles and users that use them, `AccessMaskList`), `IsBoardAccessMask`
+  (the handler check of EditAccessMask), `GetAsync`, `GetNextSortOrderAsync`, `SaveAsync(SaveAccessMaskCommand)`
+  (the board of the actor; an id of another board is not changed, as in the repository) and `DeleteAsync`
+  (access denied for a mask of another board, `ADMIN_ACCESSMASKS` `MSG_NOT_DELETE` for a used mask).
+- `IAdminPageAccessService` (`AdminPageAccessService.cs`): `GetOverviewAsync` (the admins without host admins and the
+  number of granted pages, `AdminPageAccessOverview`), `GetAccess(userId)`, `SetAccess`, `GrantAll` and `RevokeAll`
+  (the pages of the host admin are never granted, the admin index always is; the cached page access of the user
+  is removed). The page keeps the sections and the order of the admin menu. 30-03 generalizes this service.
+- The admin services of the board structure don't require `IsAdmin`: the access to the admin pages can be given
+  to users (the pages check it), the actor gives the board. Records in `Objects/Commands/Admin/AccessCommands.cs`.
+- Tests: `Services/Admin/AccessMaskAdminServiceTests.cs`, `AdminPageAccessServiceTests.cs`.

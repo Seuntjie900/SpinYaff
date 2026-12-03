@@ -4,7 +4,6 @@
 # that no longer accesses the database. Part 20-13 empties the list.
 #
 # ReportPost: the report itself is IMessageReportService (20-01), the page still loads the message author for display.
-Admin/AccessMasks.cshtml.cs
 Admin/Achievements.cshtml.cs
 Admin/Admin.cshtml.cs
 Admin/Attachments.cshtml.cs
@@ -17,7 +16,6 @@ Admin/BannedNames.cshtml.cs
 Admin/BannedUserAgents.cshtml.cs
 Admin/Boards.cshtml.cs
 Admin/DeleteForum.cshtml.cs
-Admin/EditAccessMask.cshtml.cs
 Admin/EditAchievement.cshtml.cs
 Admin/EditBBCode.cshtml.cs
 Admin/EditBoard.cshtml.cs
@@ -32,8 +30,6 @@ Admin/Groups.cshtml.cs
 Admin/HostSettings.cshtml.cs
 Admin/Mail.cshtml.cs
 Admin/Medals.cshtml.cs
-Admin/PageAccessEdit.cshtml.cs
-Admin/PageAccessList.cshtml.cs
 Admin/Pm.cshtml.cs
 Admin/ProfileDefinitions.cshtml.cs
 Admin/Ranks.cshtml.cs

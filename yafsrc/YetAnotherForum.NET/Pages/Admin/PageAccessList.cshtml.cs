@@ -27,10 +27,8 @@ using System.Threading.Tasks;
 namespace YAF.Pages.Admin;
 
 using System.Collections.Generic;
-using System.Linq;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
 
@@ -88,17 +86,11 @@ public class PageAccessListModel : AdminPage
     /// </summary>
     private async Task BindDataAsync()
     {
-        // list admins but not host admins
-        this.List = (await this.GetRepository<User>().ListAdminsAsync(this.PageBoardContext.PageBoardID))
-            .Where(u => !u.UserFlags.IsHostAdmin).ToList();
+        // list admins but not host admins, with the number of granted pages
+        var overview = await this.Get<IAdminPageAccessService>().GetOverviewAsync(this.Get<ICurrentForumUser>());
 
-        var pages = Enum.GetNames<ForumPages>()
-            .Where(p => p.StartsWith("Admin_") && !ForumPagesExtensions.HostAdminPages.Contains(p)).ToHashSet();
-
-        this.PageCount = pages.Count;
-
-        this.GrantedPages = this.List.ToDictionary(
-            u => u.ID,
-            u => this.GetRepository<AdminPageUserAccess>().List(u.ID)?.Count(a => pages.Contains(a.PageName)) ?? 0);
+        this.List = overview.Admins;
+        this.GrantedPages = overview.GrantedPages;
+        this.PageCount = overview.PageCount;
     }
 }

@@ -28,10 +28,11 @@ using System.Threading.Tasks;
 namespace YAF.Pages.Admin;
 
 using System.Collections.Generic;
-using System.Linq;
 
 using YAF.Core.Extensions;
+using YAF.Types.Extensions;
 using YAF.Types.Models;
+using YAF.Types.Objects;
 
 /// <summary>
 /// The Admin Access Masks Page.
@@ -101,31 +102,20 @@ public class AccessMasksModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeleteAsync(int maskId)
     {
-        // only access masks of the board
-        if (!await this.GetRepository<AccessMask>().ExistsAsync(x => x.ID == maskId && x.BoardID == this.PageBoardContext.PageBoardID))
+        // only access masks of the board, used masks cannot be deleted
+        var result = await this.Get<IAccessMaskAdminService>().DeleteAsync(this.Get<ICurrentForumUser>(), maskId);
+
+        if (result.Failure == ServiceFailure.AccessDenied)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        var isInUse = await this.GetRepository<ForumAccess>().ExistsAsync(x => x.AccessMaskID == maskId)
-                      || await this.GetRepository<UserForum>().ExistsAsync(x => x.AccessMaskID == maskId);
-
-        // attempt to delete access masks
-        if (isInUse)
-        {
-            // used masks cannot be deleted (the page is shown again with the list)
-            await this.BindDataAsync();
-
-            return this.PageBoardContext.Notify(
-                this.GetText("ADMIN_ACCESSMASKS", "MSG_NOT_DELETE"),
-                MessageTypes.warning);
-        }
-
-        await this.GetRepository<AccessMask>().DeleteByIdAsync(maskId);
-
+        // the page is shown again with the list
         await this.BindDataAsync();
 
-        return this.Page();
+        return result.Succeeded
+                   ? this.Page()
+                   : this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
     }
 
     /// <summary>
@@ -142,19 +132,10 @@ public class AccessMasksModel : AdminPage
     /// </summary>
     private async Task BindDataAsync()
     {
-        // list all access masks for this board
-        this.List = await this.GetRepository<AccessMask>().GetByBoardIdAsync();
+        // list all access masks for this board, with the roles and users that use them
+        var list = await this.Get<IAccessMaskAdminService>().ListAsync(this.Get<ICurrentForumUser>());
 
-        // the roles (forum access) and users (user forum access) of the masks, a used mask can't be deleted
-        var ids = this.List.Select(m => m.ID).ToList();
-
-        var roles = (await this.GetRepository<ForumAccess>().GetAsync(x => ids.Contains(x.AccessMaskID)))
-            .GroupBy(x => x.AccessMaskID).ToDictionary(g => g.Key, g => g.Select(x => x.GroupID).Distinct().Count());
-        var users = (await this.GetRepository<UserForum>().GetAsync(x => ids.Contains(x.AccessMaskID)))
-            .GroupBy(x => x.AccessMaskID).ToDictionary(g => g.Key, g => g.Select(x => x.UserID).Distinct().Count());
-
-        this.Usage = ids.ToDictionary(
-            id => id,
-            id => (roles.GetValueOrDefault(id), users.GetValueOrDefault(id)));
+        this.List = list.Masks;
+        this.Usage = list.Usage;
     }
 }

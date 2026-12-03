@@ -29,7 +29,6 @@ using System.Collections.Generic;
 using System.Linq;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
 
@@ -95,11 +94,6 @@ public class PageAccessEditModel : AdminPage
 
         return this.Page();
     }
-
-    /// <summary>
-    /// The pages only the host admin can use (they can't be granted to the admins of a board).
-    /// </summary>
-    private readonly static string[] HostPages = ForumPagesExtensions.HostAdminPages;
 
     /// <summary>
     /// The sections of the admin menu (title tag of the admin menu, icon, pages).
@@ -173,30 +167,8 @@ public class PageAccessEditModel : AdminPage
     /// </summary>
     public IActionResult OnPostSave()
     {
-        this.AccessList.ForEach(
-            userAccess =>
-            {
-                var readAccess = userAccess.ReadAccess;
-                var pageName = userAccess.PageName;
-
-                // the pages of the host admin can't be granted (the list is sent by the client)
-                if (HostPages.Contains(pageName))
-                {
-                    readAccess = false;
-                }
-
-                if (readAccess || string.Equals("Admin_Admin", pageName, StringComparison.InvariantCultureIgnoreCase))
-                {
-                    // save it
-                    this.GetRepository<AdminPageUserAccess>().Save(this.UserId, pageName);
-                }
-                else
-                {
-                    this.GetRepository<AdminPageUserAccess>().Delete(this.UserId, pageName);
-                }
-            });
-
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.AdminPageAccess, this.UserId));
+        // the pages of the host admin can't be granted, the admin index is always granted
+        this.Get<IAdminPageAccessService>().SetAccess(this.UserId, this.AccessList);
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_PageAccessList);
     }
@@ -206,13 +178,8 @@ public class PageAccessEditModel : AdminPage
     /// </summary>
     public IActionResult OnPostGrantAll()
     {
-        // save permissions to table - the pages of the host admin can't be granted (the list is sent by the client)
-        this.AccessList.Where(userAccess => !HostPages.Contains(userAccess.PageName)).ToList().ForEach(
-            userAccess => this.GetRepository<AdminPageUserAccess>().Save(
-                this.UserId,
-                userAccess.PageName));
-
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.AdminPageAccess, this.UserId));
+        // the pages of the host admin can't be granted (the list is sent by the client)
+        this.Get<IAdminPageAccessService>().GrantAll(this.UserId, this.AccessList.Select(a => a.PageName));
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_PageAccessList);
     }
@@ -222,21 +189,8 @@ public class PageAccessEditModel : AdminPage
     /// </summary>
     public IActionResult OnPostRevokeAll()
     {
-        this.AccessList.ForEach(
-            userAccess =>
-            {
-                var pageName = userAccess.PageName;
-
-                // save it - admin index should be always available
-                if (!string.Equals("Admin_Admin", pageName, StringComparison.InvariantCultureIgnoreCase))
-                {
-                    this.GetRepository<AdminPageUserAccess>().Delete(
-                        this.UserId,
-                        pageName);
-                }
-            });
-
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.AdminPageAccess, this.UserId));
+        // the admin index should be always available
+        this.Get<IAdminPageAccessService>().RevokeAll(this.UserId, this.AccessList.Select(a => a.PageName));
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_PageAccessList);
     }
@@ -249,53 +203,9 @@ public class PageAccessEditModel : AdminPage
     {
         this.UserId = userId;
 
-        var found = false;
-
-        // Load the page access list.
-        var dt = this.GetRepository<AdminPageUserAccess>().List(userId);
-
-        // Get admin pages by page prefixes.
-        var listPages = Enum.GetNames<ForumPages>().Where(e => e.StartsWith("Admin_"));
-
-        // Initialize list with a helper class.
-        var pagesAll = new List<AdminPageUserAccess>();
-
-        // Protected host-admin pages
-        var hostPages = HostPages;
-
-        // Iterate through all admin pages
-        listPages.ToList().ForEach(
-            listPage =>
-            {
-                if (dt != null && dt.Any(a => a.PageName == listPage && Array.TrueForAll(hostPages, s => s != a.PageName)))
-                {
-                    found = true;
-                    pagesAll.Add(
-                        new AdminPageUserAccess {
-                                                    UserID = userId,
-                                                    PageName = listPage,
-                                                    ReadAccess = true
-                                                });
-                }
-
-                // If it doesn't contain page for the user add it.
-                if (!found && Array.TrueForAll(hostPages, s => s != listPage))
-                {
-                    pagesAll.Add(
-                        new AdminPageUserAccess {
-                                                    UserID = userId,
-                                                    PageName = listPage,
-                                                    ReadAccess = false
-                                                });
-                }
-
-                // Reset flag in the end of the outer loop
-                found = false;
-            });
-
-        // get admin pages list with access flags.
+        // the admin pages (without the pages of the host admin) with the access of the user,
         // in the order of the admin menu
-        this.AccessList = [.. pagesAll.OrderBy(a => GetSectionIndex(a.PageName))
+        this.AccessList = [.. this.Get<IAdminPageAccessService>().GetAccess(userId).OrderBy(a => GetSectionIndex(a.PageName))
             .ThenBy(a => Array.FindIndex(Sections.ElementAtOrDefault(GetSectionIndex(a.PageName)).Pages ?? [], p => p == a.PageName))];
     }
 }
