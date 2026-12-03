@@ -100,3 +100,18 @@ public interface IAdminPageAccessService { /* list/grant/revoke page access per 
 - The page access of the editors stays in the pages (`OnPageHandlerExecuting`), now with `IsBoardForum` and
   `IsBoardCategory`. The image lists of the editors read the folders as before (no data access).
 - Tests: `Services/Admin/ForumAdminServiceTests.cs`.
+
+### Part 4: boards
+
+- `IBoardAdminService` (`BoardAdminService.cs`, host admins only): `ListAsync` (the boards with their statistics and
+  the native names of their cultures, `BoardList`), `Get`, `GetCulture`, `DeleteAsync` (access denied for the own
+  board, not found, `ADMIN_BOARDS` `DELETE_NAME_MISMATCH` as danger; the name for the message) and
+  `SaveAsync(SaveBoardCommand)` (update, or create with a new admin user or the actor as admin: `ADMIN_EDITBOARD`
+  `MSG_PASS_MATCH`, the text `Create User Failed: …` for an error of the identity, then the board, its folders and the
+  default bb codes and spam words as before). Records in `Objects/Commands/Admin/BoardCommands.cs`.
+- The actor as admin of a new board is read with `GetMembershipUserByIdAsync(actor.UserId)` (the page used the
+  membership user of the context).
+- A failed creation of the admin user without an identity error gives an empty error text (the page failed on it).
+- Kept as is: the imports of the default bb codes and spam words are not awaited (the stream is closed right after).
+- The board announcement of 20-11 can be added to this service.
+- Tests: `Services/Admin/BoardAdminServiceTests.cs` (the cultures need a language folder in the test).

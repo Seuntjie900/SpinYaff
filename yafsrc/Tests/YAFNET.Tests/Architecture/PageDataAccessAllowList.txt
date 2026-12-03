@@ -14,10 +14,8 @@ Admin/BannedEmails.cshtml.cs
 Admin/BannedIps.cshtml.cs
 Admin/BannedNames.cshtml.cs
 Admin/BannedUserAgents.cshtml.cs
-Admin/Boards.cshtml.cs
 Admin/EditAchievement.cshtml.cs
 Admin/EditBBCode.cshtml.cs
-Admin/EditBoard.cshtml.cs
 Admin/EditMedal.cshtml.cs
 Admin/EditRank.cshtml.cs
 Admin/EventLog.cshtml.cs

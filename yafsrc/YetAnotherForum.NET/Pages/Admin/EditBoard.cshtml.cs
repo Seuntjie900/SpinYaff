@@ -22,23 +22,19 @@
  * under the License.
  */
 
+
 namespace YAF.Pages.Admin;
 
-using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.AspNetCore.Identity;
+
 using Microsoft.AspNetCore.Mvc.Rendering;
-using YAF.Core.Extensions;
+
 using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Core.Services;
+using YAF.Core.Extensions;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
 using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// Admin Edit Board Page
@@ -91,101 +87,6 @@ public class EditBoardModel : AdminPage
     }
 
     /// <summary>
-    /// Creates the new Board.
-    /// </summary>
-    /// <param name="adminName">The admin name.</param>
-    /// <param name="adminPassword">The admin password.</param>
-    /// <param name="adminEmail">The admin email.</param>
-    /// <param name="boardName">The board name.</param>
-    /// <param name="boardDescription">Description of the board.</param>
-    /// <param name="createUserAndRoles">Create user and roles.</param>
-    /// <returns>Returns if the board was created or not</returns>
-    private async Task<(bool Result, IdentityError Error)> CreateBoardAsync(
-        string adminName,
-        string adminPassword,
-        string adminEmail,
-        string boardName,
-        string boardDescription,
-        bool createUserAndRoles)
-    {
-        int newBoardId;
-        var cult = StaticDataHelper.Cultures();
-        var langFile = "english.json";
-
-        cult.Where(c => c.CultureTag == this.Input.Culture).ForEach(c => langFile = c.CultureFile);
-
-        if (createUserAndRoles)
-        {
-            var user = new AspNetUsers {
-                Id = Guid.NewGuid().ToString(),
-                ApplicationId = this.PageBoardContext.BoardSettings.ApplicationId,
-                UserName = adminName,
-                LoweredUserName = adminName.ToLower(),
-                Email = adminEmail,
-                LoweredEmail = adminEmail.ToLower(),
-                IsApproved = true
-            };
-
-            // Create new admin users
-            var result = await this.Get<IAspNetUsersHelper>().CreateUserAsync(user, adminPassword);
-
-            if (!result.Succeeded)
-            {
-                return (false, result.Errors.FirstOrDefault());
-            }
-
-            // Create groups required for the new board
-            await this.Get<IAspNetRolesHelper>().CreateRoleAsync("Administrators");
-            await this.Get<IAspNetRolesHelper>().CreateRoleAsync("Registered Users");
-
-            // Add new admin users to group
-            this.Get<IAspNetRolesHelper>().AddUserToRole(user, "Administrators");
-
-            // Create Board
-            newBoardId = await this.DbCreateBoardAsync(boardName, boardDescription, langFile, user);
-        }
-        else
-        {
-            // new admin
-            var newAdmin = this.PageBoardContext.MembershipUser;
-
-            // Create Board
-            newBoardId = await this.DbCreateBoardAsync(boardName, boardDescription, langFile, newAdmin);
-        }
-
-        if (newBoardId <= 0 || !this.Get<BoardConfiguration>().MultiBoardFolders)
-        {
-            return (true, null);
-        }
-
-        // Successfully created the new board
-        var boardFolder = Path.Combine(
-            this.Get<IWebHostEnvironment>().WebRootPath,
-            this.Get<BoardConfiguration>().StaticFilesRoot,
-            $"{newBoardId}/");
-
-        // Create New Folders.
-        if (!Directory.Exists(Path.Combine(boardFolder, "Images")))
-        {
-            // Create the Images Folders
-            Directory.CreateDirectory(Path.Combine(boardFolder, "Images"));
-
-            // Create Sub Folders
-            Directory.CreateDirectory(Path.Combine(boardFolder, "Images", "Avatars"));
-            Directory.CreateDirectory(Path.Combine(boardFolder, "Images", "Categories"));
-            Directory.CreateDirectory(Path.Combine(boardFolder, "Images", "Forums"));
-            Directory.CreateDirectory(Path.Combine(boardFolder, "Images", "Medals"));
-        }
-
-        if (!Directory.Exists(Path.Combine(boardFolder, "Uploads")))
-        {
-            Directory.CreateDirectory(Path.Combine(boardFolder, "Uploads"));
-        }
-
-        return (true, null);
-    }
-
-    /// <summary>
     /// Handles the Load event of the Page control.
     /// </summary>
     public IActionResult OnGet(int b)
@@ -196,7 +97,9 @@ public class EditBoardModel : AdminPage
 
         if (b > 0)
         {
-            var board = this.GetRepository<Board>().GetById(b);
+            var host = this.Get<ICurrentForumUser>();
+
+            var board = this.Get<IBoardAdminService>().Get(host, b);
 
             if (board is null)
             {
@@ -209,7 +112,7 @@ public class EditBoardModel : AdminPage
             this.Input.Description = board.Description;
 
             // the culture of the edited board (not of the current board)
-            var culture = this.GetRepository<Registry>().GetSingle(r => r.Name == "culture" && r.BoardID == board.ID)?.Value;
+            var culture = this.Get<IBoardAdminService>().GetCulture(host, board.ID);
 
             if (culture.IsSet())
             {
@@ -233,62 +136,27 @@ public class EditBoardModel : AdminPage
         // the page is shown again with a warning
         this.BindCultures(this.Input.Culture);
 
-        int? b = this.Input.Id == 0 ? null : this.Input.Id;
+        var result = await this.Get<IBoardAdminService>().SaveAsync(
+            this.Get<ICurrentForumUser>(),
+            new SaveBoardCommand(
+                this.Input.Id == 0 ? null : this.Input.Id,
+                this.Input.Name,
+                this.Input.Description,
+                this.Input.Culture,
+                this.Input.CreateAdminUser,
+                this.Input.UserName,
+                this.Input.UserEmail,
+                this.Input.UserPass1,
+                this.Input.UserPass2));
 
-        if (!b.HasValue && this.Input.CreateAdminUser && this.Input.UserPass1 != this.Input.UserPass2)
+        if (result.Failure == ServiceFailure.AccessDenied)
         {
-            return this.PageBoardContext.Notify(
-                this.GetText("ADMIN_EDITBOARD", "MSG_PASS_MATCH"),
-                MessageTypes.warning);
+            return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        if (b.HasValue)
+        if (!result.Succeeded)
         {
-            var cult = StaticDataHelper.Cultures();
-
-            // the language file of the culture (like a new board), "en-US" is no language file
-            var langFile = "english.json";
-
-            cult.Where(dataRow => dataRow.CultureTag == this.Input.Culture).ForEach(row => langFile = row.CultureFile);
-
-            // Save current board settings (the description is optional, an empty field is not sent)
-            this.GetRepository<Board>().Save(b.Value, this.Input.Name?.Trim() ?? string.Empty, this.Input.Description?.Trim() ?? string.Empty, langFile,
-                this.Input.Culture);
-        }
-        else
-        {
-            bool boardCreated;
-            IdentityError error;
-
-            // Create board
-            if (this.Input.CreateAdminUser)
-            {
-                var result = await this.CreateBoardAsync(
-                    this.Input.UserName.Trim(),
-                    this.Input.UserPass1,
-                    this.Input.UserEmail.Trim(),
-                    this.Input.Name.Trim(),
-                    (this.Input.Description?.Trim() ?? string.Empty),
-                    true);
-
-                boardCreated = result.Result;
-                error = result.Error;
-            }
-            else
-            {
-                // create admin user from logged-in user...
-                var result = await this.CreateBoardAsync(null, null, null, this.Input.Name.Trim(), (this.Input.Description?.Trim() ?? string.Empty), false);
-
-                boardCreated = result.Result;
-                error = result.Error;
-            }
-
-            if (!boardCreated)
-            {
-                return this.PageBoardContext.Notify(
-                    $"Create User Failed: {error.Description}",
-                    MessageTypes.danger);
-            }
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
 
         // Done
@@ -298,23 +166,9 @@ public class EditBoardModel : AdminPage
     }
 
     /// <summary>
-    /// Creates the board in the database.
+    /// Binds the cultures.
     /// </summary>
-    /// <param name="boardName">
-    /// Name of the board.
-    /// </param>
-    /// <param name="boardDescription">
-    /// Description of the board.
-    /// </param>
-    /// <param name="langFile">
-    /// The language file.
-    /// </param>
-    /// <param name="newAdmin">
-    /// The new admin.
-    /// </param>
-    /// <returns>
-    /// Returns the New Board ID
-    /// </returns>
+    /// <param name="selectedCulture">The selected culture.</param>
     private void BindCultures(string selectedCulture)
     {
         this.Cultures = new SelectList(
@@ -322,45 +176,5 @@ public class EditBoardModel : AdminPage
             "CultureTag",
             "CultureNativeName",
             selectedCulture);
-    }
-
-    private async Task<int> DbCreateBoardAsync(string boardName, string boardDescription, string langFile, AspNetUsers newAdmin)
-    {
-        var newBoardId = await this.GetRepository<Board>().CreateAsync(
-            boardName,
-            boardDescription,
-            this.PageBoardContext.BoardSettings.ForumEmail,
-            this.Input.Culture,
-            langFile,
-            newAdmin.UserName,
-            newAdmin.Email,
-            newAdmin.Id,
-            this.PageBoardContext.PageUser.UserFlags.IsHostAdmin,
-            string.Empty);
-
-        var loadWrapper = new Action<string, Action<Stream>>(
-            (file, streamAction) =>
-            {
-                var fullFile = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, this.Get<BoardFolders>().Resources, file);
-
-                if (!System.IO.File.Exists(fullFile))
-                {
-                    return;
-                }
-
-                // import into board...
-                using var stream = new StreamReader(fullFile);
-
-                streamAction(stream.BaseStream);
-                stream.Close();
-            });
-
-        // load default bbcode if available...
-        loadWrapper("bbCodeExtensions.xml", s => this.Get<IDataImporter>().BBCodeExtensionImportAsync(newBoardId, s, true));
-
-        // load default spam word if available...
-        loadWrapper("SpamWords.xml", s => this.Get<IDataImporter>().SpamWordsImport(newBoardId, s));
-
-        return newBoardId;
     }
 }

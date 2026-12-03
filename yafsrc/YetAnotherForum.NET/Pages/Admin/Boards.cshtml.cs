@@ -24,20 +24,16 @@
  */
 
 using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
-
-using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace YAF.Pages.Admin;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
 using YAF.Types.Objects;
+
 
 /// <summary>
 /// Admin Page for managing Boards
@@ -88,40 +84,35 @@ public class BoardsModel : AdminPage
     }
 
     /// <summary>
-    /// Delete the board.
+    /// Deletes a board (only an other board than the current one).
     /// </summary>
-    /// <param name="id">The identifier.</param>
-    /// <param name="confirmName">The board name typed in to confirm the delete.</param>
-    /// <returns>IActionResult.</returns>
+    /// <param name="id">The board id.</param>
+    /// <param name="confirmName">The name of the board typed in by the user.</param>
     public async Task<IActionResult> OnPostDeleteAsync(int id, string confirmName)
     {
-        // the forum runs on its board, the board can not be deleted from itself
-        if (!this.PageBoardContext.PageUser.UserFlags.IsHostAdmin || id == this.PageBoardContext.PageBoardID)
+        var result = await this.Get<IBoardAdminService>().DeleteAsync(this.Get<ICurrentForumUser>(), id, confirmName);
+
+        if (result.Failure == ServiceFailure.AccessDenied)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        var board = await this.GetRepository<Board>().GetByIdAsync(id);
-
-        if (board is null)
+        if (result.Failure == ServiceFailure.NotFound)
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Boards);
         }
 
-        // the name has to be typed in, the same check as in the dialog
-        if (!string.Equals(confirmName?.Trim(), board.Name.Trim(), StringComparison.Ordinal))
+        if (!result.Succeeded)
         {
             return this.PageBoardContext.SessionNotify(
-                this.GetText("ADMIN_BOARDS", "DELETE_NAME_MISMATCH"),
-                MessageTypes.danger,
+                this.Localization.GetErrorText(result.Error),
+                result.Severity,
                 ForumPages.Admin_Boards);
         }
 
-        await this.GetRepository<Board>().DeleteBoardAsync(id);
-
         return this.PageBoardContext.SessionNotify(
             // the notification shows the message as html
-            this.GetTextFormatted("BOARD_DELETED", WebUtility.HtmlEncode(board.Name)),
+            this.GetTextFormatted("BOARD_DELETED", WebUtility.HtmlEncode(result.Value)),
             MessageTypes.success,
             ForumPages.Admin_Boards);
     }
@@ -129,38 +120,19 @@ public class BoardsModel : AdminPage
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private async Task<PageResult> BindDataAsync()
+    private async Task<IActionResult> BindDataAsync()
     {
-        this.List = await this.GetRepository<Board>().GetAllAsync();
+        var result = await this.Get<IBoardAdminService>().ListAsync(this.Get<ICurrentForumUser>());
 
-        foreach (var boardId in this.List.Select(board => board.ID))
+        if (!result.Succeeded)
         {
-            this.Stats[boardId] = await this.GetRepository<Board>().StatsAsync(boardId);
+            return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        var cultures = await this.GetRepository<Registry>().GetAsync(r => r.Name == "culture" && r.BoardID != null);
-
-        foreach (var culture in cultures.Where(c => c.Value.IsSet()))
-        {
-            this.Cultures[culture.BoardID.Value] = GetCultureName(culture.Value);
-        }
+        this.List = result.Value.Boards;
+        this.Stats = result.Value.Stats;
+        this.Cultures = result.Value.Cultures;
 
         return this.Page();
-    }
-
-    /// <summary>
-    /// Gets the native name of a culture, or the culture code if it is unknown.
-    /// </summary>
-    /// <param name="culture">The culture code.</param>
-    private static string GetCultureName(string culture)
-    {
-        try
-        {
-            return CultureInfo.GetCultureInfo(culture).NativeName;
-        }
-        catch (CultureNotFoundException)
-        {
-            return culture;
-        }
     }
 }
