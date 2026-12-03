@@ -65,7 +65,6 @@ EditMessage.cshtml.cs
 Install/Install.cshtml.cs
 MessageHistory.cshtml.cs
 MoveMessage.cshtml.cs
-MyMessages.cshtml.cs
 PollEdit.cshtml.cs
 PostMessage.cshtml.cs
 PostTopic.cshtml.cs

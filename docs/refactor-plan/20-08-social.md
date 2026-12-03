@@ -43,3 +43,16 @@ Steps: one sub-area per commit, same recipe as in the overview. Existing `I*` se
   ActiveAccess, so the service fills it for the actor.
 - Pages converted (and copied): `Notification`, `MyTopics` (off the allow-list).
 - Tests: `Services/Social/UserNotificationServiceTests.cs`, `QueryServiceTests.Topic_Lists_Of_The_Account`.
+
+### Private messages
+
+- PMs are still in the code base (`PrivateMessage` model, `MyMessages` page with the conversations).
+- `IPrivateMessageService` (`YAFNET.Types/Interfaces/Services/Social/`, implemented in
+  `YAFNET.Core/Services/Social/PrivateMessageService.cs`):
+  - `GetConversationsAsync(actor)` returns `PrivateMessageConversations` (the users of the conversations, the
+    ones with unread messages first, then the latest; the unread counts; the last message of each conversation).
+    The ordering, the unread counts and the last messages moved from the page.
+  - `GetConversationPartnerAsync(actor, userId)`: the user of a conversation, null for the actor or for a user
+    the actor cannot write to (the checks of the page).
+  - `GetLatestConversationUserAsync(actor)`.
+- `MyMessages` uses the service; the RazorPages copy is updated. Tests: `Services/Social/PrivateMessageServiceTests.cs`.
