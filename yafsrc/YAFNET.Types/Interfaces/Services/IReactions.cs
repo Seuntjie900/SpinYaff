@@ -24,6 +24,9 @@
 
 namespace YAF.Types.Interfaces.Services;
 
+using System.Threading.Tasks;
+
+using YAF.Types.Constants;
 using YAF.Types.Objects;
 
 /// <summary>
@@ -56,4 +59,14 @@ public interface IReactions
     /// The reactions HTML.
     /// </returns>
     string ReactionsHtml(int messageId, bool canReact);
+
+    /// <summary>
+    /// Sets the reaction of the user to a message: a new reaction is added, the same reaction again removes it, another
+    /// reaction replaces it. Not for guests, the own messages and messages the user can't read.
+    /// </summary>
+    /// <param name="actor">The user.</param>
+    /// <param name="messageId">The message.</param>
+    /// <param name="reaction">The reaction.</param>
+    /// <returns>False when the user can't react to the message.</returns>
+    Task<bool> ReactAsync(IForumActor actor, int messageId, ReactionType reaction);
 }

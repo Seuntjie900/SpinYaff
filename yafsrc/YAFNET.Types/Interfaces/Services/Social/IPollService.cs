@@ -27,6 +27,7 @@ namespace YAF.Types.Interfaces.Services;
 using System.Threading.Tasks;
 
 using YAF.Types.InputModels;
+using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
@@ -55,4 +56,26 @@ public interface IPollService
     /// <param name="input">The form values.</param>
     /// <returns>The result, the same access checks as for the form; a question and two choices are needed.</returns>
     Task<ServiceResult> SavePollAsync(IForumActor actor, int topicId, PollEditInputModel input);
+
+    /// <summary>
+    /// Removes a poll (admins, moderators of the forum of the poll and the owner of the poll).
+    /// </summary>
+    /// <param name="actor">The user.</param>
+    /// <param name="pollId">The poll.</param>
+    /// <returns>The topic of the poll, not found for an unknown poll or a poll without a topic, or access
+    /// denied.</returns>
+    ServiceResult<Topic> RemovePoll(IForumActor actor, int pollId);
+
+    /// <summary>
+    /// Votes for a choice of a poll (one vote per poll, or one vote per choice when the poll allows multiple
+    /// choices; not in a locked topic or a closed poll).
+    /// </summary>
+    /// <param name="actor">The voter.</param>
+    /// <param name="choiceId">The choice.</param>
+    /// <param name="topicId">The topic of the poll.</param>
+    /// <param name="pollId">The poll.</param>
+    /// <param name="forumId">The forum of the topic.</param>
+    /// <returns>The topic and the warning, or not found when the ids don't belong together or the voter has no
+    /// access to the forum.</returns>
+    Task<ServiceResult<PollVoteResult>> VoteAsync(IForumActor actor, int choiceId, int topicId, int pollId, int forumId);
 }

@@ -245,4 +245,10 @@ public class MemberQueryService : IMemberQueryService, IHaveServiceLocator
     {
         return this.GetRepository<Group>().GetByBoardId();
     }
+
+    /// <inheritdoc />
+    public User GetUser(int userId)
+    {
+        return this.GetRepository<User>().GetById(userId);
+    }
 }

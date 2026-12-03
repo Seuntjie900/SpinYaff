@@ -64,7 +64,7 @@ public class FriendsController : ForumBaseController
             }
 
             // the same rules as for showing the button
-            if (!this.CanSendFriendRequest(this.GetRepository<User>().GetById(source.UserID)))
+            if (!this.CanSendFriendRequest(this.Get<IMemberQueryService>().GetUser(source.UserID)))
             {
                 return this.Get<ILinkBuilder>().AccessDenied();
             }
@@ -101,7 +101,7 @@ public class FriendsController : ForumBaseController
     {
         try
         {
-            var user = this.GetRepository<User>().GetById(u);
+            var user = this.Get<IMemberQueryService>().GetUser(u);
 
             if (user == null)
             {
@@ -187,7 +187,7 @@ public class FriendsController : ForumBaseController
     {
         try
         {
-            var user = this.GetRepository<User>().GetById(u);
+            var user = this.Get<IMemberQueryService>().GetUser(u);
 
             if (user == null)
             {

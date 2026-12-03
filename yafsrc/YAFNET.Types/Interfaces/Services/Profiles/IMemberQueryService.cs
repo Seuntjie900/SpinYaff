@@ -154,4 +154,11 @@ public interface IMemberQueryService
     /// </summary>
     /// <returns>The groups.</returns>
     IList<Group> GetBoardGroups();
+
+    /// <summary>
+    /// Gets a user.
+    /// </summary>
+    /// <param name="userId">The user.</param>
+    /// <returns>The user, null for an unknown user.</returns>
+    User GetUser(int userId);
 }

@@ -47,3 +47,19 @@ returns nothing.
 - `ForumController` (the forum selects): `IForumQueryService.SearchForumSelect` and `GetForumSelectPage`.
 - Kept as is: the logger category of a saved IP ban is now `BanAdminService`.
 - Tests: `AdminDialogServiceTests.cs`.
+
+### Part 2: polls, reactions, reputation, friends and albums
+
+- `PollController`: `IPollService.RemovePoll` (not found or access denied, which the controller answers with the
+  "invalid" info page as before) and `VoteAsync` (not found when the ids don't belong together or the voter has no
+  access; otherwise the topic and the warning, `PollVoteResult`, which the controller shows). The code is in
+  `PollService.Vote.cs`.
+- `ReactionController`: `IReactions.ReactAsync` (false for guests, the own messages and messages the user can't
+  read).
+- `ReputationController`: `IReputation.CanVoteAsync`, `VoteUpAsync` (with the achievement check) and
+  `VoteDownAsync`.
+- `FriendsController`: `IMemberQueryService.GetUser`.
+- `Albums` and `AlbumController`: `IAlbum.GetImageAsync`, `IncrementImageDownloadAsync`, `GetAlbumImages`,
+  `GetUserImagesPaged` and `GetUserImageCount` (`Album.Images.cs`).
+- The test board context registers `IPollService`, `IAlbum` and `IMemberQueryService`.
+- Tests: `Services/Social/SocialControllerServiceTests.cs`.

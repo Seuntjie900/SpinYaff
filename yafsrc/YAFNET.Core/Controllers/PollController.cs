@@ -51,36 +51,17 @@ public class PollController : ForumBaseController
     [Route("RemovePoll/{pollId:int}")]
     public IActionResult RemovePoll(int pollId)
     {
-        var poll = this.GetRepository<Poll>().GetById(pollId);
+        // admins, moderators of the forum of the poll and the owner of the poll
+        var result = this.Get<IPollService>().RemovePoll(this.Get<ICurrentForumUser>(), pollId);
 
-        if (poll is null)
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Info,
                 new { info = InfoMessage.Invalid.ToType<int>() });
         }
 
-        var topic = this.GetRepository<Topic>().GetSingle(t => t.PollID == pollId);
-
-        if (topic is null)
-        {
-            return this.Get<ILinkBuilder>().Redirect(
-                ForumPages.Info,
-                new { info = InfoMessage.Invalid.ToType<int>() });
-        }
-
-        // moderator access of the forum the poll is in, not of the forum the request names
-        var isTopicModerator = this.GetRepository<ActiveAccess>().Exists(
-            x => x.UserID == this.PageBoardContext.PageUserID && x.ForumID == topic.ForumID && x.ModeratorAccess);
-
-        if (!this.PageBoardContext.IsAdmin && !isTopicModerator && this.PageBoardContext.PageUserID != poll.UserID)
-        {
-            return this.Get<ILinkBuilder>().Redirect(
-                ForumPages.Info,
-                new { info = InfoMessage.Invalid.ToType<int>() });
-        }
-
-        this.GetRepository<Poll>().Remove(poll.ID);
+        var topic = result.Value;
 
         this.PageBoardContext.SessionNotify(this.GetText("REMOVEPOLL_MSG"), MessageTypes.success);
 
@@ -107,72 +88,34 @@ public class PollController : ForumBaseController
             return this.NotFound();
         }
 
-        var poll = await this.GetRepository<Poll>().GetByIdAsync(pollId);
-        var topic = await this.GetRepository<Topic>().GetByIdAsync(topicId);
-        var choice = await this.GetRepository<Choice>().GetByIdAsync(choiceId);
+        // the ids come from the client: the choice must belong to the poll, the poll to the topic and the vote
+        // access is checked for the forum of the topic
+        var result = await this.Get<IPollService>().VoteAsync(
+                         this.Get<ICurrentForumUser>(),
+                         choiceId,
+                         topicId,
+                         pollId,
+                         forumId);
 
-        // the ids come from the client: the choice must belong to the poll, the poll to the topic
-        // and the vote access is checked for the forum of the topic
-        if (poll is null || topic is null || choice is null || choice.PollID != poll.ID || topic.PollID != poll.ID
-            || topic.ForumID != forumId)
+        if (!result.Succeeded)
         {
             return this.NotFound();
         }
 
-        var forumAccess = await this.GetRepository<ActiveAccess>()
-            .GetSingleAsync(x => x.UserID == this.PageBoardContext.PageUserID && x.ForumID == topic.ForumID);
-
-        if (forumAccess is null)
-        {
-            return this.NotFound();
-        }
-
-        var userPollVotes = this.GetRepository<PollVote>().VoteCheck(poll.ID, this.PageBoardContext.PageUserID);
-
-        var isClosed = this.Get<PollService>().IsPollClosed(poll);
-
-        // one vote per poll, or one vote per choice if the poll allows multiple choices
-        var canVote = forumAccess.VoteAccess
-                      && (userPollVotes.NullOrEmpty() || poll.PollFlags.AllowMultipleChoice
-                          && userPollVotes.TrueForAll(v => choiceId != v.ChoiceID));
+        var topic = result.Value.Topic;
 
         var redirect = this.Get<ILinkBuilder>().Redirect(
             ForumPages.Posts,
             new {t = topic.ID, name = topic.TopicName});
 
-        if (!canVote)
+        // already voted, a locked topic or a closed poll
+        if (result.Value.WarningTag is not null)
         {
             this.PageBoardContext.SessionNotify(
-                this.GetText("WARN_ALREADY_VOTED"),
-                MessageTypes.warning);
-            return redirect;
-        }
-
-        if (topic.TopicFlags.IsLocked)
-        {
-            this.PageBoardContext.SessionNotify(
-                this.GetText("WARN_TOPIC_LOCKED"),
-                MessageTypes.warning);
-            return redirect;
-        }
-
-        if (isClosed)
-        {
-            this.PageBoardContext.SessionNotify(
-                this.GetText("WARN_POLL_CLOSED"),
+                this.GetText(result.Value.WarningTag),
                 MessageTypes.warning);
 
             return redirect;
-        }
-
-        // only count the vote if it was recorded (the vote check is repeated right before the insert)
-        if (this.GetRepository<PollVote>().Vote(
-                choiceId,
-                this.PageBoardContext.PageUserID,
-                pollId,
-                poll.PollFlags.AllowMultipleChoice))
-        {
-            await this.GetRepository<Choice>().VoteAsync(choiceId);
         }
 
         this.PageBoardContext.SessionNotify(this.GetText("INFO_VOTED"), MessageTypes.success);

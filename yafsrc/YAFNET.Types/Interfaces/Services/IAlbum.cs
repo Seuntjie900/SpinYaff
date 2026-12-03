@@ -191,4 +191,41 @@ public interface IAlbum
         int? albumId,
         string albumTitle,
         IReadOnlyList<IFormFile> files);
+
+    /// <summary>
+    /// Gets an album image with its album.
+    /// </summary>
+    /// <param name="imageId">The image.</param>
+    /// <returns>The image and the album, null for an unknown image.</returns>
+    Task<Tuple<UserAlbumImage, UserAlbum>> GetImageAsync(int imageId);
+
+    /// <summary>
+    /// Counts a download of an album image.
+    /// </summary>
+    /// <param name="imageId">The image.</param>
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task IncrementImageDownloadAsync(int imageId);
+
+    /// <summary>
+    /// Gets the images of an album.
+    /// </summary>
+    /// <param name="albumId">The album.</param>
+    /// <returns>The images.</returns>
+    List<UserAlbumImage> GetAlbumImages(int albumId);
+
+    /// <summary>
+    /// Gets a page of the album images of a user.
+    /// </summary>
+    /// <param name="userId">The user.</param>
+    /// <param name="pageIndex">The page.</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <returns>The images.</returns>
+    List<UserAlbumImage> GetUserImagesPaged(int userId, int pageIndex, int pageSize);
+
+    /// <summary>
+    /// Counts the album images of a user.
+    /// </summary>
+    /// <param name="userId">The user.</param>
+    /// <returns>The number of images.</returns>
+    int GetUserImageCount(int userId);
 }
