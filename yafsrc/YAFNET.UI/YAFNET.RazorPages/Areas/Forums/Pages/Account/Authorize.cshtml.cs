@@ -29,12 +29,11 @@ using System.ComponentModel.DataAnnotations;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models.Identity;
+using YAF.Types.Objects;
 
 /// <summary>
 /// The login model.
@@ -89,54 +88,29 @@ public class AuthorizeModel : AccountPage
     {
         var pendingUser = this.GetPendingUser();
 
-        // the current lockout state of the user
-        var user = pendingUser is null ? null : await this.Get<IAspNetUsersHelper>().GetUserAsync(pendingUser.Id);
+        // the "remember me" choice of the login (a session cookie without it)
+        var rememberMe = this.HttpContext.Session.GetData<bool>(Constants.TwoFactorRememberMeSessionKey);
 
-        if (user is null)
+        var result = await this.Get<IAccountService>().VerifyTwoFactorAsync(pendingUser?.Id, this.ValidationCode, rememberMe);
+
+        if (result.Failure == ServiceFailure.NotFound)
         {
             this.Get<ISessionService>().ClearPageData();
 
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Account_Login);
         }
 
-        // Locked out after too many failed attempts (password or code), don't even check the code
-        if (user.LockoutEndDateUtc > DateTime.UtcNow)
+        if (!result.Succeeded)
         {
-            return this.LockedOut();
-        }
-
-        if (!this.Get<ITwoFactorAuthService>().ValidatePin(user.MobilePIN, this.ValidationCode?.Trim() ?? string.Empty))
-        {
-            // wrong codes count like wrong passwords, otherwise the code could be guessed
-            user.AccessFailedCount++;
-
-            if (user.AccessFailedCount >= 10)
-            {
-                user.LockoutEndDateUtc = DateTime.UtcNow.AddMinutes(15);
-
-                await this.Get<IAspNetUsersHelper>().UpdateUserAsync(user);
-
-                this.Get<ILogger<AuthorizeModel>>().Info(
-                    $"User: {user.UserName} has reached the Limit of 10 failed login attempts and is locked out until {user.LockoutEndDateUtc}");
-
-                return this.LockedOut();
-            }
-
-            await this.Get<IAspNetUsersHelper>().UpdateUserAsync(user);
-
-            return this.PageBoardContext.Notify(
-                    this.GetText("EDIT_SETTINGS", "WRONG_CODE"),
-                    MessageTypes.warning);
+            // Locked out after too many failed attempts (password or code)
+            return result.Error.Tag == "ERROR_LOCKEDOUT" ? this.LockedOut() : this.FailureResult(result);
         }
 
         this.Get<ISessionService>().ClearPageData();
 
-        // the "remember me" choice of the login (a session cookie without it)
-        var rememberMe = this.HttpContext.Session.GetData<bool>(Constants.TwoFactorRememberMeSessionKey);
-
         this.HttpContext.Session.Remove(Constants.TwoFactorRememberMeSessionKey);
 
-        return await this.Get<IAspNetUsersHelper>().SignInAsync(user, rememberMe);
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
     }
 
     /// <summary>

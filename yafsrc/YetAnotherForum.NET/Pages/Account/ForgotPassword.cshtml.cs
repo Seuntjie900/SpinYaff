@@ -24,20 +24,11 @@
 
 namespace YAF.Pages.Account;
 
-using System.Text;
 using System.Threading.Tasks;
-using System.Web;
 
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.Extensions.Caching.Memory;
 
 using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
 
 /// <summary>
 /// The recover Password Page.
@@ -49,29 +40,11 @@ using YAF.Types.Models.Identity;
 public class ForgotPasswordModel : AccountPage
 {
     /// <summary>
-    /// How many emails (password reset or verification) an account gets in the time window,
-    /// the page can be used by anybody (otherwise the inbox of a user could be flooded).
-    /// </summary>
-    private const int MaxEmailsPerWindow = 3;
-
-    /// <summary>
-    /// The time window of the email limit.
-    /// </summary>
-    private readonly static TimeSpan EmailWindow = TimeSpan.FromHours(1);
-
-    /// <summary>
-    /// The memory cache that keeps the sent emails of the accounts.
-    /// </summary>
-    private readonly IMemoryCache memoryCache;
-
-    /// <summary>
     /// Initializes a new instance of the <see cref="ForgotPasswordModel"/> class.
     /// </summary>
-    /// <param name="memoryCache">The memory cache.</param>
-    public ForgotPasswordModel(IMemoryCache memoryCache)
+    public ForgotPasswordModel()
         : base("RECOVER_PASSWORD", ForumPages.Account_ForgotPassword)
     {
-        this.memoryCache = memoryCache;
     }
 
     /// <summary>
@@ -111,59 +84,16 @@ public class ForgotPasswordModel : AccountPage
     /// </returns>
     public async Task<IActionResult> OnPostAsync()
     {
-        var userName = this.Input?.UserName?.Trim();
+        // the mail is sent when the account exists (at most 3 an hour), whether it exists is not told
+        var result = await this.Get<IAccountService>().SendPasswordResetAsync(this.Get<ICurrentForumUser>(), this.Input?.UserName);
 
-        AspNetUsers user = null;
-
-        if (userName.IsSet())
+        if (!result.Succeeded)
         {
-            user = userName.Contains('@')
-                       ? await this.Get<IAspNetUsersHelper>().GetUserByEmailAsync(userName)
-                       : await this.Get<IAspNetUsersHelper>().GetUserByNameAsync(userName);
-        }
-
-        // over the limit nothing is sent (otherwise the inbox of the user could be flooded)
-        if (user is not null
-            && SendLimitHelper.TryCount(this.memoryCache, $"AccountEmail_{user.Id}", MaxEmailsPerWindow, EmailWindow))
-        {
-            if (user.IsApproved)
-            {
-                var code = HttpUtility.UrlEncode(
-                    await this.Get<IAspNetUsersHelper>().GeneratePasswordResetTokenAsync(user),
-                    Encoding.UTF8);
-
-                await this.Get<ISendNotification>().SendPasswordResetAsync(user, code);
-            }
-            else
-            {
-                await this.SendNewVerificationEmailAsync(user);
-            }
+            return this.FailureResult(result);
         }
 
         this.PageBoardContext.SessionNotify(this.GetText("SUCCESS_IF_EXISTS"), MessageTypes.success);
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
-    }
-
-    /// <summary>
-    /// Sends a new verification email when the email of the user is not verified yet
-    /// (users waiting for the approval of an admin, e.g. possible spam bots, get no email).
-    /// </summary>
-    /// <param name="user">The user.</param>
-    /// <returns>The <see cref="Task"/>.</returns>
-    private async Task SendNewVerificationEmailAsync(AspNetUsers user)
-    {
-        var forumUser = await this.GetRepository<User>().GetUserByProviderKeyAsync(this.PageBoardContext.PageBoardID, user.Id);
-
-        if (forumUser is null
-            || !await this.GetRepository<CheckEmail>().ExistsAsync(c => c.UserID == forumUser.ID))
-        {
-            return;
-        }
-
-        // the new code replaces the old one
-        await this.GetRepository<CheckEmail>().DeleteAsync(c => c.UserID == forumUser.ID);
-
-        await this.Get<ISendNotification>().SendVerificationEmailAsync(user, user.Email, forumUser.ID);
     }
 }

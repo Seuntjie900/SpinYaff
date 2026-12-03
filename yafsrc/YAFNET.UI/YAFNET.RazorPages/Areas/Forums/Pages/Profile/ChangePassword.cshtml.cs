@@ -24,14 +24,9 @@
 
 namespace YAF.Pages.Profile;
 
-using System.Linq;
 using System.Threading.Tasks;
 
-using Microsoft.AspNetCore.Identity;
-
 using YAF.Core.Extensions;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models.Identity;
 
 /// <summary>
 /// The Change Password Page.
@@ -81,21 +76,16 @@ public class ChangePasswordModel : ProfilePage
             return;
         }
 
-        var result = await this.Get<IAspNetUsersHelper>().ChangePasswordAsync(
-                         this.PageBoardContext.MembershipUser,
+        var result = await this.Get<IAccountService>().ChangePasswordAsync(
+                         this.Get<ICurrentForumUser>(),
                          this.Input.Password,
                          this.Input.NewPassword);
 
-        if (result.Succeeded)
+        if (this.NotifyIfFailed(result))
         {
-            // the security stamp changed, the other logins end: this login gets the new stamp
-            await this.Get<SignInManager<AspNetUsers>>().RefreshSignInAsync(this.PageBoardContext.MembershipUser);
+            return;
+        }
 
-            this.PageBoardContext.Notify(this.GetText("CHANGE_SUCCESS"), MessageTypes.success);
-        }
-        else
-        {
-            this.PageBoardContext.Notify(result.Errors.FirstOrDefault()!.Description, MessageTypes.danger);
-        }
+        this.PageBoardContext.Notify(this.GetText("CHANGE_SUCCESS"), MessageTypes.success);
     }
 }

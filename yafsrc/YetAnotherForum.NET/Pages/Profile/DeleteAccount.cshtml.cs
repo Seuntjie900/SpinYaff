@@ -22,22 +22,12 @@
  * under the License.
  */
 
-using Microsoft.AspNetCore.Identity;
-
 namespace YAF.Pages.Profile;
 
 using System.Threading.Tasks;
 
-using Microsoft.Extensions.Logging;
-
 using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.EventProxies;
-using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using YAF.Types.Objects.Commands.Accounts;
 
 /// <summary>
 /// User Page To Delete (deactivate) his account
@@ -47,16 +37,10 @@ public class DeleteAccountModel : ProfilePage
     /// <summary>
     ///   Initializes a new instance of the <see cref = "DeleteAccountModel" /> class.
     /// </summary>
-    public DeleteAccountModel(SignInManager<AspNetUsers> signInManager)
+    public DeleteAccountModel()
         : base("DELETE_ACCOUNT", ForumPages.Profile_DeleteAccount)
     {
-        this.signInManager = signInManager;
     }
-
-    /// <summary>
-    /// The _sign in manager.
-    /// </summary>
-    private readonly SignInManager<AspNetUsers> signInManager;
 
     /// <summary>
     /// Gets or sets the options.
@@ -113,111 +97,32 @@ public class DeleteAccountModel : ProfilePage
     /// </summary>
     public async Task<IActionResult> OnPostAsync()
     {
-        // the password is needed, a session alone can not remove the account
-        if (!this.IsCurrentPassword(this.PageBoardContext.MembershipUser))
-        {
-            return this.PageBoardContext.Notify(this.GetText("EDIT_PROFILE", "WRONG_PASSWORD"), MessageTypes.warning);
-        }
+        DeleteAccountMode mode;
 
         switch (this.Option)
         {
             case "suspend":
-            {
-                // Suspend User for 30 Days
-                // time until when user is suspended (UTC, it is compared with the UTC time)
-                var suspend = DateTime.UtcNow.AddDays(30);
-
-                // suspend user by calling appropriate method
-                await this.GetRepository<User>().SuspendAsync(
-                    this.PageBoardContext.PageUserID,
-                    suspend,
-                    "User Suspended his own account",
-                    this.PageBoardContext.PageUserID);
-
-                var user = await this.GetRepository<User>().GetByIdAsync(
-                    this.PageBoardContext.PageUserID);
-
-                if (user != null)
-                {
-                    if (this.PageBoardContext.BoardSettings.LogUserSuspendedUnsuspended)
-                    {
-                        this.Get<ILogger<DeleteAccountModel>>().Log(
-                            this.PageBoardContext.PageUserID,
-                            this,
-                            $"User {user.DisplayOrUserName()} Suspended his own account until: {suspend} (UTC)",
-                            EventLogTypes.UserSuspended);
-                    }
-
-                    this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.PageBoardContext.PageUserID));
-                }
-            }
-
+                mode = DeleteAccountMode.Suspend;
                 break;
             case "delete":
-            {
-                // (Soft) Delete User
-                var user = this.PageBoardContext.MembershipUser;
-
-                // Update IsApproved
-                user.IsApproved = false;
-
-                await this.Get<IAspNetUsersHelper>().UpdateUserAsync(user);
-
-                var userFlags = this.PageBoardContext.PageUser.UserFlags;
-
-                userFlags.IsDeleted = true;
-                userFlags.IsApproved = false;
-
-                await this.GetRepository<User>().UpdateOnlyAsync(
-                    () => new User { Flags = userFlags.BitValue },
-                    u => u.ID == this.PageBoardContext.PageUserID);
-
-                // delete posts...
-                var messages = this.GetRepository<Message>().GetAllUserMessages(this.PageBoardContext.PageUserID);
-
-                foreach (var x in messages)
-                {
-                    // only the own posts, not the replies of other users
-                    await this.GetRepository<Message>().DeleteAsync(
-                        x.Topic.ForumID,
-                        x.TopicID,
-                        x,
-                        true,
-                        string.Empty,
-                        false,
-                        true);
-                }
-
-                this.Get<ILogger<DeleteAccountModel>>().UserDeleted(
-                    this.PageBoardContext.PageUserID,
-                    $"User {this.PageBoardContext.PageUser.DisplayOrUserName()} Deleted his own account");
-            }
-
+                mode = DeleteAccountMode.Delete;
                 break;
+            default:
+                // only the two options of the form
+                return this.Page();
         }
 
-        await this.signInManager.SignOutAsync();
+        // the password is needed, a session alone can not remove the account
+        var result = await this.Get<IAccountService>().DeleteAccountAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.CurrentPassword,
+                         mode);
 
-        await this.Get<IAspNetUsersHelper>().SignOutAsync();
-
-        this.Get<IRaiseEvent>().Raise(new UserLogoutEvent(this.PageBoardContext.PageUserID));
+        if (!result.Succeeded)
+        {
+            return this.FailureResult(result);
+        }
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
-    }
-
-    /// <summary>
-    /// Checks the entered current password (accounts of external logins have no password).
-    /// </summary>
-    /// <param name="user">The user.</param>
-    /// <returns>Returns if the password is correct.</returns>
-    private bool IsCurrentPassword(AspNetUsers user)
-    {
-        if (user.PasswordHash.IsNotSet())
-        {
-            return true;
-        }
-
-        return this.CurrentPassword.IsSet() && this.Get<IAspNetUsersHelper>().PasswordHasher
-                   .VerifyHashedPassword(user, user.PasswordHash, this.CurrentPassword) != PasswordVerificationResult.Failed;
     }
 }

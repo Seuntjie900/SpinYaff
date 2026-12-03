@@ -51,6 +51,12 @@ public static class ServiceResultExtensions
         {
             ArgumentNullException.ThrowIfNull(error);
 
+            // a text that is not localized (ServiceResult.FailText)
+            if (error.Page is null)
+            {
+                return error.Tag;
+            }
+
             var text = localization.GetText(error.Page, error.Tag);
 
             if (error.Args is not { Length: > 0 })

@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -24,20 +24,13 @@
 
 namespace YAF.Pages.Account;
 
-using System;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
-using YAF.Core.Helpers;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-
-using PasswordVerificationResult = Microsoft.AspNetCore.Identity.PasswordVerificationResult;
+using YAF.Types.Objects.Commands.Accounts;
 
 /// <summary>
 /// The login model.
@@ -123,104 +116,42 @@ public class LoginModel : AccountPage
             return this.Page();
         }
 
-        var user = await this.Get<IAspNetUsersHelper>().ValidateUserAsync(this.Input.UserName.Trim());
+        var result = await this.Get<IAccountService>().SignInAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.Input.UserName,
+                         this.Input.Password,
+                         this.Input.RememberMe);
 
-        if (user is null)
+        if (!result.Succeeded)
         {
-            return this.PageBoardContext.Notify(this.GetText("PASSWORD_ERROR"), MessageTypes.danger);
+            return this.FailureResult(result);
         }
 
-        if (!user.IsApproved)
+        var outcome = result.Value;
+
+        switch (outcome.State)
         {
-            // the state of the account is only shown with the right password
-            if (user.PasswordHash.IsNotSet() || this.Get<IAspNetUsersHelper>().PasswordHasher
-                    .VerifyHashedPassword(user, user.PasswordHash, this.Input.Password) == PasswordVerificationResult.Failed)
-            {
-                return this.PageBoardContext.Notify(this.GetText("PASSWORD_ERROR"), MessageTypes.danger);
-            }
-
-            var yafUser = await this.Get<IAspNetUsersHelper>().GetUserFromProviderUserKeyAsync(user.Id);
-
-            // Ignore Deleted User
-            if (yafUser is null || yafUser.UserFlags.IsDeleted)
-            {
+            case SignInState.Deleted:
+                // Ignore Deleted User
                 return this.Page();
-            }
 
-            this.Email = user.Email;
-            this.ShowNotApproved = true;
+            case SignInState.NotApproved:
+                this.Email = outcome.User.Email;
+                this.ShowNotApproved = true;
 
-            return this.PageBoardContext.Notify(this.GetText("LOGIN", "ACCOUNT_NOT_APPROVED"), MessageTypes.warning);
-        }
+                return this.PageBoardContext.Notify(this.GetText("LOGIN", "ACCOUNT_NOT_APPROVED"), MessageTypes.warning);
 
-        // Locked out after too many failed attempts, don't even check the password
-        if (user.LockoutEndDateUtc > DateTime.UtcNow)
-        {
-            return this.PageBoardContext.Notify(this.GetText("LOGIN", "ERROR_LOCKEDOUT"), MessageTypes.danger);
-        }
+            case SignInState.TwoFactorRequired:
+                this.Get<ISessionService>().SetPageData(outcome.User);
 
-        // Valid user, verify password
-        var result = this.Get<IAspNetUsersHelper>().PasswordHasher
-            .VerifyHashedPassword(user, user.PasswordHash, this.Input.Password);
+                // the "remember me" choice is used after the two factor code
+                this.HttpContext.Session.SetData(Constants.TwoFactorRememberMeSessionKey, this.Input.RememberMe);
 
-        switch (result)
-        {
-            case PasswordVerificationResult.Success:
-                return await this.SignInAsync(user);
-
-            case PasswordVerificationResult.SuccessRehashNeeded:
-                user.PasswordHash = this.Get<IAspNetUsersHelper>().PasswordHasher
-                    .HashPassword(user, this.Input.Password);
-
-                return await this.SignInAsync(user);
+                return this.Get<ILinkBuilder>().Redirect(ForumPages.Account_Authorize);
 
             default:
-            {
-                // Lockout for 15 minutes if more than 10 failed attempts
-                user.AccessFailedCount++;
-                if (user.AccessFailedCount >= 10)
-                {
-                    user.LockoutEndDateUtc = DateTime.UtcNow.AddMinutes(15);
-
-                    this.Get<ILogger<LoginModel>>().Info(
-                        $"User: {user.UserName} has reached the Limit of 10 failed login attempts and is locked out until {user.LockoutEndDateUtc}");
-
-                    await this.Get<IAspNetUsersHelper>().UpdateUserAsync(user);
-
-                    return this.PageBoardContext.Notify(this.GetText("LOGIN", "ERROR_LOCKEDOUT"), MessageTypes.danger);
-                }
-
-                await this.Get<IAspNetUsersHelper>().UpdateUserAsync(user);
-
-                this.Get<ILogger<LoginModel>>().Log(
-                    null,
-                    $"Login Failure: {this.Input.UserName.Trim()}",
-                    $"Login Failure for User: {this.Input.UserName.Trim()} with the IP Address: {this.Request.GetUserRealIPAddress()}",
-                    EventLogTypes.LoginFailure);
-
-                return this.PageBoardContext.Notify(this.GetText("PASSWORD_ERROR"), MessageTypes.danger);
-            }
+                return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
         }
-    }
-
-    /// <summary>
-    /// Sign in user.
-    /// </summary>
-    /// <param name="user">The user.</param>
-    /// <returns>A Task&lt;IActionResult&gt; representing the asynchronous operation.</returns>
-    public async Task<IActionResult> SignInAsync(AspNetUsers user)
-    {
-        if (!user.TwoFactorEnabled)
-        {
-            return await this.Get<IAspNetUsersHelper>().SignInAsync(user, this.Input.RememberMe);
-        }
-
-        this.Get<ISessionService>().SetPageData(user);
-
-        // the "remember me" choice is used after the two factor code
-        this.HttpContext.Session.SetData(Constants.TwoFactorRememberMeSessionKey, this.Input.RememberMe);
-
-        return this.Get<ILinkBuilder>().Redirect(ForumPages.Account_Authorize);
     }
 
     /// <summary>
@@ -239,29 +170,13 @@ public class LoginModel : AccountPage
     /// </summary>
     public async Task<ActionResult> OnPostResendConfirmAsync()
     {
-        if (this.Email.IsNotSet())
+        if (!await this.Get<IAccountService>().ResendVerificationAsync(this.Email))
         {
             this.ShowNotApproved = false;
             this.Email = null;
 
             return this.Page();
         }
-
-        var checkMail = await this.GetRepository<CheckEmail>().GetSingleAsync(mail => mail.Email == this.Email);
-        var user = checkMail is null ? null : await this.Get<IAspNetUsersHelper>().GetUserByEmailAsync(checkMail.Email);
-
-        if (user is null)
-        {
-            this.ShowNotApproved = false;
-            this.Email = null;
-
-            return this.Page();
-        }
-
-        // a new link (only a hash of the key is stored), the old link is no longer valid
-        await this.GetRepository<CheckEmail>().DeleteAsync(c => c.UserID == checkMail.UserID);
-
-        await this.Get<ISendNotification>().SendVerificationEmailAsync(user, checkMail.Email, checkMail.UserID);
 
         return this.PageBoardContext.Notify(this.GetText("LOGIN", "MSG_MESSAGE_SEND"), MessageTypes.success);
     }

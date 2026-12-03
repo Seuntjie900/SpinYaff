@@ -59,7 +59,7 @@ public enum ServiceFailure
 /// An expected rule failure of a service call. It carries a localization key (page + tag + format args),
 /// not text, so every caller shows it in its own language.
 /// </summary>
-/// <param name="Page">The localization page.</param>
+/// <param name="Page">The localization page (null: <paramref name="Tag"/> is a text that is not localized).</param>
 /// <param name="Tag">The localization tag.</param>
 /// <param name="Args">The format arguments of the text.</param>
 /// <param name="Field">The input field the error belongs to (for <c>ModelState</c>), or <c>null</c>.</param>
@@ -179,6 +179,17 @@ public class ServiceResult
     public static ServiceResult AccessDenied()
     {
         return Fail(new ServiceError("INFO", "ACCESSDENIED", []), MessageTypes.danger, ServiceFailure.AccessDenied);
+    }
+
+    /// <summary>
+    /// A failed call with a text that is not localized by the forum (e.g. the error of ASP.NET Identity).
+    /// </summary>
+    /// <param name="text">The text.</param>
+    /// <param name="severity">The message type the page uses to show it.</param>
+    /// <returns>The result.</returns>
+    public static ServiceResult FailText(string text, MessageTypes severity = MessageTypes.danger)
+    {
+        return Fail(new ServiceError(null, text, []), severity);
     }
 }
 

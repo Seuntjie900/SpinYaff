@@ -27,13 +27,7 @@ namespace YAF.Pages.Account;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
-
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models.Identity;
 
 /// <summary>
 /// The login model.
@@ -42,11 +36,6 @@ using YAF.Types.Models.Identity;
 public class LogoutModel : AccountPage
 {
     /// <summary>
-    /// The _sign in manager.
-    /// </summary>
-    private readonly SignInManager<AspNetUsers> signInManager;
-
-    /// <summary>
     /// The logger.
     /// </summary>
     private readonly ILogger<LogoutModel> logger;
@@ -54,16 +43,12 @@ public class LogoutModel : AccountPage
     /// <summary>
     /// Initializes a new instance of the <see cref="LogoutModel"/> class.
     /// </summary>
-    /// <param name="signInManager">
-    /// The sign in manager.
-    /// </param>
     /// <param name="logger">
     /// The logger.
     /// </param>
-    public LogoutModel(SignInManager<AspNetUsers> signInManager, ILogger<LogoutModel> logger)
+    public LogoutModel(ILogger<LogoutModel> logger)
         : base("LOGOUT", ForumPages.Account_Logout)
     {
-        this.signInManager = signInManager;
         this.logger = logger;
     }
 
@@ -86,11 +71,7 @@ public class LogoutModel : AccountPage
     /// </returns>
     public async Task<IActionResult> OnPostAsync()
     {
-        await this.signInManager.SignOutAsync();
-
-        await this.Get<IAspNetUsersHelper>().SignOutAsync();
-
-        this.Get<IRaiseEvent>().Raise(new UserLogoutEvent(this.PageBoardContext.PageUserID));
+        await this.Get<IAccountService>().SignOutAsync(this.Get<ICurrentForumUser>());
 
         this.logger.LogInformation("User logged out.");
 
