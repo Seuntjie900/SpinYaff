@@ -31,8 +31,8 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The attachments (the attachments page of the profile). The upload and the download of the controllers come
-/// with 20-12.
+/// The attachments: the attachments page of the profile, the upload and the attachments of the editor, and the
+/// download.
 /// </summary>
 public interface IAttachmentService
 {

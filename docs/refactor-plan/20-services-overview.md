@@ -89,5 +89,5 @@ Parts 20-02 to 20-11 only depend on 20-01 and can run in any order or in paralle
 6. Run `npm run copy` in `YAFNET.UI/YAFNET.RazorPages` (without Node: copy the changed
    `*.cshtml.cs` files to `Areas/Forums/Pages` by hand), build all five solutions, run the UI
    tests for the touched pages.
-7. Remove every page that no longer calls `GetRepository<` / `IDbAccess` from
-   `Tests/YAFNET.Tests/Architecture/PageDataAccessAllowList.txt` (the test fails on stale entries).
+7. Run `Tests/YAFNET.Tests/Architecture/LayeringTests.cs` (20-13): no page, controller or view component may
+   use `GetRepository<T>`, `IRepository<T>` or `IDbAccess`; there is no allow-list any more.

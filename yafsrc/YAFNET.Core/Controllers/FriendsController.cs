@@ -72,7 +72,7 @@ public class FriendsController : ForumBaseController
             var userName = this.PageBoardContext.BoardSettings.EnableDisplayName ? source.DisplayName : source.UserName;
 
             this.PageBoardContext.SessionNotify(
-                this.Get<IFriends>().AddRequest(source.UserID)
+                this.Get<IFriends>().AddRequest(this.Get<ICurrentForumUser>(), source.UserID)
                     ? this.GetTextFormatted(
                         "NOTIFICATION_BUDDYAPPROVED_MUTUAL",
                         this.HtmlEncode(userName))
@@ -117,7 +117,7 @@ public class FriendsController : ForumBaseController
             }
 
             this.PageBoardContext.SessionNotify(
-                this.Get<IFriends>().AddRequest(user.ID)
+                this.Get<IFriends>().AddRequest(this.Get<ICurrentForumUser>(), user.ID)
                     ? this.GetTextFormatted(
                         "NOTIFICATION_BUDDYAPPROVED_MUTUAL",
                         this.HtmlEncode(user.DisplayOrUserName()))
@@ -157,7 +157,7 @@ public class FriendsController : ForumBaseController
                 return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
             }
 
-            var removedName = this.Get<IFriends>().Remove(source.UserID);
+            var removedName = this.Get<IFriends>().Remove(this.Get<ICurrentForumUser>(), source.UserID);
 
             this.PageBoardContext.SessionNotify(
                 this.GetTextFormatted(
@@ -196,7 +196,7 @@ public class FriendsController : ForumBaseController
                     new { info = InfoMessage.Invalid.ToType<int>() });
             }
 
-            var removedName = this.Get<IFriends>().Remove(user.ID);
+            var removedName = this.Get<IFriends>().Remove(this.Get<ICurrentForumUser>(), user.ID);
 
             this.PageBoardContext.SessionNotify(
                 this.GetTextFormatted(

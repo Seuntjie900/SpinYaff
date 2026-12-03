@@ -1,4 +1,0 @@
-# Page code-behinds (YetAnotherForum.NET/Pages) that still use GetRepository<T>() or IDbAccess directly.
-# Workstream 20 moves their logic into services: remove a page from this list when it no longer
-# accesses the database. PageDataAccessTests fails for a page that is missing here and for an entry
-# that no longer accesses the database. Part 20-13 empties the list.

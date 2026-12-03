@@ -57,6 +57,11 @@ public class SocialServicesTests
 
     private IUserDisplayName displayName;
 
+    /// <summary>
+    /// Gets the user who is logged in.
+    /// </summary>
+    private IForumActor Me => this.board.Resolve<ICurrentForumUser>();
+
     private int alice;
 
     private int bob;
@@ -254,15 +259,15 @@ public class SocialServicesTests
     {
         var friends = this.board.Resolve<IFriends>();
 
-        friends.AddRequest(this.bob).Should().BeFalse("the request still has to be approved");
-        friends.AddRequest(this.bob).Should().BeFalse("a second request is ignored");
+        friends.AddRequest(this.Me, this.bob).Should().BeFalse("the request still has to be approved");
+        friends.AddRequest(this.Me, this.bob).Should().BeFalse("a second request is ignored");
 
         this.Buddies.GetSendRequests(this.alice).Select(b => b.UserID).Should().Equal(this.bob);
         this.Buddies.GetReceivedRequests(this.bob).Select(b => b.UserID).Should().Equal(this.alice);
-        friends.IsBuddy(this.bob).Should().BeTrue("a sent request counts for IsBuddy");
+        friends.IsBuddy(this.Me, this.bob).Should().BeTrue("a sent request counts for IsBuddy");
 
         this.LoginAs(this.bob);
-        friends.ApproveRequest(this.Buddies.GetReceivedRequests(this.bob).Single()).Should().BeTrue();
+        friends.ApproveRequest(this.Me, this.Buddies.GetReceivedRequests(this.bob).Single()).Should().BeTrue();
 
         this.Buddies.GetAllFriends(this.bob).Select(b => b.UserID).Should().Equal(this.alice);
         this.Buddies.GetAllFriends(this.alice).Select(b => b.UserID).Should().Equal(this.bob);
@@ -281,10 +286,10 @@ public class SocialServicesTests
         var friends = this.board.Resolve<IFriends>();
 
         this.LoginAs(this.bob);
-        friends.AddRequest(this.alice);
+        friends.AddRequest(this.Me, this.alice);
 
         this.LoginAs(this.alice);
-        friends.AddRequest(this.bob).Should().BeTrue();
+        friends.AddRequest(this.Me, this.bob).Should().BeTrue();
 
         this.Buddies.GetAllFriends(this.alice).Select(b => b.UserID).Should().Equal(this.bob);
         this.Buddies.GetAllFriends(this.bob).Select(b => b.UserID).Should().Equal(this.alice);
@@ -302,11 +307,11 @@ public class SocialServicesTests
             connection.Insert(new Buddy { FromUserID = this.carol, ToUserID = this.alice, Requested = DateTime.UtcNow.AddDays(-1) });
         }
 
-        friends.DenyAllRequests();
+        friends.DenyAllRequests(this.Me);
 
         this.Buddies.GetReceivedRequests(this.alice).Select(b => b.UserID).Should().Equal(this.carol);
 
-        friends.DenyRequest(this.carol);
+        friends.DenyRequest(this.Me, this.carol);
 
         this.Buddies.GetReceivedRequests(this.alice).Should().BeEmpty();
     }
@@ -321,7 +326,7 @@ public class SocialServicesTests
             connection.Insert(new Buddy { FromUserID = this.carol, ToUserID = this.alice, Requested = DateTime.UtcNow });
         }
 
-        this.board.Resolve<IFriends>().ApproveAllRequests();
+        this.board.Resolve<IFriends>().ApproveAllRequests(this.Me);
 
         this.Buddies.GetAllFriends(this.alice).Select(b => b.UserID).Should().BeEquivalentTo([this.bob, this.carol]);
 
@@ -334,16 +339,16 @@ public class SocialServicesTests
     public void Friends_Remove_Test()
     {
         var friends = this.board.Resolve<IFriends>();
-        friends.AddRequest(this.bob);
+        friends.AddRequest(this.Me, this.bob);
         this.LoginAs(this.bob);
-        friends.ApproveRequest(this.Buddies.GetReceivedRequests(this.bob).Single());
+        friends.ApproveRequest(this.Me, this.Buddies.GetReceivedRequests(this.bob).Single());
 
         this.LoginAs(this.alice);
-        friends.Remove(this.bob).Should().Be($"User {this.bob}");
+        friends.Remove(this.Me, this.bob).Should().Be($"User {this.bob}");
 
         this.Buddies.GetAllFriends(this.alice).Should().BeEmpty();
-        friends.IsBuddy(this.bob).Should().BeFalse();
-        friends.IsBuddy(this.alice).Should().BeTrue("you are always your own buddy");
+        friends.IsBuddy(this.Me, this.bob).Should().BeFalse();
+        friends.IsBuddy(this.Me, this.alice).Should().BeTrue("you are always your own buddy");
     }
 
     [Test]

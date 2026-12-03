@@ -34,7 +34,9 @@ using YAF.Types.Objects.Model;
 
 /// <summary>
 /// Reading topics and their posts: what a custom page shows as the "discussion" of a topic.
-/// Every method returns nothing (<c>null</c> / empty) when the actor cannot read the forum.
+/// The methods with an actor return nothing (<c>null</c> / empty) when the actor cannot read the forum. The methods
+/// that only take ids (the messages, replies, revisions and tags of the posting pages, the cached topics of a forum)
+/// do not check the access: the caller has checked the forum already.
 /// </summary>
 public interface ITopicQueryService
 {

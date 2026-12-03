@@ -295,7 +295,7 @@ public class UserProfileModel : ForumPage
         }
         else
         {
-            if (this.Get<IFriends>().IsBuddy(this.CombinedUser.Item1.ID))
+            if (this.Get<IFriends>().IsBuddy(this.Get<ICurrentForumUser>(), this.CombinedUser.Item1.ID))
             {
                 this.ShowAddBuddyLink = false;
                 this.ShowRemoveBuddyLink = true;

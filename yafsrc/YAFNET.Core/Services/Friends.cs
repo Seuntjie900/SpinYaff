@@ -55,12 +55,6 @@ public class Friends : IFriends, IHaveServiceLocator
     private IForumActor CurrentUser => this.Get<ICurrentForumUser>();
 
     /// <inheritdoc />
-    public bool AddRequest(int toUserId)
-    {
-        return this.AddRequest(this.CurrentUser, toUserId);
-    }
-
-    /// <inheritdoc />
     public bool AddRequest(IForumActor actor, int toUserId)
     {
         ArgumentNullException.ThrowIfNull(actor);
@@ -71,12 +65,6 @@ public class Friends : IFriends, IHaveServiceLocator
     }
 
     /// <inheritdoc />
-    public void ApproveAllRequests()
-    {
-        this.ApproveAllRequests(this.CurrentUser);
-    }
-
-    /// <inheritdoc />
     public void ApproveAllRequests(IForumActor actor)
     {
         ArgumentNullException.ThrowIfNull(actor);
@@ -84,12 +72,6 @@ public class Friends : IFriends, IHaveServiceLocator
         var users = this.GetRepository<Buddy>().GetReceivedRequests(actor.UserId);
 
         users.ForEach(user => this.ApproveRequest(actor, user));
-    }
-
-    /// <inheritdoc />
-    public bool ApproveRequest(BuddyUser toUser)
-    {
-        return this.ApproveRequest(this.CurrentUser, toUser);
     }
 
     /// <inheritdoc />
@@ -137,12 +119,6 @@ public class Friends : IFriends, IHaveServiceLocator
     }
 
     /// <inheritdoc />
-    public void DenyAllRequests()
-    {
-        this.DenyAllRequests(this.CurrentUser);
-    }
-
-    /// <inheritdoc />
     public void DenyAllRequests(IForumActor actor)
     {
         ArgumentNullException.ThrowIfNull(actor);
@@ -154,12 +130,6 @@ public class Friends : IFriends, IHaveServiceLocator
     }
 
     /// <inheritdoc />
-    public void DenyRequest(int fromUserId)
-    {
-        this.DenyRequest(this.CurrentUser, fromUserId);
-    }
-
-    /// <inheritdoc />
     public void DenyRequest(IForumActor actor, int fromUserId)
     {
         ArgumentNullException.ThrowIfNull(actor);
@@ -167,12 +137,6 @@ public class Friends : IFriends, IHaveServiceLocator
         this.ClearCache(actor, fromUserId);
 
         this.GetRepository<Buddy>().DenyRequest(fromUserId, actor.UserId);
-    }
-
-    /// <inheritdoc />
-    public bool IsBuddy(int buddyUserId)
-    {
-        return this.IsBuddy(this.CurrentUser, buddyUserId);
     }
 
     /// <inheritdoc />
@@ -188,12 +152,6 @@ public class Friends : IFriends, IHaveServiceLocator
         var userBuddyList = this.GetRepository<Buddy>().Get(x => x.ToUserID == buddyUserId && x.FromUserID == actor.UserId);
 
         return !userBuddyList.NullOrEmpty();
-    }
-
-    /// <inheritdoc />
-    public string Remove(int toUserId)
-    {
-        return this.Remove(this.CurrentUser, toUserId);
     }
 
     /// <inheritdoc />

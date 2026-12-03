@@ -13,3 +13,28 @@ Last part of workstream 20.
    documentation for custom pages.
 4. Publish `YAFNET.Types` with the service interfaces as the **public API** for custom page
    assemblies. Mark internals `internal` where they leaked.
+
+## Implementation notes
+
+1. **Strict layering test.** `Tests/YAFNET.Tests/Architecture/LayeringTests.cs` replaces `PageDataAccessTests` and
+   its allow-list (deleted). It parses the C# files of `YetAnotherForum.NET/Pages`, `YetAnotherForum.NET/ViewComponents`,
+   `YAFNET.Core/Controllers` and the `YAFNET.RazorPages` copies (`Areas/Forums/Pages`, `ViewComponents`) with Roslyn
+   (`Microsoft.CodeAnalysis.CSharp` 5.0.0 in the test project) and fails on the generic names `GetRepository<…>` and
+   `IRepository<…>` and the names `IDbAccess` / `DbAccess`; comments and strings don't count. A repository extension
+   method needs a repository, so it is found through the `GetRepository<T>()` or `IRepository<T>` it is called on.
+   The check is syntactic (no semantic model): it doesn't need the solution to load, and a type named like one of
+   these would also fail it. A second test checks the check itself on a sample. The `.cshtml` views are not
+   parsed (there is no data access in them).
+   The RazorPages copy of `TopicDiscussionViewComponent` still read the forum through the repository; it is the copy of
+   the main one again.
+2. **The non-actor `IFriends` methods are removed** (`AddRequest(int)`, `ApproveAllRequests()`,
+   `ApproveRequest(BuddyUser)`, `DenyAllRequests()`, `DenyRequest(int)`, `IsBuddy(int)`, `Remove(int)`). The callers
+   (`FriendsController`, `UserProfile`, `_DisplayPost.cshtml`, the tests) pass `ICurrentForumUser`. `ClearCache(int)`
+   stays (it has no actor overload). No other service kept old overloads.
+3. **The catalogue** is `docs/refactor-plan/services-catalogue.md`: the basics (actor, results, how to get a
+   service), an example custom page, and a table per area with each interface, its purpose and its methods. The
+   summaries of `ITopicQueryService` (the id-based methods don't check the access) and `IAttachmentService` were
+   brought up to date.
+4. **Not done: publishing `YAFNET.Types` as the public API and making leaked types `internal`.** That changes what
+   custom page assemblies can compile against and needs decisions about versioning and which types are public, so
+   it is left for a separate decision.
