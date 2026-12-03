@@ -89,3 +89,22 @@ Deviations from the plan:
   - The logger category of the moved log entries is now `UserProfileService`. The sources ("Bot Detected") are
     the same.
 - `AvatarController`, `UserController` and `UserInfoController` stay for 20-12.
+
+### Part 2: subscriptions, attachments, read side (steps 3 to 5)
+
+- `ISubscriptionService` / `SubscriptionService`: the watched forums and topics (paged, with the count), the
+  device subscriptions, the notification settings, and removing watches (only the actor's own).
+- `IAttachmentService` / `AttachmentService`: only what the attachments page of the profile needs, which is the
+  actor's attachments with the posts that show them, and deleting the actor's own attachments with their files.
+  **Not done yet:** `UploadAsync`, `OpenAsync` and the `AttachmentOwner` type. They come with the controllers
+  (`FileUploadController`, `AttachmentController`) in 20-12.
+- `IMemberQueryService` / `MemberQueryService`: the read side of `UserProfile`, `MyAccount`, `Team`,
+  `ActiveUsers` and `Members` (groups, thanks, last posts, albums, friends, custom profile, timeline, team admins
+  and moderators, readable forum of the team page, active users, ranks and groups of the board). The page checks
+  (`ProfileViewPermissions`, `ShowTeamTo`, and the active users' permissions) stay in the pages, because they are
+  view permissions of the current user.
+- Pages converted (and copied to YAFNET.RazorPages): `Profile/Subscriptions`, `Profile/Attachments`,
+  `UserProfile`, `MyAccount`, `Team`, `ActiveUsers`, `Members`. All are off the data access allow-list.
+- `GetLastPosts` fills the viewer's ActiveAccess first (the list joins it). For the current user it is
+  already filled. `GetActiveUsers` takes the zero-based page index (the repository takes the page number).
+- Tests: `Tests/YAFNET.Tests/Services/Profiles/SubscriptionAndMemberServiceTests.cs`.

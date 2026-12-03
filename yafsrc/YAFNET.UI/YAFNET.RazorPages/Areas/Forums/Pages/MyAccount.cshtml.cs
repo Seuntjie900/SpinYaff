@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -29,8 +29,6 @@ using System.Linq;
 
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
-using Core.Model;
-
 using Types.Models;
 
 using YAF.Core.Extensions;
@@ -52,7 +50,7 @@ public class MyAccountModel : ForumPageRegistered
     /// The groups.
     /// </summary>
     [BindProperty]
-    public List<Group> Groups => this.GetRepository<UserGroup>().List(this.PageBoardContext.PageUserID);
+    public List<Group> Groups => this.Get<IMemberQueryService>().GetGroups(this.PageBoardContext.PageUserID);
 
     /// <summary>
     /// Gets or sets the stream.
@@ -169,7 +167,7 @@ public class MyAccountModel : ForumPageRegistered
         bool givenThanks,
         bool becomeFriends)
     {
-        var stream = this.GetRepository<Activity>().Timeline(this.PageBoardContext.PageUserID);
+        var stream = this.Get<IMemberQueryService>().GetTimeline(this.Get<ICurrentForumUser>());
 
         if (!createdTopic)
         {

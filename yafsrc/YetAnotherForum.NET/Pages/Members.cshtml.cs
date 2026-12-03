@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -373,7 +373,7 @@ public class MembersModel : ForumPage
         ];
 
         // get list of user ranks for filtering
-        var ranks = this.GetRepository<Rank>().GetByBoardId().OrderBy(r => r.SortOrder).ToList();
+        var ranks = this.Get<IMemberQueryService>().GetRanks().OrderBy(r => r.SortOrder).ToList();
 
         ranks.Insert(0, new Rank { Name = this.GetText("ALL"), ID = 0 });
 
@@ -382,7 +382,7 @@ public class MembersModel : ForumPage
         this.RanksList = [..new SelectList(ranks, nameof(Rank.ID), nameof(Rank.Name))];
 
         // get list of user ranks for filtering
-        var groups = this.GetRepository<Group>().GetByBoardId().Where(g => !g.GroupFlags.IsGuest)
+        var groups = this.Get<IMemberQueryService>().GetBoardGroups().Where(g => !g.GroupFlags.IsGuest)
             .OrderBy(r => r.SortOrder).ToList();
 
         groups.Insert(0, new Group { Name = this.GetText("ALL"), ID = 0 });

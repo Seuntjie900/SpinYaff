@@ -32,13 +32,10 @@ using System.Threading.Tasks;
 
 using Core.Extensions;
 using Core.Helpers;
-using Core.Model;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using Types.EventProxies;
 using Types.Extensions;
-using Types.Interfaces.Events;
 using Types.Models;
 
 using YAF.Core.Context;
@@ -181,21 +178,16 @@ public class SubscriptionsModel : ProfilePage
 
         this.UpdateSubscribeUi(selectedValue);
 
-        var autoWatchTopicsEnabled = selectedValue == UserNotificationSetting.TopicsIPostToOrSubscribeTo;
+        // save the settings (the digest keeps its value when the digest is turned off)...
+        var result = await this.Get<ISubscriptionService>().UpdateNotificationSettingsAsync(
+            this.Get<ICurrentForumUser>(),
+            selectedValue,
+            this.Input.DailyDigestEnabled);
 
-        // the digest option is not shown (and not sent) when the digest is turned off, the user keeps the value
-        var dailyDigest = this.PageBoardContext.BoardSettings.AllowDigestEmail
-                              ? this.Input.DailyDigestEnabled
-                              : this.PageBoardContext.PageUser.DailyDigest;
-
-        // save the settings...
-        await this.GetRepository<User>().SaveNotificationAsync(
-            this.PageBoardContext.PageUserID,
-            autoWatchTopicsEnabled,
-            selectedValue.ToInt(),
-            dailyDigest);
-
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.PageBoardContext.PageUserID));
+        if (this.NotifyIfFailed(result))
+        {
+            return;
+        }
 
         this.PageBoardContext.Notify(this.GetText("SAVED_NOTIFICATION_SETTING"), MessageTypes.success);
     }
@@ -216,8 +208,7 @@ public class SubscriptionsModel : ProfilePage
         if (items.Count != 0)
         {
             // only own subscriptions (the ids are sent by the client)
-            var deleted = await this.GetRepository<WatchForum>().DeleteAsync(
-                w => items.Contains(w.ID) && w.UserID == this.PageBoardContext.PageUserID);
+            var deleted = (await this.Get<ISubscriptionService>().UnwatchForumsAsync(this.Get<ICurrentForumUser>(), items)).Value;
 
             // the forums were removed without a message
             this.PageBoardContext.SessionNotify(this.GetTextFormatted("UNSUBSCRIBED", deleted), MessageTypes.success);
@@ -246,8 +237,7 @@ public class SubscriptionsModel : ProfilePage
         if (items.Count != 0)
         {
             // only own subscriptions (the ids are sent by the client)
-            var deleted = await this.GetRepository<WatchTopic>().DeleteAsync(
-                w => items.Contains(w.ID) && w.UserID == this.PageBoardContext.PageUserID);
+            var deleted = (await this.Get<ISubscriptionService>().UnwatchTopicsAsync(this.Get<ICurrentForumUser>(), items)).Value;
 
             // the topics were removed without a message
             this.PageBoardContext.SessionNotify(this.GetTextFormatted("UNSUBSCRIBED", deleted), MessageTypes.success);
@@ -303,7 +293,7 @@ public class SubscriptionsModel : ProfilePage
 
         if (this.Get<VapidConfiguration>().IsPwaEnabled())
         {
-            this.DeviceSubscriptions = await this.GetRepository<DeviceSubscription>().GetSubscriptionsByUserAsync(this.PageBoardContext.PageUserID);
+            this.DeviceSubscriptions = await this.Get<ISubscriptionService>().GetDeviceSubscriptionsAsync(this.Get<ICurrentForumUser>());
         }
     }
 
@@ -333,14 +323,14 @@ public class SubscriptionsModel : ProfilePage
             pageIndex--;
         }
 
-        var list = await this.GetRepository<WatchForum>().ListAsync(
-            this.PageBoardContext.PageUserID,
+        var (list, count) = await this.Get<ISubscriptionService>().GetWatchedForumsAsync(
+            this.Get<ICurrentForumUser>(),
             pageIndex,
             this.SizeForums);
 
         this.ClearPostedList("Input.Forums");
 
-        this.ForumCount = (int)await this.GetRepository<WatchForum>().CountAsync(w => w.UserID == this.PageBoardContext.PageUserID);
+        this.ForumCount = count;
 
         if (list is null)
         {
@@ -363,14 +353,14 @@ public class SubscriptionsModel : ProfilePage
             pageIndex--;
         }
 
-        var list = await this.GetRepository<WatchTopic>().ListAsync(
-            this.PageBoardContext.PageUserID,
+        var (list, count) = await this.Get<ISubscriptionService>().GetWatchedTopicsAsync(
+            this.Get<ICurrentForumUser>(),
             pageIndex,
             this.SizeTopics);
 
         this.ClearPostedList("Input.Topics");
 
-        this.TopicCount = (int)await this.GetRepository<WatchTopic>().CountAsync(w => w.UserID == this.PageBoardContext.PageUserID);
+        this.TopicCount = count;
 
         if (list is null)
         {

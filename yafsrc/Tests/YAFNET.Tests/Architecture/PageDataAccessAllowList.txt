@@ -4,7 +4,6 @@
 # that no longer accesses the database. Part 20-13 empties the list.
 #
 # ReportPost: the report itself is IMessageReportService (20-01), the page still loads the message author for display.
-ActiveUsers.cshtml.cs
 Admin/AccessMasks.cshtml.cs
 Admin/Achievements.cshtml.cs
 Admin/Admin.cshtml.cs
@@ -65,10 +64,8 @@ EditAlbumImages.cshtml.cs
 EditMessage.cshtml.cs
 Email.cshtml.cs
 Install/Install.cshtml.cs
-Members.cshtml.cs
 MessageHistory.cshtml.cs
 MoveMessage.cshtml.cs
-MyAccount.cshtml.cs
 MyFriends.cshtml.cs
 MyMessages.cshtml.cs
 MyTopics.cshtml.cs
@@ -76,9 +73,5 @@ Notification.cshtml.cs
 PollEdit.cshtml.cs
 PostMessage.cshtml.cs
 PostTopic.cshtml.cs
-Profile/Attachments.cshtml.cs
-Profile/Subscriptions.cshtml.cs
 ReportPost.cshtml.cs
 SiteMap.cshtml.cs
-Team.cshtml.cs
-UserProfile.cshtml.cs

@@ -34,7 +34,6 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 using Core.Extensions;
 using Core.Helpers;
-using Core.Model;
 
 using Types.Extensions;
 using Types.Models;
@@ -111,14 +110,11 @@ public class AttachmentsModel : ProfilePage
         }
 
         // only own attachments (the ids are sent by the client), the files are deleted too
-        var ownAttachments = await this.GetRepository<Attachment>().GetAsync(
-            a => items.Contains(a.ID) && a.UserID == this.PageBoardContext.PageUserID);
-
-        ownAttachments.ForEach(a => this.GetRepository<Attachment>().Delete(a.ID));
+        var deleted = (await this.Get<IAttachmentService>().DeleteOwnAsync(this.Get<ICurrentForumUser>(), items)).Value;
 
         // reload the page, the posted selection belongs to the old list
         return this.PageBoardContext.SessionNotify(
-            this.GetTextFormatted("DELETED", ownAttachments.Count),
+            this.GetTextFormatted("DELETED", deleted),
             MessageTypes.success,
             ForumPages.Profile_Attachments);
     }
@@ -174,17 +170,15 @@ public class AttachmentsModel : ProfilePage
     {
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value), nameof(SelectListItem.Text));
 
-        var list = await this.GetRepository<Attachment>().GetPagedAsync(
-            a => a.UserID == this.PageBoardContext.PageUserID,
+        // with the posts that show the attachments (a deleted attachment is missing in these posts)
+        var (list, count, usages) = await this.Get<IAttachmentService>().GetUserAttachmentsAsync(
+            this.Get<ICurrentForumUser>(),
             this.PageBoardContext.PageIndex,
             this.Size);
 
         this.Attachments = list;
-
-        this.TotalCount = (int)await this.GetRepository<Attachment>().CountAsync(a => a.UserID == this.PageBoardContext.PageUserID);
-
-        // the posts that show the attachments (a deleted attachment is missing in these posts)
-        this.Usages = this.GetRepository<Attachment>().GetUsages([.. list.Select(x => x.ID)]);
+        this.TotalCount = count;
+        this.Usages = usages;
 
         this.ClearPostedList(nameof(this.Attachments));
     }
