@@ -365,34 +365,26 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
             return;
         }
 
-        var emails = this.BoardSettings.NotificationOnUserRegisterEmailList.Split(';');
+        // the addresses of the board setting, in the language of the board
+        var language = this.BoardSettings.Language;
 
-        var subject = string.Format(
-            this.Get<ILocalization>().GetText(
-                "COMMON",
-                "NOTIFICATION_ON_USER_REGISTER_EMAIL_SUBJECT",
-                this.BoardSettings.Language),
-            this.BoardSettings.Name);
+        var recipients = this.BoardSettings.NotificationOnUserRegisterEmailList.Split(';')
+            .Where(email => email.Trim().IsSet()).Select(email => RecipientSpec.Email(email.Trim(), null, language));
 
-        var notifyAdmin = new TemplateEmail("NOTIFICATION_ON_USER_REGISTER")
-                              {
-                                  TemplateLanguageFile = this.BoardSettings.Language,
-                                  TemplateParams =
-                                      {
-                                          ["{adminlink}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
-                                              ForumPages.Admin_EditUser,
-                                              new {u = userId}),
-                                          ["{user}"] = user.UserName,
-                                          ["{email}"] = user.Email
-                                      }
-                              };
-
-        foreach (var email in emails.Where(email => email.Trim().IsSet()))
-        {
-            await this.SendNotificationMailAsync(
-                () => notifyAdmin.SendEmailAsync(MailboxAddress.Parse(email.Trim()), subject),
-                "Registration");
-        }
+        await this.NotifyAsync(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.RegisteredAdmin,
+                    Recipients = RecipientSpec.Union([.. recipients]),
+                    TemplateParams =
+                        {
+                            ["{adminlink}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
+                                ForumPages.Admin_EditUser,
+                                new {u = userId}),
+                            ["{user}"] = user.UserName,
+                            ["{email}"] = user.Email
+                        }
+                });
     }
 
     /// <summary>
@@ -413,36 +405,21 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
             emails.AddRange(await this.GetRepository<User>().GroupEmailsAsync(adminGroupId));
         }
 
-        emails = [.. emails.Distinct(StringComparer.OrdinalIgnoreCase)];
-
-        foreach (var email in emails)
-        {
-            if (email.IsNotSet())
-            {
-                continue;
-            }
-
-            // the text of the page COMMON (the subject was the missing text of the tag COMMON)
-            var subject = string.Format(
-                this.Get<ILocalization>().GetText("COMMON", "NOTIFICATION_ON_BOT_USER_REGISTER_EMAIL_SUBJECT"),
-                this.BoardSettings.Name);
-
-            var notifyAdmin = new TemplateEmail("NOTIFICATION_ON_BOT_USER_REGISTER")
-                                  {
-                                      TemplateParams =
-                                          {
-                                              ["{adminlink}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
-                                                  ForumPages.Admin_EditUser,
-                                                  new {u = userId}),
-                                              ["{user}"] = user.UserName,
-                                              ["{email}"] = user.Email
-                                          }
-                                  };
-
-            await this.SendNotificationMailAsync(
-                () => notifyAdmin.SendEmailAsync(MailboxAddress.Parse(email), subject),
-                "Spam Bot");
-        }
+        // the addresses of the admins (as before without their language: the language of the page)
+        await this.NotifyAsync(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.SpamBotAdmin,
+                    Recipients = RecipientSpec.Union([.. emails.Where(email => email.IsSet()).Select(email => RecipientSpec.Email(email))]),
+                    TemplateParams =
+                        {
+                            ["{adminlink}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
+                                ForumPages.Admin_EditUser,
+                                new {u = userId}),
+                            ["{user}"] = user.UserName,
+                            ["{email}"] = user.Email
+                        }
+                });
     }
 
     /// <summary>

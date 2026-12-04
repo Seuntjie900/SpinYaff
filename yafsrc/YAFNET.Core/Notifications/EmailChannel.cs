@@ -90,7 +90,11 @@ public class EmailChannel(IServiceLocator serviceLocator) : INotificationChannel
                 continue;
             }
 
-            toAddress.Name = delivery.Recipient.DisplayName;
+            // the name of an address without a user is kept (e.g. "Admin <admin@example.com>")
+            if (delivery.Recipient.DisplayName.IsSet())
+            {
+                toAddress.Name = delivery.Recipient.DisplayName;
+            }
 
             var email = new TemplateEmail(template) { TemplateLanguageFile = delivery.Recipient.LanguageFile };
 
