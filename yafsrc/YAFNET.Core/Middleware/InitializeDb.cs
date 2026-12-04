@@ -93,6 +93,13 @@ public class InitializeDb : IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
+    /// Gets the schema store of the engine (its connection test, 50-12).
+    /// </summary>
+    private YAF.Types.Interfaces.Data.Stores.IDatabaseSchemaStore SchemaStore =>
+        Data.DataEngineStores.Resolve<YAF.Types.Interfaces.Data.Stores.IDatabaseSchemaStore>(
+            this.Get<Autofac.IComponentContext>());
+
+    /// <summary>
     /// The invoke.
     /// </summary>
     /// <param name="context">
@@ -141,7 +148,7 @@ public class InitializeDb : IHaveServiceLocator
             }
 
             // attempt to init the db...
-            if (!this.Get<IDbAccess>().TestConnection(out var errorString))
+            if (!this.SchemaStore.TestConnection(out var errorString))
             {
                 // unable to connect to the DB...
                 context.Session.SetString("StartupException", errorString);
@@ -242,7 +249,7 @@ public class InitializeDb : IHaveServiceLocator
 
         // without a database the request shows the error (the next request tries again)
         if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection") == null
-            || !this.Get<IDbAccess>().TestConnection(out _))
+            || !this.SchemaStore.TestConnection(out _))
         {
             return false;
         }

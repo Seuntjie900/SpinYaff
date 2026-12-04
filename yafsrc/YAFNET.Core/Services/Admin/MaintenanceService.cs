@@ -27,10 +27,9 @@ namespace YAF.Core.Services.Admin;
 using System;
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
-
 using YAF.Core.Data;
 using YAF.Types.Attributes;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Constants;
 using YAF.Types.Objects;
 
@@ -54,26 +53,20 @@ public class MaintenanceService : IMaintenanceService, IHaveServiceLocator
     /// </summary>
     public IServiceLocator ServiceLocator { get; }
 
+    /// <summary>
+    /// Gets the database tools of the engine (50-12).
+    /// </summary>
+    private IDatabaseMaintenanceStore Store =>
+        DataEngineStores.Resolve<IDatabaseMaintenanceStore>(this.Get<Autofac.IComponentContext>());
+
     /// <inheritdoc />
     public (string ServerName, bool SupportsRecoveryMode) GetServerInfo(IForumActor host)
     {
         CheckHost(host);
 
-        var dialect = OrmLiteConfig.DialectProvider;
+        var store = this.Store;
 
-        bool supportsRecoveryMode;
-
-        try
-        {
-            // the statement is only made, not run (an empty statement: the database has no recovery mode)
-            supportsRecoveryMode = dialect.ChangeRecoveryMode(string.Empty, "FULL").IsSet();
-        }
-        catch (NotImplementedException)
-        {
-            supportsRecoveryMode = false;
-        }
-
-        return (dialect.SQLServerName(), supportsRecoveryMode);
+        return (store.ServerName, store.SupportsRecoveryMode);
     }
 
     /// <inheritdoc />
@@ -81,7 +74,7 @@ public class MaintenanceService : IMaintenanceService, IHaveServiceLocator
     {
         CheckHost(host);
 
-        return this.Get<IDbAccess>().GetSqlVersionAsync();
+        return this.Store.GetVersionAsync();
     }
 
     /// <inheritdoc />
@@ -91,7 +84,7 @@ public class MaintenanceService : IMaintenanceService, IHaveServiceLocator
 
         try
         {
-            return await this.Get<IDbAccess>().GetDatabaseSizeAsync();
+            return await this.Store.GetSizeAsync();
         }
         catch (Exception)
         {
@@ -107,7 +100,7 @@ public class MaintenanceService : IMaintenanceService, IHaveServiceLocator
 
         try
         {
-            return ServiceResult.Ok(await this.Get<IDbAccess>().GetDatabaseFragmentationInfoAsync());
+            return ServiceResult.Ok(await this.Store.GetFragmentationInfoAsync());
         }
         catch (Exception ex)
         {
@@ -120,7 +113,7 @@ public class MaintenanceService : IMaintenanceService, IHaveServiceLocator
     {
         CheckHost(host);
 
-        return RunAsync(() => this.Get<IDbAccess>().ChangeRecoveryModeAsync(mode));
+        return RunAsync(() => this.Store.ChangeRecoveryModeAsync(mode));
     }
 
     /// <inheritdoc />
@@ -129,7 +122,7 @@ public class MaintenanceService : IMaintenanceService, IHaveServiceLocator
         CheckHost(host);
 
         return RunAsync(
-            () => this.Get<IDbAccess>().ReIndexDatabaseAsync(this.Get<BoardConfiguration>().DatabaseObjectQualifier));
+            () => this.Store.ReIndexAsync(this.Get<BoardConfiguration>().DatabaseObjectQualifier));
     }
 
     /// <inheritdoc />
@@ -142,10 +135,9 @@ public class MaintenanceService : IMaintenanceService, IHaveServiceLocator
         var result = await RunAsync(
                          async () =>
                          {
-                             var output = await this.Get<IDbAccess>()
-                                              .ShrinkDatabaseAsync(this.Get<BoardConfiguration>().DatabaseObjectQualifier);
+                             var output = await this.Store.ShrinkAsync(this.Get<BoardConfiguration>().DatabaseObjectQualifier);
 
-                             size = await this.Get<IDbAccess>().GetDatabaseSizeAsync();
+                             size = await this.Store.GetSizeAsync();
 
                              return output;
                          });
@@ -166,7 +158,7 @@ public class MaintenanceService : IMaintenanceService, IHaveServiceLocator
         }
 
         return ServiceResult.Ok(
-            this.Get<IDbAccess>().RunSql(
+            this.Store.RunSql(
                 CommandTextHelpers.GetCommandTextReplaced(sql.Trim()),
                 YAF.Configuration.Config.SqlCommandTimeout));
     }

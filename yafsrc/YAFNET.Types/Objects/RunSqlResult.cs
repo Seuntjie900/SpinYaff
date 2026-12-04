@@ -23,7 +23,9 @@
  */
 namespace YAF.Types.Objects;
 
+using System;
 using System.Collections.Generic;
+using System.Data.Common;
 using System.Text;
 
 /// <summary>
@@ -56,6 +58,71 @@ public class RunSqlResult
     /// </summary>
     public string Message =>
         this.RecordsAffected > 0 ? $"{this.RecordsAffected} Record(s) Affected" : "No Results Returned.";
+
+    /// <summary>
+    /// Runs the command and reads its result sets (at most <see cref="MaxRows"/> rows each), the records affected or
+    /// the error. The same for every engine (50-12).
+    /// </summary>
+    /// <param name="command">The command, with its text and timeout.</param>
+    /// <returns>The result.</returns>
+    public static RunSqlResult Read(DbCommand command)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+
+        var result = new RunSqlResult();
+
+        try
+        {
+            using var reader = command.ExecuteReader();
+
+            do
+            {
+                // FieldCount is 0 for a statement without a result set (insert, update, ...)
+                if (reader.FieldCount == 0)
+                {
+                    continue;
+                }
+
+                var resultSet = new RunSqlResultSet();
+
+                for (var i = 0; i < reader.FieldCount; i++)
+                {
+                    resultSet.Columns.Add(reader.GetName(i));
+                }
+
+                while (reader.Read())
+                {
+                    if (resultSet.Rows.Count == MaxRows)
+                    {
+                        resultSet.Truncated = true;
+                        break;
+                    }
+
+                    var row = new string[reader.FieldCount];
+
+                    for (var i = 0; i < reader.FieldCount; i++)
+                    {
+                        row[i] = reader.IsDBNull(i) ? null : reader.GetValue(i).ToString();
+                    }
+
+                    resultSet.Rows.Add(row);
+                }
+
+                result.ResultSets.Add(resultSet);
+            }
+            while (reader.NextResult());
+
+            reader.Close();
+
+            result.RecordsAffected = reader.RecordsAffected;
+        }
+        catch (Exception x)
+        {
+            result.Error = x.Message;
+        }
+
+        return result;
+    }
 
     /// <summary>
     /// Returns the result as text: each result set as CSV, the records affected and the error.

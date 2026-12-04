@@ -99,7 +99,12 @@ public partial class PostgreSQLDbBackupProvider : IDbBackupProvider
         var pgDumpMajor = int.Parse(match.Groups["major"].Value, CultureInfo.InvariantCulture);
 
         // e.g. 170002
-        var serverVersion = await dbAccess.ExecuteAsync(db => db.ScalarAsync<string>("SHOW server_version_num"));
+        // on its own connection: the same for both engines (50-12)
+        await using var connection = new NpgsqlConnection(dbAccess.Information.ConnectionString());
+        await connection.OpenAsync();
+        await using var command = new NpgsqlCommand("SHOW server_version_num", connection);
+
+        var serverVersion = (string)await command.ExecuteScalarAsync();
         var serverMajor = int.Parse(serverVersion, CultureInfo.InvariantCulture) / 10000;
 
         return pgDumpMajor < serverMajor

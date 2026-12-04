@@ -103,10 +103,13 @@ public class InstallService : IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Gets the schema store of the selected data engine (50-04).
+    /// Gets the schema store of the selected data engine (50-04). The OrmLite store gets the <see cref="DbAccess"/> of
+    /// the service (the EF store has its own connection).
     /// </summary>
     private IDatabaseSchemaStore SchemaStore =>
-        Data.DataEngineStores.Resolve<IDatabaseSchemaStore>(this.Get<IComponentContext>());
+        Data.DataEngineStores.Resolve<IDatabaseSchemaStore>(
+            this.Get<IComponentContext>(),
+            new Autofac.TypedParameter(typeof(IDbAccess), this.DbAccess));
 
     /// <summary>
     /// Initializes the forum.
@@ -211,7 +214,7 @@ public class InstallService : IHaveServiceLocator
     /// </returns>
     public bool TestDatabaseConnection(out string exceptionMessage)
     {
-        return this.DbAccess.TestConnection(out exceptionMessage);
+        return this.SchemaStore.TestConnection(out exceptionMessage);
     }
 
     /// <summary>

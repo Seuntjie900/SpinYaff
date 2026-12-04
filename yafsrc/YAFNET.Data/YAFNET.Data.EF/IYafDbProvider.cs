@@ -76,4 +76,8 @@ public interface IYafDbProvider
     /// </summary>
     IYafFullTextSearchSql FullTextSearch { get; }
 
+    /// <summary>
+    /// Gets the statements of the database tools of the host admin (50-12), <see langword="null"/> when the provider has none.
+    /// </summary>
+    IYafMaintenanceSql Maintenance { get; }
 }

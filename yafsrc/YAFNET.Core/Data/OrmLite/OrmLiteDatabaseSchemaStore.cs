@@ -67,4 +67,10 @@ public class OrmLiteDatabaseSchemaStore(IDbAccess dbAccess) : IDatabaseSchemaSto
     {
         // the upgrade steps are the OrmLite migrations
     }
+
+    /// <inheritdoc />
+    public bool TestConnection(out string errorMessage)
+    {
+        return dbAccess.TestConnection(out errorMessage);
+    }
 }

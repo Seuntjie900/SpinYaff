@@ -42,4 +42,11 @@ public interface IDatabaseSchemaStore
     /// the EF history, then the migrations after it run.
     /// </summary>
     void CompleteUpgrade();
+
+    /// <summary>
+    /// Opens a connection to the database (the install wizard and the start of the forum, 50-12).
+    /// </summary>
+    /// <param name="errorMessage">The error of the database, when it failed.</param>
+    /// <returns><see langword="true"/> when the connection was opened.</returns>
+    bool TestConnection(out string errorMessage);
 }

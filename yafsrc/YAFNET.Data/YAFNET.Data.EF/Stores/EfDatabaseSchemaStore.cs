@@ -66,6 +66,28 @@ public class EfDatabaseSchemaStore(IYafDbContextFactory factory) : IDatabaseSche
         YafMigrator.Migrate(context);
     }
 
+    /// <inheritdoc />
+    public bool TestConnection(out string errorMessage)
+    {
+        errorMessage = string.Empty;
+
+        try
+        {
+            using var context = factory.CreateDbContext();
+
+            context.Database.OpenConnection();
+
+            return true;
+        }
+        catch (System.Data.Common.DbException x)
+        {
+            // the message of the OrmLite engine: the one of the database
+            errorMessage = x.Message;
+
+            return false;
+        }
+    }
+
     /// <summary>
     /// Whether the forum's tables are there (its registry table).
     /// </summary>
