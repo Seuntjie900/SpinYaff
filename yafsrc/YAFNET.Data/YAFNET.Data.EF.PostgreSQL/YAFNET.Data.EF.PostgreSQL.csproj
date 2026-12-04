@@ -21,7 +21,8 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="Migrations\Sql\*.sql" LogicalName="%(Filename)%(Extension)" />
+    <!-- the SQL of the migrations (not in a folder "Sql": the .gitignore leaves out every "sql") -->
+    <EmbeddedResource Include="Migrations\Scripts\*.sql" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\YAFNET.Data.EF\YAFNET.Data.EF.csproj" />

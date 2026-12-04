@@ -64,7 +64,7 @@
 
      The generated code needs no hand edits, apart from the base class and the two view calls. A new migration is
      generated the same way.
-   - **Views:** `Migrations/Sql/Baseline.Views.sql` (embedded) holds the five `vaccess*` views as the OrmLite
+   - **Views:** `Migrations/Scripts/Baseline.Views.sql` (embedded) holds the five `vaccess*` views as the OrmLite
      installer creates them (`pg_get_viewdef` of a new install). `Baseline.Drop.sql` drops them before the tables in
      `Down`.
    - The model snapshot has the placeholder names, so they never match a forum's model. `UseYaf` ignores
