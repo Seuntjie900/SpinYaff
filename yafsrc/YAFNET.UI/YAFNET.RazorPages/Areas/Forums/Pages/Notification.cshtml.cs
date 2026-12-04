@@ -26,18 +26,37 @@ namespace YAF.Pages;
 
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
+using Microsoft.Extensions.Primitives;
 
 using Types.Models;
 
 using YAF.Core.Extensions;
+using YAF.Core.Notifications;
+using YAF.Types.Notifications;
 
 /// <summary>
-/// The privacy model.
+/// The notifications of the user.
 /// </summary>
 public class NotificationModel : ForumPageRegistered
 {
+    /// <summary>
+    /// The names of the filters before the notification types (they still work in links): the type of each.
+    /// </summary>
+    private static readonly Dictionary<string, string> LegacyFilterNames = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["WasMentioned"] = NotificationTypeKeys.Mention,
+            ["WasQuoted"] = NotificationTypeKeys.Quote,
+            ["ReceivedThanks"] = NotificationTypeKeys.ThanksReceived,
+            ["WatchForumReply"] = NotificationTypeKeys.WatchForumReply,
+            ["WatchTopicReply"] = NotificationTypeKeys.WatchTopicReply,
+            ["BecomeFriends"] = NotificationTypeKeys.BecameFriends,
+            ["UnlockedAchievement"] = NotificationTypeKeys.AchievementUnlocked
+        };
+
     /// <summary>
     ///   Initializes a new instance of the <see cref = "NotificationModel" /> class.
     /// </summary>
@@ -47,58 +66,44 @@ public class NotificationModel : ForumPageRegistered
     }
 
     /// <summary>
-    /// Gets or sets the attachments.
+    /// Gets or sets the notifications.
     /// </summary>
-    [BindProperty]
     public List<Tuple<Activity, User, Topic>> Notifications { get; set; }
 
     /// <summary>
-    /// The was mentioned.
+    /// Gets or sets the filters: the notification types of the list, by category.
     /// </summary>
-    [BindProperty]
-    public bool WasMentioned { get; set; } = true;
+    public List<IGrouping<string, NotificationType>> FilterTypes { get; set; }
 
     /// <summary>
-    /// The was quoted.
+    /// Gets or sets the types the user does not want to see.
     /// </summary>
-    [BindProperty]
-    public bool WasQuoted { get; set; } = true;
-
-    /// <summary>
-    /// The received thanks.
-    /// </summary>
-    [BindProperty]
-    public bool ReceivedThanks { get; set; } = true;
-
-    /// <summary>
-    /// The watch forum reply.
-    /// </summary>
-    [BindProperty]
-    public bool WatchForumReply { get; set; } = true;
-
-    /// <summary>
-    /// The watch topic reply.
-    /// </summary>
-    [BindProperty]
-    public bool WatchTopicReply { get; set; } = true;
-
-    /// <summary>
-    /// Gets or sets a value indicating whether [become friends].
-    /// </summary>
-    /// <value><c>true</c> if [become friends]; otherwise, <c>false</c>.</value>
-    [BindProperty]
-    public bool BecomeFriends { get; set; } = true;
-
-    /// <summary>
-    /// Gets or sets a value indicating whether the unlocked achievements are shown.
-    /// </summary>
-    [BindProperty]
-    public bool UnlockedAchievement { get; set; } = true;
+    public HashSet<string> HiddenTypes { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// Gets or sets the number of the unread notifications (all, not only the filtered).
     /// </summary>
     public int UnreadCount { get; set; }
+
+    /// <summary>
+    /// The name of the filter (checkbox) of a type.
+    /// </summary>
+    /// <param name="type">The type.</param>
+    /// <returns>The name.</returns>
+    public static string FilterName(NotificationType type)
+    {
+        return $"Filters[{type.Key}]";
+    }
+
+    /// <summary>
+    /// The id of the filter (checkbox) of a type.
+    /// </summary>
+    /// <param name="type">The type.</param>
+    /// <returns>The id.</returns>
+    public static string FilterId(NotificationType type)
+    {
+        return $"filter_{Regex.Replace(type.Key, "[^A-Za-z0-9]", "_", RegexOptions.None, TimeSpan.FromMilliseconds(100))}";
+    }
 
     /// <summary>
     /// Create the Page links.
@@ -116,16 +121,15 @@ public class NotificationModel : ForumPageRegistered
     /// </summary>
     public void OnGet()
     {
-        this.BindData();
+        this.BindData(this.ReadHiddenTypes());
     }
 
     /// <summary>
     /// Called when [post update].
     /// </summary>
-    /// <returns>IActionResult.</returns>
     public void OnPost()
     {
-        this.BindData();
+        this.BindData(this.ReadHiddenTypes());
     }
 
     /// <summary>
@@ -135,7 +139,7 @@ public class NotificationModel : ForumPageRegistered
     {
         this.Get<IUserNotificationService>().MarkAllRead(this.Get<ICurrentForumUser>());
 
-        this.BindData();
+        this.BindData(this.ReadHiddenTypes());
     }
 
     /// <summary>
@@ -146,25 +150,18 @@ public class NotificationModel : ForumPageRegistered
         // Clear stale posted checkbox values so the reset state below is what gets rendered.
         this.ModelState.Clear();
 
-        this.WasMentioned = true;
-        this.ReceivedThanks = true;
-        this.WasQuoted = true;
-        this.WatchForumReply = true;
-        this.WatchTopicReply = true;
-        this.BecomeFriends = true;
-        this.UnlockedAchievement = true;
-
-        this.BindData();
+        this.BindData([]);
     }
 
     /// <summary>
-    /// The activity stream_ on item command.
+    /// Marks the notifications of a message as read.
     /// </summary>
+    /// <param name="id">The message id.</param>
     public void OnPostMarkRead(int id)
     {
         this.Get<IUserNotificationService>().MarkRead(this.Get<ICurrentForumUser>(), id);
 
-        this.BindData();
+        this.BindData(this.ReadHiddenTypes());
     }
 
     /// <summary>
@@ -175,11 +172,24 @@ public class NotificationModel : ForumPageRegistered
     {
         this.Get<IUserNotificationService>().MarkAchievementRead(this.Get<ICurrentForumUser>(), id);
 
-        this.BindData();
+        this.BindData(this.ReadHiddenTypes());
+    }
+
+    /// <summary>
+    /// Marks a notification as read by its id (the notification types without activity flags, e.g. of extensions).
+    /// </summary>
+    /// <param name="id">The notification id.</param>
+    public async Task OnPostMarkNotificationReadAsync(int id)
+    {
+        await this.Get<IUserNotificationService>().MarkNotificationReadAsync(this.Get<ICurrentForumUser>(), id);
+
+        this.BindData(this.ReadHiddenTypes());
     }
 
     /// <summary>
     /// Loads more Notifications for infinite scrolling, also used to (re-)apply the filter checkboxes via AJAX.
+    /// The filters are the query values <c>Filters[type key]</c> (and the names before the notification types,
+    /// e.g. <c>wasMentioned</c>).
     /// </summary>
     /// <param name="pageIndex">
     /// The zero-based page index to load ("page" is the route value of the razor page).
@@ -187,30 +197,14 @@ public class NotificationModel : ForumPageRegistered
     /// <param name="size">
     /// The page size to load.
     /// </param>
-    /// <param name="wasMentioned">Filter: was mentioned.</param>
-    /// <param name="receivedThanks">Filter: received thanks.</param>
-    /// <param name="wasQuoted">Filter: was quoted.</param>
-    /// <param name="watchForumReply">Filter: watch forum reply.</param>
-    /// <param name="watchTopicReply">Filter: watch topic reply.</param>
-    /// <param name="becomeFriends">Filter: become friends.</param>
-    public IActionResult OnGetLoadMoreNotifications(
-        int pageIndex,
-        int size,
-        bool wasMentioned,
-        bool receivedThanks,
-        bool wasQuoted,
-        bool watchForumReply,
-        bool watchTopicReply,
-        bool becomeFriends,
-        bool unlockedAchievement = true)
+    public IActionResult OnGetLoadMoreNotifications(int pageIndex, int size)
     {
         // the values come from the client (the page offers at most 50 entries)
         // "page" is the route value of the razor page (its path), the query value of the page index is "pageIndex"
         var page = Math.Max(pageIndex, 0);
         size = Math.Clamp(size, 1, 100);
 
-        var stream = this.GetFilteredNotifications(
-            wasMentioned, receivedThanks, wasQuoted, watchForumReply, watchTopicReply, becomeFriends, unlockedAchievement);
+        var stream = this.GetFilteredNotifications(this.ReadHiddenTypes());
 
         var paged = stream.Skip(page * size).Take(size).ToList();
 
@@ -222,55 +216,102 @@ public class NotificationModel : ForumPageRegistered
     }
 
     /// <summary>
-    /// Gets the current user's notification stream, filtered by the given activity flags.
+    /// The notification types of the filters: the types shown in the notification list.
     /// </summary>
-    private List<Tuple<Activity, User, Topic>> GetFilteredNotifications(
-        bool wasMentioned,
-        bool receivedThanks,
-        bool wasQuoted,
-        bool watchForumReply,
-        bool watchTopicReply,
-        bool becomeFriends,
-        bool unlockedAchievement)
+    /// <returns>The types.</returns>
+    private List<NotificationType> GetListTypes()
+    {
+        return
+        [
+            .. this.Get<INotificationTypeRegistry>().All.Where(
+                t => t.Supported.HasFlag(NotificationChannels.InApp)
+                     && (t.Key != NotificationTypeKeys.AchievementUnlocked
+                         || this.PageBoardContext.BoardSettings.EnableAchievements))
+        ];
+    }
+
+    /// <summary>
+    /// Reads the filters of the request (query or form): the types the user does not want to see.
+    /// </summary>
+    /// <returns>The type keys.</returns>
+    private HashSet<string> ReadHiddenTypes()
+    {
+        var hidden = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var type in this.GetListTypes())
+        {
+            var value = this.GetRequestValue(FilterName(type));
+
+            if (StringValues.IsNullOrEmpty(value))
+            {
+                var legacyName = LegacyFilterNames.FirstOrDefault(n => n.Value == type.Key).Key;
+
+                value = legacyName is null ? StringValues.Empty : this.GetRequestValue(legacyName);
+            }
+
+            // a checkbox and its hidden field: the first value
+            if (!StringValues.IsNullOrEmpty(value) && bool.TryParse(value[0], out var shown) && !shown)
+            {
+                hidden.Add(type.Key);
+            }
+        }
+
+        return hidden;
+    }
+
+    /// <summary>
+    /// Gets a value of the query or of the form.
+    /// </summary>
+    /// <param name="name">The name.</param>
+    /// <returns>The values.</returns>
+    private StringValues GetRequestValue(string name)
+    {
+        var request = this.Request;
+
+        if (request is null)
+        {
+            return StringValues.Empty;
+        }
+
+        if (request.HasFormContentType && request.Form.TryGetValue(name, out var formValue))
+        {
+            return formValue;
+        }
+
+        return request.Query.TryGetValue(name, out var queryValue) ? queryValue : StringValues.Empty;
+    }
+
+    /// <summary>
+    /// Gets the current user's notifications without the types the user does not want to see.
+    /// </summary>
+    /// <param name="hiddenTypes">The types the user does not want to see.</param>
+    /// <returns>The notifications.</returns>
+    private List<Tuple<Activity, User, Topic>> GetFilteredNotifications(HashSet<string> hiddenTypes)
     {
         var stream = this.Get<IUserNotificationService>().GetNotifications(this.Get<ICurrentForumUser>());
+        var registry = this.Get<INotificationTypeRegistry>();
+        var enableAchievements = this.PageBoardContext.BoardSettings.EnableAchievements;
 
-        if (!wasMentioned)
-        {
-            stream.RemoveAll(a => a.Item1.ActivityFlags.WasMentioned);
-        }
+        stream.RemoveAll(
+            a =>
+            {
+                var flags = a.Item1.ActivityFlags;
 
-        if (!receivedThanks)
-        {
-            stream.RemoveAll(a => a.Item1.ActivityFlags.ReceivedThanks);
-        }
+                if (flags.GivenThanks || (flags.UnlockedAchievement && !enableAchievements))
+                {
+                    return true;
+                }
 
-        if (!wasQuoted)
-        {
-            stream.RemoveAll(a => a.Item1.ActivityFlags.WasQuoted);
-        }
+                var key = ActivityTypeResolver.GetTypeKey(a.Item1);
 
-        if (!watchForumReply)
-        {
-            stream.RemoveAll(a => a.Item1.ActivityFlags.WatchForumReply);
-        }
+                // the notifications of a type that is not registered (anymore, e.g. of a removed extension)
+                if (a.Item1.Flags == 0 && (key is null || registry.Get(key) is null))
+                {
+                    return true;
+                }
 
-        if (!watchTopicReply)
-        {
-            stream.RemoveAll(a => a.Item1.ActivityFlags.WatchTopicReply);
-        }
-
-        if (!becomeFriends)
-        {
-            stream.RemoveAll(a => a.Item1.ActivityFlags.BecomeFriends);
-        }
-
-        if (!unlockedAchievement || !this.PageBoardContext.BoardSettings.EnableAchievements)
-        {
-            stream.RemoveAll(a => a.Item1.ActivityFlags.UnlockedAchievement);
-        }
-
-        stream.RemoveAll(a => a.Item1.ActivityFlags.GivenThanks);
+                return key is not null && hiddenTypes.Contains(key);
+            });
 
         return stream;
     }
@@ -278,14 +319,18 @@ public class NotificationModel : ForumPageRegistered
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private void BindData()
+    /// <param name="hiddenTypes">The types the user does not want to see.</param>
+    private void BindData(HashSet<string> hiddenTypes)
     {
-        var stream = this.GetFilteredNotifications(
-            this.WasMentioned, this.ReceivedThanks, this.WasQuoted, this.WatchForumReply, this.WatchTopicReply, this.BecomeFriends,
-            this.UnlockedAchievement);
+        this.HiddenTypes = hiddenTypes;
 
-        this.UnreadCount = this.GetFilteredNotifications(true, true, true, true, true, true, true)
-            .Count(a => a.Item1.Notification);
+        this.FilterTypes = [.. this.GetListTypes().GroupBy(t => t.Category ?? string.Empty)];
+
+        var all = this.GetFilteredNotifications([]);
+
+        this.UnreadCount = all.Count(a => a.Item1.Notification);
+
+        var stream = hiddenTypes.Count == 0 ? all : this.GetFilteredNotifications(hiddenTypes);
 
         this.Notifications =
         [

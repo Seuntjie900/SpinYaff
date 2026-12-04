@@ -85,6 +85,11 @@ public class UserLazyData
     public int UnlockedAchievements { get; set; }
 
     /// <summary>
+    /// Gets or sets the unread notifications of the notification types without activity flags (e.g. of extensions).
+    /// </summary>
+    public int CustomNotifications { get; set; }
+
+    /// <summary>
     /// Gets or sets the unread private.
     /// </summary>
     public int UnreadPrivate { get; set; }

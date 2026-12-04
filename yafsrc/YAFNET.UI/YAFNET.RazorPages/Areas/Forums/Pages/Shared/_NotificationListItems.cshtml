@@ -6,6 +6,7 @@
 @using YAF.Types.Interfaces
 @using YAF.Types.Interfaces.Services
 @using YAF.Types.Models
+@using YAF.Types.Notifications
 @model List<Tuple<Activity, User, Topic>>
 
 @{
@@ -20,6 +21,51 @@
     var message = string.Empty;
     var icon = string.Empty;
     var notify = activity.Item1.Notification ? "text-success" : "text-secondary";
+
+    if (activity.Item1.Flags == 0 && activity.Item1.TypeKey is not null)
+    {
+        // a notification type without activity flags (e.g. of an extension): shown by its type
+        var rendered = await BoardContext.Current.Get<INotificationRenderService>().RenderAsync(activity.Item1, NotificationView.List);
+
+        if (rendered is null)
+        {
+            continue;
+        }
+
+        <li class="list-group-item list-group-item-action notification-row" data-notification="@activity.Item1.ID">
+            <div class="d-flex w-100 justify-content-between align-items-start flex-wrap">
+                <div>
+                    <span class="fa-stack">
+                        <i class="@($"fas fa-circle fa-stack-2x {notify}")"></i>
+                        <i class="@($"fas fa-{rendered.Icon} fa-stack-1x fa-inverse")"></i>
+                    </span>
+
+                    @Html.Raw(rendered.Html)
+                </div>
+
+                @if (activity.Item1.Notification)
+                {
+                    <button button-style="Secondary"
+                            button-size="Small"
+                            text-localized-tag="MARK_ASREAD"
+                            asp-page-handler="MarkNotificationRead"
+                            asp-route-id="@activity.Item1.ID"
+                            Icon="glasses">
+                    </button>
+                }
+            </div>
+            <div class="mt-2">
+                <span class="badge text-light-emphasis bg-light-subtle"
+                      title="@Html.LocalizedText("POSTMESSAGE", "POSTED")"
+                      data-bs-toggle="tooltip">
+                    @Html.Icon("calendar-day")
+                    @Html.DisplayDateTime(DateTimeFormat.Both, activity.Item1.Created)
+                </span>
+            </div>
+        </li>
+
+        continue;
+    }
 
     if (activity.Item1.ActivityFlags.UnlockedAchievement)
     {

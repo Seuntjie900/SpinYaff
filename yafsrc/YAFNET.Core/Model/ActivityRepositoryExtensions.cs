@@ -277,19 +277,21 @@ public static class ActivityRepositoryExtensions
             var rows = await repository.DbAccess.ExecuteAsync(
                            db => db.SelectAsync(expression));
 
-            var counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+            return CountByType(rows);
+        }
 
-            foreach (var row in rows)
-            {
-                var key = row.TypeKey ?? ActivityTypeResolver.MapFromFlags(row.Flags);
+        /// <summary>
+        /// Counts the unread notifications of a user by notification type.
+        /// </summary>
+        /// <param name="userId">The user.</param>
+        /// <returns>The number of unread notifications by type key.</returns>
+        public Dictionary<string, int> CountUnreadByType(int userId)
+        {
+            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
 
-                if (key is not null)
-                {
-                    counts[key] = counts.GetValueOrDefault(key) + 1;
-                }
-            }
+            expression.Where(a => a.UserID == userId && a.Notification).Select(a => new { a.TypeKey, a.Flags });
 
-            return counts;
+            return CountByType(repository.DbAccess.Execute(db => db.Connection.Select(expression)));
         }
 
         /// <summary>
@@ -335,5 +337,27 @@ public static class ActivityRepositoryExtensions
 
             return count;
         }
+    }
+
+    /// <summary>
+    /// Counts notifications by type key.
+    /// </summary>
+    /// <param name="rows">The notifications (type key and flags).</param>
+    /// <returns>The number of notifications by type key.</returns>
+    private static Dictionary<string, int> CountByType(List<Activity> rows)
+    {
+        var counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var row in rows)
+        {
+            var key = row.TypeKey ?? ActivityTypeResolver.MapFromFlags(row.Flags);
+
+            if (key is not null)
+            {
+                counts[key] = counts.GetValueOrDefault(key) + 1;
+            }
+        }
+
+        return counts;
     }
 }

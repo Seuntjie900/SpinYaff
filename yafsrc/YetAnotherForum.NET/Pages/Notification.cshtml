@@ -33,36 +33,26 @@
 	                        <div class="d-flex flex-wrap align-items-center gap-2">
 		                        <span class="text-muted">@Html.LocalizedText("FILTER_DROPDOWN"):</span>
                                 <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filters">
-                                    <input asp-for="WasMentioned" class="btn-check" autocomplete="off" />
-                                    <label asp-for="WasMentioned" class="btn btn-sm btn-outline-secondary rounded-pill filter-chip">
-                                        @Html.Icon("at")@Html.LocalizedText("NOTIFICATION", "WAS_MENTIONED")
-                                    </label>
-                                    <input asp-for="ReceivedThanks" class="btn-check" autocomplete="off" />
-                                    <label asp-for="ReceivedThanks" class="btn btn-sm btn-outline-secondary rounded-pill filter-chip">
-                                        @Html.Icon("heart")@Html.LocalizedText("NOTIFICATION", "RECEIVED_THANKS")
-                                    </label>
-                                    <input asp-for="WasQuoted" class="btn-check" autocomplete="off" />
-                                    <label asp-for="WasQuoted" class="btn btn-sm btn-outline-secondary rounded-pill filter-chip">
-                                        @Html.Icon("quote-left")@Html.LocalizedText("NOTIFICATION", "WAS_QUOTED")
-                                    </label>
-                                    <input asp-for="WatchForumReply" class="btn-check" autocomplete="off" />
-                                    <label asp-for="WatchForumReply" class="btn btn-sm btn-outline-secondary rounded-pill filter-chip">
-                                        @Html.Icon("comments")@Html.LocalizedText("NOTIFICATION", "WATCH_FORUM_REPLY")
-                                    </label>
-                                    <input asp-for="WatchTopicReply" class="btn-check" autocomplete="off" />
-                                    <label asp-for="WatchTopicReply" class="btn btn-sm btn-outline-secondary rounded-pill filter-chip">
-                                        @Html.Icon("comment")@Html.LocalizedText("NOTIFICATION", "WATCH_TOPIC_REPLY")
-                                    </label>
-                                    <input asp-for="BecomeFriends" class="btn-check" autocomplete="off" />
-                                    <label asp-for="BecomeFriends" class="btn btn-sm btn-outline-secondary rounded-pill filter-chip">
-                                        @Html.Icon("user-group")@Html.LocalizedText("ACCOUNT", "BECOME_FRIENDS")
-                                    </label>
-                                    @if (Model.PageBoardContext.BoardSettings.EnableAchievements)
+                                    @foreach (var category in Model.FilterTypes)
                                     {
-                                        <input asp-for="UnlockedAchievement" class="btn-check" autocomplete="off" />
-                                        <label asp-for="UnlockedAchievement" class="btn btn-sm btn-outline-secondary rounded-pill filter-chip">
-                                            @Html.Icon("trophy")@Html.LocalizedText("ACHIEVEMENTS", "ACHIEVEMENTS")
-                                        </label>
+                                        if (category != Model.FilterTypes[0])
+                                        {
+                                            <div class="vr"></div>
+                                        }
+
+                                        foreach (var type in category)
+                                        {
+                                            var filterId = NotificationModel.FilterId(type);
+                                            var filterName = NotificationModel.FilterName(type);
+
+                                            <input type="checkbox" class="btn-check" autocomplete="off"
+                                                   id="@filterId" name="@filterName" value="true"
+                                                   checked="@(!Model.HiddenTypes.Contains(type.Key))" />
+                                            <label for="@filterId" class="btn btn-sm btn-outline-secondary rounded-pill filter-chip">
+                                                @Html.Icon(type.Icon.IsSet() ? type.Icon : "bell")@Html.LocalizedText(type.TextPage, type.TitleTag)
+                                            </label>
+                                            <input type="hidden" name="@filterName" value="false" />
+                                        }
                                     }
                                 </div>
                                 <button type="submit"

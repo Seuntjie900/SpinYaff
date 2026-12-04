@@ -894,6 +894,14 @@ public static class UserRepositoryExtensions
                 var countAchievementsSql = countAchievementsExpression.Select(Sql.Count("1"))
                     .ToMergedParamsSelectStatement();
 
+                // -- count the notifications of the types without activity flags (only the alerts are stored unread)
+                var countCustomExpression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+
+                countCustomExpression.Where(a => a.UserID == userId && a.Flags == 0 && a.TypeKey != null && a.Notification);
+
+                var countCustomSql = countCustomExpression.Select(Sql.Count("1"))
+                    .ToMergedParamsSelectStatement();
+
                 // -- count Watch Topics
                 var countWatchTopicsExpression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
 
@@ -982,6 +990,7 @@ public static class UserRepositoryExtensions
                     Mention = Sql.Custom($"({countMentionSql})"),
                     Quoted = Sql.Custom($"({countQuotedSql})"),
                     UnlockedAchievements = Sql.Custom($"({countAchievementsSql})"),
+                    CustomNotifications = Sql.Custom($"({countCustomSql})"),
                     UnreadPrivate = Sql.Custom($"({countUnreadSql})"),
                     LastUnreadPrivate = Sql.Custom($"({lastUnreadSql})"),
                     PendingBuddies = Sql.Custom($"({countBuddiesSql})"),

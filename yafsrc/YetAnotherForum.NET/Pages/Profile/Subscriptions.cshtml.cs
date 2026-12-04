@@ -39,6 +39,8 @@ using Types.Extensions;
 using Types.Models;
 
 using YAF.Core.Context;
+using YAF.Core.Notifications;
+using YAF.Types.Notifications;
 
 /// <summary>
 /// User Page To Manage Email Subscriptions
@@ -100,6 +102,52 @@ public class SubscriptionsModel : ProfilePage
     /// Gets or sets the number of the watched topics.
     /// </summary>
     public int TopicCount { get; set; }
+
+    /// <summary>
+    /// Gets or sets the notification settings of the user (the types the user can choose a channel of), by category.
+    /// </summary>
+    public List<IGrouping<string, NotificationPreference>> Preferences { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the channels of the notification settings (the columns).
+    /// </summary>
+    public List<NotificationChannels> PreferenceChannels { get; set; } = [];
+
+    /// <summary>
+    /// The name of the checkboxes of the channels of a notification type.
+    /// </summary>
+    /// <param name="type">The type.</param>
+    /// <returns>The name.</returns>
+    public static string ChannelsName(NotificationType type)
+    {
+        return $"Channels[{type.Key}]";
+    }
+
+    /// <summary>
+    /// Gets the name of a channel.
+    /// </summary>
+    /// <param name="channel">The channel.</param>
+    /// <returns>The name.</returns>
+    public string GetChannelName(NotificationChannels channel)
+    {
+        var name = Enum.IsDefined(channel) ? channel.ToString().ToUpperInvariant() : ((int)channel).ToString();
+
+        return this.Get<ILocalization>().GetTextExists("NOTIFICATION", $"CHANNEL_{name}")
+                   ? this.GetText("NOTIFICATION", $"CHANNEL_{name}")
+                   : name;
+    }
+
+    /// <summary>
+    /// Gets the name of a category of notification types.
+    /// </summary>
+    /// <param name="category">The category.</param>
+    /// <returns>The name.</returns>
+    public string GetCategoryName(string category)
+    {
+        var tag = $"CATEGORY_{category.ToUpperInvariant()}";
+
+        return this.Get<ILocalization>().GetTextExists("NOTIFICATION", tag) ? this.GetText("NOTIFICATION", tag) : category;
+    }
 
     /// <summary>
     /// Create the Page links.
@@ -188,6 +236,72 @@ public class SubscriptionsModel : ProfilePage
         {
             return;
         }
+
+        this.PageBoardContext.Notify(this.GetText("SAVED_NOTIFICATION_SETTING"), MessageTypes.success);
+    }
+
+    /// <summary>
+    /// Saves the notification settings: the channels of each notification type.
+    /// </summary>
+    /// <param name="forums">
+    /// The forums.
+    /// </param>
+    /// <param name="topics">
+    /// The topics.
+    /// </param>
+    public async Task OnPostSaveNotificationsAsync(int forums = 0, int topics = 0)
+    {
+        await this.BindDataAsync();
+
+        await this.BindDataForumsAsync(forums);
+        await this.BindDataTopicsAsync(topics);
+
+        this.UpdateSubscribeUi(this.GetSelectedNotificationType());
+
+        var actor = this.Get<ICurrentForumUser>();
+        var preferences = (await this.Get<ISubscriptionService>().GetPreferencesAsync(actor))
+            .ToDictionary(p => p.Type.Key, StringComparer.OrdinalIgnoreCase);
+
+        // the types of the page (the values are sent by the client: only the types the user can change)
+        foreach (var key in this.Request.Form["NotificationTypeKeys"].Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (key is null || !preferences.TryGetValue(key, out var preference) || preference.Available == NotificationChannels.None)
+            {
+                continue;
+            }
+
+            var posted = NotificationChannels.None;
+
+            foreach (var value in this.Request.Form[ChannelsName(preference.Type)])
+            {
+                if (int.TryParse(value, out var channel))
+                {
+                    posted |= (NotificationChannels)channel;
+                }
+            }
+
+            // the channels the user can't change keep their value: the mandatory channels are on, the channels the
+            // board does not offer (now) keep the stored or default value
+            var type = preference.Type;
+            var kept = (preference.Effective & type.Mandatory)
+                       | ((preference.Stored ?? type.DefaultEnabled) & type.Supported & ~preference.Available & ~type.Mandatory);
+
+            var channels = (posted & preference.Available) | kept;
+            var current = (preference.Effective & preference.Available) | kept;
+
+            // unchanged settings are not stored: they keep following the defaults (e.g. the settings for the forum notifications)
+            if (channels != current)
+            {
+                var result = await this.Get<ISubscriptionService>().SetPreferenceAsync(actor, key, channels);
+
+                if (this.NotifyIfFailed(result))
+                {
+                    return;
+                }
+            }
+        }
+
+        await this.BindPreferencesAsync();
 
         this.PageBoardContext.Notify(this.GetText("SAVED_NOTIFICATION_SETTING"), MessageTypes.success);
     }
@@ -295,6 +409,36 @@ public class SubscriptionsModel : ProfilePage
         {
             this.DeviceSubscriptions = await this.Get<ISubscriptionService>().GetDeviceSubscriptionsAsync(this.Get<ICurrentForumUser>());
         }
+
+        await this.BindPreferencesAsync();
+    }
+
+    /// <summary>
+    /// Binds the notification settings: the types the user can choose a channel of, the types of the moderators only
+    /// for moderators.
+    /// </summary>
+    private async Task BindPreferencesAsync()
+    {
+        var preferences = await this.Get<ISubscriptionService>().GetPreferencesAsync(this.Get<ICurrentForumUser>());
+
+        var moderator = this.PageBoardContext.IsAdmin || this.PageBoardContext.IsModeratorInAnyForum;
+
+        var shown = preferences.Where(
+            p => p.Available != NotificationChannels.None
+                 && (moderator || p.Type.Category != CoreNotificationTypes.ModerationCategory)
+                 && (p.Type.Key != NotificationTypeKeys.AchievementUnlocked
+                     || this.PageBoardContext.BoardSettings.EnableAchievements)).ToList();
+
+        // the channels of the forum and of the extensions
+        var columns = shown.Aggregate(NotificationChannels.None, (all, p) => all | p.Available | p.Type.Mandatory);
+
+        this.PreferenceChannels =
+        [
+            .. this.Get<IEnumerable<INotificationChannel>>().Select(c => c.Channel).Where(c => columns.HasFlag(c))
+                .Distinct().OrderBy(c => (int)c)
+        ];
+
+        this.Preferences = [.. shown.GroupBy(p => p.Type.Category ?? string.Empty)];
     }
 
     /// <summary>

@@ -75,6 +75,9 @@
 					}
 					
 					<div class="card mb-3" id="NotificationSettings">
+						<div class="card-header">
+							@Html.Icon("sliders")@Html.LocalizedText("SUBSCRIPTIONS", "FORUM_NOTIFICATION_DEFAULTS")
+						</div>
 						<div class="card-body">
 							<label class="form-label" localized-tag="NOTIFICATIONSELECTION" asp-for="Input.NotificationType"></label>
 							<select asp-for="Input.NotificationType"
@@ -105,6 +108,76 @@
 							        text-localized-tag="SAVE"></button>
 						</div>
 					</div>
+
+					@if (Model.Preferences.Count > 0)
+					{
+						<div class="card mb-3" id="NotificationPreferences">
+							<div class="card-header">
+								@Html.Icon("bell")@Html.LocalizedText("SUBSCRIPTIONS", "NOTIFICATION_TYPES")
+							</div>
+							<div class="card-body">
+								<p class="card-text text-body-secondary small">@Html.LocalizedText("SUBSCRIPTIONS", "NOTIFICATION_TYPES_HELP")</p>
+								<div class="table-responsive">
+									<table class="table table-sm align-middle mb-0">
+										<thead>
+										<tr>
+											<th scope="col"></th>
+											@foreach (var channel in Model.PreferenceChannels)
+											{
+												<th scope="col" class="text-center">@Model.GetChannelName(channel)</th>
+											}
+										</tr>
+										</thead>
+										<tbody>
+										@foreach (var category in Model.Preferences)
+										{
+											<tr class="table-light">
+												<th scope="rowgroup" colspan="@(Model.PreferenceChannels.Count + 1)">@Model.GetCategoryName(category.Key)</th>
+											</tr>
+
+											foreach (var preference in category)
+											{
+												var type = preference.Type;
+												var name = YAF.Pages.Profile.SubscriptionsModel.ChannelsName(type);
+
+												<tr>
+													<td>
+														<input type="hidden" name="NotificationTypeKeys" value="@type.Key" />
+														@Html.Icon(type.Icon.IsSet() ? type.Icon : "bell")@Html.LocalizedText(type.TextPage, type.TitleTag)
+													</td>
+													@foreach (var channel in Model.PreferenceChannels)
+													{
+														var mandatory = type.Mandatory.HasFlag(channel);
+
+														<td class="text-center">
+															@if (mandatory || preference.Available.HasFlag(channel))
+															{
+																<input type="checkbox"
+																       class="form-check-input"
+																       name="@name"
+																       value="@((int)channel)"
+																       aria-label="@Model.GetChannelName(channel)"
+																       checked="@(mandatory || preference.Effective.HasFlag(channel))"
+																       disabled="@mandatory" />
+															}
+														</td>
+													}
+												</tr>
+											}
+										}
+										</tbody>
+									</table>
+								</div>
+							</div>
+							<div class="card-footer d-flex justify-content-end">
+								<button type="submit" asp-page-handler="SaveNotifications"
+								        button-style="Primary"
+								        icon="save"
+								        text-localized-page="COMMON"
+								        text-localized-tag="SAVE"></button>
+							</div>
+						</div>
+					}
 				</div>
 			</div>
 

@@ -48,6 +48,7 @@ public static class NotificationPipeline
         builder.RegisterInstance(registry).As<INotificationTypeRegistry>();
         builder.RegisterType<NotificationPreferenceService>().As<INotificationPreferenceService>();
         builder.RegisterType<NotificationService>().As<INotificationService>();
+        builder.RegisterType<NotificationRenderService>().As<INotificationRenderService>();
         builder.RegisterType<InAppChannel>().As<INotificationChannel>();
         builder.RegisterType<EmailChannel>().As<INotificationChannel>();
         builder.RegisterType<PushChannel>().As<INotificationChannel>();

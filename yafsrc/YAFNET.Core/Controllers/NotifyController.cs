@@ -36,6 +36,7 @@ using YAF.Core.BasePages;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 using YAF.Types.Attributes;
+using YAF.Types.Notifications;
 
 /// <summary>
 /// The Notifications controller.
@@ -76,6 +77,14 @@ public class NotifyController : ForumBaseController
                                    .ToDictionary(a => a.ID)
                                : [];
 
+        // the notifications of the types without activity flags (e.g. of extensions), shown by their type
+        var rendered = new Dictionary<int, RenderedNotification>();
+
+        foreach (var activity in notifications.Select(n => n.Item1).Where(a => a.Flags == 0 && a.TypeKey is not null))
+        {
+            rendered[activity.ID] = await this.Get<INotificationRenderService>().RenderAsync(activity, NotificationView.Dropdown);
+        }
+
         var attachmentItems = new List<AttachmentItem>();
 
         // the topic name is shown: only topics the user can (still) read
@@ -113,6 +122,17 @@ public class NotifyController : ForumBaseController
                                 {
                                     FileName = this.RenderAchievementNotification(achievement, created)
                                 });
+                        }
+
+                        return;
+                    }
+
+                    if (rendered.TryGetValue(activity.ID, out var custom))
+                    {
+                        // null when the type is not registered (anymore)
+                        if (custom is not null)
+                        {
+                            attachmentItems.Add(new AttachmentItem { FileName = this.RenderCustomNotification(custom, created) });
                         }
 
                         return;
@@ -219,6 +239,30 @@ public class NotifyController : ForumBaseController
                         PageSize = pageSize,
                         AttachmentList = attachmentItems
                     });
+    }
+
+    /// <summary>
+    /// Renders a notification of a type without activity flags (e.g. of an extension).
+    /// </summary>
+    /// <param name="notification">The notification as its type shows it.</param>
+    /// <param name="created">The time of the notification.</param>
+    /// <returns>The dropdown item.</returns>
+    private string RenderCustomNotification(RenderedNotification notification, string created)
+    {
+        // without a link of its own: the notification page
+        var link = notification.Url ?? this.Get<ILinkBuilder>().GetLink(ForumPages.Notification);
+
+        return $"""
+                <a href="{this.HtmlEncode(link)}" class="dropdown-item text-wrap">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0 me-2"><span class="fa-stack"><i class="fas fa-circle fa-stack-2x text-success"></i><i class="fas fa-{this.HtmlEncode(notification.Icon)} fa-stack-1x fa-inverse"></i></span></div>
+                        <div class="flex-grow-1">
+                            <p class="mb-1 small">{notification.Html}</p>
+                            <p class="mb-0 small text-body-secondary"><i class="fas fa-clock me-1"></i>{created}</p>
+                        </div>
+                    </div>
+                </a>
+                """;
     }
 
     /// <summary>

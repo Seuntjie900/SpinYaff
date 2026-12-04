@@ -63,6 +63,14 @@ public interface IUserNotificationService
     void MarkAchievementRead(IForumActor actor, int achievementId);
 
     /// <summary>
+    /// Marks a notification of the actor as read by its id (any notification type).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="notificationId">The id of the notification.</param>
+    /// <returns>The number of notifications marked as read (0 when it is not an unread notification of the actor).</returns>
+    Task<int> MarkNotificationReadAsync(IForumActor actor, int notificationId);
+
+    /// <summary>
     /// Gets a page of the notifications of the actor that another user caused, and of the unlocked achievements,
     /// with the topic of each notification of another user (the notification list of the header).
     /// </summary>

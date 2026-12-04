@@ -33,6 +33,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 using YAF.Configuration.Pattern;
 using YAF.Core.BasePages;
+using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
@@ -44,6 +45,11 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// The context lifetime container.
     /// </summary>
     private readonly ILifetimeScope contextLifetimeContainer;
+
+    /// <summary>
+    /// The unread notifications by category.
+    /// </summary>
+    private Dictionary<string, int> unreadByCategory;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="BoardContext"/> class. BoardContext Constructor
@@ -218,6 +224,13 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     }
 
     /// <summary>
+    /// Gets the unread notifications that count for the badge (the types with <c>CountsAsAlert</c>) by the category
+    /// of their type (queried once per request).
+    /// </summary>
+    public IReadOnlyDictionary<string, int> UnreadByCategory =>
+        this.unreadByCategory ??= this.IsGuest ? new Dictionary<string, int>() : this.CountUnreadByCategory();
+
+    /// <summary>
     /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
     /// </summary>
     public void Dispose()
@@ -263,5 +276,27 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
         this.PageData = pageLoadEvent.PageData;
 
         this.AfterInit?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// Counts the unread alerts of the user by the category of their type.
+    /// </summary>
+    /// <returns>The number of unread notifications by category.</returns>
+    private Dictionary<string, int> CountUnreadByCategory()
+    {
+        var registry = this.Get<YAF.Types.Notifications.INotificationTypeRegistry>();
+        var counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var (key, count) in this.GetRepository<Activity>().CountUnreadByType(this.PageUserID))
+        {
+            var type = registry.Get(key);
+
+            if (type is { CountsAsAlert: true } && type.Category.IsSet())
+            {
+                counts[type.Category] = counts.GetValueOrDefault(type.Category) + count;
+            }
+        }
+
+        return counts;
     }
 }

@@ -89,6 +89,14 @@ public class UserNotificationService : IUserNotificationService, IHaveServiceLoc
     }
 
     /// <inheritdoc />
+    public Task<int> MarkNotificationReadAsync(IForumActor actor, int notificationId)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        return this.GetRepository<Activity>().MarkReadAsync(actor.UserId, notificationId);
+    }
+
+    /// <inheritdoc />
     public async Task<(List<Tuple<Activity, Topic>> Notifications, int Total)> GetNotificationPageAsync(
         IForumActor actor,
         int pageNumber,
@@ -98,9 +106,9 @@ public class UserNotificationService : IUserNotificationService, IHaveServiceLoc
 
         var userId = actor.UserId;
 
-        // the notifications of another user and of the unlocked achievements
+        // the notifications of another user, of the unlocked achievements and of the types without activity flags
         var activities = await this.GetRepository<Activity>().GetPagedAsync(
-                             a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536)
+                             a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536 || (a.Flags == 0 && a.TypeKey != null))
                                                      && a.Notification,
                              pageNumber,
                              pageSize);
@@ -116,7 +124,7 @@ public class UserNotificationService : IUserNotificationService, IHaveServiceLoc
         // the total only when the page has items
         var total = activities.Count > 0
                         ? (await this.GetRepository<Activity>().CountAsync(
-                               a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536)
+                               a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536 || (a.Flags == 0 && a.TypeKey != null))
                                                        && a.Notification)).ToType<int>()
                         : 0;
 

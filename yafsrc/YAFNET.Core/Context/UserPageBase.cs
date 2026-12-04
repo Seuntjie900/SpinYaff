@@ -299,6 +299,18 @@ public abstract class UserPageBase
     public int UnlockedAchievements => this.PageData.Item3.UnlockedAchievements;
 
     /// <summary>
+    /// The unread notifications of the notification types without activity flags (e.g. of extensions).
+    /// </summary>
+    public int CustomNotifications => this.PageData.Item3.CustomNotifications;
+
+    /// <summary>
+    /// All unread notifications that count for the badge (the types with <c>CountsAsAlert</c>).
+    /// </summary>
+    public int UnreadNotifications =>
+        this.Mention + this.Quoted + this.ReceivedThanks + this.WatchTopic + this.UnlockedAchievements
+        + this.CustomNotifications;
+
+    /// <summary>
     ///   Gets the number of private messages that are unread
     /// </summary>
     public int UnreadPrivate => this.PageData.Item3.UnreadPrivate;
