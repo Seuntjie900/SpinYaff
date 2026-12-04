@@ -36,7 +36,13 @@ using YAF.Types.Notifications;
 public static class NotificationPipeline
 {
     /// <summary>
-    /// Registers the pipeline.
+    /// The key of the builder property that marks the pipeline as registered.
+    /// </summary>
+    private const string RegisteredKey = "YAF.Tests.NotificationPipeline";
+
+    /// <summary>
+    /// Registers the pipeline. The board of the tests registers it for every test with a database; a test that
+    /// registers it again only replaces the registry (the channels and resolvers are not registered twice).
     /// </summary>
     /// <param name="builder">The container builder.</param>
     /// <param name="registry">The registry; null for one with the types of the forum.</param>
@@ -46,6 +52,12 @@ public static class NotificationPipeline
         registry ??= new NotificationTypeRegistry([new CoreNotificationTypes()]);
 
         builder.RegisterInstance(registry).As<INotificationTypeRegistry>();
+
+        if (!builder.Properties.TryAdd(RegisteredKey, true))
+        {
+            return registry;
+        }
+
         builder.RegisterType<NotificationPreferenceService>().As<INotificationPreferenceService>();
         builder.RegisterType<NotificationService>().As<INotificationService>();
         builder.RegisterType<NotificationRenderService>().As<INotificationRenderService>();
@@ -57,6 +69,9 @@ public static class NotificationPipeline
         builder.RegisterType<ForumModeratorsRecipientResolver>().As<IRecipientResolver>();
         builder.RegisterType<TopicWatchersRecipientResolver>().As<IRecipientResolver>();
         builder.RegisterType<ForumWatchersRecipientResolver>().As<IRecipientResolver>();
+
+        // the board without push notifications (a test registers its own configuration after this one)
+        builder.RegisterInstance(new YAF.Types.Objects.VapidConfiguration());
 
         return registry;
     }

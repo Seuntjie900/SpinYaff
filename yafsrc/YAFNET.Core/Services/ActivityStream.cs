@@ -27,6 +27,7 @@ namespace YAF.Core.Services;
 using System;
 
 using YAF.Types.Models;
+using YAF.Types.Notifications;
 
 /// <summary>
 /// The YAF Activity Stream.
@@ -226,28 +227,15 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// </param>
     public void AddMentionToStream(int userId, int topicId, int messageId, int fromUserId)
     {
-        var flags = new ActivityFlags { WasMentioned = true };
-
-        var activity = new Activity
-                           {
-                               Flags = flags.BitValue,
-                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
-                               FromUserID = fromUserId,
-                               TopicID = topicId,
-                               MessageID = messageId,
-                               UserID = userId,
-                               Notification = true,
-                               Created = DateTime.UtcNow
-                           };
-
-        this.GetRepository<Activity>().Insert(activity);
-
-        var user = this.GetRepository<User>().GetById(userId);
-
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
-
-        this.Get<IDataCache>().Remove(
-            string.Format(Constants.Cache.ActiveUserLazyData, userId));
+        this.Notify(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.Mention,
+                    Recipients = RecipientSpec.User(userId),
+                    FromUserId = fromUserId,
+                    TopicId = topicId,
+                    MessageId = messageId
+                });
     }
 
     /// <summary>
@@ -267,28 +255,15 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// </param>
     public void AddQuotingToStream(int userId, int topicId, int messageId, int fromUserId)
     {
-        var flags = new ActivityFlags { WasQuoted = true };
-
-        var activity = new Activity
-                           {
-                               Flags = flags.BitValue,
-                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
-                               FromUserID = fromUserId,
-                               TopicID = topicId,
-                               MessageID = messageId,
-                               UserID = userId,
-                               Notification = true,
-                               Created = DateTime.UtcNow
-                           };
-
-        this.GetRepository<Activity>().Insert(activity);
-
-        var user = this.GetRepository<User>().GetById(userId);
-
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
-
-        this.Get<IDataCache>().Remove(
-            string.Format(Constants.Cache.ActiveUserLazyData, userId));
+        this.Notify(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.Quote,
+                    Recipients = RecipientSpec.User(userId),
+                    FromUserId = fromUserId,
+                    TopicId = topicId,
+                    MessageId = messageId
+                });
     }
 
     /// <summary>
@@ -308,28 +283,15 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// </param>
     public void AddThanksReceivedToStream(int userId, int topicId, int messageId, int fromUserId)
     {
-        var flags = new ActivityFlags { ReceivedThanks = true };
-
-        var activity = new Activity
-                           {
-                               Flags = flags.BitValue,
-                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
-                               FromUserID = fromUserId,
-                               TopicID = topicId,
-                               MessageID = messageId,
-                               UserID = userId,
-                               Notification = true,
-                               Created = DateTime.UtcNow
-                           };
-
-        this.GetRepository<Activity>().Insert(activity);
-
-        var user = this.GetRepository<User>().GetById(userId);
-
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
-
-        this.Get<IDataCache>().Remove(
-            string.Format(Constants.Cache.ActiveUserLazyData, userId));
+        this.Notify(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.ThanksReceived,
+                    Recipients = RecipientSpec.User(userId),
+                    FromUserId = fromUserId,
+                    TopicId = topicId,
+                    MessageId = messageId
+                });
     }
 
     /// <summary>
@@ -373,19 +335,14 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// <param name="fromUserId">From user identifier.</param>
     public void AddBecomeFriendsToStream(int userId, int fromUserId)
     {
-        var flags = new ActivityFlags { BecomeFriends = true };
-
-        var activity = new Activity
-                           {
-                               Flags = flags.BitValue,
-                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
-                               FromUserID = fromUserId,
-                               UserID = userId,
-                               Notification = false,
-                               Created = DateTime.UtcNow
-                           };
-
-        this.GetRepository<Activity>().Insert(activity);
+        // not an alert: stored as read, like before
+        this.Notify(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.BecameFriends,
+                    Recipients = RecipientSpec.User(userId),
+                    FromUserId = fromUserId
+                });
     }
 
     /// <summary>
@@ -395,22 +352,24 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
     /// <param name="achievementId">The achievement id.</param>
     public void AddAchievementToStream(User user, int achievementId)
     {
-        var flags = new ActivityFlags { UnlockedAchievement = true };
+        ArgumentNullException.ThrowIfNull(user);
 
-        var activity = new Activity
-                           {
-                               Flags = flags.BitValue,
-                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
-                               AchievementID = achievementId,
-                               UserID = user.ID,
-                               Notification = true,
-                               Created = DateTime.UtcNow
-                           };
+        this.Notify(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.AchievementUnlocked,
+                    Recipients = RecipientSpec.User(user.ID),
+                    AchievementId = achievementId
+                });
+    }
 
-        this.GetRepository<Activity>().Insert(activity);
-
-        this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
-
-        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
+    /// <summary>
+    /// Sends a notification of the forum through the notification service (the methods of the stream are
+    /// synchronous).
+    /// </summary>
+    /// <param name="request">The request.</param>
+    private void Notify(NotificationRequest request)
+    {
+        this.Get<INotificationService>().SendAsync(request).GetAwaiter().GetResult();
     }
 }

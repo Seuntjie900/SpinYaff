@@ -157,6 +157,9 @@ public sealed class TestBoardContext : IDisposable
             builder.RegisterType<Core.Services.Social.UserNotificationService>().As<IUserNotificationService>()
                 .InstancePerLifetimeScope();
 
+            // the notification pipeline (40-x): the notifications of the forum are sent through it
+            NotificationPipeline.Register(builder);
+
             // the admin services (the admin pages and the modal controllers): each class as its interface
             builder.RegisterAssemblyTypes(typeof(Core.Services.Admin.BanAdminService).Assembly)
                 .Where(t => t.Namespace == "YAF.Core.Services.Admin" && t.IsClass && !t.IsAbstract)
