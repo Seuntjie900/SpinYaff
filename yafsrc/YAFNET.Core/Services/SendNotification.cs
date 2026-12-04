@@ -35,6 +35,7 @@ using MimeKit;
 
 using YAF.Core.Model;
 using YAF.Types.Models;
+using YAF.Types.Notifications;
 using YAF.Types.Objects;
 
 /// <summary>
@@ -224,9 +225,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     /// The to watching users.
     public async Task ToWatchingUsersAsync(Message message, bool newTopic = false)
     {
-        var mailMessages = new List<MimeMessage>();
         var boardName = this.BoardSettings.Name;
-        var forumEmail = this.BoardSettings.ForumEmail;
 
         // cleaned body as text, without hidden content (hide, hide-reply, hide-thanks, ...): it is only shown in the forum
         var bodyText = this.Get<IBadWordReplace>()
@@ -237,101 +236,64 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
                             this.Get<IFormatMessage>().RemoveHiddenBBCodeContent(message.MessageText)))))
             .RemoveMultipleWhitespace();
 
-        var watchUsers = await this.GetRepository<User>().WatchMailListAsync(message.TopicID, message.UserID);
-
-        // the mail contains the post, only watchers who (still) can read the forum get it
-        var forumId = message.Topic.ForumID;
-
-        var readers = await this.Get<IForumAccessService>().GetUserIdsWithRightAsync(forumId, ForumRight.Read);
-
-        watchUsers.RemoveAll(u => !readers.Contains(u.ID));
-
         var topicLink = this.Get<ILinkBuilder>().GetAbsoluteLink(
             ForumPages.Post,
             new { m = message.ID, name = message.Topic.TopicName });
 
-        var watchEmail = new TemplateEmail("TOPICPOST")
-                             {
-                                 TemplateParams =
-                                     {
-                                         ["{topic}"] =
-                                             HttpUtility.HtmlDecode(
-                                                 this.Get<IBadWordReplace>().Replace(message.Topic.TopicName)),
-                                         ["{postedby}"] = this.Get<IUserDisplayName>().GetNameById(message.UserID),
-                                         ["{body}"] = bodyText,
-                                         ["{bodytruncated}"] = bodyText.Truncate(160),
-                                         ["{link}"] = topicLink,
-                                         ["{subscriptionlink}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
-                                             ForumPages.Profile_Subscriptions)
-                                     }
-                             };
+        // one notification: the notification list (users with the activity stream), the mail and the push
+        // notifications; the watchers of the topic and of its forum who (still) can read the forum, without the poster
+        var request = new NotificationRequest
+                          {
+                              TypeKey = newTopic
+                                            ? NotificationTypeKeys.WatchForumReply
+                                            : NotificationTypeKeys.WatchTopicReply,
+                              Recipients = RecipientSpec.Union(
+                                  RecipientSpec.TopicWatchers(message.TopicID),
+                                  RecipientSpec.ForumWatchers(message.Topic.ForumID)),
+                              ExcludeUserId = message.UserID,
+                              FromUserId = message.UserID,
+                              TopicId = message.TopicID,
+                              MessageId = message.ID,
+                              Url = topicLink,
+                              TemplateParams =
+                                  {
+                                      ["{topic}"] =
+                                          HttpUtility.HtmlDecode(
+                                              this.Get<IBadWordReplace>().Replace(message.Topic.TopicName)),
+                                      ["{postedby}"] = this.Get<IUserDisplayName>().GetNameById(message.UserID),
+                                      ["{body}"] = bodyText,
+                                      ["{bodytruncated}"] = bodyText.Truncate(160),
+                                      ["{link}"] = topicLink,
+                                      ["{subscriptionlink}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
+                                          ForumPages.Profile_Subscriptions)
+                                  },
+                              PushContent = recipient =>
+                                  {
+                                      var subject = string.Format(
+                                          this.Get<ILocalization>().GetText(
+                                              "COMMON",
+                                              "TOPIC_NOTIFICATION_SUBJECT",
+                                              recipient.LanguageFile),
+                                          boardName);
 
-        // sequential: the template email is shared and its language is set per user
-        foreach (var user in watchUsers)
-        {
-            // Add to stream
-            if (user.Activity)
-            {
-                if (newTopic)
-                {
-                    this.Get<IActivityStream>().AddWatchTopicToStream(
-                        user,
-                        message.TopicID,
-                        message.ID,
-                        message.Topic.TopicName,
-                        message.MessageText,
-                        message.UserID);
-                }
-                else
-                {
-                    this.Get<IActivityStream>().AddWatchReplyToStream(
-                        user,
-                        message.TopicID,
-                        message.ID,
-                        message.Topic.TopicName,
-                        message.MessageText,
-                        message.UserID);
-                }
-            }
+                                      var notification = this.Get<ISendPushNotification>().GetTopicNotification(
+                                          message,
+                                          newTopic,
+                                          subject,
+                                          topicLink,
+                                          recipient.LanguageFile);
 
-            var languageFile = user.LanguageFile.IsSet() && this.Get<BoardSettings>().AllowUserLanguage
-                ? user.LanguageFile
-                : this.Get<BoardSettings>().Language;
+                                      // the unread notifications of the watched topics (with this one)
+                                      notification.UnreadCount = this.GetRepository<Activity>()
+                                          .GetUnreadWatchTopics(recipient.User.ID);
 
+                                      return notification;
+                                  }
+                          };
 
-            var subject = string.Format(
-                this.Get<ILocalization>().GetText("COMMON", "TOPIC_NOTIFICATION_SUBJECT", languageFile),
-                boardName);
-
-            // Send push Notifications
-            if (this.Get<VapidConfiguration>().IsPwaEnabled())
-            {
-                await this.Get<ISendPushNotification>()
-                    .SendTopicPushNotificationAsync(user, message, newTopic, subject, topicLink, languageFile);
-            }
-
-            watchEmail.TemplateLanguageFile = languageFile;
-
-            var fromAddress = MailboxAddress.Parse(forumEmail);
-            fromAddress.Name = boardName;
-
-            // a stored address that is no mail address (e.g. of an imported user) gets no mail, the other watchers get theirs
-            if (!MailboxAddress.TryParse(user.Email, out var toAddress))
-            {
-                continue;
-            }
-
-            toAddress.Name = this.BoardSettings.EnableDisplayName ? user.DisplayName : user.Name;
-
-            mailMessages.Add(await watchEmail.CreateEmailAsync(fromAddress, toAddress, subject));
-        }
-
-        if (mailMessages.HasItems())
-        {
-            // Now send all mails
-            await this.SendNotificationMailAsync(() => this.Get<IMailService>().SendAllAsync(mailMessages), "Watch");
-        }
+        await this.Get<INotificationService>().SendAsync(request);
     }
+
 
     /// <summary>
     /// Send email to the Newly Created PageUser with

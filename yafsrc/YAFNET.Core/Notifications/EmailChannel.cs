@@ -103,7 +103,9 @@ public class EmailChannel(IServiceLocator serviceLocator) : INotificationChannel
                 "{user}",
                 delivery.Request.EmailUserName ? delivery.Recipient.Name : delivery.Recipient.DisplayName);
 
-            var fromAddress = new MailboxAddress(boardSettings.Name, boardSettings.ForumEmail);
+            // as the mails of the forum before: the forum address with the name of the board
+            var fromAddress = MailboxAddress.Parse(boardSettings.ForumEmail);
+            fromAddress.Name = boardSettings.Name;
 
             messages.Add(await email.CreateEmailAsync(fromAddress, toAddress, GetSubject(this.ServiceLocator, delivery)));
         }

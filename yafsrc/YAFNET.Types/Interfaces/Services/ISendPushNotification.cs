@@ -51,4 +51,20 @@ public interface ISendPushNotification
     /// <param name="notification">The notification.</param>
     /// <returns>The number of devices.</returns>
     Task<int> SendAsync(User user, YAF.Types.Objects.PushNotification notification);
+
+    /// <summary>
+    /// Gets the push notification of a new topic or post, in the language of the user (not of the poster).
+    /// </summary>
+    /// <param name="message">The message (with its topic).</param>
+    /// <param name="newTopic">If it is a new topic.</param>
+    /// <param name="subject">The subject.</param>
+    /// <param name="topicLink">The topic link.</param>
+    /// <param name="languageFile">The language file of the user.</param>
+    /// <returns>The notification.</returns>
+    YAF.Types.Objects.PushNotification GetTopicNotification(
+        Message message,
+        bool newTopic,
+        string subject,
+        string topicLink,
+        string languageFile);
 }
