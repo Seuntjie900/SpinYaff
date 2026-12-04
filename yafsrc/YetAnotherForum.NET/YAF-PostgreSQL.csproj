@@ -27,6 +27,7 @@
   <ItemGroup>
     <ProjectReference Include="..\YAFNET.Core\YAFNET.Core.csproj" />
     <ProjectReference Include="..\YAFNET.Data\YAFNET.Data.PostgreSQL\YAFNET.Data.PostgreSQL.csproj" />
+    <ProjectReference Include="..\YAFNET.Data\YAFNET.Data.EF.PostgreSQL\YAFNET.Data.EF.PostgreSQL.csproj" />
     <ProjectReference Include="..\YAFNET.Types\YAFNET.Types.csproj" />
     <ProjectReference Include="..\YAFNET.Web\YAFNET.Web.csproj" />
   </ItemGroup>

@@ -70,6 +70,10 @@ public class PostgreSqlYafDbProvider : IYafDbProvider
                 npgsql.MigrationsHistoryTable(names.Table("__EFMigrationsHistory"), names.Schema);
                 npgsql.MigrationsAssembly(typeof(PostgreSqlYafDbProvider).Assembly.GetName().Name);
 
+                // transient errors are retried; a transaction of a store runs through the execution strategy
+                // (IYafDbContextFactory.ExecuteInTransactionAsync)
+                npgsql.EnableRetryOnFailure();
+
                 if (commandTimeout is > 0)
                 {
                     npgsql.CommandTimeout(commandTimeout.Value);
