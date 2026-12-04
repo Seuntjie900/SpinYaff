@@ -174,6 +174,35 @@ public static class EntityExpressions
     }
 
     /// <summary>
+    /// The entity of an outer join, as OrmLite's <c>SelectMulti</c> gives it: without a joined row, a new entity
+    /// with the default value of its type in every mapped column (also where the constructor sets another value).
+    /// </summary>
+    /// <typeparam name="T">The entity type.</typeparam>
+    /// <param name="context">The context (its model).</param>
+    /// <param name="entity">The joined entity, <see langword="null"/> without a joined row.</param>
+    /// <returns>The entity.</returns>
+    public static T OrEmptyRow<T>(this DbContext context, T entity)
+        where T : class, new()
+    {
+        if (entity != null)
+        {
+            return entity;
+        }
+
+        var empty = new T();
+
+        foreach (var property in context.Model.FindEntityType(typeof(T))!.GetProperties())
+        {
+            if (property.PropertyInfo is { CanWrite: true } info)
+            {
+                info.SetValue(empty, info.PropertyType.IsValueType ? Activator.CreateInstance(info.PropertyType) : null);
+            }
+        }
+
+        return empty;
+    }
+
+    /// <summary>
     /// The page of OrmLite's <c>Page(pageIndex + 1, pageSize)</c>: <paramref name="pageSize"/> rows after
     /// <paramref name="pageIndex"/> pages, every row when one of them is <see langword="null"/>. Order the query first.
     /// </summary>
