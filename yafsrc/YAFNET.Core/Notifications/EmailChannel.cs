@@ -123,7 +123,7 @@ public class EmailChannel(IServiceLocator serviceLocator) : INotificationChannel
         {
             await this.Get<IMailService>().SendAllAsync(messages);
         }
-        catch (MailThrottledException)
+        catch (MailThrottledException) when (!deliveries[0].Request.ThrowOnFailure)
         {
             // the mail service wrote one warning to the event log when the mail server throttled the sending
             return 0;

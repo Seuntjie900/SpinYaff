@@ -117,7 +117,7 @@ public class NotificationService(IServiceLocator serviceLocator) : INotification
             {
                 delivered[channel.Channel] = await channel.DeliverAsync(deliveries, ct);
             }
-            catch (Exception x) when (x is not OperationCanceledException)
+            catch (Exception x) when (x is not OperationCanceledException && !request.ThrowOnFailure)
             {
                 // a channel must not fail the action the notification is sent for
                 failures++;

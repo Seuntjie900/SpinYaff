@@ -32,8 +32,6 @@ using System.Web;
 
 using Microsoft.Extensions.Logging;
 
-using MimeKit;
-
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Notifications;
@@ -275,19 +273,22 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         string pass,
         string templateName)
     {
-        var subject = this.Get<ILocalization>().GetTextFormatted(
-            "NOTIFICATION_ON_NEW_FACEBOOK_USER_SUBJECT",
-            this.BoardSettings.Name);
+        ArgumentNullException.ThrowIfNull(user);
 
-        var notifyUser = new TemplateEmail(templateName)
-                             {
-                                 TemplateParams =
-                                     {
-                                         ["{user}"] = user.UserName, ["{email}"] = user.Email, ["{pass}"] = pass
-                                     }
-                             };
-
-        return notifyUser.SendEmailAsync(new MailboxAddress(user.UserName, user.Email), subject);
+        // the user of the forum may not exist yet: the address, in the language of the page (as before); an error is
+        // thrown to the caller (as before)
+        return this.NotifyAsync(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.Created,
+                    Recipients = RecipientSpec.Email(user.Email, user.UserName),
+                    EmailTemplate = templateName,
+                    ThrowOnFailure = true,
+                    TemplateParams =
+                        {
+                            ["{user}"] = user.UserName, ["{email}"] = user.Email, ["{pass}"] = pass
+                        }
+                });
     }
 
     /// <summary>
@@ -433,43 +434,44 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
             return;
         }
 
-        var subject = this.Get<ILocalization>().GetTextFormatted(
-            "NOTIFICATION_ON_WELCOME_USER_SUBJECT",
-            this.BoardSettings.Name);
-
-        var notifyUser = new TemplateEmail("NOTIFICATION_ON_WELCOME_USER")
-                             {
-                                 TemplateParams = {["{user}"] = user.DisplayOrUserName()}
-                             };
-
-        var emailBody = notifyUser.ProcessTemplate("NOTIFICATION_ON_WELCOME_USER_TEXT");
-
         if (this.BoardSettings.AllowPrivateMessages
             && this.BoardSettings.SendWelcomeNotificationAfterRegister.Equals(2))
         {
+            // the welcome as a private message of the host admin: the text of the mail
+            var notifyUser = new TemplateEmail("NOTIFICATION_ON_WELCOME_USER")
+                                 {
+                                     TemplateParams = {["{user}"] = user.DisplayOrUserName()}
+                                 };
+
+            var emailBody = notifyUser.ProcessTemplate("NOTIFICATION_ON_WELCOME_USER_TEXT");
+
             var hostUsers = await this.GetRepository<User>()
                 .GetAsync(u => u.BoardID == BoardContext.Current.PageBoardID && (u.Flags & 1) == 1);
 
-                var hostUser = hostUsers.FirstOrDefault();
+            var hostUser = hostUsers.FirstOrDefault();
 
-                if (hostUser != null)
-                {
-                    await this.GetRepository<PrivateMessage>().InsertAsync(
-                        new PrivateMessage
-                            {
-                                Created = DateTime.UtcNow,
-                                Flags = 0,
-                                FromUserId = hostUser.ID,
-                                ToUserId = user.ID,
-                                Body = emailBody
-                            });
-                }
+            if (hostUser != null)
+            {
+                await this.GetRepository<PrivateMessage>().InsertAsync(
+                    new PrivateMessage
+                        {
+                            Created = DateTime.UtcNow,
+                            Flags = 0,
+                            FromUserId = hostUser.ID,
+                            ToUserId = user.ID,
+                            Body = emailBody
+                        });
+            }
         }
         else
         {
-            await this.SendNotificationMailAsync(
-                () => notifyUser.SendEmailAsync(new MailboxAddress(user.DisplayOrUserName(), user.Email), subject),
-                "Welcome");
+            // the address of the new user, in the language of the page (as before)
+            await this.NotifyAsync(
+                new NotificationRequest
+                    {
+                        TypeKey = NotificationTypeKeys.Welcome,
+                        Recipients = RecipientSpec.Email(user.Email, user.DisplayOrUserName())
+                    });
         }
     }
 
@@ -493,22 +495,23 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         // save verification record...
         await this.GetRepository<CheckEmail>().SaveAsync(userId, token, user.Email);
 
-        var subject = this.Get<ILocalization>().GetTextFormatted("VERIFICATION_EMAIL_SUBJECT", this.BoardSettings.Name);
-
-        var verifyEmail = new TemplateEmail("VERIFYEMAIL")
-                              {
-                                  TemplateParams =
-                                      {
-                                          ["{link}"] =
-                                              this.Get<ILinkBuilder>().GetAbsoluteLink(
-                                                  ForumPages.Account_Approve,
-                                                  new {code = token}),
-                                          ["{key}"] = token,
-                                          ["{username}"] = user.UserName
-                                      }
-                              };
-
-        await verifyEmail.SendEmailAsync(new MailboxAddress(newUsername ?? user.UserName, email), subject);
+        // the (new) address, in the language of the page (as before); an error is thrown to the caller (as before)
+        await this.NotifyAsync(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.Verify,
+                    Recipients = RecipientSpec.Email(email, newUsername ?? user.UserName),
+                    ThrowOnFailure = true,
+                    TemplateParams =
+                        {
+                            ["{link}"] =
+                                this.Get<ILinkBuilder>().GetAbsoluteLink(
+                                    ForumPages.Account_Approve,
+                                    new {code = token}),
+                            ["{key}"] = token,
+                            ["{username}"] = user.UserName
+                        }
+                });
     }
 
     /// <summary>
@@ -566,26 +569,29 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     /// </param>
     public Task SendPasswordResetAsync(AspNetUsers user, string token)
     {
-        // re-send verification email instead of lost password...
-        var verifyEmail = new TemplateEmail("RESET_PASS");
+        ArgumentNullException.ThrowIfNull(user);
 
-        var subject = this.Get<ILocalization>().GetTextFormatted(
-            "RESET_PASS_EMAIL_SUBJECT",
-            this.Get<BoardSettings>().Name);
-
-        verifyEmail.TemplateParams["{link}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
-            ForumPages.Account_ResetPassword,
-            new {code = token});
-
-        verifyEmail.TemplateParams["{forumname}"] = this.Get<BoardSettings>().Name;
-        verifyEmail.TemplateParams["{forumlink}"] = $"{this.Get<ILinkBuilder>().ForumUrl}";
-
-        return verifyEmail.SendEmailAsync(new MailboxAddress(user.UserName, user.Email), subject);
+        // the address of the user, in the language of the page (as before); an error is thrown to the caller (as before)
+        return this.NotifyAsync(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.PasswordReset,
+                    Recipients = RecipientSpec.Email(user.Email, user.UserName),
+                    ThrowOnFailure = true,
+                    TemplateParams =
+                        {
+                            ["{link}"] = this.Get<ILinkBuilder>().GetAbsoluteLink(
+                                ForumPages.Account_ResetPassword,
+                                new {code = token}),
+                            ["{forumname}"] = this.BoardSettings.Name,
+                            ["{forumlink}"] = $"{this.Get<ILinkBuilder>().ForumUrl}"
+                        }
+                });
     }
 
     /// <summary>
-    /// Sends a notification through the notification service (a mail error is logged, it does not fail the action
-    /// the notification is sent for).
+    /// Sends a notification through the notification service (an error of a channel is logged, it does not fail the action
+    /// the notification is sent for, unless the request says so).
     /// </summary>
     /// <param name="request">The request.</param>
     /// <returns>The task.</returns>
@@ -602,27 +608,5 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     private async Task<string> GetForumNameAsync(int forumId)
     {
         return (await this.GetRepository<Forum>().GetByIdAsync(forumId))?.Name ?? string.Empty;
-    }
-
-    /// <summary>
-    /// Sends a notification mail: a mail error (e.g. the mail server is down) is logged, it does not fail
-    /// the action the notification is sent for (the post, the role change, ...).
-    /// </summary>
-    /// <param name="send">Sends the mail.</param>
-    /// <param name="notification">The name of the notification (for the log).</param>
-    private async Task SendNotificationMailAsync(Func<Task> send, string notification)
-    {
-        try
-        {
-            await send();
-        }
-        catch (MailThrottledException)
-        {
-            // the mail service wrote one warning to the event log when the mail server throttled the sending
-        }
-        catch (Exception x)
-        {
-            this.Get<ILogger<SendNotification>>().Error(x, $"{notification} Notification Error");
-        }
     }
 }

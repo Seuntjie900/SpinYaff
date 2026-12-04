@@ -109,4 +109,11 @@ public sealed class NotificationRequest
     /// Gets the user who does not get the notification (usually the user who caused it).
     /// </summary>
     public int? ExcludeUserId { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether an error of a channel (e.g. the mail server is down or throttles) is thrown
+    /// to the caller instead of being logged: for the mails the action can't do without (e.g. the verification
+    /// mail of a registration).
+    /// </summary>
+    public bool ThrowOnFailure { get; init; }
 }
