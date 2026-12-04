@@ -175,6 +175,8 @@ public class UserDeleteTests
         var topic = this.db.AddTopic(this.forum, spammer, "Spam");
         this.db.AddMessage(topic, spammer, "buy now");
         var (album, file) = this.AddAlbumWithImage(spammer);
+        await this.Repository<UserNotificationPreference>().InsertAsync(
+            new UserNotificationPreference { UserID = spammer, TypeKey = "Forum.Mention", Channels = 0 });
 
         // the spam check found it in a post of the spammer
         this.board.LoginAs(spammer);
@@ -185,6 +187,7 @@ public class UserDeleteTests
         (await this.Repository<User>().GetByIdAsync(spammer)).Should().BeNull();
         (await this.Repository<Message>().CountAsync(m => m.UserID == spammer)).Should().Be(0);
         (await this.Repository<UserAlbum>().GetByIdAsync(album)).Should().BeNull();
+        (await this.Repository<UserNotificationPreference>().CountAsync(p => p.UserID == spammer)).Should().Be(0);
         (await this.Repository<UserAlbumImage>().CountAsync(i => i.AlbumID == album)).Should().Be(0);
         File.Exists(file).Should().BeFalse();
 

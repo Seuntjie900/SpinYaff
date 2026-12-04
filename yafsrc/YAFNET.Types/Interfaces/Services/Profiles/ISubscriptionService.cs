@@ -29,6 +29,7 @@ using System.Threading.Tasks;
 
 using YAF.Types.Constants;
 using YAF.Types.Models;
+using YAF.Types.Notifications;
 using YAF.Types.Objects;
 
 /// <summary>
@@ -104,4 +105,21 @@ public interface ISubscriptionService
     /// <param name="device">The device.</param>
     /// <returns>A task.</returns>
     Task DeleteDeviceSubscriptionAsync(IForumActor actor, string device);
+
+    /// <summary>
+    /// Gets the channels of the actor for each notification type (the notification settings).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <returns>The channels per type (empty for a guest).</returns>
+    Task<List<NotificationPreference>> GetPreferencesAsync(IForumActor actor);
+
+    /// <summary>
+    /// Saves the channels the actor chose for a notification type.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="typeKey">The key of the notification type.</param>
+    /// <param name="channels">The channels (the mandatory channels stay on).</param>
+    /// <returns><see cref="ServiceFailure.NotFound"/> for an unknown type, <see cref="ServiceFailure.AccessDenied"/>
+    /// for a guest.</returns>
+    Task<ServiceResult> SetPreferenceAsync(IForumActor actor, string typeKey, NotificationChannels channels);
 }

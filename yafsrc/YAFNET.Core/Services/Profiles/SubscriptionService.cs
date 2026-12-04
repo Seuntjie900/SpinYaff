@@ -36,6 +36,7 @@ using YAF.Types.EventProxies;
 using YAF.Types.Interfaces.Events;
 using YAF.Types.Models;
 using YAF.Types.Objects;
+using YAF.Types.Notifications;
 
 /// <summary>
 /// The subscriptions of a user (moved from the subscriptions page).
@@ -170,5 +171,37 @@ public class SubscriptionService : ISubscriptionService, IHaveServiceLocator
         ArgumentNullException.ThrowIfNull(actor);
 
         return this.GetRepository<DeviceSubscription>().DeleteSubscriptionAsync(device, actor.UserId, actor.BoardId);
+    }
+
+    /// <inheritdoc />
+    public Task<List<NotificationPreference>> GetPreferencesAsync(IForumActor actor)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        return actor.IsGuest || actor.User is null
+                   ? Task.FromResult(new List<NotificationPreference>())
+                   : this.Get<INotificationPreferenceService>().GetPreferencesAsync(actor.User);
+    }
+
+    /// <inheritdoc />
+    public async Task<ServiceResult> SetPreferenceAsync(IForumActor actor, string typeKey, NotificationChannels channels)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        if (actor.IsGuest || actor.User is null)
+        {
+            return ServiceResult.AccessDenied();
+        }
+
+        var type = this.Get<INotificationTypeRegistry>().Get(typeKey);
+
+        if (type is null)
+        {
+            return ServiceResult.NotFound();
+        }
+
+        await this.Get<INotificationPreferenceService>().SetChannelsAsync(actor.User, type, channels);
+
+        return ServiceResult.Ok();
     }
 }

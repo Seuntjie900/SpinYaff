@@ -75,6 +75,7 @@ public class Migration01 : MigrationBase
         this.Db.CreateTable<UserGroup>();
         this.Db.CreateTable<GroupPageAccess>();
         this.Db.CreateTable<ExternalLink>();
+        this.Db.CreateTable<UserNotificationPreference>();
         this.Db.CreateTable<UserForum>();
         this.Db.CreateTable<PrivateMessage>();
         this.Db.CreateTable<ReplaceWords>();
