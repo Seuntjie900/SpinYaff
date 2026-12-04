@@ -30,6 +30,7 @@ using System.Reflection;
 using Microsoft.AspNetCore.Authorization;
 
 using YAF.Core.Security;
+using YAF.Types.Notifications;
 using YAF.Types.Navigation;
 
 /// <summary>
@@ -96,4 +97,20 @@ public interface IForumExtensionBuilder
     /// <returns>The builder.</returns>
     IForumExtensionBuilder AddPageSecurityRule<T>()
         where T : IPageSecurityRule;
+
+    /// <summary>
+    /// Adds notification types (<see cref="INotificationTypeRegistry"/>). Use the name of the extension as the prefix of
+    /// the keys (<c>Content.SubmissionApproved</c>): a key the forum or another extension has already fails the start.
+    /// </summary>
+    /// <param name="types">The types.</param>
+    /// <returns>The builder.</returns>
+    IForumExtensionBuilder AddNotificationTypes(params NotificationType[] types);
+
+    /// <summary>
+    /// Adds the notification types of a provider.
+    /// </summary>
+    /// <typeparam name="T">The provider.</typeparam>
+    /// <returns>The builder.</returns>
+    IForumExtensionBuilder AddNotificationTypes<T>()
+        where T : INotificationTypeProvider;
 }

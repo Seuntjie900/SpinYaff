@@ -1,0 +1,225 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+namespace YAF.Core.Notifications;
+
+using System.Collections.Generic;
+
+using YAF.Types.Notifications;
+
+/// <summary>
+/// The notification types of the forum. The channels are the channels each notification uses today; the entries of
+/// the activity stream that are no notifications (<see cref="NotificationTypeKeys.TopicCreated"/>,
+/// <see cref="NotificationTypeKeys.ReplyCreated"/>, <see cref="NotificationTypeKeys.ThanksGiven"/>) are no types.
+/// </summary>
+public sealed class CoreNotificationTypes : INotificationTypeProvider
+{
+    /// <summary>
+    /// The category of the posts and topics.
+    /// </summary>
+    public const string ForumCategory = "Forum";
+
+    /// <summary>
+    /// The category of the friends, achievements and medals.
+    /// </summary>
+    public const string SocialCategory = "Social";
+
+    /// <summary>
+    /// The category of the moderators.
+    /// </summary>
+    public const string ModerationCategory = "Moderation";
+
+    /// <summary>
+    /// The category of the account.
+    /// </summary>
+    public const string AccountCategory = "Account";
+
+    /// <inheritdoc />
+    public IEnumerable<NotificationType> GetTypes()
+    {
+        const NotificationChannels inApp = NotificationChannels.InApp;
+        const NotificationChannels email = NotificationChannels.Email;
+        const NotificationChannels watch = NotificationChannels.InApp | NotificationChannels.Email | NotificationChannels.Push;
+
+        yield return new NotificationType
+                         {
+                             Key = NotificationTypeKeys.Mention,
+                             Category = ForumCategory,
+                             Supported = inApp,
+                             DefaultEnabled = inApp,
+                             TextPage = "ACCOUNT",
+                             TitleTag = "WAS_MENTIONED",
+                             InboxTextTag = "WAS_MENTIONED_MSG",
+                             Icon = "at"
+                         };
+
+        yield return new NotificationType
+                         {
+                             Key = NotificationTypeKeys.Quote,
+                             Category = ForumCategory,
+                             Supported = inApp,
+                             DefaultEnabled = inApp,
+                             TextPage = "ACCOUNT",
+                             TitleTag = "WAS_QUOTED",
+                             InboxTextTag = "WAS_QUOTED_MSG",
+                             Icon = "quote-left"
+                         };
+
+        yield return new NotificationType
+                         {
+                             Key = NotificationTypeKeys.ThanksReceived,
+                             Category = ForumCategory,
+                             Supported = inApp,
+                             DefaultEnabled = inApp,
+                             TextPage = "ACCOUNT",
+                             TitleTag = "RECEIVED_THANKS",
+                             InboxTextTag = "RECEIVED_THANKS_MSG",
+                             Icon = "heart"
+                         };
+
+        yield return new NotificationType
+                         {
+                             Key = NotificationTypeKeys.WatchForumReply,
+                             Category = ForumCategory,
+                             Supported = watch,
+                             DefaultEnabled = watch,
+                             TextPage = "ACCOUNT",
+                             TitleTag = "WATCH_FORUM_REPLY",
+                             InboxTextTag = "WATCH_FORUM_MSG",
+                             EmailTemplate = "TOPICPOST",
+                             Icon = "comments"
+                         };
+
+        yield return new NotificationType
+                         {
+                             Key = NotificationTypeKeys.WatchTopicReply,
+                             Category = ForumCategory,
+                             Supported = watch,
+                             DefaultEnabled = watch,
+                             TextPage = "ACCOUNT",
+                             TitleTag = "WATCH_TOPIC_REPLY",
+                             InboxTextTag = "WATCH_TOPIC_MSG",
+                             EmailTemplate = "TOPICPOST",
+                             Icon = "comment"
+                         };
+
+        // stored as read: the new friends are no alert today
+        yield return new NotificationType
+                         {
+                             Key = NotificationTypeKeys.BecameFriends,
+                             Category = SocialCategory,
+                             Supported = inApp,
+                             DefaultEnabled = inApp,
+                             TextPage = "ACCOUNT",
+                             TitleTag = "BECOME_FRIENDS",
+                             InboxTextTag = "NOTIFICATION_BUDDYAPPROVED_MUTUAL",
+                             Icon = "user-group",
+                             CountsAsAlert = false
+                         };
+
+        yield return new NotificationType
+                         {
+                             Key = NotificationTypeKeys.AchievementUnlocked,
+                             Category = SocialCategory,
+                             Supported = inApp,
+                             DefaultEnabled = inApp,
+                             TextPage = "ACHIEVEMENTS",
+                             TitleTag = "ACHIEVEMENTS",
+                             InboxTextTag = "UNLOCKED_ACHIEVEMENT_MSG",
+                             Icon = "trophy"
+                         };
+
+        yield return new NotificationType
+                         {
+                             Key = NotificationTypeKeys.MedalAwarded,
+                             Category = SocialCategory,
+                             Supported = email,
+                             DefaultEnabled = email,
+                             TextPage = "NOTIFICATION",
+                             TitleTag = "TYPE_MEDAL_AWARDED",
+                             EmailTemplate = "NOTIFICATION_ON_MEDAL_AWARDED",
+                             Icon = "medal"
+                         };
+
+        yield return new NotificationType
+                         {
+                             Key = NotificationTypeKeys.MessageNeedsApproval,
+                             Category = ModerationCategory,
+                             Supported = email,
+                             DefaultEnabled = email,
+                             TextPage = "NOTIFICATION",
+                             TitleTag = "TYPE_MESSAGE_NEEDS_APPROVAL",
+                             EmailTemplate = "NOTIFICATION_ON_MODERATOR_MESSAGE_APPROVAL",
+                             Icon = "user-check"
+                         };
+
+        yield return new NotificationType
+                         {
+                             Key = NotificationTypeKeys.MessageReported,
+                             Category = ModerationCategory,
+                             Supported = email,
+                             DefaultEnabled = email,
+                             TextPage = "NOTIFICATION",
+                             TitleTag = "TYPE_MESSAGE_REPORTED",
+                             EmailTemplate = "NOTIFICATION_ON_MODERATOR_REPORTED_MESSAGE",
+                             Icon = "flag"
+                         };
+
+        yield return Account(NotificationTypeKeys.RoleAssigned, "TYPE_ROLE_ASSIGNED", "NOTIFICATION_ROLE_ASSIGNMENT", false);
+        yield return Account(NotificationTypeKeys.RoleUnassigned, "TYPE_ROLE_UNASSIGNED", "NOTIFICATION_ROLE_UNASSIGNMENT", false);
+        yield return Account(NotificationTypeKeys.Suspended, "TYPE_SUSPENDED", "NOTIFICATION_ON_SUSPENDING_USER", true);
+        yield return Account(NotificationTypeKeys.SuspensionEnded, "TYPE_SUSPENSION_ENDED", "NOTIFICATION_ON_SUSPENDING_ENDED_USER", true);
+        yield return Account(NotificationTypeKeys.Welcome, "TYPE_WELCOME", "NOTIFICATION_ON_WELCOME_USER", true);
+        yield return Account(NotificationTypeKeys.Verify, "TYPE_VERIFY", "VERIFYEMAIL", true);
+        yield return Account(NotificationTypeKeys.PasswordReset, "TYPE_PASSWORD_RESET", "RESET_PASS", true);
+        yield return Account(NotificationTypeKeys.Created, "TYPE_ACCOUNT_CREATED", null, true);
+        yield return Account(NotificationTypeKeys.RegisteredAdmin, "TYPE_REGISTERED_ADMIN", "NOTIFICATION_ON_USER_REGISTER", true);
+        yield return Account(NotificationTypeKeys.SpamBotAdmin, "TYPE_SPAMBOT_ADMIN", "NOTIFICATION_ON_BOT_USER_REGISTER", true);
+    }
+
+    /// <summary>
+    /// An e-mail of the account.
+    /// </summary>
+    /// <param name="key">The key.</param>
+    /// <param name="titleTag">The title tag (page <c>NOTIFICATION</c>).</param>
+    /// <param name="template">The template.</param>
+    /// <param name="mandatory">If the user can't switch the e-mail off.</param>
+    /// <returns>The type.</returns>
+    private static NotificationType Account(string key, string titleTag, string template, bool mandatory)
+    {
+        return new NotificationType
+                   {
+                       Key = key,
+                       Category = AccountCategory,
+                       Supported = NotificationChannels.Email,
+                       DefaultEnabled = NotificationChannels.Email,
+                       Mandatory = mandatory ? NotificationChannels.Email : NotificationChannels.None,
+                       TextPage = "NOTIFICATION",
+                       TitleTag = titleTag,
+                       EmailTemplate = template,
+                       Icon = "user",
+                       CountsAsAlert = false
+                   };
+    }
+}

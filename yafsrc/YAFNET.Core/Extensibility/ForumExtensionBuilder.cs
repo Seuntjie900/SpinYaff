@@ -35,6 +35,7 @@ using YAF.Core.Security;
 using YAF.Core.Security.Authorization;
 using YAF.Core.Services.Localization;
 using YAF.Types.Navigation;
+using YAF.Types.Notifications;
 
 /// <summary>
 /// Adds the parts of an extension to the services and the registry of the extensions.
@@ -115,6 +116,24 @@ public sealed class ForumExtensionBuilder(IForumExtension extension, IServiceCol
         where T : IPageSecurityRule
     {
         // the rules of the scanned assemblies are registered by the forum
+        registry.AddAssembly(typeof(T).Assembly);
+        return this;
+    }
+
+    /// <inheritdoc />
+    public IForumExtensionBuilder AddNotificationTypes(params NotificationType[] types)
+    {
+        ArgumentNullException.ThrowIfNull(types);
+
+        services.AddSingleton<INotificationTypeProvider>(new YAF.Core.Notifications.NotificationTypeList([.. types]));
+        return this;
+    }
+
+    /// <inheritdoc />
+    public IForumExtensionBuilder AddNotificationTypes<T>()
+        where T : INotificationTypeProvider
+    {
+        // the providers of the scanned assemblies are registered by the forum
         registry.AddAssembly(typeof(T).Assembly);
         return this;
     }

@@ -170,5 +170,11 @@ public class GeneralModule : BaseModule
             .Where(t => !t.IsAbstract).As<YAF.Types.Navigation.INavigationContributor>().InstancePerLifetimeScope();
         builder.RegisterType<YAF.Core.Navigation.NavigationService>().As<YAF.Types.Navigation.INavigationService>()
             .InstancePerLifetimeScope();
+
+        // the notification types: the types of the forum and of the extensions
+        builder.RegisterAssemblyTypes([.. assemblies.Distinct()]).AssignableTo<YAF.Types.Notifications.INotificationTypeProvider>()
+            .Where(t => !t.IsAbstract && t != typeof(YAF.Core.Notifications.NotificationTypeList)).As<YAF.Types.Notifications.INotificationTypeProvider>().SingleInstance();
+        builder.RegisterType<YAF.Core.Notifications.NotificationTypeRegistry>().As<YAF.Types.Notifications.INotificationTypeRegistry>()
+            .SingleInstance();
     }
 }
