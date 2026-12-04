@@ -36,6 +36,10 @@ public interface ISendPushNotification
     /// <summary>
     /// Sends the new topic or reply browser push notification.
     /// </summary>
+    /// <remarks>
+    /// The forum sends the push notification of the watched topics through the notification service (see
+    /// <see cref="GetTopicNotification"/>); this method is kept for the extensions.
+    /// </remarks>
     /// <param name="user">The user.</param>
     /// <param name="message">The message.</param>
     /// <param name="newTopic">if set to <c>true</c> [new topic].</param>

@@ -33,6 +33,11 @@ using YAF.Types.Models.Identity;
 /// <summary>
 /// The SendNotification Interface
 /// </summary>
+/// <remarks>
+/// Each method sends its notification type through <see cref="YAF.Types.Notifications.INotificationService"/> (the
+/// recipients, the settings of each user and the channels); the methods are kept for the callers and the extensions.
+/// New code sends a <see cref="YAF.Types.Notifications.NotificationRequest"/> instead.
+/// </remarks>
 public interface ISendNotification
 {
     /// <summary>
