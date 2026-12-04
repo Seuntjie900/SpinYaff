@@ -560,14 +560,7 @@ public class TestDataService : ITestDataService, IHaveServiceLocator
                 return i;
             }
 
-            await this.GetRepository<PrivateMessage>().DbAccess.ExecuteAsync(
-                db =>
-                {
-                    var updateExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
-
-                    return db.ExecuteSqlAsync(
-                        $" update {updateExpression.Table<PrivateMessage>()} set Flags = Flags | 1 where ToUserId = {toUser.ID}");
-                });
+            await this.GetRepository<PrivateMessage>().MarkAllReadAsync(toUser.ID);
 
             // Clearing cache with old permissions data...
             this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, toUser.ID));

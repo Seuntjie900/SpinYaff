@@ -26,6 +26,7 @@ namespace YAF.Data.EF.Stores;
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 using Microsoft.EntityFrameworkCore;
 
@@ -53,5 +54,19 @@ public class EfProfileCustomStore(IYafDbContextFactory factory) : IProfileCustom
                 select new { Custom = c, Definition = d }).AsEnumerable()
                 .Select(x => Tuple.Create(x.Custom, x.Definition))
         ];
+    }
+
+    /// <inheritdoc />
+    public async Task<Dictionary<int, int>> UsageCountsAsync(int boardId)
+    {
+        await using var context = factory.CreateDbContext();
+
+        return await (from c in context.Set<ProfileCustom>()
+                      join d in context.Set<ProfileDefinition>() on c.ProfileDefinitionID equals d.ID
+                      where d.BoardID == boardId
+                      group c by c.ProfileDefinitionID
+                      into g
+                      select new { g.Key, Count = g.Select(c => c.UserID).Distinct().Count() })
+                   .ToDictionaryAsync(x => x.Key, x => x.Count);
     }
 }

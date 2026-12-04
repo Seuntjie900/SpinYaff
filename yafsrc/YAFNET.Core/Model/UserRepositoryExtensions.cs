@@ -609,5 +609,130 @@ public static class UserRepositoryExtensions
         {
             return repository.Stores.Get<IUserStore>().GetRegisteredUsersByMonthAsync(boardId);
         }
+
+        /// <summary>
+        /// The ids of the approved users of the board that are not guests.
+        /// </summary>
+        /// <param name="boardId">The board id.</param>
+        /// <returns>The user ids.</returns>
+        public Task<List<int>> GetApprovedUserIdsAsync(int boardId)
+        {
+            return repository.Stores.Get<IUserStore>().GetApprovedUserIdsAsync(boardId);
+        }
+
+        /// <summary>
+        /// The avatar columns of the users, without the uploaded images.
+        /// </summary>
+        /// <param name="userIds">The user ids.</param>
+        /// <returns>The avatars.</returns>
+        public List<UserAvatar> GetAvatars(List<int> userIds)
+        {
+            return repository.Stores.Get<IUserStore>().GetAvatars(userIds);
+        }
+
+        /// <summary>
+        /// The user of the board with its rank and an access row.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <param name="boardId">The board id.</param>
+        /// <param name="includeNonApproved">Include a user that is not approved.</param>
+        /// <returns>The user, rank and access row, <see langword="null"/> when there is no such user.</returns>
+        public Task<Tuple<User, Rank, VAccess>> GetBoardUserAsync(int userId, int boardId, bool includeNonApproved)
+        {
+            return repository.Stores.Get<IUserStore>().GetBoardUserAsync(userId, boardId, includeNonApproved);
+        }
+
+        /// <summary>
+        /// The users of the board for the admin, ordered by name.
+        /// </summary>
+        /// <param name="boardId">The board id.</param>
+        /// <param name="pageIndex">The zero based page index.</param>
+        /// <param name="pageSize">The page size.</param>
+        /// <param name="name">Part of the name or display name.</param>
+        /// <param name="email">Part of the email.</param>
+        /// <param name="joinedDate">Only the users that joined after it.</param>
+        /// <param name="onlySuspended">Only the suspended users.</param>
+        /// <param name="groupId">Only the members of the group.</param>
+        /// <param name="rankId">Only the users of the rank.</param>
+        /// <param name="includeGuests">Include the guests.</param>
+        /// <param name="includeNonApproved">Include the users that are not approved.</param>
+        /// <returns>The page of users, each with the total count.</returns>
+        public List<PagedUser> GetUsersPaged(
+            int boardId,
+            int pageIndex,
+            int pageSize,
+            string name,
+            string email,
+            DateTime? joinedDate,
+            bool onlySuspended,
+            int? groupId,
+            int? rankId,
+            bool includeGuests,
+            bool includeNonApproved)
+        {
+            return repository.Stores.Get<IUserStore>().GetUsersPaged(
+                boardId,
+                pageIndex,
+                pageSize,
+                name,
+                email,
+                joinedDate,
+                onlySuspended,
+                groupId,
+                rankId,
+                includeGuests,
+                includeNonApproved);
+        }
+
+        /// <summary>
+        /// The members list.
+        /// </summary>
+        /// <param name="boardId">The board id.</param>
+        /// <param name="groupId">Only the members of the group.</param>
+        /// <param name="rankId">Only the users of the rank.</param>
+        /// <param name="startLetter">The first letter of the name, <see cref="char.MinValue"/> for any.</param>
+        /// <param name="name">Part of the name or display name (without a start letter).</param>
+        /// <param name="pageIndex">The zero based page index.</param>
+        /// <param name="pageSize">The page size.</param>
+        /// <param name="sortName">The sort by name.</param>
+        /// <param name="sortRank">The sort by rank.</param>
+        /// <param name="sortJoined">The sort by join date.</param>
+        /// <param name="sortPosts">The sort by posts.</param>
+        /// <param name="sortLastVisit">The sort by last visit.</param>
+        /// <param name="numPosts">The number of posts to compare with.</param>
+        /// <param name="numPostCompare">The comparison (1 equal, 2 less or equal, 3 greater or equal).</param>
+        /// <returns>The page of members, each with the total count.</returns>
+        public List<PagedUser> ListMembersPaged(
+            int boardId,
+            int? groupId,
+            int? rankId,
+            char startLetter,
+            string name,
+            int pageIndex,
+            int pageSize,
+            int? sortName,
+            int? sortRank,
+            int? sortJoined,
+            int? sortPosts,
+            int? sortLastVisit,
+            int? numPosts,
+            int numPostCompare)
+        {
+            return repository.Stores.Get<IUserStore>().ListMembersPaged(
+                boardId,
+                groupId,
+                rankId,
+                startLetter,
+                name,
+                pageIndex,
+                pageSize,
+                sortName,
+                sortRank,
+                sortJoined,
+                sortPosts,
+                sortLastVisit,
+                numPosts,
+                numPostCompare);
+        }
     }
 }

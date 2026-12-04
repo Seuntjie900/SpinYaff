@@ -403,4 +403,106 @@ public class CoreStoreParityTests
 
         TestContext.Out.WriteLine($"GetPageLoad: OrmLite {times.OrmLite.Result:F2} ms, EF {times.Ef.Result:F2} ms");
     }
+
+    [Test]
+    public async Task Service_Queries()
+    {
+        // 50-09: the queries the services ran on OrmLite
+        (await this.parity.RunAsync(l => l.GetRepository<User>().GetApprovedUserIdsAsync(BoardId))).ShouldBeTheSame().OrmLite.Result.Should().Contain(this.friendId);
+        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<User>().GetAvatars([this.adminId, this.friendId, 999])))).ShouldBeTheSame().OrmLite.Result.Should().HaveCount(2);
+
+        foreach (var approved in new[] { true, false })
+        {
+            (await this.parity.RunAsync(
+                 async l =>
+                 {
+                     var row = await l.GetRepository<User>().GetBoardUserAsync(this.friendId, BoardId, approved);
+
+                     // the access row of a user is any of the user's rows (no order), so only its user is compared
+                     return new { row.Item1, row.Item2, AccessUser = row.Item3.UserID };
+                 })).ShouldBeTheSame();
+        }
+
+        (await this.parity.RunAsync(l => l.GetRepository<User>().GetBoardUserAsync(999, BoardId, true))).ShouldBeTheSame();
+
+        // the name filters are a plain LIKE in both, on PostgreSQL it does not ignore the case
+        foreach (var name in new[] { null, "FRI", "fri", "end", "nobody" })
+        {
+            (await this.parity.RunAsync(
+                 l => Task.FromResult(
+                     l.GetRepository<User>().GetUsersPaged(BoardId, 0, 10, name, null, null, false, null, null, true, false)))).ShouldBeTheSame();
+        }
+
+        (await this.parity.RunAsync(
+             l => Task.FromResult(
+                 l.GetRepository<User>().GetUsersPaged(BoardId, 0, 1, null, "PARITY", Now.AddYears(-1), false, 1, null, false, true)))).ShouldBeTheSame();
+        (await this.parity.RunAsync(
+             l => Task.FromResult(
+                 l.GetRepository<User>().GetUsersPaged(BoardId, 1, 1, null, null, null, true, null, 1, true, true)))).ShouldBeTheSame();
+
+        (await this.parity.RunAsync(
+             l => Task.FromResult(
+                 l.GetRepository<User>().ListMembersPaged(BoardId, null, null, char.MinValue, "riend", 0, 10, 1, null, null, null, null, null, 0))))
+            .ShouldBeTheSame();
+
+        foreach (var (letter, sorts) in new[] { ('F', new int?[] { 2, null, null, null, null }), ('#', new int?[] { 1, 2, 1, 2, 1 }), (char.MinValue, new int?[] { null, 1, null, 2, null }) })
+        {
+            (await this.parity.RunAsync(
+                 l => Task.FromResult(
+                     l.GetRepository<User>().ListMembersPaged(BoardId, 1, null, letter, null, 0, 10, sorts[0], sorts[1], sorts[2], sorts[3], sorts[4], 0, 3)))).ShouldBeTheSame();
+        }
+
+        // Contains, StartsWith and EndsWith are the same LIKE (with the case) on both
+        (await this.parity.RunAsync(
+             l => l.GetRepository<User>().GetAsync(u => u.Name.Contains("rie") || u.DisplayName.StartsWith("fr") || u.Email.EndsWith("TEST")))).ShouldBeTheSame()
+            .OrmLite.Result.Should().ContainSingle();
+
+        (await this.parity.RunAsync(
+             async l =>
+             {
+                 var definition = await l.GetRepository<ProfileDefinition>().InsertAsync(
+                                      new ProfileDefinition { BoardID = BoardId, Name = "Hobby", DataType = "Text", DefaultValue = string.Empty, Length = 50, ShowInUserInfo = true, ShowOnRegisterPage = false });
+
+                 await l.GetRepository<ProfileCustom>().InsertAsync(new ProfileCustom { UserID = this.adminId, ProfileDefinitionID = definition, Value = "chess" }, false);
+                 await l.GetRepository<ProfileCustom>().InsertAsync(new ProfileCustom { UserID = this.friendId, ProfileDefinitionID = definition, Value = "go" }, false);
+
+                 return await l.GetRepository<ProfileCustom>().UsageCountsAsync(BoardId);
+             },
+             "ProfileDefinition",
+             "ProfileCustom")).ShouldBeTheSame().OrmLite.Result.Should().ContainSingle().Which.Value.Should().Be(2);
+
+        (await this.parity.RunAsync(
+             async l =>
+             {
+                 var album = await l.GetRepository<UserAlbum>().InsertAsync(new UserAlbum { UserID = this.adminId, Title = "Album", Updated = Now });
+
+                 foreach (var file in new[] { "a.png", "b.png" })
+                 {
+                     await l.GetRepository<UserAlbumImage>().InsertAsync(
+                         new UserAlbumImage { AlbumID = album, FileName = file, Bytes = 1, ContentType = "image/png", Uploaded = Now, Downloads = 0 });
+                 }
+
+                 return l.GetRepository<UserAlbumImage>().CountByAlbums([album, 999]);
+             },
+             "UserAlbum",
+             "UserAlbumImage")).ShouldBeTheSame().OrmLite.Result.Should().ContainSingle().Which.Value.Should().Be(2);
+
+        (await this.parity.RunAsync(
+             async l =>
+             {
+                 var repository = l.GetRepository<PrivateMessage>();
+
+                 foreach (var (from, to, flags) in new[] { (this.adminId, this.friendId, 0), (this.friendId, this.adminId, 0), (this.adminId, this.friendId, 2), (this.friendId, this.adminId, 4) })
+                 {
+                     await repository.InsertAsync(
+                         new PrivateMessage { FromUserId = from, ToUserId = to, Created = Now, Flags = flags, Body = "hello" });
+                 }
+
+                 await repository.MarkAllReadAsync(this.adminId);
+
+                 return await repository.GetLastConversationIdsAsync(this.adminId);
+             },
+             "PrivateMessage")).ShouldBeTheSame().OrmLite.Result.Should().ContainSingle();
+    }
+
 }

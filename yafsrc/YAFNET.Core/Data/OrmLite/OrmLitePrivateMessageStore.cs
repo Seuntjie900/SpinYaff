@@ -205,4 +205,55 @@ public class OrmLitePrivateMessageStore : IPrivateMessageStore
                 return db.Connection.Count(q);
             });
     }
+
+    /// <inheritdoc />
+    public Task<Dictionary<int, int>> GetLastConversationIdsAsync(int userId)
+    {
+        return this.repository.DbAccess.ExecuteAsync(
+            async db =>
+            {
+                var sent = await db.DictionaryAsync<int, int>(
+                    db.From<PrivateMessage>().Where(p => p.FromUserId == userId && (p.Flags & 2) != 2)
+                        .GroupBy(p => p.ToUserId).Select(p => new { p.ToUserId, Id = Sql.Max(p.ID) }));
+
+                var received = await db.DictionaryAsync<int, int>(
+                    db.From<PrivateMessage>().Where(p => p.ToUserId == userId && (p.Flags & 4) != 4)
+                        .GroupBy(p => p.FromUserId).Select(p => new { p.FromUserId, Id = Sql.Max(p.ID) }));
+
+                return MergeLastIds(sent, received);
+            });
+    }
+
+    /// <inheritdoc />
+    public Task MarkAllReadAsync(int toUserId)
+    {
+        // quoted columns, as the other updates of the store (50-09: the unquoted names of the test data page failed on PostgreSQL)
+        return this.repository.DbAccess.ExecuteAsync(
+            db =>
+            {
+                var updateExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
+
+                return db.ExecuteSqlAsync(
+                    $" update {updateExpression.Table<PrivateMessage>()} set {updateExpression.Column<PrivateMessage>(x => x.Flags)} = {updateExpression.Column<PrivateMessage>(x => x.Flags)} | 1 where {updateExpression.Column<PrivateMessage>(x => x.ToUserId)} = {toUserId}");
+            });
+    }
+
+    /// <summary>
+    /// Keeps the higher id of the sent and the received messages of each conversation.
+    /// </summary>
+    /// <param name="sent">The last sent message id by the receiving user id.</param>
+    /// <param name="received">The last received message id by the sending user id.</param>
+    /// <returns>The merged ids (in <paramref name="sent"/>).</returns>
+    private static Dictionary<int, int> MergeLastIds(Dictionary<int, int> sent, Dictionary<int, int> received)
+    {
+        foreach (var (otherUserId, id) in received)
+        {
+            if (!sent.TryGetValue(otherUserId, out var sentId) || sentId < id)
+            {
+                sent[otherUserId] = id;
+            }
+        }
+
+        return sent;
+    }
 }

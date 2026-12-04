@@ -28,9 +28,8 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
-
 using YAF.Core.Extensions;
+using YAF.Core.Model;
 using YAF.Types.Attributes;
 using YAF.Types.Constants;
 using YAF.Types.Modals;
@@ -68,17 +67,7 @@ public class ProfileDefinitionAdminService : IProfileDefinitionAdminService, IHa
         var list = await this.GetRepository<ProfileDefinition>().GetByBoardIdAsync(boardId);
 
         // the number of the users with a value of each definition of the board (one query)
-        var usageCounts = await this.GetRepository<ProfileCustom>().DbAccess.ExecuteAsync(
-                              db =>
-                              {
-                                  var expression = OrmLiteConfig.DialectProvider.SqlExpression<ProfileCustom>()
-                                      .Join<ProfileDefinition>((c, d) => d.ID == c.ProfileDefinitionID)
-                                      .Where<ProfileDefinition>(d => d.BoardID == boardId)
-                                      .GroupBy(c => c.ProfileDefinitionID)
-                                      .Select(c => new { c.ProfileDefinitionID, Count = Sql.CountDistinct(c.UserID) });
-
-                                  return db.DictionaryAsync<int, int>(expression);
-                              });
+        var usageCounts = await this.GetRepository<ProfileCustom>().UsageCountsAsync(boardId);
 
         return (list, usageCounts);
     }

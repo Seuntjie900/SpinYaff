@@ -120,27 +120,7 @@ public class PrivateMessageService : IPrivateMessageService, IHaveServiceLocator
         var repository = this.GetRepository<PrivateMessage>();
 
         // the id of the last message by the user id of the other user
-        var lastIds = await repository.DbAccess.ExecuteAsync(
-            async db =>
-            {
-                var sent = await db.DictionaryAsync<int, int>(
-                    db.From<PrivateMessage>().Where(p => p.FromUserId == userId && (p.Flags & 2) != 2)
-                        .GroupBy(p => p.ToUserId).Select(p => new { p.ToUserId, Id = Sql.Max(p.ID) }));
-
-                var received = await db.DictionaryAsync<int, int>(
-                    db.From<PrivateMessage>().Where(p => p.ToUserId == userId && (p.Flags & 4) != 4)
-                        .GroupBy(p => p.FromUserId).Select(p => new { p.FromUserId, Id = Sql.Max(p.ID) }));
-
-                foreach (var (otherUserId, id) in received)
-                {
-                    if (!sent.TryGetValue(otherUserId, out var sentId) || sentId < id)
-                    {
-                        sent[otherUserId] = id;
-                    }
-                }
-
-                return sent;
-            });
+        var lastIds = await repository.GetLastConversationIdsAsync(userId);
 
         if (lastIds.Count == 0)
         {

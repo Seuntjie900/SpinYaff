@@ -162,5 +162,15 @@ public static class UserAlbumImageRepositoryExtensions
         {
             repository.Stores.Get<IUserAlbumImageStore>().Save(imageId, albumId, caption, fileName, bytes, contentType);
         }
+
+        /// <summary>
+        /// The number of the images of each album.
+        /// </summary>
+        /// <param name="albumIds">The album ids.</param>
+        /// <returns>The image count by album id.</returns>
+        public Dictionary<int, int> CountByAlbums(List<int> albumIds)
+        {
+            return repository.Stores.Get<IUserAlbumImageStore>().CountByAlbums(albumIds);
+        }
     }
 }

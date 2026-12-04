@@ -81,4 +81,19 @@ public interface IPrivateMessageStore
     /// <param name="boardId">The board (the messages of its users).</param>
     /// <returns>The number of messages.</returns>
     long CountBoardMessages(int boardId);
+
+    /// <summary>
+    /// The id of the last message of each conversation of the user, by the id of the other user (50-09). Messages
+    /// the user deleted on their side are left out.
+    /// </summary>
+    /// <param name="userId">The user id.</param>
+    /// <returns>The last message id by the id of the other user.</returns>
+    Task<Dictionary<int, int>> GetLastConversationIdsAsync(int userId);
+
+    /// <summary>
+    /// Marks all private messages to the user as read (test data, 50-09).
+    /// </summary>
+    /// <param name="toUserId">The id of the receiving user.</param>
+    /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+    Task MarkAllReadAsync(int toUserId);
 }

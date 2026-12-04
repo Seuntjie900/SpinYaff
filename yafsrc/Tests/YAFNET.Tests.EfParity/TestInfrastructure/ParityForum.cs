@@ -173,6 +173,8 @@ public sealed class ParityForum : IAsyncDisposable
         TResult result;
         Exception error = null;
 
+        RecordingHandler.InRun.Value = true;
+
         try
         {
             result = await operation(Locator);
@@ -182,6 +184,8 @@ public sealed class ParityForum : IAsyncDisposable
             result = default;
             error = exception;
         }
+
+        RecordingHandler.InRun.Value = false;
 
         var events = RecordingHandler.Events.ToList();
         var rows = new Dictionary<string, List<string>>();
@@ -322,6 +326,12 @@ public static class RecordingHandler
     /// Gets the events of the current run.
     /// </summary>
     public static ConcurrentQueue<string> Events { get; } = new();
+
+    /// <summary>
+    /// Gets the flag of the async flow of a run: only its events are recorded. A background task of the forum (for
+    /// example one that logs the error of a connection closed by the database copy) is not part of the run.
+    /// </summary>
+    public static System.Threading.AsyncLocal<bool> InRun { get; } = new();
 }
 
 /// <summary>
@@ -339,7 +349,7 @@ public sealed class RecordingHandler<TEvent> : IHandleEvent<TEvent>
     {
         var type = @event.GetType();
 
-        if (type.IsGenericType && type.GetGenericTypeDefinition() == typeof(RepositoryEvent<>))
+        if (RecordingHandler.InRun.Value && type.IsGenericType && type.GetGenericTypeDefinition() == typeof(RepositoryEvent<>))
         {
             RecordingHandler.Events.Enqueue($"{type.GetGenericArguments()[0].Name}.{type.GetProperty(nameof(RepositoryEvent<YAF.Types.Models.Tag>.RepositoryEventType))!.GetValue(@event)}");
         }

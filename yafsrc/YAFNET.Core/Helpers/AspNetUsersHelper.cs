@@ -1023,26 +1023,10 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
         int? boardId = null,
         bool includeNonApproved = false)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
-
-        expression.LeftJoin<VAccess>((u, v) => v.UserID == u.ID).Join<Rank>((u, r) => r.ID == u.RankID);
-
-        if (includeNonApproved)
-        {
-            expression.Where<VAccess, User>(
-                (v, u) => u.ID == userId && u.BoardID == (boardId ?? this.GetRepository<User>().BoardID));
-        }
-        else
-        {
-            expression.Where<VAccess, User>(
-                (v, u) => u.ID == userId && u.BoardID == (boardId ?? this.GetRepository<User>().BoardID) &&
-                          (u.Flags & 2) == 2);
-        }
-
-        var users = await this.GetRepository<User>().DbAccess
-            .ExecuteAsync(db => db.SelectMultiAsync<User, Rank, VAccess>(expression));
-
-        var boardUser = users.FirstOrDefault();
+        var boardUser = await this.GetRepository<User>().GetBoardUserAsync(
+                            userId,
+                            boardId ?? this.GetRepository<User>().BoardID,
+                            includeNonApproved);
 
         if (boardUser is null)
         {
@@ -1087,126 +1071,18 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
         bool includeGuests = true,
         bool includeNonApproved = false)
     {
-        return this.GetRepository<User>().DbAccess.Execute(
-            db =>
-                {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
-
-                    var userBoardId = boardId ?? this.GetRepository<User>().BoardID;
-
-                    Expression<Func<User, bool>> whereCriteria = u => u.BoardID == userBoardId;
-
-                    // -- count total
-                    var countTotalExpression = db.Connection.From<User>();
-
-                    expression.Join<Rank>((u, r) => r.ID == u.RankID);
-
-                    countTotalExpression.Where(whereCriteria);
-
-                    expression.Where(whereCriteria);
-
-                    // the users that are not approved yet (only for the admin)
-                    if (!includeNonApproved)
-                    {
-                        countTotalExpression.And<User>(u => (u.Flags & 2) == 2);
-
-                        expression.And<User>(u => (u.Flags & 2) == 2);
-                    }
-
-                    if (!includeGuests)
-                    {
-                        countTotalExpression.And<User>(u => (u.Flags & 4) != 4);
-
-                        expression.And<User>(u => (u.Flags & 4) != 4);
-                    }
-
-                    // filter by name
-                    if (name.IsSet())
-                    {
-                        countTotalExpression.And<User>(u => u.Name.Contains(name) || u.DisplayName.Contains(name));
-
-                        expression.And<User>(u => u.Name.Contains(name) || u.DisplayName.Contains(name));
-                    }
-
-                    // filter by email
-                    if (email.IsSet())
-                    {
-                        countTotalExpression.And<User>(u => u.Email.Contains(email));
-
-                        expression.And<User>(u => u.Email.Contains(email));
-                    }
-
-                    // filter by date of registration
-                    if (joinedDate.HasValue)
-                    {
-                        countTotalExpression.And<User>(u => u.Joined > joinedDate.Value);
-
-                        expression.And<User>(u => u.Joined > joinedDate.Value);
-                    }
-
-                    // show only suspended ?
-                    if (onlySuspended)
-                    {
-                        countTotalExpression.And<User>(u => u.Suspended != null);
-
-                        expression.And<User>(u => u.Suspended != null);
-                    }
-
-                    // filter by rank
-                    if (rankId.HasValue)
-                    {
-                        countTotalExpression.And<User>(u => u.RankID == rankId.Value);
-
-                        expression.And<User>(u => u.RankID == rankId.Value);
-                    }
-
-                    // filter by group
-                    if (groupId.HasValue)
-                    {
-                        countTotalExpression.UnsafeAnd(
-                            $"""
-                             exists(select 1 from {countTotalExpression.Table<UserGroup>()} x
-                                                                            where x.{countTotalExpression.Column<UserGroup>(x => x.UserID)} = {countTotalExpression.Column<User>(x => x.ID, true)}
-                                                                            and x.{countTotalExpression.Column<UserGroup>(x => x.GroupID)} = {groupId.Value})
-                             """);
-
-                        expression.UnsafeAnd(
-                            $"""
-                             exists(select 1 from {expression.Table<UserGroup>()} x
-                                                                            where x.{expression.Column<UserGroup>(x => x.UserID)} = {expression.Column<User>(x => x.ID, true)}
-                                                                            and x.{expression.Column<UserGroup>(x => x.GroupID)} = {groupId.Value})
-                             """);
-                    }
-
-                    var countTotalSql = countTotalExpression
-                        .Select(Sql.Count($"{countTotalExpression.Column<User>(x => x.ID)}")).ToSelectStatement();
-
-                    expression.Select<User, Rank>(
-                        (u, r) => new {
-                                                 UserID = u.ID,
-                                                 u.Name,
-                                                 u.DisplayName,
-                                                 u.Flags,
-                                                 u.Suspended,
-                                                 u.UserStyle,
-                                                 u.Avatar,
-                                                 u.AvatarImage,
-                                                 u.Email,
-                                                 u.Joined,
-                                                 u.LastVisit,
-                                                 u.NumPosts,
-                                                 IsGuest = Sql.Custom<bool>($"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
-                                                 RankName = r.Name,
-                                                 TotalRows = Sql.Custom($"({countTotalSql})")
-                                             });
-
-                    expression.OrderBy(u => u.Name);
-
-                    // Set Paging
-                    expression.Page(pageIndex + 1, pageSize);
-
-                    return db.Connection.Select<PagedUser>(expression);
-                });
+        return this.GetRepository<User>().GetUsersPaged(
+            boardId ?? this.GetRepository<User>().BoardID,
+            pageIndex,
+            pageSize,
+            name,
+            email,
+            joinedDate,
+            onlySuspended,
+            groupId,
+            rankId,
+            includeGuests,
+            includeNonApproved);
     }
 
     /// <summary>
@@ -1273,164 +1149,21 @@ public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
         int? numPosts,
         int numPostCompare)
     {
-        return this.GetRepository<User>().DbAccess.Execute(
-            db =>
-                {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
-
-                    Expression<Func<User, bool>> whereCriteria = u => u.BoardID == (boardId ?? this.GetRepository<User>().BoardID) && (u.Flags & 2) == 2;
-
-                    expression.Join<Rank>((u, r) => r.ID == u.RankID);
-
-                    expression.Where(whereCriteria);
-
-                    // only users with an identity
-                    expression.And<User>(u => u.ProviderUserKey != null);
-
-                    if (startLetter == char.MinValue)
-                    {
-                        // filter by name
-                        if (name.IsSet())
-                        {
-                            expression.And<User>(u => u.Name.Contains(name) || u.DisplayName.Contains(name));
-                        }
-                    }
-                    else
-                    {
-                        var startsWith = startLetter == '#' ? string.Empty : startLetter.ToString();
-
-                        expression.And<User>(u => u.Name.StartsWith(startsWith) ||
-                                                  u.DisplayName.StartsWith(startsWith));
-                    }
-
-                    // Remove Guests amd deleted
-                    expression.And<User>(u => (u.Flags & 4) != 4 && (u.Flags & 32) != 32);
-
-                    // filter by posts
-                    if (numPosts.HasValue)
-                    {
-                        switch (numPostCompare)
-                        {
-                            case 1:
-                                expression.And<User>(u => u.NumPosts == numPosts.Value);
-                                break;
-                            case 2:
-                                expression.And<User>(u => u.NumPosts <= numPosts.Value);
-                                break;
-                            case 3:
-                                expression.And<User>(u => u.NumPosts >= numPosts.Value);
-                                break;
-                        }
-                    }
-
-                    // filter by rank
-                    if (rankId.HasValue)
-                    {
-                        expression.And<User>(u => u.RankID == rankId.Value);
-                    }
-
-                    // filter by group
-                    if (groupId.HasValue)
-                    {
-                        expression.UnsafeAnd(
-                            $"""
-                             exists(select 1 from {expression.Table<UserGroup>()} x
-                                                                            where x.{expression.Column<UserGroup>(x => x.UserID)} = {expression.Column<User>(x => x.ID, true)}
-                                                                            and x.{expression.Column<UserGroup>(x => x.GroupID)} = {groupId.Value})
-                             """);
-                    }
-
-                    // -- count total
-                    var countTotalExpression2 = expression;
-
-                    var countTotalSql = countTotalExpression2
-                        .Select(Sql.Count($"{countTotalExpression2.Column<User>(x => x.ID)}")).ToSelectStatement();
-
-                    expression.Select<User, Rank>(
-                        (u, r) => new {
-                                                 UserID = u.ID,
-                                                 u.Name,
-                                                 u.DisplayName,
-                                                 u.Flags,
-                                                 u.Suspended,
-                                                 u.UserStyle,
-                                                 u.Avatar,
-                                                 u.AvatarImage,
-                                                 u.Email,
-                                                 u.Joined,
-                                                 u.LastVisit,
-                                                 u.NumPosts,
-                                                 IsGuest = Sql.Custom<bool>($"({OrmLiteConfig.DialectProvider.ConvertFlag($"{expression.Column<User>(x => x.Flags, true)}&4")})"),
-                                                 RankName = r.Name,
-                                                 TotalRows = Sql.Custom($"({countTotalSql})")
-                                             });
-
-                    // Set Sorting
-                    if (sortName is > 0)
-                    {
-                        if (sortName.Value == 1)
-                        {
-                            expression.OrderBy(u => u.Name);
-                        }
-                        else
-                        {
-                            expression.OrderByDescending(u => u.Name);
-                        }
-                    }
-
-                    if (sortRank is > 0)
-                    {
-                        if (sortRank.Value == 1)
-                        {
-                            expression.OrderBy<Rank>(r => r.Name);
-                        }
-                        else
-                        {
-                            expression.OrderByDescending<Rank>(r => r.Name);
-                        }
-                    }
-
-                    if (sortJoined is > 0)
-                    {
-                        if (sortJoined.Value == 1)
-                        {
-                            expression.OrderBy(u => u.Joined);
-                        }
-                        else
-                        {
-                            expression.OrderByDescending(u => u.Joined);
-                        }
-                    }
-
-                    if (sortLastVisit is > 0)
-                    {
-                        if (sortLastVisit.Value == 1)
-                        {
-                            expression.OrderBy(u => u.LastVisit);
-                        }
-                        else
-                        {
-                            expression.OrderByDescending(u => u.LastVisit);
-                        }
-                    }
-
-                    if (sortPosts is > 0)
-                    {
-                        if (sortPosts.Value == 1)
-                        {
-                            expression.OrderBy(u => u.NumPosts);
-                        }
-                        else
-                        {
-                            expression.OrderByDescending(u => u.NumPosts);
-                        }
-                    }
-
-                    // Set Paging
-                    expression.Page(pageIndex + 1, pageSize);
-
-                    return db.Connection.Select<PagedUser>(expression);
-                });
+        return this.GetRepository<User>().ListMembersPaged(
+            boardId ?? this.GetRepository<User>().BoardID,
+            groupId,
+            rankId,
+            startLetter,
+            name,
+            pageIndex,
+            pageSize,
+            sortName,
+            sortRank,
+            sortJoined,
+            sortPosts,
+            sortLastVisit,
+            numPosts,
+            numPostCompare);
     }
 
     /// <summary>

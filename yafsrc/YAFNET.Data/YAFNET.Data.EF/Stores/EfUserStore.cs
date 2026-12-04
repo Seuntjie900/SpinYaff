@@ -859,4 +859,255 @@ public class EfUserStore(IRepository<User> repository, IYafDbContextFactory fact
     {
         return repository.GetAsync(a => a.BoardID == boardId && a.Joined > DateTime.UtcNow - TimeSpan.FromDays(730));
     }
+
+    /// <inheritdoc />
+    public async Task<List<int>> GetApprovedUserIdsAsync(int boardId)
+    {
+        await using var context = factory.CreateDbContext();
+
+        return await context.Set<User>().Where(u => u.BoardID == boardId && (u.Flags & 4) != 4 && (u.Flags & 2) == 2)
+                   .Select(u => u.ID).ToListAsync();
+    }
+
+    /// <inheritdoc />
+    public List<UserAvatar> GetAvatars(List<int> userIds)
+    {
+        using var context = factory.CreateDbContext();
+
+        return
+        [
+            .. context.Set<User>().Where(u => userIds.Contains(u.ID)).Select(
+                u => new UserAvatar { ID = u.ID, Avatar = u.Avatar, HasAvatarImage = u.AvatarImage != null })
+        ];
+    }
+
+    /// <inheritdoc />
+    public async Task<Tuple<User, Rank, VAccess>> GetBoardUserAsync(int userId, int boardId, bool includeNonApproved)
+    {
+        await using var context = factory.CreateDbContext();
+
+        var row = await (from u in context.Set<User>()
+                         join r in context.Set<Rank>() on u.RankID equals r.ID
+                         from v in context.Set<VAccess>().Where(v => v.UserID == u.ID).DefaultIfEmpty()
+                         where u.ID == userId && u.BoardID == boardId && (includeNonApproved || (u.Flags & 2) == 2)
+                         select new { User = u, Rank = r, Access = v }).FirstOrDefaultAsync();
+
+        return row == null ? null : Tuple.Create(row.User, row.Rank, context.OrEmptyRow(row.Access));
+    }
+
+    /// <inheritdoc />
+    public List<PagedUser> GetUsersPaged(
+        int boardId,
+        int pageIndex,
+        int pageSize,
+        string name,
+        string email,
+        DateTime? joinedDate,
+        bool onlySuspended,
+        int? groupId,
+        int? rankId,
+        bool includeGuests,
+        bool includeNonApproved)
+    {
+        using var context = factory.CreateDbContext();
+
+        var users = context.Set<User>().Where(u => u.BoardID == boardId);
+
+        // the users that are not approved yet (only for the admin)
+        if (!includeNonApproved)
+        {
+            users = users.Where(u => (u.Flags & 2) == 2);
+        }
+
+        if (!includeGuests)
+        {
+            users = users.Where(u => (u.Flags & 4) != 4);
+        }
+
+        if (name.IsSet())
+        {
+            users = users.Where(u => u.Name.Contains(name) || u.DisplayName.Contains(name));
+        }
+
+        if (email.IsSet())
+        {
+            users = users.Where(u => u.Email.Contains(email));
+        }
+
+        if (joinedDate.HasValue)
+        {
+            var joined = joinedDate.Value;
+
+            users = users.Where(u => u.Joined > joined);
+        }
+
+        if (onlySuspended)
+        {
+            users = users.Where(u => u.Suspended != null);
+        }
+
+        if (rankId.HasValue)
+        {
+            var rank = rankId.Value;
+
+            users = users.Where(u => u.RankID == rank);
+        }
+
+        if (groupId.HasValue)
+        {
+            var group = groupId.Value;
+
+            users = users.Where(u => context.Set<UserGroup>().Any(x => x.UserID == u.ID && x.GroupID == group));
+        }
+
+        // the total is the count without the join of the rank, as in OrmLite
+        var total = users;
+
+        return
+        [
+            .. (from u in users
+                join r in context.Set<Rank>() on u.RankID equals r.ID
+                orderby u.Name
+                select new PagedUser
+                {
+                    UserID = u.ID,
+                    Name = u.Name,
+                    DisplayName = u.DisplayName,
+                    Flags = u.Flags,
+                    Suspended = u.Suspended,
+                    UserStyle = u.UserStyle,
+                    Avatar = u.Avatar,
+                    AvatarImage = u.AvatarImage,
+                    Email = u.Email,
+                    Joined = u.Joined,
+                    LastVisit = u.LastVisit,
+                    NumPosts = u.NumPosts,
+                    IsGuest = (u.Flags & 4) == 4,
+                    RankName = r.Name,
+                    TotalRows = total.Count()
+                }).OrmLitePage(pageIndex, pageSize)
+        ];
+    }
+
+    /// <inheritdoc />
+    public List<PagedUser> ListMembersPaged(
+        int boardId,
+        int? groupId,
+        int? rankId,
+        char startLetter,
+        string name,
+        int pageIndex,
+        int pageSize,
+        int? sortName,
+        int? sortRank,
+        int? sortJoined,
+        int? sortPosts,
+        int? sortLastVisit,
+        int? numPosts,
+        int numPostCompare)
+    {
+        using var context = factory.CreateDbContext();
+
+        // only users with an identity
+        var rows = from u in context.Set<User>()
+                   join r in context.Set<Rank>() on u.RankID equals r.ID
+                   where u.BoardID == boardId && (u.Flags & 2) == 2 && u.ProviderUserKey != null
+                   select new { u, r };
+
+        if (startLetter == char.MinValue)
+        {
+            if (name.IsSet())
+            {
+                rows = rows.Where(x => x.u.Name.Contains(name) || x.u.DisplayName.Contains(name));
+            }
+        }
+        else
+        {
+            var startsWith = startLetter == '#' ? string.Empty : startLetter.ToString();
+
+            rows = rows.Where(x => x.u.Name.StartsWith(startsWith) || x.u.DisplayName.StartsWith(startsWith));
+        }
+
+        // Remove Guests amd deleted
+        rows = rows.Where(x => (x.u.Flags & 4) != 4 && (x.u.Flags & 32) != 32);
+
+        if (numPosts.HasValue)
+        {
+            var posts = numPosts.Value;
+
+            rows = numPostCompare switch
+            {
+                1 => rows.Where(x => x.u.NumPosts == posts),
+                2 => rows.Where(x => x.u.NumPosts <= posts),
+                3 => rows.Where(x => x.u.NumPosts >= posts),
+                _ => rows
+            };
+        }
+
+        if (rankId.HasValue)
+        {
+            var rank = rankId.Value;
+
+            rows = rows.Where(x => x.u.RankID == rank);
+        }
+
+        if (groupId.HasValue)
+        {
+            var group = groupId.Value;
+
+            rows = rows.Where(x => context.Set<UserGroup>().Any(g => g.UserID == x.u.ID && g.GroupID == group));
+        }
+
+        // the total counts the same rows (with the join of the rank)
+        var total = rows;
+
+        // OrmLite's OrderBy replaces the order before it: the last sort that is set wins, no sort is no order
+        var ordered = rows;
+
+        if (sortPosts is > 0)
+        {
+            ordered = sortPosts.Value == 1 ? rows.OrderBy(x => x.u.NumPosts) : rows.OrderByDescending(x => x.u.NumPosts);
+        }
+        else if (sortLastVisit is > 0)
+        {
+            ordered = sortLastVisit.Value == 1
+                          ? rows.OrderBy(x => x.u.LastVisit)
+                          : rows.OrderByDescending(x => x.u.LastVisit);
+        }
+        else if (sortJoined is > 0)
+        {
+            ordered = sortJoined.Value == 1 ? rows.OrderBy(x => x.u.Joined) : rows.OrderByDescending(x => x.u.Joined);
+        }
+        else if (sortRank is > 0)
+        {
+            ordered = sortRank.Value == 1 ? rows.OrderBy(x => x.r.Name) : rows.OrderByDescending(x => x.r.Name);
+        }
+        else if (sortName is > 0)
+        {
+            ordered = sortName.Value == 1 ? rows.OrderBy(x => x.u.Name) : rows.OrderByDescending(x => x.u.Name);
+        }
+
+        return
+        [
+            .. ordered.Select(
+                x => new PagedUser
+                    {
+                        UserID = x.u.ID,
+                        Name = x.u.Name,
+                        DisplayName = x.u.DisplayName,
+                        Flags = x.u.Flags,
+                        Suspended = x.u.Suspended,
+                        UserStyle = x.u.UserStyle,
+                        Avatar = x.u.Avatar,
+                        AvatarImage = x.u.AvatarImage,
+                        Email = x.u.Email,
+                        Joined = x.u.Joined,
+                        LastVisit = x.u.LastVisit,
+                        NumPosts = x.u.NumPosts,
+                        IsGuest = (x.u.Flags & 4) == 4,
+                        RankName = x.r.Name,
+                        TotalRows = total.Count()
+                    }).OrmLitePage(pageIndex, pageSize)
+        ];
+    }
 }

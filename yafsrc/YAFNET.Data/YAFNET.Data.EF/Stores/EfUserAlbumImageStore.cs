@@ -121,4 +121,13 @@ public class EfUserAlbumImageStore(IRepository<UserAlbumImage> repository, IYafD
                 Downloads = 0
             });
     }
+
+    /// <inheritdoc />
+    public Dictionary<int, int> CountByAlbums(List<int> albumIds)
+    {
+        using var context = factory.CreateDbContext();
+
+        return context.Set<UserAlbumImage>().Where(x => albumIds.Contains(x.AlbumID)).GroupBy(x => x.AlbumID)
+            .Select(g => new { g.Key, Count = g.Count() }).ToDictionary(x => x.Key, x => x.Count);
+    }
 }

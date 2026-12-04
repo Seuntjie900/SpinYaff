@@ -150,4 +150,48 @@ public class EfPrivateMessageStore(IRepository<PrivateMessage> repository, IYafD
         return context.Set<PrivateMessage>()
             .LongCount(m => ((m.Flags & 2) != 2 || (m.Flags & 4) != 4) && boardUsers.Contains(m.FromUserId));
     }
+
+    /// <inheritdoc />
+    public async Task<Dictionary<int, int>> GetLastConversationIdsAsync(int userId)
+    {
+        await using var context = factory.CreateDbContext();
+
+        var sent = await context.Set<PrivateMessage>().Where(p => p.FromUserId == userId && (p.Flags & 2) != 2)
+                       .GroupBy(p => p.ToUserId).Select(g => new { g.Key, Id = g.Max(p => p.ID) })
+                       .ToDictionaryAsync(x => x.Key, x => x.Id);
+
+        var received = await context.Set<PrivateMessage>().Where(p => p.ToUserId == userId && (p.Flags & 4) != 4)
+                           .GroupBy(p => p.FromUserId).Select(g => new { g.Key, Id = g.Max(p => p.ID) })
+                           .ToDictionaryAsync(x => x.Key, x => x.Id);
+
+        return MergeLastIds(sent, received);
+    }
+
+    /// <inheritdoc />
+    public async Task MarkAllReadAsync(int toUserId)
+    {
+        await using var context = factory.CreateDbContext();
+
+        await context.Set<PrivateMessage>().Where(p => p.ToUserId == toUserId)
+            .ExecuteUpdateAsync(s => s.SetProperty(p => p.Flags, p => p.Flags | 1));
+    }
+
+    /// <summary>
+    /// Keeps the higher id of the sent and the received messages of each conversation.
+    /// </summary>
+    /// <param name="sent">The last sent message id by the receiving user id.</param>
+    /// <param name="received">The last received message id by the sending user id.</param>
+    /// <returns>The merged ids (in <paramref name="sent"/>).</returns>
+    private static Dictionary<int, int> MergeLastIds(Dictionary<int, int> sent, Dictionary<int, int> received)
+    {
+        foreach (var (otherUserId, id) in received)
+        {
+            if (!sent.TryGetValue(otherUserId, out var sentId) || sentId < id)
+            {
+                sent[otherUserId] = id;
+            }
+        }
+
+        return sent;
+    }
 }

@@ -127,4 +127,20 @@ public class OrmLiteUserAlbumImageStore : IUserAlbumImageStore
                 Downloads = 0
             });
     }
+
+    /// <inheritdoc />
+    public Dictionary<int, int> CountByAlbums(List<int> albumIds)
+    {
+        return this.repository.DbAccess.Execute(
+            db =>
+            {
+                var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserAlbumImage>();
+
+                expression.Where(x => Sql.In(x.AlbumID, albumIds))
+                    .GroupBy(x => x.AlbumID)
+                    .Select(x => new { x.AlbumID, Count = Sql.Count(x.ID) });
+
+                return db.Connection.Dictionary<int, int>(expression);
+            });
+    }
 }

@@ -102,5 +102,25 @@ public static class PrivateMessageRepositoryExtensions
         {
             return repository.Stores.Get<IPrivateMessageStore>().CountBoardMessages(boardId);
         }
+
+        /// <summary>
+        /// The id of the last message of each conversation of the user, by the id of the other user.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <returns>The last message id by the id of the other user.</returns>
+        public Task<Dictionary<int, int>> GetLastConversationIdsAsync(int userId)
+        {
+            return repository.Stores.Get<IPrivateMessageStore>().GetLastConversationIdsAsync(userId);
+        }
+
+        /// <summary>
+        /// Marks all private messages to the user as read.
+        /// </summary>
+        /// <param name="toUserId">The id of the receiving user.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        public Task MarkAllReadAsync(int toUserId)
+        {
+            return repository.Stores.Get<IPrivateMessageStore>().MarkAllReadAsync(toUserId);
+        }
     }
 }

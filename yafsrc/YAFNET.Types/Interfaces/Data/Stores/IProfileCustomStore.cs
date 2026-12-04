@@ -44,4 +44,11 @@ public interface IProfileCustomStore
     /// The user id.
     /// </param>
     List<Tuple<ProfileCustom, ProfileDefinition>> ListByUser(int userId);
+
+    /// <summary>
+    /// The number of the users with a value of each profile definition of the board (50-09).
+    /// </summary>
+    /// <param name="boardId">The board id.</param>
+    /// <returns>The user count by profile definition id; definitions without values are left out.</returns>
+    Task<Dictionary<int, int>> UsageCountsAsync(int boardId);
 }

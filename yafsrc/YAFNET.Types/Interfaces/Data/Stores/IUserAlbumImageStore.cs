@@ -133,4 +133,11 @@ public interface IUserAlbumImageStore
     /// the content type.
     /// </param>
     void Save(int? imageId, int albumId, string caption, string fileName, int bytes, string contentType);
+
+    /// <summary>
+    /// The number of the images of each album (50-09).
+    /// </summary>
+    /// <param name="albumIds">The album ids.</param>
+    /// <returns>The image count by album id; albums without images are left out.</returns>
+    Dictionary<int, int> CountByAlbums(List<int> albumIds);
 }

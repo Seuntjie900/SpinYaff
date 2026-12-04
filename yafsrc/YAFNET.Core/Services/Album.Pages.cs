@@ -84,17 +84,7 @@ public partial class Album
         // the number of the images of each album (one query)
         var ids = albums.Select(x => x.ID).ToList();
 
-        var imageCounts = this.GetRepository<UserAlbumImage>().DbAccess.Execute(
-            db =>
-            {
-                var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserAlbumImage>();
-
-                expression.Where(x => Sql.In(x.AlbumID, ids))
-                    .GroupBy(x => x.AlbumID)
-                    .Select(x => new { x.AlbumID, Count = Sql.Count(x.ID) });
-
-                return db.Connection.Dictionary<int, int>(expression);
-            });
+        var imageCounts = this.GetRepository<UserAlbumImage>().CountByAlbums(ids);
 
         return (albums, imageCounts);
     }

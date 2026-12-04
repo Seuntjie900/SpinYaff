@@ -26,6 +26,7 @@ namespace YAF.Core.Data.OrmLite;
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 using YAF.Core.Model;
 using YAF.Types.Interfaces.Data.Stores;
@@ -63,5 +64,21 @@ public class OrmLiteProfileCustomStore : IProfileCustomStore
 
         return repository.DbAccess.Execute(
             db => db.Connection.SelectMulti<ProfileCustom, ProfileDefinition>(expression));
+    }
+
+    /// <inheritdoc />
+    public Task<Dictionary<int, int>> UsageCountsAsync(int boardId)
+    {
+        return this.repository.DbAccess.ExecuteAsync(
+            db =>
+            {
+                var expression = OrmLiteConfig.DialectProvider.SqlExpression<ProfileCustom>()
+                    .Join<ProfileDefinition>((c, d) => d.ID == c.ProfileDefinitionID)
+                    .Where<ProfileDefinition>(d => d.BoardID == boardId)
+                    .GroupBy(c => c.ProfileDefinitionID)
+                    .Select(c => new { c.ProfileDefinitionID, Count = Sql.CountDistinct(c.UserID) });
+
+                return db.DictionaryAsync<int, int>(expression);
+            });
     }
 }
