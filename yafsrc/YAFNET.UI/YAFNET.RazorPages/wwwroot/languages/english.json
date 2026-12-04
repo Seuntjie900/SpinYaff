@@ -15779,6 +15779,14 @@
                 {
                     "@tag": "CHANNEL_DIGEST",
                     "#text": "Digest"
+                },
+                {
+                    "@tag": "MESSAGE_NEEDS_APPROVAL_MSG",
+                    "#text": "A message in the forum {1} needs approval"
+                },
+                {
+                    "@tag": "MESSAGE_REPORTED_MSG",
+                    "#text": "{0} reported a message in the forum {1}"
                 }
             ]
         },

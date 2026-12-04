@@ -181,10 +181,13 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
                              FilterRecipients = false,
                              Key = NotificationTypeKeys.MessageNeedsApproval,
                              Category = ModerationCategory,
-                             Supported = email,
+
+                             // the notification list is new for the moderators: they can switch it on
+                             Supported = email | inApp,
                              DefaultEnabled = email,
                              TextPage = "NOTIFICATION",
                              TitleTag = "TYPE_MESSAGE_NEEDS_APPROVAL",
+                             InboxTextTag = "MESSAGE_NEEDS_APPROVAL_MSG",
                              EmailTemplate = "NOTIFICATION_ON_MODERATOR_MESSAGE_APPROVAL",
                              EmailSubjectPage = "COMMON",
                              EmailSubjectTag = "NOTIFICATION_ON_MODERATOR_MESSAGE_APPROVAL",
@@ -196,10 +199,13 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
                              FilterRecipients = false,
                              Key = NotificationTypeKeys.MessageReported,
                              Category = ModerationCategory,
-                             Supported = email,
+
+                             // the notification list is new for the moderators: they can switch it on
+                             Supported = email | inApp,
                              DefaultEnabled = email,
                              TextPage = "NOTIFICATION",
                              TitleTag = "TYPE_MESSAGE_REPORTED",
+                             InboxTextTag = "MESSAGE_REPORTED_MSG",
                              EmailTemplate = "NOTIFICATION_ON_MODERATOR_REPORTED_MESSAGE",
                              EmailSubjectPage = "COMMON",
                              EmailSubjectTag = "NOTIFICATION_ON_MODERATOR_REPORTED_MESSAGE",

@@ -26,6 +26,7 @@ namespace YAF.Core.Services;
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Threading.Tasks;
 using System.Web;
 
@@ -75,67 +76,47 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     /// <param name="isSpamMessage">if set to <c>true</c> [is spam message].</param>
     public async Task ToModeratorsThatMessageNeedsApprovalAsync(int forumId, int newMessageId, bool isSpamMessage)
     {
-        // the moderators by id (the names are only unique per board)
-        var moderators = await this.Get<IForumAccessService>().GetUsersWithRightAsync(forumId, ForumRight.Moderate);
-
-        var forumLink = this.Get<ILinkBuilder>().ForumUrl;
+        var template = isSpamMessage
+                           ? "NOTIFICATION_ON_MODERATOR_SPAMMESSAGE_APPROVAL"
+                           : "NOTIFICATION_ON_MODERATOR_MESSAGE_APPROVAL";
 
         var adminLink = this.Get<ILinkBuilder>().GetAbsoluteLink(ForumPages.Moderate_UnapprovedPosts, new {f = forumId});
 
-        // send each message...
-        foreach (var user in moderators)
-        {
-            if (user.Email.IsNotSet())
-            {
-                continue;
-            }
-
-            var languageFile = UserHelper.GetUserLanguageFile(user);
-
-            var subject = string.Format(
-                this.Get<ILocalization>().GetText(
-                    "COMMON",
-                    isSpamMessage
-                        ? "NOTIFICATION_ON_MODERATOR_SPAMMESSAGE_APPROVAL"
-                        : "NOTIFICATION_ON_MODERATOR_MESSAGE_APPROVAL",
-                    languageFile),
-                this.BoardSettings.Name);
-
-            var notifyModerators =
-                new TemplateEmail(
-                    isSpamMessage
-                        ? "NOTIFICATION_ON_MODERATOR_SPAMMESSAGE_APPROVAL"
-                        : "NOTIFICATION_ON_MODERATOR_MESSAGE_APPROVAL")
-                    {
-                        TemplateLanguageFile = languageFile,
-                        TemplateParams =
-                            {
-                                ["{user}"] = user.Name,
-                                ["{adminlink}"] = adminLink,
-                                ["{forumlink}"] = forumLink
-                            }
-                    };
-
-            await this.SendNotificationMailAsync(
-                () => notifyModerators.SendEmailAsync(new MailboxAddress(user.DisplayOrUserName(), user.Email), subject),
-                "Approval");
-        }
+        // the moderators of the forum (by id, the names are only unique per board): the mail, and the notification
+        // list for the moderators who switch it on
+        await this.Get<INotificationService>().SendAsync(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.MessageNeedsApproval,
+                    Recipients = RecipientSpec.ForumModerators(forumId),
+                    Entity = new EntityRef("Forum.UnapprovedMessage", newMessageId.ToString(CultureInfo.InvariantCulture)),
+                    Url = adminLink,
+                    Payload = new { Title = await this.GetForumNameAsync(forumId) },
+                    EmailTemplate = template,
+                    EmailSubjectTag = template,
+                    EmailUserName = true,
+                    TemplateParams =
+                        {
+                            ["{adminlink}"] = adminLink,
+                            ["{forumlink}"] = this.Get<ILinkBuilder>().ForumUrl
+                        }
+                });
     }
 
     /// <summary>
     /// Sends Notifications to Moderators that a Message was Reported
     /// </summary>
     /// <param name="pageForumId">
-    ///     The page Forum ID.
+    /// The page Forum ID.
     /// </param>
     /// <param name="reportedMessageId">
-    ///     The reported message id.
+    /// The reported message id.
     /// </param>
     /// <param name="reporter">
-    ///     The reporter.
+    /// The reporter.
     /// </param>
     /// <param name="reportText">
-    ///     The report Text.
+    /// The report Text.
     /// </param>
     public async Task ToModeratorsThatMessageWasReportedAsync(
         int pageForumId,
@@ -145,51 +126,31 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     {
         try
         {
-            // the moderators by id (the names are only unique per board)
-            var moderators = await this.Get<IForumAccessService>().GetUsersWithRightAsync(pageForumId, ForumRight.Moderate);
+            var adminLink = this.Get<ILinkBuilder>().GetAbsoluteLink(
+                ForumPages.Moderate_ReportedPosts,
+                new {f = pageForumId});
 
-            // send each message...
-            foreach (var user in moderators)
-            {
-                if (user.Email.IsNotSet())
-                {
-                    continue;
-                }
-
-                var languageFile = UserHelper.GetUserLanguageFile(user);
-
-                var subject = string.Format(
-                    this.Get<ILocalization>().GetText(
-                        "COMMON",
-                        "NOTIFICATION_ON_MODERATOR_REPORTED_MESSAGE",
-                        languageFile),
-                    this.BoardSettings.Name);
-
-                var notifyModerators = new TemplateEmail("NOTIFICATION_ON_MODERATOR_REPORTED_MESSAGE")
-                {
-                    // get the user localization...
-                    TemplateLanguageFile = languageFile,
-                    TemplateParams =
-                                                           {
-                                                               ["{user}"] = user.Name,
-                                                               ["{reason}"] = reportText,
-                                                               ["{reporter}"] =
-                                                                   this.Get<IUserDisplayName>().GetNameById(reporter),
-                                                               ["{adminlink}"] = this.Get<ILinkBuilder>()
-                                                                   .GetAbsoluteLink(
-                                                                       ForumPages.Moderate_ReportedPosts,
-                                                                       new {f = pageForumId})
-                                                           }
-                };
-
-                await notifyModerators.SendEmailAsync(
-                    new MailboxAddress(user.DisplayOrUserName(), user.Email),
-                    subject);
-            }
-        }
-        catch (MailThrottledException)
-        {
-            // the mail service wrote one warning to the event log when the mail server throttled the sending
+            // the moderators of the forum (by id, the names are only unique per board): the mail, and the
+            // notification list for the moderators who switch it on
+            await this.Get<INotificationService>().SendAsync(
+                new NotificationRequest
+                    {
+                        TypeKey = NotificationTypeKeys.MessageReported,
+                        Recipients = RecipientSpec.ForumModerators(pageForumId),
+                        FromUserId = reporter,
+                        Entity = new EntityRef(
+                            "Forum.ReportedMessage",
+                            reportedMessageId.ToString(CultureInfo.InvariantCulture)),
+                        Url = adminLink,
+                        Payload = new { Title = await this.GetForumNameAsync(pageForumId) },
+                        EmailUserName = true,
+                        TemplateParams =
+                            {
+                                ["{reason}"] = reportText,
+                                ["{reporter}"] = this.Get<IUserDisplayName>().GetNameById(reporter),
+                                ["{adminlink}"] = adminLink
+                            }
+                    });
         }
         catch (Exception x)
         {
@@ -199,6 +160,7 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
                 $"Send Message Report Notification Error for UserID {BoardContext.Current.PageUserID}");
         }
     }
+
 
     /// <summary>
     /// The to watching users.
@@ -684,6 +646,16 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         verifyEmail.TemplateParams["{forumlink}"] = $"{this.Get<ILinkBuilder>().ForumUrl}";
 
         return verifyEmail.SendEmailAsync(new MailboxAddress(user.UserName, user.Email), subject);
+    }
+
+    /// <summary>
+    /// Gets the name of a forum (the title of the notification in the notification list).
+    /// </summary>
+    /// <param name="forumId">The forum.</param>
+    /// <returns>The name, empty when the forum does not exist.</returns>
+    private async Task<string> GetForumNameAsync(int forumId)
+    {
+        return (await this.GetRepository<Forum>().GetByIdAsync(forumId))?.Name ?? string.Empty;
     }
 
     /// <summary>

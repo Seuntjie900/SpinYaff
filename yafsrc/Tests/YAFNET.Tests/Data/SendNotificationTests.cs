@@ -300,6 +300,33 @@ public class SendNotificationTests
     }
 
     [Test]
+    [Description("The moderators get the mail; a moderator who switches the notification list on also gets a row with the reporter and the forum")]
+    public async Task ToModerators_Reported_Notification_List_Test()
+    {
+        this.board.Database.AddForumAccess(this.bob, this.forum, TestDatabase.MemberAccess | AccessFlags.Flags.ModeratorAccess);
+        this.board.Database.AddForumAccess(this.carol, this.forum, TestDatabase.MemberAccess | AccessFlags.Flags.ModeratorAccess);
+
+        var registry = this.board.Resolve<YAF.Types.Notifications.INotificationTypeRegistry>();
+
+        await this.board.Resolve<YAF.Types.Notifications.INotificationPreferenceService>().SetChannelsAsync(
+            await this.Repository<User>().GetByIdAsync(this.carol),
+            registry.Get(YAF.Types.Notifications.NotificationTypeKeys.MessageReported),
+            YAF.Types.Notifications.NotificationChannels.Email | YAF.Types.Notifications.NotificationChannels.InApp);
+
+        await this.Notifications.ToModeratorsThatMessageWasReportedAsync(this.forum, 1, this.alice, "spam");
+
+        this.mail.Recipients.Should().BeEquivalentTo("bob@example.com", "carol@example.com");
+
+        var rows = await this.Repository<Activity>().GetAsync(a => a.Notification);
+
+        var row = rows.Should().ContainSingle().Which;
+
+        (row.UserID, row.TypeKey, row.FromUserID, row.Flags).Should()
+            .Be((this.carol, YAF.Types.Notifications.NotificationTypeKeys.MessageReported, (int?)this.alice, 0));
+        row.Data.Should().Be("{\"Title\":\"Forum\"}");
+    }
+
+    [Test]
     [Description("A new topic creates 'new topic in watched forum' activities")]
     public async Task ToWatchingUsers_New_Topic_Test()
     {
