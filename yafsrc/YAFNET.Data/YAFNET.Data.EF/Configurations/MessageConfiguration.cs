@@ -72,10 +72,10 @@ public sealed class MessageConfiguration(YafDbNames names) : IEntityTypeConfigur
             .HasConstraintName(names.ForeignKey("Message", "User", "UserID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.TopicID).HasDatabaseName(names.Index("Message", "TopicID", false));
+        builder.HasIndex(x => x.TopicID, names.Index("Message", "TopicID", false));
 
-        builder.HasIndex(x => x.UserID).HasDatabaseName(names.Index("Message", "UserID", false));
+        builder.HasIndex(x => x.UserID, names.Index("Message", "UserID", false));
 
-        builder.HasIndex(x => x.Flags).HasDatabaseName(names.Index("Message", "Flags", false));
+        builder.HasIndex(x => x.Flags, names.Index("Message", "Flags", false));
     }
 }

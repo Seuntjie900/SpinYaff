@@ -76,6 +76,16 @@ public class YafDbNames
     }
 
     /// <summary>
+    /// Gets the name of the primary key constraint of a table with a composite key.
+    /// </summary>
+    /// <param name="modelName">The model name.</param>
+    /// <returns>The constraint name.</returns>
+    public virtual string CompositePrimaryKey(string modelName)
+    {
+        return this.PrimaryKey(modelName);
+    }
+
+    /// <summary>
     /// Gets the name of a foreign key constraint: <c>FK_{table}_{referenced table}_{column}</c>.
     /// </summary>
     /// <param name="modelName">The model name.</param>
@@ -109,6 +119,16 @@ public class YafDbNames
     public virtual string UniqueConstraint(string modelName, params string[] columnNames)
     {
         return $"UC_{this.Table(modelName)}_{string.Join("_", columnNames)}";
+    }
+
+    /// <summary>
+    /// Gets the name of a constraint the model names itself (e.g. <c>[UniqueConstraint(Name = ...)]</c>).
+    /// </summary>
+    /// <param name="name">The name in the model.</param>
+    /// <returns>The constraint name.</returns>
+    public virtual string NamedConstraint(string name)
+    {
+        return name;
     }
 
     /// <summary>

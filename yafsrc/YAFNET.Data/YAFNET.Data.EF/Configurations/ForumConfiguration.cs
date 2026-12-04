@@ -77,12 +77,12 @@ public sealed class ForumConfiguration(YafDbNames names) : IEntityTypeConfigurat
             .HasConstraintName(names.ForeignKey("Forum", "User", "LastUserID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.CategoryID).HasDatabaseName(names.Index("Forum", "CategoryID", false));
+        builder.HasIndex(x => x.CategoryID, names.Index("Forum", "CategoryID", false));
 
-        builder.HasIndex(x => x.ParentID).HasDatabaseName(names.Index("Forum", "ParentID", false));
+        builder.HasIndex(x => x.ParentID, names.Index("Forum", "ParentID", false));
 
-        builder.HasIndex(x => x.Flags).HasDatabaseName(names.Index("Forum", "Flags", false));
+        builder.HasIndex(x => x.Flags, names.Index("Forum", "Flags", false));
 
-        builder.HasIndex(x => new { x.CategoryID, x.Name }).HasDatabaseName(names.UniqueConstraint("Forum", "CategoryID", "Name")).IsUnique();
+        builder.HasIndex(x => new { x.CategoryID, x.Name }, names.UniqueConstraint("Forum", "CategoryID", "Name")).IsUnique();
     }
 }

@@ -39,7 +39,7 @@ public sealed class IgnoreUserConfiguration(YafDbNames names) : IEntityTypeConfi
     public void Configure(EntityTypeBuilder<IgnoreUser> builder)
     {
         builder.ToTable(names.Table("IgnoreUser"), names.Schema);
-        builder.HasKey(x => new { x.UserID, x.IgnoredUserID }).HasName(names.PrimaryKey("IgnoreUser"));
+        builder.HasKey(x => new { x.UserID, x.IgnoredUserID }).HasName(names.CompositePrimaryKey("IgnoreUser"));
 
         builder.Property(x => x.UserID).ValueGeneratedNever();
         builder.Property(x => x.IgnoredUserID).ValueGeneratedNever();

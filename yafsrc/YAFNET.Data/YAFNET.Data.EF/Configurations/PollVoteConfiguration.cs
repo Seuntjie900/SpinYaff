@@ -50,8 +50,8 @@ public sealed class PollVoteConfiguration(YafDbNames names) : IEntityTypeConfigu
             .HasConstraintName(names.ForeignKey("PollVote", "Poll", "PollID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.PollID).HasDatabaseName(names.Index("PollVote", "PollID", false));
+        builder.HasIndex(x => x.PollID, names.Index("PollVote", "PollID", false));
 
-        builder.HasIndex(x => x.UserID).HasDatabaseName(names.Index("PollVote", "UserID", false));
+        builder.HasIndex(x => x.UserID, names.Index("PollVote", "UserID", false));
     }
 }

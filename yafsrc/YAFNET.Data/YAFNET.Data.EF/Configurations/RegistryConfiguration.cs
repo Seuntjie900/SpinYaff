@@ -50,8 +50,8 @@ public sealed class RegistryConfiguration(YafDbNames names) : IEntityTypeConfigu
             .HasConstraintName(names.ForeignKey("Registry", "Board", "BoardID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.Name).HasDatabaseName(names.Index("Registry", "Name", false));
+        builder.HasIndex(x => x.Name, names.Index("Registry", "Name", false));
 
-        builder.HasIndex(x => x.BoardID).HasDatabaseName(names.Index("Registry", "BoardID", false));
+        builder.HasIndex(x => x.BoardID, names.Index("Registry", "BoardID", false));
     }
 }

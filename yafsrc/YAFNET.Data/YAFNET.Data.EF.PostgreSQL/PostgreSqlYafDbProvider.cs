@@ -25,6 +25,7 @@
 namespace YAF.Data.EF.PostgreSQL;
 
 using System;
+using System.Linq;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
@@ -92,7 +93,14 @@ public class PostgreSqlYafDbProvider : IYafDbProvider
                     property.SetColumnType("timestamp without time zone");
                     property.SetValueConverter(UtcDateTime);
                 }
+                else if ((Nullable.GetUnderlyingType(property.ClrType) ?? property.ClrType) is var type && (type == typeof(short) || type == typeof(byte)))
+                {
+                    // the PostgreSQL dialect of OrmLite creates the short and byte columns as integer
+                    property.SetProviderClrType(typeof(int));
+                }
             }
+
+            MergeUniqueIndexIntoPrimaryKey(entityType);
 
             // OrmLite creates the auto increment keys as serial columns
             foreach (var key in entityType.GetKeys())
@@ -106,6 +114,26 @@ public class PostgreSqlYafDbProvider : IYafDbProvider
                     }
                 }
             }
+        }
+    }
+
+    /// <summary>
+    /// A unique constraint on the primary key columns (<c>[UniqueConstraint(nameof(ID))]</c>): PostgreSQL creates
+    /// one constraint, the primary key, with the name of the unique constraint.
+    /// </summary>
+    private static void MergeUniqueIndexIntoPrimaryKey(IMutableEntityType entityType)
+    {
+        var primaryKey = entityType.FindPrimaryKey();
+
+        if (primaryKey == null)
+        {
+            return;
+        }
+
+        foreach (var index in entityType.GetIndexes().Where(i => i.IsUnique && i.Properties.SequenceEqual(primaryKey.Properties)).ToList())
+        {
+            primaryKey.SetName(index.GetDatabaseName());
+            entityType.RemoveIndex(index);
         }
     }
 }
@@ -122,5 +150,36 @@ public class PostgreSqlYafDbNames(string qualifier, string schema) : YafDbNames(
     public override string PrimaryKey(string modelName)
     {
         return $"{this.Table(modelName)}_pkey";
+    }
+
+    /// <summary>
+    /// The composite primary keys: the dialect writes the name without quotes, PostgreSQL folds it to lower case.
+    /// </summary>
+    /// <param name="modelName">The model name.</param>
+    /// <returns>The constraint name.</returns>
+    public override string CompositePrimaryKey(string modelName)
+    {
+        return this.PrimaryKey(modelName).ToLowerInvariant();
+    }
+
+    /// <summary>
+    /// The unique constraints: the dialect writes the name without quotes, PostgreSQL folds it to lower case.
+    /// </summary>
+    /// <param name="modelName">The model name.</param>
+    /// <param name="columnNames">The column names.</param>
+    /// <returns>The constraint name.</returns>
+    public override string UniqueConstraint(string modelName, params string[] columnNames)
+    {
+        return base.UniqueConstraint(modelName, columnNames).ToLowerInvariant();
+    }
+
+    /// <summary>
+    /// The named constraints: the dialect writes the name without quotes, PostgreSQL folds it to lower case.
+    /// </summary>
+    /// <param name="name">The name in the model.</param>
+    /// <returns>The constraint name.</returns>
+    public override string NamedConstraint(string name)
+    {
+        return name.ToLowerInvariant();
     }
 }

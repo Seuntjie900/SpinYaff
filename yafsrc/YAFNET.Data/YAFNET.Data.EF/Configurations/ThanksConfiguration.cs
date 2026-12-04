@@ -52,10 +52,10 @@ public sealed class ThanksConfiguration(YafDbNames names) : IEntityTypeConfigura
             .HasConstraintName(names.ForeignKey("Thanks", "User", "ThanksFromUserID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.ThanksFromUserID).HasDatabaseName(names.Index("Thanks", "ThanksFromUserID", false));
+        builder.HasIndex(x => x.ThanksFromUserID, names.Index("Thanks", "ThanksFromUserID", false));
 
-        builder.HasIndex(x => x.ThanksToUserID).HasDatabaseName(names.Index("Thanks", "ThanksToUserID", false));
+        builder.HasIndex(x => x.ThanksToUserID, names.Index("Thanks", "ThanksToUserID", false));
 
-        builder.HasIndex(x => x.MessageID).HasDatabaseName(names.Index("Thanks", "MessageID", false));
+        builder.HasIndex(x => x.MessageID, names.Index("Thanks", "MessageID", false));
     }
 }

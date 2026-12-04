@@ -39,7 +39,7 @@ public sealed class ReputationVoteConfiguration(YafDbNames names) : IEntityTypeC
     public void Configure(EntityTypeBuilder<ReputationVote> builder)
     {
         builder.ToTable(names.Table("ReputationVote"), names.Schema);
-        builder.HasKey(x => new { x.ReputationFromUserID, x.ReputationToUserID }).HasName(names.PrimaryKey("ReputationVote"));
+        builder.HasKey(x => new { x.ReputationFromUserID, x.ReputationToUserID }).HasName(names.CompositePrimaryKey("ReputationVote"));
 
         builder.Property(x => x.ReputationFromUserID).ValueGeneratedNever();
         builder.Property(x => x.ReputationToUserID).ValueGeneratedNever();

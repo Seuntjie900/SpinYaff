@@ -56,6 +56,6 @@ public sealed class ProfileDefinitionConfiguration(YafDbNames names) : IEntityTy
             .HasConstraintName(names.ForeignKey("ProfileDefinition", "Board", "BoardID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => new { x.ID }).HasDatabaseName(names.UniqueConstraint("ProfileDefinition", "ProfileDefinitionID")).IsUnique();
+        builder.HasIndex(x => new { x.ID }, names.UniqueConstraint("ProfileDefinition", "ID")).IsUnique();
     }
 }

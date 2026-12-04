@@ -85,6 +85,6 @@ public sealed class AspNetUsersConfiguration(YafDbNames names) : IEntityTypeConf
         builder.Ignore(x => x.NormalizedUserName);
         builder.Ignore(x => x.NormalizedEmail);
 
-        builder.HasIndex(x => x.UserName).HasDatabaseName(names.Index("AspNetUsers", "UserName", true)).IsUnique();
+        builder.HasIndex(x => x.UserName, names.Index("AspNetUsers", "UserName", true)).IsUnique();
     }
 }

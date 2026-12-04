@@ -39,7 +39,7 @@ public sealed class UserNotificationPreferenceConfiguration(YafDbNames names) : 
     public void Configure(EntityTypeBuilder<UserNotificationPreference> builder)
     {
         builder.ToTable(names.Table("UserNotificationPreference"), names.Schema);
-        builder.HasKey(x => new { x.UserID, x.TypeKey }).HasName(names.PrimaryKey("UserNotificationPreference"));
+        builder.HasKey(x => new { x.UserID, x.TypeKey }).HasName(names.CompositePrimaryKey("UserNotificationPreference"));
 
         builder.Property(x => x.UserID).ValueGeneratedNever();
         builder.Property(x => x.TypeKey).IsRequired().HasMaxLength(128);

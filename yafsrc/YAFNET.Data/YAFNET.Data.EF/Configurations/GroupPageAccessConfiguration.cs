@@ -39,7 +39,7 @@ public sealed class GroupPageAccessConfiguration(YafDbNames names) : IEntityType
     public void Configure(EntityTypeBuilder<GroupPageAccess> builder)
     {
         builder.ToTable(names.Table("GroupPageAccess"), names.Schema);
-        builder.HasKey(x => new { x.GroupID, x.PageName }).HasName(names.PrimaryKey("GroupPageAccess"));
+        builder.HasKey(x => new { x.GroupID, x.PageName }).HasName(names.CompositePrimaryKey("GroupPageAccess"));
 
         builder.Property(x => x.GroupID).ValueGeneratedNever();
         builder.Property(x => x.PageName).IsRequired().HasMaxLength(128);

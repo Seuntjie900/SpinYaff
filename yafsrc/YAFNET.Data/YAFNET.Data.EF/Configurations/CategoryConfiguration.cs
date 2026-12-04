@@ -53,10 +53,10 @@ public sealed class CategoryConfiguration(YafDbNames names) : IEntityTypeConfigu
             .HasConstraintName(names.ForeignKey("Category", "Board", "BoardID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.BoardID).HasDatabaseName(names.Index("Category", "BoardID", false));
+        builder.HasIndex(x => x.BoardID, names.Index("Category", "BoardID", false));
 
-        builder.HasIndex(x => x.Name).HasDatabaseName(names.Index("Category", "Name", false));
+        builder.HasIndex(x => x.Name, names.Index("Category", "Name", false));
 
-        builder.HasIndex(x => new { x.BoardID, x.Name }).HasDatabaseName(names.UniqueConstraint("Category", "BoardID", "Name")).IsUnique();
+        builder.HasIndex(x => new { x.BoardID, x.Name }, names.UniqueConstraint("Category", "BoardID", "Name")).IsUnique();
     }
 }

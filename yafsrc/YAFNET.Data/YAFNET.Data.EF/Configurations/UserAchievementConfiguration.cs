@@ -39,7 +39,7 @@ public sealed class UserAchievementConfiguration(YafDbNames names) : IEntityType
     public void Configure(EntityTypeBuilder<UserAchievement> builder)
     {
         builder.ToTable(names.Table("UserAchievement"), names.Schema);
-        builder.HasKey(x => new { x.AchievementID, x.UserID }).HasName(names.PrimaryKey("UserAchievement"));
+        builder.HasKey(x => new { x.AchievementID, x.UserID }).HasName(names.CompositePrimaryKey("UserAchievement"));
 
         builder.Property(x => x.UserID).ValueGeneratedNever();
         builder.Property(x => x.AchievementID).ValueGeneratedNever();

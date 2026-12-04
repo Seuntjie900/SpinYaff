@@ -39,7 +39,7 @@ public sealed class ForumReadTrackingConfiguration(YafDbNames names) : IEntityTy
     public void Configure(EntityTypeBuilder<ForumReadTracking> builder)
     {
         builder.ToTable(names.Table("ForumReadTracking"), names.Schema);
-        builder.HasKey(x => new { x.UserID, x.ForumID }).HasName(names.PrimaryKey("ForumReadTracking"));
+        builder.HasKey(x => new { x.UserID, x.ForumID }).HasName(names.CompositePrimaryKey("ForumReadTracking"));
 
         builder.Property(x => x.UserID).ValueGeneratedNever();
         builder.Property(x => x.ForumID).ValueGeneratedNever();

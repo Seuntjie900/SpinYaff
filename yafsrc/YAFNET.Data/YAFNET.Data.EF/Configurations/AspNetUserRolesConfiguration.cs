@@ -39,7 +39,7 @@ public sealed class AspNetUserRolesConfiguration(YafDbNames names) : IEntityType
     public void Configure(EntityTypeBuilder<AspNetUserRoles> builder)
     {
         builder.ToTable(names.Table("AspNetUserRoles"), names.Schema);
-        builder.HasKey(x => new { x.UserId, x.RoleId }).HasName(names.PrimaryKey("AspNetUserRoles"));
+        builder.HasKey(x => new { x.UserId, x.RoleId }).HasName(names.CompositePrimaryKey("AspNetUserRoles"));
 
         builder.Property(x => x.UserId).IsRequired().HasMaxLength(56);
         builder.Property(x => x.RoleId).IsRequired().HasMaxLength(56);

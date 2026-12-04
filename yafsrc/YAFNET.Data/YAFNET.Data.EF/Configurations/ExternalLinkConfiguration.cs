@@ -63,8 +63,8 @@ public sealed class ExternalLinkConfiguration(YafDbNames names) : IEntityTypeCon
             .HasConstraintName(names.ForeignKey("ExternalLink", "Attachment", "AttachmentID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.TopicID).HasDatabaseName(names.Index("ExternalLink", "TopicID", false));
+        builder.HasIndex(x => x.TopicID, names.Index("ExternalLink", "TopicID", false));
 
-        builder.HasIndex(x => new { x.ExtensionName, x.EntityType, x.EntityKey, x.TopicID, x.AttachmentID }).HasDatabaseName("UC_ExternalLink_Entity").IsUnique();
+        builder.HasIndex(x => new { x.ExtensionName, x.EntityType, x.EntityKey, x.TopicID, x.AttachmentID }, names.NamedConstraint("UC_ExternalLink_Entity")).IsUnique();
     }
 }

@@ -51,8 +51,8 @@ public sealed class CheckEmailConfiguration(YafDbNames names) : IEntityTypeConfi
             .HasConstraintName(names.ForeignKey("CheckEmail", "User", "UserID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.Hash).HasDatabaseName(names.Index("CheckEmail", "Hash", false));
+        builder.HasIndex(x => x.Hash, names.Index("CheckEmail", "Hash", false));
 
-        builder.HasIndex(x => new { x.Hash }).HasDatabaseName(names.UniqueConstraint("CheckEmail", "Hash")).IsUnique();
+        builder.HasIndex(x => new { x.Hash }, names.UniqueConstraint("CheckEmail", "Hash")).IsUnique();
     }
 }

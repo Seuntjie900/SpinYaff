@@ -39,7 +39,7 @@ public sealed class UserForumConfiguration(YafDbNames names) : IEntityTypeConfig
     public void Configure(EntityTypeBuilder<UserForum> builder)
     {
         builder.ToTable(names.Table("UserForum"), names.Schema);
-        builder.HasKey(x => new { x.UserID, x.ForumID }).HasName(names.PrimaryKey("UserForum"));
+        builder.HasKey(x => new { x.UserID, x.ForumID }).HasName(names.CompositePrimaryKey("UserForum"));
 
         builder.Property(x => x.UserID).ValueGeneratedNever();
         builder.Property(x => x.ForumID).ValueGeneratedNever();

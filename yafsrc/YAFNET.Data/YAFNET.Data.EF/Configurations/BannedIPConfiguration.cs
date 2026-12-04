@@ -52,6 +52,6 @@ public sealed class BannedIPConfiguration(YafDbNames names) : IEntityTypeConfigu
             .HasConstraintName(names.ForeignKey("BannedIP", "Board", "BoardID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => new { x.BoardID, x.Mask }).HasDatabaseName(names.UniqueConstraint("BannedIP", "BoardID", "Mask")).IsUnique();
+        builder.HasIndex(x => new { x.BoardID, x.Mask }, names.UniqueConstraint("BannedIP", "BoardID", "Mask")).IsUnique();
     }
 }

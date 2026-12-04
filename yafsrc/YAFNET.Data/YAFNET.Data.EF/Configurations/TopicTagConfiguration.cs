@@ -39,7 +39,7 @@ public sealed class TopicTagConfiguration(YafDbNames names) : IEntityTypeConfigu
     public void Configure(EntityTypeBuilder<TopicTag> builder)
     {
         builder.ToTable(names.Table("TopicTag"), names.Schema);
-        builder.HasKey(x => new { x.TagID, x.TopicID }).HasName(names.PrimaryKey("TopicTag"));
+        builder.HasKey(x => new { x.TagID, x.TopicID }).HasName(names.CompositePrimaryKey("TopicTag"));
 
         builder.Property(x => x.TagID).ValueGeneratedNever();
         builder.Property(x => x.TopicID).ValueGeneratedNever();
@@ -52,6 +52,6 @@ public sealed class TopicTagConfiguration(YafDbNames names) : IEntityTypeConfigu
             .HasConstraintName(names.ForeignKey("TopicTag", "Topic", "TopicID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.TopicID).HasDatabaseName(names.Index("TopicTag", "TopicID", false));
+        builder.HasIndex(x => x.TopicID, names.Index("TopicTag", "TopicID", false));
     }
 }

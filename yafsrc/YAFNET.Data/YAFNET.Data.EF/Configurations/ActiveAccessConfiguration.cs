@@ -39,7 +39,7 @@ public sealed class ActiveAccessConfiguration(YafDbNames names) : IEntityTypeCon
     public void Configure(EntityTypeBuilder<ActiveAccess> builder)
     {
         builder.ToTable(names.Table("ActiveAccess"), names.Schema);
-        builder.HasKey(x => new { x.UserID, x.ForumID }).HasName(names.PrimaryKey("ActiveAccess"));
+        builder.HasKey(x => new { x.UserID, x.ForumID }).HasName(names.CompositePrimaryKey("ActiveAccess"));
 
         builder.Property(x => x.BoardID);
         builder.Property(x => x.DeleteAccess);

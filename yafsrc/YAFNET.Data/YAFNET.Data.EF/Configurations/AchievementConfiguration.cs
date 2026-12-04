@@ -59,6 +59,6 @@ public sealed class AchievementConfiguration(YafDbNames names) : IEntityTypeConf
         builder.Ignore(x => x.AchievementExtraType);
         builder.Ignore(x => x.HasExtraGoal);
 
-        builder.HasIndex(x => x.BoardID).HasDatabaseName(names.Index("Achievement", "BoardID", false));
+        builder.HasIndex(x => x.BoardID, names.Index("Achievement", "BoardID", false));
     }
 }

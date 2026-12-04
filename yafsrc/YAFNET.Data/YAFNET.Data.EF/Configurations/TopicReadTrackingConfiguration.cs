@@ -39,7 +39,7 @@ public sealed class TopicReadTrackingConfiguration(YafDbNames names) : IEntityTy
     public void Configure(EntityTypeBuilder<TopicReadTracking> builder)
     {
         builder.ToTable(names.Table("TopicReadTracking"), names.Schema);
-        builder.HasKey(x => new { x.UserID, x.TopicID }).HasName(names.PrimaryKey("TopicReadTracking"));
+        builder.HasKey(x => new { x.UserID, x.TopicID }).HasName(names.CompositePrimaryKey("TopicReadTracking"));
 
         builder.Property(x => x.UserID).ValueGeneratedNever();
         builder.Property(x => x.TopicID).ValueGeneratedNever();

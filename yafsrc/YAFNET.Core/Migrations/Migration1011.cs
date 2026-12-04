@@ -39,6 +39,12 @@ public class Migration1011 : MigrationBase
     /// </summary>
     public override void Up()
     {
+        // the indexes are compared before the columns are added: on PostgreSQL the schema of the columns is read on a
+        // second connection (Npgsql, KeyInfo), which waits for the lock of the ALTER TABLE of this transaction
+        var diff = this.Db.GetSchemaDiff<Activity>();
+
+        diff.Changes.RemoveAll(c => c.Type != SchemaChangeType.CreateIndex);
+
         if (!this.Db.ColumnExists<Activity>(x => x.TypeKey))
         {
             this.Db.AddColumn<Activity>(x => x.TypeKey);
@@ -65,10 +71,6 @@ public class Migration1011 : MigrationBase
         }
 
         // the index of the notification list (user, unread, date): only the missing indexes of the model are created
-        var diff = this.Db.GetSchemaDiff<Activity>();
-
-        diff.Changes.RemoveAll(c => c.Type != SchemaChangeType.CreateIndex);
-
         this.Db.ApplySchemaDiff(diff);
     }
 }

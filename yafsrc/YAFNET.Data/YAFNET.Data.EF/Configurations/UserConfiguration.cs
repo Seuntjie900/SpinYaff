@@ -45,7 +45,7 @@ public sealed class UserConfiguration(YafDbNames names) : IEntityTypeConfigurati
         builder.Property(x => x.BoardID);
         builder.Property(x => x.ProviderUserKey).HasMaxLength(255);
         builder.Property(x => x.Name).IsRequired().HasMaxLength(255);
-        builder.Property(x => x.DisplayName).IsRequired().HasMaxLength(255).HasDefaultValue("");
+        builder.Property(x => x.DisplayName).IsRequired().HasMaxLength(255);
         builder.Property(x => x.Email).HasMaxLength(255);
         builder.Property(x => x.Joined);
         builder.Property(x => x.LastVisit);
@@ -87,16 +87,16 @@ public sealed class UserConfiguration(YafDbNames names) : IEntityTypeConfigurati
             .HasConstraintName(names.ForeignKey("User", "Rank", "RankID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.BoardID).HasDatabaseName(names.Index("User", "BoardID", false));
+        builder.HasIndex(x => x.BoardID, names.Index("User", "BoardID", false));
 
-        builder.HasIndex(x => x.Name).HasDatabaseName(names.Index("User", "Name", false));
+        builder.HasIndex(x => x.Name, names.Index("User", "Name", false));
 
-        builder.HasIndex(x => x.DisplayName).HasDatabaseName(names.Index("User", "DisplayName", false));
+        builder.HasIndex(x => x.DisplayName, names.Index("User", "DisplayName", false));
 
-        builder.HasIndex(x => x.Joined).HasDatabaseName(names.Index("User", "Joined", false));
+        builder.HasIndex(x => x.Joined, names.Index("User", "Joined", false));
 
-        builder.HasIndex(x => x.UserStyle).HasDatabaseName(names.Index("User", "UserStyle", false));
+        builder.HasIndex(x => x.UserStyle, names.Index("User", "UserStyle", false));
 
-        builder.HasIndex(x => new { x.BoardID, x.Name }).HasDatabaseName(names.UniqueConstraint("User", "BoardID", "Name")).IsUnique();
+        builder.HasIndex(x => new { x.BoardID, x.Name }, names.UniqueConstraint("User", "BoardID", "Name")).IsUnique();
     }
 }

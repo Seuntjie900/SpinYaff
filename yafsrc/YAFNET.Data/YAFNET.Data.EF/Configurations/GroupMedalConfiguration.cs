@@ -39,7 +39,7 @@ public sealed class GroupMedalConfiguration(YafDbNames names) : IEntityTypeConfi
     public void Configure(EntityTypeBuilder<GroupMedal> builder)
     {
         builder.ToTable(names.Table("GroupMedal"), names.Schema);
-        builder.HasKey(x => new { x.MedalID, x.GroupID }).HasName(names.PrimaryKey("GroupMedal"));
+        builder.HasKey(x => new { x.MedalID, x.GroupID }).HasName(names.CompositePrimaryKey("GroupMedal"));
 
         builder.Property(x => x.GroupID).ValueGeneratedNever();
         builder.Property(x => x.MedalID).ValueGeneratedNever();

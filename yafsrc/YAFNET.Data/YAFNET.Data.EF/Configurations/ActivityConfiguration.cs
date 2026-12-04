@@ -57,6 +57,6 @@ public sealed class ActivityConfiguration(YafDbNames names) : IEntityTypeConfigu
         builder.Property(x => x.Data).IsMaxText();
         builder.Ignore(x => x.ActivityFlags);
 
-        builder.HasIndex(x => new { x.UserID, x.Notification, x.Created }).HasDatabaseName(names.Index("Activity", "UserID_Notification_Created", false));
+        builder.HasIndex(x => new { x.UserID, x.Notification, x.Created }, names.Index("Activity", "UserID_Notification_Created", false));
     }
 }

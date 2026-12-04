@@ -39,7 +39,7 @@ public sealed class UserMedalConfiguration(YafDbNames names) : IEntityTypeConfig
     public void Configure(EntityTypeBuilder<UserMedal> builder)
     {
         builder.ToTable(names.Table("UserMedal"), names.Schema);
-        builder.HasKey(x => new { x.MedalID, x.UserID }).HasName(names.PrimaryKey("UserMedal"));
+        builder.HasKey(x => new { x.MedalID, x.UserID }).HasName(names.CompositePrimaryKey("UserMedal"));
 
         builder.Property(x => x.UserID).ValueGeneratedNever();
         builder.Property(x => x.MedalID).ValueGeneratedNever();

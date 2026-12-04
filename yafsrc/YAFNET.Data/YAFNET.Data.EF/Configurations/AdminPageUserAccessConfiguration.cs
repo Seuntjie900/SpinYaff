@@ -39,7 +39,7 @@ public sealed class AdminPageUserAccessConfiguration(YafDbNames names) : IEntity
     public void Configure(EntityTypeBuilder<AdminPageUserAccess> builder)
     {
         builder.ToTable(names.Table("AdminPageUserAccess"), names.Schema);
-        builder.HasKey(x => new { x.UserID, x.PageName }).HasName(names.PrimaryKey("AdminPageUserAccess"));
+        builder.HasKey(x => new { x.UserID, x.PageName }).HasName(names.CompositePrimaryKey("AdminPageUserAccess"));
 
         builder.Property(x => x.UserID).ValueGeneratedNever();
         builder.Property(x => x.PageName).IsRequired().HasMaxLength(128);

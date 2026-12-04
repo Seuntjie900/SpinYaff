@@ -51,6 +51,6 @@ public sealed class BannedEmailConfiguration(YafDbNames names) : IEntityTypeConf
             .HasConstraintName(names.ForeignKey("BannedEmail", "Board", "BoardID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => new { x.BoardID, x.Mask }).HasDatabaseName(names.UniqueConstraint("BannedEmail", "BoardID", "Mask")).IsUnique();
+        builder.HasIndex(x => new { x.BoardID, x.Mask }, names.UniqueConstraint("BannedEmail", "BoardID", "Mask")).IsUnique();
     }
 }

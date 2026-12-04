@@ -39,7 +39,7 @@ public sealed class ProfileCustomConfiguration(YafDbNames names) : IEntityTypeCo
     public void Configure(EntityTypeBuilder<ProfileCustom> builder)
     {
         builder.ToTable(names.Table("ProfileCustom"), names.Schema);
-        builder.HasKey(x => new { x.ProfileDefinitionID, x.UserID }).HasName(names.PrimaryKey("ProfileCustom"));
+        builder.HasKey(x => new { x.ProfileDefinitionID, x.UserID }).HasName(names.CompositePrimaryKey("ProfileCustom"));
 
         builder.Property(x => x.ProfileDefinitionID).ValueGeneratedNever();
         builder.Property(x => x.UserID).ValueGeneratedNever();

@@ -39,7 +39,7 @@ public sealed class ActiveConfiguration(YafDbNames names) : IEntityTypeConfigura
     public void Configure(EntityTypeBuilder<Active> builder)
     {
         builder.ToTable(names.Table("Active"), names.Schema);
-        builder.HasKey(x => new { x.SessionID, x.BoardID }).HasName(names.PrimaryKey("Active"));
+        builder.HasKey(x => new { x.SessionID, x.BoardID }).HasName(names.CompositePrimaryKey("Active"));
 
         builder.Property(x => x.BoardID).ValueGeneratedNever();
         builder.Property(x => x.Browser).HasMaxLength(50);

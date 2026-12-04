@@ -59,6 +59,6 @@ public sealed class RankConfiguration(YafDbNames names) : IEntityTypeConfigurati
             .HasConstraintName(names.ForeignKey("Rank", "Board", "BoardID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => new { x.BoardID, x.Name }).HasDatabaseName(names.UniqueConstraint("Rank", "BoardID", "Name")).IsUnique();
+        builder.HasIndex(x => new { x.BoardID, x.Name }, names.UniqueConstraint("Rank", "BoardID", "Name")).IsUnique();
     }
 }

@@ -39,7 +39,7 @@ public sealed class MessageHistoryConfiguration(YafDbNames names) : IEntityTypeC
     public void Configure(EntityTypeBuilder<MessageHistory> builder)
     {
         builder.ToTable(names.Table("MessageHistory"), names.Schema);
-        builder.HasKey(x => new { x.MessageID, x.Edited }).HasName(names.PrimaryKey("MessageHistory"));
+        builder.HasKey(x => new { x.MessageID, x.Edited }).HasName(names.CompositePrimaryKey("MessageHistory"));
 
         builder.Property(x => x.MessageID).ValueGeneratedNever();
         builder.Property(x => x.Message).IsMaxText();

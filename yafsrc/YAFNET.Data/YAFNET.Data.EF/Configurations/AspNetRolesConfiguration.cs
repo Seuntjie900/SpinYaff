@@ -45,6 +45,6 @@ public sealed class AspNetRolesConfiguration(YafDbNames names) : IEntityTypeConf
         builder.Property(x => x.Name).IsRequired().HasMaxLength(50);
         builder.Ignore(x => x.NormalizedName);
 
-        builder.HasIndex(x => x.Name).HasDatabaseName(names.Index("AspNetRoles", "Name", true)).IsUnique();
+        builder.HasIndex(x => x.Name, names.Index("AspNetRoles", "Name", true)).IsUnique();
     }
 }

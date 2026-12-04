@@ -39,7 +39,7 @@ public sealed class UserGroupConfiguration(YafDbNames names) : IEntityTypeConfig
     public void Configure(EntityTypeBuilder<UserGroup> builder)
     {
         builder.ToTable(names.Table("UserGroup"), names.Schema);
-        builder.HasKey(x => new { x.UserID, x.GroupID }).HasName(names.PrimaryKey("UserGroup"));
+        builder.HasKey(x => new { x.UserID, x.GroupID }).HasName(names.CompositePrimaryKey("UserGroup"));
 
         builder.Property(x => x.UserID).ValueGeneratedNever();
         builder.Property(x => x.GroupID).ValueGeneratedNever();

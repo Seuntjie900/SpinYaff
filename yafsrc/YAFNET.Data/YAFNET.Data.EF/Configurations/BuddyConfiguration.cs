@@ -51,10 +51,10 @@ public sealed class BuddyConfiguration(YafDbNames names) : IEntityTypeConfigurat
             .HasConstraintName(names.ForeignKey("Buddy", "User", "FromUserID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.FromUserID).HasDatabaseName(names.Index("Buddy", "FromUserID", false));
+        builder.HasIndex(x => x.FromUserID, names.Index("Buddy", "FromUserID", false));
 
-        builder.HasIndex(x => x.ToUserID).HasDatabaseName(names.Index("Buddy", "ToUserID", false));
+        builder.HasIndex(x => x.ToUserID, names.Index("Buddy", "ToUserID", false));
 
-        builder.HasIndex(x => new { x.FromUserID, x.ToUserID }).HasDatabaseName(names.UniqueConstraint("Buddy", "FromUserID", "ToUserID")).IsUnique();
+        builder.HasIndex(x => new { x.FromUserID, x.ToUserID }, names.UniqueConstraint("Buddy", "FromUserID", "ToUserID")).IsUnique();
     }
 }

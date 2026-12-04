@@ -58,10 +58,10 @@ public sealed class GroupConfiguration(YafDbNames names) : IEntityTypeConfigurat
             .HasConstraintName(names.ForeignKey("Group", "Board", "BoardID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.Style).HasDatabaseName(names.Index("Group", "Style", false));
+        builder.HasIndex(x => x.Style, names.Index("Group", "Style", false));
 
-        builder.HasIndex(x => x.SortOrder).HasDatabaseName(names.Index("Group", "SortOrder", false));
+        builder.HasIndex(x => x.SortOrder, names.Index("Group", "SortOrder", false));
 
-        builder.HasIndex(x => new { x.BoardID, x.Name }).HasDatabaseName(names.UniqueConstraint("Group", "BoardID", "Name")).IsUnique();
+        builder.HasIndex(x => new { x.BoardID, x.Name }, names.UniqueConstraint("Group", "BoardID", "Name")).IsUnique();
     }
 }

@@ -55,6 +55,6 @@ public sealed class WatchTopicConfiguration(YafDbNames names) : IEntityTypeConfi
             .HasConstraintName(names.ForeignKey("WatchTopic", "User", "UserID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => new { x.TopicID, x.UserID }).HasDatabaseName(names.UniqueConstraint("WatchTopic", "TopicID", "UserID")).IsUnique();
+        builder.HasIndex(x => new { x.TopicID, x.UserID }, names.UniqueConstraint("WatchTopic", "TopicID", "UserID")).IsUnique();
     }
 }

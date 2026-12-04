@@ -84,10 +84,10 @@ public sealed class TopicConfiguration(YafDbNames names) : IEntityTypeConfigurat
             .HasConstraintName(names.ForeignKey("Topic", "User", "LastUserID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.UserID).HasDatabaseName(names.Index("Topic", "UserID", false));
+        builder.HasIndex(x => x.UserID, names.Index("Topic", "UserID", false));
 
-        builder.HasIndex(x => x.LastPosted).HasDatabaseName(names.Index("Topic", "LastPosted", false));
+        builder.HasIndex(x => x.LastPosted, names.Index("Topic", "LastPosted", false));
 
-        builder.HasIndex(x => x.Flags).HasDatabaseName(names.Index("Topic", "Flags", false));
+        builder.HasIndex(x => x.Flags, names.Index("Topic", "Flags", false));
     }
 }

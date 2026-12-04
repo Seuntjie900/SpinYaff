@@ -39,7 +39,7 @@ public sealed class ForumAccessConfiguration(YafDbNames names) : IEntityTypeConf
     public void Configure(EntityTypeBuilder<ForumAccess> builder)
     {
         builder.ToTable(names.Table("ForumAccess"), names.Schema);
-        builder.HasKey(x => new { x.GroupID, x.ForumID }).HasName(names.PrimaryKey("ForumAccess"));
+        builder.HasKey(x => new { x.GroupID, x.ForumID }).HasName(names.CompositePrimaryKey("ForumAccess"));
 
         builder.Property(x => x.GroupID).ValueGeneratedNever();
         builder.Property(x => x.ForumID).ValueGeneratedNever();
@@ -57,6 +57,6 @@ public sealed class ForumAccessConfiguration(YafDbNames names) : IEntityTypeConf
             .HasConstraintName(names.ForeignKey("ForumAccess", "AccessMask", "AccessMaskID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.ForumID).HasDatabaseName(names.Index("ForumAccess", "ForumID", false));
+        builder.HasIndex(x => x.ForumID, names.Index("ForumAccess", "ForumID", false));
     }
 }

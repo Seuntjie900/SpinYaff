@@ -39,7 +39,7 @@ public sealed class DeviceSubscriptionConfiguration(YafDbNames names) : IEntityT
     public void Configure(EntityTypeBuilder<DeviceSubscription> builder)
     {
         builder.ToTable(names.Table("DeviceSubscription"), names.Schema);
-        builder.HasKey(x => new { x.UserID, x.Device }).HasName(names.PrimaryKey("DeviceSubscription"));
+        builder.HasKey(x => new { x.UserID, x.Device }).HasName(names.CompositePrimaryKey("DeviceSubscription"));
 
         builder.Property(x => x.Device).IsRequired().IsDefaultLengthText();
         builder.Property(x => x.UserAgent).IsRequired().IsDefaultLengthText();
@@ -57,8 +57,8 @@ public sealed class DeviceSubscriptionConfiguration(YafDbNames names) : IEntityT
             .HasConstraintName(names.ForeignKey("DeviceSubscription", "Board", "BoardID"))
             .OnDelete(DeleteBehavior.NoAction);
 
-        builder.HasIndex(x => x.UserID).HasDatabaseName(names.Index("DeviceSubscription", "UserID", false));
+        builder.HasIndex(x => x.UserID, names.Index("DeviceSubscription", "UserID", false));
 
-        builder.HasIndex(x => x.BoardID).HasDatabaseName(names.Index("DeviceSubscription", "BoardID", false));
+        builder.HasIndex(x => x.BoardID, names.Index("DeviceSubscription", "BoardID", false));
     }
 }

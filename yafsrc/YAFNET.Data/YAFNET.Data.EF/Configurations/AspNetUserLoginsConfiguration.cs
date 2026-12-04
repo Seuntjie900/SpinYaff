@@ -39,7 +39,7 @@ public sealed class AspNetUserLoginsConfiguration(YafDbNames names) : IEntityTyp
     public void Configure(EntityTypeBuilder<AspNetUserLogins> builder)
     {
         builder.ToTable(names.Table("AspNetUserLogins"), names.Schema);
-        builder.HasKey(x => new { x.UserId, x.LoginProvider, x.ProviderKey }).HasName(names.PrimaryKey("AspNetUserLogins"));
+        builder.HasKey(x => new { x.UserId, x.LoginProvider, x.ProviderKey }).HasName(names.CompositePrimaryKey("AspNetUserLogins"));
 
         builder.Property(x => x.UserId).IsRequired().HasMaxLength(56);
         builder.Property(x => x.LoginProvider).IsRequired().HasMaxLength(128);

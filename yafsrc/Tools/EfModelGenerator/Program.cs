@@ -113,7 +113,7 @@ void Write(Type type, bool isView)
         if (modelDef.CompositePrimaryKeys.Count > 0)
         {
             var keys = modelDef.CompositePrimaryKeys[0].FieldNames.Select(f => $"x.{f}");
-            sb.AppendLine($"        builder.HasKey(x => new {{ {string.Join(", ", keys)} }}).HasName(names.PrimaryKey(\"{modelName}\"));");
+            sb.AppendLine($"        builder.HasKey(x => new {{ {string.Join(", ", keys)} }}).HasName(names.CompositePrimaryKey(\"{modelName}\"));");
         }
         else
         {
@@ -174,7 +174,7 @@ void Write(Type type, bool isView)
             calls.Add(length.HasValue ? $"HasMaxLength({length.Value})" : "IsDefaultLengthText()");
         }
 
-        if (fieldDef.DefaultValue != null)
+        if (!string.IsNullOrEmpty(fieldDef.DefaultValue))
         {
             calls.Add($"HasDefaultValue({DefaultLiteral(fieldDef)})");
         }
@@ -251,7 +251,7 @@ void Write(Type type, bool isView)
         {
             var name = fieldDef.IndexName != null ? $"\"{fieldDef.IndexName}\"" : $"names.Index(\"{modelName}\", \"{fieldDef.FieldName}\", {(fieldDef.IsUniqueIndex ? "true" : "false")})";
             sb.AppendLine();
-            sb.AppendLine($"        builder.HasIndex(x => x.{fieldDef.Name}).HasDatabaseName({name}){(fieldDef.IsUniqueIndex ? ".IsUnique()" : "")};");
+            sb.AppendLine($"        builder.HasIndex(x => x.{fieldDef.Name}, {name}){(fieldDef.IsUniqueIndex ? ".IsUnique()" : "")};");
         }
 
         foreach (var index in modelDef.CompositeIndexes)
@@ -259,22 +259,22 @@ void Write(Type type, bool isView)
             var fields = index.FieldNames.Select(f => f.Split(' ')[0]).ToList();
             var name = index.Name != null ? $"\"{index.Name}\"" : $"names.Index(\"{modelName}\", \"{string.Join("_", fields.Select(f => modelDef.GetFieldDefinition(f).FieldName))}\", {(index.Unique ? "true" : "false")})";
             sb.AppendLine();
-            sb.AppendLine($"        builder.HasIndex(x => new {{ {string.Join(", ", fields.Select(f => $"x.{f}"))} }}).HasDatabaseName({name}){(index.Unique ? ".IsUnique()" : "")};");
+            sb.AppendLine($"        builder.HasIndex(x => new {{ {string.Join(", ", fields.Select(f => $"x.{f}"))} }}, {name}){(index.Unique ? ".IsUnique()" : "")};");
         }
 
         // unique constraints, mapped as unique indexes with the constraint name
         foreach (var fieldDef in modelDef.FieldDefinitions.Where(f => f.IsUniqueConstraint))
         {
             sb.AppendLine();
-            sb.AppendLine($"        builder.HasIndex(x => x.{fieldDef.Name}).HasDatabaseName(names.UniqueConstraint(\"{modelName}\", \"{fieldDef.FieldName}\")).IsUnique();");
+            sb.AppendLine($"        builder.HasIndex(x => x.{fieldDef.Name}, names.UniqueConstraint(\"{modelName}\", \"{fieldDef.FieldName}\")).IsUnique();");
         }
 
         foreach (var constraint in modelDef.UniqueConstraints)
         {
             var fields = constraint.FieldNames.ToList();
-            var name = constraint.Name != null ? $"\"{constraint.Name}\"" : $"names.UniqueConstraint(\"{modelName}\", {string.Join(", ", fields.Select(f => $"\"{modelDef.GetFieldDefinition(f)?.FieldName ?? f}\""))})";
+            var name = constraint.Name != null ? $"names.NamedConstraint(\"{constraint.Name}\")" : $"names.UniqueConstraint(\"{modelName}\", {string.Join(", ", fields.Select(f => $"\"{f}\""))})";
             sb.AppendLine();
-            sb.AppendLine($"        builder.HasIndex(x => new {{ {string.Join(", ", fields.Select(f => $"x.{modelDef.GetFieldDefinition(f)?.Name ?? f}"))} }}).HasDatabaseName({name}).IsUnique();");
+            sb.AppendLine($"        builder.HasIndex(x => new {{ {string.Join(", ", fields.Select(f => $"x.{modelDef.GetFieldDefinition(f)?.Name ?? f}"))} }}, {name}).IsUnique();");
         }
     }
 
