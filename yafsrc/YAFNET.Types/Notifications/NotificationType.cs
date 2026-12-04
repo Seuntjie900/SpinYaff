@@ -74,10 +74,26 @@ public sealed class NotificationType
     public string InboxTextTag { get; init; }
 
     /// <summary>
-    /// Gets the name of the e-mail template (page <c>TEMPLATES</c>: <c>&lt;name&gt;_TEXT</c>; the subject is the tag
-    /// <c>&lt;name&gt;_SUBJECT</c> of the <see cref="TextPage"/>, formatted with the name of the forum).
+    /// Gets the name of the e-mail template (page <c>TEMPLATES</c>, the text is <c>&lt;name&gt;_TEXT</c>).
     /// </summary>
     public string EmailTemplate { get; init; }
+
+    /// <summary>
+    /// Gets the localization page of the e-mail subject; null for the <see cref="TextPage"/>.
+    /// </summary>
+    public string EmailSubjectPage { get; init; }
+
+    /// <summary>
+    /// Gets the tag of the e-mail subject, formatted with the name of the forum (<c>{0}</c>).
+    /// </summary>
+    public string EmailSubjectTag { get; init; }
+
+    /// <summary>
+    /// Gets a value indicating whether the notification service leaves out the recipients who should not get it: users
+    /// who are not approved, deleted or suspended, guests, and users who ignore the user who caused it. The types
+    /// of the forum choose their recipients themselves (as before) and turn it off.
+    /// </summary>
+    public bool FilterRecipients { get; init; } = true;
 
     /// <summary>
     /// Gets the Font Awesome icon in the notification list (e.g. <c>at</c>).

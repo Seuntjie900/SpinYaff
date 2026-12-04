@@ -64,6 +64,7 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
 
         yield return new NotificationType
                          {
+                             FilterRecipients = false,
                              Key = NotificationTypeKeys.Mention,
                              Category = ForumCategory,
                              Supported = inApp,
@@ -76,6 +77,7 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
 
         yield return new NotificationType
                          {
+                             FilterRecipients = false,
                              Key = NotificationTypeKeys.Quote,
                              Category = ForumCategory,
                              Supported = inApp,
@@ -88,6 +90,7 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
 
         yield return new NotificationType
                          {
+                             FilterRecipients = false,
                              Key = NotificationTypeKeys.ThanksReceived,
                              Category = ForumCategory,
                              Supported = inApp,
@@ -100,6 +103,7 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
 
         yield return new NotificationType
                          {
+                             FilterRecipients = false,
                              Key = NotificationTypeKeys.WatchForumReply,
                              Category = ForumCategory,
                              Supported = watch,
@@ -108,11 +112,14 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
                              TitleTag = "WATCH_FORUM_REPLY",
                              InboxTextTag = "WATCH_FORUM_MSG",
                              EmailTemplate = "TOPICPOST",
+                             EmailSubjectPage = "COMMON",
+                             EmailSubjectTag = "TOPIC_NOTIFICATION_SUBJECT",
                              Icon = "comments"
                          };
 
         yield return new NotificationType
                          {
+                             FilterRecipients = false,
                              Key = NotificationTypeKeys.WatchTopicReply,
                              Category = ForumCategory,
                              Supported = watch,
@@ -121,12 +128,15 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
                              TitleTag = "WATCH_TOPIC_REPLY",
                              InboxTextTag = "WATCH_TOPIC_MSG",
                              EmailTemplate = "TOPICPOST",
+                             EmailSubjectPage = "COMMON",
+                             EmailSubjectTag = "TOPIC_NOTIFICATION_SUBJECT",
                              Icon = "comment"
                          };
 
         // stored as read: the new friends are no alert today
         yield return new NotificationType
                          {
+                             FilterRecipients = false,
                              Key = NotificationTypeKeys.BecameFriends,
                              Category = SocialCategory,
                              Supported = inApp,
@@ -140,6 +150,7 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
 
         yield return new NotificationType
                          {
+                             FilterRecipients = false,
                              Key = NotificationTypeKeys.AchievementUnlocked,
                              Category = SocialCategory,
                              Supported = inApp,
@@ -152,6 +163,7 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
 
         yield return new NotificationType
                          {
+                             FilterRecipients = false,
                              Key = NotificationTypeKeys.MedalAwarded,
                              Category = SocialCategory,
                              Supported = email,
@@ -159,11 +171,14 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
                              TextPage = "NOTIFICATION",
                              TitleTag = "TYPE_MEDAL_AWARDED",
                              EmailTemplate = "NOTIFICATION_ON_MEDAL_AWARDED",
+                             EmailSubjectPage = "COMMON",
+                             EmailSubjectTag = "NOTIFICATION_ON_MEDAL_AWARDED_SUBJECT",
                              Icon = "medal"
                          };
 
         yield return new NotificationType
                          {
+                             FilterRecipients = false,
                              Key = NotificationTypeKeys.MessageNeedsApproval,
                              Category = ModerationCategory,
                              Supported = email,
@@ -171,11 +186,14 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
                              TextPage = "NOTIFICATION",
                              TitleTag = "TYPE_MESSAGE_NEEDS_APPROVAL",
                              EmailTemplate = "NOTIFICATION_ON_MODERATOR_MESSAGE_APPROVAL",
+                             EmailSubjectPage = "COMMON",
+                             EmailSubjectTag = "NOTIFICATION_ON_MODERATOR_MESSAGE_APPROVAL",
                              Icon = "user-check"
                          };
 
         yield return new NotificationType
                          {
+                             FilterRecipients = false,
                              Key = NotificationTypeKeys.MessageReported,
                              Category = ModerationCategory,
                              Supported = email,
@@ -183,19 +201,21 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
                              TextPage = "NOTIFICATION",
                              TitleTag = "TYPE_MESSAGE_REPORTED",
                              EmailTemplate = "NOTIFICATION_ON_MODERATOR_REPORTED_MESSAGE",
+                             EmailSubjectPage = "COMMON",
+                             EmailSubjectTag = "NOTIFICATION_ON_MODERATOR_REPORTED_MESSAGE",
                              Icon = "flag"
                          };
 
-        yield return Account(NotificationTypeKeys.RoleAssigned, "TYPE_ROLE_ASSIGNED", "NOTIFICATION_ROLE_ASSIGNMENT", false);
-        yield return Account(NotificationTypeKeys.RoleUnassigned, "TYPE_ROLE_UNASSIGNED", "NOTIFICATION_ROLE_UNASSIGNMENT", false);
-        yield return Account(NotificationTypeKeys.Suspended, "TYPE_SUSPENDED", "NOTIFICATION_ON_SUSPENDING_USER", true);
-        yield return Account(NotificationTypeKeys.SuspensionEnded, "TYPE_SUSPENSION_ENDED", "NOTIFICATION_ON_SUSPENDING_ENDED_USER", true);
-        yield return Account(NotificationTypeKeys.Welcome, "TYPE_WELCOME", "NOTIFICATION_ON_WELCOME_USER", true);
-        yield return Account(NotificationTypeKeys.Verify, "TYPE_VERIFY", "VERIFYEMAIL", true);
-        yield return Account(NotificationTypeKeys.PasswordReset, "TYPE_PASSWORD_RESET", "RESET_PASS", true);
-        yield return Account(NotificationTypeKeys.Created, "TYPE_ACCOUNT_CREATED", null, true);
-        yield return Account(NotificationTypeKeys.RegisteredAdmin, "TYPE_REGISTERED_ADMIN", "NOTIFICATION_ON_USER_REGISTER", true);
-        yield return Account(NotificationTypeKeys.SpamBotAdmin, "TYPE_SPAMBOT_ADMIN", "NOTIFICATION_ON_BOT_USER_REGISTER", true);
+        yield return Account(NotificationTypeKeys.RoleAssigned, "TYPE_ROLE_ASSIGNED", "NOTIFICATION_ROLE_ASSIGNMENT", "COMMON", "NOTIFICATION_ROLE_ASSIGNMENT_SUBJECT", false);
+        yield return Account(NotificationTypeKeys.RoleUnassigned, "TYPE_ROLE_UNASSIGNED", "NOTIFICATION_ROLE_UNASSIGNMENT", "COMMON", "NOTIFICATION_ROLE_ASSIGNMENT_SUBJECT", false);
+        yield return Account(NotificationTypeKeys.Suspended, "TYPE_SUSPENDED", "NOTIFICATION_ON_SUSPENDING_USER", "COMMON", "NOTIFICATION_ON_SUSPENDING_USER_SUBJECT", true);
+        yield return Account(NotificationTypeKeys.SuspensionEnded, "TYPE_SUSPENSION_ENDED", "NOTIFICATION_ON_SUSPENDING_ENDED_USER", "COMMON", "NOTIFICATION_ON_SUSPENDING_USER_SUBJECT", true);
+        yield return Account(NotificationTypeKeys.Welcome, "TYPE_WELCOME", "NOTIFICATION_ON_WELCOME_USER", "COMMON", "NOTIFICATION_ON_WELCOME_USER_SUBJECT", true);
+        yield return Account(NotificationTypeKeys.Verify, "TYPE_VERIFY", "VERIFYEMAIL", "REGISTER", "VERIFICATION_EMAIL_SUBJECT", true);
+        yield return Account(NotificationTypeKeys.PasswordReset, "TYPE_PASSWORD_RESET", "RESET_PASS", "REGISTER", "RESET_PASS_EMAIL_SUBJECT", true);
+        yield return Account(NotificationTypeKeys.Created, "TYPE_ACCOUNT_CREATED", null, "COMMON", "NOTIFICATION_ON_NEW_FACEBOOK_USER_SUBJECT", true);
+        yield return Account(NotificationTypeKeys.RegisteredAdmin, "TYPE_REGISTERED_ADMIN", "NOTIFICATION_ON_USER_REGISTER", "COMMON", "NOTIFICATION_ON_USER_REGISTER_EMAIL_SUBJECT", true);
+        yield return Account(NotificationTypeKeys.SpamBotAdmin, "TYPE_SPAMBOT_ADMIN", "NOTIFICATION_ON_BOT_USER_REGISTER", "COMMON", "NOTIFICATION_ON_BOT_USER_REGISTER_EMAIL_SUBJECT", true);
     }
 
     /// <summary>
@@ -204,12 +224,21 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
     /// <param name="key">The key.</param>
     /// <param name="titleTag">The title tag (page <c>NOTIFICATION</c>).</param>
     /// <param name="template">The template.</param>
+    /// <param name="subjectPage">The page of the subject.</param>
+    /// <param name="subjectTag">The tag of the subject.</param>
     /// <param name="mandatory">If the user can't switch the e-mail off.</param>
     /// <returns>The type.</returns>
-    private static NotificationType Account(string key, string titleTag, string template, bool mandatory)
+    private static NotificationType Account(
+        string key,
+        string titleTag,
+        string template,
+        string subjectPage,
+        string subjectTag,
+        bool mandatory)
     {
         return new NotificationType
                    {
+                       FilterRecipients = false,
                        Key = key,
                        Category = AccountCategory,
                        Supported = NotificationChannels.Email,
@@ -218,6 +247,8 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
                        TextPage = "NOTIFICATION",
                        TitleTag = titleTag,
                        EmailTemplate = template,
+                       EmailSubjectPage = subjectPage,
+                       EmailSubjectTag = subjectTag,
                        Icon = "user",
                        CountsAsAlert = false
                    };

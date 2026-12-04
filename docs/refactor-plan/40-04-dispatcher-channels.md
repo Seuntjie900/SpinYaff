@@ -57,3 +57,66 @@ Reserve bits 16+ for extensions.
    for the language. Pass the language explicitly).
 3. `PushChannel`.
 4. A sample test type in the test project (end-to-end: send → Activity row + e-mail recorded + push recorded).
+
+## Implementation notes
+
+1. **API** (`YAF.Types.Notifications`):
+   - `NotificationRequest` as planned. Extras:
+     - `AchievementId`;
+     - `EmailTemplate` / `EmailSubjectTag` overrides (for example the spam approval mail);
+     - `EmailUserName`: `{user}` is the user name instead of the shown name, as some forum mails do today;
+     - `PushContent`: a per-recipient push notification, for the topic push.
+   - `EntityRef` (40-02), `NotificationRecipient` (user or bare address, names, language), `NotificationDelivery`,
+     `NotificationResult` (recipients, delivered per channel, failures), `INotificationService`
+     (`SendAsync`, `MarkReadAsync(userId, entity)`).
+   - `NotificationType` gets:
+     - `EmailSubjectPage`/`EmailSubjectTag`: forum subjects live on `COMMON`/`REGISTER`, not on the type's text page;
+     - `FilterRecipients`: see 3.
+2. **Deviation**: `INotificationChannel.DeliverAsync(IReadOnlyList<NotificationDelivery>, ct)` takes every delivery of
+   one request for that channel, and returns the delivered count. One delivery at a time would mean one SMTP
+   connection per watcher. Today `ToWatchingUsersAsync` sends all mails through one connection (`SendAllAsync`),
+   and the e-mail channel does the same. A channel of an extension loops over the list.
+3. **`NotificationService`** (per scope, `[ExportService]`):
+   - Looks up the type (unknown → `ArgumentException`) and checks the payload type (`ArgumentException`). The
+     payload is serialized with `JsonDefaults.Default`.
+   - Resolves the recipients:
+     - `User`, `Users`, `Email`, `Union` are handled in the service; other specs go to `IRecipientResolver` by key
+       (40-05). An unknown key → `ArgumentException`.
+     - Users are distinct and kept in spec order, minus `ExcludeUserId`. E-mail addresses are distinct ignoring case,
+       and empty ones are skipped.
+   - **Recipient filter**: the plan's filter (unapproved, deleted, suspended, guests, users who ignore the sender)
+     applies to types with `FilterRecipients = true`, which is the default for extension types.
+     - The forum's types set it to false. Today's recipients aren't filtered that way: suspended users get watch
+       mails, and suspension mails go to suspended users. Filtering them would change behaviour.
+     - Mentions don't check ignores today either.
+   - Gets the stored preferences of all recipients in one query, then `Resolve` per recipient. A bare e-mail
+     recipient only gets `Email`.
+   - Calls each registered channel once, ordered by bit (in-app first). A channel exception is logged
+     (`"<type> Notification Error (<channel>)"`) and counted in `Failures`, never thrown.
+4. **Channels** (`[ExportService]`, per scope):
+   - `InAppChannel`: `InsertNotificationAsync` with `unread = CountsAsAlert`. For alert types it also raises
+     `ActivityNotificationEvent` (the SignalR badge) and clears `ActiveUserLazyData`, as `ActivityStream` does.
+   - `EmailChannel`: one `TemplateEmail` per recipient in the recipient's language (`UserHelper.GetUserLanguageFile`,
+     the rule of the existing mails; null for a bare address = the request's language, as today). It adds the
+     request's params and `{user}`; `TemplateEmail` adds `{forumname}`/`{forumlink}`.
+     - The subject is `string.Format(GetText(subjectPage, subjectTag, language), boardName)`.
+     - Addresses that don't parse are skipped, as the watch mails do. All messages go out with one `SendAllAsync`.
+       `MailThrottledException` is silent (the mail service has logged it).
+     - `TemplateEmail` already takes the language explicitly (`TemplateLanguageFile`), so it isn't refactored.
+   - `PushChannel`: `request.PushContent(recipient)`, or a default: title = e-mail subject, body = inbox text with
+     (sender display name, payload `Title`), the action URL, and an unread count of the alert types.
+     - It sends through the new `ISendPushNotification.SendAsync(user, notification)` (all the user's devices on the
+       current board). `SendTopicPushNotificationAsync` stays.
+     - Push is only on when VAPID is configured (40-03).
+   - **Digest**: no channel, as planned.
+5. **Tests**:
+   - `Notifications/NotificationServiceTests` uses a test type with all three channels and an extension channel on
+     bit 16. It covers:
+     - end to end: Activity row, e-mail, push, badge event, union, exclude;
+     - per-user channel choices;
+     - the recipient filter for extension types versus forum types;
+     - bare e-mail recipients;
+     - a failing mail server;
+     - invalid requests;
+     - mark read by entity.
+   - `TestInfrastructure/NotificationPipeline.Register(builder)` registers the pipeline in test containers.

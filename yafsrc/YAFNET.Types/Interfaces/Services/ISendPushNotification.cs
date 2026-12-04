@@ -43,4 +43,12 @@ public interface ISendPushNotification
     /// <param name="topicLink">The topic link.</param>
     /// <param name="languageFile">The language file of the user.</param>
     Task SendTopicPushNotificationAsync(User user, Message message, bool newTopic, string subject, string topicLink, string languageFile);
+
+    /// <summary>
+    /// Sends a push notification to the devices of a user (on the current board).
+    /// </summary>
+    /// <param name="user">The user.</param>
+    /// <param name="notification">The notification.</param>
+    /// <returns>The number of devices.</returns>
+    Task<int> SendAsync(User user, YAF.Types.Objects.PushNotification notification);
 }

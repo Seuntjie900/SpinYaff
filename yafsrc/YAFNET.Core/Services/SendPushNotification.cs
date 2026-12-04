@@ -97,6 +97,23 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
         }
     }
 
+    /// <inheritdoc />
+    public async Task<int> SendAsync(User user, PushNotification notification)
+    {
+        ArgumentNullException.ThrowIfNull(user);
+        ArgumentNullException.ThrowIfNull(notification);
+
+        var subscriptions = await this.GetRepository<DeviceSubscription>()
+            .GetAsync(d => d.BoardID == BoardContext.Current.PageBoardID && d.UserID == user.ID);
+
+        foreach (var deviceSubscription in subscriptions)
+        {
+            await this.SendPushNotificationAsync(deviceSubscription, notification);
+        }
+
+        return subscriptions.Count;
+    }
+
     /// <summary>
     /// Gets the notification of a new topic or post, in the language of the user (not of the poster).
     /// </summary>
