@@ -39,6 +39,8 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 /// <item><c>column != value</c> (and <c>!(column == value)</c>) becomes <c>column != null &amp;&amp; column != value</c>;</item>
 /// <item><c>column1 == column2</c> becomes <c>column1 != null &amp;&amp; column2 != null &amp;&amp; column1 == column2</c>.</item>
 /// </list>
+/// A "column" is any nullable or string expression that reads a row (a column, or a computation such as
+/// <c>(x.Flags &amp; 8)</c> with <c>Flags</c> nullable, 50-08), or a value-type column of a row.
 /// A comparison with the constant <c>null</c> is not changed. EF drops the checks of the columns it knows are not
 /// null; the column of an outer join keeps it, as in OrmLite.
 /// </summary>
@@ -135,29 +137,57 @@ public sealed class OrmLiteNullSemanticsInterceptor : IQueryExpressionIntercepto
         }
 
         /// <summary>
-        /// The column of the side of a comparison: a property of a parameter of the query (not a value).
+        /// The side of a comparison that is a value of the row (not a parameter): a value that can be null (a column
+        /// or an expression of the columns), or a column of a value type (null in an outer join).
         /// </summary>
-        private MemberExpression Column(Expression expression)
+        private Expression Column(Expression expression)
         {
             while (expression is UnaryExpression { NodeType: ExpressionType.Convert or ExpressionType.ConvertChecked } convert)
             {
                 expression = convert.Operand;
             }
 
-            if (expression is not MemberExpression { Member: System.Reflection.PropertyInfo } member ||
-                (member.Type != typeof(string) && !member.Type.IsValueType))
+            if (expression.Type == typeof(string) || Nullable.GetUnderlyingType(expression.Type) != null)
             {
-                return null;
+                return this.ReferencesRow(expression) ? expression : null;
             }
 
-            var root = member.Expression;
+            return expression is MemberExpression { Member: System.Reflection.PropertyInfo } member &&
+                   member.Type.IsValueType && this.ReferencesRow(member)
+                       ? member
+                       : null;
+        }
 
-            while (root is MemberExpression parent)
-            {
-                root = parent.Expression;
-            }
+        /// <summary>
+        /// Whether the expression reads a parameter of a lambda of the query (a row).
+        /// </summary>
+        private bool ReferencesRow(Expression expression)
+        {
+            var finder = new ParameterFinder(this.lambdaParameters);
 
-            return root is ParameterExpression parameter && this.lambdaParameters.Contains(parameter) ? member : null;
+            finder.Visit(expression);
+
+            return finder.Found;
+        }
+    }
+
+    /// <summary>
+    /// Finds a parameter of the lambdas.
+    /// </summary>
+    /// <param name="parameters">The parameters of the lambdas.</param>
+    private sealed class ParameterFinder(HashSet<ParameterExpression> parameters) : ExpressionVisitor
+    {
+        /// <summary>
+        /// Gets a value indicating whether a parameter was found.
+        /// </summary>
+        public bool Found { get; private set; }
+
+        /// <inheritdoc />
+        protected override Expression VisitParameter(ParameterExpression node)
+        {
+            this.Found |= parameters.Contains(node);
+
+            return node;
         }
     }
 }

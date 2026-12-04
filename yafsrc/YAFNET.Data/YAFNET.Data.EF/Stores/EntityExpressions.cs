@@ -213,9 +213,61 @@ public static class EntityExpressions
     /// <returns>The query of the page.</returns>
     public static IQueryable<T> OrmLitePage<T>(this IQueryable<T> query, int? pageIndex, int? pageSize)
     {
-        return pageIndex.HasValue && pageSize.HasValue
-                   ? query.Skip(pageIndex.Value * pageSize.Value).Take(pageSize.Value)
-                   : query;
+        if (!pageIndex.HasValue || !pageSize.HasValue)
+        {
+            return query;
+        }
+
+        // SqlExpressionExtensions.Page: a page size of 0 is refused, a page before the first is the first, a huge
+        // page does not overflow
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(pageSize.Value);
+
+        var skip = (int)Math.Min(Math.Max(pageIndex.Value, 0L) * pageSize.Value, int.MaxValue);
+
+        return query.Skip(skip).Take(pageSize.Value);
+    }
+
+    /// <summary>
+    /// The criteria of an OrmLite join (one parameter per table, <c>Where&lt;T1, T2, T3&gt;</c>) on the rows of a LINQ
+    /// join: each parameter becomes the member of the row that holds its table. The OrmLite helpers are translated
+    /// (<see cref="ForEf{TDelegate}"/>).
+    /// </summary>
+    /// <typeparam name="TRow">The row of the join.</typeparam>
+    /// <typeparam name="T1">The first table.</typeparam>
+    /// <typeparam name="T2">The second table.</typeparam>
+    /// <typeparam name="T3">The third table.</typeparam>
+    /// <param name="query">The query.</param>
+    /// <param name="criteria">The criteria.</param>
+    /// <param name="table1">The first table of a row.</param>
+    /// <param name="table2">The second table of a row.</param>
+    /// <param name="table3">The third table of a row.</param>
+    /// <returns>The filtered query.</returns>
+    public static IQueryable<TRow> WhereJoined<TRow, T1, T2, T3>(
+        this IQueryable<TRow> query,
+        Expression<Func<T1, T2, T3, bool>> criteria,
+        Expression<Func<TRow, T1>> table1,
+        Expression<Func<TRow, T2>> table2,
+        Expression<Func<TRow, T3>> table3)
+    {
+        var row = Expression.Parameter(typeof(TRow), "row");
+        var translated = ForEf(criteria);
+
+        var body = translated.Body;
+
+        body = ReplacingExpressionVisitor.Replace(
+            translated.Parameters[0],
+            ReplacingExpressionVisitor.Replace(table1.Parameters[0], row, table1.Body),
+            body);
+        body = ReplacingExpressionVisitor.Replace(
+            translated.Parameters[1],
+            ReplacingExpressionVisitor.Replace(table2.Parameters[0], row, table2.Body),
+            body);
+        body = ReplacingExpressionVisitor.Replace(
+            translated.Parameters[2],
+            ReplacingExpressionVisitor.Replace(table3.Parameters[0], row, table3.Body),
+            body);
+
+        return query.Where(Expression.Lambda<Func<TRow, bool>>(body, row));
     }
 
     /// <summary>

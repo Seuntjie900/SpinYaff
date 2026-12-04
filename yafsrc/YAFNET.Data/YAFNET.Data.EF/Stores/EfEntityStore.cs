@@ -659,14 +659,7 @@ public class EfKeyedEntityStore<T>(IRepository<T> repository, IYafDbContextFacto
     /// </summary>
     private static IQueryable<T> Page(IQueryable<T> query, int? pageIndex, int? pageSize)
     {
-        query = query.OrderByDescending(e => e.ID);
-
-        if (pageIndex.HasValue && pageSize.HasValue)
-        {
-            query = query.Skip(pageIndex.Value * pageSize.Value).Take(pageSize.Value);
-        }
-
-        return query;
+        return query.OrderByDescending(e => e.ID).OrmLitePage(pageIndex, pageSize);
     }
 
     private static void NoCommandFilter(Action<IDbCommand> commandFilter)

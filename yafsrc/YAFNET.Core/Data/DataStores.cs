@@ -26,6 +26,8 @@ namespace YAF.Core.Data;
 
 using System;
 
+using Autofac.Core;
+
 using YAF.Types.Interfaces.Data.Stores;
 
 /// <summary>
@@ -57,6 +59,32 @@ public static class RepositoryStoreExtensions
         public IDataStoreHost Stores =>
             repository as IDataStoreHost ?? throw new InvalidOperationException(
                 $"The repository {repository.GetType().Name} has no data stores.");
+    }
+}
+
+/// <summary>
+/// Resolves a store of the configured data engine (50-05): the store registered with the key of the engine, the
+/// OrmLite store when the engine has no such store.
+/// </summary>
+public static class DataEngineStores
+{
+    /// <summary>
+    /// Resolves the store of the engine of <typeparamref name="TStore"/>.
+    /// </summary>
+    /// <typeparam name="TStore">The store interface.</typeparam>
+    /// <param name="context">The component context.</param>
+    /// <param name="parameters">The parameters of the store.</param>
+    /// <returns>The store.</returns>
+    public static TStore Resolve<TStore>(IComponentContext context, params Parameter[] parameters)
+        where TStore : class
+    {
+        var engine = context.TryResolve<IDataEngineSelector>(out var selector)
+                         ? selector.EngineOf(typeof(TStore))
+                         : DataEngines.OrmLite;
+
+        return engine != DataEngines.OrmLite && context.IsRegisteredWithKey<TStore>(engine)
+                   ? context.ResolveKeyed<TStore>(engine, parameters)
+                   : context.Resolve<TStore>(parameters);
     }
 }
 

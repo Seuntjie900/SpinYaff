@@ -23,13 +23,16 @@
  */
 
 // the usings of YAFNET.Core that the stores use, without ServiceStack.OrmLite: an OrmLite call does not compile here
+global using System;
 global using System.Globalization;
 global using System.Linq;
 
 global using YAF.Configuration;
 global using YAF.Core.Context;
 global using YAF.Core.Extensions;
+global using Microsoft.AspNetCore.Http;
 global using YAF.Core.Helpers;
+global using YAF.Core.Services;
 global using YAF.Types.Constants;
 global using YAF.Types.EventProxies;
 global using YAF.Types.Extensions;
@@ -37,4 +40,5 @@ global using YAF.Types.Flags;
 global using YAF.Types.Interfaces;
 global using YAF.Types.Interfaces.Data;
 global using YAF.Types.Interfaces.Events;
+global using YAF.Types.Interfaces.Identity;
 global using YAF.Types.Interfaces.Services;

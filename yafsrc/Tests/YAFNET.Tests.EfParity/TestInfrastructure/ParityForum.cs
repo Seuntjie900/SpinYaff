@@ -284,7 +284,13 @@ public sealed record ParityResult<TResult>(EngineRun<TResult> OrmLite, EngineRun
         this.Ef.Error?.GetType().Should().Be(this.OrmLite.Error?.GetType(), this.Ef.Error?.ToString());
         this.OrmLite.Error?.GetType().Should().Be(this.Ef.Error?.GetType(), this.OrmLite.Error?.ToString());
 
-        this.Ef.Result.Should().BeEquivalentTo(this.OrmLite.Result, options => options.PreferringRuntimeMemberTypes());
+        // a date that OrmLite sends as a parameter and reads back has milliseconds (PageLoad.PreviousVisit), EF keeps
+        // the exact value
+        this.Ef.Result.Should().BeEquivalentTo(
+            this.OrmLite.Result,
+            options => options.PreferringRuntimeMemberTypes()
+                .Using<DateTime>(date => date.Subject.Should().BeCloseTo(date.Expectation, TimeSpan.FromMilliseconds(1)))
+                .WhenTypeIs<DateTime>());
 
         foreach (var (table, rows) in this.OrmLite.Rows)
         {

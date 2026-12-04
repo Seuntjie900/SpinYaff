@@ -84,7 +84,9 @@ public class ServicesModule : BaseModule
             .PreserveExistingDefaults();
         builder.RegisterType<FormatMessage>().As<IFormatMessage>().InstancePerLifetimeScope()
             .PreserveExistingDefaults();
-        builder.RegisterType<DataBroker>().AsSelf().InstancePerLifetimeScope().PreserveExistingDefaults();
+        // the page load store of the configured data engine (50-08)
+        builder.Register(c => new DataBroker(Data.DataEngineStores.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>(c))).AsSelf()
+            .InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<Avatars>().As<IAvatars>().InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<Album>().As<IAlbum>().InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<Reputation>().As<IReputation>().InstancePerLifetimeScope().PreserveExistingDefaults();

@@ -102,12 +102,8 @@ public class BasicRepository<T> : IRepository<T>, IDataStoreHost
             if (!this.stores.TryGetValue(typeof(TStore), out var store))
             {
                 var repository = new TypedParameter(typeof(IRepository<T>), this);
-                var engine = this.scope.TryResolve<IDataEngineSelector>(out var selector) ? selector.EngineOf(typeof(TStore)) : DataEngines.OrmLite;
-
                 // the engine of the configuration (50-05), OrmLite when the engine has no such store
-                store = engine != DataEngines.OrmLite && this.scope.IsRegisteredWithKey<TStore>(engine)
-                            ? this.scope.ResolveKeyed<TStore>(engine, repository)
-                            : this.scope.Resolve<TStore>(repository);
+                store = DataEngineStores.Resolve<TStore>(this.scope, repository);
                 this.stores[typeof(TStore)] = store;
             }
 
