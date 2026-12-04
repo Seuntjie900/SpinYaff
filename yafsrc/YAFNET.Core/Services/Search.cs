@@ -76,12 +76,12 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// Marks the start of a match (private use character). The message is html encoded and its BB codes are
     /// replaced after the highlighting, the markers pass through that and are replaced by the mark tags at the end.
     /// </summary>
-    private const char HighlightStart = '';
+    internal const char HighlightStart = '';
 
     /// <summary>
     /// Marks the end of a match (private use character).
     /// </summary>
-    private const char HighlightEnd = '';
+    internal const char HighlightEnd = '';
 
     /// <summary>
     /// The search index folder.
@@ -120,6 +120,9 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// Gets the ServiceLocator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; }
+
+    /// <inheritdoc />
+    public bool HasOwnIndex => true;
 
     /// <summary>
     /// Gets the writer.
@@ -558,7 +561,7 @@ public class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <returns>
     /// Returns the html with the mark tags.
     /// </returns>
-    private static string ReplaceHighlightMarkers(string html)
+    internal static string ReplaceHighlightMarkers(string html)
     {
         var result = new StringBuilder(html.Length);
         var insideTag = false;

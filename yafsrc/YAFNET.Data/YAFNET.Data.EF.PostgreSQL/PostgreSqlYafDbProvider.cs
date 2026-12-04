@@ -122,6 +122,9 @@ public class PostgreSqlYafDbProvider : IYafDbProvider
     }
 
     /// <inheritdoc />
+    public IYafFullTextSearchSql FullTextSearch { get; } = new PostgreSqlFullTextSearchSql();
+
+    /// <inheritdoc />
     public FormattableString TableExistsQuery(string table, string schema)
     {
         if (schema == null)

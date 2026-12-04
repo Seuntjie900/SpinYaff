@@ -70,4 +70,10 @@ public interface IYafDbProvider
     /// <param name="schema">The schema, <see langword="null"/> for the default schema.</param>
     /// <returns>The query.</returns>
     System.FormattableString TableExistsQuery(string table, string schema);
+
+    /// <summary>
+    /// Gets the SQL of the full-text search of the database (50-11), <see langword="null"/> when the provider has none.
+    /// </summary>
+    IYafFullTextSearchSql FullTextSearch { get; }
+
 }

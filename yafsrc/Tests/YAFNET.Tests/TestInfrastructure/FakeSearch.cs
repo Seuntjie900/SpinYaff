@@ -49,6 +49,9 @@ public class FakeSearch : ISearch
     /// </summary>
     public List<int> DeletedTopicIds { get; } = [];
 
+    /// <inheritdoc />
+    public bool HasOwnIndex => true;
+
     public void Optimize()
     {
     }

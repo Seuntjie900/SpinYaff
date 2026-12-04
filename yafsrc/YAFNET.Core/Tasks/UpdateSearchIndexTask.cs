@@ -78,6 +78,12 @@ public class UpdateSearchIndexTask : LongBackgroundTask
                 return;
             }
 
+            // the database search keeps its index up to date itself (50-11)
+            if (!this.Get<ISearch>().HasOwnIndex)
+            {
+                return;
+            }
+
             var forceUpdate = BoardContext.Current.BoardSettings.ForceUpdateSearchIndex;
 
             var lastSend = GetLastSend();

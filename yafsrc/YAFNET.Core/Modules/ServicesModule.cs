@@ -36,6 +36,7 @@ using YAF.Core.Identity;
 using YAF.Core.Services;
 using YAF.Core.Services.Cache;
 using YAF.Core.Services.Import;
+using YAF.Types.Objects;
 
 /// <summary>
 /// Registers all Service Modules
@@ -100,7 +101,15 @@ public class ServicesModule : BaseModule
             .PreserveExistingDefaults();
         builder.RegisterType<CurrentBoardId>().As<IHaveBoardID>().InstancePerLifetimeScope()
             .PreserveExistingDefaults();
-        builder.RegisterType<Search>().As<ISearch>().InstancePerLifetimeScope().PreserveExistingDefaults();
+        // the search of BoardConfiguration:SearchProvider: Lucene (the default) or the database (50-11)
+        builder.RegisterType<Search>().AsSelf().InstancePerLifetimeScope();
+        builder.RegisterType<DatabaseSearch>().AsSelf().InstancePerLifetimeScope();
+        builder.Register<ISearch>(
+                c => c.IsRegistered<BoardConfiguration>() &&
+                     c.Resolve<BoardConfiguration>().SearchProvider == SearchProvider.Database
+                         ? c.Resolve<DatabaseSearch>()
+                         : c.Resolve<Search>())
+            .InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<LinkBuilder>().As<ILinkBuilder>().InstancePerLifetimeScope().PreserveExistingDefaults();
 
         builder.RegisterType<SessionService>().As<ISessionService>().InstancePerLifetimeScope()

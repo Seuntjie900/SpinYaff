@@ -143,7 +143,7 @@ public class SchemaParityTests
     public async Task The_EF_Tables_Have_The_Column_Order_Of_A_New_Install()
     {
         // the snapshot leaves out the order; select * and the row comparisons of the parity tests see it (without the
-        // history tables of both)
+        // history tables of both and the generated columns of the full-text search, 50-11)
         var ormLiteOrder = await ColumnOrderAsync(this.ormLiteDatabase);
         var efOrder = await ColumnOrderAsync(this.efDatabase);
 
@@ -240,6 +240,7 @@ public class SchemaParityTests
             from information_schema.columns c
             join information_schema.tables t on t.table_schema = c.table_schema and t.table_name = c.table_name
             where c.table_schema = 'public' and t.table_type = 'BASE TABLE' and c.table_name not like '%EFMigrationsHistory' and c.table_name <> 'yaf_Migration'
+              and c.is_generated = 'NEVER'
             group by c.table_name
             order by c.table_name
             """,

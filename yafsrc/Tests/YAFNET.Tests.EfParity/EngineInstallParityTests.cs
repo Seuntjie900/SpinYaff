@@ -83,7 +83,8 @@ public class EngineInstallParityTests
     {
         return string.Join(
             ParityResult.Separator,
-            row.Split(ParityResult.Separator).Select(
+            // the generated columns of the full-text search are only in the EF schema (50-11)
+            row.Split(ParityResult.Separator).Where(cell => !cell.StartsWith("SearchVector=", StringComparison.Ordinal)).Select(
                 cell =>
                 {
                     var index = cell.IndexOf('=', StringComparison.Ordinal);

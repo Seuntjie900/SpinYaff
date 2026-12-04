@@ -281,4 +281,12 @@ public class BoardConfiguration
     /// </summary>
     /// <value>The pg_dump path.</value>
     public string PgDumpPath { get; set; } = "pg_dump";
+
+    /// <summary>
+    /// The provider of the search: Lucene (an index on disk) or Database (the full-text search of the database, only
+    /// PostgreSQL with Data:Engine EF; 50-11).
+    ///
+    /// ** Defaults to: Lucene  **
+    /// </summary>
+    public SearchProvider SearchProvider { get; set; } = SearchProvider.Lucene;
 }

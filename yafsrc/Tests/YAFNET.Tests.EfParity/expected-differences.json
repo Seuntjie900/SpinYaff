@@ -15,6 +15,16 @@
     "pattern": "(table yaf_Migration|column yaf_Migration\\..*|constraint yaf_Migration yaf_Migration_pkey: .*|sequence yaf_Migration_Id_seq owned by yaf_Migration\\.Id)",
     "reason": "The history table of the OrmLite Migrator is no forum model; the EF migrations have their own history table (50-04)."
   },
+  {
+    "only": "EF",
+    "pattern": "(column yaf_(Message|Topic)\\.SearchVector tsvector .*|index yaf_(Message|Topic) IX_yaf_(Message|Topic)_SearchVector: gin \\(\"SearchVector\"\\))",
+    "reason": "The full-text search of the database (50-11): generated tsvector columns with GIN indexes, created by an EF migration (the OrmLite engine has only the Lucene search)."
+  },
+  {
+    "only": "UpgradedEF",
+    "pattern": "(column yaf_(Message|Topic)\\.SearchVector tsvector .*|index yaf_(Message|Topic) IX_yaf_(Message|Topic)_SearchVector: gin \\(\"SearchVector\"\\))",
+    "reason": "The full-text search of the database (50-11), see above: the EF upgrade runs the migrations after the baseline."
+  },
 
   // An upgraded 3.2.19 database against a new install
   {
