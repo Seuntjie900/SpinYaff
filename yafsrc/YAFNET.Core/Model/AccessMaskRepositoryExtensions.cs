@@ -22,10 +22,12 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
+using System.Threading.Tasks;
+
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -43,22 +45,9 @@ public static class AccessMaskRepositoryExtensions
     /// <param name="defaultMaskId">The access mask of the board setting.</param>
     /// <param name="boardId">The board id.</param>
     /// <returns>The access mask id, 0 if the board has no masks.</returns>
-    public static int GetDefaultForumAccessMaskId(
-        this IRepository<AccessMask> repository,
-        int defaultMaskId,
-        int? boardId = null)
+    public static int GetDefaultForumAccessMaskId(this IRepository<AccessMask> repository, int defaultMaskId, int? boardId = null)
     {
-        var masks = repository.GetByBoardId(boardId);
-
-        if (masks.Any(m => m.ID == defaultMaskId))
-        {
-            return defaultMaskId;
-        }
-
-        return masks.Where(m => !new AccessFlags(m.Flags).ModeratorAccess)
-                   .OrderByDescending(m => System.Numerics.BitOperations.PopCount((uint)m.Flags))
-                   .Select(m => m.ID)
-                   .FirstOrDefault();
+        return repository.Stores.Get<IAccessMaskStore>().GetDefaultForumAccessMaskId(defaultMaskId, boardId);
     }
 
     /// <summary>
@@ -70,30 +59,8 @@ public static class AccessMaskRepositoryExtensions
     /// <param name="flags">The Access Mask Flags</param>
     /// <param name="sortOrder">The sort order.</param>
     /// <param name="boardId">The board id.</param>
-    public async static Task SaveAsync(
-        this IRepository<AccessMask> repository,
-        int? accessMaskId,
-        string name,
-        AccessFlags flags,
-        short sortOrder,
-        int? boardId = null)
+    public static Task SaveAsync(this IRepository<AccessMask> repository, int? accessMaskId, string name, AccessFlags flags, short sortOrder, int? boardId = null)
     {
-        // an id of another board is not changed
-        var saveBoardId = boardId ?? repository.BoardID;
-
-        if (accessMaskId is > 0 && !await repository.ExistsAsync(x => x.ID == accessMaskId && x.BoardID == saveBoardId))
-        {
-            return;
-        }
-
-        await repository.UpsertAsync(
-            new AccessMask
-            {
-                BoardID = saveBoardId,
-                ID = accessMaskId ?? 0,
-                Name = name,
-                Flags = flags.BitValue,
-                SortOrder = sortOrder
-            });
+        return repository.Stores.Get<IAccessMaskStore>().SaveAsync(accessMaskId, name, flags, sortOrder, boardId);
     }
 }

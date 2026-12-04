@@ -28,6 +28,8 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 
@@ -39,7 +41,7 @@ public static class ExternalLinkRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<ExternalLink> repository)
+        extension(IRepository<ExternalLink> repository)
     {
         /// <summary>
         /// Adds a link of an entity to a topic or an attachment, when it does not exist.
@@ -49,29 +51,9 @@ public static class ExternalLinkRepositoryExtensions
         /// <param name="topicId">The topic.</param>
         /// <param name="attachmentId">The attachment.</param>
         /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
-        public async Task AddAsync(int boardId, ExternalLinkRef entity, int? topicId, int? attachmentId)
+        public Task AddAsync(int boardId, ExternalLinkRef entity, int? topicId, int? attachmentId)
         {
-            Validate(entity);
-
-            if (await repository.ExistsAsync(
-                    l => l.ExtensionName == entity.Extension && l.EntityType == entity.EntityType
-                                                             && l.EntityKey == entity.EntityKey && l.TopicID == topicId
-                                                             && l.AttachmentID == attachmentId))
-            {
-                return;
-            }
-
-            await repository.InsertAsync(
-                new ExternalLink
-                    {
-                        BoardID = boardId,
-                        ExtensionName = entity.Extension,
-                        EntityType = entity.EntityType,
-                        EntityKey = entity.EntityKey,
-                        TopicID = topicId,
-                        AttachmentID = attachmentId,
-                        Created = DateTime.UtcNow
-                    });
+            return repository.Stores.Get<IExternalLinkStore>().AddAsync(boardId, entity, topicId, attachmentId);
         }
 
         /// <summary>
@@ -79,15 +61,9 @@ public static class ExternalLinkRepositoryExtensions
         /// </summary>
         /// <param name="entity">The entity.</param>
         /// <returns>The links, the oldest first.</returns>
-        public async Task<List<ExternalLink>> ListAsync(ExternalLinkRef entity)
+        public Task<List<ExternalLink>> ListAsync(ExternalLinkRef entity)
         {
-            Validate(entity);
-
-            var links = await repository.GetAsync(
-                            l => l.ExtensionName == entity.Extension && l.EntityType == entity.EntityType
-                                                                     && l.EntityKey == entity.EntityKey);
-
-            return [.. links.OrderBy(l => l.ID)];
+            return repository.Stores.Get<IExternalLinkStore>().ListAsync(entity);
         }
 
         /// <summary>
@@ -96,27 +72,9 @@ public static class ExternalLinkRepositoryExtensions
         /// </summary>
         /// <param name="topicId">The topic.</param>
         /// <returns>The links the topic had.</returns>
-        public async Task<List<ExternalLink>> RemoveTopicAsync(int topicId)
+        public Task<List<ExternalLink>> RemoveTopicAsync(int topicId)
         {
-            var links = await repository.GetAsync(l => l.TopicID == topicId);
-
-            if (links.Count == 0)
-            {
-                return links;
-            }
-
-            await repository.DeleteAsync(l => l.TopicID == topicId && l.AttachmentID == null);
-            await repository.UpdateOnlyAsync(() => new ExternalLink { TopicID = null }, l => l.TopicID == topicId);
-
-            return links;
+            return repository.Stores.Get<IExternalLinkStore>().RemoveTopicAsync(topicId);
         }
-    }
-
-    private static void Validate(ExternalLinkRef entity)
-    {
-        ArgumentNullException.ThrowIfNull(entity);
-        ArgumentException.ThrowIfNullOrWhiteSpace(entity.Extension);
-        ArgumentException.ThrowIfNullOrWhiteSpace(entity.EntityType);
-        ArgumentException.ThrowIfNullOrWhiteSpace(entity.EntityKey);
     }
 }

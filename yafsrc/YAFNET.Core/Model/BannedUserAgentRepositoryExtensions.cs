@@ -24,6 +24,8 @@
 
 namespace YAF.Core.Model;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -49,37 +51,8 @@ public static class BannedUserAgentRepositoryExtensions
     /// <returns>
     /// The <see cref="bool"/>.
     /// </returns>
-    public static bool Save(
-        this IRepository<BannedUserAgent> repository,
-        int? id,
-        string mask,
-        int? boardId = null)
+    public static bool Save(this IRepository<BannedUserAgent> repository, int? id, string mask, int? boardId = null)
     {
-        // the mask of another entry (also when an entry is changed to it)
-        if (repository.Exists(b => b.BoardID == repository.BoardID && b.UserAgent == mask && b.ID != (id ?? 0)))
-        {
-            return false;
-        }
-
-        if (id.HasValue)
-        {
-            repository.UpdateOnly(
-                () => new BannedUserAgent { UserAgent = mask },
-                b => b.ID == id.Value && b.BoardID == repository.BoardID);
-
-            // UpdateOnly raises no event, the cached list must be refreshed
-            repository.FireUpdated();
-
-            return true;
-        }
-
-        repository.Insert(
-            new BannedUserAgent
-            {
-                    BoardID = boardId ?? repository.BoardID,
-                    UserAgent = mask
-                });
-
-        return true;
+        return repository.Stores.Get<IBannedUserAgentStore>().Save(id, mask, boardId);
     }
 }

@@ -22,13 +22,14 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -39,7 +40,7 @@ public static class TopicTagRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<TopicTag> repository)
+        extension(IRepository<TopicTag> repository)
     {
         /// <summary>
         /// Adds Topic Tag
@@ -52,7 +53,7 @@ public static class TopicTagRepositoryExtensions
         /// </param>
         public void Add(int tagId, int topicId)
         {
-            repository.Insert(new TopicTag { TagID = tagId, TopicID = topicId });
+            repository.Stores.Get<ITopicTagStore>().Add(tagId, topicId);
         }
 
         /// <summary>
@@ -64,57 +65,9 @@ public static class TopicTagRepositoryExtensions
         /// <param name="topicId">
         /// The topic id.
         /// </param>
-        public async Task AddTagsToTopicAsync(string tagsString, int topicId)
+        public Task AddTagsToTopicAsync(string tagsString, int topicId)
         {
-            if (tagsString.IsNotSet())
-            {
-                return;
-            }
-
-            var tags = tagsString.Split(',');
-
-            var boardTags = await BoardContext.Current.GetRepository<Tag>().GetByBoardIdAsync();
-
-            // a tag entered twice is added once (the topic tag has a primary key of tag and topic)
-            var added = new HashSet<string>();
-
-            tags.ForEach(
-                tag =>
-                {
-                    tag = HtmlTagHelper.StripHtml(tag).Trim();
-
-                    if (tag.IsNotSet() || !added.Add(tag))
-                    {
-                        return;
-                    }
-
-                    // Filter common words
-                    var commonWords = BoardContext.Current.Get<ILocalization>().GetText("COMMON", "COMMON_WORDS")
-                        .StringToList(',');
-
-                    if (commonWords.Contains(tag))
-                    {
-                        return;
-                    }
-
-                    var existTag = boardTags.Find(t => t.TagName == tag);
-
-                    if (existTag != null)
-                    {
-                        // add to topic
-                        repository.Add(existTag.ID, topicId);
-                    }
-                    else
-                    {
-                        // save new Tag
-                        var newTagId = BoardContext.Current.GetRepository<Tag>().Add(tag);
-
-                        boardTags.Add(new Tag { ID = newTagId, TagName = tag });
-
-                        // add to topic
-                        repository.Add(newTagId, topicId);
-                    }
-                });
+            return repository.Stores.Get<ITopicTagStore>().AddTagsToTopicAsync(tagsString, topicId);
         }
 
         /// <summary>
@@ -125,12 +78,7 @@ public static class TopicTagRepositoryExtensions
         /// </param>
         public List<Tuple<TopicTag, Tag>> List(int topicId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<TopicTag>();
-
-            expression.Join<Tag>((topicTag, tag) => tag.ID == topicTag.TagID)
-                .Where<TopicTag>(t => t.TopicID == topicId);
-
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<TopicTag, Tag>(expression));
+            return repository.Stores.Get<ITopicTagStore>().List(topicId);
         }
 
         /// <summary>
@@ -139,23 +87,7 @@ public static class TopicTagRepositoryExtensions
         /// <returns>List with all tags as delimited string.</returns>
         public List<Tag> ListAll()
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<TopicTag>();
-
-            expression.Join<Tag>((topicTag, tag) => tag.ID == topicTag.TagID);
-
-            expression.Select<TopicTag, Tag>(
-                (topicTag, tag) => new {
-                    topicTag.TopicID,
-                    tag.TagName
-                });
-
-            var tags = repository.DbAccess.Execute(
-                db => db.Connection.Select<(int TopicID, string TagName)>(expression)).GroupBy(x => x.TopicID);
-
-            var topicTags = tags.ToList();
-
-            return [.. topicTags.Select(topicTag => new Tag
-                { ID = topicTag.Key, TagName = topicTag.Select(t => t.TagName).ToDelimitedString(",") })];
+            return repository.Stores.Get<ITopicTagStore>().ListAll();
         }
 
         /// <summary>
@@ -166,7 +98,7 @@ public static class TopicTagRepositoryExtensions
         /// </param>
         public string ListAsDelimitedString(int topicId)
         {
-            return repository.List(topicId).Select(t => t.Item2.TagName).ToDelimitedString(",");
+            return repository.Stores.Get<ITopicTagStore>().ListAsDelimitedString(topicId);
         }
     }
 }

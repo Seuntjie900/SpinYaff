@@ -24,11 +24,13 @@
 
 namespace YAF.Core.Model;
 
-using ServiceStack.OrmLite;
-
 using System;
 using System.Collections.Generic;
 
+using ServiceStack.OrmLite;
+
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
@@ -42,7 +44,7 @@ public static class BuddyRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<Buddy> repository)
+        extension(IRepository<Buddy> repository)
     {
         /// <summary>
         /// Adds a buddy request. (Should be approved later by "ToUserID")
@@ -56,45 +58,9 @@ public static class BuddyRepositoryExtensions
         /// <returns>
         /// The name of the second user + Whether this request is approved or not.
         /// </returns>
-        public bool AddRequest(int fromUserId,
-            int toUserId)
+        public bool AddRequest(int fromUserId, int toUserId)
         {
-            // nobody can be their own friend
-            if (fromUserId == toUserId)
-            {
-                return false;
-            }
-
-            if (repository.Exists(x => x.FromUserID == fromUserId && x.ToUserID == toUserId))
-            {
-                return false;
-            }
-
-            if (repository.Exists(x => x.FromUserID == toUserId && x.ToUserID == fromUserId))
-            {
-                repository.Insert(
-                    new Buddy
-                    {
-                        FromUserID = fromUserId, ToUserID = toUserId, Approved = true, Requested = DateTime.UtcNow
-                    });
-
-                repository.UpdateOnly(
-                    () => new Buddy { Approved = true },
-                    b => b.FromUserID == toUserId && b.ToUserID == fromUserId);
-
-                return true;
-            }
-
-            repository.Insert(
-                new Buddy
-                {
-                    FromUserID = fromUserId,
-                    ToUserID = toUserId,
-                    Approved = false,
-                    Requested = DateTime.UtcNow
-                });
-
-            return false;
+            return repository.Stores.Get<IBuddyStore>().AddRequest(fromUserId, toUserId);
         }
 
         /// <summary>
@@ -109,40 +75,9 @@ public static class BuddyRepositoryExtensions
         /// <returns>
         /// the name of the second user.
         /// </returns>
-        public bool ApproveRequest(BuddyUser fromUser,
-            User toUser)
+        public bool ApproveRequest(BuddyUser fromUser, User toUser)
         {
-            if (!repository.Exists(x => x.FromUserID == fromUser.UserID && x.ToUserID == toUser.ID))
-            {
-                return false;
-            }
-
-            repository.UpdateOnly(
-                () => new Buddy { Approved = true },
-                b => b.FromUserID == fromUser.UserID && b.ToUserID == toUser.ID);
-
-            if (toUser.Activity)
-            {
-                BoardContext.Current.Get<IActivityStream>().AddBecomeFriendsToStream(toUser.ID, fromUser.UserID);
-            }
-
-            if (repository.Exists(x => x.FromUserID == toUser.ID && x.ToUserID == fromUser.UserID))
-            {
-                return true;
-            }
-
-            repository.Insert(
-                new Buddy
-                {
-                    FromUserID = toUser.ID, ToUserID = fromUser.UserID, Approved = true, Requested = DateTime.UtcNow
-                });
-
-            if (fromUser.Activity)
-            {
-                BoardContext.Current.Get<IActivityStream>().AddBecomeFriendsToStream(fromUser.UserID, toUser.ID);
-            }
-
-            return true;
+            return repository.Stores.Get<IBuddyStore>().ApproveRequest(fromUser, toUser);
         }
 
         /// <summary>
@@ -154,10 +89,9 @@ public static class BuddyRepositoryExtensions
         /// <param name="toUserId">
         /// The to User Id.
         /// </param>
-        public void DenyRequest(int fromUserId,
-            int toUserId)
+        public void DenyRequest(int fromUserId, int toUserId)
         {
-            repository.Delete(b => b.FromUserID == fromUserId && b.ToUserID == toUserId);
+            repository.Stores.Get<IBuddyStore>().DenyRequest(fromUserId, toUserId);
         }
 
         /// <summary>
@@ -168,7 +102,7 @@ public static class BuddyRepositoryExtensions
         /// </param>
         public void RemoveRequest(int toUserId)
         {
-            repository.Delete(b => b.FromUserID == BoardContext.Current.PageUserID && b.ToUserID == toUserId);
+            repository.Stores.Get<IBuddyStore>().RemoveRequest(toUserId);
         }
 
         /// <summary>
@@ -180,10 +114,9 @@ public static class BuddyRepositoryExtensions
         /// <param name="toUserId">
         /// The to user id.
         /// </param>
-        public void Remove(int fromUserId,
-            int toUserId)
+        public void Remove(int fromUserId, int toUserId)
         {
-            repository.Delete(x => x.FromUserID == fromUserId && x.ToUserID == toUserId);
+            repository.Stores.Get<IBuddyStore>().Remove(fromUserId, toUserId);
         }
 
         /// <summary>
@@ -195,32 +128,7 @@ public static class BuddyRepositoryExtensions
         /// </returns>
         public List<BuddyUser> GetAllFriends(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Buddy>();
-
-            // Get from user friends
-            expression.Join<User>((b, u) => u.ID == b.ToUserID && (u.Flags & 2) == 2 && (u.Flags & 32) != 32)
-                .Where<Buddy>(b => b.FromUserID == userId && b.Approved == true)
-                .Select<Buddy, User>((b, u) => new
-                {
-                    UserID = u.ID,
-                    u.Name,
-                    u.DisplayName,
-                    u.Joined,
-                    u.NumPosts,
-                    b.Approved,
-                    b.Requested,
-                    u.UserStyle,
-                    u.Suspended,
-                    u.Avatar,
-                    u.AvatarImage
-                });
-
-            return
-            [
-                .. repository.DbAccess.Execute(
-                        db => db.Connection.Select<BuddyUser>(expression))
-                    .DistinctBy(x => x.UserID).OrderBy(x => x.Name)
-            ];
+            return repository.Stores.Get<IBuddyStore>().GetAllFriends(userId);
         }
 
         /// <summary>
@@ -232,31 +140,7 @@ public static class BuddyRepositoryExtensions
         /// </returns>
         public List<BuddyUser> GetReceivedRequests(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Buddy>();
-
-            expression.Join<User>((b, u) => u.ID == b.FromUserID && (u.Flags & 2) == 2 && (u.Flags & 32) != 32)
-                .Where<Buddy>(b => b.ToUserID == userId && b.Approved == false)
-                .Select<Buddy, User>((b, u) => new
-                {
-                    UserID = u.ID,
-                    u.Name,
-                    u.DisplayName,
-                    u.Joined,
-                    u.NumPosts,
-                    b.Approved,
-                    b.Requested,
-                    u.UserStyle,
-                    u.Suspended,
-                    u.Avatar,
-                    u.AvatarImage,
-                    u.Activity
-                });
-
-            return
-            [
-                .. repository.DbAccess.Execute(db => db.Connection.Select<BuddyUser>(expression)).DistinctBy(x => x.UserID)
-                    .OrderBy(x => x.Name)
-            ];
+            return repository.Stores.Get<IBuddyStore>().GetReceivedRequests(userId);
         }
 
         /// <summary>
@@ -268,30 +152,7 @@ public static class BuddyRepositoryExtensions
         /// </returns>
         public List<BuddyUser> GetSendRequests(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Buddy>();
-
-            expression.Join<User>((b, u) => u.ID == b.ToUserID && (u.Flags & 2) == 2 && (u.Flags & 32) != 32)
-                .Where<Buddy>(b => b.FromUserID == userId && b.Approved == false)
-                .Select<Buddy, User>((b, u) => new
-                {
-                    UserID = u.ID,
-                    u.Name,
-                    u.DisplayName,
-                    u.Joined,
-                    u.NumPosts,
-                    b.Approved,
-                    b.Requested,
-                    u.UserStyle,
-                    u.Suspended,
-                    u.Avatar,
-                    u.AvatarImage
-                });
-
-            return
-            [
-                .. repository.DbAccess.Execute(db => db.Connection.Select<BuddyUser>(expression)).DistinctBy(x => x.UserID)
-                    .OrderBy(x => x.Name)
-            ];
+            return repository.Stores.Get<IBuddyStore>().GetSendRequests(userId);
         }
     }
 }

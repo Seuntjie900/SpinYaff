@@ -32,10 +32,13 @@ using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
 
+using YAF.Core.Data;
 using YAF.Types.Interfaces.Data;
+using YAF.Types.Interfaces.Data.Stores;
 
 /// <summary>
-///     The repository extensions.
+///     The repository extensions: the generic data operations, forwarded to the
+///     <see cref="IEntityStore{T}"/> / <see cref="IKeyedEntityStore{T}"/> of the repository (50-01).
 /// </summary>
 public static class IRepositoryExtensions
 {
@@ -47,332 +50,100 @@ public static class IRepositoryExtensions
     /// </typeparam>
     extension<T>(IRepository<T> repository) where T : class, IEntity, new()
     {
-        /// <summary>
-        /// The delete by id.
-        /// </summary>
-        /// <returns>
-        /// The <see cref="bool"/> .
-        /// </returns>
-        public bool DeleteAll()
-        {
-            var success = repository.DbAccess.Execute(db => db.Connection.DeleteAll<T>()) > 0;
+        /// <inheritdoc cref="IEntityStore{T}.DeleteAll"/>
+        public bool DeleteAll() => repository.Stores.Get<IEntityStore<T>>().DeleteAll();
 
-            if (success)
-            {
-                repository.FireDeleted();
-            }
+        /// <inheritdoc cref="IEntityStore{T}.Delete"/>
+        public int Delete(Expression<Func<T, bool>> criteria) => repository.Stores.Get<IEntityStore<T>>().Delete(criteria);
 
-            return success;
-        }
+        /// <inheritdoc cref="IEntityStore{T}.DeleteAsync"/>
+        public Task<int> DeleteAsync(Expression<Func<T, bool>> criteria,
+            CancellationToken token = default) =>
+            repository.Stores.Get<IEntityStore<T>>().DeleteAsync(criteria, token);
 
-        /// <summary>
-        /// The delete.
-        /// </summary>
-        /// <param name="criteria">
-        /// The criteria.
-        /// </param>
-        /// <returns>
-        /// The <see cref="int"/>.
-        /// </returns>
-        public int Delete(Expression<Func<T, bool>> criteria)
-        {
-            var deleted = repository.DbAccess.Execute(db => db.Connection.Delete(criteria));
-
-            if (deleted > 0)
-            {
-                repository.FireDeleted();
-            }
-
-            return deleted;
-        }
-
-        /// <summary>
-        /// The delete.
-        /// </summary>
-        /// <param name="criteria">
-        /// The criteria.
-        /// </param>
-        /// <param name="token">
-        /// The cancellation token
-        /// </param>
-        /// <returns>
-        /// The <see cref="int"/>.
-        /// </returns>
-        public async Task<int> DeleteAsync(Expression<Func<T, bool>> criteria,
-            CancellationToken token = default)
-        {
-            var deleted = await repository.DbAccess.ExecuteAsync(db => db.DeleteAsync(criteria, token: token));
-
-            if (deleted > 0)
-            {
-                repository.FireDeleted();
-            }
-
-            return deleted;
-        }
-    }
-
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
-    /// <typeparam name="T">
-    /// The type parameter.
-    /// </typeparam>
-    extension<T>(IRepository<T> repository) where T : class, IEntity, IHaveID, new()
-    {
-        /// <summary>
-        /// The delete by id.
-        /// </summary>
-        /// <param name="id">
-        /// The id.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> .
-        /// </returns>
-        public bool DeleteById(int id)
-        {
-            var success = repository.DbAccess.Execute(db => db.Connection.DeleteById<T>(id)) == 1;
-            if (success)
-            {
-                repository.FireDeleted();
-            }
-
-            return success;
-        }
-
-        /// <summary>
-        /// The delete by id.
-        /// </summary>
-        /// <param name="id">
-        /// The id.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> .
-        /// </returns>
-        public async Task<bool> DeleteByIdAsync(int id)
-        {
-            var success = await repository.DbAccess.ExecuteAsync(db => db.DeleteByIdAsync<T>(id)) == 1;
-            if (success)
-            {
-                repository.FireDeleted();
-            }
-
-            return success;
-        }
-
-        /// <summary>
-        /// Deletes all typeof `T with ids in the list
-        /// </summary>
-        /// <param name="ids">The ids.</param>
-        /// <param name="token">the cancellation token.</param>
-        /// <returns>Returns if deleting was successful or not</returns>
-        public async Task DeleteByIdsAsync(IEnumerable<int> ids,
-            CancellationToken token = default)
-        {
-            var enumerable = ids.ToList();
-
-            await repository.DbAccess.ExecuteAsync(db => db.DeleteByIdsAsync<T>(enumerable, token: token));
-
-            repository.FireDeleted();
-        }
-    }
-
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
-    /// <typeparam name="T">
-    /// The type parameter.
-    /// </typeparam>
-    extension<T>(IRepository<T> repository) where T : IEntity, IHaveBoardID, new()
-    {
-        /// <summary>
-        /// Get all entities by the board Id or current board id if none is specified.
-        /// </summary>
-        /// <param name="boardId">
-        /// The board id.
-        /// </param>
-        /// <returns>
-        /// Returns all entities by the board Id or current board id if none is specified
-        /// </returns>
-        public IList<T> GetByBoardId(int? boardId = null)
-        {
-            var newBoardId = boardId ?? repository.BoardID;
-
-            return repository.DbAccess.Execute(db => db.Connection.Where<T>(new { BoardID = newBoardId }));
-        }
-
-        /// <summary>
-        /// Get all entities by the board Id or current board id if none is specified.
-        /// </summary>
-        /// <param name="boardId">
-        /// The board id.
-        /// </param>
-        /// <returns>
-        /// Returns all entities by the board Id or current board id if none is specified
-        /// </returns>
-        public Task<List<T>> GetByBoardIdAsync(int? boardId = null)
-        {
-            var newBoardId = boardId ?? repository.BoardID;
-
-            return repository.DbAccess.ExecuteAsync(db => db.WhereAsync<T>(new { BoardID = newBoardId }));
-        }
-    }
-
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
-    /// <typeparam name="T">
-    /// The type parameter.
-    /// </typeparam>
-    extension<T>(IRepository<T> repository) where T : class, IEntity, new()
-    {
-        /// <summary>
-        /// Inserts the entity. Updates the entity with the id if successful.
-        /// </summary>
-        /// <param name="entity">
-        /// The entity.
-        /// </param>
-        /// <param name="selectIdentity">
-        /// if set to <c>true</c> [select identity].
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> .
-        /// </returns>
+        /// <inheritdoc cref="IEntityStore{T}.Insert"/>
         public int Insert(T entity,
-            bool selectIdentity = true)
-        {
-            ArgumentNullException.ThrowIfNull(entity);
+            bool selectIdentity = true) =>
+            repository.Stores.Get<IEntityStore<T>>().Insert(entity, selectIdentity);
 
-            var newId = repository.DbAccess.Execute(db => db.Connection.Insert(entity, selectIdentity));
-
-            repository.FireNew();
-
-            return newId.ToType<int>();
-        }
-
-        /// <summary>
-        /// Inserts the entity. Updates the entity with the id if successful.
-        /// </summary>
-        /// <param name="entity">
-        /// The entity.
-        /// </param>
-        /// <param name="selectIdentity">
-        /// if set to <c>true</c> [select identity].
-        /// </param>
-        /// <param name="token"></param>
-        /// <returns>
-        /// The <see cref="bool"/> .
-        /// </returns>
-        public async Task<int> InsertAsync(T entity,
+        /// <inheritdoc cref="IEntityStore{T}.InsertAsync"/>
+        public Task<int> InsertAsync(T entity,
             bool selectIdentity = true,
-            CancellationToken token = default)
-        {
-            ArgumentNullException.ThrowIfNull(entity);
+            CancellationToken token = default) =>
+            repository.Stores.Get<IEntityStore<T>>().InsertAsync(entity, selectIdentity, token);
 
-            var newId = await repository.DbAccess.ExecuteAsync(db => db.InsertAsync(entity, selectIdentity, token: token));
+        /// <inheritdoc cref="IEntityStore{T}.BulkInsert"/>
+        public void BulkInsert(IEnumerable<T> inserts) => repository.Stores.Get<IEntityStore<T>>().BulkInsert(inserts);
 
-            repository.FireNew();
+        /// <inheritdoc cref="IEntityStore{T}.BulkInsertAsync"/>
+        public Task BulkInsertAsync(IEnumerable<T> inserts) =>
+            repository.Stores.Get<IEntityStore<T>>().BulkInsertAsync(inserts);
 
-            return newId.ToType<int>();
-        }
-    }
+        /// <inheritdoc cref="IEntityStore{T}.Upsert"/>
+        public void Upsert(T entity,
+            Expression<Func<T, bool>> where) =>
+            repository.Stores.Get<IEntityStore<T>>().Upsert(entity, where);
 
-    /// <param name="repository">The repository.</param>
-    /// <typeparam name="T">The Model.</typeparam>
-    extension<T>(IRepository<T> repository) where T : IEntity
-    {
-        /// <summary>
-        /// Uses the most optimal approach to bulk insert multiple rows for each RDBMS provider.
-        /// </summary>
-        /// <param name="inserts">The inserts.</param>
-        public void BulkInsert(IEnumerable<T> inserts)
-        {
-            var insertList = inserts.ToList();
+        /// <inheritdoc cref="IEntityStore{T}.Update"/>
+        public bool Update(T entity) => repository.Stores.Get<IEntityStore<T>>().Update(entity);
 
-            repository.DbAccess.Execute(
-                db =>
-                {
-                    db.Connection.BulkInsert(insertList, new BulkInsertConfig
-                    {
-                        Mode = BulkInsertMode.Sql
-                    });
-                    return insertList.Count;
-                });
-        }
+        /// <inheritdoc cref="IEntityStore{T}.UpdateAsync"/>
+        public Task<int> UpdateAsync(T entity,
+            CancellationToken token = default) =>
+            repository.Stores.Get<IEntityStore<T>>().UpdateAsync(entity, token);
 
-        /// <summary>
-        /// Uses the most optimal approach to bulk insert multiple rows for each RDBMS provider.
-        /// </summary>
-        /// <param name="inserts">The inserts.</param>
-        public async Task BulkInsertAsync(IEnumerable<T> inserts)
-        {
-            var insertList = inserts.ToList();
+        /// <inheritdoc cref="IEntityStore{T}.UpdateOnly"/>
+        public int UpdateOnly(Expression<Func<T>> updateFields,
+            Expression<Func<T, bool>> where = null) =>
+            repository.Stores.Get<IEntityStore<T>>().UpdateOnly(updateFields, where);
 
-            await repository.DbAccess.ExecuteAsync(
-                async db =>
-                {
-                    await db.BulkInsertAsync(insertList, new BulkInsertConfig
-                    {
-                        Mode = BulkInsertMode.Sql
-                    });
-                    return insertList.Count;
-                });
-        }
-    }
+        /// <inheritdoc cref="IEntityStore{T}.UpdateOnlyAsync"/>
+        public Task<int> UpdateOnlyAsync(Expression<Func<T>> updateFields,
+            Expression<Func<T, bool>> where = null) =>
+            repository.Stores.Get<IEntityStore<T>>().UpdateOnlyAsync(updateFields, where);
 
-    /// <summary>
-    /// Update/Insert the specified entity.
-    /// </summary>
-    /// <typeparam name="T"></typeparam>
-    /// <param name="repository">The repository.</param>
-    /// <param name="entity">The entity.</param>
-    /// <param name="where">The where.</param>
-    public static void Upsert<T>(
-        this IRepository<T> repository,
-        T entity,
-        Expression<Func<T, bool>> where)
-        where T : class, IEntity
-    {
-        ArgumentNullException.ThrowIfNull(entity);
+        /// <inheritdoc cref="IEntityStore{T}.TableExists"/>
+        public bool TableExists() => repository.Stores.Get<IEntityStore<T>>().TableExists();
 
-        repository.DbAccess.Upsert(entity, where);
-    }
+        /// <inheritdoc cref="IEntityStore{T}.TableExistsAsync"/>
+        public Task<bool> TableExistsAsync() => repository.Stores.Get<IEntityStore<T>>().TableExistsAsync();
 
+        /// <inheritdoc cref="IEntityStore{T}.Exists"/>
+        public bool Exists(Expression<Func<T, bool>> where = null) => repository.Stores.Get<IEntityStore<T>>().Exists(where);
 
-    /// <summary>
-    /// Update or Insert entity.
-    /// </summary>
-    /// <typeparam name="T">
-    /// The type parameter.
-    /// </typeparam>
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
-    /// <param name="entity">
-    /// The entity.
-    /// </param>
-    /// <returns>
-    /// The <see cref="bool"/> .
-    /// </returns>
-    public async static Task<int> UpsertAsync<T>(
-        this IRepository<T> repository,
-        T entity)
-        where T : class, IEntity, IHaveID, new()
-    {
-        ArgumentNullException.ThrowIfNull(entity);
+        /// <inheritdoc cref="IEntityStore{T}.ExistsAsync"/>
+        public Task<bool> ExistsAsync(Expression<Func<T, bool>> where = null) =>
+            repository.Stores.Get<IEntityStore<T>>().ExistsAsync(where);
 
-        var newId = entity.ID;
+        /// <inheritdoc cref="IEntityStore{T}.Count"/>
+        public long Count(Expression<Func<T, bool>> criteria) => repository.Stores.Get<IEntityStore<T>>().Count(criteria);
 
-        if (entity.ID > 0)
-        {
-            await repository.UpdateAsync(entity);
-        }
-        else
-        {
-            newId = await repository.InsertAsync(entity, selectIdentity: true);
-        }
+        /// <inheritdoc cref="IEntityStore{T}.CountAsync"/>
+        public Task<long> CountAsync(Expression<Func<T, bool>> criteria) =>
+            repository.Stores.Get<IEntityStore<T>>().CountAsync(criteria);
 
-        return newId;
+        /// <inheritdoc cref="IEntityStore{T}.GetByIds"/>
+        public List<T> GetByIds(IEnumerable idValues) => repository.Stores.Get<IEntityStore<T>>().GetByIds(idValues);
+
+        /// <inheritdoc cref="IEntityStore{T}.GetSingle"/>
+        public T GetSingle(Expression<Func<T, bool>> criteria) => repository.Stores.Get<IEntityStore<T>>().GetSingle(criteria);
+
+        /// <inheritdoc cref="IEntityStore{T}.GetSingleAsync"/>
+        public Task<T> GetSingleAsync(Expression<Func<T, bool>> criteria, CancellationToken cancellationToken = default) =>
+            repository.Stores.Get<IEntityStore<T>>().GetSingleAsync(criteria, cancellationToken);
+
+        /// <inheritdoc cref="IEntityStore{T}.Get"/>
+        public List<T> Get(Expression<Func<T, bool>> criteria) => repository.Stores.Get<IEntityStore<T>>().Get(criteria);
+
+        /// <inheritdoc cref="IEntityStore{T}.GetAsync"/>
+        public Task<List<T>> GetAsync(Expression<Func<T, bool>> criteria, CancellationToken cancellationToken = default) =>
+            repository.Stores.Get<IEntityStore<T>>().GetAsync(criteria, cancellationToken);
+
+        /// <inheritdoc cref="IEntityStore{T}.GetAll"/>
+        public List<T> GetAll() => repository.Stores.Get<IEntityStore<T>>().GetAll();
+
+        /// <inheritdoc cref="IEntityStore{T}.GetAllAsync"/>
+        public Task<List<T>> GetAllAsync() => repository.Stores.Get<IEntityStore<T>>().GetAllAsync();
     }
 
     /// <param name="repository">
@@ -381,51 +152,23 @@ public static class IRepositoryExtensions
     /// <typeparam name="T">
     /// The type parameter.
     /// </typeparam>
-    extension<T>(IRepository<T> repository) where T : class, IEntity, new()
+    extension<T>(IRepository<T> repository) where T : class, IEntity, IHaveBoardID, new()
     {
         /// <summary>
-        /// The update.
+        /// Gets the rows of the board.
         /// </summary>
-        /// <param name="entity">
-        /// The entity.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> .
-        /// </returns>
-        public bool Update(T entity)
-        {
-            ArgumentNullException.ThrowIfNull(entity);
-
-            var success = repository.DbAccess.Update(entity) > 0;
-
-            repository.FireUpdated();
-
-            return success;
-        }
+        /// <param name="boardId">The board id, the board of the repository when <see langword="null"/>.</param>
+        /// <returns>The rows.</returns>
+        public IList<T> GetByBoardId(int? boardId = null) =>
+            repository.Stores.Get<IEntityStore<T>>().GetByBoardId(boardId ?? repository.BoardID);
 
         /// <summary>
-        /// The update.
+        /// Gets the rows of the board.
         /// </summary>
-        /// <param name="entity">
-        /// The entity.
-        /// </param>
-        /// <param name="token">
-        /// The cancellation token
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> .
-        /// </returns>
-        public async Task<int> UpdateAsync(T entity,
-            CancellationToken token = default)
-        {
-            ArgumentNullException.ThrowIfNull(entity);
-
-            var updated = await repository.DbAccess.UpdateAsync(entity, token);
-
-            repository.FireUpdated();
-
-            return updated;
-        }
+        /// <param name="boardId">The board id, the board of the repository when <see langword="null"/>.</param>
+        /// <returns>The rows.</returns>
+        public Task<List<T>> GetByBoardIdAsync(int? boardId = null) =>
+            repository.Stores.Get<IEntityStore<T>>().GetByBoardIdAsync(boardId ?? repository.BoardID);
     }
 
     /// <param name="repository">
@@ -436,372 +179,50 @@ public static class IRepositoryExtensions
     /// </typeparam>
     extension<T>(IRepository<T> repository) where T : class, IEntity, IHaveID, new()
     {
-        /// <summary>
-        /// Update record, updating only fields specified in updateOnly that matches the where condition (if any), E.g:
-        /// Numeric fields generates an increment sql which is useful to increment counters, etc...
-        /// avoiding concurrency conflicts
-        ///   db.UpdateAdd(() =&gt; new Person { Age = 5 }, where: p =&gt; p.LastName == "Hendrix");
-        ///   UPDATE "Person" SET "Age" = "Age" + 5 WHERE ("LastName" = 'Hendrix')
-        ///   db.UpdateAdd(() =&gt; new Person { Age = 5 });
-        ///   UPDATE "Person" SET "Age" = "Age" + 5
-        /// </summary>
-        /// <param name="updateFields">
-        /// The update Fields.
-        /// </param>
-        /// <param name="where">
-        /// The where.
-        /// </param>
-        /// <param name="commandFilter">
-        /// The command Filter.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> .
-        /// </returns>
+        /// <inheritdoc cref="IKeyedEntityStore{T}.DeleteById"/>
+        public bool DeleteById(int id) => repository.Stores.Get<IKeyedEntityStore<T>>().DeleteById(id);
+
+        /// <inheritdoc cref="IKeyedEntityStore{T}.DeleteByIdAsync"/>
+        public Task<bool> DeleteByIdAsync(int id) => repository.Stores.Get<IKeyedEntityStore<T>>().DeleteByIdAsync(id);
+
+        /// <inheritdoc cref="IKeyedEntityStore{T}.DeleteByIdsAsync"/>
+        public Task DeleteByIdsAsync(IEnumerable<int> ids,
+            CancellationToken token = default) =>
+            repository.Stores.Get<IKeyedEntityStore<T>>().DeleteByIdsAsync(ids, token);
+
+        /// <inheritdoc cref="IKeyedEntityStore{T}.UpsertAsync"/>
+        public Task<int> UpsertAsync(T entity) => repository.Stores.Get<IKeyedEntityStore<T>>().UpsertAsync(entity);
+
+        /// <inheritdoc cref="IKeyedEntityStore{T}.UpdateAdd"/>
         public int UpdateAdd(Expression<Func<T>> updateFields,
             Expression<Func<T, bool>> where = null,
-            Action<IDbCommand> commandFilter = null)
-        {
-            return repository.DbAccess.UpdateAdd(updateFields, where, commandFilter);
-        }
+            Action<IDbCommand> commandFilter = null) =>
+            repository.Stores.Get<IKeyedEntityStore<T>>().UpdateAdd(updateFields, where, commandFilter);
 
-        /// <summary>
-        /// Update record, updating only fields specified in updateOnly that matches the where condition (if any), E.g:
-        /// Numeric fields generates an increment sql which is useful to increment counters, etc...
-        /// avoiding concurrency conflicts
-        ///   db.UpdateAdd(() =&gt; new Person { Age = 5 }, where: p =&gt; p.LastName == "Hendrix");
-        ///   UPDATE "Person" SET "Age" = "Age" + 5 WHERE ("LastName" = 'Hendrix')
-        ///   db.UpdateAdd(() =&gt; new Person { Age = 5 });
-        ///   UPDATE "Person" SET "Age" = "Age" + 5
-        /// </summary>
-        /// <param name="updateFields">
-        /// The update Fields.
-        /// </param>
-        /// <param name="where">
-        /// The where.
-        /// </param>
-        /// <param name="commandFilter">
-        /// The command Filter.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/> .
-        /// </returns>
+        /// <inheritdoc cref="IKeyedEntityStore{T}.UpdateAddAsync"/>
         public Task<int> UpdateAddAsync(Expression<Func<T>> updateFields,
             Expression<Func<T, bool>> where = null,
-            Action<IDbCommand> commandFilter = null)
-        {
-            return repository.DbAccess.UpdateAddAsync(updateFields, where, commandFilter);
-        }
-    }
+            Action<IDbCommand> commandFilter = null) =>
+            repository.Stores.Get<IKeyedEntityStore<T>>().UpdateAddAsync(updateFields, where, commandFilter);
 
-    /// <param name="repository">The repository.</param>
-    /// <typeparam name="T">
-    /// The type parameter.
-    /// </typeparam>
-    extension<T>(IRepository<T> repository) where T : class, IEntity, new()
-    {
-        /// <summary>
-        ///  Update only fields in the specified expression that matches the where condition (if any), E.g:
-        /// 
-        ///   db.UpdateOnly(() => new Person { FirstName = "JJ" }, where: p => p.LastName == "Hendrix");
-        ///   UPDATE "Person" SET "FirstName" = 'JJ' WHERE ("LastName" = 'Hendrix')
-        /// 
-        ///   db.UpdateOnly(() => new Person { FirstName = "JJ" });
-        ///   UPDATE "Person" SET "FirstName" = 'JJ'
-        /// </summary>
-        /// <param name="updateFields">The update fields.</param>
-        /// <param name="where">The where.</param>
-        /// <returns></returns>
-        public int UpdateOnly(Expression<Func<T>> updateFields,
-            Expression<Func<T, bool>> where = null)
-        {
-            return repository.DbAccess.UpdateOnly(updateFields, where);
-        }
+        /// <inheritdoc cref="IKeyedEntityStore{T}.GetById"/>
+        public T GetById(int id, bool includeReference = false) =>
+            repository.Stores.Get<IKeyedEntityStore<T>>().GetById(id, includeReference);
 
-        /// <summary>
-        ///  Update only fields in the specified expression that matches the where condition (if any), E.g:
-        /// 
-        ///   db.UpdateOnly(() => new Person { FirstName = "JJ" }, where: p => p.LastName == "Hendrix");
-        ///   UPDATE "Person" SET "FirstName" = 'JJ' WHERE ("LastName" = 'Hendrix')
-        /// 
-        ///   db.UpdateOnly(() => new Person { FirstName = "JJ" });
-        ///   UPDATE "Person" SET "FirstName" = 'JJ'
-        /// </summary>
-        /// <param name="updateFields">The update fields.</param>
-        /// <param name="where">The where.</param>
-        /// <returns></returns>
-        public Task<int> UpdateOnlyAsync(Expression<Func<T>> updateFields,
-            Expression<Func<T, bool>> where = null)
-        {
-            return repository.DbAccess.UpdateOnlyAsync(updateFields, where);
-        }
+        /// <inheritdoc cref="IKeyedEntityStore{T}.GetByIdAsync"/>
+        public Task<T> GetByIdAsync(int id, bool includeReference = false) =>
+            repository.Stores.Get<IKeyedEntityStore<T>>().GetByIdAsync(id, includeReference);
 
-        /// <summary>
-        /// Checks whether a Table Exists.
-        /// </summary>
-        /// <returns>
-        /// The <see cref="bool"/>.
-        /// </returns>
-        public bool TableExists()
-        {
-            return repository.DbAccess.TableExists<T>();
-        }
-
-        /// <summary>
-        /// Checks whether a Table Exists.
-        /// </summary>
-        /// <returns>
-        /// The <see cref="bool"/>.
-        /// </returns>
-        public Task<bool> TableExistsAsync()
-        {
-            return repository.DbAccess.TableExistsAsync<T>();
-        }
-
-        /// <summary>
-        /// Returns true if the Query returns any records that match the supplied SqlExpression, E.g:
-        /// <para>
-        /// db.Exists(db.From&lt;Person&gt;().Where(x =&gt; x.Age &lt; 50))
-        /// </para>
-        /// </summary>
-        /// <param name="where">
-        /// The where.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/>.
-        /// </returns>
-        public bool Exists(Expression<Func<T, bool>> where = null)
-        {
-            return repository.DbAccess.Exists(where);
-        }
-
-        /// <summary>
-        /// Returns true if the Query returns any records that match the supplied SqlExpression, E.g:
-        /// <para>
-        /// db.Exists(db.From&lt;Person&gt;().Where(x =&gt; x.Age &lt; 50))
-        /// </para>
-        /// </summary>
-        /// <param name="where">
-        /// The where.
-        /// </param>
-        /// <returns>
-        /// The <see cref="bool"/>.
-        /// </returns>
-        public Task<bool> ExistsAsync(Expression<Func<T, bool>> where = null)
-        {
-            return repository.DbAccess.ExistsAsync(where);
-        }
-
-        /// <summary>
-        /// Counts the specified criteria.
-        /// </summary>
-        /// <param name="criteria">The criteria.</param>
-        /// <returns>Returns the Row Count</returns>
-        public long Count(Expression<Func<T, bool>> criteria)
-        {
-            return repository.DbAccess.Execute(db => db.Connection.Count(criteria));
-        }
-
-        /// <summary>
-        /// Counts the specified criteria.
-        /// </summary>
-        /// <param name="criteria">The criteria.</param>
-        /// <returns>Returns the Row Count</returns>
-        public Task<long> CountAsync(Expression<Func<T, bool>> criteria)
-        {
-            return repository.DbAccess.ExecuteAsync(db => db.CountAsync(criteria));
-        }
-    }
-
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
-    /// <typeparam name="T">
-    /// The type parameter.
-    /// </typeparam>
-    extension<T>(IRepository<T> repository) where T : IEntity, IHaveID, new()
-    {
-        /// <summary>
-        /// Gets a single entity by its ID.
-        /// </summary>
-        /// <param name="id">
-        /// The id.
-        /// </param>
-        /// <param name="includeReference">
-        /// Load References.
-        /// </param>
-        /// <returns>
-        /// The <see cref="T"/> .
-        /// </returns>
-        public T GetById(int id, bool includeReference = false)
-        {
-            return repository.DbAccess.Execute(
-                db => includeReference ? db.Connection.LoadSingleById<T>(id) : db.Connection.SingleById<T>(id));
-        }
-
-        /// <summary>
-        /// Gets a single entity by its ID.
-        /// </summary>
-        /// <param name="id">
-        /// The id.
-        /// </param>
-        /// <param name="includeReference">
-        /// Load References.
-        /// </param>
-        /// <returns>
-        /// The <see cref="T"/> .
-        /// </returns>
-        public Task<T> GetByIdAsync(int id, bool includeReference = false)
-        {
-            return repository.DbAccess.ExecuteAsync(
-                db => includeReference ? db.LoadSingleByIdAsync<T>(id) : db.SingleByIdAsync<T>(id));
-        }
-    }
-
-    /// <param name="repository">
-    /// The repository.
-    /// </param>
-    /// <typeparam name="T">
-    /// </typeparam>
-    extension<T>(IRepository<T> repository) where T : IEntity, new()
-    {
-        /// <summary>
-        /// Returns results using the supplied primary key ids. E.g:
-        /// <para>
-        /// db.SelectByIds&lt;Person&gt;(new[] { 1, 2, 3 })
-        /// </para>
-        /// </summary>
-        /// <param name="idValues">
-        /// The id Values.
-        /// </param>
-        public List<T> GetByIds(IEnumerable idValues)
-        {
-            return repository.DbAccess.Execute(db => db.Connection.SelectByIds<T>(idValues));
-        }
-
-        /// <summary>
-        /// Gets a single entity by its ID.
-        /// </summary>
-        /// <param name="criteria">The criteria.</param>
-        /// <returns>
-        /// The <see cref="T" /> .
-        /// </returns>
-        public T GetSingle(Expression<Func<T, bool>> criteria)
-        {
-            return repository.DbAccess.Execute(db => db.Connection.Single(criteria));
-        }
-
-        /// <summary>
-        /// Gets a single entity by its ID.
-        /// </summary>
-        /// <param name="criteria">The criteria.</param>
-        /// <param name="cancellationToken">The Cancellation token</param>
-        /// <returns>
-        /// The <see cref="T" /> .
-        /// </returns>
-        public Task<T> GetSingleAsync(Expression<Func<T, bool>> criteria, CancellationToken cancellationToken = default)
-        {
-            return repository.DbAccess.ExecuteAsync(db => db.SingleAsync(criteria, token: cancellationToken));
-        }
-    }
-
-    /// <param name="repository">The repository.</param>
-    /// <typeparam name="T">The type parameter.</typeparam>
-    extension<T>(IRepository<T> repository) where T : class, IEntity, new()
-    {
-        /// <summary>
-        /// Gets the list of entities by the criteria.
-        /// </summary>
-        /// <param name="criteria">The criteria.</param>
-        /// <returns>Returns the list of entities</returns>
-        public List<T> Get(Expression<Func<T, bool>> criteria)
-        {
-            ArgumentNullException.ThrowIfNull(criteria);
-
-            return repository.DbAccess.Execute(db => db.Connection.Select(criteria));
-        }
-
-        /// <summary>
-        /// Gets the list of entities by the criteria.
-        /// </summary>
-        /// <param name="criteria">The criteria.</param>
-        /// <param name="cancellationToken">The Cancellation token</param>
-        /// <returns>Returns the list of entities</returns>
-        public Task<List<T>> GetAsync(Expression<Func<T, bool>> criteria, CancellationToken cancellationToken = default)
-        {
-            ArgumentNullException.ThrowIfNull(criteria);
-
-            return repository.DbAccess.ExecuteAsync(db => db.SelectAsync(criteria, token: cancellationToken));
-        }
-
-        /// <summary>
-        /// Gets the list of all entities
-        /// </summary>
-        /// <returns>
-        /// Returns the list of entities
-        /// </returns>
-        public List<T> GetAll()
-        {
-            return repository.DbAccess.Execute(db => db.Connection.Select<T>());
-        }
-
-        /// <summary>
-        /// Gets the list of all entities
-        /// </summary>
-        /// <returns>
-        /// Returns the list of entities
-        /// </returns>
-        public Task<List<T>> GetAllAsync()
-        {
-            return repository.DbAccess.ExecuteAsync(db => db.SelectAsync<T>());
-        }
-    }
-
-    /// <param name="repository">The repository.</param>
-    /// <typeparam name="T">The type parameter.</typeparam>
-    extension<T>(IRepository<T> repository) where T : class, IEntity, IHaveID, new()
-    {
-        /// <summary>
-        /// Gets the paged list of entities by the criteria.
-        /// </summary>
-        /// <param name="criteria">The criteria.</param>
-        /// <param name="pageIndex">Index of the page.</param>
-        /// <param name="pageSize">Size of the page.</param>
-        /// <returns>
-        /// Returns the list of entities
-        /// </returns>
+        /// <inheritdoc cref="IKeyedEntityStore{T}.GetPaged"/>
         public List<T> GetPaged(Expression<Func<T, bool>> criteria,
             int? pageIndex = 0,
-            int? pageSize = 10000000)
-        {
-            ArgumentNullException.ThrowIfNull(criteria);
+            int? pageSize = 10000000) =>
+            repository.Stores.Get<IKeyedEntityStore<T>>().GetPaged(criteria, pageIndex, pageSize);
 
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<T>();
-
-            expression.Where(criteria).OrderByDescending(item => item.ID).Page(pageIndex + 1, pageSize);
-
-            return repository.DbAccess.Execute(db => db.Connection.Select(expression));
-        }
-
-        /// <summary>
-        /// Gets the paged list of entities by the criteria.
-        /// </summary>
-        /// <param name="criteria">The criteria.</param>
-        /// <param name="pageIndex">Index of the page.</param>
-        /// <param name="pageSize">Size of the page.</param>
-        /// <returns>
-        /// Returns the list of entities
-        /// </returns>
+        /// <inheritdoc cref="IKeyedEntityStore{T}.GetPagedAsync"/>
         public Task<List<T>> GetPagedAsync(Expression<Func<T, bool>> criteria,
             int? pageIndex = 0,
-            int? pageSize = 10000000)
-        {
-            ArgumentNullException.ThrowIfNull(criteria);
-
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<T>();
-
-            expression.Where(criteria).OrderByDescending(item => item.ID).Page(pageIndex + 1, pageSize);
-
-            return repository.DbAccess.ExecuteAsync(db => db.SelectAsync(expression));
-        }
+            int? pageSize = 10000000) =>
+            repository.Stores.Get<IKeyedEntityStore<T>>().GetPagedAsync(criteria, pageIndex, pageSize);
     }
 }

@@ -28,6 +28,8 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
@@ -36,15 +38,10 @@ using YAF.Types.Objects.Model;
 /// </summary>
 public static class EventLogRepositoryExtensions
 {
-    /// <summary>
-    /// The event types of the spam log.
-    /// </summary>
-    private readonly static int[] SpamTypes = [1003, 1004, 1005, 2000, 2001, 2002, 2003];
-
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<EventLog> repository)
+        extension(IRepository<EventLog> repository)
     {
         /// <summary>
         /// Gets the Event Log (Paged)
@@ -79,75 +76,9 @@ public static class EventLogRepositoryExtensions
         /// <returns>
         /// Returns a Paged List of the Event Log
         /// </returns>
-        public List<PagedEventLog> ListPaged(int? boardId,
-            int maxRows,
-            int maxDays,
-            int pageIndex,
-            int pageSize,
-            DateTime sinceDate,
-            DateTime toDate,
-            int? eventType,
-            bool spamOnly = false)
+        public List<PagedEventLog> ListPaged(int? boardId, int maxRows, int maxDays, int pageIndex, int pageSize, DateTime sinceDate, DateTime toDate, int? eventType, bool spamOnly = false)
         {
-            repository.DeleteOld(maxRows, maxDays);
-
-            return repository.DbAccess.Execute(
-                db =>
-                {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<EventLog>();
-
-                    var guestUserId = BoardContext.Current.GuestUserID;
-
-                    expression.Join<User>((e, u) => u.ID == (e.UserID ?? guestUserId));
-
-                    var board = boardId ?? repository.BoardID;
-
-                    // the entries of the board, entries without a board (older versions, background tasks) by
-                    // the board of their user, without a user they are listed for every board
-                    expression.Where<EventLog, User>(
-                        (a, b) => (a.BoardID == board || (a.BoardID == null && b.BoardID == board))
-                                  && a.EventTime >= sinceDate && a.EventTime <= toDate);
-
-                    if (eventType.HasValue)
-                    {
-                        expression.And(a => a.Type == eventType);
-                    }
-
-                    if (spamOnly)
-                    {
-                        expression.And(
-                            a => a.Type == 1003 || a.Type == 1004 || a.Type == 1005 || a.Type == 2000 ||
-                                 a.Type == 2001 || a.Type == 2002 || a.Type == 2003);
-                    }
-
-                    // -- count total
-                    var countTotalSql = expression
-                        .Select(Sql.Count($"{expression.Column<EventLog>(x => x.ID)}")).ToSelectStatement();
-
-                    expression.Select<EventLog, User>(
-                        (a, b) => new
-                        {
-                            a.UserID,
-                            a.ID,
-                            a.EventTime,
-                            a.Source,
-                            a.Description,
-                            a.Type,
-                            b.Name,
-                            b.DisplayName,
-                            b.Suspended,
-                            b.UserStyle,
-                            b.Flags,
-                            TotalRows = Sql.Custom($"({countTotalSql})")
-                        });
-
-                    expression.OrderByDescending(a => a.ID);
-
-                    // Set Paging
-                    expression.Page(pageIndex + 1, pageSize);
-
-                    return db.Connection.Select<PagedEventLog>(expression);
-                });
+            return repository.Stores.Get<IEventLogStore>().ListPaged(boardId, maxRows, maxDays, pageIndex, pageSize, sinceDate, toDate, eventType, spamOnly);
         }
 
         /// <summary>
@@ -159,23 +90,7 @@ public static class EventLogRepositoryExtensions
         /// <returns>The number of the entries of each type.</returns>
         public Dictionary<int, int> CountByType(int boardId, DateTime sinceDate, DateTime toDate)
         {
-            return repository.DbAccess.Execute(
-                db =>
-                {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<EventLog>();
-
-                    var guestUserId = BoardContext.Current.GuestUserID;
-
-                    expression.Join<User>((e, u) => u.ID == (e.UserID ?? guestUserId));
-
-                    expression.Where<EventLog, User>(
-                        (a, b) => (a.BoardID == boardId || (a.BoardID == null && b.BoardID == boardId))
-                                  && a.EventTime >= sinceDate && a.EventTime <= toDate);
-
-                    expression.GroupBy(a => a.Type).Select(a => new { a.Type, Count = Sql.Count(a.ID) });
-
-                    return db.Connection.Dictionary<int, int>(expression);
-                });
+            return repository.Stores.Get<IEventLogStore>().CountByType(boardId, sinceDate, toDate);
         }
 
         /// <summary>
@@ -190,36 +105,7 @@ public static class EventLogRepositoryExtensions
         /// <returns>The number of deleted entries.</returns>
         public Task<int> DeleteBoardEntriesAsync(int boardId, int? id = null, bool spamOnly = false, bool includeGlobal = false)
         {
-            return repository.DbAccess.ExecuteAsync(
-                db =>
-                {
-                    var q = db.From<EventLog>();
-
-                    var boardUsers = db.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID);
-
-                    if (includeGlobal)
-                    {
-                        q.Where(
-                            e => e.BoardID == boardId
-                                 || (e.BoardID == null && (e.UserID == null || Sql.In(e.UserID, boardUsers))));
-                    }
-                    else
-                    {
-                        q.Where(e => e.BoardID == boardId || (e.BoardID == null && Sql.In(e.UserID, boardUsers)));
-                    }
-
-                    if (id.HasValue)
-                    {
-                        q.And(e => e.ID == id.Value);
-                    }
-
-                    if (spamOnly)
-                    {
-                        q.And(e => Sql.In(e.Type, SpamTypes));
-                    }
-
-                    return db.DeleteAsync(q);
-                });
+            return repository.Stores.Get<IEventLogStore>().DeleteBoardEntriesAsync(boardId, id, spamOnly, includeGlobal);
         }
 
         /// <summary>
@@ -231,29 +117,9 @@ public static class EventLogRepositoryExtensions
         /// <param name="maxDays">
         /// The max days.
         /// </param>
-        public void DeleteOld(int maxRows,
-            int maxDays)
+        public void DeleteOld(int maxRows, int maxDays)
         {
-            // -- delete entries older than 10 days
-            var agesAgo = DateTime.Today.AddDays(-maxDays);
-
-            repository.Delete(x => x.EventTime < agesAgo);
-
-            // -- or if there are more than maxRows (+50 to avoid deleting on every call), trim back to maxRows
-            var total = repository.DbAccess.Execute(db => db.Connection.Count<EventLog>());
-
-            if (total < maxRows + 50)
-            {
-                return;
-            }
-
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<EventLog>();
-
-            expression.OrderBy(x => x.EventTime).ThenBy(x => x.ID).Limit((int)(total - maxRows)).Select(x => x.ID);
-
-            var oldestIds = repository.DbAccess.Execute(db => db.Connection.Column<int>(expression));
-
-            repository.DbAccess.Execute(db => db.Connection.DeleteByIds<EventLog>(oldestIds));
+            repository.Stores.Get<IEventLogStore>().DeleteOld(maxRows, maxDays);
         }
     }
 }

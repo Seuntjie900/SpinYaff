@@ -27,6 +27,8 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -37,7 +39,7 @@ public static class GroupMedalRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<GroupMedal> repository)
+        extension(IRepository<GroupMedal> repository)
     {
         /// <summary>
         /// Lists all Groups assigned to the medal
@@ -48,26 +50,9 @@ public static class GroupMedalRepositoryExtensions
         /// <param name="medalId">
         /// The medal Id.
         /// </param>
-        public List<Tuple<Medal, GroupMedal, Group>> List(int? groupId,
-            int medalId)
+        public List<Tuple<Medal, GroupMedal, Group>> List(int? groupId, int medalId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Medal>();
-
-            if (groupId.HasValue)
-            {
-                expression.Join<GroupMedal>((a, b) => b.MedalID == a.ID)
-                    .Join<GroupMedal, Group>((b, c) => c.ID == b.GroupID)
-                    .Where<GroupMedal>(b => b.MedalID == medalId && b.GroupID == groupId.Value).OrderBy<Group>(x => x.Name)
-                    .ThenBy<GroupMedal>(x => x.SortOrder);
-            }
-            else
-            {
-                expression.Join<GroupMedal>((a, b) => b.MedalID == a.ID)
-                    .Join<GroupMedal, Group>((b, c) => c.ID == b.GroupID)
-                    .Where(a => a.ID == medalId).OrderBy<Group>(x => x.Name).ThenBy<GroupMedal>(x => x.SortOrder);
-            }
-
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Medal, GroupMedal, Group>(expression));
+            return repository.Stores.Get<IGroupMedalStore>().List(groupId, medalId);
         }
 
         /// <summary>
@@ -88,20 +73,9 @@ public static class GroupMedalRepositoryExtensions
         /// <param name="sortOrder">
         /// Sort order in user box. Overrides medal's default sort order.
         /// </param>
-        public void Save(int groupId,
-            int medalId,
-            string message,
-            bool hide,
-            byte sortOrder)
+        public void Save(int groupId, int medalId, string message, bool hide, byte sortOrder)
         {
-            repository.UpdateOnly(
-                () => new GroupMedal
-                {
-                    Message = message,
-                    Hide = hide,
-                    SortOrder = sortOrder
-                },
-                m => m.GroupID == groupId && m.MedalID == medalId);
+            repository.Stores.Get<IGroupMedalStore>().Save(groupId, medalId, message, hide, sortOrder);
         }
 
         /// <summary>
@@ -122,21 +96,9 @@ public static class GroupMedalRepositoryExtensions
         /// <param name="sortOrder">
         /// Sort order in user box. Overrides medal's default sort order.
         /// </param>
-        public void SaveNew(int groupId,
-            int medalId,
-            string message,
-            bool hide,
-            byte sortOrder)
+        public void SaveNew(int groupId, int medalId, string message, bool hide, byte sortOrder)
         {
-            repository.Insert(
-                new GroupMedal
-                {
-                    GroupID = groupId,
-                    MedalID = medalId,
-                    Message = message,
-                    Hide = hide,
-                    SortOrder = sortOrder
-                });
+            repository.Stores.Get<IGroupMedalStore>().SaveNew(groupId, medalId, message, hide, sortOrder);
         }
     }
 }

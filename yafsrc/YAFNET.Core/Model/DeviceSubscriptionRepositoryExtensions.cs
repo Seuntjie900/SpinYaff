@@ -22,11 +22,13 @@
  * under the License.
  */
 
+namespace YAF.Core.Model;
+
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace YAF.Core.Model;
-
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -35,19 +37,16 @@ using YAF.Types.Models;
 public static class DeviceSubscriptionRepositoryExtensions
 {
     /// <param name="repository">The repository.</param>
-    extension(IRepository<DeviceSubscription> repository)
+        extension(IRepository<DeviceSubscription> repository)
     {
         /// <summary>
         /// Adds new push subscription for that user and device, or updates the existing one
         /// (the browser renews the subscription with a new endpoint and keys).
         /// </summary>
         /// <param name="deviceSubscription">The device subscription.</param>
-        public Task AddSubscriptionAsync(DeviceSubscription deviceSubscription )
+        public Task AddSubscriptionAsync(DeviceSubscription deviceSubscription)
         {
-            return repository.AddSubscriptionAsync(
-                deviceSubscription,
-                BoardContext.Current.PageUserID,
-                BoardContext.Current.PageBoardID);
+            return repository.Stores.Get<IDeviceSubscriptionStore>().AddSubscriptionAsync(deviceSubscription);
         }
 
         /// <summary>
@@ -56,29 +55,9 @@ public static class DeviceSubscriptionRepositoryExtensions
         /// <param name="deviceSubscription">The device subscription.</param>
         /// <param name="userId">The user.</param>
         /// <param name="boardId">The board.</param>
-        public async Task AddSubscriptionAsync(DeviceSubscription deviceSubscription, int userId, int boardId)
+        public Task AddSubscriptionAsync(DeviceSubscription deviceSubscription, int userId, int boardId)
         {
-            var device = deviceSubscription.Device;
-
-            if (await repository.ExistsAsync(x => x.UserID == userId && x.BoardID == boardId && x.Device == device))
-            {
-                await repository.UpdateOnlyAsync(
-                    () => new DeviceSubscription
-                          {
-                              UserAgent = deviceSubscription.UserAgent,
-                              EndPoint = deviceSubscription.EndPoint,
-                              P256dh = deviceSubscription.P256dh,
-                              Auth = deviceSubscription.Auth
-                          },
-                    x => x.UserID == userId && x.BoardID == boardId && x.Device == device);
-
-                return;
-            }
-
-            deviceSubscription.BoardID = boardId;
-            deviceSubscription.UserID = userId;
-
-            await repository.InsertAsync(deviceSubscription);
+            return repository.Stores.Get<IDeviceSubscriptionStore>().AddSubscriptionAsync(deviceSubscription, userId, boardId);
         }
 
         /// <summary>
@@ -87,10 +66,7 @@ public static class DeviceSubscriptionRepositoryExtensions
         /// <param name="userAgent">The Useragent.</param>
         public Task DeleteSubscriptionAsync(string userAgent)
         {
-            return repository.DeleteSubscriptionAsync(
-                userAgent,
-                BoardContext.Current.PageUserID,
-                BoardContext.Current.PageBoardID);
+            return repository.Stores.Get<IDeviceSubscriptionStore>().DeleteSubscriptionAsync(userAgent);
         }
 
         /// <summary>
@@ -99,12 +75,9 @@ public static class DeviceSubscriptionRepositoryExtensions
         /// <param name="userAgent">The device.</param>
         /// <param name="userId">The user.</param>
         /// <param name="boardId">The board.</param>
-        public async Task DeleteSubscriptionAsync(string userAgent, int userId, int boardId)
+        public Task DeleteSubscriptionAsync(string userAgent, int userId, int boardId)
         {
-            if (await repository.ExistsAsync(x => x.UserID == userId && x.BoardID == boardId && x.Device == userAgent))
-            {
-                await repository.DeleteAsync(x => x.UserID == userId && x.BoardID == boardId && x.Device == userAgent);
-            }
+            return repository.Stores.Get<IDeviceSubscriptionStore>().DeleteSubscriptionAsync(userAgent, userId, boardId);
         }
 
         /// <summary>
@@ -112,9 +85,9 @@ public static class DeviceSubscriptionRepositoryExtensions
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <returns></returns>
-        public async Task<List<DeviceSubscription>> GetSubscriptionsByUserAsync(int userId)
+        public Task<List<DeviceSubscription>> GetSubscriptionsByUserAsync(int userId)
         {
-            return await repository.GetAsync(d => d.BoardID == repository.BoardID && d.UserID == userId);
+            return repository.Stores.Get<IDeviceSubscriptionStore>().GetSubscriptionsByUserAsync(userId);
         }
     }
 }

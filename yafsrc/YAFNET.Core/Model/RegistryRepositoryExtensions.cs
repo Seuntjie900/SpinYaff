@@ -27,6 +27,8 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -37,7 +39,7 @@ public static class RegistryRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<Registry> repository)
+        extension(IRepository<Registry> repository)
     {
         /// <summary>
         /// Update Max User Stats
@@ -47,25 +49,7 @@ public static class RegistryRepositoryExtensions
         /// </param>
         public void UpdateMaxStats(int boardId)
         {
-            var count = repository.DbAccess.Execute(
-                db =>
-                {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Active>();
-
-                    expression.Where(x => x.BoardID == boardId);
-
-                    return db.Connection.Scalar<int>(expression.Select(x => Sql.CountDistinct(x.IP)));
-                });
-
-            var maxUsers = BoardContext.Current.BoardSettings.MaxUsers;
-
-            if (count <= maxUsers)
-            {
-                return;
-            }
-
-            repository.Save("maxusers", count, boardId);
-            repository.Save("maxuserswhen", DateTime.UtcNow.ToString("u"), boardId);
+            repository.Stores.Get<IRegistryStore>().UpdateMaxStats(boardId);
         }
 
         /// <summary>
@@ -73,12 +57,7 @@ public static class RegistryRepositoryExtensions
         /// </summary>
         public void IncrementDeniedRegistrations()
         {
-            BoardContext.Current.BoardSettings.DeniedRegistrations++;
-
-            repository.Save(
-                nameof(BoardContext.Current.BoardSettings.DeniedRegistrations),
-                BoardContext.Current.BoardSettings.DeniedRegistrations,
-                repository.BoardID);
+            repository.Stores.Get<IRegistryStore>().IncrementDeniedRegistrations();
         }
 
         /// <summary>
@@ -86,12 +65,7 @@ public static class RegistryRepositoryExtensions
         /// </summary>
         public void IncrementBannedUsers()
         {
-            BoardContext.Current.BoardSettings.BannedUsers++;
-
-            repository.Save(
-                "BannedUsers",
-                BoardContext.Current.BoardSettings.BannedUsers,
-                repository.BoardID);
+            repository.Stores.Get<IRegistryStore>().IncrementBannedUsers();
         }
 
         /// <summary>
@@ -99,12 +73,7 @@ public static class RegistryRepositoryExtensions
         /// </summary>
         public void IncrementReportedSpammers()
         {
-            BoardContext.Current.BoardSettings.ReportedSpammers++;
-
-            repository.Save(
-                "ReportedSpammers",
-                BoardContext.Current.BoardSettings.ReportedSpammers,
-                repository.BoardID);
+            repository.Stores.Get<IRegistryStore>().IncrementReportedSpammers();
         }
 
         /// <summary>
@@ -115,7 +84,7 @@ public static class RegistryRepositoryExtensions
         /// </param>
         public List<Registry> List(int? boardId = null)
         {
-            return repository.Get(r => r.BoardID == boardId);
+            return repository.Stores.Get<IRegistryStore>().List(boardId);
         }
 
         /// <summary>
@@ -124,29 +93,9 @@ public static class RegistryRepositoryExtensions
         /// <param name="settingName">Name of the setting.</param>
         /// <param name="settingValue">The setting value.</param>
         /// <param name="boardId">The board identifier.</param>
-        public void Save(string settingName,
-            object settingValue,
-            int? boardId = null)
+        public void Save(string settingName, object settingValue, int? boardId = null)
         {
-            settingValue ??= string.Empty;
-
-            if (boardId.HasValue)
-            {
-                repository.Upsert(
-                    new Registry {
-                        BoardID = boardId.Value, Name = settingName.ToLower(), Value = settingValue.ToString()
-                    },
-                    r => r.Name.ToLower() == settingName.ToLower() && r.BoardID == boardId.Value);
-            }
-            else
-            {
-                repository.Upsert(
-                    new Registry
-                    {
-                        BoardID = null, Name = settingName.ToLower(), Value = settingValue.ToString()
-                    },
-                    r => r.Name.ToLower() == settingName.ToLower() && r.BoardID == null);
-            }
+            repository.Stores.Get<IRegistryStore>().Save(settingName, settingValue, boardId);
         }
 
         /// <summary>
@@ -157,27 +106,7 @@ public static class RegistryRepositoryExtensions
         /// </returns>
         public int GetDbVersion()
         {
-            int version;
-
-            try
-            {
-                var registry = repository.GetSingle(r => r.Name == "version");
-
-                if (registry == null)
-                {
-                    version = -1;
-                }
-                else
-                {
-                    version = registry.Value.ToType<int>();
-                }
-            }
-            catch (Exception)
-            {
-                version = -1;
-            }
-
-            return version;
+            return repository.Stores.Get<IRegistryStore>().GetDbVersion();
         }
 
         /// <summary>
@@ -188,23 +117,7 @@ public static class RegistryRepositoryExtensions
         /// </param>
         public DbVersionType ValidateVersion(int appVersion)
         {
-            try
-            {
-                var registryVersion = repository.GetCurrentVersion();
-
-                if (registryVersion < appVersion)
-                {
-                    // needs upgrading...
-                    return DbVersionType.Upgrade;
-                }
-            }
-            catch (Exception)
-            {
-                // needs to be setup...
-                return DbVersionType.NewInstall;
-            }
-
-            return DbVersionType.Current;
+            return repository.Stores.Get<IRegistryStore>().ValidateVersion(appVersion);
         }
 
         /// <summary>
@@ -213,9 +126,7 @@ public static class RegistryRepositoryExtensions
         /// <returns>Returns the YAF DB Version</returns>
         public int GetCurrentVersion()
         {
-            return BoardContext.Current.Get<IDataCache>().GetOrSet(
-                Constants.Cache.Version,
-                () => repository.GetSingle(r => r.Name == "version").Value.ToType<int>());
+            return repository.Stores.Get<IRegistryStore>().GetCurrentVersion();
         }
 
         /// <summary>
@@ -223,14 +134,7 @@ public static class RegistryRepositoryExtensions
         /// </summary>
         public void DeleteLegacy()
         {
-            repository.Delete(x => x.Name == "smtpserver");
-            repository.Delete(x => x.Name == "avatarremote");
-            repository.Delete(x => x.Name == "enablethanksmod");
-            repository.Delete(x => x.Name == "topicsperpage");
-            repository.Delete(x => x.Name == "memberlistpagesize");
-            repository.Delete(x => x.Name == "mytopicslistpagesize");
-            repository.Delete(x => x.Name == "enabletopicdescription");
-            repository.Delete(x => x.Name == "maxwordlength");
+            repository.Stores.Get<IRegistryStore>().DeleteLegacy();
         }
     }
 }

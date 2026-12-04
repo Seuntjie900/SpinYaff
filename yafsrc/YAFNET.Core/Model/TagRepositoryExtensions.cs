@@ -24,6 +24,8 @@
 
 namespace YAF.Core.Model;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -46,18 +48,8 @@ public static class TagRepositoryExtensions
     /// <returns>
     /// Returns the new Tag Id.
     /// </returns>
-    public static int Add(
-        this IRepository<Tag> repository,
-        string tagName,
-        int? boardId = null)
+    public static int Add(this IRepository<Tag> repository, string tagName, int? boardId = null)
     {
-        var newId = repository.Insert(
-            new Tag
-                {
-                    BoardID = boardId ?? repository.BoardID,
-                    TagName = tagName
-                });
-
-        return newId;
+        return repository.Stores.Get<ITagStore>().Add(tagName, boardId);
     }
 }

@@ -22,12 +22,13 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -38,7 +39,7 @@ public static class BBCodeRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<BBCode> repository)
+        extension(IRepository<BBCode> repository)
     {
         /// <summary>
         /// The save.
@@ -88,49 +89,9 @@ public static class BBCodeRepositoryExtensions
         /// <param name="boardId">
         /// The board Id.
         /// </param>
-        public async Task SaveAsync(int? codeId,
-            string name,
-            string description,
-            string onClickJs,
-            string displayJs,
-            string editJs,
-            string displayCss,
-            string searchRegEx,
-            string replaceRegEx,
-            string variables,
-            bool? useModule,
-            bool? useToolbar,
-            string moduleClass,
-            int execOrder,
-            int? boardId = null)
+        public Task SaveAsync(int? codeId, string name, string description, string onClickJs, string displayJs, string editJs, string displayCss, string searchRegEx, string replaceRegEx, string variables, bool? useModule, bool? useToolbar, string moduleClass, int execOrder, int? boardId = null)
         {
-            // an id of another board is not changed
-            var saveBoardId = boardId ?? repository.BoardID;
-
-            if (codeId is > 0 && !await repository.ExistsAsync(x => x.ID == codeId && x.BoardID == saveBoardId))
-            {
-                return;
-            }
-
-            await repository.UpsertAsync(
-                new BBCode
-                {
-                    BoardID = saveBoardId,
-                    ID = codeId ?? 0,
-                    Name = name,
-                    Description = description,
-                    OnClickJS = onClickJs,
-                    DisplayJS = displayJs,
-                    EditJS = editJs,
-                    DisplayCSS = displayCss,
-                    SearchRegex = searchRegEx,
-                    ReplaceRegex = replaceRegEx,
-                    Variables = variables,
-                    UseModule = useModule,
-                    UseToolbar = useToolbar,
-                    ModuleClass = moduleClass,
-                    ExecOrder = execOrder
-                });
+            return repository.Stores.Get<IBBCodeStore>().SaveAsync(codeId, name, description, onClickJs, displayJs, editJs, displayCss, searchRegEx, replaceRegEx, variables, useModule, useToolbar, moduleClass, execOrder, boardId);
         }
 
         /// <summary>
@@ -145,16 +106,9 @@ public static class BBCodeRepositoryExtensions
         /// <param name="pageSize">
         /// The page size.
         /// </param>
-        public List<BBCode> ListPaged(int boardId,
-            int? pageIndex = 0,
-            int? pageSize = 10000000)
+        public List<BBCode> ListPaged(int boardId, int? pageIndex = 0, int? pageSize = 10000000)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<BBCode>();
-
-            expression.Where(x => x.BoardID == boardId).OrderBy(item => item.Name)
-                .Page(pageIndex + 1, pageSize);
-
-            return repository.DbAccess.Execute(db => db.Connection.Select(expression));
+            return repository.Stores.Get<IBBCodeStore>().ListPaged(boardId, pageIndex, pageSize);
         }
     }
 }

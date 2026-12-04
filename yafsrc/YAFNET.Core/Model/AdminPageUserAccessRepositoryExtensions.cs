@@ -26,6 +26,8 @@ namespace YAF.Core.Model;
 
 using System.Collections.Generic;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -36,7 +38,7 @@ public static class AdminPageUserAccessRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<AdminPageUserAccess> repository)
+        extension(IRepository<AdminPageUserAccess> repository)
     {
         /// <summary>
         /// Lists all Pages
@@ -46,8 +48,7 @@ public static class AdminPageUserAccessRepositoryExtensions
         /// </param>
         public IEnumerable<AdminPageUserAccess> List(int userId)
         {
-            return repository.Get(a => a.UserID == userId).Select(
-                a => new AdminPageUserAccess { PageName = a.PageName, UserID = a.UserID, ReadAccess = true });
+            return repository.Stores.Get<IAdminPageUserAccessStore>().List(userId);
         }
 
         /// <summary>
@@ -57,14 +58,7 @@ public static class AdminPageUserAccessRepositoryExtensions
         /// <returns>The granted pages.</returns>
         public List<AdminPageUserAccess> ListGranted(int userId)
         {
-            var pages = repository.List(userId).ToList();
-
-            pages.AddRange(
-                BoardContext.Current.GetRepository<GroupPageAccess>().ListForUser(userId)
-                    .Where(page => !pages.Exists(p => p.PageName == page))
-                    .Select(page => new AdminPageUserAccess { PageName = page, UserID = userId, ReadAccess = true }));
-
-            return pages;
+            return repository.Stores.Get<IAdminPageUserAccessStore>().ListGranted(userId);
         }
 
         /// <summary>
@@ -79,13 +73,9 @@ public static class AdminPageUserAccessRepositoryExtensions
         /// <returns>
         /// The <see cref="bool"/>.
         /// </returns>
-        public bool HasAccess(int userId,
-            string pageName)
+        public bool HasAccess(int userId, string pageName)
         {
-            var access = repository.GetSingle(a => a.UserID == userId && a.PageName == pageName);
-
-            // the page is granted to the admin or to one of the groups of the admin
-            return access != null || BoardContext.Current.GetRepository<GroupPageAccess>().HasAccess(userId, pageName);
+            return repository.Stores.Get<IAdminPageUserAccessStore>().HasAccess(userId, pageName);
         }
 
         /// <summary>
@@ -97,13 +87,9 @@ public static class AdminPageUserAccessRepositoryExtensions
         /// <param name="pageName">
         /// The page name.
         /// </param>
-        public void Save(int userId,
-            string pageName)
+        public void Save(int userId, string pageName)
         {
-            if (!repository.Exists(a => a.UserID == userId && a.PageName == pageName))
-            {
-                repository.Insert(new AdminPageUserAccess { UserID = userId, PageName = pageName });
-            }
+            repository.Stores.Get<IAdminPageUserAccessStore>().Save(userId, pageName);
         }
 
         /// <summary>
@@ -115,10 +101,9 @@ public static class AdminPageUserAccessRepositoryExtensions
         /// <param name="pageName">
         /// The page name.
         /// </param>
-        public void Delete(int userId,
-            string pageName)
+        public void Delete(int userId, string pageName)
         {
-            repository.Delete(u => u.UserID == userId && u.PageName == pageName);
+            repository.Stores.Get<IAdminPageUserAccessStore>().Delete(userId, pageName);
         }
     }
 }

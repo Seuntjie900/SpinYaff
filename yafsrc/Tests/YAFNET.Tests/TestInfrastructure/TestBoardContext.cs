@@ -129,6 +129,7 @@ public sealed class TestBoardContext : IDisposable
 
             builder.RegisterInstance(this.Database.DbAccess).As<IDbAccess>();
             builder.RegisterGeneric(typeof(BasicRepository<>)).As(typeof(IRepository<>)).InstancePerDependency();
+            DataStoreRegistration.RegisterStores(builder);
 
             // the business services every page relies on (they read the database)
             // per dependency: the tests act like several requests in one container, the rights are cached per request

@@ -26,6 +26,8 @@ namespace YAF.Core.Model;
 
 using System.Collections.Generic;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -36,7 +38,7 @@ public static class GroupPageAccessRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<GroupPageAccess> repository)
+        extension(IRepository<GroupPageAccess> repository)
     {
         /// <summary>
         /// The pages granted to a group.
@@ -45,7 +47,7 @@ public static class GroupPageAccessRepositoryExtensions
         /// <returns>The names of the pages.</returns>
         public List<string> List(int groupId)
         {
-            return [.. repository.Get(a => a.GroupID == groupId).Select(a => a.PageName)];
+            return repository.Stores.Get<IGroupPageAccessStore>().List(groupId);
         }
 
         /// <summary>
@@ -55,12 +57,7 @@ public static class GroupPageAccessRepositoryExtensions
         /// <returns>The names of the pages.</returns>
         public List<string> ListForUser(int userId)
         {
-            var groupIds = BoardContext.Current.GetRepository<UserGroup>().Get(g => g.UserID == userId)
-                .Select(g => g.GroupID).ToList();
-
-            return groupIds.Count == 0
-                       ? []
-                       : [.. repository.Get(a => Sql.In(a.GroupID, groupIds)).Select(a => a.PageName).Distinct()];
+            return repository.Stores.Get<IGroupPageAccessStore>().ListForUser(userId);
         }
 
         /// <summary>
@@ -71,10 +68,7 @@ public static class GroupPageAccessRepositoryExtensions
         /// <returns>True if a group of the user has the access.</returns>
         public bool HasAccess(int userId, string pageName)
         {
-            var groupIds = BoardContext.Current.GetRepository<UserGroup>().Get(g => g.UserID == userId)
-                .Select(g => g.GroupID).ToList();
-
-            return groupIds.Count > 0 && repository.Exists(a => Sql.In(a.GroupID, groupIds) && a.PageName == pageName);
+            return repository.Stores.Get<IGroupPageAccessStore>().HasAccess(userId, pageName);
         }
 
         /// <summary>
@@ -84,10 +78,7 @@ public static class GroupPageAccessRepositoryExtensions
         /// <param name="pageName">The page name.</param>
         public void Save(int groupId, string pageName)
         {
-            if (!repository.Exists(a => a.GroupID == groupId && a.PageName == pageName))
-            {
-                repository.Insert(new GroupPageAccess { GroupID = groupId, PageName = pageName });
-            }
+            repository.Stores.Get<IGroupPageAccessStore>().Save(groupId, pageName);
         }
 
         /// <summary>
@@ -97,7 +88,7 @@ public static class GroupPageAccessRepositoryExtensions
         /// <param name="pageName">The page name.</param>
         public void Delete(int groupId, string pageName)
         {
-            repository.Delete(a => a.GroupID == groupId && a.PageName == pageName);
+            repository.Stores.Get<IGroupPageAccessStore>().Delete(groupId, pageName);
         }
     }
 }

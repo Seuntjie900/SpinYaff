@@ -22,14 +22,15 @@
  * under the License.
  */
 
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
 using YAF.Core.Helpers;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 
@@ -41,7 +42,7 @@ public static class BoardRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<Board> repository)
+        extension(IRepository<Board> repository)
     {
         /// <summary>
         /// Creates the new Board.
@@ -79,285 +80,9 @@ public static class BoardRepositoryExtensions
         /// <returns>
         /// The <see cref="int"/>.
         /// </returns>
-        public async Task<int> CreateAsync(string boardName,
-            string boardDescription,
-            string boardEmail,
-            string culture,
-            string languageFile,
-            string userName,
-            string userEmail,
-            string userKey,
-            bool isHostAdmin,
-            string rolePrefix)
+        public Task<int> CreateAsync(string boardName, string boardDescription, string boardEmail, string culture, string languageFile, string userName, string userEmail, string userKey, bool isHostAdmin, string rolePrefix)
         {
-            // -- Board
-            var newBoardId = await repository.InsertAsync(new Board { Name = boardName, Description = boardDescription });
-
-            BoardContext.Current.GetRepository<Registry>().Save("culture", culture, newBoardId);
-            BoardContext.Current.GetRepository<Registry>().Save("language", languageFile, newBoardId);
-
-            // -- Rank
-            var rankIdAdmin = await BoardContext.Current.GetRepository<Rank>().InsertAsync(
-                new Rank
-                {
-                    BoardID = newBoardId,
-                    Name = "Administration",
-                    Flags = 0,
-                    MinPosts = 0,
-                    Style = "color: #811334",
-                    SortOrder = 0
-                });
-
-            var rankIdGuest = await BoardContext.Current.GetRepository<Rank>().InsertAsync(
-                new Rank
-                {
-                    BoardID = newBoardId,
-                    Name = "Guest",
-                    Flags = 0,
-                    MinPosts = 0,
-                    SortOrder = 100
-                });
-
-            await BoardContext.Current.GetRepository<Rank>().InsertAsync(
-                new Rank
-                {
-                    BoardID = newBoardId,
-                    Name = "Newbie",
-
-                    // the start rank is on the ladder, the users are promoted to the next ranks (flags start + ladder)
-                    Flags = 3,
-                    MinPosts = 0,
-                    SortOrder = 3
-                });
-
-            await BoardContext.Current.GetRepository<Rank>().InsertAsync(
-                new Rank
-                {
-                    BoardID = newBoardId,
-                    Name = "Member",
-                    Flags = 2,
-                    MinPosts = 10,
-                    SortOrder = 2
-                });
-
-            await BoardContext.Current.GetRepository<Rank>().InsertAsync(
-                new Rank
-                {
-                    BoardID = newBoardId,
-                    Name = "Advanced Member",
-                    Flags = 2,
-                    MinPosts = 30,
-                    SortOrder = 1
-                });
-
-            // -- Achievement (the default achievements, their texts are in the language files)
-            foreach (var achievement in AchievementDefaults.Create(newBoardId))
-            {
-                await BoardContext.Current.GetRepository<Achievement>().InsertAsync(achievement);
-            }
-
-            // -- AccessMask
-            var adminAccessFlag = new AccessFlags
-            {
-                DeleteAccess = true,
-                EditAccess = true,
-                ModeratorAccess = true,
-                PollAccess = true,
-                PostAccess = true,
-                PriorityAccess = true,
-                ReadAccess = true,
-                ReplyAccess = true,
-                VoteAccess = true
-            };
-
-            var accessMaskIdAdmin = await BoardContext.Current.GetRepository<AccessMask>().InsertAsync(
-                new AccessMask { BoardID = newBoardId, Name = "Admin Access", Flags = adminAccessFlag.BitValue, SortOrder = 4 });
-
-            await BoardContext.Current.GetRepository<AccessMask>().InsertAsync(
-                new AccessMask { BoardID = newBoardId, Name = "Moderator Access", Flags = adminAccessFlag.BitValue, SortOrder = 3 });
-
-            var accessMaskIdMember = await BoardContext.Current.GetRepository<AccessMask>().InsertAsync(
-                new AccessMask { BoardID = newBoardId, Name = "Member Access", Flags = 423, SortOrder = 2 });
-
-            var accessMaskIdReadOnly = await BoardContext.Current.GetRepository<AccessMask>().InsertAsync(
-                new AccessMask { BoardID = newBoardId, Name = "Read Only Access", Flags = 1, SortOrder = 1 });
-
-            await BoardContext.Current.GetRepository<AccessMask>().InsertAsync(
-                new AccessMask { BoardID = newBoardId, Name = "No Access", Flags = 0, SortOrder = 0 });
-
-            // the default access mask of new forums is the member access of this board (the default of the
-            // setting is the id of the first board)
-            BoardContext.Current.GetRepository<Registry>().Save("ForumDefaultAccessMask", accessMaskIdMember, newBoardId);
-
-            // -- Group
-            var adminGroupFlag = new GroupFlags
-            {
-                IsAdmin = true,
-                AllowUpload = true,
-                AllowDownload = true
-            };
-
-            var groupIdAdmin = await BoardContext.Current.GetRepository<Group>().InsertAsync(
-                new Group
-                {
-                    BoardID = newBoardId,
-                    Name = $"{rolePrefix}Administrators",
-                    Flags = adminGroupFlag.BitValue,
-                    Style = "color: red",
-                    SortOrder = 0,
-                    UsrSigChars = 256,
-                    UsrSigBBCodes = "URL,IMG,SPOILER,QUOTE",
-                    UsrAlbums = 10,
-                    UsrAlbumImages = 120
-                });
-
-            var guestGroupFlag = new GroupFlags
-            {
-                IsGuest = true
-            };
-
-            var groupIdGuest = await BoardContext.Current.GetRepository<Group>().InsertAsync(
-                new Group
-                {
-                    BoardID = newBoardId,
-                    Name = "Guests",
-                    Flags = guestGroupFlag.BitValue,
-                    Style = "font-style: italic; font-weight: bold; color: #0c7333",
-                    SortOrder = 1,
-                    UsrSigChars = 0,
-                    UsrSigBBCodes = null,
-                    UsrAlbums = 0,
-                    UsrAlbumImages = 0
-                });
-
-            var memberGroupFlag = new GroupFlags
-            {
-                AllowDownload = true,
-                IsStart = true
-            };
-
-            var groupIdMember = await BoardContext.Current.GetRepository<Group>().InsertAsync(
-                new Group
-                {
-                    BoardID = newBoardId,
-                    Name = $"{rolePrefix}Registered Users",
-                    Flags = memberGroupFlag.BitValue,
-                    SortOrder = 2,
-                    UsrSigChars = 128,
-                    UsrSigBBCodes = "URL,IMG,SPOILER,QUOTE",
-                    UsrAlbums = 5,
-                    UsrAlbumImages = 30
-                });
-
-            // -- User (GUEST)
-            var userIdGuest = await BoardContext.Current.GetRepository<User>().InsertAsync(
-                new User
-                {
-                    BoardID = newBoardId,
-                    RankID = rankIdGuest,
-                    Name = "Guest",
-                    DisplayName = "Guest",
-                    Joined = DateTime.UtcNow,
-                    LastVisit = DateTime.UtcNow,
-                    NumPosts = 0,
-                    TimeZone = TimeZoneInfo.Local.Id,
-                    Email = boardEmail,
-                    Flags = 6,
-                    PageSize = 5
-                });
-
-            var userFlags = 2;
-
-            if (isHostAdmin)
-            {
-                userFlags = 3;
-            }
-
-            // -- User (ADMIN)
-            var adminUser = new User
-            {
-                BoardID = newBoardId,
-                RankID = rankIdAdmin,
-                Name = userName,
-                DisplayName = userName,
-                ProviderUserKey = userKey,
-                Joined = DateTime.UtcNow,
-                LastVisit = DateTime.UtcNow,
-                NumPosts = 0,
-                TimeZone = TimeZoneInfo.Local.Id,
-                Email = userEmail,
-                Flags = userFlags,
-                PageSize = 5
-            };
-
-            adminUser.ID = await BoardContext.Current.GetRepository<User>().InsertAsync(adminUser);
-
-            // -- UserGroup
-            await BoardContext.Current.GetRepository<UserGroup>().InsertAsync(
-                new UserGroup { UserID = adminUser.ID, GroupID = groupIdAdmin });
-
-            await BoardContext.Current.GetRepository<UserGroup>().InsertAsync(
-                new UserGroup { UserID = userIdGuest, GroupID = groupIdGuest });
-
-            var categoryFlags = new CategoryFlags {IsActive = true};
-
-            // -- Category
-            var categoryId = await BoardContext.Current.GetRepository<Category>().InsertAsync(
-                new Category { BoardID = newBoardId, Name = "Test Category", SortOrder = 1, Flags = categoryFlags.BitValue});
-
-            // -- Forum
-            var forum = new Forum
-            {
-                CategoryID = categoryId,
-                Name = "Test Forum",
-                Description = "A test forum",
-                SortOrder = 1,
-                NumTopics = 0,
-                NumPosts = 0,
-                Flags = 4
-            };
-
-            forum.ID = await BoardContext.Current.GetRepository<Forum>().InsertAsync(
-                forum);
-
-            // -- ForumAccess
-            await BoardContext.Current.GetRepository<ForumAccess>().InsertAsync(
-                new ForumAccess { GroupID = groupIdAdmin, ForumID = forum.ID, AccessMaskID = accessMaskIdAdmin });
-
-            await BoardContext.Current.GetRepository<ForumAccess>().InsertAsync(
-                new ForumAccess { GroupID = groupIdGuest, ForumID = forum.ID, AccessMaskID = accessMaskIdReadOnly });
-
-            await BoardContext.Current.GetRepository<ForumAccess>().InsertAsync(
-                new ForumAccess { GroupID = groupIdMember, ForumID = forum.ID, AccessMaskID = accessMaskIdMember });
-
-            await BoardContext.Current.Get<IRaiseEventAsync>().RaiseAsync(new UpdateUserStylesEvent(newBoardId));
-
-            // -- Create Welcome Topic
-            var messageFlags = new MessageFlags
-            {
-                IsHtml = false, IsBBCode = true, IsPersistent = true, IsApproved = true
-            };
-
-            await BoardContext.Current.GetRepository<Topic>().SaveNewAsync(
-                forum,
-                "🎉 Hello from YAF.NET",
-                string.Empty,
-                string.Empty,
-                "Welcome to the New YAF.NET Installation",
-                """
-                😎 Thank you for installing YetAnotherForum.
-
-                If you have any questions use our [url=https://yetanotherforum.net/forum/]Support Forum[/url] or if you found any issues or have problems use the GitHub Issue tracker on our [url=https://github.com/YAFNET/YAFNET/issues]Project Site[/url]
-                """,
-                adminUser,
-                0,
-                userName,
-                userName,
-                BoardContext.Current.Get<IHttpContextAccessor>().HttpContext.GetUserRealIPAddress(),
-                DateTime.UtcNow,
-                messageFlags);
-
-            return newBoardId;
+            return repository.Stores.Get<IBoardStore>().CreateAsync(boardName, boardDescription, boardEmail, culture, languageFile, userName, userEmail, userKey, isHostAdmin, rolePrefix);
         }
 
         /// <summary>
@@ -372,70 +97,9 @@ public static class BoardRepositoryExtensions
         /// <returns>
         /// The <see cref="BoardStat"/>.
         /// </returns>
-        public async Task<BoardStat> PostStatsAsync(int boardId, bool showNoCountPosts)
+        public Task<BoardStat> PostStatsAsync(int boardId, bool showNoCountPosts)
         {
-            var data = await repository.DbAccess.ExecuteAsync(
-                db =>
-                {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Message>();
-
-                    expression.Join<Topic>((a, b) => b.ID == a.TopicID).Join<Topic, Forum>((b, c) => c.ID == b.ForumID)
-                        .Join<Forum, Category>((c, d) => d.ID == c.CategoryID);
-
-                    expression.Where<Message, Topic, Forum, Category>(
-                        (a, b, c, d) => (a.Flags & 16) == 16 && (b.Flags & 8) != 8 && d.BoardID == boardId && (d.Flags & 1) == 1);
-
-                    if (!showNoCountPosts)
-                    {
-                        expression.And<Forum>(c => (c.Flags & 4) != 4);
-                    }
-
-                    expression.OrderByDescending(a => a.Posted).Limit(1);
-
-                    // -- count Posts
-                    var countPostsExpression = db.From<Message>();
-
-                    countPostsExpression.Join<Topic>((a, b) => b.ID == a.TopicID)
-                        .Join<Topic, Forum>((b, c) => c.ID == b.ForumID)
-                        .Join<Forum, Category>((b, c) => c.ID == b.CategoryID);
-
-                    countPostsExpression.Where<Message, Topic, Category>(
-                        (a, b, c) => (a.Flags & 8) != 8 && (b.Flags & 8) != 8 && c.BoardID == boardId && (c.Flags & 1) == 1);
-
-                    var countPostsSql = countPostsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
-
-                    // -- count Topics
-                    var countTopicsExpression = db.From<Topic>();
-
-                    countTopicsExpression.Join<Forum>((a, b) => b.ID == a.ForumID)
-                        .Join<Forum, Category>((b, c) => c.ID == b.CategoryID);
-
-                    countTopicsExpression.Where<Topic, Category>(
-                        (a, c) => (a.Flags & 8) != 8 && a.NumPosts > 0 && c.BoardID == boardId && (c.Flags & 1) == 1);
-
-                    var countTopicsSql = countTopicsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
-
-                    // -- count Forums
-                    var countForumsExpression = db.From<Forum>();
-
-                    countForumsExpression.Join<Category>((a, b) => b.ID == a.CategoryID);
-
-                    countForumsExpression.Where<Category>(x => x.BoardID == boardId);
-
-                    var countForumsSql = countForumsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
-
-                    expression.Take(1).Select<Message>(
-                        a => new
-                        {
-                            Posts = Sql.Custom<int>($"({countPostsSql})"),
-                            Topics = Sql.Custom<int>($"({countTopicsSql})"),
-                            Forums = Sql.Custom<int>($"({countForumsSql})")
-                        });
-
-                    return db.SingleAsync<BoardStat>(expression);
-                });
-
-            return data ?? await repository.StatsAsync(boardId);
+            return repository.Stores.Get<IBoardStore>().PostStatsAsync(boardId, showNoCountPosts);
         }
 
         /// <summary>
@@ -446,16 +110,9 @@ public static class BoardRepositoryExtensions
         /// <param name="description">Description of the board.</param>
         /// <param name="languageFile">The language file.</param>
         /// <param name="culture">The culture.</param>
-        public void Save(int boardId,
-            string name,
-            string description,
-            string languageFile,
-            string culture)
+        public void Save(int boardId, string name, string description, string languageFile, string culture)
         {
-            BoardContext.Current.GetRepository<Registry>().Save("culture", culture, boardId);
-            BoardContext.Current.GetRepository<Registry>().Save("language", languageFile, boardId);
-
-            repository.UpdateOnly(() => new Board { Name = name, Description = description }, board => board.ID == boardId);
+            repository.Stores.Get<IBoardStore>().Save(boardId, name, description, languageFile, culture);
         }
 
         /// <summary>
@@ -469,70 +126,7 @@ public static class BoardRepositoryExtensions
         /// </returns>
         public Task<BoardStat> StatsAsync(int boardId)
         {
-            return repository.DbAccess.ExecuteAsync(
-                db =>
-                {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
-
-                    expression.Where(u => u.BoardID == boardId);
-
-                    // -- count Posts
-                    var countPostsExpression = db.From<Message>();
-
-                    countPostsExpression.Join<Topic>((a, b) => b.ID == a.TopicID && (a.Flags & 8) != 8 && (b.Flags & 8) != 8)
-                        .Join<Topic, Forum>((b, c) => c.ID == b.ForumID)
-                        .Join<Forum, Category>((b, c) => c.ID == b.CategoryID);
-
-                    countPostsExpression.Where<Category>(c => c.BoardID == boardId && (c.Flags & 1) == 1);
-
-                    var countPostsSql = countPostsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
-
-                    // -- count Topics
-                    var countTopicsExpression = db.From<Topic>();
-
-                    countTopicsExpression.Join<Forum>((a, b) => b.ID == a.ForumID && (a.Flags & 8) != 8 && a.NumPosts > 0)
-                        .Join<Forum, Category>((b, c) => c.ID == b.CategoryID && (c.Flags & 1) == 1);
-
-                    countTopicsExpression.Where<Category>(c => c.BoardID == boardId);
-
-                    var countTopicsSql = countTopicsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
-
-                    // -- count Forums
-                    var countForumsExpression = db.From<Forum>();
-
-                    countForumsExpression.Join<Category>((a, b) => b.ID == a.CategoryID);
-
-                    countForumsExpression.Where<Category>(x => x.BoardID == boardId);
-
-                    var countForumsSql = countForumsExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
-
-                    // -- count Users
-                    var countUsersExpression = expression;
-
-                    countUsersExpression.Where(u => (u.Flags & 4) != 4 && (u.Flags & 32) != 32 && (u.Flags & 2) == 2);
-
-                    var countUsersSql = countUsersExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
-
-                    // -- count Categories
-                    var countCategoriesExpression = db.From<Category>();
-
-                    countCategoriesExpression.Where<Category>(x => x.BoardID == boardId);
-
-                    var countCategoriesSql = countCategoriesExpression.Select(Sql.Count("1")).ToMergedParamsSelectStatement();
-
-                    expression.Take(1).Select<User>(
-                        x => new
-                        {
-                            Categories = Sql.Custom<int>($"({countCategoriesSql})"),
-                            Posts = Sql.Custom<int>($"({countPostsSql})"),
-                            Forums = Sql.Custom<int>($"({countForumsSql})"),
-                            Topics = Sql.Custom<int>($"({countTopicsSql})"),
-                            Users = Sql.Custom<int>($"({countUsersSql})"),
-                            BoardStart = Sql.Min(x.Joined)
-                        });
-
-                    return db.SingleAsync<BoardStat>(expression);
-                });
+            return repository.Stores.Get<IBoardStore>().StatsAsync(boardId);
         }
 
         /// <summary>
@@ -541,63 +135,9 @@ public static class BoardRepositoryExtensions
         /// <param name="boardId">
         /// The board id.
         /// </param>
-        public async Task DeleteBoardAsync(int boardId)
+        public Task DeleteBoardAsync(int boardId)
         {
-            // --- the links of extensions to the topics and attachments of the board
-            await BoardContext.Current.GetRepository<ExternalLink>().DeleteAsync(x => x.BoardID == boardId);
-
-            // --- Delete all forums of the board
-            var forums = BoardContext.Current.GetRepository<Forum>().ListAll(boardId);
-
-            foreach (var f in forums)
-            {
-                await BoardContext.Current.GetRepository<Forum>().DeleteAsync(f.Item2.ID);
-            }
-
-            // --- Delete user(s)
-            var users = await BoardContext.Current.GetRepository<User>().GetAsync(u => u.BoardID == boardId);
-
-            foreach (var user in users)
-            {
-                await BoardContext.Current.GetRepository<User>().DeleteAsync(user);
-            }
-
-            // --- Delete Group
-            var groups = await BoardContext.Current.GetRepository<Group>().GetAsync(g => g.BoardID == boardId);
-
-            foreach (var groupId in groups.Select(g => g.ID))
-            {
-                await BoardContext.Current.GetRepository<GroupMedal>().DeleteAsync(x => x.GroupID == groupId);
-                await BoardContext.Current.GetRepository<GroupPageAccess>().DeleteAsync(x => x.GroupID == groupId);
-                await BoardContext.Current.GetRepository<ForumAccess>().DeleteAsync(x => x.GroupID == groupId);
-                await BoardContext.Current.GetRepository<UserGroup>().DeleteAsync(x => x.GroupID == groupId);
-                await BoardContext.Current.GetRepository<Group>().DeleteAsync(x => x.ID == groupId);
-            }
-
-            await BoardContext.Current.GetRepository<Category>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<ActiveAccess>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<Active>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<Rank>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<AccessMask>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<BBCode>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<Medal>().DeleteAsync(x => x.BoardID == boardId);
-
-            // the awards of the users are deleted with the users
-            await BoardContext.Current.GetRepository<Achievement>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<ReplaceWords>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<SpamWords>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<BannedIP>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<BannedName>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<BannedEmail>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<BannedCountry>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<BannedUserAgent>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<Tag>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<ProfileDefinition>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<DeviceSubscription>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<Registry>().DeleteAsync(x => x.BoardID == boardId);
-            await BoardContext.Current.GetRepository<EventLog>().DeleteAsync(x => x.BoardID == boardId);
-
-            await repository.DeleteAsync(x => x.ID == boardId);
+            return repository.Stores.Get<IBoardStore>().DeleteBoardAsync(boardId);
         }
 
         /// <summary>
@@ -606,11 +146,7 @@ public static class BoardRepositoryExtensions
         /// <returns>System.Threading.Tasks.Task&lt;System.Collections.Generic.List&lt;System.Int32&gt;&gt;.</returns>
         public Task<List<int>> GetAllBoardIdsAsync()
         {
-            return repository.DbAccess.ExecuteAsync(
-                db =>
-                {
-                    return db.ColumnAsync<int>(db.From<Board>().Select(x => x.ID));
-                });
+            return repository.Stores.Get<IBoardStore>().GetAllBoardIdsAsync();
         }
     }
 }

@@ -22,10 +22,12 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
+using System.Threading.Tasks;
+
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -36,7 +38,7 @@ public static class ChoiceRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<Choice> repository)
+        extension(IRepository<Choice> repository)
     {
         /// <summary>
         /// Add new Choice to the Poll
@@ -53,15 +55,9 @@ public static class ChoiceRepositoryExtensions
         /// <returns>
         /// The <see cref="int"/>.
         /// </returns>
-        public int AddChoice(int pollId,
-            string choice,
-            string objectPath)
+        public int AddChoice(int pollId, string choice, string objectPath)
         {
-            var entity = new Choice { PollID = pollId, ChoiceName = choice, Votes = 0, ObjectPath = objectPath };
-
-            var newId = repository.Insert(entity);
-
-            return newId;
+            return repository.Stores.Get<IChoiceStore>().AddChoice(pollId, choice, objectPath);
         }
 
         /// <summary>
@@ -76,13 +72,9 @@ public static class ChoiceRepositoryExtensions
         /// <param name="objectPath">
         /// The object path.
         /// </param>
-        public void UpdateChoice(int choiceId,
-            string choice,
-            string objectPath)
+        public void UpdateChoice(int choiceId, string choice, string objectPath)
         {
-            repository.UpdateOnly(
-                () => new Choice { ChoiceName = choice, ObjectPath = objectPath },
-                c => c.ID == choiceId);
+            repository.Stores.Get<IChoiceStore>().UpdateChoice(choiceId, choice, objectPath);
         }
 
         /// <summary>
@@ -93,7 +85,7 @@ public static class ChoiceRepositoryExtensions
         /// </param>
         public Task VoteAsync(int choiceId)
         {
-            return repository.UpdateAddAsync(() => new Choice { Votes = 1 }, a => a.ID == choiceId);
+            return repository.Stores.Get<IChoiceStore>().VoteAsync(choiceId);
         }
     }
 }

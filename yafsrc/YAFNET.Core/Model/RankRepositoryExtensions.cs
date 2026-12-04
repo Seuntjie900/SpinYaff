@@ -22,12 +22,13 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -38,7 +39,7 @@ public static class RankRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<Rank> repository)
+        extension(IRepository<Rank> repository)
     {
         /// <summary>
         /// Saves or adds a New Rank
@@ -79,84 +80,9 @@ public static class RankRepositoryExtensions
         /// <param name="userAlbumImages">
         /// Defines number of images allowed for an album.
         /// </param>
-        public async Task SaveAsync(int? rankId,
-            int boardId,
-            string name,
-            RankFlags flags,
-            int? minPosts,
-            string style,
-            short sortOrder,
-            string description,
-            int signatureChars,
-            string signatureBBCodes,
-            int userAlbums,
-            int userAlbumImages)
+        public Task SaveAsync(int? rankId, int boardId, string name, RankFlags flags, int? minPosts, string style, short sortOrder, string description, int signatureChars, string signatureBBCodes, int userAlbums, int userAlbumImages)
         {
-            minPosts = flags.IsLadder switch
-            {
-                false => null,
-                true when !minPosts.HasValue => 0,
-                _ => minPosts
-            };
-
-            // a removed style has to be removed from the users too
-            var oldStyle = rankId.HasValue ? (await repository.GetByIdAsync(rankId.Value))?.Style : null;
-
-            if (rankId.HasValue)
-            {
-                await repository.UpdateOnlyAsync(
-                    () => new Rank
-                    {
-                        Name = name,
-                        Flags = flags.BitValue,
-                        MinPosts = minPosts,
-                        Style = style,
-                        SortOrder = sortOrder,
-                        Description = description,
-                        UsrSigChars = signatureChars,
-                        UsrSigBBCodes = signatureBBCodes,
-                        UsrAlbums = userAlbums,
-                        UsrAlbumImages = userAlbumImages
-                    },
-                    g => g.ID == rankId.Value && g.BoardID == boardId);
-            }
-            else
-            {
-                rankId = await repository.InsertAsync(
-                    new Rank
-                    {
-                        Name = name,
-                        BoardID = boardId,
-                        Flags = flags.BitValue,
-                        MinPosts = minPosts,
-                        Style = style,
-                        SortOrder = sortOrder,
-                        Description = description,
-                        UsrSigChars = signatureChars,
-                        UsrSigBBCodes = signatureBBCodes,
-                        UsrAlbums = userAlbums,
-                        UsrAlbumImages = userAlbumImages
-                    });
-            }
-
-            // the new users get one start rank, the other ranks of the board lose the flag
-            if (flags.IsStart)
-            {
-                var startRanks = await repository.GetAsync(
-                    r => r.BoardID == boardId && (r.Flags & 1) == 1 && r.ID != rankId.Value);
-
-                foreach (var startRank in startRanks)
-                {
-                    var startRankFlags = startRank.Flags & ~1;
-
-                    await repository.UpdateOnlyAsync(() => new Rank { Flags = startRankFlags }, r => r.ID == startRank.ID);
-                }
-            }
-
-            if (style.IsSet() || oldStyle.IsSet())
-            {
-                await BoardContext.Current.Get<IRaiseEventAsync>().RaiseAsync(new UpdateUserStylesEvent(boardId));
-            }
+            return repository.Stores.Get<IRankStore>().SaveAsync(rankId, boardId, name, flags, minPosts, style, sortOrder, description, signatureChars, signatureBBCodes, userAlbums, userAlbumImages);
         }
 
         /// <summary>
@@ -168,15 +94,9 @@ public static class RankRepositoryExtensions
         /// <returns>
         /// The <see cref="Tuple"/>.
         /// </returns>
-        public async Task<Tuple<User, Rank>> GetUserAndRankAsync(int userId)
+        public Task<Tuple<User, Rank>> GetUserAndRankAsync(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
-
-            expression.Join<Rank>((u, r) => r.ID == u.RankID).Where<User>(u => u.ID == userId);
-
-            var results = await repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<User, Rank>(expression));
-
-            return results.FirstOrDefault();
+            return repository.Stores.Get<IRankStore>().GetUserAndRankAsync(userId);
         }
 
         /// <summary>
@@ -184,16 +104,9 @@ public static class RankRepositoryExtensions
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <returns>Returns the Style if the Rank has one</returns>
-        public async Task<string> GetRankStyleForUserAsync(int userId)
+        public Task<string> GetRankStyleForUserAsync(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Rank>();
-
-            expression.Join<User>((rank, user) => rank.ID == user.RankID)
-                .Where<Rank, User>((rank, user) => rank.Style != null && user.ID == userId);
-
-            var results = await repository.DbAccess.ExecuteAsync(db => db.SingleAsync(expression));
-
-            return results?.Style;
+            return repository.Stores.Get<IRankStore>().GetRankStyleForUserAsync(userId);
         }
     }
 }

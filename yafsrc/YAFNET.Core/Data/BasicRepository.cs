@@ -24,14 +24,27 @@
 
 namespace YAF.Core.Data;
 
+using System;
+using System.Collections.Generic;
+
 /// <summary>
 /// The basic repository.
 /// </summary>
 /// <typeparam name="T">
 /// </typeparam>
-public class BasicRepository<T> : IRepository<T>
+public class BasicRepository<T> : IRepository<T>, IDataStoreHost
     where T : IEntity
 {
+    /// <summary>
+    /// The scope the data stores of this repository are resolved from.
+    /// </summary>
+    private readonly ILifetimeScope scope;
+
+    /// <summary>
+    /// The data stores of this repository (one per store type, bound to this repository).
+    /// </summary>
+    private readonly Dictionary<Type, object> stores = [];
+
     /// <summary>
     /// Initializes a new instance of the <see cref="BasicRepository{T}"/> class.
     /// </summary>
@@ -39,12 +52,15 @@ public class BasicRepository<T> : IRepository<T>
     /// <param name="raiseEvent">The raise event.</param>
     /// <param name="raiseAsyncEvent">The raise asynchronous event.</param>
     /// <param name="haveBoardId">The have board identifier.</param>
+    /// <param name="scope">The scope the data stores are resolved from.</param>
     public BasicRepository(
         IDbAccess dbAccess,
         IRaiseEvent raiseEvent,
         IRaiseEventAsync raiseAsyncEvent,
-        IHaveBoardID haveBoardId)
+        IHaveBoardID haveBoardId,
+        ILifetimeScope scope)
     {
+        this.scope = scope;
         this.DbAccess = dbAccess;
         this.DbEvent = raiseEvent;
         this.DbAsyncEvent = raiseAsyncEvent;
@@ -71,4 +87,25 @@ public class BasicRepository<T> : IRepository<T>
     /// </summary>
     /// <value>The database asynchronous event.</value>
     public IRaiseEventAsync DbAsyncEvent { get; }
+
+    /// <summary>
+    /// Gets the data store <typeparamref name="TStore"/> bound to this repository (50-01): it is resolved once per
+    /// repository, with this repository as its <see cref="IRepository{T}"/>.
+    /// </summary>
+    /// <typeparam name="TStore">The store interface.</typeparam>
+    /// <returns>The store.</returns>
+    public TStore Get<TStore>()
+        where TStore : class
+    {
+        lock (this.stores)
+        {
+            if (!this.stores.TryGetValue(typeof(TStore), out var store))
+            {
+                store = this.scope.Resolve<TStore>(new TypedParameter(typeof(IRepository<T>), this));
+                this.stores[typeof(TStore)] = store;
+            }
+
+            return (TStore)store;
+        }
+    }
 }

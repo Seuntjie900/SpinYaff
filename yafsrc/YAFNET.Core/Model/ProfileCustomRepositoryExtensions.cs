@@ -27,6 +27,8 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -43,17 +45,8 @@ public static class ProfileCustomRepositoryExtensions
     /// <param name="userId">
     /// The user id.
     /// </param>
-    public static List<Tuple<ProfileCustom, ProfileDefinition>> ListByUser(
-        this IRepository<ProfileCustom> repository,
-        int userId)
+    public static List<Tuple<ProfileCustom, ProfileDefinition>> ListByUser(this IRepository<ProfileCustom> repository, int userId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<ProfileCustom>();
-
-        expression.Join<ProfileDefinition>((c, d) => d.ID == c.ProfileDefinitionID)
-            .Where<ProfileCustom>(
-                c => c.UserID == userId);
-
-        return repository.DbAccess.Execute(
-            db => db.Connection.SelectMulti<ProfileCustom, ProfileDefinition>(expression));
+        return repository.Stores.Get<IProfileCustomStore>().ListByUser(userId);
     }
 }

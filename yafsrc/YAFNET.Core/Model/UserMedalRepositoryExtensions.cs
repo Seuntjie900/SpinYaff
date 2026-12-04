@@ -27,6 +27,8 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -37,7 +39,7 @@ public static class UserMedalRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<UserMedal> repository)
+        extension(IRepository<UserMedal> repository)
     {
         /// <summary>
         /// Lists users assigned to the medal
@@ -48,26 +50,9 @@ public static class UserMedalRepositoryExtensions
         /// <param name="medalId">
         /// The medal Id.
         /// </param>
-        public List<Tuple<Medal, UserMedal, User>> List(int? userId,
-            int medalId)
+        public List<Tuple<Medal, UserMedal, User>> List(int? userId, int medalId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Medal>();
-
-            if (userId.HasValue)
-            {
-                expression.Join<UserMedal>((a, b) => b.MedalID == a.ID)
-                    .Join<UserMedal, User>((b, c) => c.ID == b.UserID)
-                    .Where<UserMedal>(b => b.MedalID == medalId && b.UserID == userId.Value).OrderBy<User>(x => x.Name)
-                    .ThenBy<UserMedal>(x => x.SortOrder);
-            }
-            else
-            {
-                expression.Join<UserMedal>((a, b) => b.MedalID == a.ID)
-                    .Join<UserMedal, User>((b, c) => c.ID == b.UserID).Where(a => a.ID == medalId)
-                    .OrderBy<User>(x => x.Name).ThenBy<UserMedal>(x => x.SortOrder);
-            }
-
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Medal, UserMedal, User>(expression));
+            return repository.Stores.Get<IUserMedalStore>().List(userId, medalId);
         }
 
         /// <summary>
@@ -88,15 +73,9 @@ public static class UserMedalRepositoryExtensions
         /// <param name="sortOrder">
         /// Sort order in user box. Overrides medal's default sort order.
         /// </param>
-        public void Save(int userId,
-            int medalId,
-            string message,
-            bool hide,
-            byte sortOrder)
+        public void Save(int userId, int medalId, string message, bool hide, byte sortOrder)
         {
-            repository.UpdateOnly(
-                () => new UserMedal { Message = message, Hide = hide, SortOrder = sortOrder },
-                m => m.UserID == userId && m.MedalID == medalId);
+            repository.Stores.Get<IUserMedalStore>().Save(userId, medalId, message, hide, sortOrder);
         }
 
         /// <summary>
@@ -117,22 +96,9 @@ public static class UserMedalRepositoryExtensions
         /// <param name="sortOrder">
         /// Sort order in user box. Overrides medal's default sort order.
         /// </param>
-        public void SaveNew(int userId,
-            int medalId,
-            string message,
-            bool hide,
-            byte sortOrder)
+        public void SaveNew(int userId, int medalId, string message, bool hide, byte sortOrder)
         {
-            repository.Insert(
-                new UserMedal
-                {
-                    UserID = userId,
-                    MedalID = medalId,
-                    Message = message,
-                    Hide = hide,
-                    SortOrder = sortOrder,
-                    DateAwarded = DateTime.UtcNow
-                });
+            repository.Stores.Get<IUserMedalStore>().SaveNew(userId, medalId, message, hide, sortOrder);
         }
     }
 }

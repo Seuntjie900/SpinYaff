@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 Bjï¿½rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -26,6 +26,8 @@ namespace YAF.Core.Model;
 
 using System;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -36,7 +38,7 @@ public static class TopicReadTrackingRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<TopicReadTracking> repository)
+        extension(IRepository<TopicReadTracking> repository)
     {
         /// <summary>
         /// The add or update.
@@ -47,22 +49,9 @@ public static class TopicReadTrackingRepositoryExtensions
         /// <param name="topicId">
         /// The topic id.
         /// </param>
-        public void AddOrUpdate(int userId,
-            int topicId)
+        public void AddOrUpdate(int userId, int topicId)
         {
-            var item = repository.GetSingle(x => x.TopicID == topicId && x.UserID == userId);
-
-            if (item != null)
-            {
-                repository.UpdateOnly(
-                    () => new TopicReadTracking { LastAccessDate = DateTime.UtcNow },
-                    x => x.LastAccessDate == item.LastAccessDate && x.TopicID == topicId && x.UserID == userId);
-            }
-            else
-            {
-                repository.Insert(
-                    new TopicReadTracking { UserID = userId, TopicID = topicId, LastAccessDate = DateTime.UtcNow });
-            }
+            repository.Stores.Get<ITopicReadTrackingStore>().AddOrUpdate(userId, topicId);
         }
 
         /// <summary>
@@ -76,9 +65,7 @@ public static class TopicReadTrackingRepositoryExtensions
         /// </returns>
         public bool Delete(int userId)
         {
-            var success = repository.Delete(x => x.UserID == userId) == 1;
-
-            return success;
+            return repository.Stores.Get<ITopicReadTrackingStore>().Delete(userId);
         }
 
         /// <summary>
@@ -90,12 +77,9 @@ public static class TopicReadTrackingRepositoryExtensions
         /// <param name="topicId">
         /// The topic id.
         /// </param>
-        public DateTime? LastRead(int userId,
-            int topicId)
+        public DateTime? LastRead(int userId, int topicId)
         {
-            var topic = repository.GetSingle(t => t.UserID == userId && t.TopicID == topicId);
-
-            return topic?.LastAccessDate;
+            return repository.Stores.Get<ITopicReadTrackingStore>().LastRead(userId, topicId);
         }
     }
 }

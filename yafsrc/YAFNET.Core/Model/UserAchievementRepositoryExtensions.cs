@@ -26,6 +26,8 @@ namespace YAF.Core.Model;
 
 using System.Collections.Generic;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -34,7 +36,7 @@ using YAF.Types.Models;
 public static class UserAchievementRepositoryExtensions
 {
     /// <param name="repository">The repository.</param>
-    extension(IRepository<UserAchievement> repository)
+        extension(IRepository<UserAchievement> repository)
     {
         /// <summary>
         /// Counts the users that have unlocked the achievements.
@@ -43,21 +45,7 @@ public static class UserAchievementRepositoryExtensions
         /// <returns>The number of the users per achievement (the achievements nobody has are missing).</returns>
         public Dictionary<int, int> CountUsers(List<int> achievementIds)
         {
-            if (achievementIds.Count == 0)
-            {
-                return [];
-            }
-
-            return repository.DbAccess.Execute(
-                db =>
-                {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserAchievement>();
-
-                    expression.Where(u => Sql.In(u.AchievementID, achievementIds)).GroupBy(u => u.AchievementID)
-                        .Select(u => new { u.AchievementID, Count = Sql.Count(u.UserID) });
-
-                    return db.Connection.Dictionary<int, int>(expression);
-                });
+            return repository.Stores.Get<IUserAchievementStore>().CountUsers(achievementIds);
         }
     }
 }

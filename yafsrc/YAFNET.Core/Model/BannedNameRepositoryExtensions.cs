@@ -26,6 +26,8 @@ namespace YAF.Core.Model;
 
 using System;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -54,40 +56,8 @@ public static class BannedNameRepositoryExtensions
     /// <returns>
     /// The <see cref="bool"/>.
     /// </returns>
-    public static bool Save(
-        this IRepository<BannedName> repository,
-        int? id,
-        string mask,
-        string reason,
-        int? boardId = null)
+    public static bool Save(this IRepository<BannedName> repository, int? id, string mask, string reason, int? boardId = null)
     {
-        // the mask of another entry (also when an entry is changed to it)
-        if (repository.Exists(b => b.BoardID == repository.BoardID && b.Mask == mask && b.ID != (id ?? 0)))
-        {
-            return false;
-        }
-
-        if (id.HasValue)
-        {
-            repository.UpdateOnly(
-                () => new BannedName { Mask = mask, Reason = reason },
-                b => b.ID == id.Value && b.BoardID == repository.BoardID);
-
-            // UpdateOnly raises no event, it is raised like for every other change of the bans (the banned names are not cached)
-            repository.FireUpdated();
-
-            return true;
-        }
-
-        repository.Insert(
-            new BannedName
-                {
-                    BoardID = boardId ?? repository.BoardID,
-                    Mask = mask,
-                    Reason = reason,
-                    Since = DateTime.UtcNow
-                });
-
-        return true;
+        return repository.Stores.Get<IBannedNameStore>().Save(id, mask, reason, boardId);
     }
 }

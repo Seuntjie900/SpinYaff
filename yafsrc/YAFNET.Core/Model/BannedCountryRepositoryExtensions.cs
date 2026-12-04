@@ -24,6 +24,8 @@
 
 namespace YAF.Core.Model;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -49,34 +51,8 @@ public static class BannedCountryRepositoryExtensions
     /// <returns>
     /// The <see cref="bool"/>.
     /// </returns>
-    public static bool Save(
-        this IRepository<BannedCountry> repository,
-        int? id,
-        string mask,
-        int? boardId = null)
+    public static bool Save(this IRepository<BannedCountry> repository, int? id, string mask, int? boardId = null)
     {
-        // a country can only be banned once (also when an entry is changed)
-        if (repository.Exists(b => b.BoardID == repository.BoardID && b.Country == mask && b.ID != (id ?? 0)))
-        {
-            return false;
-        }
-
-        if (id.HasValue)
-        {
-            repository.UpdateOnly(
-                () => new BannedCountry { Country = mask },
-                b => b.ID == id.Value && b.BoardID == repository.BoardID);
-
-            return true;
-        }
-
-        repository.Insert(
-            new BannedCountry
-            {
-                    BoardID = boardId ?? repository.BoardID,
-                    Country = mask
-                });
-
-        return true;
+        return repository.Stores.Get<IBannedCountryStore>().Save(id, mask, boardId);
     }
 }

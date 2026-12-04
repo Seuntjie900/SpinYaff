@@ -26,6 +26,8 @@ namespace YAF.Core.Model;
 
 using System;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -36,7 +38,7 @@ public static class ForumReadTrackingRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<ForumReadTracking> repository)
+        extension(IRepository<ForumReadTracking> repository)
     {
         /// <summary>
         /// The add or update.
@@ -47,26 +49,9 @@ public static class ForumReadTrackingRepositoryExtensions
         /// <param name="forumId">
         /// The forum id.
         /// </param>
-        public void AddOrUpdate(int userId,
-            int forumId)
+        public void AddOrUpdate(int userId, int forumId)
         {
-            var item = repository.GetSingle(x => x.ForumID == forumId && x.UserID == userId);
-
-            if (item != null)
-            {
-                repository.UpdateOnly(
-                    () => new ForumReadTracking { LastAccessDate = DateTime.UtcNow },
-                    x => x.LastAccessDate == item.LastAccessDate && x.ForumID == forumId && x.UserID == userId);
-            }
-            else
-            {
-                repository.Insert(
-                    new ForumReadTracking { UserID = userId, ForumID = forumId, LastAccessDate = DateTime.UtcNow });
-            }
-
-            // -- Delete TopicReadTracking for forum...
-            // Remark : not needed ?!
-            // BoardContext.Current.GetRepository<TopicReadTracking>().Delete(x => x.UserID == userId)
+            repository.Stores.Get<IForumReadTrackingStore>().AddOrUpdate(userId, forumId);
         }
 
         /// <summary>
@@ -80,9 +65,7 @@ public static class ForumReadTrackingRepositoryExtensions
         /// </returns>
         public bool Delete(int userId)
         {
-            var success = repository.Delete(x => x.UserID == userId) == 1;
-
-            return success;
+            return repository.Stores.Get<IForumReadTrackingStore>().Delete(userId);
         }
 
         /// <summary>
@@ -97,12 +80,9 @@ public static class ForumReadTrackingRepositoryExtensions
         /// <returns>
         /// The <see cref="DateTime"/>.
         /// </returns>
-        public DateTime? LastRead(int userId,
-            int forumId)
+        public DateTime? LastRead(int userId, int forumId)
         {
-            var forum = repository.GetSingle(t => t.UserID == userId && t.ForumID == forumId);
-
-            return forum?.LastAccessDate;
+            return repository.Stores.Get<IForumReadTrackingStore>().LastRead(userId, forumId);
         }
     }
 }
