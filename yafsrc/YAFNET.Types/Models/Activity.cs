@@ -30,6 +30,7 @@ namespace YAF.Types.Models;
 /// A class which represents the Activity table.
 /// </summary>
 [Serializable]
+[CompositeIndex(nameof(UserID), nameof(Notification), nameof(Created))]
 public class Activity : IEntity, IHaveID
 {
     /// <summary>
@@ -89,4 +90,35 @@ public class Activity : IEntity, IHaveID
     /// </summary>
     [Default(typeof(bool), "0")]
     public bool Notification { get; set; }
+
+    /// <summary>
+    /// Gets or sets the key of the notification type (e.g. <c>Forum.Mention</c>); null for the rows written before the
+    /// notification types, their type comes from the <see cref="Flags"/>.
+    /// </summary>
+    [StringLength(128)]
+    public string TypeKey { get; set; }
+
+    /// <summary>
+    /// Gets or sets the type of the entity the notification is about (e.g. <c>Content.Submission</c>).
+    /// </summary>
+    [StringLength(64)]
+    public string EntityType { get; set; }
+
+    /// <summary>
+    /// Gets or sets the key of the entity the notification is about (e.g. <c>42</c>).
+    /// </summary>
+    [StringLength(128)]
+    public string EntityKey { get; set; }
+
+    /// <summary>
+    /// Gets or sets the link of the notification.
+    /// </summary>
+    [StringLength(1024)]
+    public string Url { get; set; }
+
+    /// <summary>
+    /// Gets or sets the payload of the notification (JSON).
+    /// </summary>
+    [CustomField(OrmLiteVariables.MaxTextUnicode)]
+    public string Data { get; set; }
 }

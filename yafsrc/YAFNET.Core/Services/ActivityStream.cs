@@ -74,6 +74,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
+                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                TopicID = topicId,
                                MessageID = messageId,
                                UserID = user.ID,
@@ -111,6 +112,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
+                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                TopicID = topicId,
                                MessageID = messageId,
                                UserID = user.ID,
@@ -151,6 +153,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
+                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                FromUserID = fromUserId,
                                TopicID = topicId,
                                MessageID = messageId,
@@ -192,6 +195,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
+                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                FromUserID = fromUserId,
                                TopicID = topicId,
                                MessageID = messageId,
@@ -227,6 +231,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
+                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                FromUserID = fromUserId,
                                TopicID = topicId,
                                MessageID = messageId,
@@ -267,6 +272,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
+                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                FromUserID = fromUserId,
                                TopicID = topicId,
                                MessageID = messageId,
@@ -307,6 +313,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
+                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                FromUserID = fromUserId,
                                TopicID = topicId,
                                MessageID = messageId,
@@ -347,6 +354,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
+                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                FromUserID = fromUserId,
                                TopicID = topicId,
                                MessageID = messageId,
@@ -370,6 +378,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
+                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                FromUserID = fromUserId,
                                UserID = userId,
                                Notification = false,
@@ -391,6 +400,7 @@ public class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
+                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                AchievementID = achievementId,
                                UserID = user.ID,
                                Notification = true,
