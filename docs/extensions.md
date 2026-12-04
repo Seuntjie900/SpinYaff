@@ -99,6 +99,52 @@ this.Get<IExtensionSettingsService>().Save(settings);
 They are stored in the `Registry` table as `<extension>.<property>` (lower case). A value of the board overrides
 a value of all boards (`BoardID` null); a stored value that can't be converted keeps the default of the class.
 
+## Notifications
+
+`AddNotificationTypes(...)` registers the notification types of the extension (or `AddNotificationTypes<T>()` with
+an `INotificationTypeProvider`). Prefix the key with the extension (`Hello.Waved`). A type says which channels it
+supports (`InApp`, `Email`, `Push`), which are on by default and which a user can't switch off; the users change
+the others in their notification settings, and the admins can switch a channel off for the board.
+
+```csharp
+public static NotificationType Waved => new()
+    {
+        Key = "Hello.Waved",
+        Category = "Hello",
+        Supported = NotificationChannels.InApp | NotificationChannels.Push,
+        DefaultEnabled = NotificationChannels.InApp,
+        TextPage = "HELLO",
+        TitleTag = "NOTIFY_WAVED",           // the name of the type in the settings
+        InboxTextTag = "NOTIFY_WAVED_MSG",   // "{0} waved at you: {1}"
+        Icon = "hand-sparkles",
+        PayloadType = typeof(WavePayload)
+    };
+```
+
+Send one with `INotificationService`:
+
+```csharp
+await this.Get<INotificationService>().SendAsync(new NotificationRequest
+    {
+        TypeKey = "Hello.Waved",
+        Recipients = RecipientSpec.Admins(),
+        FromUserId = this.PageBoardContext.PageUserID,
+        Entity = new EntityRef("Hello.Page", "Public"),
+        Url = this.Url.Page("/Hello/Public"),
+        Payload = new WavePayload { Title = "Hello" }
+    });
+```
+
+- The recipients are users (`User`, `Users`), a role (`Role`, `Admins`), the moderators or watchers of a forum or
+  topic, an e-mail address (`Email`), a resolver of the extension (`Custom`) or a `Union` of them.
+- The notification list shows `InboxTextTag` with the sender (`{0}`) and the payload's `Title` linked to `Url`
+  (`{1}`). For another text, set `RendererType` to an `INotificationRenderer` of the extension. Only links on the
+  forum (`/...`) and http(s) links are used.
+- `MarkReadAsync(userId, entity)` marks the notifications of the user about the entity as read, for example when the
+  user opens the page it links to.
+- An e-mail needs a template (`EmailTemplate`) in the `TEMPLATES` page of the language files. An extension can't add
+  texts to the forum's pages, so for now its types use the in-app and push channels only.
+
 ## Install and upgrade
 
 On the first request after the start, once the forum is installed and upgraded, each extension is installed or

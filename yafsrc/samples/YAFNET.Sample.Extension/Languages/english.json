@@ -15,7 +15,11 @@
           { "@tag": "MEMBERS_LINK", "#text": "The page for members" },
           { "@tag": "MEMBERS_TITLE", "#text": "Hello members" },
           { "@tag": "MEMBERS_TEXT", "#text": "Only members see this page." },
-          { "@tag": "VIEWING", "#text": "Greeting the world" }
+          { "@tag": "VIEWING", "#text": "Greeting the world" },
+          { "@tag": "WAVE", "#text": "Wave at the admins" },
+          { "@tag": "WAVED", "#text": "You waved at {0} admin(s)." },
+          { "@tag": "NOTIFY_WAVED", "#text": "Waves of the members" },
+          { "@tag": "NOTIFY_WAVED_MSG", "#text": "{0} waved at you: {1}" }
         ]
       }
     ]

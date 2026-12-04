@@ -27,6 +27,7 @@ namespace Sample.HelloExtension.Pages.Hello;
 using YAF.Core.BasePages;
 using YAF.Core.Extensibility;
 using YAF.Types.Interfaces;
+using YAF.Types.Notifications;
 using YAF.Types.Pages;
 
 /// <summary>
@@ -48,8 +49,15 @@ public class PublicModel() : CustomForumPage(Key)
     /// <summary>
     /// Shows the page.
     /// </summary>
-    public void OnGet()
+    /// <returns>The task.</returns>
+    public async Task OnGetAsync()
     {
         this.Greeting = this.Get<IExtensionSettingsService>().Get<HelloSettings>().Greeting;
+
+        // the waves of the members (an admin) link to this page: they are read now
+        if (!this.PageBoardContext.IsGuest)
+        {
+            await this.Get<INotificationService>().MarkReadAsync(this.PageBoardContext.PageUserID, HelloNotifications.PublicPage);
+        }
     }
 }

@@ -22,13 +22,21 @@
  * under the License.
  */
 
+
 namespace Sample.HelloExtension.Pages.Hello;
 
+using Microsoft.AspNetCore.Mvc;
+
 using YAF.Core.BasePages;
+using YAF.Core.Extensibility;
+using YAF.Types.Constants;
+using YAF.Types.Interfaces;
+using YAF.Types.Notifications;
 using YAF.Types.Pages;
 
 /// <summary>
 /// The page for the members: a guest is sent to the login, a member who is not in the group gets access denied.
+/// A member can wave at the admins (a notification of the extension); an admin who opens the public page has read them.
 /// </summary>
 [ForumPageDescriptor(Key, TranslationPage = "HELLO", Audience = PageAudience.Registered, RequiredRoles = ["Registered Users"])]
 public class MembersModel() : CustomForumPage(Key)
@@ -39,10 +47,28 @@ public class MembersModel() : CustomForumPage(Key)
     public const string Key = "Hello/Members";
 
     /// <summary>
-    /// Shows the page.
+    /// Waves at the admins of the board.
     /// </summary>
-    public void OnGet()
+    /// <returns>The page.</returns>
+    public async Task<IActionResult> OnPostWaveAsync()
     {
-        // nothing to load
+        var result = await this.Get<INotificationService>().SendAsync(
+                         new NotificationRequest
+                             {
+                                 TypeKey = HelloNotifications.WavedKey,
+                                 Recipients = RecipientSpec.Admins(),
+                                 FromUserId = this.PageBoardContext.PageUserID,
+                                 ExcludeUserId = this.PageBoardContext.PageUserID,
+                                 Entity = HelloNotifications.PublicPage,
+                                 Url = this.Url.Page("/Hello/Public"),
+                                 Payload = new WavePayload
+                                               {
+                                                   Title = this.Get<IExtensionSettingsService>().Get<HelloSettings>().Greeting
+                                               }
+                             });
+
+        return this.PageBoardContext.Notify(
+            string.Format(this.GetText("HELLO", "WAVED"), result.Recipients),
+            MessageTypes.success);
     }
 }

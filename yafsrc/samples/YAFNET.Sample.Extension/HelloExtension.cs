@@ -29,7 +29,7 @@ using YAF.Types.Interfaces;
 
 /// <summary>
 /// A small extension of the forum: three pages (for everyone, for members, for admins), an entry of the main menu,
-/// its own texts and settings. Registered in <c>Program.cs</c>:
+/// its own texts and settings, and a notification type (a member waves at the admins). Registered in <c>Program.cs</c>:
 /// <code>
 /// builder.Services.AddYafCore(builder.Configuration, "/").AddForumExtension&lt;HelloExtension&gt;();
 /// </code>
@@ -53,7 +53,8 @@ public sealed class HelloExtension : IForumExtension
         forum.AddPages(typeof(HelloExtension).Assembly)
             .AddNavigation<HelloNavigation>()
             .AddLanguageResources(typeof(HelloExtension).Assembly, LanguagePrefix)
-            .AddSettings<HelloSettings>();
+            .AddSettings<HelloSettings>()
+            .AddNotificationTypes(HelloNotifications.Waved);
     }
 
     /// <inheritdoc />

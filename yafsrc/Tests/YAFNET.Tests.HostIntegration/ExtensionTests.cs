@@ -176,6 +176,32 @@ public class ExtensionTests : ForumHostTests
         (await OkAsync(admin, "/active-users/0")).Should().Contain("Greeting the world", "the location text of the page");
     }
 
+    [Test]
+    public async Task Member_Waves_At_The_Admins()
+    {
+        await this.RegisterAsync("HelloWaver");
+
+        var adminId = this.UserId(HostApplication.AdminName);
+        var unread = $"select count(*) from yaf_Activity where UserID = {adminId} and TypeKey = 'Hello.Waved' and Notification = 1";
+
+        using (var member = await this.SignInAsync("HelloWaver"))
+        {
+            var (response, body) = await HtmlForms.SubmitAsync(member, "/Hello/Members", "Wave");
+
+            response.StatusCode.Should().Be(HttpStatusCode.OK, HtmlForms.PageMessages(body));
+        }
+
+        this.Scalar(unread).Should().Be(1, "the admin got the notification of the extension");
+
+        using var admin = await this.SignInAsync(HostApplication.AdminName);
+
+        (await OkAsync(admin, "/Notification")).Should().Contain("waved at you", "the text of the extension's type");
+
+        await OkAsync(admin, "/Hello/Public");
+
+        this.Scalar(unread).Should().Be(0, "opening the page marks the waves as read");
+    }
+
     /// <inheritdoc />
     protected override void ConfigureServices(IServiceCollection services)
     {
