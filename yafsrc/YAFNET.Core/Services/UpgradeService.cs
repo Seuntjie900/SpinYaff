@@ -38,6 +38,7 @@ using Microsoft.Extensions.Logging;
 using YAF.Core.Data;
 using YAF.Core.Identity;
 using YAF.Core.Model;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -84,6 +85,12 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     ///     Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; } = serviceLocator;
+
+    /// <summary>
+    /// Gets the schema store of the selected data engine (50-04).
+    /// </summary>
+    private IDatabaseSchemaStore SchemaStore =>
+        Data.DataEngineStores.Resolve<IDatabaseSchemaStore>(this.Get<IComponentContext>());
 
     /// <summary>
     /// Initialize Or Upgrade the Database
@@ -171,6 +178,9 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
         await this.MigratePre40Async(prevVersion);
 
         this.Migrate(prevVersion);
+
+        // EF: the baseline of a database without the EF history, then the EF migrations after it (50-04)
+        this.SchemaStore.CompleteUpgrade();
 
         // 1.x: these steps use the models of the current version (the users and roles of ASP.NET Identity, the
         // boards, the topics), so they run when the tables have all their columns

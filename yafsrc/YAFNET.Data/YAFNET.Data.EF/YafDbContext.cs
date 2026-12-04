@@ -105,6 +105,18 @@ public class YafDbContext : DbContext
             }
         }
 
+        // the columns of a table in the order of OrmLite, the order of the class properties (EF puts the key first):
+        // the migrations create the tables of a new install as OrmLite did (50-04)
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+        {
+            var order = entityType.ClrType.GetProperties().Select(p => p.Name).ToList();
+
+            foreach (var property in entityType.GetProperties().Where(p => p.PropertyInfo != null))
+            {
+                property.SetColumnOrder(order.IndexOf(property.PropertyInfo!.Name));
+            }
+        }
+
         this.Provider.ConfigureModel(modelBuilder);
     }
 }
@@ -227,6 +239,10 @@ public static class YafDbContextOptionsExtensions
 
             // the SQL null semantics of OrmLite: column != value leaves out the nulls
             options.AddInterceptors(Infrastructure.OrmLiteNullSemanticsInterceptor.Instance);
+
+            // the model snapshot of the migrations has the placeholder qualifier (50-04), the model of a forum its own:
+            // the names always differ. The tests check that the model has no change the migrations miss.
+            options.ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning));
 
             return options;
         }

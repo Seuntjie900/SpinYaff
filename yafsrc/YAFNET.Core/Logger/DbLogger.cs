@@ -63,6 +63,12 @@ public class DbLogger : ILogger, IHaveServiceLocator
     /// <summary>
     /// Instance of <see cref="DbLoggerProvider" />.
     /// </summary>
+    /// <summary>
+    /// Whether this flow is writing an entry: the messages logged by the write itself (the EF engine logs its insert
+    /// command, 50-04) are not written, or each entry would write another one without end.
+    /// </summary>
+    private static readonly System.Threading.AsyncLocal<bool> Writing = new();
+
     private readonly DbLoggerProvider provider;
 
     /// <summary>
@@ -155,24 +161,38 @@ public class DbLogger : ILogger, IHaveServiceLocator
             return;
         }
 
-        this.provider.ScopeProvider?.ForEachScope(
-            (value, _) =>
-                {
-                    if (value is not EventLog)
+        if (Writing.Value)
+        {
+            return;
+        }
+
+        Writing.Value = true;
+
+        try
+        {
+            this.provider.ScopeProvider?.ForEachScope(
+                (value, _) =>
                     {
-                        return;
-                    }
+                        if (value is not EventLog)
+                        {
+                            return;
+                        }
 
-                    var eventEntry = value.ToType<EventLog>();
+                        var eventEntry = value.ToType<EventLog>();
 
-                    this.WriteLog(
-                        state.ToString(),
-                        eventEntry.EventType,
-                        eventEntry.UserID,
-                        eventEntry.Source,
-                        eventEntry.Exception);
-                },
-            state);
+                        this.WriteLog(
+                            state.ToString(),
+                            eventEntry.EventType,
+                            eventEntry.UserID,
+                            eventEntry.Source,
+                            eventEntry.Exception);
+                    },
+                state);
+        }
+        finally
+        {
+            Writing.Value = false;
+        }
     }
 
     /// <summary>

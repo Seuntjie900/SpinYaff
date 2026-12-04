@@ -27,12 +27,16 @@ namespace YAF.Tests.EfParity;
 using System.IO;
 using System.Text.Json;
 
+using Autofac;
+
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
 using Npgsql;
 
+using YAF.Core.Data;
+using YAF.Data.EF.Migrations;
 using YAF.Tests.EfParity.TestInfrastructure;
 
 /// <summary>
@@ -59,6 +63,10 @@ public class SchemaParityTests
 
     private SortedSet<string> upgraded;
 
+    private string upgradedEfDatabase;
+
+    private SortedSet<string> upgradedEf;
+
     [OneTimeSetUp]
     public async Task CreateDatabasesAsync()
     {
@@ -74,9 +82,14 @@ public class SchemaParityTests
             this.ormLite = await SchemaSnapshot.ReadAsync(this.ormLiteDatabase);
         }
 
-        // B: the schema of the EF model; until the migrations (50-04) the views are the ones of the install
+        // B: the EF migrations (50-04: the baseline with the views) on an empty database
         this.efDatabase = PostgreSqlTestServer.CreateDatabase("yaf_schema_ef");
-        await CreateEfSchemaAsync(this.efDatabase, await SchemaSnapshot.ReadViewsAsync(this.ormLiteDatabase));
+
+        await using (var context = EfContexts.Create(this.efDatabase))
+        {
+            YafMigrator.Migrate(context);
+        }
+
         this.ef = await SchemaSnapshot.ReadAsync(this.efDatabase);
 
         // C: the 3.2.19 snapshot of the upgrade tests, upgraded by the first request of the forum
@@ -85,17 +98,25 @@ public class SchemaParityTests
 
         await using (var forum = await ForumApplication.StartAsync(this.upgradedDatabase))
         {
-            using var client = forum.App.GetTestServer().CreateClient();
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36");
-            using var response = await client.GetAsync("/");
-
-            var body = await response.Content.ReadAsStringAsync();
-
-            // the test host has no pages (404): the upgrade is the middleware before them
-            ((int)response.StatusCode).Should().BeLessThan(500, body[..Math.Min(body.Length, 3000)]);
+            await RequestAsync(forum);
         }
 
         this.upgraded = await SchemaSnapshot.ReadAsync(this.upgradedDatabase);
+
+        // D: the same snapshot upgraded on the EF engine: the OrmLite upgrade steps, then the baseline is stamped (50-04)
+        this.upgradedEfDatabase = PostgreSqlTestServer.CreateDatabase("yaf_schema_upg_ef");
+        await PostgreSqlDump.RestoreAsync(this.upgradedEfDatabase, PostgreSqlDump.FindSnapshot("3.2.19-PostgreSQL.sql.gz"));
+
+        var selector = new ParityForum.ParityEngineSelector { Engine = DataEngines.EF };
+
+        await using (var forum = await ForumApplication.StartAsync(
+                         this.upgradedEfDatabase,
+                         builder => builder.RegisterInstance(selector).As<IDataEngineSelector>()))
+        {
+            await RequestAsync(forum);
+        }
+
+        this.upgradedEf = await SchemaSnapshot.ReadAsync(this.upgradedEfDatabase);
     }
 
     [OneTimeTearDown]
@@ -104,6 +125,7 @@ public class SchemaParityTests
         PostgreSqlTestServer.DropDatabase(this.ormLiteDatabase);
         PostgreSqlTestServer.DropDatabase(this.efDatabase);
         PostgreSqlTestServer.DropDatabase(this.upgradedDatabase);
+        PostgreSqlTestServer.DropDatabase(this.upgradedEfDatabase);
     }
 
     [Test]
@@ -117,12 +139,40 @@ public class SchemaParityTests
     }
 
     [Test]
+    [Order(1)]
+    public async Task The_EF_Tables_Have_The_Column_Order_Of_A_New_Install()
+    {
+        // the snapshot leaves out the order; select * and the row comparisons of the parity tests see it (without the
+        // history tables of both)
+        var ormLiteOrder = await ColumnOrderAsync(this.ormLiteDatabase);
+        var efOrder = await ColumnOrderAsync(this.efDatabase);
+
+        var differences = ormLiteOrder.Except(efOrder).Select(t => $"OrmLite {t}")
+            .Concat(efOrder.Except(ormLiteOrder).Select(t => $"EF      {t}")).OrderBy(t => t[8..], StringComparer.Ordinal).ToList();
+
+        differences.Should().BeEmpty(string.Join(Environment.NewLine, differences));
+    }
+
+    [Test]
     [Order(2)]
     public void An_Upgraded_Database_Has_The_Schema_Of_A_New_Install()
     {
         var differences = SchemaSnapshot.Diff("Upgraded", this.upgraded, "NewInstall", this.ormLite, this.expected, this.used);
 
         differences.Should().BeEmpty(string.Join(Environment.NewLine, differences));
+    }
+
+    [Test]
+    [Order(2)]
+    public async Task The_EF_Upgrade_Gives_The_Schema_Of_The_OrmLite_Upgrade_And_Stamps_The_Baseline()
+    {
+        var differences = SchemaSnapshot.Diff("UpgradedOrmLite", this.upgraded, "UpgradedEF", this.upgradedEf, this.expected, this.used);
+
+        differences.Should().BeEmpty(string.Join(Environment.NewLine, differences));
+
+        await using var context = EfContexts.Create(this.upgradedEfDatabase);
+
+        (await context.Database.GetAppliedMigrationsAsync()).Should().Equal(context.Database.GetMigrations());
     }
 
     [Test]
@@ -174,44 +224,52 @@ public class SchemaParityTests
             "an expected difference that no longer occurs is removed from expected-differences.json");
     }
 
-    private async static Task CreateEfSchemaAsync(string connectionString, Dictionary<string, string> views)
+    /// <summary>
+    /// The columns of each table of the forum, in their order.
+    /// </summary>
+    /// <param name="connectionString">The connection string.</param>
+    /// <returns>One line per table: its name and its columns.</returns>
+    private async static Task<List<string>> ColumnOrderAsync(string connectionString)
     {
-        await using (var context = EfContexts.Create(connectionString))
-        {
-            await context.Database.ExecuteSqlRawAsync(context.Database.GenerateCreateScript());
-        }
-
         await using var connection = new NpgsqlConnection(connectionString);
         await connection.OpenAsync();
 
-        // the views can use each other: create them until no more can be created
-        var pending = new Dictionary<string, string>(views);
+        await using var command = new NpgsqlCommand(
+            """
+            select c.table_name || ': ' || string_agg(c.column_name, ', ' order by c.ordinal_position)
+            from information_schema.columns c
+            join information_schema.tables t on t.table_schema = c.table_schema and t.table_name = c.table_name
+            where c.table_schema = 'public' and t.table_type = 'BASE TABLE' and c.table_name not like '%EFMigrationsHistory' and c.table_name <> 'yaf_Migration'
+            group by c.table_name
+            order by c.table_name
+            """,
+            connection);
+        await using var reader = await command.ExecuteReaderAsync();
 
-        while (pending.Count > 0)
+        var tables = new List<string>();
+
+        while (await reader.ReadAsync())
         {
-            var created = 0;
-            PostgresException lastError = null;
-
-            foreach (var (name, definition) in pending.ToList())
-            {
-                try
-                {
-                    await using var command = new NpgsqlCommand($"create view \"{name}\" as {definition}", connection);
-                    await command.ExecuteNonQueryAsync();
-
-                    pending.Remove(name);
-                    created++;
-                }
-                catch (PostgresException exception)
-                {
-                    lastError = exception;
-                }
-            }
-
-            if (created == 0)
-            {
-                throw new InvalidOperationException($"The views {string.Join(", ", pending.Keys)} cannot be created.", lastError);
-            }
+            tables.Add(reader.GetString(0));
         }
+
+        return tables;
+    }
+
+    /// <summary>
+    /// The first request of the forum: it upgrades the database.
+    /// </summary>
+    /// <param name="forum">The forum.</param>
+    /// <returns>The task.</returns>
+    private async static Task RequestAsync(ForumApplication forum)
+    {
+        using var client = forum.App.GetTestServer().CreateClient();
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36");
+        using var response = await client.GetAsync("/");
+
+        var body = await response.Content.ReadAsStringAsync();
+
+        // the test host has no pages (404): the upgrade is the middleware before them
+        ((int)response.StatusCode).Should().BeLessThan(500, body[..Math.Min(body.Length, 3000)]);
     }
 }

@@ -1,5 +1,5 @@
 [
-  // A new install (OrmLite) against the schema of the EF model (GenerateCreateScript, the views of the install)
+  // A new install (OrmLite) against the EF migrations (50-04: the baseline with the views)
   {
     "only": "OrmLite",
     "pattern": "unique-kind \\S+ \\S+: constraint",
