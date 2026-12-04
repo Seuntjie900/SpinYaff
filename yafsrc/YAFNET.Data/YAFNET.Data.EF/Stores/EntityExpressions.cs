@@ -248,12 +248,15 @@ public static class EntityExpressions
     }
 
     /// <summary>
-    /// A list as a parameter of the query (a field of a constant, as a closure): one array parameter instead of the
-    /// values in the SQL text.
+    /// A value as a parameter of the query (a field of a constant, as a closure): the value is not written into the
+    /// SQL text.
     /// </summary>
-    private static Expression Parameter(int value)
+    /// <typeparam name="TValue">The value type.</typeparam>
+    /// <param name="value">The value.</param>
+    /// <returns>The expression of the parameter.</returns>
+    public static Expression Parameter<TValue>(TValue value)
     {
-        return Expression.Field(Expression.Constant(new System.Runtime.CompilerServices.StrongBox<int>(value)), "Value");
+        return Expression.Field(Expression.Constant(new System.Runtime.CompilerServices.StrongBox<TValue>(value)), "Value");
     }
 
     private static Expression Parameter(IList values)
