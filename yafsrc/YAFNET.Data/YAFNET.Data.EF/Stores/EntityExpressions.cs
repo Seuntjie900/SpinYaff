@@ -174,6 +174,22 @@ public static class EntityExpressions
     }
 
     /// <summary>
+    /// The page of OrmLite's <c>Page(pageIndex + 1, pageSize)</c>: <paramref name="pageSize"/> rows after
+    /// <paramref name="pageIndex"/> pages, every row when one of them is <see langword="null"/>. Order the query first.
+    /// </summary>
+    /// <typeparam name="T">The row type.</typeparam>
+    /// <param name="query">The ordered query.</param>
+    /// <param name="pageIndex">The zero based page index.</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <returns>The query of the page.</returns>
+    public static IQueryable<T> OrmLitePage<T>(this IQueryable<T> query, int? pageIndex, int? pageSize)
+    {
+        return pageIndex.HasValue && pageSize.HasValue
+                   ? query.Skip(pageIndex.Value * pageSize.Value).Take(pageSize.Value)
+                   : query;
+    }
+
+    /// <summary>
     /// The criteria <c>e =&gt; ids.Contains(e.Key)</c> of the single primary key.
     /// </summary>
     /// <typeparam name="T">The entity type.</typeparam>
