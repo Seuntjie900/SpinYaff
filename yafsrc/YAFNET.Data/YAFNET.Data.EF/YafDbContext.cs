@@ -26,9 +26,11 @@ namespace YAF.Data.EF;
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Metadata;
 
 /// <summary>
 /// The EF Core context of the forum tables (50-02). The model depends on the object qualifier and the schema (runtime
@@ -90,6 +92,16 @@ public class YafDbContext : DbContext
         base.OnModelCreating(modelBuilder);
 
         YafModel.Configure(modelBuilder, this.Names);
+
+        // OrmLite writes every column of an insert: a column with a default value gets the value of the entity, also
+        // when it is the default of its type (EF would leave it to the database default, e.g. false becomes true)
+        foreach (var property in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetProperties()))
+        {
+            if (!property.IsKey() && property.ValueGenerated == ValueGenerated.OnAdd)
+            {
+                property.ValueGenerated = ValueGenerated.Never;
+            }
+        }
 
         this.Provider.ConfigureModel(modelBuilder);
     }

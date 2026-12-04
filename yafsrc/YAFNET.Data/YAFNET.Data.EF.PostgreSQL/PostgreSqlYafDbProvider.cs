@@ -121,6 +121,17 @@ public class PostgreSqlYafDbProvider : IYafDbProvider
         }
     }
 
+    /// <inheritdoc />
+    public FormattableString TableExistsQuery(string table, string schema)
+    {
+        if (schema == null)
+        {
+            return $"""SELECT COUNT(*)::int AS "Value" FROM information_schema.tables WHERE table_schema = current_schema() AND table_name = {table}""";
+        }
+
+        return $"""SELECT COUNT(*)::int AS "Value" FROM information_schema.tables WHERE table_schema = {schema} AND table_name = {table}""";
+    }
+
     /// <summary>
     /// A unique constraint on the primary key columns (<c>[UniqueConstraint(nameof(ID))]</c>): PostgreSQL creates
     /// one constraint, the primary key, with the name of the unique constraint.

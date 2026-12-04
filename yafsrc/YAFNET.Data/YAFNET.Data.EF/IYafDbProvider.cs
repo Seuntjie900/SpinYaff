@@ -61,4 +61,13 @@ public interface IYafDbProvider
     /// </summary>
     /// <param name="modelBuilder">The model builder.</param>
     void ConfigureModel(ModelBuilder modelBuilder);
+
+    /// <summary>
+    /// The query whether a table exists (<c>TableExists</c>): one row, one column <c>Value</c>, the number of tables
+    /// with the name (0 or 1).
+    /// </summary>
+    /// <param name="table">The table name.</param>
+    /// <param name="schema">The schema, <see langword="null"/> for the default schema.</param>
+    /// <returns>The query.</returns>
+    System.FormattableString TableExistsQuery(string table, string schema);
 }

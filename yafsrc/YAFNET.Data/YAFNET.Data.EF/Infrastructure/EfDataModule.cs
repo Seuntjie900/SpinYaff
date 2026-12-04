@@ -31,6 +31,7 @@ using Autofac;
 using Autofac.Core;
 
 using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 
 /// <summary>
 /// The EF data layer (50-05): the context factory, and the EF stores of <c>YAF.Data.EF.Stores</c>, registered with
@@ -50,6 +51,12 @@ public class EfDataModule : Module
                 t => t.Namespace == "YAF.Data.EF.Stores" && t.Name.StartsWith("Ef", StringComparison.Ordinal) &&
                      t.Name.EndsWith("Store", StringComparison.Ordinal) && !t.IsAbstract && !t.IsGenericTypeDefinition)
             .As(t => Array.ConvertAll(t.GetInterfaces(), i => (Service)new KeyedService(DataEngines.EF, i)))
+            .InstancePerDependency();
+
+        // the generic operations (50-06)
+        builder.RegisterGeneric(typeof(Stores.EfEntityStore<>)).Keyed(DataEngines.EF, typeof(IEntityStore<>))
+            .InstancePerDependency();
+        builder.RegisterGeneric(typeof(Stores.EfKeyedEntityStore<>)).Keyed(DataEngines.EF, typeof(IKeyedEntityStore<>))
             .InstancePerDependency();
     }
 }

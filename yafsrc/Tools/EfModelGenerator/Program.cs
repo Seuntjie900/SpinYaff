@@ -207,7 +207,8 @@ void Write(Type type, bool isView)
 
         if (property.GetCustomAttribute<ReferenceAttribute>() != null)
         {
-            var fk = new[] { $"{property.Name}ID", $"{property.Name}Id" }.FirstOrDefault(mapped.Contains);
+            var fk = new[] { $"{property.Name}ID", $"{property.Name}Id" }.FirstOrDefault(mapped.Contains)
+                     ?? modelDef.FieldDefinitions.FirstOrDefault(f => f.ForeignKey?.ReferenceType == property.PropertyType)?.Name;
 
             if (fk != null && !typeof(System.Collections.IEnumerable).IsAssignableFrom(property.PropertyType))
             {

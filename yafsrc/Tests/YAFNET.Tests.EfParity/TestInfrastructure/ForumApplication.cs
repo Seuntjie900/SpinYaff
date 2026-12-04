@@ -112,8 +112,9 @@ public sealed class ForumApplication : IAsyncDisposable
     /// Starts the forum on the database, without installing it.
     /// </summary>
     /// <param name="connectionString">The connection string.</param>
+    /// <param name="configure">Registrations of the test, after the ones of the forum.</param>
     /// <returns>The application.</returns>
-    public async static Task<ForumApplication> StartAsync(string connectionString)
+    public async static Task<ForumApplication> StartAsync(string connectionString, Action<ContainerBuilder> configure = null)
     {
         var contentRoot = Directory.CreateTempSubdirectory("yaf-parity-").FullName;
 
@@ -144,7 +145,12 @@ public sealed class ForumApplication : IAsyncDisposable
 
         builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
         builder.Host.ConfigureYafLogging();
-        builder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder => containerBuilder.RegisterYafModules());
+        builder.Host.ConfigureContainer<ContainerBuilder>(
+            containerBuilder =>
+            {
+                containerBuilder.RegisterYafModules();
+                configure?.Invoke(containerBuilder);
+            });
 
         builder.Services.AddRazorPages();
         builder.Services.AddYafCore(builder.Configuration, "/");

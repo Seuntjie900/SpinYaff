@@ -49,9 +49,8 @@ public sealed class UserAlbumImageConfiguration(YafDbNames names) : IEntityTypeC
         builder.Property(x => x.ContentType).HasMaxLength(50);
         builder.Property(x => x.Uploaded);
         builder.Property(x => x.Downloads);
-        builder.Ignore(x => x.UserAlbum);
 
-        builder.HasOne<UserAlbum>().WithMany().HasForeignKey(x => x.AlbumID)
+        builder.HasOne(x => x.UserAlbum).WithMany().HasForeignKey(x => x.AlbumID)
             .HasConstraintName(names.ForeignKey("UserAlbumImage", "UserAlbum", "AlbumID"))
             .OnDelete(DeleteBehavior.NoAction);
     }
