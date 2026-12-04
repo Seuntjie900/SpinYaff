@@ -297,28 +297,13 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     /// <param name="medalName">Name of the medal.</param>
     public async Task ToUserWithNewMedalAsync(int toUserId, string medalName)
     {
-        var toUser = await this.GetRepository<User>().GetByIdAsync(toUserId);
-
-        if (toUser == null)
-        {
-            return;
-        }
-
-        var languageFile = UserHelper.GetUserLanguageFile(toUser);
-
-        var subject = string.Format(
-            this.Get<ILocalization>().GetText("COMMON", "NOTIFICATION_ON_MEDAL_AWARDED_SUBJECT", languageFile),
-            this.BoardSettings.Name);
-
-        var notifyUser = new TemplateEmail("NOTIFICATION_ON_MEDAL_AWARDED")
-                             {
-                                 TemplateLanguageFile = languageFile,
-                                 TemplateParams = {["{user}"] = toUser.DisplayOrUserName(), ["{medalname}"] = medalName}
-                             };
-
-        await this.SendNotificationMailAsync(
-            () => notifyUser.SendEmailAsync(new MailboxAddress(toUser.DisplayOrUserName(), toUser.Email), subject),
-            "Medal");
+        await this.NotifyAsync(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.MedalAwarded,
+                    Recipients = RecipientSpec.User(toUserId),
+                    TemplateParams = { ["{medalname}"] = medalName }
+                });
     }
 
     /// <summary>
@@ -328,26 +313,20 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     /// <param name="removedRoles">The removed roles.</param>
     public Task SendRoleUnAssignmentNotificationAsync(User user, List<string> removedRoles)
     {
-        var languageFile = UserHelper.GetUserLanguageFile(user);
+        ArgumentNullException.ThrowIfNull(user);
 
-        var subject = string.Format(
-            this.Get<ILocalization>().GetText("COMMON", "NOTIFICATION_ROLE_ASSIGNMENT_SUBJECT", languageFile),
-            this.BoardSettings.Name);
-
-        var templateEmail = new TemplateEmail("NOTIFICATION_ROLE_UNASSIGNMENT")
-                                {
-                                    TemplateLanguageFile = languageFile,
-                                    TemplateParams =
-                                        {
-                                            ["{user}"] = user.Name,
-                                            ["{roles}"] = removedRoles.ToDelimitedString(","),
-                                            ["{forumname}"] = this.BoardSettings.Name
-                                        }
-                                };
-
-        return this.SendNotificationMailAsync(
-            () => templateEmail.SendEmailAsync(new MailboxAddress(user.Name, user.Email), subject),
-            "Role");
+        return this.NotifyAsync(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.RoleUnassigned,
+                    Recipients = RecipientSpec.User(user.ID),
+                    EmailUserName = true,
+                    TemplateParams =
+                        {
+                            ["{roles}"] = removedRoles.ToDelimitedString(","),
+                            ["{forumname}"] = this.BoardSettings.Name
+                        }
+                });
     }
 
     /// <summary>
@@ -357,26 +336,20 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     /// <param name="addedRoles">The added roles.</param>
     public Task SendRoleAssignmentNotificationAsync(User user, List<string> addedRoles)
     {
-        var languageFile = UserHelper.GetUserLanguageFile(user);
+        ArgumentNullException.ThrowIfNull(user);
 
-        var subject = string.Format(
-            this.Get<ILocalization>().GetText("COMMON", "NOTIFICATION_ROLE_ASSIGNMENT_SUBJECT", languageFile),
-            this.BoardSettings.Name);
-
-        var templateEmail = new TemplateEmail("NOTIFICATION_ROLE_ASSIGNMENT")
-                                {
-                                    TemplateLanguageFile = languageFile,
-                                    TemplateParams =
-                                        {
-                                            ["{user}"] = user.Name,
-                                            ["{roles}"] = addedRoles.ToDelimitedString(","),
-                                            ["{forumname}"] = this.BoardSettings.Name
-                                        }
-                                };
-
-        return this.SendNotificationMailAsync(
-            () => templateEmail.SendEmailAsync(new MailboxAddress(user.Name, user.Email), subject),
-            "Role");
+        return this.NotifyAsync(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.RoleAssigned,
+                    Recipients = RecipientSpec.User(user.ID),
+                    EmailUserName = true,
+                    TemplateParams =
+                        {
+                            ["{roles}"] = addedRoles.ToDelimitedString(","),
+                            ["{forumname}"] = this.BoardSettings.Name
+                        }
+                });
     }
 
     /// <summary>
@@ -572,28 +545,20 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         string suspendReason,
         User user)
     {
-        var languageFile = UserHelper.GetUserLanguageFile(user);
-        var userName = user.DisplayOrUserName();
+        ArgumentNullException.ThrowIfNull(user);
 
-        var subject = string.Format(
-            this.Get<ILocalization>().GetText("COMMON", "NOTIFICATION_ON_SUSPENDING_USER_SUBJECT", languageFile),
-            this.BoardSettings.Name);
-
-        var notifyUser = new TemplateEmail("NOTIFICATION_ON_SUSPENDING_USER")
-                             {
-                                 TemplateLanguageFile = languageFile,
-                                 TemplateParams =
-                                     {
-                                         ["{user}"] = userName,
-                                         ["{suspendReason}"] = suspendReason,
-                                         ["{suspendedUntil}"] = suspendedUntil.ToString(CultureInfo.InvariantCulture),
-                                         ["{forumname}"] = this.BoardSettings.Name
-                                     }
-                             };
-
-        return this.SendNotificationMailAsync(
-            () => notifyUser.SendEmailAsync(new MailboxAddress(userName, user.Email), subject),
-            "Suspension");
+        return this.NotifyAsync(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.Suspended,
+                    Recipients = RecipientSpec.User(user.ID),
+                    TemplateParams =
+                        {
+                            ["{suspendReason}"] = suspendReason,
+                            ["{suspendedUntil}"] = suspendedUntil.ToString(CultureInfo.InvariantCulture),
+                            ["{forumname}"] = this.BoardSettings.Name
+                        }
+                });
     }
 
     /// <summary>
@@ -602,22 +567,15 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
     /// <param name="user">The user (the mail is in the language of the user).</param>
     public Task SendUserSuspensionEndedNotificationAsync(User user)
     {
-        var languageFile = UserHelper.GetUserLanguageFile(user);
-        var userName = user.DisplayOrUserName();
+        ArgumentNullException.ThrowIfNull(user);
 
-        var subject = string.Format(
-            this.Get<ILocalization>().GetText("COMMON", "NOTIFICATION_ON_SUSPENDING_USER_SUBJECT", languageFile),
-            this.BoardSettings.Name);
-
-        var notifyUser = new TemplateEmail("NOTIFICATION_ON_SUSPENDING_ENDED_USER")
-                             {
-                                 TemplateLanguageFile = languageFile,
-                                 TemplateParams = {["{user}"] = userName, ["{forumname}"] = this.BoardSettings.Name}
-                             };
-
-        return this.SendNotificationMailAsync(
-            () => notifyUser.SendEmailAsync(new MailboxAddress(userName, user.Email), subject),
-            "Suspension");
+        return this.NotifyAsync(
+            new NotificationRequest
+                {
+                    TypeKey = NotificationTypeKeys.SuspensionEnded,
+                    Recipients = RecipientSpec.User(user.ID),
+                    TemplateParams = { ["{forumname}"] = this.BoardSettings.Name }
+                });
     }
 
     /// <summary>
@@ -646,6 +604,17 @@ public class SendNotification : ISendNotification, IHaveServiceLocator
         verifyEmail.TemplateParams["{forumlink}"] = $"{this.Get<ILinkBuilder>().ForumUrl}";
 
         return verifyEmail.SendEmailAsync(new MailboxAddress(user.UserName, user.Email), subject);
+    }
+
+    /// <summary>
+    /// Sends a notification through the notification service (a mail error is logged, it does not fail the action
+    /// the notification is sent for).
+    /// </summary>
+    /// <param name="request">The request.</param>
+    /// <returns>The task.</returns>
+    private Task NotifyAsync(NotificationRequest request)
+    {
+        return this.Get<INotificationService>().SendAsync(request);
     }
 
     /// <summary>

@@ -327,6 +327,23 @@ public class SendNotificationTests
     }
 
     [Test]
+    [Description("A user can switch the mail of a medal off, not the mail of the suspension (mandatory)")]
+    public async Task User_Notifications_Settings_Test()
+    {
+        var user = await this.Repository<User>().GetByIdAsync(this.bob);
+        var preferences = this.board.Resolve<YAF.Types.Notifications.INotificationPreferenceService>();
+        var registry = this.board.Resolve<YAF.Types.Notifications.INotificationTypeRegistry>();
+
+        await preferences.SetChannelsAsync(user, registry.Get(YAF.Types.Notifications.NotificationTypeKeys.MedalAwarded), YAF.Types.Notifications.NotificationChannels.None);
+        await preferences.SetChannelsAsync(user, registry.Get(YAF.Types.Notifications.NotificationTypeKeys.Suspended), YAF.Types.Notifications.NotificationChannels.None);
+
+        await this.Notifications.ToUserWithNewMedalAsync(this.bob, "Gold");
+        await this.Notifications.SendUserSuspensionNotificationAsync(DateTime.UtcNow.AddDays(1), "spam", user);
+
+        this.mail.Sent.Should().ContainSingle().Which.TextBody.Should().Contain("temporarily suspended");
+    }
+
+    [Test]
     [Description("A new topic creates 'new topic in watched forum' activities")]
     public async Task ToWatchingUsers_New_Topic_Test()
     {
