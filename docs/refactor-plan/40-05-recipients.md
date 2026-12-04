@@ -39,3 +39,31 @@ public interface IRecipientResolver
 - Approved/declined → `User(submitterId)`.
 - Discussion replies → the existing `TopicWatchers` (the submitter auto-watches the created topic
   through `PostingOptions`/`NewTopicCommand.Watch`).
+
+## Implementation notes
+
+1. **Specs**: `RecipientSpec` gets `Role(groupName, boardId?)`, `Admins(boardId?)`, `ForumModerators(forumId)`,
+   `TopicWatchers(topicId)` and `ForumWatchers(forumId)`, next to the `User`, `Users`, `Email`, `Custom` and `Union`
+   from 40-04. Each is a nested sealed record (`RoleSpec`, ...). **Deviation**: `Admins` takes an optional board, so
+   the current board is the default.
+2. **Resolvers**: `YAF.Core.Notifications.RecipientResolvers.cs`, one `[ExportService]` `IRecipientResolver` per spec.
+   The key is the spec's record type name; a `Custom` spec uses its `ResolverKey`.
+   - `Role`: `Group` by name and board (default: the current board) → `UserGroup`.
+   - `Admins`: the groups with `GroupFlags.IsAdmin` (by flag, as `SendSpamBotNotificationToAdminsAsync` does), then
+     only approved, non-deleted members, the rule of `GroupEmailsAsync`.
+   - `ForumModerators`: `IForumAccessService.GetUsersWithRightAsync(forumId, Moderate)`. 20-02 had already moved this
+     query out of `SendNotification`, so nothing else moved.
+   - `TopicWatchers` / `ForumWatchers`: `WatchTopic` / `WatchForum` rows, filtered by the `WatchMailListAsync` rule
+     (`NotificationType != NoNotification`, approved, not guest, not deleted) and by read access to the forum (the
+     `ToWatchingUsersAsync` rule).
+     - The poster is left out through `ExcludeUserId`.
+     - `TopicsIPostToOrSubscribeTo` isn't a resolution rule: it makes the forum create the `WatchTopic` row when the
+       user posts (`AutoWatchTopics`), so the resolver sees it as a normal watcher.
+     - `TopicWatchers(t) ∪ ForumWatchers(forum of t)` minus the poster is the list the watch mails went to; the test
+       checks this against `WatchMailListAsync`.
+   - `Custom`: any `IRecipientResolver` service of an extension with that key. The arguments are the spec's `Args`.
+3. **Tests**: `Notifications/RecipientResolverTests`:
+   - watchers compared with `WatchMailListAsync` plus the read filter;
+   - roles per board, admins (approved only), forum moderators;
+   - a custom extension resolver combined with a role, end to end through `INotificationService`.
+   `NotificationPipeline.Register` now registers the resolvers too.

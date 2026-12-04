@@ -48,6 +48,42 @@ public abstract record RecipientSpec
     public static RecipientSpec Users(IEnumerable<int> userIds) => new UsersSpec([.. userIds]);
 
     /// <summary>
+    /// The members of a group (role) of the forum.
+    /// </summary>
+    /// <param name="groupName">The name of the group.</param>
+    /// <param name="boardId">The board; null for the current board.</param>
+    /// <returns>The spec.</returns>
+    public static RecipientSpec Role(string groupName, int? boardId = null) => new RoleSpec(groupName, boardId);
+
+    /// <summary>
+    /// The approved members of the administrator groups of a board.
+    /// </summary>
+    /// <param name="boardId">The board; null for the current board.</param>
+    /// <returns>The spec.</returns>
+    public static RecipientSpec Admins(int? boardId = null) => new AdminsSpec(boardId);
+
+    /// <summary>
+    /// The moderators of a forum (the users with the moderator access, through their groups or their own access).
+    /// </summary>
+    /// <param name="forumId">The forum.</param>
+    /// <returns>The spec.</returns>
+    public static RecipientSpec ForumModerators(int forumId) => new ForumModeratorsSpec(forumId);
+
+    /// <summary>
+    /// The users who watch a topic and want the notifications of their watched topics, and who can read it.
+    /// </summary>
+    /// <param name="topicId">The topic.</param>
+    /// <returns>The spec.</returns>
+    public static RecipientSpec TopicWatchers(int topicId) => new TopicWatchersSpec(topicId);
+
+    /// <summary>
+    /// The users who watch a forum and want the notifications of their watched topics, and who can read it.
+    /// </summary>
+    /// <param name="forumId">The forum.</param>
+    /// <returns>The spec.</returns>
+    public static RecipientSpec ForumWatchers(int forumId) => new ForumWatchersSpec(forumId);
+
+    /// <summary>
     /// An e-mail address without a forum user (e.g. an account that is not created yet, or the addresses of a board
     /// setting). It only gets the e-mail.
     /// </summary>
@@ -99,4 +135,35 @@ public abstract record RecipientSpec
     /// </summary>
     /// <param name="Specs">The specs.</param>
     public sealed record UnionSpec(IReadOnlyList<RecipientSpec> Specs) : RecipientSpec;
+
+    /// <summary>
+    /// The members of a group.
+    /// </summary>
+    /// <param name="GroupName">The name of the group.</param>
+    /// <param name="BoardId">The board; null for the current board.</param>
+    public sealed record RoleSpec(string GroupName, int? BoardId) : RecipientSpec;
+
+    /// <summary>
+    /// The administrators of a board.
+    /// </summary>
+    /// <param name="BoardId">The board; null for the current board.</param>
+    public sealed record AdminsSpec(int? BoardId) : RecipientSpec;
+
+    /// <summary>
+    /// The moderators of a forum.
+    /// </summary>
+    /// <param name="ForumId">The forum.</param>
+    public sealed record ForumModeratorsSpec(int ForumId) : RecipientSpec;
+
+    /// <summary>
+    /// The watchers of a topic.
+    /// </summary>
+    /// <param name="TopicId">The topic.</param>
+    public sealed record TopicWatchersSpec(int TopicId) : RecipientSpec;
+
+    /// <summary>
+    /// The watchers of a forum.
+    /// </summary>
+    /// <param name="ForumId">The forum.</param>
+    public sealed record ForumWatchersSpec(int ForumId) : RecipientSpec;
 }

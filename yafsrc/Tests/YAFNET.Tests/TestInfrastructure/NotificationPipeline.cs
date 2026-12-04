@@ -51,6 +51,11 @@ public static class NotificationPipeline
         builder.RegisterType<InAppChannel>().As<INotificationChannel>();
         builder.RegisterType<EmailChannel>().As<INotificationChannel>();
         builder.RegisterType<PushChannel>().As<INotificationChannel>();
+        builder.RegisterType<RoleRecipientResolver>().As<IRecipientResolver>();
+        builder.RegisterType<AdminsRecipientResolver>().As<IRecipientResolver>();
+        builder.RegisterType<ForumModeratorsRecipientResolver>().As<IRecipientResolver>();
+        builder.RegisterType<TopicWatchersRecipientResolver>().As<IRecipientResolver>();
+        builder.RegisterType<ForumWatchersRecipientResolver>().As<IRecipientResolver>();
 
         return registry;
     }
