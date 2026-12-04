@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The EF Core data layer against the OrmLite one on PostgreSQL (refactor plan 50-02/50-03/50-06): a PostgreSQL
+       server is needed, see TestInfrastructure/PostgreSqlTestServer.cs. Without one the tests are ignored. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>YAF.Tests.EfParity</RootNamespace>
+    <AssemblyName>YAF.Tests.EfParity</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the forum with the OrmLite PostgreSQL provider, and the EF PostgreSQL provider -->
+    <ProjectReference Include="..\..\YetAnotherForum.NET\YAF-PostgreSQL.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.PostgreSQL\YAFNET.Data.EF.PostgreSQL.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.15" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
+  </ItemGroup>
+</Project>

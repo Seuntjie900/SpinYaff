@@ -3,6 +3,7 @@
     <File Path=".editorconfig" />
   </Folder>
   <Folder Name="/Tests/">
+    <Project Path="Tests/YAFNET.Tests.EfParity/YAFNET.Tests.EfParity.csproj" />
     <Project Path="Tests/YAFNET.Tests/YAFNET.Tests.csproj" />
   </Folder>
   <Folder Name="/Third-Party Libs/" />
@@ -15,7 +16,12 @@
     <Project Path="WebEssentials.PWA/WebEssentials.AspNetCore.Pwa.csproj" />
   </Folder>
   <Folder Name="/YAFNET.Data/">
+    <Project Path="YAFNET.Data/YAFNET.Data.EF.PostgreSQL/YAFNET.Data.EF.PostgreSQL.csproj" />
+    <Project Path="YAFNET.Data/YAFNET.Data.EF/YAFNET.Data.EF.csproj" />
     <Project Path="YAFNET.Data/YAFNET.Data.PostgreSQL/YAFNET.Data.PostgreSQL.csproj" />
+  </Folder>
+  <Folder Name="/Tools/">
+    <Project Path="Tools/EfModelGenerator/EfModelGenerator.csproj" />
   </Folder>
   <Project Path="YAFNET.Configuration/YAFNET.Configuration.csproj" />
   <Project Path="YAFNET.Core/YAFNET.Core.csproj" />
