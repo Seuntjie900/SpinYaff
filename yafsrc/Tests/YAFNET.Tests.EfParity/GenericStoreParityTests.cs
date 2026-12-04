@@ -28,6 +28,7 @@ namespace YAF.Tests.EfParity;
 using ServiceStack.OrmLite;
 
 using YAF.Core.Extensions;
+using YAF.Data.EF.Infrastructure;
 using YAF.Tests.EfParity.TestInfrastructure;
 using YAF.Types.Interfaces;
 using YAF.Types.Models;
@@ -120,6 +121,29 @@ public class GenericStoreParityTests
         (await this.parity.RunAsync(l => l.GetRepository<UserAlbumImage>().GetByIdAsync(this.imageId, true))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<Tag>().TableExists())).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<UserAlbum>().TableExistsAsync())).ShouldBeTheSame();
+    }
+
+    /// <summary>
+    /// OrmLite compares with SQL null semantics: <c>Reason != "spam"</c> leaves out the ban without a reason. A null
+    /// value is <c>IS NULL</c>/<c>IS NOT NULL</c> (<see cref="OrmLiteNullSemanticsInterceptor"/>).
+    /// </summary>
+    [Test]
+    public async Task Null_Semantics()
+    {
+        string none = null;
+        var spam = "spam";
+
+        (await this.parity.RunAsync(l => l.GetRepository<BannedIP>().GetAsync(b => b.Reason != "spam"))).ShouldBeTheSame();
+        (await this.parity.RunAsync(l => l.GetRepository<BannedIP>().GetAsync(b => b.Reason != spam))).ShouldBeTheSame();
+        (await this.parity.RunAsync(l => l.GetRepository<BannedIP>().GetAsync(b => !(b.Reason == spam)))).ShouldBeTheSame();
+        (await this.parity.RunAsync(l => l.GetRepository<BannedIP>().GetAsync(b => b.Reason != none))).ShouldBeTheSame();
+        (await this.parity.RunAsync(l => l.GetRepository<BannedIP>().GetAsync(b => b.Reason == none))).ShouldBeTheSame();
+        (await this.parity.RunAsync(l => l.GetRepository<BannedIP>().GetAsync(b => b.Reason != null))).ShouldBeTheSame();
+        (await this.parity.RunAsync(l => l.GetRepository<BannedIP>().CountAsync(b => b.Reason != b.Mask))).ShouldBeTheSame();
+
+        var rows = await this.parity.RunAsync(l => l.GetRepository<BannedIP>().GetAsync(b => b.Reason != "spam"));
+
+        rows.OrmLite.Result.Should().BeEmpty("OrmLite leaves out the null reason");
     }
 
     [Test]

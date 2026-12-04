@@ -79,3 +79,14 @@ PostgreSQL in the test config.
 6. **Test config.** `docker-compose-PostgreSQL-test.yml` sets `Data__Engine=EF`, so the PostgreSQL UI tests run on
    EF; the stores without an EF version stay on OrmLite. **Not run here:** this machine has no Playwright
    browsers. Run the PostgreSQL scenario of `YAFNET.Tests.UITests` before relying on it.
+7. **Null semantics.** OrmLite writes SQL comparisons: `x.Reason != "spam"` leaves out the rows where `Reason` is
+   null. EF compares with C# semantics and keeps them. `UseRelationalNulls()` would not match OrmLite either: it
+   compares a null parameter with `=`, but OrmLite writes `IS NULL` for a null value. Instead,
+   `OrmLiteNullSemanticsInterceptor` (an `IQueryExpressionInterceptor`, added by `UseYaf`) rewrites every EF query,
+   the stores' LINQ included:
+   - `column != value` and `!(column == value)` become `column != null && column != value`;
+   - `column1 == column2` becomes `column1 != null && column2 != null && column1 == column2`.
+
+   A comparison with the constant `null` is unchanged. EF removes the check for a column it knows is not null, and
+   keeps it for an outer-joined column, as OrmLite does. `GenericStoreParityTests.Null_Semantics` fails without the
+   interceptor.

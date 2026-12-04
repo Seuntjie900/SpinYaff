@@ -225,6 +225,9 @@ public static class YafDbContextOptionsExtensions
 
             options.ReplaceService<IModelCacheKeyFactory, YafModelCacheKeyFactory>();
 
+            // the SQL null semantics of OrmLite: column != value leaves out the nulls
+            options.AddInterceptors(Infrastructure.OrmLiteNullSemanticsInterceptor.Instance);
+
             return options;
         }
     }
