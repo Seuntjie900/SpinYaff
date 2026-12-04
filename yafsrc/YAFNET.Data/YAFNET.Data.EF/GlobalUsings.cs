@@ -23,6 +23,7 @@
  */
 
 // the usings of YAFNET.Core that the stores use, without ServiceStack.OrmLite: an OrmLite call does not compile here
+global using System.Globalization;
 global using System.Linq;
 
 global using YAF.Configuration;
