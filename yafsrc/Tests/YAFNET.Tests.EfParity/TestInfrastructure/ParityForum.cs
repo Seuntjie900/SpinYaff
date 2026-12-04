@@ -194,7 +194,13 @@ public sealed class ParityForum : IAsyncDisposable
         return new EngineRun<TResult>(engine, result, error, rows, events);
     }
 
-    private async static Task<List<string>> ReadRowsAsync(string connectionString, string table)
+    /// <summary>
+    /// Reads the rows of a table, sorted, a row as <c>column=value</c> pairs (separated by <see cref="ParityResult.Separator"/>).
+    /// </summary>
+    /// <param name="connectionString">The connection string.</param>
+    /// <param name="table">The table name.</param>
+    /// <returns>The rows.</returns>
+    public async static Task<List<string>> ReadRowsAsync(string connectionString, string table)
     {
         await using var connection = new NpgsqlConnection(connectionString);
         await connection.OpenAsync();
@@ -224,7 +230,7 @@ public sealed class ParityForum : IAsyncDisposable
     /// <summary>
     /// The engine of the test.
     /// </summary>
-    private sealed class ParityEngineSelector : IDataEngineSelector
+    internal sealed class ParityEngineSelector : IDataEngineSelector
     {
         public string Engine { get; set; } = DataEngines.OrmLite;
 

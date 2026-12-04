@@ -90,12 +90,18 @@ public sealed class ForumApplication : IAsyncDisposable
     /// Starts the forum on the database and installs it.
     /// </summary>
     /// <param name="connectionString">The connection string of an empty database.</param>
+    /// <param name="configure">Registrations of the test, after the ones of the forum.</param>
     /// <returns>The application.</returns>
-    public async static Task<ForumApplication> InstallAsync(string connectionString)
+    public async static Task<ForumApplication> InstallAsync(string connectionString, Action<ContainerBuilder> configure = null)
     {
-        var forum = await StartAsync(connectionString);
+        var forum = await StartAsync(connectionString, configure);
 
         using var client = forum.App.GetTestServer().CreateClient();
+
+        // the banned user agents check refuses a request without a user agent once the (process wide) cache holds the
+        // list of an installed forum
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("YAF-Parity-Tests/1.0");
+
         using var response = await client.PostAsync("/parity/Install", null);
 
         if (!response.IsSuccessStatusCode)

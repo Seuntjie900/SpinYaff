@@ -93,11 +93,13 @@ public class YafDbContext : DbContext
 
         YafModel.Configure(modelBuilder, this.Names);
 
-        // OrmLite writes every column of an insert: a column with a default value gets the value of the entity, also
-        // when it is the default of its type (EF would leave it to the database default, e.g. false becomes true)
+        // OrmLite leaves a column with a default value out of an insert only when the value is null, every other value
+        // is written, also the default of the type (EF would leave a false to the database default, which can be
+        // true): the properties of a value type are always written, the nullable ones are left out when null
         foreach (var property in modelBuilder.Model.GetEntityTypes().SelectMany(e => e.GetProperties()))
         {
-            if (!property.IsKey() && property.ValueGenerated == ValueGenerated.OnAdd)
+            if (!property.IsKey() && property.ValueGenerated == ValueGenerated.OnAdd && property.ClrType.IsValueType &&
+                Nullable.GetUnderlyingType(property.ClrType) == null)
             {
                 property.ValueGenerated = ValueGenerated.Never;
             }

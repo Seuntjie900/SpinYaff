@@ -13,6 +13,7 @@ services:
     environment:
       - ConnectionStrings__DefaultConnection=Host=postgres-db;Database=yaf;Username=postgres;Password=MyPass@word
       - BoardConfiguration__ConnectionProviderName=Npgsql Data Provider
+      - Data__Engine=EF # the EF Core data layer (workstream 50), the stores without an EF version stay on OrmLite
       - MailConfiguration__Host=host.docker.internal # only for testing, replace with real mail settings
       - MailConfiguration__Port=2525 # only for testing, replace with real mail settings
       - BoardConfiguration__RateLimiterPermitLimit=1000 # only for testing, all requests of the ui tests come from one ip address, the default (10 per minute) would block them

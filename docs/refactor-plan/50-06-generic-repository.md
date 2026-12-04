@@ -45,10 +45,12 @@ through the EF store **in separate transactions that roll back**, and compares t
      statements and no caller is hot.
    - `GetPaged`: `Page(pageIndex + 1, pageSize)`, ordered by the ID descending.
    - `GetById(id, includeReference: true)` includes every navigation. That is what OrmLite's `LoadSelect` loads.
-3. **Columns with a database default** (`[Default]`). EF would leave out a column whose value is the default of its
-   type, so the database default would win: `Flags = 0` on a new category became 1. `YafDbContext` now sets
-   `ValueGenerated.Never` on every non-key property that the model marks `OnAdd`. The DDL is unchanged; the
-   schema parity tests (50-03) pass.
+3. **Columns with a database default** (`[Default]`). OrmLite leaves such a column out of an insert only when the
+   value is null. EF leaves it out when the value is the default of its type, so the database default would win:
+   `Flags = 0` on a new category became 1. `YafDbContext` sets `ValueGenerated.Never` on the non-key properties of a
+   non-nullable value type that the model marks `OnAdd`. The nullable ones keep `OnAdd`, with the sentinel null.
+   50-07 found that rule with the install on EF: a null `Message.IsModeratorChanged` must be left out. The DDL is
+   unchanged; the schema parity tests (50-03) pass.
 4. **Criteria translation** (`EntityExpressions.ForEf`):
    - `Sql.In(member, list)` becomes `list.Contains(member)`. Nested lists are flattened, because `Sql.In`
      with a `List<T>` binds to its `params object[]` overload.
