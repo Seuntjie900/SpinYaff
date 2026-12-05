@@ -1,0 +1,25 @@
+[
+  // A new install (OrmLite) against the EF migrations (50-13: the baseline with the views and the topics of Migration01)
+  {
+    "only": "OrmLite",
+    "pattern": "(table yaf_Migration .*|column yaf_Migration\\..*|constraint yaf_Migration PRIMARY: .*)",
+    "reason": "The history table of the OrmLite Migrator is no forum model; the EF migrations have their own history table (50-04)."
+  },
+
+  // An upgraded 3.2.19 database against a new install (the same as on PostgreSQL and SQL Server)
+  {
+    "only": "Upgraded",
+    "pattern": "column yaf_Active\\.UserAgent varchar\\(500\\) null .*",
+    "reason": "3.2.19 created the column with 500 characters, the model has 300; the upgrade keeps the wider column (no data loss). EF maps 300, which only matters for a validation, not for reading or writing."
+  },
+  {
+    "only": "NewInstall",
+    "pattern": "column yaf_Active\\.UserAgent varchar\\(300\\) null .*",
+    "reason": "See the upgraded database: the new install has the 300 characters of the model."
+  },
+  {
+    "only": "Upgraded",
+    "pattern": "column yaf_AspNetUsers\\.Profile_(Facebook|XMPP) varchar\\((400|255)\\) null .*|column yaf_Message\\.ReferenceMessageId varchar\\(255\\) null .*",
+    "reason": "Columns of 3.2.19 that are no longer in the models; the upgrade does not drop them (UpgradeTests snapshot 3.2.19-MySql.schema.txt). EF does not map them, they are nullable."
+  }
+]

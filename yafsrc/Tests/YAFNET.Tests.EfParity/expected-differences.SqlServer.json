@@ -1,0 +1,45 @@
+[
+  // A new install (OrmLite) against the EF migrations (50-13: the baseline with the views)
+  {
+    "only": "OrmLite",
+    "pattern": "unique-kind \\S+ \\S+: constraint",
+    "reason": "OrmLite creates unique constraints, EF unique indexes (an EF alternate key would make the columns read-only). Same name, same columns, the same uniqueness (the EF indexes have no NULL filter, SqlServerYafDbProvider)."
+  },
+  {
+    "only": "EF",
+    "pattern": "unique-kind \\S+ \\S+: index",
+    "reason": "OrmLite creates unique constraints, EF unique indexes (see above)."
+  },
+  {
+    "only": "OrmLite",
+    "pattern": "constraint yaf_\\w+ <system>: PRIMARY KEY CLUSTERED \\(\\w+\\)",
+    "reason": "OrmLite creates the single-column primary keys without a name (SQL Server makes one up, PK__yaf_xxx__hash), EF names them PK_{table}. The same clustered key; the name is in no statement of the forum."
+  },
+  {
+    "only": "EF",
+    "pattern": "constraint (yaf_\\w+) PK_\\1: PRIMARY KEY CLUSTERED \\(\\w+\\)",
+    "reason": "See above: the named primary keys of EF."
+  },
+  {
+    "only": "OrmLite",
+    "pattern": "(table yaf_Migration|column yaf_Migration\\..*)",
+    "reason": "The history table of the OrmLite Migrator is no forum model; the EF migrations have their own history table (50-04)."
+  },
+
+  // An upgraded 3.2.19 database against a new install (the same as on PostgreSQL)
+  {
+    "only": "Upgraded",
+    "pattern": "column yaf_Active\\.UserAgent nvarchar\\(500\\) null .*",
+    "reason": "3.2.19 created the column with 500 characters, the model has 300; the upgrade keeps the wider column (no data loss). EF maps 300, which only matters for a validation, not for reading or writing."
+  },
+  {
+    "only": "NewInstall",
+    "pattern": "column yaf_Active\\.UserAgent nvarchar\\(300\\) null .*",
+    "reason": "See the upgraded database: the new install has the 300 characters of the model."
+  },
+  {
+    "only": "Upgraded",
+    "pattern": "column yaf_AspNetUsers\\.Profile_(Facebook|XMPP) nvarchar\\((400|255)\\) null .*|column yaf_Message\\.ReferenceMessageId nvarchar\\(255\\) null .*",
+    "reason": "Columns of 3.2.19 that are no longer in the models; the upgrade does not drop them (UpgradeTests snapshot 3.2.19-SqlServer.schema.txt). EF does not map them, they are nullable."
+  }
+]

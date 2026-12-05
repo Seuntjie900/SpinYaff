@@ -42,7 +42,7 @@ public class EfModelSmokeTests
     [OneTimeSetUp]
     public async Task InstallAsync()
     {
-        this.connectionString = PostgreSqlTestServer.CreateDatabase("yaf_smoke");
+        this.connectionString = DatabaseServer.Current.CreateDatabase("yaf_smoke");
         this.forum = await ForumApplication.InstallAsync(this.connectionString);
     }
 
@@ -54,7 +54,7 @@ public class EfModelSmokeTests
             await this.forum.DisposeAsync();
         }
 
-        PostgreSqlTestServer.DropDatabase(this.connectionString);
+        DatabaseServer.Current.DropDatabase(this.connectionString);
     }
 
     [Test]

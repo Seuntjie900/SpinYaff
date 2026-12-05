@@ -75,4 +75,12 @@ public interface IYafMaintenanceSql
     /// <param name="recoveryMode">FULL, SIMPLE or BULK_LOGGED (checked by the caller).</param>
     /// <returns>The statement.</returns>
     string ChangeRecoveryMode(string database, string recoveryMode);
+
+    /// <summary>
+    /// The query of the table names of the database (one column), or <see langword="null"/> (the default). Set by a
+    /// provider whose <see cref="Shrink"/> and <see cref="ReIndex"/> optimize tables (MySQL, OPTIMIZE TABLE): they then
+    /// get the tables of the database whose name starts with the qualifier, and the result rows are read as the
+    /// messages of the tables (<c>Table</c>, <c>Msg_type</c>, <c>Msg_text</c>), as on the OrmLite engine.
+    /// </summary>
+    string TablesQuery => null;
 }

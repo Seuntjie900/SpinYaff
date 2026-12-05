@@ -29,8 +29,6 @@ using System.Text.RegularExpressions;
 
 using Autofac;
 
-using Npgsql;
-
 using YAF.Core.Data;
 using YAF.Tests.EfParity.TestInfrastructure;
 
@@ -52,14 +50,14 @@ public class EngineInstallParityTests
     [Test]
     public async Task Install_Writes_The_Same_Rows()
     {
-        var ormLite = PostgreSqlTestServer.CreateDatabase("yaf_install_ormlite");
-        var ef = PostgreSqlTestServer.CreateDatabase("yaf_install_ef");
+        var ormLite = DatabaseServer.Current.CreateDatabase("yaf_install_ormlite");
+        var ef = DatabaseServer.Current.CreateDatabase("yaf_install_ef");
 
         await using (await ForumApplication.InstallAsync(ormLite))
         {
         }
 
-        NpgsqlConnection.ClearAllPools();
+        DatabaseServer.Current.ClearPools();
 
         var selector = new ParityForum.ParityEngineSelector { Engine = DataEngines.EF };
 
@@ -67,7 +65,7 @@ public class EngineInstallParityTests
         {
         }
 
-        NpgsqlConnection.ClearAllPools();
+        DatabaseServer.Current.ClearPools();
 
         // the migrations table logs the connection string and the SQL of the migrations
         foreach (var table in (await TablesAsync(ormLite)).Where(t => t != "yaf_Migration"))
@@ -95,12 +93,10 @@ public class EngineInstallParityTests
 
     private async static Task<List<string>> TablesAsync(string connectionString)
     {
-        await using var connection = new NpgsqlConnection(connectionString);
-        await connection.OpenAsync();
+        await using var connection = await DatabaseServer.Current.OpenAsync(connectionString);
+        await using var command = connection.CreateCommand();
 
-        await using var command = new NpgsqlCommand(
-            "select table_name from information_schema.tables where table_schema = current_schema() and table_type = 'BASE TABLE' order by table_name",
-            connection);
+        command.CommandText = DatabaseServer.Current.TablesSql;
         await using var reader = await command.ExecuteReaderAsync();
 
         var tables = new List<string>();

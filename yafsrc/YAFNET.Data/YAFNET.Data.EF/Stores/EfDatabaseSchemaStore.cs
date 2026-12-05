@@ -75,7 +75,13 @@ public class EfDatabaseSchemaStore(IYafDbContextFactory factory) : IDatabaseSche
         {
             using var context = factory.CreateDbContext();
 
-            context.Database.OpenConnection();
+            // the connection itself, not through the execution strategy: a missing database is a transient error on
+            // SQL Server, the retries took minutes and wrapped the error (50-13)
+            // (closed, not disposed: the connection belongs to the context of the pool)
+            var connection = context.Database.GetDbConnection();
+
+            connection.Open();
+            connection.Close();
 
             return true;
         }

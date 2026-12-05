@@ -27,7 +27,6 @@ namespace YAF.Tests.EfParity.TestInfrastructure;
 using Microsoft.EntityFrameworkCore;
 
 using YAF.Data.EF;
-using YAF.Data.EF.PostgreSQL;
 
 /// <summary>
 /// Creates EF contexts on a test database.
@@ -42,7 +41,7 @@ public static class EfContexts
     /// <returns>The context.</returns>
     public static YafDbContext Create(string connectionString, string qualifier = ForumApplication.Qualifier)
     {
-        var provider = new PostgreSqlYafDbProvider();
+        var provider = DatabaseServer.Current.EfProvider;
         var options = new DbContextOptionsBuilder<YafDbContext>()
             .UseYaf(provider, connectionString, provider.CreateNames(qualifier, null))
             .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)

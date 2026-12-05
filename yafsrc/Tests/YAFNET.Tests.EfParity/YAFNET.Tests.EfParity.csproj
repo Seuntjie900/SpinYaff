@@ -14,9 +14,15 @@
     <!-- the forum with the OrmLite PostgreSQL provider, and the EF PostgreSQL provider -->
     <ProjectReference Include="..\..\YetAnotherForum.NET\YAF-PostgreSQL.csproj" />
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.PostgreSQL\YAFNET.Data.EF.PostgreSQL.csproj" />
+    <!-- 50-13: the SQL Server providers (YAF_TEST_PROVIDER=SqlServer) -->
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.SqlServer\YAFNET.Data.SqlServer.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.SqlServer\YAFNET.Data.EF.SqlServer.csproj" />
+    <!-- 50-13: the MySQL providers (YAF_TEST_PROVIDER=MySql) -->
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.MySql\YAFNET.Data.MySql.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.MySql\YAFNET.Data.EF.MySql.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <None Update="expected-differences.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="expected-differences.*.json" CopyToOutputDirectory="Always" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="AwesomeAssertions" Version="9.6.0" />

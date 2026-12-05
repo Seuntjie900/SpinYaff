@@ -601,36 +601,48 @@ public class EfUserStore(IRepository<User> repository, IYafDbContextFactory fact
         var unread = context.Set<PrivateMessage>().Where(x => x.ToUserId == userId && (x.Flags & 1) != 1);
         var pendingBuddies = context.Set<Buddy>().Where(x => x.ToUserID == userId && !x.Approved);
 
-        return await context.Set<User>().Where(u => u.ID == userId).Select(
-                   a => new UserLazyData
+        // the dates are read as null and defaulted here: SQL Server has no 0001-01-01 in a datetime (50-13)
+        var result = await context.Set<User>().Where(u => u.ID == userId).Select(
+                   a => new
                    {
-                       ProviderUserKey = a.ProviderUserKey,
-                       Suspended = a.Suspended,
-                       SuspendedReason = a.SuspendedReason,
-                       TimeZoneUser = a.TimeZone,
-                       IsGuest = (a.Flags & 4) != 0,
-                       ModeratePosts = moderatePosts.Count(),
-                       WatchTopic = activities.Count(x => (x.Flags & 8192) == 8192 || (x.Flags & 16384) == 16384),
-                       ReceivedThanks = activities.Count(x => (x.Flags & 1024) == 1024),
-                       Mention = activities.Count(x => (x.Flags & 512) == 512),
-                       Quoted = activities.Count(x => (x.Flags & 4096) == 4096),
-                       UnlockedAchievements = activities.Count(x => (x.Flags & 65536) == 65536),
-                       CustomNotifications = activities.Count(x => x.Flags == 0 && x.TypeKey != null),
-                       UnreadPrivate = showUnreadPMs ? unread.Count() : 0,
+                       Data = new UserLazyData
+                       {
+                           ProviderUserKey = a.ProviderUserKey,
+                           Suspended = a.Suspended,
+                           SuspendedReason = a.SuspendedReason,
+                           TimeZoneUser = a.TimeZone,
+                           IsGuest = (a.Flags & 4) != 0,
+                           ModeratePosts = moderatePosts.Count(),
+                           WatchTopic = activities.Count(x => (x.Flags & 8192) == 8192 || (x.Flags & 16384) == 16384),
+                           ReceivedThanks = activities.Count(x => (x.Flags & 1024) == 1024),
+                           Mention = activities.Count(x => (x.Flags & 512) == 512),
+                           Quoted = activities.Count(x => (x.Flags & 4096) == 4096),
+                           UnlockedAchievements = activities.Count(x => (x.Flags & 65536) == 65536),
+                           CustomNotifications = activities.Count(x => x.Flags == 0 && x.TypeKey != null),
+                           UnreadPrivate = showUnreadPMs ? unread.Count() : 0,
+                           PendingBuddies = showPendingBuddies ? pendingBuddies.Count() : 0,
+                           NumAlbums = showUserAlbums ? context.Set<UserAlbum>().Count(x => x.UserID == userId) : 0,
+                           UserHasBuddies = context.Set<Buddy>().Any(x => x.FromUserID == userId || x.ToUserID == userId),
+                           UserHasPrivateConversations = context.Set<PrivateMessage>().Any(
+                               x => x.FromUserId == userId && (x.Flags & 2) != 2 || x.ToUserId == userId && (x.Flags & 4) != 4)
+                       },
                        LastUnreadPrivate = showUnreadPMs
-                                               ? unread.OrderByDescending(x => x.Created).Select(x => (DateTime?)x.Created)
-                                                   .FirstOrDefault() ?? default
-                                               : default,
-                       PendingBuddies = showPendingBuddies ? pendingBuddies.Count() : 0,
+                                               ? unread.OrderByDescending(x => x.Created).Select(x => (DateTime?)x.Created).FirstOrDefault()
+                                               : null,
                        LastPendingBuddies = showPendingBuddies
-                                                ? pendingBuddies.OrderByDescending(x => x.Requested)
-                                                    .Select(x => (DateTime?)x.Requested).FirstOrDefault() ?? default
-                                                : default,
-                       NumAlbums = showUserAlbums ? context.Set<UserAlbum>().Count(x => x.UserID == userId) : 0,
-                       UserHasBuddies = context.Set<Buddy>().Any(x => x.FromUserID == userId || x.ToUserID == userId),
-                       UserHasPrivateConversations = context.Set<PrivateMessage>().Any(
-                           x => x.FromUserId == userId && (x.Flags & 2) != 2 || x.ToUserId == userId && (x.Flags & 4) != 4)
+                                                ? pendingBuddies.OrderByDescending(x => x.Requested).Select(x => (DateTime?)x.Requested).FirstOrDefault()
+                                                : null
                    }).FirstOrDefaultAsync();
+
+        if (result == null)
+        {
+            return null;
+        }
+
+        result.Data.LastUnreadPrivate = result.LastUnreadPrivate ?? default;
+        result.Data.LastPendingBuddies = result.LastPendingBuddies ?? default;
+
+        return result.Data;
     }
 
     /// <inheritdoc />

@@ -19,6 +19,8 @@
     <Project Path="WebEssentials.PWA/WebEssentials.AspNetCore.Pwa.csproj" />
   </Folder>
   <Folder Name="/YAFNET.Data/">
+    <Project Path="YAFNET.Data/YAFNET.Data.EF.SqlServer/YAFNET.Data.EF.SqlServer.csproj" />
+    <Project Path="YAFNET.Data/YAFNET.Data.EF/YAFNET.Data.EF.csproj" />
     <Project Path="YAFNET.Data/YAFNET.Data.SqlServer/YAFNET.Data.SqlServer.csproj" />
   </Folder>
   <Project Path="YAFNET.Configuration/YAFNET.Configuration.csproj" />

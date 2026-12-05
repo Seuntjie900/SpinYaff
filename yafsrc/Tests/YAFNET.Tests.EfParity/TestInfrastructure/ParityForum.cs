@@ -31,8 +31,6 @@ using System.Text;
 
 using Autofac;
 
-using Npgsql;
-
 using YAF.Core.Context;
 using YAF.Core.Data;
 using YAF.Types.EventProxies;
@@ -76,7 +74,7 @@ public sealed class ParityForum : IAsyncDisposable
     /// <returns>The harness.</returns>
     public async static Task<ParityForum> CreateAsync(string prefix, Func<BoardContext, Task> seed = null)
     {
-        var template = PostgreSqlTestServer.CreateDatabase($"{prefix}_t");
+        var template = DatabaseServer.Current.CreateDatabase($"{prefix}_t");
 
         await using (var install = await ForumApplication.InstallAsync(template))
         {
@@ -86,10 +84,9 @@ public sealed class ParityForum : IAsyncDisposable
             }
         }
 
-        NpgsqlConnection.ClearAllPools();
+        DatabaseServer.Current.ClearPools();
 
-        var working = new NpgsqlConnectionStringBuilder(template) { Database = $"{new NpgsqlConnectionStringBuilder(template).Database}_w" }
-            .ConnectionString;
+        var working = DatabaseServer.Current.WithDatabase(template, $"{DatabaseServer.Current.DatabaseName(template)}_w");
 
         CopyDatabase(template, working);
 
@@ -138,21 +135,13 @@ public sealed class ParityForum : IAsyncDisposable
     {
         await this.forum.DisposeAsync();
 
-        PostgreSqlTestServer.DropDatabase(this.working);
-        PostgreSqlTestServer.DropDatabase(this.template);
+        DatabaseServer.Current.DropDatabase(this.working);
+        DatabaseServer.Current.DropDatabase(this.template);
     }
 
     private static void CopyDatabase(string template, string target)
     {
-        NpgsqlConnection.ClearAllPools();
-
-        using var connection = new NpgsqlConnection(PostgreSqlTestServer.ConnectionString);
-        connection.Open();
-
-        using var command = connection.CreateCommand();
-        command.CommandText =
-            $"""DROP DATABASE IF EXISTS "{new NpgsqlConnectionStringBuilder(target).Database}" WITH (FORCE); CREATE DATABASE "{new NpgsqlConnectionStringBuilder(target).Database}" TEMPLATE "{new NpgsqlConnectionStringBuilder(template).Database}";""";
-        command.ExecuteNonQuery();
+        DatabaseServer.Current.CopyDatabase(template, target);
     }
 
     private async Task<EngineRun<TResult>> RunAsync<TResult>(string engine, Func<BoardContext, Task<TResult>> operation, string[] tables)
@@ -206,10 +195,11 @@ public sealed class ParityForum : IAsyncDisposable
     /// <returns>The rows.</returns>
     public async static Task<List<string>> ReadRowsAsync(string connectionString, string table)
     {
-        await using var connection = new NpgsqlConnection(connectionString);
-        await connection.OpenAsync();
+        await using var connection = await DatabaseServer.Current.OpenAsync(connectionString);
 
-        await using var command = new NpgsqlCommand($"select * from \"{table}\"", connection);
+        await using var command = connection.CreateCommand();
+
+        command.CommandText = $"select * from {DatabaseServer.Current.Quote(table)}";
         await using var reader = await command.ExecuteReaderAsync();
 
         var rows = new List<string>();

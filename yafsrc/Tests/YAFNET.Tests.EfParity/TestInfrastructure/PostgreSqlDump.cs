@@ -38,30 +38,6 @@ using Npgsql;
 public static class PostgreSqlDump
 {
     /// <summary>
-    /// Finds a snapshot of the upgrade tests.
-    /// </summary>
-    /// <param name="fileName">The file name, e.g. <c>3.2.19-PostgreSQL.sql.gz</c>.</param>
-    /// <returns>The path.</returns>
-    public static string FindSnapshot(string fileName)
-    {
-        var directory = new DirectoryInfo(AppContext.BaseDirectory);
-
-        while (directory != null)
-        {
-            var path = Path.Combine(directory.FullName, "Tests", "YAFNET.Tests.UpgradeTests", "Snapshots", fileName);
-
-            if (File.Exists(path))
-            {
-                return path;
-            }
-
-            directory = directory.Parent;
-        }
-
-        throw new FileNotFoundException("The snapshot of the upgrade tests was not found.", fileName);
-    }
-
-    /// <summary>
     /// Restores a gzipped dump into a database.
     /// </summary>
     /// <param name="connectionString">The connection string of an empty database.</param>

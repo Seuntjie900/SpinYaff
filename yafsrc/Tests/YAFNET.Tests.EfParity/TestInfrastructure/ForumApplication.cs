@@ -141,7 +141,7 @@ public sealed class ForumApplication : IAsyncDisposable
                 ["ConnectionStrings:DefaultConnection"] = connectionString,
                 ["BoardConfiguration:BoardID"] = "1",
                 ["BoardConfiguration:CategoryID"] = "0",
-                ["BoardConfiguration:ConnectionProviderName"] = "Npgsql Data Provider",
+                ["BoardConfiguration:ConnectionProviderName"] = DatabaseServer.Current.ProviderName,
                 ["BoardConfiguration:DatabaseObjectQualifier"] = Qualifier,
                 ["BoardConfiguration:DatabaseOwner"] = "dbo",
                 ["BoardConfiguration:SqlCommandTimeout"] = "99999",
@@ -155,6 +155,9 @@ public sealed class ForumApplication : IAsyncDisposable
             containerBuilder =>
             {
                 containerBuilder.RegisterYafModules();
+
+                // all data providers of the test project register their factory, the last one wins
+                containerBuilder.RegisterInstance(DatabaseServer.Current.Factory).As<System.Data.Common.DbProviderFactory>().ExternallyOwned();
                 configure?.Invoke(containerBuilder);
             });
 

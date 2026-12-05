@@ -108,8 +108,16 @@ public class EfDatabaseMaintenanceStore(IYafDbContextFactory factory) : IDatabas
 
             while (await reader.ReadAsync())
             {
+                // a row was a dictionary on the OrmLite engine: a column name once (the SQL Server statement has one twice)
+                var names = new HashSet<string>(StringComparer.Ordinal);
+
                 for (var i = 0; i < reader.FieldCount; i++)
                 {
+                    if (!names.Add(reader.GetName(i)))
+                    {
+                        continue;
+                    }
+
                     result.AppendFormat("{0} : {1} ", reader.GetName(i), reader.IsDBNull(i) ? null : reader.GetValue(i));
                 }
 
@@ -131,6 +139,11 @@ public class EfDatabaseMaintenanceStore(IYafDbContextFactory factory) : IDatabas
 
         var sql = Sql(context);
 
+        if (sql.TablesQuery != null)
+        {
+            return await OptimizeAsync(context, sql, objectQualifier, sql.Shrink);
+        }
+
         return await RunAsync(context, sql, sql.Shrink(Database(context), Tables(context)));
     }
 
@@ -140,6 +153,11 @@ public class EfDatabaseMaintenanceStore(IYafDbContextFactory factory) : IDatabas
         await using var context = factory.CreateDbContext();
 
         var sql = Sql(context);
+
+        if (sql.TablesQuery != null)
+        {
+            return await OptimizeAsync(context, sql, objectQualifier, sql.ReIndex);
+        }
 
         return await RunAsync(context, sql, sql.ReIndex(Database(context), Tables(context)));
     }
@@ -224,6 +242,54 @@ public class EfDatabaseMaintenanceStore(IYafDbContextFactory factory) : IDatabas
     /// <param name="sql">The statements.</param>
     /// <param name="statement">The statement, <see langword="null"/> when the server has no such tool.</param>
     /// <returns>The output (the first value), or <see langword="null"/>.</returns>
+    /// <summary>
+    /// Optimizes the tables of the database whose name starts with the qualifier (<see cref="IYafMaintenanceSql.TablesQuery"/>):
+    /// the errors of the tables, or the number of tables (the texts of the OrmLite engine).
+    /// </summary>
+    private static async Task<string> OptimizeAsync(
+        YafDbContext context,
+        IYafMaintenanceSql sql,
+        string objectQualifier,
+        Func<string, IReadOnlyList<string>, string> statement)
+    {
+        var tables = new List<string>();
+
+        await using (var command = await CommandAsync(context, sql.TablesQuery))
+        await using (var reader = await command.ExecuteReaderAsync())
+        {
+            while (await reader.ReadAsync())
+            {
+                var table = reader.GetString(0);
+
+                if (table.StartsWith(objectQualifier ?? string.Empty, StringComparison.OrdinalIgnoreCase))
+                {
+                    tables.Add(table);
+                }
+            }
+        }
+
+        if (tables.Count == 0)
+        {
+            return "No tables found";
+        }
+
+        var errors = new List<string>();
+
+        await using (var command = await CommandAsync(context, statement(Database(context), tables)))
+        await using (var reader = await command.ExecuteReaderAsync())
+        {
+            while (await reader.ReadAsync())
+            {
+                if (string.Equals(reader["Msg_type"]?.ToString(), "error", StringComparison.OrdinalIgnoreCase))
+                {
+                    errors.Add($"{reader["Table"]}: {reader["Msg_text"]}");
+                }
+            }
+        }
+
+        return errors.Count != 0 ? string.Join(Environment.NewLine, errors) : $"{tables.Count} tables optimized";
+    }
+
     private static async Task<string> RunAsync(YafDbContext context, IYafMaintenanceSql sql, string statement)
     {
         // an empty statement can not be run (the text was shown as a success)

@@ -33,8 +33,6 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
-using Npgsql;
-
 using YAF.Core.Data;
 using YAF.Data.EF.Migrations;
 using YAF.Tests.EfParity.TestInfrastructure;
@@ -71,41 +69,41 @@ public class SchemaParityTests
     public async Task CreateDatabasesAsync()
     {
         this.expected = JsonSerializer.Deserialize<List<ExpectedDifference>>(
-            await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, "expected-differences.json")),
+            await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, $"expected-differences.{DatabaseServer.Current.Name}.json")),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip });
 
         // A: a new install of the forum (OrmLite)
-        this.ormLiteDatabase = PostgreSqlTestServer.CreateDatabase("yaf_schema_orm");
+        this.ormLiteDatabase = DatabaseServer.Current.CreateDatabase("yaf_schema_orm");
 
         await using (await ForumApplication.InstallAsync(this.ormLiteDatabase))
         {
-            this.ormLite = await SchemaSnapshot.ReadAsync(this.ormLiteDatabase);
+            this.ormLite = await DatabaseServer.Current.ReadSchemaAsync(this.ormLiteDatabase);
         }
 
         // B: the EF migrations (50-04: the baseline with the views) on an empty database
-        this.efDatabase = PostgreSqlTestServer.CreateDatabase("yaf_schema_ef");
+        this.efDatabase = DatabaseServer.Current.CreateDatabase("yaf_schema_ef");
 
         await using (var context = EfContexts.Create(this.efDatabase))
         {
             YafMigrator.Migrate(context);
         }
 
-        this.ef = await SchemaSnapshot.ReadAsync(this.efDatabase);
+        this.ef = await DatabaseServer.Current.ReadSchemaAsync(this.efDatabase);
 
         // C: the 3.2.19 snapshot of the upgrade tests, upgraded by the first request of the forum
-        this.upgradedDatabase = PostgreSqlTestServer.CreateDatabase("yaf_schema_upg");
-        await PostgreSqlDump.RestoreAsync(this.upgradedDatabase, PostgreSqlDump.FindSnapshot("3.2.19-PostgreSQL.sql.gz"));
+        this.upgradedDatabase = DatabaseServer.Current.CreateDatabase("yaf_schema_upg");
+        await DatabaseServer.Current.RestoreSnapshotAsync(this.upgradedDatabase);
 
         await using (var forum = await ForumApplication.StartAsync(this.upgradedDatabase))
         {
             await RequestAsync(forum);
         }
 
-        this.upgraded = await SchemaSnapshot.ReadAsync(this.upgradedDatabase);
+        this.upgraded = await DatabaseServer.Current.ReadSchemaAsync(this.upgradedDatabase);
 
         // D: the same snapshot upgraded on the EF engine: the OrmLite upgrade steps, then the baseline is stamped (50-04)
-        this.upgradedEfDatabase = PostgreSqlTestServer.CreateDatabase("yaf_schema_upg_ef");
-        await PostgreSqlDump.RestoreAsync(this.upgradedEfDatabase, PostgreSqlDump.FindSnapshot("3.2.19-PostgreSQL.sql.gz"));
+        this.upgradedEfDatabase = DatabaseServer.Current.CreateDatabase("yaf_schema_upg_ef");
+        await DatabaseServer.Current.RestoreSnapshotAsync(this.upgradedEfDatabase);
 
         var selector = new ParityForum.ParityEngineSelector { Engine = DataEngines.EF };
 
@@ -116,16 +114,16 @@ public class SchemaParityTests
             await RequestAsync(forum);
         }
 
-        this.upgradedEf = await SchemaSnapshot.ReadAsync(this.upgradedEfDatabase);
+        this.upgradedEf = await DatabaseServer.Current.ReadSchemaAsync(this.upgradedEfDatabase);
     }
 
     [OneTimeTearDown]
     public void DropDatabases()
     {
-        PostgreSqlTestServer.DropDatabase(this.ormLiteDatabase);
-        PostgreSqlTestServer.DropDatabase(this.efDatabase);
-        PostgreSqlTestServer.DropDatabase(this.upgradedDatabase);
-        PostgreSqlTestServer.DropDatabase(this.upgradedEfDatabase);
+        DatabaseServer.Current.DropDatabase(this.ormLiteDatabase);
+        DatabaseServer.Current.DropDatabase(this.efDatabase);
+        DatabaseServer.Current.DropDatabase(this.upgradedDatabase);
+        DatabaseServer.Current.DropDatabase(this.upgradedEfDatabase);
     }
 
     [Test]
@@ -180,8 +178,7 @@ public class SchemaParityTests
     public async Task The_EF_Model_Reads_Every_Mapped_Column_Of_The_Upgraded_Database()
     {
         await using var context = EfContexts.Create(this.upgradedDatabase);
-        await using var connection = new NpgsqlConnection(this.upgradedDatabase);
-        await connection.OpenAsync();
+        await using var connection = await DatabaseServer.Current.OpenAsync(this.upgradedDatabase);
 
         var missing = new List<string>();
 
@@ -192,7 +189,8 @@ public class SchemaParityTests
                                   ? StoreObjectIdentifier.Table(name!, entityType.GetSchema())
                                   : StoreObjectIdentifier.View(name!, entityType.GetViewSchema());
 
-            await using var command = new NpgsqlCommand($"select * from \"{name}\" limit 0", connection);
+            await using var command = connection.CreateCommand();
+            command.CommandText = $"select * from {DatabaseServer.Current.Quote(name!)} where 1 = 0";
             await using var reader = await command.ExecuteReaderAsync();
 
             var columns = (await reader.GetColumnSchemaAsync()).Select(c => c.ColumnName).ToHashSet(StringComparer.Ordinal);
@@ -231,20 +229,10 @@ public class SchemaParityTests
     /// <returns>One line per table: its name and its columns.</returns>
     private async static Task<List<string>> ColumnOrderAsync(string connectionString)
     {
-        await using var connection = new NpgsqlConnection(connectionString);
-        await connection.OpenAsync();
+        await using var connection = await DatabaseServer.Current.OpenAsync(connectionString);
+        await using var command = connection.CreateCommand();
 
-        await using var command = new NpgsqlCommand(
-            """
-            select c.table_name || ': ' || string_agg(c.column_name, ', ' order by c.ordinal_position)
-            from information_schema.columns c
-            join information_schema.tables t on t.table_schema = c.table_schema and t.table_name = c.table_name
-            where c.table_schema = 'public' and t.table_type = 'BASE TABLE' and c.table_name not like '%EFMigrationsHistory' and c.table_name <> 'yaf_Migration'
-              and c.is_generated = 'NEVER'
-            group by c.table_name
-            order by c.table_name
-            """,
-            connection);
+        command.CommandText = DatabaseServer.Current.ColumnOrderSql;
         await using var reader = await command.ExecuteReaderAsync();
 
         var tables = new List<string>();

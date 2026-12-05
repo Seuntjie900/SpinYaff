@@ -50,10 +50,10 @@ public class EfMessageHistoryStore(IYafDbContextFactory factory) : IMessageHisto
 
         using (var context = factory.CreateDbContext())
         {
-            // the columns of a missing row of an outer join are the default values (OrmLite)
-            list =
-            [
-                .. from mh in context.Set<MessageHistory>()
+            // the columns of a missing row of an outer join are the default values (OrmLite); the date is defaulted
+            // here: SQL Server has no 0001-01-01 in a datetime (50-13)
+            var rows =
+                (from mh in context.Set<MessageHistory>()
                    join m in context.Set<Message>() on mh.MessageID equals m.ID into messages
                    from m in messages.DefaultIfEmpty()
                    join t in context.Set<Topic>() on m.TopicID equals t.ID into topics
@@ -62,27 +62,37 @@ public class EfMessageHistoryStore(IYafDbContextFactory factory) : IMessageHisto
                    from u in users.DefaultIfEmpty()
                    where mh.MessageID == messageId
                    orderby mh.Edited, mh.MessageID
-                   select new MessageHistoryTopic
+                   select new
                    {
-                       EditReason = mh.EditReason,
-                       Edited = mh.Edited,
-                       EditedBy = mh.EditedBy ?? 0,
-                       Flags = mh.Flags,
-                       IP = mh.IP,
-                       IsModeratorChanged = mh.IsModeratorChanged,
-                       MessageID = mh.MessageID,
-                       Message = mh.Message,
-                       Name = u.Name,
-                       DisplayName = u.DisplayName,
-                       UserStyle = u.UserStyle,
-                       Suspended = u.Suspended,
-                       ForumID = (int?)t.ForumID ?? 0,
-                       TopicID = (int?)t.ID ?? 0,
-                       Topic = t.TopicName,
-                       Posted = (DateTime?)m.Posted ?? default,
-                       MessageIP = m.IP
-                   }
-            ];
+                       Row = new MessageHistoryTopic
+                       {
+                           EditReason = mh.EditReason,
+                           Edited = mh.Edited,
+                           EditedBy = mh.EditedBy ?? 0,
+                           Flags = mh.Flags,
+                           IP = mh.IP,
+                           IsModeratorChanged = mh.IsModeratorChanged,
+                           MessageID = mh.MessageID,
+                           Message = mh.Message,
+                           Name = u.Name,
+                           DisplayName = u.DisplayName,
+                           UserStyle = u.UserStyle,
+                           Suspended = u.Suspended,
+                           ForumID = (int?)t.ForumID ?? 0,
+                           TopicID = (int?)t.ID ?? 0,
+                           Topic = t.TopicName,
+                           MessageIP = m.IP
+                       },
+                       Posted = (DateTime?)m.Posted
+                   }).ToList();
+
+            list = [.. rows.Select(
+                r =>
+                {
+                    r.Row.Posted = r.Posted ?? default;
+
+                    return r.Row;
+                })];
         }
 
         // Load Current Message

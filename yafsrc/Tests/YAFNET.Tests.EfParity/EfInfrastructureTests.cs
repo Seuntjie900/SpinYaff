@@ -48,7 +48,7 @@ public class EfInfrastructureTests
     [OneTimeSetUp]
     public async Task InstallAsync()
     {
-        this.connectionString = PostgreSqlTestServer.CreateDatabase("yaf_infra");
+        this.connectionString = DatabaseServer.Current.CreateDatabase("yaf_infra");
         this.forum = await ForumApplication.InstallAsync(this.connectionString);
     }
 
@@ -60,7 +60,7 @@ public class EfInfrastructureTests
             await this.forum.DisposeAsync();
         }
 
-        PostgreSqlTestServer.DropDatabase(this.connectionString);
+        DatabaseServer.Current.DropDatabase(this.connectionString);
     }
 
     [Test]

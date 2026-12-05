@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>YAF.Data.EF.MySql</RootNamespace>
+    <AssemblyName>YAF.Data.EF.MySql</AssemblyName>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Oracle's provider: Pomelo has no version for EF Core 10 (50-13) -->
+    <PackageReference Include="MySql.EntityFrameworkCore" Version="10.0.12" />
+    <!-- the version of the OrmLite provider -->
+    <PackageReference Include="MySql.Data" Version="26.10.0" />
+    <PackageReference Include="Autofac" Version="9.3.4" />
+    <!-- dotnet ef: the design-time factory of the migrations (50-04), not passed on to the forum -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the SQL of the migrations (not in a folder "Sql": the .gitignore leaves out every "sql") -->
+    <EmbeddedResource Include="Migrations\Scripts\*.sql" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\YAFNET.Data.EF\YAFNET.Data.EF.csproj" />
+  </ItemGroup>
+</Project>

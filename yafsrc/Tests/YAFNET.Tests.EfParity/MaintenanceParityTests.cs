@@ -52,10 +52,12 @@ public class MaintenanceParityTests
 
     private IDatabaseMaintenanceStore ef;
 
+    private static string ServerName => DatabaseServer.Current.Name switch { "SqlServer" => "Microsoft SQL Server", "MySql" => "MySQL", _ => "PostgreSQL" };
+
     [OneTimeSetUp]
     public async Task CreateAsync()
     {
-        this.database = PostgreSqlTestServer.CreateDatabase("yaf_maintenance");
+        this.database = DatabaseServer.Current.CreateDatabase("yaf_maintenance");
 
         var selector = new ParityForum.ParityEngineSelector { Engine = DataEngines.EF };
 
@@ -80,19 +82,19 @@ public class MaintenanceParityTests
             await this.forum.DisposeAsync();
         }
 
-        Npgsql.NpgsqlConnection.ClearAllPools();
-        PostgreSqlTestServer.DropDatabase(this.database);
+        DatabaseServer.Current.ClearPools();
+        DatabaseServer.Current.DropDatabase(this.database);
     }
 
     [Test]
     public async Task The_Server_Its_Version_And_The_Size()
     {
-        this.ef.ServerName.Should().Be("PostgreSQL").And.Be(this.ormLite.ServerName);
-        this.ef.SupportsRecoveryMode.Should().BeFalse().And.Be(this.ormLite.SupportsRecoveryMode);
+        this.ef.ServerName.Should().Be(ServerName).And.Be(this.ormLite.ServerName);
+        this.ef.SupportsRecoveryMode.Should().Be(DatabaseServer.Current is SqlServerDatabaseServer).And.Be(this.ormLite.SupportsRecoveryMode);
 
         var version = await this.ef.GetVersionAsync();
 
-        version.Should().StartWith("PostgreSQL ").And.Be(await this.ormLite.GetVersionAsync());
+        version.Should().StartWith($"{ServerName} ").And.Be(await this.ormLite.GetVersionAsync());
 
         var size = await this.ef.GetSizeAsync();
 
@@ -105,22 +107,42 @@ public class MaintenanceParityTests
         var efInfo = await this.ef.GetFragmentationInfoAsync();
         var ormLiteInfo = await this.ormLite.GetFragmentationInfoAsync();
 
-        efInfo.Should().Contain("tblname : yaf_Message ").And.EndWith("\r\n");
+        efInfo.Should().Contain(DatabaseServer.Current.Name switch { "SqlServer" => "TableName : yaf_Message ", "MySql" => ".yaf_Message ", _ => "tblname : yaf_Message " }).And.EndWith("\r\n");
 
-        // the estimates can change between the calls, the lines and their columns not
-        Shape(efInfo).Should().Equal(Shape(ormLiteInfo));
+        // the estimates (and on SQL Server the order, by the fragmentation) can change between the calls, the lines and their columns not
+        Shape(efInfo).Should().BeEquivalentTo(Shape(ormLiteInfo));
     }
 
     [Test]
     public async Task Shrink_And_ReIndex_Run_And_The_Recovery_Mode_Is_Not_Supported()
     {
-        (await this.ef.ShrinkAsync("yaf_")).Should().Be(await this.ormLite.ShrinkAsync("yaf_"));
+        if (DatabaseServer.Current is SqlServerDatabaseServer)
+        {
+            // DBCC SHRINKDATABASE returns a row (its first column the database id) only when it freed space: the
+            // second shrink finds nothing left
+            var shrunk = await this.ef.ShrinkAsync("yaf_");
+
+            (await this.ormLite.ShrinkAsync("yaf_")).Should().BeOneOf([null, shrunk]);
+            (await this.ef.ShrinkAsync("yaf_")).Should().BeOneOf([null, shrunk]);
+        }
+        else
+        {
+            (await this.ef.ShrinkAsync("yaf_")).Should().Be(await this.ormLite.ShrinkAsync("yaf_"));
+        }
+
         (await this.ef.ReIndexAsync("yaf_")).Should().Be(await this.ormLite.ReIndexAsync("yaf_"));
 
+        if (DatabaseServer.Current is SqlServerDatabaseServer)
+        {
+            (await this.ef.ChangeRecoveryModeAsync("SIMPLE")).Should().Be(await this.ormLite.ChangeRecoveryModeAsync("SIMPLE"));
+
+            return;
+        }
+
         await this.ef.Invoking(s => s.ChangeRecoveryModeAsync("FULL")).Should().ThrowAsync<NotSupportedException>()
-            .WithMessage("Not Supported by PostgreSQL Server");
+            .WithMessage($"Not Supported by {ServerName} Server");
         await this.ormLite.Invoking(s => s.ChangeRecoveryModeAsync("FULL")).Should().ThrowAsync<NotSupportedException>()
-            .WithMessage("Not Supported by PostgreSQL Server");
+            .WithMessage($"Not Supported by {ServerName} Server");
         await this.ef.Invoking(s => s.ChangeRecoveryModeAsync("FULL; drop table x")).Should()
             .ThrowAsync<ArgumentOutOfRangeException>();
     }
@@ -136,15 +158,23 @@ public class MaintenanceParityTests
         efResult.ResultSets.Should().ContainSingle().Which.Rows.Should().HaveCount(2);
         efResult.ToString().Should().Be(this.ormLite.RunSql(Query, 30).ToString());
 
-        const string Update = """update "yaf_Board" set "Name" = "Name" """;
+        // MySQL quotes the names with backticks (no ANSI_QUOTES)
+        var update = DatabaseServer.Current.Name == "MySql"
+            ? "update `yaf_Board` set `Name` = `Name`"
+            : """update "yaf_Board" set "Name" = "Name" """;
 
-        this.ef.RunSql(Update, 30).ToString().Should().Be("1 Record(s) Affected" + Environment.NewLine)
-            .And.Be(this.ormLite.RunSql(Update, 30).ToString());
+        this.ef.RunSql(update, 30).ToString().Should().Be("1 Record(s) Affected" + Environment.NewLine)
+            .And.Be(this.ormLite.RunSql(update, 30).ToString());
 
-        const string Rows = "select generate_series(1, 1001)";
+        var rows = DatabaseServer.Current.Name switch
+        {
+            "SqlServer" => "select value from generate_series(1, 1001)",
+            "MySql" => "select 1 from information_schema.collations a, information_schema.collations b limit 1001",
+            _ => "select generate_series(1, 1001)"
+        };
 
-        this.ef.RunSql(Rows, 30).ResultSets[0].Truncated.Should().BeTrue();
-        this.ef.RunSql(Rows, 30).ToString().Should().Be(this.ormLite.RunSql(Rows, 30).ToString());
+        this.ef.RunSql(rows, 30).ResultSets[0].Truncated.Should().BeTrue();
+        this.ef.RunSql(rows, 30).ToString().Should().Be(this.ormLite.RunSql(rows, 30).ToString());
 
         const string Wrong = "select * from no_such_table";
 
@@ -159,8 +189,8 @@ public class MaintenanceParityTests
         store.TestConnection(out var message).Should().BeTrue();
         message.Should().BeEmpty();
 
-        var missing = new Npgsql.NpgsqlConnectionStringBuilder(this.database) { Database = "yaf_no_such_database" };
-        new EfDatabaseSchemaStore(new Contexts(missing.ConnectionString)).TestConnection(out message).Should().BeFalse();
+        var missing = DatabaseServer.Current.WithDatabase(this.database, "yaf_no_such_database");
+        new EfDatabaseSchemaStore(new Contexts(missing)).TestConnection(out message).Should().BeFalse();
         message.Should().Contain("yaf_no_such_database");
     }
 

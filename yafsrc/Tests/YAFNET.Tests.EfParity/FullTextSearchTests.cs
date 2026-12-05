@@ -85,7 +85,9 @@ public class FullTextSearchTests
     [OneTimeSetUp]
     public async Task CreateAsync()
     {
-        this.database = PostgreSqlTestServer.CreateDatabase("yaf_fts");
+        DatabaseServer.RequirePostgreSql("the database full-text search of 50-11 has only a PostgreSQL migration");
+
+        this.database = DatabaseServer.Current.CreateDatabase("yaf_fts");
 
         var selector = new ParityForum.ParityEngineSelector { Engine = DataEngines.EF };
 
@@ -135,8 +137,8 @@ public class FullTextSearchTests
             await this.forum.DisposeAsync();
         }
 
-        Npgsql.NpgsqlConnection.ClearAllPools();
-        PostgreSqlTestServer.DropDatabase(this.database);
+        DatabaseServer.Current.ClearPools();
+        DatabaseServer.Current.DropDatabase(this.database);
     }
 
     [Test]

@@ -30,7 +30,6 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 using YAF.Data.EF;
 using YAF.Data.EF.Migrations;
-using YAF.Data.EF.PostgreSQL;
 using YAF.Tests.EfParity.TestInfrastructure;
 
 /// <summary>
@@ -43,17 +42,17 @@ public class MigrationTests
     [Test]
     public void The_Migrations_Have_Every_Change_Of_The_Model()
     {
-        // the model of the migrations has the placeholder qualifier (PostgreSqlDesignTimeFactory)
-        using var context = new PostgreSqlDesignTimeFactory().CreateDbContext([]);
+        // the model of the migrations has the placeholder qualifier (the design-time factory of the provider)
+        using var context = DatabaseServer.Current.CreateDesignTimeContext();
 
         context.Database.HasPendingModelChanges().Should().BeFalse(
-            "a change of the model needs a migration: dotnet ef migrations add <Name> -p YAFNET.Data/YAFNET.Data.EF.PostgreSQL -s YAFNET.Data/YAFNET.Data.EF.PostgreSQL -o Migrations");
+            $"a change of the model needs a migration: dotnet ef migrations add <Name> -p YAFNET.Data/YAFNET.Data.EF.{DatabaseServer.Current.Name} -s YAFNET.Data/YAFNET.Data.EF.{DatabaseServer.Current.Name} -o Migrations");
     }
 
     [Test]
     public void The_Migrations_Have_No_Literal_Qualifier()
     {
-        using var context = new PostgreSqlDesignTimeFactory().CreateDbContext([]);
+        using var context = DatabaseServer.Current.CreateDesignTimeContext();
 
         var assembly = context.GetService<IMigrationsAssembly>();
 
@@ -88,7 +87,7 @@ public class MigrationTests
 
         foreach (var qualifier in new[] { "yaf_", "Ab1_" })
         {
-            var database = PostgreSqlTestServer.CreateDatabase("yaf_migrations");
+            var database = DatabaseServer.Current.CreateDatabase("yaf_migrations");
 
             try
             {
@@ -102,16 +101,16 @@ public class MigrationTests
                 // the views work with the tables of the qualifier
                 await context.Set<YAF.Types.Models.VAccess>().Take(1).ToListAsync();
 
-                snapshots[qualifier] = await SchemaSnapshot.ReadAsync(database);
+                snapshots[qualifier] = await DatabaseServer.Current.ReadSchemaAsync(database);
             }
             finally
             {
-                PostgreSqlTestServer.DropDatabase(database);
+                DatabaseServer.Current.DropDatabase(database);
             }
         }
 
         snapshots["Ab1_"].Should().Contain(f => f.StartsWith("table Ab1_Topic", StringComparison.Ordinal));
-        snapshots["Ab1_"].Should().Contain(f => f.StartsWith("view Ab1_vaccess:", StringComparison.Ordinal));
+        snapshots["Ab1_"].Should().Contain(f => f.StartsWith("view Ab1_vaccess", StringComparison.Ordinal));
 
         snapshots["Ab1_"]
             .Select(f => f.Replace("Ab1_", "yaf_", StringComparison.Ordinal).Replace("ab1_", "yaf_", StringComparison.Ordinal))
@@ -126,7 +125,7 @@ public class MigrationTests
     [Test]
     public async Task The_Baseline_Can_Be_Reverted()
     {
-        var database = PostgreSqlTestServer.CreateDatabase("yaf_migrations_down");
+        var database = DatabaseServer.Current.CreateDatabase("yaf_migrations_down");
 
         try
         {
@@ -140,12 +139,12 @@ public class MigrationTests
             }
 
             // only the empty history table is left
-            (await SchemaSnapshot.ReadAsync(database)).Should()
+            (await DatabaseServer.Current.ReadSchemaAsync(database)).Should()
                 .OnlyContain(f => f.Contains("__EFMigrationsHistory", StringComparison.Ordinal));
         }
         finally
         {
-            PostgreSqlTestServer.DropDatabase(database);
+            DatabaseServer.Current.DropDatabase(database);
         }
     }
 
