@@ -24,12 +24,15 @@
 
 namespace YAF.Types.Models;
 
+using System.ComponentModel;
+
 using ServiceStack.DataAnnotations;
 
 /// <summary>
 /// A class which represents the yaf_PollGroupCluster table. Only used for Dropping
 /// </summary>
 [Serializable]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class PollGroupCluster : IEntity, IHaveID
 {
     /// <summary>

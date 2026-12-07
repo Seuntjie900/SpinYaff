@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using System.ComponentModel;
+
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -38,6 +40,7 @@ namespace YAF.Types.Objects;
 /// The options are read-only (a change throws an <see cref="InvalidOperationException"/>). To change a setting,
 /// copy them: <c>new JsonSerializerOptions(JsonDefaults.Default) { … }</c>.
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public static class JsonDefaults
 {
     /// <summary>

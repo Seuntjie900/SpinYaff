@@ -24,11 +24,14 @@
 
 namespace YAF.Types.Attributes;
 
+using System.ComponentModel;
+
 /// <summary>
 /// This attribute is used to represent a string value
 /// for a value in an enum.
 /// </summary>
 [AttributeUsage(AttributeTargets.Field)]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class StringValueAttribute : Attribute
 {
     /// <summary>

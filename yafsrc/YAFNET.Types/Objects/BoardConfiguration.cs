@@ -24,11 +24,14 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 using YAF.Types.Constants;
 
 /// <summary>
 ///    Board Configuration from the AppSettings
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class BoardConfiguration
 {
     /// <summary>

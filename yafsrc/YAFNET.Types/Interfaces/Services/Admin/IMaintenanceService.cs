@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Interfaces.Services;
 
+using System.ComponentModel;
+
 using System.Threading.Tasks;
 
 using YAF.Types.Objects;
@@ -35,6 +37,7 @@ using YAF.Types.Objects;
 /// Only host admins may use the methods. A database that doesn't support an operation gives a warning with the
 /// message of the provider, another error <c>ADMIN_REINDEX</c> <c>INDEX_STATS_FAIL</c> as danger.
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IMaintenanceService
 {
     /// <summary>

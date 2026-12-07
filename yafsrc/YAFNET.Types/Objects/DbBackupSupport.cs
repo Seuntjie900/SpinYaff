@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Whether a database backup can be made from the application, and why not.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class DbBackupSupport
 {
     /// <summary>

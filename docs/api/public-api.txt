@@ -526,14 +526,6 @@ class YAF.Core.Services.Localization.FileLanguageResourceSource : YAF.Types.Inte
     YAF.Types.Objects.Language.LanguageResource Load(System.String languageFile)
     ctor(System.String name, System.String directory)
 
-class YAF.Types.Attributes.AssemblyModuleSortOrderAttribute : System.Attribute, YAF.Types.Interfaces.IHaveSortOrder
-    System.Int32 SortOrder { get; protected set; }
-    ctor(System.Int32 value)
-
-class YAF.Types.Attributes.CamelCaseOutputAttribute : Microsoft.AspNetCore.Mvc.Filters.ActionFilterAttribute, Microsoft.AspNetCore.Mvc.Filters.IActionFilter, Microsoft.AspNetCore.Mvc.Filters.IAsyncActionFilter, Microsoft.AspNetCore.Mvc.Filters.IAsyncResultFilter, Microsoft.AspNetCore.Mvc.Filters.IFilterMetadata, Microsoft.AspNetCore.Mvc.Filters.IOrderedFilter, Microsoft.AspNetCore.Mvc.Filters.IResultFilter
-    ctor()
-    override System.Void OnResultExecuting(Microsoft.AspNetCore.Mvc.Filters.ResultExecutingContext context)
-
 class YAF.Types.Attributes.ExportServiceAttribute : System.Attribute
     System.Object Keyed { get; set; }
     System.String Named { get; set; }
@@ -546,12 +538,6 @@ class YAF.Types.Attributes.ExportServiceAttribute : System.Attribute
 class YAF.Types.Attributes.InjectAttribute : System.Attribute
     ctor()
 
-class YAF.Types.Attributes.ModuleAttribute : System.Attribute
-    System.Int32 ModuleVersion { get; set; }
-    System.String ModuleAuthor { get; set; }
-    System.String ModuleName { get; set; }
-    ctor(System.String moduleName, System.String moduleAuthor, System.Int32 moduleVersion)
-
 enum YAF.Types.Attributes.ServiceLifetimeScope
     InstancePerContext = 5
     InstancePerDependency = 4
@@ -559,15 +545,6 @@ enum YAF.Types.Attributes.ServiceLifetimeScope
     OwnedByContainer = 2
     Singleton = 0
     Transient = 1
-
-class YAF.Types.Attributes.StringValueAttribute : System.Attribute
-    System.String StringValue { get; protected set; }
-    ctor(System.String value)
-
-static class YAF.Types.Constants.AchievementIcons
-    const System.String Default = trophy
-    static System.Boolean IsValid(System.String icon)
-    static readonly System.String[] All
 
 enum YAF.Types.Constants.AchievementRarity
     Common = 0
@@ -583,10 +560,6 @@ enum YAF.Types.Constants.AchievementType
     ReactionsReceived = 3
     Reputation = 6
     Topics = 2
-
-enum YAF.Types.Constants.AuthorizationAccess
-    ModeratorAccess = 1
-    PostAccess = 0
 
 enum YAF.Types.Constants.BotSpamService
     BotScout = 2
@@ -620,58 +593,6 @@ enum YAF.Types.Constants.CollapsiblePanelState
     Expanded = 0
     None = -1
 
-static class YAF.Types.Constants.Constants
-    const System.String TwoFactorRememberMeSessionKey = TwoFactorRememberMe
-    static readonly System.TimeSpan RegexTimeout
-
-struct YAF.Types.Constants.Constants.Cache
-    const System.String AchievementCounts = AchievementCounts{0}
-    const System.String Achievements = Achievements{0}
-    const System.String ActiveDiscussions = ActiveDiscussions
-    const System.String ActiveUserLazyData = ActiveUserLazyData{0}
-    const System.String AdminPageAccess = AdminPageAccess{0}
-    const System.String AdminStats = AdminStats
-    const System.String BannedCountry = BannedCountry
-    const System.String BannedIP = BannedIP
-    const System.String BannedUserAgent = BannedUserAgent
-    const System.String BoardAdmins = BoardAdmins
-    const System.String BoardMembers = BoardMembers
-    const System.String BoardSettings = BoardSettings
-    const System.String BoardStats = BoardStats
-    const System.String BoardUserStats = BoardUserStats
-    const System.String CustomBBCode = CustomBBCode
-    const System.String CustomBBCodeRegExDictionary = CustomBBCodeRegExDictionary
-    const System.String EditUser = EditUser{0}
-    const System.String ForumJump = ForumJump{0}
-    const System.String ForumModerators = ForumModerators
-    const System.String GeoIpData = GeoIPData
-    const System.String GeoIpDataCheck = GeoIPDataCheck
-    const System.String GuestUser = GuestUser
-    const System.String LatestVersion = LatestVersion
-    const System.String MostActiveUsers = MostActiveUsers
-    const System.String RegisteredUsersByMonth = RegisteredUsersByMonth
-    const System.String ReplaceRules = ReplaceRules{0}
-    const System.String ReplaceWords = ReplaceWords
-    const System.String SpamWords = SpamWords
-    const System.String TaskModule = TaskModule
-    const System.String UserAchievements = UserAchievements{0}
-    const System.String UserAchievementsChecked = UserAchievementsChecked{0}
-    const System.String UserCustomProfileData = UserCustomProfileData{0}
-    const System.String UserIgnoreList = UserIgnoreList{0}
-    const System.String UserMedals = UserMedals{0}
-    const System.String UsersOnlineStatus = UsersOnlineStatus
-    const System.String Version = DBVersion
-    const System.String VisitorsInTheLast30Days = VisitorsInTheLast30Days
-    const System.String YafCacheKey = YAFCACHE
-
-struct YAF.Types.Constants.Constants.ForumRebuild
-    static readonly System.String[] BlockingTaskNames
-
-enum YAF.Types.Constants.DataType
-    Check = 3
-    Number = 2
-    Text = 1
-
 enum YAF.Types.Constants.DateTimeFormat
     Both = 0
     BothDateShort = 1
@@ -679,18 +600,6 @@ enum YAF.Types.Constants.DateTimeFormat
     DateLong = 4
     DateShort = 3
     Time = 2
-
-enum YAF.Types.Constants.DbVersionType
-    Current = 0
-    NewInstall = 1
-    Upgrade = 2
-
-enum YAF.Types.Constants.EditorMode
-    Basic = 0
-    QuickReply = 1
-    SCEditor = 3
-    Sql = 4
-    Standard = 2
 
 enum YAF.Types.Constants.EnterMode
     Br = 1
@@ -848,28 +757,6 @@ enum YAF.Types.Constants.ForumRight
     Upload = 9
     Vote = 5
 
-enum YAF.Types.Constants.FriendMode
-    Friends = 2
-    ReceivedRequests = 3
-    SendRequests = 4
-
-enum YAF.Types.Constants.Gender
-    Man = 1
-    Other = 0
-    Woman = 2
-
-enum YAF.Types.Constants.HashAlgorithmType
-    MD5 = 0
-    SHA1 = 1
-    SHA256 = 2
-    SHA384 = 3
-    SHA512 = 4
-
-enum YAF.Types.Constants.HashCaseType
-    Lower = 1
-    None = 2
-    Upper = 0
-
 enum YAF.Types.Constants.InfoMessage
     AccessDenied = 4
     Disabled = 5
@@ -880,15 +767,6 @@ enum YAF.Types.Constants.InfoMessage
     RegistrationEmail = 3
     RequiresCookies = 8
     Suspended = 2
-
-enum YAF.Types.Constants.InlineType
-    Css = 0
-    Script = 1
-
-enum YAF.Types.Constants.MembershipPasswordFormat
-    Clear = 0
-    Encrypted = 2
-    Hashed = 1
 
 enum YAF.Types.Constants.MessageTypes
     danger = 0
@@ -907,26 +785,6 @@ enum YAF.Types.Constants.ReactionType
     Love = 2
     Wow = 5
 
-enum YAF.Types.Constants.ReleaseType
-    Alpha = 1
-    BETA = 2
-    RC = 3
-    Regular = 0
-
-enum YAF.Types.Constants.RssFeeds
-    LatestPosts = 0
-    Posts = 1
-    Topics = 2
-
-enum YAF.Types.Constants.SearchProvider
-    Database = 1
-    Lucene = 0
-
-enum YAF.Types.Constants.SearchResultType
-    Forums = 2
-    Posts = 0
-    Topics = 1
-
 enum YAF.Types.Constants.SpamPostHandling
     DeleteBanUser = 3
     DoNothing = 0
@@ -944,37 +802,9 @@ enum YAF.Types.Constants.TopicListMode
     User = 3
     Watch = 2
 
-struct YAF.Types.Constants.TypePair : System.IEquatable<YAF.Types.Constants.TypePair>
-    System.Boolean Equals(YAF.Types.Constants.TypePair other)
-    System.Type Source { get; }
-    System.Type Target { get; }
-    ctor(System.Type source, System.Type target)
-    override System.Boolean Equals(System.Object obj)
-    override System.Int32 GetHashCode()
-    static System.Boolean op_Equality(YAF.Types.Constants.TypePair left, YAF.Types.Constants.TypePair right)
-    static System.Boolean op_Inequality(YAF.Types.Constants.TypePair left, YAF.Types.Constants.TypePair right)
-
 enum YAF.Types.Constants.UpdateDBFailureType
     AppSettingsWrite = 1
     None = 0
-
-class YAF.Types.Constants.UrlLocation
-    System.Boolean ShouldSerializeChangeFrequency()
-    System.Boolean ShouldSerializePriority()
-    System.Double? Priority { get; set; }
-    System.String LastModified { get; set; }
-    System.String Url { get; set; }
-    YAF.Types.Constants.UrlLocation.ChangeFrequencies? ChangeFrequency { get; set; }
-    ctor()
-
-enum YAF.Types.Constants.UrlLocation.ChangeFrequencies
-    always = 0
-    daily = 2
-    hourly = 1
-    monthly = 4
-    never = 6
-    weekly = 3
-    yearly = 5
 
 enum YAF.Types.Constants.UserNotificationSetting
     NoNotification = 10
@@ -1415,19 +1245,9 @@ interface YAF.Types.Interfaces.Data.IEntity
 interface YAF.Types.Interfaces.Data.IHaveID
     System.Int32 ID { get; set; }
 
-class YAF.Types.Interfaces.Events.ConverterEventArgs<T> : System.EventArgs
-    T EventData { get; set; }
-    ctor(T eventData)
-
 interface YAF.Types.Interfaces.Events.IAmEvent
 
 interface YAF.Types.Interfaces.Events.IAmEventAsync
-
-interface YAF.Types.Interfaces.Events.IFireEvent<T> : YAF.Types.Interfaces.Events.IHandleEvent<T>
-    event System.EventHandler<YAF.Types.Interfaces.Events.ConverterEventArgs<T>> HandleEvent
-
-interface YAF.Types.Interfaces.Events.IFireEventAsync<T> : YAF.Types.Interfaces.Events.IHandleEventAsync<T>
-    event System.EventHandler<YAF.Types.Interfaces.Events.ConverterEventArgs<T>> HandleEvent
 
 interface YAF.Types.Interfaces.Events.IHandleEvent<TEvent>
     System.Int32 Order { get; }
@@ -1445,29 +1265,6 @@ interface YAF.Types.Interfaces.Events.IRaiseEventAsync
     System.Threading.Tasks.Task RaiseAsync<T>(T eventObject)
     System.Threading.Tasks.Task RaiseIsolatedAsync<T>(T eventObject, System.Action<System.String, System.Exception> logExceptionAction)
 
-interface YAF.Types.Interfaces.IActivityStream
-    System.Void AddAchievementToStream(YAF.Types.Models.User user, System.Int32 achievementId)
-    System.Void AddBecomeFriendsToStream(System.Int32 userId, System.Int32 fromUserId)
-    System.Void AddMentionToStream(System.Int32 userId, System.Int32 topicId, System.Int32 messageId, System.Int32 fromUserId)
-    System.Void AddQuotingToStream(System.Int32 userId, System.Int32 topicId, System.Int32 messageId, System.Int32 fromUserId)
-    System.Void AddReplyToStream(YAF.Types.Models.User user, System.Int32 topicId, System.Int32 messageId, System.String topicTitle, System.String message)
-    System.Void AddThanksGivenToStream(System.Int32 userId, System.Int32 topicId, System.Int32 messageId, System.Int32 fromUserId)
-    System.Void AddThanksReceivedToStream(System.Int32 userId, System.Int32 topicId, System.Int32 messageId, System.Int32 fromUserId)
-    System.Void AddTopicToStream(YAF.Types.Models.User user, System.Int32 topicId, System.Int32 messageId, System.String topicTitle, System.String message)
-    System.Void AddWatchReplyToStream(YAF.Types.Models.User user, System.Int32 topicId, System.Int32 messageId, System.String topicTitle, System.String message, System.Int32 fromUserId)
-    System.Void AddWatchTopicToStream(YAF.Types.Models.User user, System.Int32 topicId, System.Int32 messageId, System.String topicTitle, System.String message, System.Int32 fromUserId)
-
-interface YAF.Types.Interfaces.IBackgroundTask : System.IDisposable
-    System.Boolean IsRunning { get; }
-    System.DateTime Started { get; }
-    System.Object Data { get; set; }
-    System.String TaskDescription { get; }
-    System.String TaskName { get; }
-    System.Void Run()
-
-interface YAF.Types.Interfaces.IBaseForumModule : System.IDisposable, YAF.Types.Interfaces.IModuleDefinition
-    System.Void Init()
-
 interface YAF.Types.Interfaces.IDataCache : YAF.Types.Interfaces.IObjectStore, YAF.Types.Interfaces.IReadValue<System.Object>, YAF.Types.Interfaces.IRemoveValue, YAF.Types.Interfaces.IWriteValue<System.Object>
     System.Threading.Tasks.Task<T> GetOrSetAsync<T>(System.String key, System.Func<System.Threading.Tasks.Task<T>> getValue, System.TimeSpan timeout)
     System.Void Set(System.String key, System.Object value, System.TimeSpan timeout)
@@ -1484,27 +1281,11 @@ static class YAF.Types.Interfaces.IHaveLocalizationExtensions
     static System.String GetText(YAF.Types.Interfaces.IHaveLocalization haveLocalization, System.String tag)
     static System.String GetTextFormatted(YAF.Types.Interfaces.IHaveLocalization haveLocalization, System.String tag, params System.Object[] args)
 
-interface YAF.Types.Interfaces.IHaveLockObject : YAF.Types.Interfaces.IReadValue<System.Object>
-
 interface YAF.Types.Interfaces.IHaveOwner
     System.Int32 OwnerUserId { get; }
 
 interface YAF.Types.Interfaces.IHaveServiceLocator
     YAF.Types.Interfaces.IServiceLocator ServiceLocator { get; }
-
-interface YAF.Types.Interfaces.IHaveSortOrder
-    System.Int32 SortOrder { get; }
-
-interface YAF.Types.Interfaces.IInjectServices
-    System.Void InjectMarked<TAttribute>(System.Object instance)
-
-static class YAF.Types.Interfaces.IInjectServicesExtensions
-    static System.Void Inject(YAF.Types.Interfaces.IInjectServices injectServices, System.Object instance)
-
-interface YAF.Types.Interfaces.IIpInfoService
-    System.Threading.Tasks.Task<YAF.Types.Objects.AbuseIpDbBlackList> GetAbuseIpDbBlackListAsync(System.String apiKey, System.Int32 confidenceMinimum = default, System.Int32 limit = default, System.Threading.CancellationToken cancellationToken = default)
-    System.Threading.Tasks.Task<YAF.Types.Objects.AbuseIpDbReport> CheckAbuseIpdDbAsync(System.String ipAddress, System.String apiKey, System.Int32 maxAgeInDays = default, System.Threading.CancellationToken cancellationToken = default)
-    System.Threading.Tasks.Task<YAF.Types.Objects.IpLocator> GetUserIpLocatorAsync(System.String ipAddress)
 
 interface YAF.Types.Interfaces.ILocalization
     System.Boolean GetTextExists(System.String page, System.String tag)
@@ -1527,14 +1308,6 @@ interface YAF.Types.Interfaces.ILocalization
     System.String TransPage { get; set; }
     YAF.Types.Objects.Language.LanguageResource LoadLanguageFile(System.String fileName)
 
-interface YAF.Types.Interfaces.ILocalizationSupport
-    System.Boolean EnableBBCode { get; set; }
-    System.String LocalizedPage { get; set; }
-    System.String LocalizedTag { get; set; }
-    System.String Param0 { get; set; }
-    System.String Param1 { get; set; }
-    System.String Param2 { get; set; }
-
 interface YAF.Types.Interfaces.ILocatablePage
     YAF.Types.Constants.ForumPages PageName { get; }
     YAF.Types.Pages.PageDescriptor Descriptor { get; }
@@ -1543,25 +1316,10 @@ interface YAF.Types.Interfaces.ILocatablePage
 static class YAF.Types.Interfaces.ILocatablePageExtensions
     static YAF.Types.Interfaces.ILocatablePage GetPage(System.Collections.Generic.IEnumerable<YAF.Types.Interfaces.ILocatablePage> locatablePages, System.String pageName)
 
-interface YAF.Types.Interfaces.IModuleDefinition
-    System.Boolean Active { get; }
-    System.String Description { get; }
-    System.String ModuleId { get; }
-
-interface YAF.Types.Interfaces.IModuleManager<TModule>
-    System.Collections.Generic.IEnumerable<TModule> GetAll(System.Boolean getInactive)
-    TModule GetBy(System.String id)
-    TModule GetBy(System.String id, System.Boolean getInactive)
-
 interface YAF.Types.Interfaces.INavigatablePage
     System.Boolean IsDebugOnly { get; }
     System.String PageCategory { get; }
     System.String ParentPageName { get; }
-
-interface YAF.Types.Interfaces.INotificationClient
-    System.Threading.Tasks.Task AchievementUnlockedAsync()
-    System.Threading.Tasks.Task NewActivityAsync(System.Int32 alerts)
-    System.Threading.Tasks.Task PostPublishedAsync(YAF.Types.Objects.PostPublishedInfo info)
 
 interface YAF.Types.Interfaces.IObjectStore : YAF.Types.Interfaces.IReadValue<System.Object>, YAF.Types.Interfaces.IRemoveValue, YAF.Types.Interfaces.IWriteValue<System.Object>
     System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<System.String, T>> GetAll<T>()
@@ -1569,63 +1327,11 @@ interface YAF.Types.Interfaces.IObjectStore : YAF.Types.Interfaces.IReadValue<Sy
     System.Threading.Tasks.Task<T> GetOrSetAsync<T>(System.String key, System.Func<System.Threading.Tasks.Task<T>> getValue)
     T GetOrSet<T>(System.String key, System.Func<T> getValue)
 
-static class YAF.Types.Interfaces.IObjectStoreExtensions
-    static System.Int32 Count(YAF.Types.Interfaces.IObjectStore objectStore)
-    static System.Int32 CountOf<T>(YAF.Types.Interfaces.IObjectStore objectStore)
-    static System.Void Clear(YAF.Types.Interfaces.IObjectStore objectStore)
-    static System.Void Remove(YAF.Types.Interfaces.IObjectStore objectStore, System.Func<System.String, System.Boolean> whereFunc)
-    static System.Void RemoveOf<T>(YAF.Types.Interfaces.IObjectStore objectStore)
-    static System.Void RemoveOf<T>(YAF.Types.Interfaces.IObjectStore objectStore, System.Func<System.Collections.Generic.KeyValuePair<System.String, T>, System.Boolean> whereFunc)
-    static T Get<T>(YAF.Types.Interfaces.IObjectStore objectStore, System.String originalKey)
-
-interface YAF.Types.Interfaces.IPager
-    System.Int32 Count { get; set; }
-    System.Int32 CurrentPageIndex { get; set; }
-    System.Int32 PageSize { get; set; }
-
-static class YAF.Types.Interfaces.IPagerExtensions
-    static System.Collections.Generic.IList<T> GetPaged<T>(System.Collections.Generic.IList<T> list, YAF.Types.Interfaces.IPager pager)
-    static System.Int32 PageCount(System.Int32 pageItemsCount, System.Int32 pageSize)
-    static System.Int32 PageCount(YAF.Types.Interfaces.IPager pager)
-    static System.Int32 SkipIndex(YAF.Types.Interfaces.IPager pager)
-
-interface YAF.Types.Interfaces.IPanelSessionState
-    System.Void TogglePanelState(System.String panelID, YAF.Types.Constants.CollapsiblePanelState defaultState)
-    YAF.Types.Constants.CollapsiblePanelState this[System.String panelID] { get; set; }
-
-interface YAF.Types.Interfaces.IPermissions
-    Microsoft.AspNetCore.Mvc.IActionResult HandleRequest(YAF.Types.Constants.ViewPermissions permission)
-    System.Boolean Check(YAF.Types.Constants.ViewPermissions permission)
-
-interface YAF.Types.Interfaces.IProcessReplaceRules
-    System.Boolean HasRules { get; }
-    System.Threading.Tasks.Task<System.String> ProcessAsync(System.String text)
-    System.Void AddRule(YAF.Types.Interfaces.IReplaceRule newRule)
-
-interface YAF.Types.Interfaces.IReadOnlyProvider<T>
-    T Instance { get; }
-
-static class YAF.Types.Interfaces.IReadTrackCurrentUserExtensions
-    static System.DateTime GetForumTopicRead(YAF.Types.Interfaces.Services.IReadTrackCurrentUser readTrackCurrentUser, System.Int32 forumId, System.Int32 topicId, System.DateTime? forumReadOverride, System.DateTime? topicReadOverride)
-    static System.Void SetForumRead(YAF.Types.Interfaces.Services.IReadTrackCurrentUser readTrackCurrentUser, System.Collections.Generic.IEnumerable<System.Int32> forumIds)
-    static System.Void SetTopicRead(YAF.Types.Interfaces.Services.IReadTrackCurrentUser readTrackCurrentUser, System.Collections.Generic.IEnumerable<System.Int32> topicIds)
-
 interface YAF.Types.Interfaces.IReadValue<T>
     T Get(System.String originalKey)
 
-interface YAF.Types.Interfaces.IReadWriteProvider<T>
-    T Instance { get; set; }
-
 interface YAF.Types.Interfaces.IRemoveValue
     System.Void Remove(System.String key)
-
-interface YAF.Types.Interfaces.IReplaceBlocks
-    System.Int32 Add(System.String newItem)
-    System.String Get(System.Int32 index)
-
-interface YAF.Types.Interfaces.IReplaceRule
-    System.String RuleDescription { get; }
-    System.Threading.Tasks.Task<System.String> ReplaceAsync(System.String text, YAF.Types.Interfaces.IReplaceBlocks replacement)
 
 interface YAF.Types.Interfaces.IReputation
     System.Boolean CheckIfAllowReputationVoting(System.Object voteDateToCheck)
@@ -1667,36 +1373,6 @@ static class YAF.Types.Interfaces.IServiceLocatorExtensions
     static TService Get<TService>(YAF.Types.Interfaces.IServiceLocator serviceLocator, System.Collections.Generic.IEnumerable<YAF.Types.Interfaces.IServiceLocationParameter> parameters)
     static TService Get<TService>(YAF.Types.Interfaces.IServiceLocator serviceLocator, System.String named)
     static TService Get<TService>(YAF.Types.Interfaces.IServiceLocator serviceLocator, System.String named, System.Collections.Generic.IEnumerable<YAF.Types.Interfaces.IServiceLocationParameter> parameters)
-
-interface YAF.Types.Interfaces.ISpamCheck
-    System.Boolean CheckPostForSpam(System.String userName, System.String ipAddress, System.String postMessage, System.String emailAddress, out System.String result)
-    System.Boolean ContainsSpamUrls(System.String message, out System.String result)
-    System.Threading.Tasks.Task<System.ValueTuple<System.String, System.Boolean>> CheckUserForSpamBotAsync(System.String userName, System.String emailAddress, System.String ipAddress)
-
-interface YAF.Types.Interfaces.IStartTasks
-    System.Void Start(YAF.Types.Interfaces.ITaskModuleManager manager)
-
-interface YAF.Types.Interfaces.IStopWatch
-    System.Double Duration { get; }
-    System.Void Reset()
-    System.Void Start()
-    System.Void Stop()
-
-interface YAF.Types.Interfaces.ITaskModuleManager
-    System.Boolean AreTasksRunning(System.String[] instanceName)
-    System.Boolean IsTaskRunning(System.String instanceName)
-    System.Boolean StartTask(System.String instanceName, System.Func<YAF.Types.Interfaces.IBackgroundTask> startTask)
-    System.Boolean TryGetTask(System.String instanceName, out YAF.Types.Interfaces.IBackgroundTask task)
-    System.Boolean TryRemoveTask(System.String instanceName)
-    System.Collections.Generic.IDictionary<System.String, YAF.Types.Interfaces.IBackgroundTask> TaskManagerSnapshot { get; }
-    System.Collections.Generic.IList<System.String> TaskManagerInstances { get; }
-    System.Int32 TaskCount { get; }
-
-interface YAF.Types.Interfaces.ITreatCacheKey
-    System.String Treat(System.String key)
-
-interface YAF.Types.Interfaces.IUserMedalService
-    System.String GetUserMedals(System.Int32 userId)
 
 interface YAF.Types.Interfaces.IWriteValue<T>
     System.Void Set(System.String key, T value)
@@ -1824,22 +1500,6 @@ interface YAF.Types.Interfaces.Services.IBBCodeAdminService
     System.Threading.Tasks.Task<YAF.Types.Objects.ServiceResult> SaveAsync(YAF.Types.Interfaces.Services.IForumActor admin, YAF.Types.Objects.Commands.Admin.SaveBBCodeCommand command)
     YAF.Types.Models.BBCode Get(YAF.Types.Interfaces.Services.IForumActor admin, System.Int32 bbCodeId)
 
-interface YAF.Types.Interfaces.Services.IBBCodeService
-    System.Collections.Generic.IEnumerable<YAF.Types.Models.BBCode> GetCustomBBCodes()
-    System.String LocalizeCustomBBCodeElement(System.String strToLocalize)
-    System.Threading.Tasks.Task<System.Collections.Generic.IEnumerable<YAF.Types.Models.BBCode>> GetCustomBBCodesAsync()
-    System.Threading.Tasks.Task<System.String> ConvertHtmlToBBCodeForEditAsync(System.String message)
-    System.Threading.Tasks.Task<System.String> FormatMessageWithCustomBBCodeAsync(System.String message, System.Int32? messageId, System.Int32? displayUserId)
-    System.Threading.Tasks.Task<System.String> MakeHtmlAsync(System.String inputString, System.Boolean doFormatting, System.Boolean targetBlankOverride)
-    System.Void CreateBBCodeRules(System.Int32 messageId, YAF.Types.Interfaces.IProcessReplaceRules ruleEngine, System.Boolean doFormatting, System.Boolean targetBlankOverride, System.Boolean useNoFollow, System.Boolean isEditMode = default)
-    System.Void RegisterCustomBBCodeInlineElements()
-    System.Void RegisterCustomBBCodeInlineElements(System.String editorId)
-
-interface YAF.Types.Interfaces.Services.IBadWordReplace
-    System.Collections.Generic.IEnumerable<YAF.Types.Objects.BadWordReplaceItem> ReplaceItems { get; }
-    System.String Replace(System.String searchText)
-    System.String ReplaceHtml(System.String html)
-
 interface YAF.Types.Interfaces.Services.IBanAdminService
     System.Boolean Save<T>(YAF.Types.Interfaces.Services.IForumActor admin, System.Int32? id, System.String mask, System.String reason)
     System.Collections.Generic.List<System.String> Test<T>(YAF.Types.Interfaces.Services.IForumActor admin, System.String value)
@@ -1869,28 +1529,6 @@ interface YAF.Types.Interfaces.Services.ICurrentForumUser : YAF.Types.Interfaces
     System.Int32 PageForumId { get; }
     YAF.Types.Objects.ForumRights PageForumRights { get; }
 
-interface YAF.Types.Interfaces.Services.IDataImporter
-    System.Collections.Generic.List<System.String> DefaultBBCodeExtensionNames()
-    System.Int32 SpamWordsImport(System.Int32 boardId, System.IO.Stream inputStream)
-    System.Threading.Tasks.Task<System.Boolean> BBCodeExtensionRestoreAsync(System.Int32 boardId, System.String name)
-    System.Threading.Tasks.Task<System.Int32> BBCodeExtensionImportAsync(System.Int32 boardId, System.IO.Stream inputStream, System.Boolean isDefaultFile = default)
-    System.Threading.Tasks.Task<System.Int32> BannedEmailAddressesImportAsync(System.Int32 boardId, System.IO.Stream inputStream)
-    System.Threading.Tasks.Task<System.Int32> BannedIpAddressesImportAsync(System.Int32 boardId, System.Int32 userId, System.Collections.Generic.List<YAF.Types.Objects.BlackListEntry> blackListData)
-    System.Threading.Tasks.Task<System.Int32> BannedIpAddressesImportAsync(System.Int32 boardId, System.Int32 userId, System.IO.Stream inputStream)
-    System.Threading.Tasks.Task<System.Int32> BannedNamesImportAsync(System.Int32 boardId, System.IO.Stream inputStream)
-    System.Threading.Tasks.Task<System.Int32> BannedUserAgentsImportAsync(System.Int32 boardId, System.IO.Stream inputStream)
-    System.Threading.Tasks.Task<System.Int32> ImportingUsersAsync(System.IO.Stream inputStream, System.Boolean isXml)
-
-interface YAF.Types.Interfaces.Services.IDatabaseBackupService
-    System.Boolean DeleteBackup(System.String name)
-    System.Collections.Generic.List<YAF.Types.Objects.DbBackupFile> GetBackups()
-    System.Int32 SaveSettings(YAF.Types.Interfaces.Services.IForumActor host, System.Boolean enabled, System.Int32? keep)
-    System.String BackupFolder { get; }
-    System.String GetBackupFilePath(System.String name)
-    System.Threading.Tasks.Task<YAF.Types.Objects.DbBackupFile> CreateBackupAsync()
-    System.Threading.Tasks.Task<YAF.Types.Objects.DbBackupSupport> GetSupportAsync(System.Boolean refresh = default)
-    YAF.Types.Objects.DbBackupSupport GetSupport()
-
 interface YAF.Types.Interfaces.Services.IDateTimeService
     System.DateTime GetUserDateTime(System.DateTime dateTime)
     System.DateTime GetUserDateTime(System.DateTime dateTime, System.TimeZoneInfo timeZone)
@@ -1902,9 +1540,6 @@ interface YAF.Types.Interfaces.Services.IDateTimeService
     System.String FormatDateTimeTopic(System.DateTime dateTime)
     System.String FormatTime(System.DateTime dateTime)
     System.TimeSpan TimeOffset { get; }
-
-interface YAF.Types.Interfaces.Services.IDigestService
-    MimeKit.MimeMessage CreateDigest(YAF.Types.Models.User user, MimeKit.MailboxAddress boardAddress, System.String toEmail, System.String toName)
 
 interface YAF.Types.Interfaces.Services.IEventLogService
     System.Collections.Generic.Dictionary<System.Int32, System.Int32> CountByType(YAF.Types.Interfaces.Services.IForumActor admin, System.DateTime sinceDate, System.DateTime toDate)
@@ -1923,16 +1558,6 @@ interface YAF.Types.Interfaces.Services.IExternalLinkService
     System.Threading.Tasks.Task<System.Int32?> GetTopicIdAsync(YAF.Types.Objects.ExternalLinkRef entity)
     System.Threading.Tasks.Task<YAF.Types.Models.ExternalLink> GetByTopicAsync(System.Int32 topicId)
     System.Threading.Tasks.Task<YAF.Types.Objects.ExternalBacklink> GetBacklinkAsync(System.Int32 topicId)
-
-interface YAF.Types.Interfaces.Services.IFormatMessage
-    System.String BBCodeForbiddenDetector(System.String stringToClear, System.String stringToMatch, System.Char delimiter)
-    System.String RemoveCustomBBCodes(System.String body)
-    System.String RemoveHiddenBBCodeContent(System.String body)
-    System.String RemoveNestedQuotes(System.String body)
-    System.String RepairHtml(System.String html)
-    System.String SurroundWordList(System.String message, System.Collections.Generic.IList<System.String> wordList, System.String prefix, System.String postfix)
-    System.Threading.Tasks.Task<System.String> FormatMessageWithAllBBCodesAsync(System.String message, System.Int32 messageId, System.Int32? messageAuthorUserId = default, System.Boolean? targetBlankOverride = default, System.DateTime? messageLastEdited = default)
-    System.Threading.Tasks.Task<System.String> FormatSyndicationMessageAsync(System.String message, System.Int32 messageId, System.Int32 messageAuthorId)
 
 interface YAF.Types.Interfaces.Services.IForumAccessService
     System.Threading.Tasks.Task<System.Boolean> CanModerateAsync(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId)
@@ -1999,11 +1624,6 @@ interface YAF.Types.Interfaces.Services.IFriends
     System.Void DenyRequest(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 fromUserId)
     System.Void RemoveRequest(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 toUserId)
 
-interface YAF.Types.Interfaces.Services.IGeoIpCountryService
-    System.Boolean DatabaseExists()
-    YAF.Types.Objects.GeoIpData GetCountry(System.Net.IPAddress ipAddress)
-    YAF.Types.Objects.GeoIpData GetCountry(System.String ipAddress)
-
 interface YAF.Types.Interfaces.Services.IGroupAdminService
     System.Boolean IsBoardGroup(YAF.Types.Interfaces.Services.IForumActor admin, System.Int32 groupId)
     System.Collections.Generic.IList<YAF.Types.Models.AccessMask> GetAccessMasks(YAF.Types.Interfaces.Services.IForumActor admin)
@@ -2022,9 +1642,6 @@ interface YAF.Types.Interfaces.Services.ILanguageResourceSource
     System.String GetVersion(System.String languageFile)
     System.String Name { get; }
     YAF.Types.Objects.Language.LanguageResource Load(System.String languageFile)
-
-interface YAF.Types.Interfaces.Services.ILatestInformationService
-    System.Threading.Tasks.Task<System.Object> GetLatestVersionAsync()
 
 interface YAF.Types.Interfaces.Services.ILinkBuilder
     Microsoft.AspNetCore.Mvc.IActionResult AccessDenied()
@@ -2052,19 +1669,6 @@ interface YAF.Types.Interfaces.Services.ILinkBuilder
 interface YAF.Types.Interfaces.Services.IMailAdminService
     System.Collections.Generic.List<System.ValueTuple<System.Int32, System.String, System.Int32>> GetRoles(YAF.Types.Interfaces.Services.IForumActor admin)
     System.Threading.Tasks.Task<YAF.Types.Objects.ServiceResult<System.Int32>> SendToRoleAsync(YAF.Types.Interfaces.Services.IForumActor admin, System.Int32 groupId, System.String subject, System.String body)
-
-interface YAF.Types.Interfaces.Services.IMailService
-    System.Threading.Tasks.Task SendAllAsync(System.Collections.Generic.IEnumerable<MimeKit.MimeMessage> messages)
-
-interface YAF.Types.Interfaces.Services.IMaintenanceService
-    System.Threading.Tasks.Task<System.Int32?> GetDatabaseSizeAsync(YAF.Types.Interfaces.Services.IForumActor host)
-    System.Threading.Tasks.Task<System.String> GetSqlVersionAsync(YAF.Types.Interfaces.Services.IForumActor host)
-    System.Threading.Tasks.Task<YAF.Types.Objects.ServiceResult<System.String>> ChangeRecoveryModeAsync(YAF.Types.Interfaces.Services.IForumActor host, System.String mode)
-    System.Threading.Tasks.Task<YAF.Types.Objects.ServiceResult<System.String>> GetFragmentationInfoAsync(YAF.Types.Interfaces.Services.IForumActor host)
-    System.Threading.Tasks.Task<YAF.Types.Objects.ServiceResult<System.String>> ReIndexAsync(YAF.Types.Interfaces.Services.IForumActor host)
-    System.Threading.Tasks.Task<YAF.Types.Objects.ServiceResult<System.ValueTuple<System.String, System.Int32>>> ShrinkAsync(YAF.Types.Interfaces.Services.IForumActor host)
-    System.ValueTuple<System.String, System.Boolean> GetServerInfo(YAF.Types.Interfaces.Services.IForumActor host)
-    YAF.Types.Objects.ServiceResult<YAF.Types.Objects.RunSqlResult> RunSql(YAF.Types.Interfaces.Services.IForumActor host, System.String sql)
 
 interface YAF.Types.Interfaces.Services.IMedalAdminService
     System.Boolean Delete(YAF.Types.Interfaces.Services.IForumActor admin, System.Int32 medalId)
@@ -2174,13 +1778,6 @@ interface YAF.Types.Interfaces.Services.IReactions
     System.Threading.Tasks.Task<System.Boolean> ReactAsync(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId, YAF.Types.Constants.ReactionType reaction)
     YAF.Types.Objects.ReactionInfo GetReactionInfo(System.Int32 messageId)
 
-interface YAF.Types.Interfaces.Services.IReadTrackCurrentUser
-    System.DateTime GetForumRead(System.Int32 forumId, System.DateTime? readTimeOverride)
-    System.DateTime GetTopicRead(System.Int32 topicId, System.DateTime? readTimeOverride)
-    System.DateTime LastRead { get; }
-    System.Void SetForumRead(System.Int32 forumId)
-    System.Void SetTopicRead(System.Int32 topicId)
-
 interface YAF.Types.Interfaces.Services.IRecycleBinService
     System.Collections.Generic.List<YAF.Types.Objects.Model.PagedMessage> GetDeletedMessagesPaged(YAF.Types.Interfaces.Services.IForumActor admin, System.Int32 pageIndex, System.Int32 pageSize)
     System.Collections.Generic.List<YAF.Types.Objects.Model.PagedTopic> GetDeletedTopicsPaged(YAF.Types.Interfaces.Services.IForumActor admin, System.String filter, System.Int32 pageIndex, System.Int32 pageSize)
@@ -2191,79 +1788,6 @@ interface YAF.Types.Interfaces.Services.IRecycleBinService
     System.Threading.Tasks.Task<System.Boolean> DeleteTopicAsync(YAF.Types.Interfaces.Services.IForumActor admin, System.Int32 topicId)
     System.Threading.Tasks.Task<System.Boolean> RestorePostAsync(YAF.Types.Interfaces.Services.IForumActor admin, System.Int32 messageId)
     System.Threading.Tasks.Task<System.Boolean> RestoreTopicAsync(YAF.Types.Interfaces.Services.IForumActor admin, System.Int32 topicId)
-
-interface YAF.Types.Interfaces.Services.IRequestInfo
-    System.Boolean IsCrawler { get; }
-    System.Globalization.CultureInfo Culture { get; }
-    System.String IpAddress { get; }
-    System.String Referrer { get; }
-    System.String UserAgent { get; }
-
-interface YAF.Types.Interfaces.Services.ISearch : YAF.Types.Interfaces.Services.ISearchIndexer, YAF.Types.Interfaces.Services.ISearchQuery
-
-interface YAF.Types.Interfaces.Services.ISearchIndexer
-    System.Boolean ClearSearchIndex()
-    System.Boolean HasOwnIndex { get; }
-    System.Threading.Tasks.Task AddSearchIndexAsync(System.Collections.Generic.IEnumerable<YAF.Types.Objects.SearchMessage> messageList)
-    System.Void AddSearchIndexItem(YAF.Types.Objects.SearchMessage message)
-    System.Void DeleteSearchIndexRecordByMessageId(System.Int32 messageId)
-    System.Void DeleteSearchIndexRecordByTopicId(System.Int32 topicId)
-    System.Void Optimize()
-    System.Void UpdateSearchIndexItem(YAF.Types.Objects.SearchMessage message, System.Boolean dispose = default)
-
-interface YAF.Types.Interfaces.Services.ISearchQuery
-    System.Collections.Generic.List<YAF.Types.Objects.SearchMessage> SearchSimilar(System.String filter, System.String input, System.String fieldName = default)
-    System.Int32 CountHits(System.String input)
-    System.Threading.Tasks.Task<System.Tuple<System.Collections.Generic.List<YAF.Types.Objects.SearchMessage>, System.Int32>> SearchDefaultAsync(System.Int32 forumId, System.String input, System.String fieldName = default)
-    System.Threading.Tasks.Task<System.Tuple<System.Collections.Generic.List<YAF.Types.Objects.SearchMessage>, System.Int32>> SearchPagedAsync(System.Int32 forumId, System.String input, System.Int32 pageIndex, System.Int32 pageSize, System.String fieldName = default, System.Boolean groupByTopic = default)
-
-interface YAF.Types.Interfaces.Services.ISendNotification
-    System.Threading.Tasks.Task SendPasswordResetAsync(YAF.Types.Models.Identity.AspNetUsers user, System.String token)
-    System.Threading.Tasks.Task SendRegistrationNotificationEmailAsync(YAF.Types.Models.Identity.AspNetUsers user, System.Int32 userId)
-    System.Threading.Tasks.Task SendRegistrationNotificationToUserAsync(YAF.Types.Models.Identity.AspNetUsers user, System.String pass, System.String templateName)
-    System.Threading.Tasks.Task SendRoleAssignmentNotificationAsync(YAF.Types.Models.User user, System.Collections.Generic.List<System.String> addedRoles)
-    System.Threading.Tasks.Task SendRoleUnAssignmentNotificationAsync(YAF.Types.Models.User user, System.Collections.Generic.List<System.String> removedRoles)
-    System.Threading.Tasks.Task SendSpamBotNotificationToAdminsAsync(YAF.Types.Models.Identity.AspNetUsers user, System.Int32 userId)
-    System.Threading.Tasks.Task SendUserSuspensionEndedNotificationAsync(YAF.Types.Models.User user)
-    System.Threading.Tasks.Task SendUserSuspensionNotificationAsync(System.DateTime suspendedUntil, System.String suspendReason, YAF.Types.Models.User user)
-    System.Threading.Tasks.Task SendUserWelcomeNotificationAsync(YAF.Types.Models.User user)
-    System.Threading.Tasks.Task SendVerificationEmailAsync(YAF.Types.Models.Identity.AspNetUsers user, System.String email, System.Int32 userId, System.String newUsername = default)
-    System.Threading.Tasks.Task ToModeratorsThatMessageNeedsApprovalAsync(System.Int32 forumId, System.Int32 newMessageId, System.Boolean isSpamMessage)
-    System.Threading.Tasks.Task ToModeratorsThatMessageWasReportedAsync(System.Int32 pageForumId, System.Int32 reportedMessageId, System.Int32 reporter, System.String reportText)
-    System.Threading.Tasks.Task ToUserWithNewMedalAsync(System.Int32 toUserId, System.String medalName)
-    System.Threading.Tasks.Task ToWatchingUsersAsync(System.Int32 messageId)
-    System.Threading.Tasks.Task ToWatchingUsersAsync(YAF.Types.Models.Message message, System.Boolean newTopic = default)
-
-interface YAF.Types.Interfaces.Services.ISendPushNotification
-    System.Threading.Tasks.Task SendTopicPushNotificationAsync(YAF.Types.Models.User user, YAF.Types.Models.Message message, System.Boolean newTopic, System.String subject, System.String topicLink, System.String languageFile)
-    System.Threading.Tasks.Task<System.Int32> SendAsync(YAF.Types.Models.User user, YAF.Types.Objects.PushNotification notification)
-    YAF.Types.Objects.PushNotification GetTopicNotification(YAF.Types.Models.Message message, System.Boolean newTopic, System.String subject, System.String topicLink, System.String languageFile)
-
-interface YAF.Types.Interfaces.Services.ISessionService
-    System.Collections.Generic.List<YAF.Types.Objects.Model.ForumRead> Forums { get; set; }
-    System.Collections.Generic.List<YAF.Types.Objects.MultiQuote> MultiQuoteIds { get; set; }
-    System.Collections.Hashtable ForumRead { get; set; }
-    System.Collections.Hashtable TopicRead { get; set; }
-    System.DateTime GetForumRead(System.Int32 forumId)
-    System.DateTime GetTopicRead(System.Int32 topicId)
-    System.DateTime LastPendingBuddies { get; set; }
-    System.DateTime LastUnreadPrivate { get; set; }
-    System.DateTime? LastVisit { get; set; }
-    System.Int32 BoardForumsIndex { get; set; }
-    System.String InfoMessage { get; set; }
-    System.Void ClearPageData()
-    System.Void SetForumRead(System.Int32 forumId, System.DateTime date)
-    System.Void SetPageData<T>(T newData)
-    System.Void SetTopicRead(System.Int32 topicId, System.DateTime date)
-    T GetPageData<T>()
-    YAF.Types.Interfaces.IPanelSessionState PanelState { get; }
-
-interface YAF.Types.Interfaces.Services.ISpamWordCheck
-    System.Boolean CheckForSpamWord(System.String searchText, out System.String spamWord)
-    System.Collections.Generic.IEnumerable<YAF.Types.Objects.SpamWordCheckItem> SpamWordItems { get; }
-
-interface YAF.Types.Interfaces.Services.IStyleTransform
-    System.String Decode(System.String style)
 
 interface YAF.Types.Interfaces.Services.ISubscriptionService
     System.Threading.Tasks.Task DeleteDeviceSubscriptionAsync(YAF.Types.Interfaces.Services.IForumActor actor, System.String device)
@@ -2316,11 +1840,6 @@ interface YAF.Types.Interfaces.Services.ITopicService
     System.Threading.Tasks.Task<YAF.Types.Objects.ServiceResult> MoveTopicAsync(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Int32 forumId, System.Boolean leavePointer, System.Int32 linkDays)
     System.Threading.Tasks.Task<YAF.Types.Objects.ServiceResult> SetWatchAsync(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Boolean watch)
 
-interface YAF.Types.Interfaces.Services.ITwoFactorAuthService
-    Google.Authenticator.SetupCode GenerateSetupCode(System.String twoFactorKey)
-    System.Boolean ValidatePin(System.String twoFactorKey, System.String inputCode)
-    System.String CreateAccountSecretKey(YAF.Types.Models.User user)
-
 interface YAF.Types.Interfaces.Services.IUserAdminService
     System.Collections.Generic.List<YAF.Types.Models.Attachment> GetAttachments(YAF.Types.Interfaces.Services.IForumActor admin, System.Int32 userId, System.Int32 pageIndex, System.Int32 pageSize)
     System.Collections.Generic.List<YAF.Types.Models.Group> GetListRoles(YAF.Types.Interfaces.Services.IForumActor admin)
@@ -2360,24 +1879,9 @@ interface YAF.Types.Interfaces.Services.IUserDisplayName
     System.String GetNameById(System.Int32 userId)
     YAF.Types.Models.User FindUserByName(System.String name)
 
-interface YAF.Types.Interfaces.Services.IUserIgnored
-    System.Threading.Tasks.Task AddIgnoredAsync(System.Int32 ignoredUserId)
-    System.Threading.Tasks.Task RemoveIgnoredAsync(System.Int32 ignoredUserId)
-    System.Threading.Tasks.Task<System.Boolean> IsIgnoredAsync(System.Int32 ignoredUserId)
-    System.Threading.Tasks.Task<System.Collections.Generic.List<System.Int32>> UserIgnoredListAsync(System.Int32 userId)
-    System.Void ClearIgnoreCache()
-
 interface YAF.Types.Interfaces.Services.IUserMailService
     System.Threading.Tasks.Task<YAF.Types.Models.User> GetRecipientAsync(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 userId)
     System.Threading.Tasks.Task<YAF.Types.Objects.ServiceResult> SendToUserAsync(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 userId, System.String subject, System.String body)
-
-interface YAF.Types.Interfaces.Services.IUserNotificationService
-    System.Collections.Generic.List<System.Tuple<YAF.Types.Models.Activity, YAF.Types.Models.User, YAF.Types.Models.Topic>> GetNotifications(YAF.Types.Interfaces.Services.IForumActor actor)
-    System.Threading.Tasks.Task<System.Int32> MarkNotificationReadAsync(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 notificationId)
-    System.Threading.Tasks.Task<System.ValueTuple<System.Collections.Generic.List<System.Tuple<YAF.Types.Models.Activity, YAF.Types.Models.Topic>>, System.Int32>> GetNotificationPageAsync(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 pageNumber, System.Int32 pageSize)
-    System.Void MarkAchievementRead(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 achievementId)
-    System.Void MarkAllRead(YAF.Types.Interfaces.Services.IForumActor actor)
-    System.Void MarkRead(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId)
 
 interface YAF.Types.Interfaces.Services.IUserProfileService
     System.Collections.Generic.List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> GetAvatarGallery()
@@ -2675,12 +2179,6 @@ class YAF.Types.Models.ExternalLink : YAF.Types.Interfaces.Data.IEntity, YAF.Typ
     YAF.Types.Objects.ExternalLinkRef Entity { get; }
     ctor()
 
-class YAF.Types.Models.FileExtension : YAF.Types.Interfaces.Data.IEntity, YAF.Types.Interfaces.Data.IHaveID
-    System.Int32 BoardId { get; set; }
-    System.Int32 ID { get; set; }
-    System.String Extension { get; set; }
-    ctor()
-
 class YAF.Types.Models.Forum : YAF.Types.Interfaces.Data.IEntity, YAF.Types.Interfaces.Data.IHaveID
     System.Boolean IsModeratedNewTopicOnly { get; set; }
     System.DateTime? LastPosted { get; set; }
@@ -2865,53 +2363,6 @@ class YAF.Types.Models.MessageReported : YAF.Types.Interfaces.Data.IEntity, YAF.
     System.String Message { get; set; }
     ctor()
 
-class YAF.Types.Models.MessageReportedAudit : YAF.Types.Interfaces.Data.IEntity
-    System.DateTime? Reported { get; set; }
-    System.Int32 LogID { get; set; }
-    System.Int32 MessageID { get; set; }
-    System.Int32 ReportedNumber { get; set; }
-    System.Int32? UserID { get; set; }
-    System.String ReportText { get; set; }
-    ctor()
-
-class YAF.Types.Models.NntpForum : YAF.Types.Interfaces.Data.IEntity, YAF.Types.Interfaces.Data.IHaveID
-    System.Boolean Active { get; set; }
-    System.DateTime LastUpdate { get; set; }
-    System.DateTime? DateCutOff { get; set; }
-    System.Int32 ForumID { get; set; }
-    System.Int32 ID { get; set; }
-    System.Int32 LastMessageNo { get; set; }
-    System.Int32 NntpServerID { get; set; }
-    System.String GroupName { get; set; }
-    ctor()
-
-class YAF.Types.Models.NntpServer : YAF.Types.Interfaces.Data.IEntity, YAF.Types.Interfaces.Data.IHaveID, YAF.Types.Interfaces.IHaveBoardID
-    System.Int32 BoardID { get; set; }
-    System.Int32 ID { get; set; }
-    System.Int32? Port { get; set; }
-    System.String Address { get; set; }
-    System.String Name { get; set; }
-    System.String UserName { get; set; }
-    System.String UserPass { get; set; }
-    ctor()
-
-class YAF.Types.Models.NntpTopic : YAF.Types.Interfaces.Data.IEntity, YAF.Types.Interfaces.Data.IHaveID
-    System.Int32 ID { get; set; }
-    System.Int32 NntpForumID { get; set; }
-    System.Int32 TopicID { get; set; }
-    System.String Thread { get; set; }
-    ctor()
-
-class YAF.Types.Models.PMessage : YAF.Types.Interfaces.Data.IEntity, YAF.Types.Interfaces.Data.IHaveID
-    System.DateTime Created { get; set; }
-    System.Int32 Flags { get; set; }
-    System.Int32 FromUserID { get; set; }
-    System.Int32 ID { get; set; }
-    System.Int32? ReplyTo { get; set; }
-    System.String Body { get; set; }
-    System.String Subject { get; set; }
-    ctor()
-
 class YAF.Types.Models.Poll : YAF.Types.Interfaces.Data.IEntity, YAF.Types.Interfaces.Data.IHaveID
     System.DateTime? Closes { get; set; }
     System.Int32 Flags { get; set; }
@@ -2920,13 +2371,6 @@ class YAF.Types.Models.Poll : YAF.Types.Interfaces.Data.IEntity, YAF.Types.Inter
     System.String ObjectPath { get; set; }
     System.String Question { get; set; }
     YAF.Types.Flags.PollFlags PollFlags { get; set; }
-    ctor()
-
-class YAF.Types.Models.PollGroupCluster : YAF.Types.Interfaces.Data.IEntity, YAF.Types.Interfaces.Data.IHaveID
-    System.Boolean? IsBound { get; set; }
-    System.Int32 Flags { get; set; }
-    System.Int32 ID { get; set; }
-    System.Int32 UserID { get; set; }
     ctor()
 
 class YAF.Types.Models.PollVote : YAF.Types.Interfaces.Data.IEntity, YAF.Types.Interfaces.Data.IHaveID
@@ -3160,14 +2604,6 @@ class YAF.Types.Models.UserNotificationPreference : YAF.Types.Interfaces.Data.IE
     System.String TypeKey { get; set; }
     ctor()
 
-class YAF.Types.Models.UserPMessage : YAF.Types.Interfaces.Data.IEntity, YAF.Types.Interfaces.Data.IHaveID
-    System.Boolean IsReply { get; set; }
-    System.Int32 Flags { get; set; }
-    System.Int32 ID { get; set; }
-    System.Int32 PMessageID { get; set; }
-    System.Int32 UserID { get; set; }
-    ctor()
-
 class YAF.Types.Models.VAccess : YAF.Types.Interfaces.Data.IEntity
     System.Int32 ForumID { get; set; }
     System.Int32 UserID { get; set; }
@@ -3176,73 +2612,6 @@ class YAF.Types.Models.VAccess : YAF.Types.Interfaces.Data.IEntity
     System.Int32? IsAdmin { get; set; }
     System.Int32? IsForumModerator { get; set; }
     System.Int32? IsModerator { get; set; }
-    System.Int32? ModeratorAccess { get; set; }
-    System.Int32? PollAccess { get; set; }
-    System.Int32? PostAccess { get; set; }
-    System.Int32? PriorityAccess { get; set; }
-    System.Int32? ReadAccess { get; set; }
-    System.Int32? ReplyAccess { get; set; }
-    System.Int32? VoteAccess { get; set; }
-    ctor()
-
-class YAF.Types.Models.VAccessFull : YAF.Types.Interfaces.Data.IEntity
-    System.Int32 UserID { get; set; }
-    System.Int32? AdminGroup { get; set; }
-    System.Int32? DeleteAccess { get; set; }
-    System.Int32? EditAccess { get; set; }
-    System.Int32? ForumID { get; set; }
-    System.Int32? ModeratorAccess { get; set; }
-    System.Int32? PollAccess { get; set; }
-    System.Int32? PostAccess { get; set; }
-    System.Int32? PriorityAccess { get; set; }
-    System.Int32? ReadAccess { get; set; }
-    System.Int32? ReplyAccess { get; set; }
-    System.Int32? VoteAccess { get; set; }
-    ctor()
-
-class YAF.Types.Models.VaccessGroup : YAF.Types.Interfaces.Data.IEntity, YAF.Types.Interfaces.IHaveBoardID
-    System.Int32 AccessMaskID { get; set; }
-    System.Int32 BoardID { get; set; }
-    System.Int32 ForumID { get; set; }
-    System.Int32 GroupID { get; set; }
-    System.Int32 UserID { get; set; }
-    System.Int32? AdminGroup { get; set; }
-    System.Int32? DeleteAccess { get; set; }
-    System.Int32? EditAccess { get; set; }
-    System.Int32? ModeratorAccess { get; set; }
-    System.Int32? PollAccess { get; set; }
-    System.Int32? PostAccess { get; set; }
-    System.Int32? PriorityAccess { get; set; }
-    System.Int32? ReadAccess { get; set; }
-    System.Int32? ReplyAccess { get; set; }
-    System.Int32? VoteAccess { get; set; }
-    ctor()
-
-class YAF.Types.Models.VaccessNull : YAF.Types.Interfaces.Data.IEntity
-    System.Int32 AccessMaskID { get; set; }
-    System.Int32 ForumID { get; set; }
-    System.Int32 UserID { get; set; }
-    System.Int32? AdminGroup { get; set; }
-    System.Int32? DeleteAccess { get; set; }
-    System.Int32? EditAccess { get; set; }
-    System.Int32? GroupID { get; set; }
-    System.Int32? ModeratorAccess { get; set; }
-    System.Int32? PollAccess { get; set; }
-    System.Int32? PostAccess { get; set; }
-    System.Int32? PriorityAccess { get; set; }
-    System.Int32? ReadAccess { get; set; }
-    System.Int32? ReplyAccess { get; set; }
-    System.Int32? VoteAccess { get; set; }
-    ctor()
-
-class YAF.Types.Models.VaccessUser : YAF.Types.Interfaces.Data.IEntity
-    System.Int32 UserID { get; set; }
-    System.Int32? AccessMaskID { get; set; }
-    System.Int32? AdminGroup { get; set; }
-    System.Int32? DeleteAccess { get; set; }
-    System.Int32? EditAccess { get; set; }
-    System.Int32? ForumID { get; set; }
-    System.Int32? GroupID { get; set; }
     System.Int32? ModeratorAccess { get; set; }
     System.Int32? PollAccess { get; set; }
     System.Int32? PostAccess { get; set; }
@@ -3344,17 +2713,6 @@ sealed class YAF.Types.Notifications.EntityRef : System.IEquatable<YAF.Types.Not
 interface YAF.Types.Notifications.INotificationChannel
     System.Threading.Tasks.Task<System.Int32> DeliverAsync(System.Collections.Generic.IReadOnlyList<YAF.Types.Notifications.NotificationDelivery> deliveries, System.Threading.CancellationToken ct)
     YAF.Types.Notifications.NotificationChannels Channel { get; }
-
-interface YAF.Types.Notifications.INotificationPreferenceService
-    System.Threading.Tasks.Task SetChannelsAsync(YAF.Types.Models.User user, YAF.Types.Notifications.NotificationType type, YAF.Types.Notifications.NotificationChannels channels)
-    System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<System.Int32, YAF.Types.Notifications.NotificationChannels>> GetStoredChannelsAsync(System.Collections.Generic.IReadOnlyCollection<System.Int32> userIds, System.String typeKey)
-    System.Threading.Tasks.Task<System.Collections.Generic.List<YAF.Types.Notifications.NotificationPreference>> GetPreferencesAsync(YAF.Types.Models.User user)
-    System.Threading.Tasks.Task<YAF.Types.Notifications.NotificationChannels> GetEffectiveChannelsAsync(YAF.Types.Models.User user, YAF.Types.Notifications.NotificationType type)
-    YAF.Types.Notifications.NotificationChannels BoardDisabledChannels { get; }
-    YAF.Types.Notifications.NotificationChannels Resolve(YAF.Types.Models.User user, YAF.Types.Notifications.NotificationType type, YAF.Types.Notifications.NotificationChannels? stored)
-
-interface YAF.Types.Notifications.INotificationRenderService
-    System.Threading.Tasks.Task<YAF.Types.Notifications.RenderedNotification> RenderAsync(YAF.Types.Models.Activity notification, YAF.Types.Notifications.NotificationView view, System.Threading.CancellationToken ct = default)
 
 interface YAF.Types.Notifications.INotificationRenderer
     System.Threading.Tasks.Task<YAF.Types.Notifications.RenderedNotification> RenderAsync(YAF.Types.Models.Activity notification, YAF.Types.Notifications.NotificationType type, YAF.Types.Notifications.NotificationView view, System.Threading.CancellationToken ct)
@@ -3658,15 +3016,6 @@ sealed class YAF.Types.Notifications.RenderedNotification : System.IEquatable<YA
     static System.Boolean op_Equality(YAF.Types.Notifications.RenderedNotification left, YAF.Types.Notifications.RenderedNotification right)
     static System.Boolean op_Inequality(YAF.Types.Notifications.RenderedNotification left, YAF.Types.Notifications.RenderedNotification right)
 
-class YAF.Types.Objects.AbuseIpDbBlackList
-    System.Collections.Generic.List<YAF.Types.Objects.BlackListEntry> Data { get; set; }
-    YAF.Types.Objects.Meta Meta { get; set; }
-    ctor()
-
-class YAF.Types.Objects.AbuseIpDbReport
-    YAF.Types.Objects.CheckEntry Data { get; set; }
-    ctor()
-
 class YAF.Types.Objects.AchievementInfo
     System.Boolean Featured { get; set; }
     System.Boolean Unlocked { get; set; }
@@ -3686,71 +3035,6 @@ class YAF.Types.Objects.AchievementInfo
     YAF.Types.Constants.AchievementType Type { get; set; }
     ctor()
 
-class YAF.Types.Objects.AttachmentItem
-    System.String DataURL { get; set; }
-    System.String FileName { get; set; }
-    System.String IconImage { get; set; }
-    System.String OnClick { get; set; }
-    ctor()
-
-class YAF.Types.Objects.AttachmentPreview
-    System.Boolean IsImage { get; set; }
-    System.Int32 Id { get; set; }
-    System.String FileName { get; set; }
-    System.String Url { get; set; }
-    ctor()
-
-class YAF.Types.Objects.BadWordReplaceItem
-    System.Boolean Active { get; set; }
-    System.String BadWord { get; }
-    System.String GoodWord { get; }
-    System.Text.RegularExpressions.Regex BadWordRegEx { get; }
-    System.Text.RegularExpressions.RegexOptions Options { get; protected set; }
-    ctor(System.String goodWord, System.String badWord, System.Text.RegularExpressions.RegexOptions options)
-
-class YAF.Types.Objects.BanTestBox
-    System.Collections.Generic.List<System.String> Matches { get; set; }
-    System.String Placeholder { get; set; }
-    System.String Value { get; set; }
-    ctor()
-
-class YAF.Types.Objects.BlackListEntry
-    System.DateTime LastReportedAt { get; set; }
-    System.Int32 AbuseConfidenceScore { get; set; }
-    System.String IpAddress { get; set; }
-    ctor()
-
-class YAF.Types.Objects.BoardConfiguration
-    System.Boolean AllowLoginAndLogoff { get; set; }
-    System.Boolean HostManagesAccounts { get; set; }
-    System.Boolean LegacyMembershipHashHex { get; set; }
-    System.Boolean MultiBoardFolders { get; set; }
-    System.Boolean UseHttpsRedirection { get; set; }
-    System.Boolean UseRateLimiter { get; set; }
-    System.Int32 BoardID { get; set; }
-    System.Int32 CategoryID { get; set; }
-    System.Int32 RateLimiterPermitLimit { get; set; }
-    System.Int32 SqlCommandTimeout { get; set; }
-    System.String Area { get; set; }
-    System.String BackupFolder { get; set; }
-    System.String ConnectionProviderName { get; set; }
-    System.String ContentSecurityPolicy { get; set; }
-    System.String DatabaseObjectQualifier { get; set; }
-    System.String DatabaseOwner { get; set; }
-    System.String GDPRControllerAddress { get; set; }
-    System.String PgDumpPath { get; set; }
-    System.String ReferrerPolicy { get; set; }
-    System.String SqlServerBackupFolder { get; set; }
-    System.String StaticFilesRoot { get; set; }
-    System.String UrlRewritingMode { get; set; }
-    System.String XContentTypeOptions { get; set; }
-    System.String XFrameOptions { get; set; }
-    System.String[] TrustedProxies { get; set; }
-    YAF.Types.Constants.HashAlgorithmType LegacyMembershipHashAlgorithmType { get; set; }
-    YAF.Types.Constants.HashCaseType LegacyMembershipHashCase { get; set; }
-    YAF.Types.Constants.SearchProvider SearchProvider { get; set; }
-    ctor()
-
 class YAF.Types.Objects.BoardStat
     System.DateTime BoardStart { get; set; }
     System.Int32 Categories { get; set; }
@@ -3758,21 +3042,6 @@ class YAF.Types.Objects.BoardStat
     System.Int32 Posts { get; set; }
     System.Int32 Topics { get; set; }
     System.Int32 Users { get; set; }
-    ctor()
-
-class YAF.Types.Objects.ChatUser
-    System.Int32 UserId { get; set; }
-    System.String Avatar { get; set; }
-    System.String ConnectionId { get; set; }
-    System.String DisplayName { get; set; }
-    System.String UserName { get; set; }
-    ctor()
-
-class YAF.Types.Objects.CheckEntry
-    System.Boolean IsPublic { get; set; }
-    System.Int32 AbuseConfidenceScore { get; set; }
-    System.Int32 TotalReports { get; set; }
-    System.String IpAddress { get; set; }
     ctor()
 
 static class YAF.Types.Objects.Commands.Accounts.AccountErrors
@@ -4276,21 +3545,6 @@ enum YAF.Types.Objects.Commands.Admin.SuspendUnit
     Hours = 2
     Minutes = 3
 
-class YAF.Types.Objects.Commands.Admin.TestDataReport : System.IEquatable<YAF.Types.Objects.Commands.Admin.TestDataReport>
-    System.Collections.Generic.List<System.ValueTuple<System.String, YAF.Types.Constants.MessageTypes>> Notices { get; init; }
-    System.String Text { get; init; }
-    System.Void Deconstruct(out System.String Text, out System.Collections.Generic.List<System.ValueTuple<System.String, YAF.Types.Constants.MessageTypes>> Notices)
-    ctor(System.String Text, System.Collections.Generic.List<System.ValueTuple<System.String, YAF.Types.Constants.MessageTypes>> Notices)
-    override System.Boolean Equals(System.Object obj)
-    override System.Int32 GetHashCode()
-    override System.String ToString()
-    protected ctor(YAF.Types.Objects.Commands.Admin.TestDataReport original)
-    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
-    protected virtual System.Type EqualityContract { protected get; }
-    static System.Boolean op_Equality(YAF.Types.Objects.Commands.Admin.TestDataReport left, YAF.Types.Objects.Commands.Admin.TestDataReport right)
-    static System.Boolean op_Inequality(YAF.Types.Objects.Commands.Admin.TestDataReport left, YAF.Types.Objects.Commands.Admin.TestDataReport right)
-    virtual System.Boolean Equals(YAF.Types.Objects.Commands.Admin.TestDataReport other)
-
 class YAF.Types.Objects.Commands.Admin.UpdateUserInfoCommand : System.IEquatable<YAF.Types.Objects.Commands.Admin.UpdateUserInfoCommand>
     System.Boolean IsExcludedFromActiveUsers { get; init; }
     System.Boolean IsHostAdmin { get; init; }
@@ -4529,62 +3783,6 @@ class YAF.Types.Objects.Commands.Profiles.UpdateSettingsCommand : System.IEquata
     static System.Boolean op_Inequality(YAF.Types.Objects.Commands.Profiles.UpdateSettingsCommand left, YAF.Types.Objects.Commands.Profiles.UpdateSettingsCommand right)
     virtual System.Boolean Equals(YAF.Types.Objects.Commands.Profiles.UpdateSettingsCommand other)
 
-class YAF.Types.Objects.Culture
-    System.Int32 TagsCount { get; set; }
-    System.Int32 TranslatedCount { get; set; }
-    System.Int32 TranslatedPercentage { get; set; }
-    System.String CultureDisplayName { get; set; }
-    System.String CultureEnglishName { get; set; }
-    System.String CultureFile { get; set; }
-    System.String CultureNativeName { get; set; }
-    System.String CultureTag { get; set; }
-    ctor()
-
-class YAF.Types.Objects.DbBackupFile
-    System.DateTime Created { get; init; }
-    System.Int64 Size { get; init; }
-    System.String Name { get; init; }
-    ctor()
-
-class YAF.Types.Objects.DbBackupSupport
-    System.Boolean IsSupported { get; init; }
-    System.String Reason { get; init; }
-    ctor()
-    static YAF.Types.Objects.DbBackupSupport NotSupported(System.String reason)
-    static YAF.Types.Objects.DbBackupSupport Supported(System.String note = default)
-
-class YAF.Types.Objects.Email
-    System.Boolean Appears { get; set; }
-    System.Int32 AppearsString { get; set; }
-    System.Int32 Frequency { get; set; }
-    ctor()
-
-class YAF.Types.Objects.ErrorResponse
-    System.Int32 ErrorCode { get; set; }
-    System.String Description { get; set; }
-    ctor()
-
-class YAF.Types.Objects.EventLogDescription : System.IEquatable<YAF.Types.Objects.EventLogDescription>
-    System.String ExceptionMessage { get; init; }
-    System.String ExceptionSource { get; init; }
-    System.String ExceptionStackTrace { get; init; }
-    System.String Message { get; init; }
-    System.String ToJson()
-    System.String Url { get; init; }
-    System.String UserAgent { get; init; }
-    System.String UserIP { get; init; }
-    ctor()
-    override System.Boolean Equals(System.Object obj)
-    override System.Int32 GetHashCode()
-    override System.String ToString()
-    protected ctor(YAF.Types.Objects.EventLogDescription original)
-    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
-    protected virtual System.Type EqualityContract { protected get; }
-    static System.Boolean TryParse(System.String description, out YAF.Types.Objects.EventLogDescription result)
-    static System.Boolean op_Equality(YAF.Types.Objects.EventLogDescription left, YAF.Types.Objects.EventLogDescription right)
-    static System.Boolean op_Inequality(YAF.Types.Objects.EventLogDescription left, YAF.Types.Objects.EventLogDescription right)
-    virtual System.Boolean Equals(YAF.Types.Objects.EventLogDescription other)
-
 class YAF.Types.Objects.ExternalBacklink : System.IEquatable<YAF.Types.Objects.ExternalBacklink>
     System.String Text { get; init; }
     System.String Url { get; init; }
@@ -4616,16 +3814,6 @@ class YAF.Types.Objects.ExternalLinkRef : System.IEquatable<YAF.Types.Objects.Ex
     static System.Boolean op_Inequality(YAF.Types.Objects.ExternalLinkRef left, YAF.Types.Objects.ExternalLinkRef right)
     virtual System.Boolean Equals(YAF.Types.Objects.ExternalLinkRef other)
 
-class YAF.Types.Objects.FilesUploadStatus
-    System.Int32 fileID { get; set; }
-    System.Int32 size { get; set; }
-    System.String error { get; set; }
-    System.String name { get; set; }
-    System.String progress { get; set; }
-    const System.String HandlerPath = /
-    ctor()
-    ctor(System.String fileName, System.Int32 fileLength, System.Int32 fileID)
-
 class YAF.Types.Objects.ForumRights : System.IEquatable<YAF.Types.Objects.ForumRights>
     System.Boolean Delete { get; init; }
     System.Boolean Download { get; init; }
@@ -4654,45 +3842,6 @@ class YAF.Types.Objects.ForumRights : System.IEquatable<YAF.Types.Objects.ForumR
     static YAF.Types.Objects.ForumRights None(System.Int32 forumId)
     virtual System.Boolean Equals(YAF.Types.Objects.ForumRights other)
 
-class YAF.Types.Objects.ForumUserInfo
-    System.Boolean Online { get; set; }
-    System.String Avatar { get; set; }
-    System.String HomePage { get; set; }
-    System.String Interests { get; set; }
-    System.String Joined { get; set; }
-    System.String Location { get; set; }
-    System.String Medals { get; set; }
-    System.String Name { get; set; }
-    System.String Points { get; set; }
-    System.String Posts { get; set; }
-    System.String Rank { get; set; }
-    System.String RealName { get; set; }
-    ctor()
-
-class YAF.Types.Objects.GeoIpData
-    System.String CountryCode { get; set; }
-    System.String CountryName { get; set; }
-    ctor()
-
-class YAF.Types.Objects.GitHubRelease
-    System.Collections.Generic.List<YAF.Types.Objects.GitHubReleaseAsset> Assets { get; set; }
-    System.DateTime PublishedAt { get; set; }
-    System.String HtmlUrl { get; set; }
-    System.String TagName { get; set; }
-    ctor()
-
-class YAF.Types.Objects.GitHubReleaseAsset
-    System.String BrowserDownloadUrl { get; set; }
-    System.String Name { get; set; }
-    ctor()
-
-class YAF.Types.Objects.GridDataSet
-    System.Collections.Generic.List<YAF.Types.Objects.AttachmentItem> AttachmentList { get; set; }
-    System.Int32 PageNumber { get; set; }
-    System.Int32 PageSize { get; set; }
-    System.Int32 TotalRecords { get; set; }
-    ctor()
-
 class YAF.Types.Objects.GroupAccessMask
     System.Int32 AccessMaskID { get; set; }
     System.Int32 GroupID { get; set; }
@@ -4706,62 +3855,6 @@ class YAF.Types.Objects.GroupMember
     System.Int32? UserID { get; set; }
     System.String Name { get; set; }
     ctor()
-
-class YAF.Types.Objects.HelpContent
-    System.String Content { get; set; }
-    System.String HelpPage { get; set; }
-    System.String Title { get; set; }
-    ctor()
-
-class YAF.Types.Objects.HelpNavigation
-    System.Collections.Generic.List<System.String> HelpPages { get; set; }
-    System.String HelpCategory { get; set; }
-    ctor()
-
-class YAF.Types.Objects.InlineItem
-    System.Boolean IsInjected { get; set; }
-    System.String Code { get; set; }
-    System.String Name { get; set; }
-    YAF.Types.Constants.InlineType Type { get; set; }
-    ctor()
-
-class YAF.Types.Objects.InstallConfiguration
-    System.Boolean IsSet { get; }
-    System.String AdminEmail { get; set; }
-    System.String AdminPassword { get; set; }
-    System.String AdminUserName { get; set; }
-    System.String Culture { get; set; }
-    System.String ForumBaseUrlMask { get; set; }
-    System.String ForumDescription { get; set; }
-    System.String ForumEmail { get; set; }
-    System.String ForumName { get; set; }
-    const System.String SectionName = BoardConfiguration:Install
-    ctor()
-
-class YAF.Types.Objects.Ip
-    System.Boolean Appears { get; set; }
-    System.Int32 AppearsString { get; set; }
-    System.Int32 Frequency { get; set; }
-    ctor()
-
-class YAF.Types.Objects.IpLocator
-    System.String CityName { get; set; }
-    System.String CountryCode { get; set; }
-    System.String CountryName { get; set; }
-    System.String IpAddress { get; set; }
-    System.String Latitude { get; set; }
-    System.String Longitude { get; set; }
-    System.String RegionName { get; set; }
-    System.String StatusCode { get; set; }
-    System.String StatusMessage { get; set; }
-    System.String TimeZone { get; set; }
-    System.String ZipCode { get; set; }
-    ctor()
-
-static class YAF.Types.Objects.JsonDefaults
-    static System.Text.Json.JsonSerializerOptions CamelCase { get; }
-    static System.Text.Json.JsonSerializerOptions Default { get; }
-    static System.Text.Json.JsonSerializerOptions Indented { get; }
 
 class YAF.Types.Objects.Language.LanguageResource
     YAF.Types.Objects.Language.Resources Resources { get; set; }
@@ -4781,40 +3874,6 @@ class YAF.Types.Objects.Language.Resources
     System.Collections.Generic.List<YAF.Types.Objects.Language.Page> Page { get; set; }
     System.String Code { get; set; }
     System.String Language { get; set; }
-    ctor()
-
-class YAF.Types.Objects.MailConfiguration
-    System.Int32 Port { get; set; }
-    System.String Host { get; set; }
-    System.String Password { get; set; }
-    System.String Security { get; set; }
-    System.String UserName { get; set; }
-    ctor()
-
-class YAF.Types.Objects.MailRequest
-    System.String Body { get; set; }
-    System.String Subject { get; set; }
-    System.String ToEmail { get; set; }
-    ctor()
-
-class YAF.Types.Objects.MessageModalNotification
-    System.String Message { get; set; }
-    System.String MessageType { get; set; }
-    ctor(System.String message, YAF.Types.Constants.MessageTypes messageType)
-
-class YAF.Types.Objects.MessageNotification
-    System.String Message { get; set; }
-    YAF.Types.Constants.MessageTypes MessageType { get; set; }
-    ctor()
-    ctor(System.String message, YAF.Types.Constants.MessageTypes messageType)
-
-class YAF.Types.Objects.Meta
-    System.DateTime GeneratedAt { get; set; }
-    ctor()
-
-class YAF.Types.Objects.MimeType
-    System.String Extension { get; set; }
-    System.String Type { get; set; }
     ctor()
 
 class YAF.Types.Objects.Model.ActiveUser
@@ -4880,90 +3939,12 @@ class YAF.Types.Objects.Model.BuddyUser
     System.String UserStyle { get; set; }
     ctor()
 
-class YAF.Types.Objects.Model.CultureSwitcherModel
-    System.Collections.Generic.List<System.Globalization.CultureInfo> SupportedCultures { get; set; }
-    System.Globalization.CultureInfo CurrentUICulture { get; set; }
-    ctor()
-
-class YAF.Types.Objects.Model.ForumRead
-    System.Boolean ReadAccess { get; set; }
-    System.DateTime? LastForumAccess { get; set; }
-    System.DateTime? LastPosted { get; set; }
-    System.DateTime? LastTopicAccess { get; set; }
-    System.DateTime? LastUserSuspended { get; set; }
-    System.Int32 CategoryID { get; set; }
-    System.Int32 Flags { get; set; }
-    System.Int32 ForumID { get; set; }
-    System.Int32 LastTopicID { get; set; }
-    System.Int32 NumPostsDeleted { get; set; }
-    System.Int32 Posts { get; set; }
-    System.Int32 SubForums { get; set; }
-    System.Int32 Topics { get; set; }
-    System.Int32 Total { get; set; }
-    System.Int32 Viewing { get; set; }
-    System.Int32? LastMessageFlags { get; set; }
-    System.Int32? LastMessageID { get; set; }
-    System.Int32? LastUserID { get; set; }
-    System.Int32? ParentID { get; set; }
-    System.Int32? TopicMovedID { get; set; }
-    System.String Category { get; set; }
-    System.String CategoryImage { get; set; }
-    System.String Description { get; set; }
-    System.String FirstMessage { get; set; }
-    System.String Forum { get; set; }
-    System.String ImageURL { get; set; }
-    System.String LastTopicName { get; set; }
-    System.String LastTopicStyles { get; set; }
-    System.String LastUser { get; set; }
-    System.String LastUserDisplayName { get; set; }
-    System.String RemoteURL { get; set; }
-    System.String Style { get; set; }
-    System.String Styles { get; set; }
-    YAF.Types.Flags.ForumFlags ForumFlags { get; set; }
-    ctor()
-
 class YAF.Types.Objects.Model.ForumSorted
     System.Int32 ForumID { get; set; }
     System.String Category { get; set; }
     System.String Forum { get; set; }
     System.String ForumLink { get; set; }
     System.String Icon { get; set; }
-    ctor()
-
-class YAF.Types.Objects.Model.LastActive
-    System.DateTime? Suspended { get; set; }
-    System.Int32 ID { get; set; }
-    System.Int32 NumOfPosts { get; set; }
-    System.String DisplayName { get; set; }
-    System.String Name { get; set; }
-    System.String UserStyle { get; set; }
-    ctor()
-
-class YAF.Types.Objects.Model.LatestTopic
-    System.DateTime Posted { get; set; }
-    System.DateTime? LastForumAccess { get; set; }
-    System.DateTime? LastPosted { get; set; }
-    System.DateTime? LastTopicAccess { get; set; }
-    System.DateTime? LastUserSuspended { get; set; }
-    System.Int32 ForumID { get; set; }
-    System.Int32 NumPosts { get; set; }
-    System.Int32 TopicID { get; set; }
-    System.Int32 UserID { get; set; }
-    System.Int32 Views { get; set; }
-    System.Int32? LastMessageFlags { get; set; }
-    System.Int32? LastMessageID { get; set; }
-    System.Int32? LastUserID { get; set; }
-    System.Int32? TopicMovedID { get; set; }
-    System.String Forum { get; set; }
-    System.String LastMessage { get; set; }
-    System.String LastUserDisplayName { get; set; }
-    System.String LastUserName { get; set; }
-    System.String LastUserStyle { get; set; }
-    System.String Status { get; set; }
-    System.String Styles { get; set; }
-    System.String Topic { get; set; }
-    System.String UserDisplayName { get; set; }
-    System.String UserName { get; set; }
     ctor()
 
 class YAF.Types.Objects.Model.MessageHistoryTopic
@@ -4995,32 +3976,6 @@ class YAF.Types.Objects.Model.ModerateForum
     System.Int32? ParentID { get; set; }
     System.String Category { get; set; }
     System.String Name { get; set; }
-    ctor()
-
-class YAF.Types.Objects.Model.PageLoad
-    System.Boolean ActiveUpdate { get; set; }
-    System.Boolean DeleteAccess { get; set; }
-    System.Boolean DownloadAccess { get; set; }
-    System.Boolean EditAccess { get; set; }
-    System.Boolean IsAdmin { get; set; }
-    System.Boolean IsCrawler { get; set; }
-    System.Boolean IsForumModerator { get; set; }
-    System.Boolean IsGuestX { get; set; }
-    System.Boolean IsModerator { get; set; }
-    System.Boolean IsModeratorAny { get; set; }
-    System.Boolean ModeratorAccess { get; set; }
-    System.Boolean PollAccess { get; set; }
-    System.Boolean PostAccess { get; set; }
-    System.Boolean PriorityAccess { get; set; }
-    System.Boolean ReadAccess { get; set; }
-    System.Boolean ReplyAccess { get; set; }
-    System.Boolean UploadAccess { get; set; }
-    System.Boolean VoteAccess { get; set; }
-    System.DateTime? LastActive { get; set; }
-    System.DateTime? LastPosted { get; set; }
-    System.DateTime? PreviousVisit { get; set; }
-    System.Int32 GuestUserID { get; set; }
-    System.Int32 UserID { get; set; }
     ctor()
 
 class YAF.Types.Objects.Model.PagedEventLog
@@ -5183,65 +4138,12 @@ class YAF.Types.Objects.Model.ReportedMessage
     System.String UserStyle { get; set; }
     ctor()
 
-class YAF.Types.Objects.Model.UserAvatar
-    System.Boolean HasAvatarImage { get; set; }
-    System.Int32 ID { get; set; }
-    System.String Avatar { get; set; }
-    ctor()
-
 class YAF.Types.Objects.ModeratorsForums
     System.Int32 CategoryID { get; set; }
     System.Int32 ForumID { get; set; }
     System.Int32? ParentID { get; set; }
     System.String CategoryName { get; set; }
     System.String ForumName { get; set; }
-    ctor()
-
-class YAF.Types.Objects.MultiQuote
-    System.Int32 MessageID { get; set; }
-    System.Int32 TopicID { get; set; }
-    ctor()
-
-class YAF.Types.Objects.MultiQuoteButton
-    System.Boolean IsMultiQuoteButton { get; set; }
-    System.Int32 MessageId { get; set; }
-    System.Int32 TopicId { get; set; }
-    System.String ButtonId { get; set; }
-    ctor()
-
-class YAF.Types.Objects.NamedParameter : YAF.Types.Interfaces.IServiceLocationParameter
-    System.Object Value { get; set; }
-    System.String Name { get; set; }
-    ctor(System.String name, System.Object value)
-
-class YAF.Types.Objects.PageLink
-    System.String Title { get; set; }
-    System.String URL { get; set; }
-    ctor()
-
-class YAF.Types.Objects.PageQueryData
-    System.Int32 CategoryID { get; set; }
-    System.Int32 ForumID { get; set; }
-    System.Int32 MessageID { get; set; }
-    System.Int32 PageIndex { get; set; }
-    System.Int32 TopicID { get; set; }
-    ctor()
-
-class YAF.Types.Objects.PagedResults
-    System.Int32 PageNumber { get; set; }
-    System.Int32 PageSize { get; set; }
-    System.Int32 UserId { get; set; }
-    ctor()
-
-class YAF.Types.Objects.Pagination
-    System.Int32 Size { get; set; }
-    System.Int32 TotalRows { get; set; }
-    ctor()
-
-class YAF.Types.Objects.Paging : YAF.Types.Interfaces.IPager
-    System.Int32 Count { get; set; }
-    System.Int32 CurrentPageIndex { get; set; }
-    System.Int32 PageSize { get; set; }
     ctor()
 
 class YAF.Types.Objects.PollVoteResult : System.IEquatable<YAF.Types.Objects.PollVoteResult>
@@ -5258,13 +4160,6 @@ class YAF.Types.Objects.PollVoteResult : System.IEquatable<YAF.Types.Objects.Pol
     static System.Boolean op_Equality(YAF.Types.Objects.PollVoteResult left, YAF.Types.Objects.PollVoteResult right)
     static System.Boolean op_Inequality(YAF.Types.Objects.PollVoteResult left, YAF.Types.Objects.PollVoteResult right)
     virtual System.Boolean Equals(YAF.Types.Objects.PollVoteResult other)
-
-class YAF.Types.Objects.PostPublishedInfo
-    System.Boolean IsNewTopic { get; set; }
-    System.Int32 ForumId { get; set; }
-    System.Int32 MessageId { get; set; }
-    System.Int32 TopicId { get; set; }
-    ctor()
 
 class YAF.Types.Objects.PushNotification
     System.Int32 UnreadCount { get; set; }
@@ -5288,67 +4183,6 @@ class YAF.Types.Objects.ReactionInfo
     System.String ReactionsHtml { get; set; }
     ctor()
 
-class YAF.Types.Objects.ReturnClass
-    System.String Id { get; set; }
-    System.String NewTitle { get; set; }
-    ctor()
-
-class YAF.Types.Objects.RunSqlResult
-    System.Collections.Generic.List<YAF.Types.Objects.RunSqlResultSet> ResultSets { get; }
-    System.Int32 RecordsAffected { get; set; }
-    System.String Error { get; set; }
-    System.String Message { get; }
-    const System.Int32 MaxRows = 1000
-    ctor()
-    override System.String ToString()
-    static YAF.Types.Objects.RunSqlResult Read(System.Data.Common.DbCommand command)
-
-class YAF.Types.Objects.RunSqlResultSet
-    System.Boolean Truncated { get; set; }
-    System.Collections.Generic.List<System.String> Columns { get; }
-    System.Collections.Generic.List<System.String[]> Rows { get; }
-    ctor()
-
-class YAF.Types.Objects.SearchGridDataSet
-    System.Collections.Generic.List<YAF.Types.Objects.SearchMessage> SearchResults { get; set; }
-    System.Int32 PageNumber { get; set; }
-    System.Int32 PageSize { get; set; }
-    System.Int32 TotalRecords { get; set; }
-    ctor()
-
-class YAF.Types.Objects.SearchMessage
-    System.DateTime? Suspended { get; set; }
-    System.Int32 Flags { get; set; }
-    System.Int32 MessageId { get; set; }
-    System.Int32? ForumId { get; set; }
-    System.Int32? TopicId { get; set; }
-    System.Int32? UserId { get; set; }
-    System.String Description { get; set; }
-    System.String ForumName { get; set; }
-    System.String ForumUrl { get; set; }
-    System.String Message { get; set; }
-    System.String MessageUrl { get; set; }
-    System.String Posted { get; set; }
-    System.String Topic { get; set; }
-    System.String TopicTags { get; set; }
-    System.String TopicUrl { get; set; }
-    System.String UserDisplayName { get; set; }
-    System.String UserName { get; set; }
-    System.String UserStyle { get; set; }
-    System.String UserUrl { get; set; }
-    ctor()
-    ctor(System.Tuple<YAF.Types.Models.Forum, YAF.Types.Models.Topic, YAF.Types.Models.Message, YAF.Types.Models.User> tupleSearchItem, System.Collections.Generic.List<YAF.Types.Models.Tag> topicTags)
-
-class YAF.Types.Objects.SearchTopic
-    System.Boolean AllForumsOption { get; set; }
-    System.Int32 ForumId { get; set; }
-    System.Int32 Page { get; set; }
-    System.Int32 PageSize { get; set; }
-    System.Int32 TopicId { get; set; }
-    System.String SearchTerm { get; set; }
-    YAF.Types.Constants.SearchResultType SearchType { get; set; }
-    ctor()
-
 class YAF.Types.Objects.SelectGroup
     System.Collections.Generic.List<YAF.Types.Objects.SelectOptions> children { get; set; }
     System.Int32 id { get; set; }
@@ -5359,16 +4193,6 @@ class YAF.Types.Objects.SelectOptions
     System.String id { get; set; }
     System.String text { get; set; }
     System.String url { get; set; }
-    ctor()
-
-class YAF.Types.Objects.SelectPagedGroupOptions
-    System.Collections.Generic.List<YAF.Types.Objects.SelectGroup> Results { get; set; }
-    System.Int32 Total { get; set; }
-    ctor()
-
-class YAF.Types.Objects.SelectPagedOptions
-    System.Collections.Generic.List<YAF.Types.Objects.SelectOptions> Results { get; set; }
-    System.Int32 Total { get; set; }
     ctor()
 
 class YAF.Types.Objects.ServiceError : System.IEquatable<YAF.Types.Objects.ServiceError>
@@ -5413,13 +4237,6 @@ class YAF.Types.Objects.ServiceResult<T> : YAF.Types.Objects.ServiceResult
     T Value { get; }
     static YAF.Types.Objects.ServiceResult<T> From(YAF.Types.Objects.ServiceResult result)
 
-class YAF.Types.Objects.SettingsPropertyColumn
-    System.Configuration.SettingsProperty Settings { get; }
-    System.Data.SqlDbType DataType { get; }
-    System.Int32 Size { get; }
-    ctor()
-    ctor(System.Configuration.SettingsProperty settings, System.Data.SqlDbType dataType, System.Int32 size)
-
 class YAF.Types.Objects.SimpleModerator
     System.Byte[] AvatarImage { get; set; }
     System.DateTime? Suspended { get; set; }
@@ -5440,96 +4257,9 @@ class YAF.Types.Objects.SimpleModerator
     YAF.Types.Objects.ModeratorsForums[] ForumIDs { get; set; }
     ctor()
 
-class YAF.Types.Objects.SiteMap
-    System.Int32 Add(YAF.Types.Constants.UrlLocation item)
-    YAF.Types.Constants.UrlLocation[] Locations { get; set; }
-    ctor()
-
-class YAF.Types.Objects.SpamWordCheckItem
-    System.Boolean Active { get; set; }
-    System.Text.RegularExpressions.Regex SpamWordRegEx { get; }
-    System.Text.RegularExpressions.RegexOptions Options { get; protected set; }
-    ctor(System.String spamWord, System.Text.RegularExpressions.RegexOptions options)
-
 class YAF.Types.Objects.StatsData
     System.Int32 Data { get; set; }
     System.String Label { get; set; }
-    ctor()
-
-class YAF.Types.Objects.StopForumSpamResponse
-    System.Boolean Success { get; set; }
-    System.Int32 SuccessString { get; set; }
-    YAF.Types.Objects.Email Email { get; set; }
-    YAF.Types.Objects.Ip IpAddress { get; set; }
-    YAF.Types.Objects.UserName UserName { get; set; }
-    ctor()
-
-class YAF.Types.Objects.Translation
-    System.String LocalizedResourceText { get; set; }
-    System.String OriginalResourceText { get; set; }
-    System.String PageName { get; set; }
-    System.String ResourceName { get; set; }
-    ctor()
-
-class YAF.Types.Objects.TypedParameter : YAF.Types.Interfaces.IServiceLocationParameter
-    System.Object Value { get; set; }
-    System.Type Type { get; set; }
-    ctor(System.Type type, System.Object value)
-
-class YAF.Types.Objects.UserLazyData
-    System.Boolean IsGuest { get; set; }
-    System.Boolean UserHasBuddies { get; set; }
-    System.Boolean UserHasPrivateConversations { get; set; }
-    System.DateTime LastPendingBuddies { get; set; }
-    System.DateTime LastUnreadPrivate { get; set; }
-    System.DateTime? Suspended { get; set; }
-    System.Int32 CustomNotifications { get; set; }
-    System.Int32 Mention { get; set; }
-    System.Int32 ModeratePosts { get; set; }
-    System.Int32 NumAlbums { get; set; }
-    System.Int32 PendingBuddies { get; set; }
-    System.Int32 Quoted { get; set; }
-    System.Int32 ReceivedThanks { get; set; }
-    System.Int32 UnlockedAchievements { get; set; }
-    System.Int32 UnreadPrivate { get; set; }
-    System.Int32 WatchTopic { get; set; }
-    System.String ProviderUserKey { get; set; }
-    System.String SuspendedReason { get; set; }
-    System.String TimeZoneUser { get; set; }
-    ctor()
-
-class YAF.Types.Objects.UserName
-    System.Boolean Appears { get; set; }
-    System.Int32 AppearsString { get; set; }
-    System.Int32 Frequency { get; set; }
-    ctor()
-
-class YAF.Types.Objects.UserRequestData
-    System.Boolean DontTrack { get; set; }
-    System.Boolean IsSearchEngine { get; set; }
-    System.String Browser { get; set; }
-    System.String Platform { get; set; }
-    System.String UserAgent { get; set; }
-    ctor()
-
-class YAF.Types.Objects.UserStats
-    System.Collections.Generic.IEnumerable<YAF.Types.Objects.StatsData> Browsers { get; set; }
-    System.Collections.Generic.IEnumerable<YAF.Types.Objects.StatsData> Countries { get; set; }
-    System.Collections.Generic.IEnumerable<YAF.Types.Objects.StatsData> Platforms { get; set; }
-    System.Collections.Generic.IEnumerable<YAF.Types.Objects.StatsData> Registrations { get; set; }
-    ctor()
-
-class YAF.Types.Objects.VapidConfiguration
-    System.String PrivateKey { get; set; }
-    System.String PublicKey { get; set; }
-    ctor()
-
-class YAF.Types.Objects.YafVersion
-    System.Int32 Build { get; set; }
-    System.Int32 Major { get; set; }
-    System.Int32 Minor { get; set; }
-    System.Int32 ReleaseNumber { get; set; }
-    YAF.Types.Constants.ReleaseType ReleaseType { get; set; }
     ctor()
 
 sealed class YAF.Types.Pages.ForumPageDescriptorAttribute : System.Attribute

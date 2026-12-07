@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The smtp mail configuration.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class MailConfiguration
 {
     /// <summary>

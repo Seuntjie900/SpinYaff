@@ -25,11 +25,13 @@
 namespace YAF.Types.Interfaces;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 /// <summary>
 ///     The pager extensions.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public static class IPagerExtensions
 {
     /// <summary>

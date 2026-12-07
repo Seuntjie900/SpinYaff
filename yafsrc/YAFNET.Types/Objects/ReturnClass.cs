@@ -1,8 +1,11 @@
 ﻿namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// the HTML elements class.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class ReturnClass
 {
     /// <summary>

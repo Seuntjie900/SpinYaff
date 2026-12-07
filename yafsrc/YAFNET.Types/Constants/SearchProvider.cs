@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The provider of the search (BoardConfiguration:SearchProvider, 50-11).
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public enum SearchProvider
 {
     /// <summary>

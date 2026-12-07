@@ -25,12 +25,14 @@ namespace YAF.Types.Objects;
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Data.Common;
 using System.Text;
 
 /// <summary>
 /// The result of a SQL statement run on the Admin > Run SQL Query page.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class RunSqlResult
 {
     /// <summary>
@@ -182,6 +184,7 @@ public class RunSqlResult
 /// <summary>
 /// One result set of a SQL statement.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class RunSqlResultSet
 {
     /// <summary>

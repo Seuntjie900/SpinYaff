@@ -25,10 +25,12 @@
 namespace YAF.Types.Objects;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 /// <summary>
 /// The YAF Help Navigation Class
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class HelpNavigation
 {
     /// <summary>

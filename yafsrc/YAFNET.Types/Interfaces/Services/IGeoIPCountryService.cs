@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using System.ComponentModel;
+
 using System.Net;
 
 using YAF.Types.Objects;
@@ -31,6 +33,7 @@ namespace YAF.Types.Interfaces.Services;
 /// <summary>
 /// Interface IGeoIPCountryService
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IGeoIpCountryService
 {
     /// <summary>

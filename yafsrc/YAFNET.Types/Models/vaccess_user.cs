@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using System.ComponentModel;
+
 using ServiceStack.DataAnnotations;
 
 namespace YAF.Types.Models;
@@ -33,6 +35,7 @@ namespace YAF.Types.Models;
 /// <seealso cref="YAF.Types.Interfaces.Data.IEntity" />
 [Serializable]
 [Alias("vaccess_user")]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class VaccessUser : IEntity
 {
     /// <summary>

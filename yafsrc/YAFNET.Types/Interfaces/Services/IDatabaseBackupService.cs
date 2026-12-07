@@ -25,6 +25,7 @@
 namespace YAF.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
 
 using YAF.Types.Objects;
@@ -32,6 +33,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// Creates, lists and deletes the zipped database backups (Admin > Database > Backup).
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IDatabaseBackupService
 {
     /// <summary>

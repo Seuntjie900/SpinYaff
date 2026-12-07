@@ -24,8 +24,11 @@
 
 namespace YAF.Types.Interfaces.Services;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The search: its index and its queries. The provider is Lucene or the database (BoardConfiguration:SearchProvider,
 /// 50-11).
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface ISearch : ISearchIndexer, ISearchQuery;

@@ -23,12 +23,14 @@
  */
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 namespace YAF.Types.Objects;
 
 /// <summary>
 /// Class UserStats.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class UserStats
 {
     /// <summary>

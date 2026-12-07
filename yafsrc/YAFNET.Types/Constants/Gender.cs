@@ -24,10 +24,13 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The Gender Enumerators based on
 /// https://github.com/Lehoczky/gender-enum-generator
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public enum Gender
 {
     /// <summary>

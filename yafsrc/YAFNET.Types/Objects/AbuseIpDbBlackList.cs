@@ -25,12 +25,14 @@
 namespace YAF.Types.Objects;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text.Json.Serialization;
 
 /// <summary>
 /// AbuseIpDB.com Blacklist
 /// https://docs.abuseipdb.com/#blacklist-endpoint
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class AbuseIpDbBlackList
 {
     /// <summary>
@@ -51,6 +53,7 @@ public class AbuseIpDbBlackList
 /// <summary>
 /// Class Meta.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class Meta
 {
     /// <summary>
@@ -64,6 +67,7 @@ public class Meta
 /// <summary>
 /// Class BlackListEntry.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class BlackListEntry
 {
     /// <summary>

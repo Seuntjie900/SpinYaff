@@ -25,10 +25,12 @@
 namespace YAF.Types.Objects;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 /// <summary>
 /// The test box of the ban pages: which bans match a value (e.g. an email address).
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class BanTestBox
 {
     /// <summary>

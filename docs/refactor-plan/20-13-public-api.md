@@ -490,3 +490,11 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
    also found three types the inventory had left supported, marked here rather than in step 5: `IRepositoryExtensions`
    (its `Fire*` methods take `IRepository<T>`), `ITestDataService` (`TestDataInputModel`) and `TopicDiscussionModel`
    (`QuickReplyModal`); all three are used only by the forum. No code changed, only attributes.
+5. **Unsupported types marked** (step 4 of the order above). 165 public types of the supported namespaces got
+   `[EditorBrowsable(Never)]` (the inventory's 169 less the 4 marked in note 4), all in `YAF.Types`:
+   `Objects` 64, `Interfaces` 29, `Interfaces.Services` 23, `Constants` 21, `Models` 12, `Objects.Model` 6,
+   `Attributes` 4, `Interfaces.Events` 3, `Notifications` 2, `Objects.Commands.Admin` 1. Only attributes and
+   `using System.ComponentModel;` changed. The snapshot has 362 types. `PublicApi.UnsupportedNamespaces` lists the
+   70 namespaces with public types that are not supported, and a fourth test fails when a namespace is in neither
+   list (or a listed one has no public types any more); `docs/extensions.md` has the same list under "Unsupported
+   namespaces". The 10 types of supported namespaces that the inventory makes `internal` are left for step 7.

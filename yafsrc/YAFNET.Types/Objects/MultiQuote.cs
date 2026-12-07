@@ -24,10 +24,13 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The Multi Quote
 /// </summary>
 [Serializable]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class MultiQuote
 {
     /// <summary>

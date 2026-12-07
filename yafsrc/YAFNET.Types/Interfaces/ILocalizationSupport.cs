@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The localization support interface
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface ILocalizationSupport
 {
     /// <summary>

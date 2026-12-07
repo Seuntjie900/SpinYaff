@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Interface for starting tasks
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IStartTasks
 {
     /// <summary>

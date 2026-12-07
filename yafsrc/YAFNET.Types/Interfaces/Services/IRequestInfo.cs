@@ -24,12 +24,15 @@
 
 namespace YAF.Types.Interfaces.Services;
 
+using System.ComponentModel;
+
 using System.Globalization;
 
 /// <summary>
 /// The data of the current HTTP request that services need (logging, spam checks).
 /// Outside a request every value is empty.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IRequestInfo
 {
     /// <summary>

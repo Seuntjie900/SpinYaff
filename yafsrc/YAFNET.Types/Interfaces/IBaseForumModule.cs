@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The base module interface.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IBaseForumModule : IModuleDefinition, IDisposable
 {
     /// <summary>

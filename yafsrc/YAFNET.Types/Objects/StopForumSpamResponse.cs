@@ -24,12 +24,15 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 using System.Runtime.Serialization;
 using System.Text.Json.Serialization;
 
 /// <summary>
 /// StopForumSpam.com JSON Response Class
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class StopForumSpamResponse
 {
     /// <summary>
@@ -87,6 +90,7 @@ public class StopForumSpamResponse
 /// User Name Namespace
 /// </summary>
 [DataContract(Namespace = "username")]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class UserName
 {
     /// <summary>
@@ -126,6 +130,7 @@ public class UserName
 /// Email Namespace
 /// </summary>
 [DataContract(Namespace = "email")]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class Email
 {
     /// <summary>
@@ -165,6 +170,7 @@ public class Email
 /// IP Address Namespace
 /// </summary>
 [DataContract(Namespace = "ip")]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class Ip
 {
     /// <summary>

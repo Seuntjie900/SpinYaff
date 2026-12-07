@@ -24,11 +24,14 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 using YAF.Types.Constants;
 
 /// <summary>
 /// Interface IPanelSessionState
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IPanelSessionState
 {
     /// <summary>

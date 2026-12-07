@@ -25,6 +25,7 @@
 namespace YAF.Types.Notifications;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
 
 using YAF.Types.Models;
@@ -34,6 +35,7 @@ using YAF.Types.Models;
 /// the older settings of the user (for the types of the forum), or the default of the type; without the channels the
 /// board does not offer.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface INotificationPreferenceService
 {
     /// <summary>

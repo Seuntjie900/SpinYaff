@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The page query data.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class PageQueryData
 {
     /// <summary>

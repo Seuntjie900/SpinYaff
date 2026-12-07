@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects.Model;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The page load.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class PageLoad
 {
     /// <summary>

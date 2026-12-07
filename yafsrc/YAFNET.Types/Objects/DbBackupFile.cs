@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// A zipped database backup in the backup folder.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class DbBackupFile
 {
     /// <summary>

@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The user lazy data.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class UserLazyData
 {
     /// <summary>

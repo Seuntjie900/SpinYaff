@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 /// <summary>
 /// What the search page searches for.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public enum SearchResultType
 {
     /// <summary>

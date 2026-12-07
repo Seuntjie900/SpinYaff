@@ -24,7 +24,10 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The i have lock object.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IHaveLockObject : IReadValue<object>;

@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The Chat User
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class ChatUser
 {
     /// <summary>

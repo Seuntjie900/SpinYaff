@@ -25,6 +25,7 @@
 namespace YAF.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
 
 using YAF.Types.Objects;
@@ -32,6 +33,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The index of the search: kept up to date when posts are saved, edited or deleted (50-11).
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface ISearchIndexer
 {
     /// <summary>

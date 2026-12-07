@@ -162,3 +162,35 @@ later gets the extension at the next start of the application.
 
 Put CSS, scripts and images in the `wwwroot` folder of a Razor class library. ASP.NET Core serves them at
 `_content/<assembly name>/...`, for example `~/_content/Content.Forum/css/content.css`.
+
+## Unsupported namespaces
+
+An extension compiles against the public API: the supported namespaces and types, listed with their members in
+[`docs/api/public-api.txt`](api/public-api.txt). Everything else is public only because the forum's own assemblies,
+its views or a framework need it. It can change or become `internal` in any release, without notice.
+
+Types marked `[EditorBrowsable(EditorBrowsableState.Never)]` are unsupported, even in a supported namespace.
+IntelliSense hides them when the forum comes from the NuGet packages.
+
+The public types of these namespaces are unsupported, except the supported types `public-api.txt` lists from them
+(for example `CustomForumPage`, `ForumPage`, `BoardContext`, `BoardSettings` and the tag and HTML helpers):
+
+- `YAF.Configuration`, `YAF.Configuration.Pattern`
+- `YAF.Core`, `YAF.Core.BaseModules`, `YAF.Core.BasePages`, `YAF.Core.BBCode`, `YAF.Core.BBCode.ReplaceRules`,
+  `YAF.Core.Context`, `YAF.Core.Controllers`, `YAF.Core.Controllers.Modals`, `YAF.Core.Data`,
+  `YAF.Core.Data.OrmLite`, `YAF.Core.Events`, `YAF.Core.Events.Cache`, `YAF.Core.Extensions`, `YAF.Core.Filters`,
+  `YAF.Core.ForumModules`, `YAF.Core.Handlers`, `YAF.Core.Helpers`, `YAF.Core.Hubs`, `YAF.Core.Identity`,
+  `YAF.Core.Logger`, `YAF.Core.Membership`, `YAF.Core.Middleware`, `YAF.Core.Migrations`, `YAF.Core.Model`,
+  `YAF.Core.Modules`, `YAF.Core.Navigation`, `YAF.Core.Notifications`, `YAF.Core.Pages`, `YAF.Core.Security`,
+  `YAF.Core.Security.PageRules`, `YAF.Core.Tasks`, `YAF.Core.Utilities` and its sub-namespaces
+- `YAF.Core.Services` and its sub-namespaces: the implementations. Use the service interfaces of
+  `YAF.Types.Interfaces.Services` instead.
+- `YAF.Types`, `YAF.Types.EventProxies`, `YAF.Types.Exceptions`, `YAF.Types.Extensions`,
+  `YAF.Types.Extensions.Data`, `YAF.Types.InputModels`, `YAF.Types.Interfaces.Auth`,
+  `YAF.Types.Interfaces.CheckForSpam`, `YAF.Types.Interfaces.Data`, `YAF.Types.Interfaces.Data.Stores`,
+  `YAF.Types.Interfaces.Identity`, `YAF.Types.Interfaces.Tasks`, `YAF.Types.Modals`, `YAF.Types.Models.Identity`
+- `YAF.Web.BBCodes`, `YAF.Web.Extensions`, `YAF.Web.HtmlHelpers`, `YAF.Web.TagHelpers`, `YAF.Web.ViewFeatures`
+- all of the `YAF.Data.*` assemblies (the database providers, the EF context and the stores)
+
+`Architecture/PublicApiTests` checks that every namespace of `YAF.Types`, `YAF.Configuration`, `YAF.Core` and
+`YAF.Web` is in one of the two lists.

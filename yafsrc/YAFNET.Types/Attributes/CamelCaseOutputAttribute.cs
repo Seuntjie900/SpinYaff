@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using System.ComponentModel;
+
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.Formatters;
@@ -38,6 +40,7 @@ namespace YAF.Types.Attributes;
 /// </summary>
 /// <seealso cref="ActionFilterAttribute" />
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class CamelCaseOutputAttribute : ActionFilterAttribute
 {
     /// <summary>

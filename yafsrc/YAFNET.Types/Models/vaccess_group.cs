@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using System.ComponentModel;
+
 using ServiceStack.DataAnnotations;
 
 namespace YAF.Types.Models;
@@ -31,6 +33,7 @@ namespace YAF.Types.Models;
 /// </summary>
 [Serializable]
 [Alias("vaccess_group")]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class VaccessGroup : IEntity, IHaveBoardID
 {
     /// <summary>

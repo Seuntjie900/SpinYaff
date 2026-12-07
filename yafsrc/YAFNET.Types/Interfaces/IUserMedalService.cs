@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Interface IUserMedalService
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IUserMedalService
 {
     /// <summary>

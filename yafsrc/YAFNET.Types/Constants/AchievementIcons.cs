@@ -24,10 +24,13 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The Font Awesome icons an achievement can have. The css files only have the icons that are named in the
 /// sources (see fontawesome-icons.js), so the administrator picks one of these and not any icon name.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public static class AchievementIcons
 {
     /// <summary>

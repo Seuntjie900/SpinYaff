@@ -24,11 +24,14 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 using System.Threading.Tasks;
 
 /// <summary>
 /// Base Replace Rules Interface
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IReplaceRule
 {
     /// <summary>

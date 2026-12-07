@@ -25,11 +25,13 @@
 namespace YAF.Types.Interfaces;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 /// <summary>
 /// The object store extensions.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public static class IObjectStoreExtensions
 {
     /// <param name="objectStore">

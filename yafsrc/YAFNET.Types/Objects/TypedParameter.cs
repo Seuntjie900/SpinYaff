@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The typed parameter.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class TypedParameter : IServiceLocationParameter
 {
     /// <summary>

@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces.Services;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The Style Transform interface.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IStyleTransform
 {
     /// <summary>

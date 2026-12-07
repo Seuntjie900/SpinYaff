@@ -24,10 +24,13 @@
 
 namespace YAF.Types.Attributes;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The assembly sort order -- sorts the assembly load order in the modules.
 /// </summary>
 [AttributeUsage(AttributeTargets.Assembly)]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class AssemblyModuleSortOrderAttribute : Attribute, IHaveSortOrder
 {
     /// <summary>

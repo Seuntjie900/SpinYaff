@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Interface IHaveSortOrder
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IHaveSortOrder
 {
     /// <summary>

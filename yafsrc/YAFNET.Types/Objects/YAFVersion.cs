@@ -24,11 +24,14 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 using YAF.Types.Constants;
 
 /// <summary>
 /// The YAF version.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class YafVersion
 {
     /// <summary>

@@ -23,6 +23,7 @@
  */
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Text.Json.Serialization;
 
 namespace YAF.Types.Objects;
@@ -30,6 +31,7 @@ namespace YAF.Types.Objects;
 /// <summary>
 /// Class GitHubRelease.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class GitHubRelease
 {
     /// <summary>
@@ -64,6 +66,7 @@ public class GitHubRelease
 /// <summary>
 /// A file attached to a GitHub release.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class GitHubReleaseAsset
 {
     /// <summary>

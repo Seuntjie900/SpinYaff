@@ -25,6 +25,7 @@
 namespace YAF.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
 
 using YAF.Types.Models;
@@ -38,6 +39,7 @@ using YAF.Types.Models.Identity;
 /// recipients, the settings of each user and the channels); the methods are kept for the callers and the extensions.
 /// New code sends a <see cref="YAF.Types.Notifications.NotificationRequest"/> instead.
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface ISendNotification
 {
     /// <summary>

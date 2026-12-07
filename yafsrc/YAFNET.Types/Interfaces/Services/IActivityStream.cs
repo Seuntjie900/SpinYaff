@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 using YAF.Types.Models;
 
 /// <summary>
@@ -37,6 +39,7 @@ using YAF.Types.Models;
 /// <see cref="AddWatchTopicToStream"/> and <see cref="AddWatchReplyToStream"/>: the watch notifications are one request
 /// of <see cref="ISendNotification.ToWatchingUsersAsync(YAF.Types.Models.Message, bool)"/>.
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IActivityStream
 {
     /// <summary>

@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using System.ComponentModel;
+
 using System.Threading.Tasks;
 
 namespace YAF.Types.Interfaces.Services;
@@ -29,6 +31,7 @@ namespace YAF.Types.Interfaces.Services;
 /// <summary>
 /// The LatestInformation interface.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface ILatestInformationService
 {
     /// <summary>

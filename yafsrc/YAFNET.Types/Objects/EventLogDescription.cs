@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using System.ComponentModel;
+
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -32,6 +34,7 @@ namespace YAF.Types.Objects;
 /// <c>{"Message":"…","UserIP":"…","Url":"…","UserAgent":"…","ExceptionMessage":"…","ExceptionStackTrace":"…","ExceptionSource":"…"}</c>.
 /// Values that are not set (null) are not written. Older entries can be plain text.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public record EventLogDescription
 {
     /// <summary>

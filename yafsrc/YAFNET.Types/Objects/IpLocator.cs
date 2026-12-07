@@ -24,11 +24,14 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 using System.Text.Json.Serialization;
 
 /// <summary>
 /// The IP locator.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class IpLocator
 {
     /// <summary>

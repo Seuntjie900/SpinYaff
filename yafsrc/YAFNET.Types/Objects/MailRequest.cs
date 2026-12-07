@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Class MailRequest.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class MailRequest
 {
     /// <summary>

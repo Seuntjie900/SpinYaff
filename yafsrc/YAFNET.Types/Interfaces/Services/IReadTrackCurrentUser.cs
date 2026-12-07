@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces.Services;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Read Tracking Interface for the Current User
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IReadTrackCurrentUser
 {
     /// <summary>

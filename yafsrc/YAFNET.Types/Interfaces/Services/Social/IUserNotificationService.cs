@@ -26,6 +26,7 @@ namespace YAF.Types.Interfaces.Services;
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
 
 using YAF.Types.Models;
@@ -33,6 +34,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The notifications of a user (the notification page; the notification inbox of 40-x replaces it).
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IUserNotificationService
 {
     /// <summary>

@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using System.ComponentModel;
+
 using System.Configuration;
 using System.Data;
 
@@ -30,6 +32,7 @@ namespace YAF.Types.Objects;
 /// <summary>
 /// The settings property column.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class SettingsPropertyColumn
 {
     /// <summary>

@@ -25,6 +25,7 @@
 namespace YAF.Types.Objects.Commands.Admin;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 using YAF.Types.Constants;
 
@@ -33,4 +34,5 @@ using YAF.Types.Constants;
 /// </summary>
 /// <param name="Text">The report of the created data.</param>
 /// <param name="Notices">The notices (e.g. a user that was not created), in their order.</param>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public record TestDataReport(string Text, List<(string Text, MessageTypes Type)> Notices);

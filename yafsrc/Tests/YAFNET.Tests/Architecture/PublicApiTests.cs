@@ -90,6 +90,27 @@ public class PublicApiTests
     }
 
     [Test]
+    public void Every_Namespace_Is_Supported_Or_Listed_As_Unsupported()
+    {
+        var namespaces = PublicApi.Assemblies.SelectMany(a => a.GetExportedTypes())
+            .Select(t => t.Namespace ?? string.Empty).ToHashSet(StringComparer.Ordinal);
+
+        var unclassified = namespaces
+            .Where(ns => !PublicApi.SupportedNamespaces.Contains(ns) && !PublicApi.UnsupportedNamespaces.Contains(ns))
+            .Order(StringComparer.Ordinal).ToList();
+        var stale = PublicApi.UnsupportedNamespaces.Where(ns => !namespaces.Contains(ns))
+            .Order(StringComparer.Ordinal).ToList();
+
+        if (unclassified.Count > 0 || stale.Count > 0)
+        {
+            Assert.Fail(
+                "Add a new namespace to PublicApi.SupportedNamespaces or PublicApi.UnsupportedNamespaces (and to "
+                + "docs/extensions.md); remove a namespace that has no public types any more." + Environment.NewLine
+                + string.Join(Environment.NewLine, unclassified.Select(ns => "new: " + ns).Concat(stale.Select(ns => "gone: " + ns))));
+        }
+    }
+
+    [Test]
     public void The_Sample_Extension_Uses_Only_The_Public_API()
     {
         var supported = PublicApi.SupportedTypes().Select(t => t.FullName).ToHashSet(StringComparer.Ordinal);
@@ -174,6 +195,84 @@ public static class PublicApi
         "YAF.Types.Pages",
         "YAF.Core.Extensibility",
         "YAF.Core.Security.Authorization"
+    ];
+
+    /// <summary>
+    /// The namespaces whose public types are not supported (listed in docs/extensions.md), except the types of
+    /// <see cref="SupportedTypeNames"/>. Every namespace of the API assemblies is in one of the two lists.
+    /// </summary>
+    public static readonly HashSet<string> UnsupportedNamespaces =
+    [
+        "YAF.Configuration",
+        "YAF.Configuration.Pattern",
+        "YAF.Core",
+        "YAF.Core.BBCode",
+        "YAF.Core.BBCode.ReplaceRules",
+        "YAF.Core.BaseModules",
+        "YAF.Core.BasePages",
+        "YAF.Core.Context",
+        "YAF.Core.Controllers",
+        "YAF.Core.Controllers.Modals",
+        "YAF.Core.Data",
+        "YAF.Core.Data.OrmLite",
+        "YAF.Core.Events",
+        "YAF.Core.Events.Cache",
+        "YAF.Core.Extensions",
+        "YAF.Core.Filters",
+        "YAF.Core.ForumModules",
+        "YAF.Core.Handlers",
+        "YAF.Core.Helpers",
+        "YAF.Core.Hubs",
+        "YAF.Core.Identity",
+        "YAF.Core.Logger",
+        "YAF.Core.Membership",
+        "YAF.Core.Middleware",
+        "YAF.Core.Migrations",
+        "YAF.Core.Model",
+        "YAF.Core.Modules",
+        "YAF.Core.Navigation",
+        "YAF.Core.Notifications",
+        "YAF.Core.Pages",
+        "YAF.Core.Security",
+        "YAF.Core.Security.PageRules",
+        "YAF.Core.Services",
+        "YAF.Core.Services.Access",
+        "YAF.Core.Services.Accounts",
+        "YAF.Core.Services.Actors",
+        "YAF.Core.Services.Admin",
+        "YAF.Core.Services.Cache",
+        "YAF.Core.Services.CheckForSpam",
+        "YAF.Core.Services.Import",
+        "YAF.Core.Services.Localization",
+        "YAF.Core.Services.Moderation",
+        "YAF.Core.Services.Posting",
+        "YAF.Core.Services.Profiles",
+        "YAF.Core.Services.Queries",
+        "YAF.Core.Services.Social",
+        "YAF.Core.Services.Syndication",
+        "YAF.Core.Tasks",
+        "YAF.Core.Utilities",
+        "YAF.Core.Utilities.MinifyUtils",
+        "YAF.Core.Utilities.StringUtils",
+        "YAF.Types",
+        "YAF.Types.EventProxies",
+        "YAF.Types.Exceptions",
+        "YAF.Types.Extensions",
+        "YAF.Types.Extensions.Data",
+        "YAF.Types.InputModels",
+        "YAF.Types.Interfaces.Auth",
+        "YAF.Types.Interfaces.CheckForSpam",
+        "YAF.Types.Interfaces.Data",
+        "YAF.Types.Interfaces.Data.Stores",
+        "YAF.Types.Interfaces.Identity",
+        "YAF.Types.Interfaces.Tasks",
+        "YAF.Types.Modals",
+        "YAF.Types.Models.Identity",
+        "YAF.Web.BBCodes",
+        "YAF.Web.Extensions",
+        "YAF.Web.HtmlHelpers",
+        "YAF.Web.TagHelpers",
+        "YAF.Web.ViewFeatures"
     ];
 
     /// <summary>

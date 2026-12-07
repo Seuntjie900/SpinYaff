@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Interfaces.Services;
 
+using System.ComponentModel;
+
 using Google.Authenticator;
 
 using YAF.Types.Models;
@@ -31,6 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// Interface TwoFactorAuthService
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface ITwoFactorAuthService
 {
     /// <summary>

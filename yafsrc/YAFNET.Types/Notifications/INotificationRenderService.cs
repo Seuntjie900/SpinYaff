@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Notifications;
 
+using System.ComponentModel;
+
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -33,6 +35,7 @@ using YAF.Types.Models;
 /// Shows the notifications of the registered types in the notification list: with the renderer of the type, or the
 /// default text.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface INotificationRenderService
 {
     /// <summary>

@@ -25,6 +25,7 @@
 namespace YAF.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
 
 using MimeKit;
@@ -32,6 +33,7 @@ using MimeKit;
 /// <summary>
 /// The SendMail interface.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IMailService
 {
     /// <summary>

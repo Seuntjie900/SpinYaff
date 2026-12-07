@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Interfaces.Services;
 
+using System.ComponentModel;
+
 using System.Threading.Tasks;
 
 using YAF.Types.Models;
@@ -31,6 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The SendPushNotification Interface
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface ISendPushNotification
 {
     /// <summary>

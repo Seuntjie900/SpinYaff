@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using System.ComponentModel;
+
 using ServiceStack.DataAnnotations;
 
 namespace YAF.Types.Models;
@@ -30,6 +32,7 @@ namespace YAF.Types.Models;
 /// A class which represents the MessageReportedAudit table.
 /// </summary>
 [Serializable]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class MessageReportedAudit : IEntity
 {
     /// <summary>

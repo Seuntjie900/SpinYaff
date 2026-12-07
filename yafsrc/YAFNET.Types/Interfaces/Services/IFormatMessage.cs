@@ -25,11 +25,13 @@
 namespace YAF.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
 
 /// <summary>
 /// The FormatMessage Interface
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IFormatMessage
 {
     /// <summary>

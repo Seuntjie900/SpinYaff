@@ -24,11 +24,14 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 using YAF.Types.Constants;
 
 /// <summary>
 /// The inline item.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class InlineItem
 {
     /// <summary>

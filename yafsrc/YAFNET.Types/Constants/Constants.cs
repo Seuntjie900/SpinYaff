@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 /// <summary>
 /// For globally or multiple times used constants
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public static class Constants
 {
     /// <summary>
@@ -43,6 +46,7 @@ public static class Constants
     /// <summary>
     /// Cache key constants
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public struct Cache
     {
         /// <summary>
@@ -239,6 +243,7 @@ public static class Constants
     /// <summary>
     /// The forum rebuild.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public readonly struct ForumRebuild
     {
         /// <summary>

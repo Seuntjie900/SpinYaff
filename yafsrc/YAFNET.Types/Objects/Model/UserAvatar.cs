@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects.Model;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The avatar of a user (without the image itself), to get the avatar urls of many users with one query.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class UserAvatar
 {
     /// <summary>

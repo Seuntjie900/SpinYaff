@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using System.ComponentModel;
+
 using ServiceStack.DataAnnotations;
 
 namespace YAF.Types.Objects.Model;
@@ -30,6 +32,7 @@ namespace YAF.Types.Objects.Model;
 /// The forum read.
 /// </summary>
 [Serializable]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class ForumRead
 {
     /// <summary>

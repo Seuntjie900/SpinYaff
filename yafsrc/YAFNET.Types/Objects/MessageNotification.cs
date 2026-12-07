@@ -24,12 +24,15 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 using YAF.Types.Constants;
 
 /// <summary>
 /// The Message Notification
 /// </summary>
 [Serializable]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class MessageNotification
 {
     /// <summary>
