@@ -76,7 +76,7 @@ public class DataBrokerTests
         this.board = new TestBoardContext(
             b =>
             {
-                b.RegisterType<DataBroker>().AsSelf();
+                b.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
                 b.RegisterInstance(aspNetUsers).As<IAspNetUsersHelper>();
             },
             useDatabase: true);

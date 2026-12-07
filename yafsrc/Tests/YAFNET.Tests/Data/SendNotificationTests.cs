@@ -122,7 +122,7 @@ public class SendNotificationTests
                 b.RegisterType<FormatMessage>().As<IFormatMessage>();
                 b.RegisterType<BBCodeService>().As<IBBCodeService>();
                 b.Register<Func<IEnumerable<bool>, IProcessReplaceRules>>(_ => _ => new ProcessReplaceRules());
-                b.RegisterType<DataBroker>().AsSelf();
+                b.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
                 b.RegisterType<BoardInfo>().AsSelf();
                 b.RegisterType<BoardFolders>().AsSelf();
                 b.RegisterInstance(new BoardConfiguration());

@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="Rank"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IRankStore
+internal interface IRankStore
 {
     /// <summary>
     /// Saves or adds a New Rank

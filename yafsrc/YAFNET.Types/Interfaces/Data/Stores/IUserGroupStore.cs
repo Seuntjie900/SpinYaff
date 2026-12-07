@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="UserGroup"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IUserGroupStore
+internal interface IUserGroupStore
 {
     /// <summary>
     /// Gets the User Groups by User Id

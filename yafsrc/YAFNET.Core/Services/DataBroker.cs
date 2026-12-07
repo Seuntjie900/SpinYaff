@@ -50,7 +50,7 @@ public class DataBroker
     /// <param name="store">
     /// The page load store.
     /// </param>
-    public DataBroker(IPageLoadStore store)
+    internal DataBroker(IPageLoadStore store)
     {
         this.store = store;
     }

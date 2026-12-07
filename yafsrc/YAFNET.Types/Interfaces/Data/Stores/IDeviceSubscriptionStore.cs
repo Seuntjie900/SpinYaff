@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="DeviceSubscription"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IDeviceSubscriptionStore
+internal interface IDeviceSubscriptionStore
 {
     /// <summary>
     /// Adds new push subscription for that user and device, or updates the existing one

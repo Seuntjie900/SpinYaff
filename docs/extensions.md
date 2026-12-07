@@ -186,9 +186,9 @@ The public types of these namespaces are unsupported, except the supported types
 - `YAF.Core.Services` and its sub-namespaces: the implementations. Use the service interfaces of
   `YAF.Types.Interfaces.Services` instead.
 - `YAF.Types`, `YAF.Types.EventProxies`, `YAF.Types.Exceptions`, `YAF.Types.Extensions`,
-  `YAF.Types.Extensions.Data`, `YAF.Types.InputModels`, `YAF.Types.Interfaces.Auth`,
-  `YAF.Types.Interfaces.CheckForSpam`, `YAF.Types.Interfaces.Data`, `YAF.Types.Interfaces.Data.Stores`,
-  `YAF.Types.Interfaces.Identity`, `YAF.Types.Interfaces.Tasks`, `YAF.Types.Modals`, `YAF.Types.Models.Identity`
+  `YAF.Types.Extensions.Data`, `YAF.Types.InputModels`, `YAF.Types.Interfaces.CheckForSpam`,
+  `YAF.Types.Interfaces.Data`, `YAF.Types.Interfaces.Identity`, `YAF.Types.Interfaces.Tasks`, `YAF.Types.Modals`,
+  `YAF.Types.Models.Identity`
 - `YAF.Web.BBCodes`, `YAF.Web.Extensions`, `YAF.Web.HtmlHelpers`, `YAF.Web.TagHelpers`, `YAF.Web.ViewFeatures`
 - all of the `YAF.Data.*` assemblies (the database providers, the EF context and the stores)
 

@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="GroupMedal"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IGroupMedalStore
+internal interface IGroupMedalStore
 {
     /// <summary>
     /// Lists all Groups assigned to the medal

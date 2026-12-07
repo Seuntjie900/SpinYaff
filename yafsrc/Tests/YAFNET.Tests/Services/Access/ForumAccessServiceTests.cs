@@ -290,6 +290,6 @@ public class ForumAccessServiceTests : ServiceTestBase
     /// <inheritdoc />
     protected override void RegisterServices(ContainerBuilder builder)
     {
-        builder.RegisterType<DataBroker>().AsSelf();
+        builder.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
     }
 }

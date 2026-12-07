@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="TopicTag"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface ITopicTagStore
+internal interface ITopicTagStore
 {
     /// <summary>
     /// Adds Topic Tag

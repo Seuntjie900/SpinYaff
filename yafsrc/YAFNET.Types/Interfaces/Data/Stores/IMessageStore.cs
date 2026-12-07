@@ -39,7 +39,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The data operations of <see cref="Message"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IMessageStore
+internal interface IMessageStore
 {
     /// <summary>
     /// Checks if the User has replied to the specific topic.

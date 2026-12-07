@@ -37,7 +37,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="CheckEmail"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface ICheckEmailStore
+internal interface ICheckEmailStore
 {
     /// <summary>
     /// Saves the key of a verification link. Only a hash of the key is stored: the keys (identity tokens)

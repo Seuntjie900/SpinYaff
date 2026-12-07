@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="UserForum"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IUserForumStore
+internal interface IUserForumStore
 {
     /// <summary>
     /// Deletes the specified user identifier.

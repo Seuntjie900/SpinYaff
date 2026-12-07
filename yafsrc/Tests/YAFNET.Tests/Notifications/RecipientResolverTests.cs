@@ -78,7 +78,7 @@ public class RecipientResolverTests
 
                 b.RegisterType<SubmitterResolver>().As<IRecipientResolver>();
                 b.RegisterInstance(new VapidConfiguration());
-                b.RegisterType<YAF.Core.Services.DataBroker>().AsSelf();
+                b.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
             },
             useDatabase: true);
 

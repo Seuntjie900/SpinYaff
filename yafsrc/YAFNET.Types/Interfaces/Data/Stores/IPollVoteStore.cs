@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="PollVote"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IPollVoteStore
+internal interface IPollVoteStore
 {
     /// <summary>
     /// Checks for a vote in the database

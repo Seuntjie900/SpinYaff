@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="WatchTopic"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IWatchTopicStore
+internal interface IWatchTopicStore
 {
     /// <summary>
     /// Add a new WatchTopic

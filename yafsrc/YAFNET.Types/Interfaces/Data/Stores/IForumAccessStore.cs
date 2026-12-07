@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="ForumAccess"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IForumAccessStore
+internal interface IForumAccessStore
 {
     /// <summary>
     /// Assign New Role with Initial Access Mask for all forums.

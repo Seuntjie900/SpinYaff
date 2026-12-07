@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="Medal"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IMedalStore
+internal interface IMedalStore
 {
     /// <summary>
     /// Lists users assigned to the medal

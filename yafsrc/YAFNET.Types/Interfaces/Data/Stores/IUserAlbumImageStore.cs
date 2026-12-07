@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="UserAlbumImage"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IUserAlbumImageStore
+internal interface IUserAlbumImageStore
 {
     /// <summary>
     /// Gets the number of images on the album with AlbumID.

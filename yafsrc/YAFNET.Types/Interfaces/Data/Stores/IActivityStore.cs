@@ -36,7 +36,7 @@ using YAF.Types.Notifications;
 /// <summary>
 /// The data operations of <see cref="Activity"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IActivityStore
+internal interface IActivityStore
 {
     /// <summary>
     /// Gets the Users notifications.

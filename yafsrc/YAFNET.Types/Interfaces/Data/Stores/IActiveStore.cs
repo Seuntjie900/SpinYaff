@@ -36,7 +36,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The data operations of <see cref="Active"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IActiveStore
+internal interface IActiveStore
 {
     /// <summary>
     /// Lists the forum.

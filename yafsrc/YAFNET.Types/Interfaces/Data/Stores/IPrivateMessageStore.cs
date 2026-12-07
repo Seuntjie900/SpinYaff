@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="PrivateMessage"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IPrivateMessageStore
+internal interface IPrivateMessageStore
 {
     /// <summary>
     /// Get conversation with user A (userId) and user B (toUserId)

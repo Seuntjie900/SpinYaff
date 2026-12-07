@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="AdminPageUserAccess"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IAdminPageUserAccessStore
+internal interface IAdminPageUserAccessStore
 {
     /// <summary>
     /// Lists all Pages

@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="Registry"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IRegistryStore
+internal interface IRegistryStore
 {
     /// <summary>
     /// Update Max User Stats

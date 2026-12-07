@@ -39,7 +39,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The data operations of <see cref="Topic"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface ITopicStore
+internal interface ITopicStore
 {
     /// <summary>
     /// Get the Topic From Message.

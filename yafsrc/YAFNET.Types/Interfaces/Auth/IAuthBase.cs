@@ -29,7 +29,7 @@ using Microsoft.AspNetCore.Http;
 /// <summary>
 /// Interface For oAUTH
 /// </summary>
-public interface IAuthBase
+internal interface IAuthBase
 {
     /// <summary>
     /// Generates the login URL.

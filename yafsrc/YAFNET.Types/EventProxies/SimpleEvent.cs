@@ -29,7 +29,7 @@ using YAF.Types.Interfaces.Events;
 /// <summary>
 /// A basic event that includes a message.
 /// </summary>
-public class SimpleEvent : IAmEvent
+internal class SimpleEvent : IAmEvent
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SimpleEvent"/> class.

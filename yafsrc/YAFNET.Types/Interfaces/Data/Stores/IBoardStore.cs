@@ -36,7 +36,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The data operations of <see cref="Board"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IBoardStore
+internal interface IBoardStore
 {
     /// <summary>
     /// Creates the new Board.

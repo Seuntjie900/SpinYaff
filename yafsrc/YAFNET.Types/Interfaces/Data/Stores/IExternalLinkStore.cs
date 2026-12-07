@@ -36,7 +36,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The data operations of <see cref="ExternalLink"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IExternalLinkStore
+internal interface IExternalLinkStore
 {
     /// <summary>
     /// Adds a link of an entity to a topic or an attachment, when it does not exist.

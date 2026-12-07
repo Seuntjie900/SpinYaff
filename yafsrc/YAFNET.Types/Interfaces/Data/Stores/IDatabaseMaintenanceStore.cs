@@ -32,7 +32,7 @@ using YAF.Types.Objects;
 /// The database tools of the host admin (Admin > ReIndex, Admin > RunSql, the version and size on the admin pages,
 /// 50-12): statements of the database server, not of the forum model. Each engine runs them on its own connection.
 /// </summary>
-public interface IDatabaseMaintenanceStore
+internal interface IDatabaseMaintenanceStore
 {
     /// <summary>
     /// Gets the name of the database server (for example <c>PostgreSQL</c>).

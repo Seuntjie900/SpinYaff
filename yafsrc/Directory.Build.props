@@ -33,6 +33,8 @@
     <InternalsVisibleTo Include="YAF.Tests.EfParity" />
     <InternalsVisibleTo Include="YAF.Tests.HostIntegration" />
     <InternalsVisibleTo Include="YAF.Tests.UpgradeTests" />
+    <!-- the mocking library (Castle DynamicProxy) creates proxies of internal interfaces in the tests -->
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
     <InternalsVisibleTo Remove="$(AssemblyName)" />
   </ItemGroup>
 </Project>

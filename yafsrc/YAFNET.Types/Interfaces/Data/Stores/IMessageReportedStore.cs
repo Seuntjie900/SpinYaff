@@ -36,7 +36,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The data operations of <see cref="MessageReported"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IMessageReportedStore
+internal interface IMessageReportedStore
 {
     /// <summary>
     /// Retrieve all reported messages with the correct forumID argument.

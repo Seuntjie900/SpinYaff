@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="WatchForum"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IWatchForumStore
+internal interface IWatchForumStore
 {
     /// <summary>
     /// Add a new WatchForum

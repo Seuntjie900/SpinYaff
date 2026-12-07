@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="Poll"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IPollStore
+internal interface IPollStore
 {
     /// <summary>
     /// Get the Poll with all Choices

@@ -38,7 +38,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="Attachment"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IAttachmentStore
+internal interface IAttachmentStore
 {
     /// <summary>
     /// Gets All User Attachments by Board ID as paged Result

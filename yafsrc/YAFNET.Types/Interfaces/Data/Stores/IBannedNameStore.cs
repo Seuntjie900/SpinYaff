@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="BannedName"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IBannedNameStore
+internal interface IBannedNameStore
 {
     /// <summary>
     /// Save or Update Banned Name

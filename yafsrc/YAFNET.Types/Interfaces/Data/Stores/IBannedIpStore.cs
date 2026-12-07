@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="BannedIP"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IBannedIpStore
+internal interface IBannedIpStore
 {
     /// <summary>
     /// Save or Update Banned IP

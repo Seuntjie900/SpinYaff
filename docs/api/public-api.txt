@@ -802,10 +802,6 @@ enum YAF.Types.Constants.TopicListMode
     User = 3
     Watch = 2
 
-enum YAF.Types.Constants.UpdateDBFailureType
-    AppSettingsWrite = 1
-    None = 0
-
 enum YAF.Types.Constants.UserNotificationSetting
     NoNotification = 10
     TopicsIPostToOrSubscribeTo = 30
@@ -1313,14 +1309,6 @@ interface YAF.Types.Interfaces.ILocatablePage
     YAF.Types.Pages.PageDescriptor Descriptor { get; }
     YAF.Types.Pages.PageKey PageKey { get; }
 
-static class YAF.Types.Interfaces.ILocatablePageExtensions
-    static YAF.Types.Interfaces.ILocatablePage GetPage(System.Collections.Generic.IEnumerable<YAF.Types.Interfaces.ILocatablePage> locatablePages, System.String pageName)
-
-interface YAF.Types.Interfaces.INavigatablePage
-    System.Boolean IsDebugOnly { get; }
-    System.String PageCategory { get; }
-    System.String ParentPageName { get; }
-
 interface YAF.Types.Interfaces.IObjectStore : YAF.Types.Interfaces.IReadValue<System.Object>, YAF.Types.Interfaces.IRemoveValue, YAF.Types.Interfaces.IWriteValue<System.Object>
     System.Collections.Generic.IEnumerable<System.Collections.Generic.KeyValuePair<System.String, T>> GetAll<T>()
     System.Object this[System.String key] { get; set; }
@@ -1342,8 +1330,6 @@ interface YAF.Types.Interfaces.IReputation
     System.Threading.Tasks.Task VoteDownAsync(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 userId)
     System.Threading.Tasks.Task VoteUpAsync(YAF.Types.Interfaces.Services.IForumActor actor, System.Int32 userId)
     System.Threading.Tasks.Task<System.Boolean> CanVoteAsync(YAF.Types.Interfaces.Services.IForumActor actor, YAF.Types.Objects.Model.PagedMessage source, System.Boolean voteDown)
-
-interface YAF.Types.Interfaces.IRequireStartupServices
 
 interface YAF.Types.Interfaces.IScopeServiceLocator : System.IDisposable, System.IServiceProvider, YAF.Types.Interfaces.IServiceLocator
 

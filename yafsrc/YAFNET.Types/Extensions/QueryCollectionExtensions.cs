@@ -31,7 +31,7 @@ using Microsoft.AspNetCore.Http;
 /// <summary>
 /// The query collection extensions.
 /// </summary>
-public static class QueryCollectionExtensions
+internal static class QueryCollectionExtensions
 {
     /// <summary>
     /// Gets the first value of <paramref name="paramName"/> in the collection as T or default (Null).

@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="UserAchievement"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IUserAchievementStore
+internal interface IUserAchievementStore
 {
     /// <summary>
     /// Counts the users that have unlocked the achievements.

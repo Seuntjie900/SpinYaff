@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="ProfileCustom"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IProfileCustomStore
+internal interface IProfileCustomStore
 {
     /// <summary>
     /// Gets all Custom Profiles by User

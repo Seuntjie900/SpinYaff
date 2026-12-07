@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="Category"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface ICategoryStore
+internal interface ICategoryStore
 {
     /// <summary>
     /// Gets the highest sort order.

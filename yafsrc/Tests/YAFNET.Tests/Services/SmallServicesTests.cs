@@ -118,7 +118,7 @@ public class SmallServicesTests
     [Description("The page gets the lazy data of the user (e.g. the counts of the menu)")]
     public void Lazy_User_Data_Test()
     {
-        this.board = new TestBoardContext(b => b.RegisterType<DataBroker>().AsSelf(), useDatabase: true);
+        this.board = new TestBoardContext(b => b.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf(), useDatabase: true);
 
         var alice = this.board.Database.AddUser("Alice");
 

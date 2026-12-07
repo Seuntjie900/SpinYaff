@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="GroupPageAccess"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IGroupPageAccessStore
+internal interface IGroupPageAccessStore
 {
     /// <summary>
     /// The pages granted to a group.

@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="SpamWords"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface ISpamWordsStore
+internal interface ISpamWordsStore
 {
     /// <summary>
     /// Saves changes to a word.

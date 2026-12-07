@@ -36,7 +36,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="ActiveAccess"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IActiveAccessStore
+internal interface IActiveAccessStore
 {
     /// <summary>
     /// Sets the Page Access for the specified user

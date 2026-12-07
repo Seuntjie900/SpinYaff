@@ -38,7 +38,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The data operations of <see cref="Forum"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IForumStore
+internal interface IForumStore
 {
     /// <summary>
     /// Saves a Forum or if forumId is null creates a new Forum

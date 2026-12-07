@@ -36,7 +36,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The data operations of <see cref="EventLog"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IEventLogStore
+internal interface IEventLogStore
 {
     /// <summary>
     /// Gets the Event Log (Paged)

@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="AccessMask"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IAccessMaskStore
+internal interface IAccessMaskStore
 {
     /// <summary>
     /// Gets the access mask new forums give to the roles (and a new role gets in the forums): the mask of the

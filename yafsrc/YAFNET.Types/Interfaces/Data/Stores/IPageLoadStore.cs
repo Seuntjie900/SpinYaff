@@ -35,7 +35,7 @@ using YAF.Types.Objects.Model;
 /// The multistep data operations of the page load, the board layout, the lazy user data, the digest and the moderator
 /// list (50-01: the engine behind <c>DataBroker</c>).
 /// </summary>
-public interface IPageLoadStore
+internal interface IPageLoadStore
 {
     /// <summary>
     /// Gets the lazy data of the user (cached).

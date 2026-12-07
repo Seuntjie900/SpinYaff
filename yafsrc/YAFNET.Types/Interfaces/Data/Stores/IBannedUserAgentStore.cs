@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="BannedUserAgent"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IBannedUserAgentStore
+internal interface IBannedUserAgentStore
 {
     /// <summary>
     /// Save or Update Banned Name

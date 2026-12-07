@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="TopicReadTracking"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface ITopicReadTrackingStore
+internal interface ITopicReadTrackingStore
 {
     /// <summary>
     /// The add or update.

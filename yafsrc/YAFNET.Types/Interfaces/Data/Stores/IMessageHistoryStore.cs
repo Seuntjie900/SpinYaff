@@ -36,7 +36,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The data operations of <see cref="MessageHistory"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IMessageHistoryStore
+internal interface IMessageHistoryStore
 {
     /// <summary>
     /// Gets the List of all message changes.

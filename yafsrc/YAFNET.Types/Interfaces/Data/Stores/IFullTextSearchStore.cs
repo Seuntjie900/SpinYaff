@@ -35,7 +35,7 @@ using YAF.Types.Objects;
 /// Lucene search: the forums the user can read, deleted and unapproved posts only in the forums the user moderates,
 /// no deleted or moved topics. Only the EF engine on PostgreSQL has it.
 /// </summary>
-public interface IFullTextSearchStore
+internal interface IFullTextSearchStore
 {
     /// <summary>
     /// The posts whose text or topic subject matches the search, newest first.

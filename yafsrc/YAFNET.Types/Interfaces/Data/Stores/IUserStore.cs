@@ -41,7 +41,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The data operations of <see cref="User"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IUserStore
+internal interface IUserStore
 {
     /// <summary>
     /// Upgrade user, i.e. promote rank if conditions allow it

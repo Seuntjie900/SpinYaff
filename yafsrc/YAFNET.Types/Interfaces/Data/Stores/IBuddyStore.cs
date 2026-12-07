@@ -38,7 +38,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The data operations of <see cref="Buddy"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IBuddyStore
+internal interface IBuddyStore
 {
     /// <summary>
     /// Adds a buddy request. (Should be approved later by "ToUserID")

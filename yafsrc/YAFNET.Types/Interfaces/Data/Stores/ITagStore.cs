@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data operations of <see cref="Tag"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface ITagStore
+internal interface ITagStore
 {
     /// <summary>
     /// Adds New Tag

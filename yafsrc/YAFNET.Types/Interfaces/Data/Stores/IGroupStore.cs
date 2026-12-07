@@ -36,7 +36,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The data operations of <see cref="Group"/> (50-01: the engine behind the repository extensions).
 /// </summary>
-public interface IGroupStore
+internal interface IGroupStore
 {
     /// <summary>
     /// The list.

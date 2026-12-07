@@ -513,3 +513,15 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
    (unsupported): `YafDbContext`, `IYafDbProvider`, `IYafMaintenanceSql`, `IYafFullTextSearchSql`, `YafDbNames`,
    the options and property-builder extensions and `YafMigration`/`YafMigrationSql`/`YafMigrator`/`YafMigrationNames`,
    as the document classifies them. `YAF.Tests.EfParity` (74, against the three servers) passes too.
+8. **Hidden, area 2: the store interfaces of `YAF.Types`** (67 types `internal`): the 60 interfaces of
+   `YAF.Types.Interfaces.Data.Stores` and the 7 types nothing outside the forum's assemblies uses
+   (`ILocatablePageExtensions`, `INavigatablePage`, `IRequireStartupServices`, `IAuthBase`,
+   `QueryCollectionExtensions`, `SimpleEvent`, `UpdateDBFailureType`). One public signature exposed a store: the
+   constructor of `DataBroker` (public and unsupported, because `YAF`'s `Index` page uses it) is now `internal`;
+   Core's `ServicesModule` creates it with a lambda already, and the seven test classes that registered it with
+   `RegisterType<DataBroker>()` (Autofac sees only public constructors) register the same lambda.
+   The mocking library proxies internal interfaces in two tests, so the `InternalsVisibleTo` list also names
+   `DynamicProxyGenAssembly2` (Castle DynamicProxy; test-only, as the assemblies are not strong-named).
+   `YAF.Types.Interfaces.Data.Stores` and `YAF.Types.Interfaces.Auth` have no public types any more and left the
+   unsupported list. `verify.sh` now compares the failed unit tests by name with the 29 known Lucene failures; the
+   earlier runs had 28 or 29 failures in total, so none was hidden by the old count-only check.

@@ -36,7 +36,7 @@ using System.Threading.Tasks;
 /// The writes raise the repository events where the OrmLite version raised them.
 /// </summary>
 /// <typeparam name="T">The entity type.</typeparam>
-public interface IEntityStore<T>
+internal interface IEntityStore<T>
     where T : class, IEntity, new()
 {
     /// <summary>Deletes all rows.</summary>
@@ -182,7 +182,7 @@ public interface IEntityStore<T>
 /// The generic data operations of an entity with an <c>ID</c> primary key.
 /// </summary>
 /// <typeparam name="T">The entity type.</typeparam>
-public interface IKeyedEntityStore<T> : IEntityStore<T>
+internal interface IKeyedEntityStore<T> : IEntityStore<T>
     where T : class, IEntity, IHaveID, new()
 {
     /// <summary>Deletes the row with the id.</summary>

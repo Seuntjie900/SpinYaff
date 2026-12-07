@@ -30,7 +30,7 @@ using System.Linq;
 /// <summary>
 /// The locatable page extension.
 /// </summary>
-public static class ILocatablePageExtensions
+internal static class ILocatablePageExtensions
 {
     /// <summary>
     /// The get page.
