@@ -498,3 +498,8 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
    70 namespaces with public types that are not supported, and a fourth test fails when a namespace is in neither
    list (or a listed one has no public types any more); `docs/extensions.md` has the same list under "Unsupported
    namespaces". The 10 types of supported namespaces that the inventory makes `internal` are left for step 7.
+6. **`InternalsVisibleTo`** (step 5 of the order). One conditioned item list in `yafsrc/Directory.Build.props`:
+   `YAF.Types`, `YAF.Configuration`, `YAF.Core`, `YAF.Web` and every `YAF.Data*` assembly give access to each other
+   and to `YAF.Tests`, `YAF.Tests.EfParity`, `YAF.Tests.HostIntegration` and `YAF.Tests.UpgradeTests`; not to the web
+   project `YAF` or the sample. The assemblies are not strong-named, so the names suffice. The single entry of
+   `YAFNET.Data.SqlServer.csproj` (to `YAF.Tests`) is now part of the list. Nothing is `internal` yet.
