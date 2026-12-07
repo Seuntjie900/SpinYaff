@@ -34,7 +34,7 @@ using System.Collections.Generic;
 /// <typeparam name="TModule">
 /// The module type based on IBaseModule.
 /// </typeparam>
-public class StandardModuleManager<TModule> : IModuleManager<TModule>
+internal class StandardModuleManager<TModule> : IModuleManager<TModule>
     where TModule : IModuleDefinition
 {
     /// <summary>

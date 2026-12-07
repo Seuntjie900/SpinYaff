@@ -30,7 +30,7 @@ using YAF.Types.Attributes;
 /// Stop watch start/stop
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class StartStopWatch : IHandleEvent<ForumPageInitEvent>
+internal class StartStopWatch : IHandleEvent<ForumPageInitEvent>
 {
     /// <summary>
     /// The _stop watch.

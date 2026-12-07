@@ -29,7 +29,7 @@ using System.Text.RegularExpressions;
 /// <summary>
 /// For basic regex with no variables
 /// </summary>
-public class SimpleRegexReplaceRule : BaseReplaceRule
+internal class SimpleRegexReplaceRule : BaseReplaceRule
 {
     /// <summary>
     ///   The replace regex.

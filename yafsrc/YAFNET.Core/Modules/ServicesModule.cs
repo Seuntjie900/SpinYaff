@@ -41,7 +41,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// Registers all Service Modules
 /// </summary>
-public class ServicesModule : BaseModule
+internal class ServicesModule : BaseModule
 {
     /// <summary>
     /// Loads the specified container builder.

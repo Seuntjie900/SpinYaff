@@ -30,7 +30,7 @@ using System.Security.Cryptography;
 /// <summary>
 /// Handles the collection of replacement tags and can also pull the HTML out of the text making a new replacement tag
 /// </summary>
-public class ReplaceBlocksCollection : IReplaceBlocks
+internal class ReplaceBlocksCollection : IReplaceBlocks
 {
     /// <summary>
     ///   The current index.

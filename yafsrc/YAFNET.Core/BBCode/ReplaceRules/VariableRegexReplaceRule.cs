@@ -30,7 +30,7 @@ using System.Web;
 /// <summary>
 /// For complex regex with variable/default and truncate support
 /// </summary>
-public class VariableRegexReplaceRule : SimpleRegexReplaceRule
+internal class VariableRegexReplaceRule : SimpleRegexReplaceRule
 {
     /// <summary>
     ///   The variable defaults.

@@ -33,7 +33,7 @@ using YAF.Types.Attributes;
 /// The linked topic clean up task forum module.
 /// </summary>
 [Module("Linked Topic Clean Up Task Starting Module", "Tiny Gecko", 1)]
-public class LinkedTopicCleanUpTaskForumModule : BaseForumModule
+internal class LinkedTopicCleanUpTaskForumModule : BaseForumModule
 {
     /// <summary>
     /// The init.

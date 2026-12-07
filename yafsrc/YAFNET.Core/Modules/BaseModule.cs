@@ -38,7 +38,7 @@ using YAF.Core.BaseModules;
 /// <summary>
 /// The base module.
 /// </summary>
-public abstract class BaseModule : Autofac.Module, IHaveSortOrder
+internal abstract class BaseModule : Autofac.Module, IHaveSortOrder
 {
     /// <summary>
     /// The assemblies of the forum (YAF*.dll) and some libraries, loaded once.

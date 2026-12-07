@@ -30,7 +30,7 @@ using YAF.Core.Extensibility;
 /// Registers the services of the extensions with the container (<see cref="IForumExtension.ConfigureContainer"/>)
 /// and the installer of the extensions.
 /// </summary>
-public class ForumExtensionsModule : BaseModule
+internal class ForumExtensionsModule : BaseModule
 {
     /// <inheritdoc />
     protected override void Load(ContainerBuilder builder)

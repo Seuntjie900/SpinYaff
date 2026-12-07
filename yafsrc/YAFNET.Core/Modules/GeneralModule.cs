@@ -37,7 +37,7 @@ using YAF.Types.Interfaces.Events;
 /// <summary>
 /// The general module.
 /// </summary>
-public class GeneralModule : BaseModule
+internal class GeneralModule : BaseModule
 {
     /// <summary>
     /// The load.

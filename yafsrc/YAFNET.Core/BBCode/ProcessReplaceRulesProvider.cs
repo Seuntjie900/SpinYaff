@@ -30,7 +30,7 @@ using System.Collections.Generic;
 /// Gets an instance of replace rules and uses
 ///   caching if possible.
 /// </summary>
-public class ProcessReplaceRulesProvider : IHaveServiceLocator, IReadOnlyProvider<IProcessReplaceRules>
+internal class ProcessReplaceRulesProvider : IHaveServiceLocator, IReadOnlyProvider<IProcessReplaceRules>
 {
     /// <summary>
     ///   The inject services.

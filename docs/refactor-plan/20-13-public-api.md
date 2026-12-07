@@ -541,3 +541,11 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
     policies of `YAF.Core.Security.Authorization`) are unchanged. The snapshot loses the five implementations that
     were public in supported namespaces (`ExtensionSettingsService`, `ForumExtensionInstaller`, `ForumAuthorization`,
     `ForumAuthorizationHandler`, `ForumClaimsTransformation`); `YAF.Core.Security.PageRules` left the unsupported list.
+11. **Hidden, area 5: BBCode engine, base modules, forum modules, Autofac modules** (30 types `internal`):
+    `YAF.Core.BBCode` (4: `HighLighter`, `ProcessReplaceRules`, its provider, `ReplaceBlocksCollection`) and the
+    9 replace rules of `YAF.Core.BBCode.ReplaceRules`; `YAF.Core.BaseModules` (6: `BaseForumModule`,
+    `ModuleScanner`, `PageBBCodeRegistration`, `PmFriendNotification`, `StandardModuleManager<T>`, `StartStopWatch`);
+    the 5 task modules of `YAF.Core.ForumModules`; the 6 Autofac modules of `YAF.Core.Modules`. All are found by the
+    Autofac scans (`RegisterAssemblyTypes`, the module scan), which include internal types. The BBCode modules that
+    the database names by type (`YAF.Web.BBCodes`) stay public. `YAF.Core.BBCode.ReplaceRules`, `YAF.Core.BaseModules`,
+    `YAF.Core.ForumModules` and `YAF.Core.Modules` left the unsupported list.

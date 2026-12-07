@@ -32,7 +32,7 @@ using System.Reflection;
 /// <summary>
 /// The module scanner
 /// </summary>
-public static class ModuleScanner
+internal static class ModuleScanner
 {
     /// <summary>
     /// The get modules.

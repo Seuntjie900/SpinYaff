@@ -33,7 +33,7 @@ using YAF.Types.Attributes;
 /// <summary>
 /// The dynamic services module.
 /// </summary>
-public class DynamicServicesModule : BaseModule
+internal class DynamicServicesModule : BaseModule
 {
     /// <summary>
     /// The sort order.

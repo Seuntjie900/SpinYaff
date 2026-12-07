@@ -31,7 +31,7 @@ using Autofac.Core;
 /// <summary>
 /// The bootstrap module.
 /// </summary>
-public class BootstrapModule : BaseModule
+internal class BootstrapModule : BaseModule
 {
     /// <summary>
     /// Bootstrap module is always called first
