@@ -42,7 +42,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 ///     The EF implementation of <see cref="IPageLoadStore"/> (50-08).
 /// </summary>
-public class EfPageLoadStore : IPageLoadStore, IHaveServiceLocator
+internal class EfPageLoadStore : IPageLoadStore, IHaveServiceLocator
 {
     /// <summary>
     /// The context factory.

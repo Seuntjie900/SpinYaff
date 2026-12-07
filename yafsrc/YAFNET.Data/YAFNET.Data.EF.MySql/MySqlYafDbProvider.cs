@@ -37,7 +37,7 @@ using YAF.Types.Models;
 /// The MySQL provider of the EF data layer (50-13), on Oracle's MySql.EntityFrameworkCore (Pomelo has no version for
 /// EF Core 10).
 /// </summary>
-public class MySqlYafDbProvider : IYafDbProvider
+internal class MySqlYafDbProvider : IYafDbProvider
 {
     /// <summary>
     /// The provider name (<c>BoardConfiguration.ConnectionProviderName</c>), the same as the OrmLite provider's.

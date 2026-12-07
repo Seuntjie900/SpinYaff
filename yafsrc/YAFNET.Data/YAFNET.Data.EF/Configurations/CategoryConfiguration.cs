@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="Category"/> (table <c>Category</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class CategoryConfiguration(YafDbNames names) : IEntityTypeConfiguration<Category>
+internal sealed class CategoryConfiguration(YafDbNames names) : IEntityTypeConfiguration<Category>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Category> builder)

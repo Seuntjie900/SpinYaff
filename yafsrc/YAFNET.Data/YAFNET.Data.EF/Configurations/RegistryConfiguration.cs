@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="Registry"/> (table <c>Registry</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class RegistryConfiguration(YafDbNames names) : IEntityTypeConfiguration<Registry>
+internal sealed class RegistryConfiguration(YafDbNames names) : IEntityTypeConfiguration<Registry>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Registry> builder)

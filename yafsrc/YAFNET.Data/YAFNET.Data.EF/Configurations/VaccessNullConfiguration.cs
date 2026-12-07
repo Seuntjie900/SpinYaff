@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="VaccessNull"/> (view <c>vaccess_null</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class VaccessNullConfiguration(YafDbNames names) : IEntityTypeConfiguration<VaccessNull>
+internal sealed class VaccessNullConfiguration(YafDbNames names) : IEntityTypeConfiguration<VaccessNull>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<VaccessNull> builder)

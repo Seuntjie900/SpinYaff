@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="ReputationVote"/> (table <c>ReputationVote</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class ReputationVoteConfiguration(YafDbNames names) : IEntityTypeConfiguration<ReputationVote>
+internal sealed class ReputationVoteConfiguration(YafDbNames names) : IEntityTypeConfiguration<ReputationVote>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<ReputationVote> builder)

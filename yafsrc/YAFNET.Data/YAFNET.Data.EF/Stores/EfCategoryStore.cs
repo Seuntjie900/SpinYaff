@@ -39,7 +39,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfCategoryStore(IRepository<Category> repository, IYafDbContextFactory factory) : ICategoryStore
+internal class EfCategoryStore(IRepository<Category> repository, IYafDbContextFactory factory) : ICategoryStore
 {
     /// <inheritdoc />
     public int GetHighestSortOrder()

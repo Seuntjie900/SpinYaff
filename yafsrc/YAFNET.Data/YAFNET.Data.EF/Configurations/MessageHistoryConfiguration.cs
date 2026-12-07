@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="MessageHistory"/> (table <c>MessageHistory</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class MessageHistoryConfiguration(YafDbNames names) : IEntityTypeConfiguration<MessageHistory>
+internal sealed class MessageHistoryConfiguration(YafDbNames names) : IEntityTypeConfiguration<MessageHistory>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<MessageHistory> builder)

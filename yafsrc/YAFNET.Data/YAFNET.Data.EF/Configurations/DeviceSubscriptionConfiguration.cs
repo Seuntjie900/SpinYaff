@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="DeviceSubscription"/> (table <c>DeviceSubscription</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class DeviceSubscriptionConfiguration(YafDbNames names) : IEntityTypeConfiguration<DeviceSubscription>
+internal sealed class DeviceSubscriptionConfiguration(YafDbNames names) : IEntityTypeConfiguration<DeviceSubscription>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<DeviceSubscription> builder)

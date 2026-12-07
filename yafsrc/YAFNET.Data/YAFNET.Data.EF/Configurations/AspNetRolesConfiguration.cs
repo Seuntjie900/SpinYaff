@@ -33,7 +33,7 @@ using YAF.Types.Models.Identity;
 /// The mapping of <see cref="AspNetRoles"/> (table <c>AspNetRoles</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class AspNetRolesConfiguration(YafDbNames names) : IEntityTypeConfiguration<AspNetRoles>
+internal sealed class AspNetRolesConfiguration(YafDbNames names) : IEntityTypeConfiguration<AspNetRoles>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<AspNetRoles> builder)

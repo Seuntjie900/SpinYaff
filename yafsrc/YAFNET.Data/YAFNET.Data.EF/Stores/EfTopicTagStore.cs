@@ -40,7 +40,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfTopicTagStore(IRepository<TopicTag> repository, IYafDbContextFactory factory) : ITopicTagStore
+internal class EfTopicTagStore(IRepository<TopicTag> repository, IYafDbContextFactory factory) : ITopicTagStore
 {
     /// <inheritdoc />
     public void Add(int tagId, int topicId)

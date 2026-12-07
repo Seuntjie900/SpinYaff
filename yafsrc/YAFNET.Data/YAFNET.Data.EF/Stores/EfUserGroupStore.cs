@@ -40,7 +40,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfUserGroupStore(IRepository<UserGroup> repository, IYafDbContextFactory factory) : IUserGroupStore
+internal class EfUserGroupStore(IRepository<UserGroup> repository, IYafDbContextFactory factory) : IUserGroupStore
 {
     /// <inheritdoc />
     public List<Group> List(int userId)

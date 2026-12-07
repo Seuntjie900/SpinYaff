@@ -42,7 +42,7 @@ using ServiceStack.OrmLite;
 /// the member initializations of <c>UpdateOnly</c>/<c>UpdateAdd</c> (<c>() =&gt; new T { A = a }</c>) to the setters of
 /// <c>ExecuteUpdate</c>, and the OrmLite helpers in criteria (<c>Sql.In</c>) to LINQ.
 /// </summary>
-public static class EntityExpressions
+internal static class EntityExpressions
 {
     private readonly static MethodInfo EnumerableContains = typeof(Enumerable).GetMethods()
         .Single(m => m.Name == nameof(Enumerable.Contains) && m.GetParameters().Length == 2);

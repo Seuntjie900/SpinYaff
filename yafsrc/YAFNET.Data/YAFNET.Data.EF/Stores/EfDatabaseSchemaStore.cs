@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// The EF schema (50-04): the migrations of the provider assembly (the baseline and the ones after it).
 /// </summary>
 /// <param name="factory">The context factory.</param>
-public class EfDatabaseSchemaStore(IYafDbContextFactory factory) : IDatabaseSchemaStore
+internal class EfDatabaseSchemaStore(IYafDbContextFactory factory) : IDatabaseSchemaStore
 {
     /// <inheritdoc />
     public void Create()

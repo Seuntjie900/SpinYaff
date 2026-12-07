@@ -40,7 +40,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfUserAlbumImageStore(IRepository<UserAlbumImage> repository, IYafDbContextFactory factory) : IUserAlbumImageStore
+internal class EfUserAlbumImageStore(IRepository<UserAlbumImage> repository, IYafDbContextFactory factory) : IUserAlbumImageStore
 {
     /// <inheritdoc />
     public long CountAlbumImages(int albumId)

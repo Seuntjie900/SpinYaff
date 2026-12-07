@@ -41,7 +41,7 @@ using ForumConfiguration = YAF.Types.Objects.BoardConfiguration;
 /// <summary>
 /// Creates the contexts of the EF stores (50-05).
 /// </summary>
-public interface IYafDbContextFactory
+internal interface IYafDbContextFactory
 {
     /// <summary>
     /// Gets whether an EF provider is installed for the database of the forum
@@ -78,7 +78,7 @@ public interface IYafDbContextFactory
 /// timeout of the board configuration and the connection string <c>DefaultConnection</c>. The contexts do not track
 /// the entities they read (OrmLite is stateless as well): the writes attach, update or use <c>ExecuteUpdate</c>.
 /// </summary>
-public class YafDbContextFactory : IYafDbContextFactory
+internal class YafDbContextFactory : IYafDbContextFactory
 {
     /// <summary>
     /// The size of the context pool.

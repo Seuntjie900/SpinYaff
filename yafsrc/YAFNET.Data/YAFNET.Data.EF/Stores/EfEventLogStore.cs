@@ -41,7 +41,7 @@ using YAF.Types.Objects.Model;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfEventLogStore(IRepository<EventLog> repository, IYafDbContextFactory factory) : IEventLogStore
+internal class EfEventLogStore(IRepository<EventLog> repository, IYafDbContextFactory factory) : IEventLogStore
 {
     /// <summary>
     /// The event types of the spam log.

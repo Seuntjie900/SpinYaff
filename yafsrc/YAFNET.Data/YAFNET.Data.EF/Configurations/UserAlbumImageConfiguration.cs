@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="UserAlbumImage"/> (table <c>UserAlbumImage</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class UserAlbumImageConfiguration(YafDbNames names) : IEntityTypeConfiguration<UserAlbumImage>
+internal sealed class UserAlbumImageConfiguration(YafDbNames names) : IEntityTypeConfiguration<UserAlbumImage>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<UserAlbumImage> builder)

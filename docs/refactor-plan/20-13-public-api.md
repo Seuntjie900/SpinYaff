@@ -503,3 +503,13 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
    and to `YAF.Tests`, `YAF.Tests.EfParity`, `YAF.Tests.HostIntegration` and `YAF.Tests.UpgradeTests`; not to the web
    project `YAF` or the sample. The assemblies are not strong-named, so the names suffice. The single entry of
    `YAFNET.Data.SqlServer.csproj` (to `YAF.Tests`) is now part of the list. Nothing is `internal` yet.
+7. **Hidden, area 1: the EF assemblies** (137 types `internal`). `YAF.Data.EF`: the 68 entity configurations, the
+   43 stores (`EfEntityStore<T>`, `EfKeyedEntityStore<T>` and the nested `SearchHit` included), the 4
+   infrastructure types (`EfDataModule`, `YafDbContextFactory`, `IYafDbContextFactory`, the OrmLite null-semantics
+   interceptor), `YafModel`, `YafModelCacheKeyFactory`, `YafDbContextOptionsExtension`. The three providers: the
+   Autofac modules, design-time factories, `*YafDbProvider`, maintenance and full-text SQL, names, the MySQL lock
+   interceptor and the migrations (`Baseline`, PostgreSQL `FullTextSearch`; their designer parts have no modifier).
+   EF finds migrations and the Autofac module scan finds modules among non-public types too. Still public
+   (unsupported): `YafDbContext`, `IYafDbProvider`, `IYafMaintenanceSql`, `IYafFullTextSearchSql`, `YafDbNames`,
+   the options and property-builder extensions and `YafMigration`/`YafMigrationSql`/`YafMigrator`/`YafMigrationNames`,
+   as the document classifies them. `YAF.Tests.EfParity` (74, against the three servers) passes too.

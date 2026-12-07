@@ -41,7 +41,7 @@ using YAF.Types.Objects;
 /// (<see cref="IYafDbProvider.FullTextSearch"/>), the posts of the results read like the index feed.
 /// </summary>
 /// <param name="factory">The context factory.</param>
-public class EfFullTextSearchStore(IYafDbContextFactory factory) : IFullTextSearchStore
+internal class EfFullTextSearchStore(IYafDbContextFactory factory) : IFullTextSearchStore
 {
     /// <inheritdoc />
     public async Task<List<(int MessageId, int TopicId)>> FindMessagesAsync(
@@ -136,7 +136,7 @@ public class EfFullTextSearchStore(IYafDbContextFactory factory) : IFullTextSear
     /// <summary>
     /// A row of the results.
     /// </summary>
-    public sealed class SearchHit
+    internal sealed class SearchHit
     {
         /// <summary>
         /// Gets or sets the post.

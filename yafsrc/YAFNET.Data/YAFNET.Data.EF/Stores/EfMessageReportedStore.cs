@@ -41,7 +41,7 @@ using YAF.Types.Objects.Model;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfMessageReportedStore(IRepository<MessageReported> repository, IYafDbContextFactory factory) : IMessageReportedStore
+internal class EfMessageReportedStore(IRepository<MessageReported> repository, IYafDbContextFactory factory) : IMessageReportedStore
 {
     /// <inheritdoc />
     public async Task<List<ReportedMessage>> ListReportedAsync(int forumId)

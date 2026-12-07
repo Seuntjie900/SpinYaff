@@ -33,7 +33,7 @@ using YAF.Types.Models.Identity;
 /// The mapping of <see cref="AspNetUserClaims"/> (table <c>AspNetUserClaims</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class AspNetUserClaimsConfiguration(YafDbNames names) : IEntityTypeConfiguration<AspNetUserClaims>
+internal sealed class AspNetUserClaimsConfiguration(YafDbNames names) : IEntityTypeConfiguration<AspNetUserClaims>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<AspNetUserClaims> builder)

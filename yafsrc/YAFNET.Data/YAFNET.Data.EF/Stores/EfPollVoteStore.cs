@@ -39,7 +39,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfPollVoteStore(IRepository<PollVote> repository, IYafDbContextFactory factory) : IPollVoteStore
+internal class EfPollVoteStore(IRepository<PollVote> repository, IYafDbContextFactory factory) : IPollVoteStore
 {
     /// <inheritdoc />
     public List<PollVote> VoteCheck(int pollId, int userId)

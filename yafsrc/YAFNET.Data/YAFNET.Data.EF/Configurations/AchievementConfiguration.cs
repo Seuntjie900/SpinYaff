@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="Achievement"/> (table <c>Achievement</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class AchievementConfiguration(YafDbNames names) : IEntityTypeConfiguration<Achievement>
+internal sealed class AchievementConfiguration(YafDbNames names) : IEntityTypeConfiguration<Achievement>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Achievement> builder)

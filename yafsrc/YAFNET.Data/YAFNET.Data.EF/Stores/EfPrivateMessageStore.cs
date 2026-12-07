@@ -40,7 +40,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfPrivateMessageStore(IRepository<PrivateMessage> repository, IYafDbContextFactory factory) : IPrivateMessageStore
+internal class EfPrivateMessageStore(IRepository<PrivateMessage> repository, IYafDbContextFactory factory) : IPrivateMessageStore
 {
     /// <inheritdoc />
     public async Task<List<PrivateMessage>> GetConversationAsync(int userId, int toUserId)

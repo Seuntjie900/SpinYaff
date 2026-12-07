@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="Medal"/> (table <c>Medal</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class MedalConfiguration(YafDbNames names) : IEntityTypeConfiguration<Medal>
+internal sealed class MedalConfiguration(YafDbNames names) : IEntityTypeConfiguration<Medal>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Medal> builder)

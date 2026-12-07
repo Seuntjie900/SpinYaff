@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="ExternalLink"/> (table <c>ExternalLink</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class ExternalLinkConfiguration(YafDbNames names) : IEntityTypeConfiguration<ExternalLink>
+internal sealed class ExternalLinkConfiguration(YafDbNames names) : IEntityTypeConfiguration<ExternalLink>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<ExternalLink> builder)

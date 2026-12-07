@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="Message"/> (table <c>Message</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class MessageConfiguration(YafDbNames names) : IEntityTypeConfiguration<Message>
+internal sealed class MessageConfiguration(YafDbNames names) : IEntityTypeConfiguration<Message>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Message> builder)

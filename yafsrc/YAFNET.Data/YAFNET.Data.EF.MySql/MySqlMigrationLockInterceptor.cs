@@ -37,7 +37,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 /// upgrade tests). The wait gets a timeout of a day (an other install or upgrade of the forum runs), and the result
 /// is a BIGINT as on MySQL (MariaDB returns an INT, the provider reads a long).
 /// </summary>
-public sealed partial class MySqlMigrationLockInterceptor : DbCommandInterceptor
+internal sealed partial class MySqlMigrationLockInterceptor : DbCommandInterceptor
 {
     /// <summary>
     /// The instance.

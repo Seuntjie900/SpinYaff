@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="BBCode"/> (table <c>BBCode</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class BBCodeConfiguration(YafDbNames names) : IEntityTypeConfiguration<BBCode>
+internal sealed class BBCodeConfiguration(YafDbNames names) : IEntityTypeConfiguration<BBCode>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<BBCode> builder)

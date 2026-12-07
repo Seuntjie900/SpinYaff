@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="Group"/> (table <c>Group</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class GroupConfiguration(YafDbNames names) : IEntityTypeConfiguration<Group>
+internal sealed class GroupConfiguration(YafDbNames names) : IEntityTypeConfiguration<Group>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Group> builder)

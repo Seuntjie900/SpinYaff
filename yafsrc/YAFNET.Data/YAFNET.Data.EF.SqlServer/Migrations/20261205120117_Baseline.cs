@@ -7,7 +7,7 @@ using YAF.Data.EF.Migrations;
 namespace YAF.Data.EF.SqlServer.Migrations
 {
     /// <inheritdoc />
-    public partial class Baseline : YafMigration
+    internal partial class Baseline : YafMigration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)

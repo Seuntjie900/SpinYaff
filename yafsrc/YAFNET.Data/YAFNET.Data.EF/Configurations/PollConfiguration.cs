@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="Poll"/> (table <c>Poll</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class PollConfiguration(YafDbNames names) : IEntityTypeConfiguration<Poll>
+internal sealed class PollConfiguration(YafDbNames names) : IEntityTypeConfiguration<Poll>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Poll> builder)

@@ -33,7 +33,7 @@ using System.Linq;
 /// <c>FullTextSearch</c>). The text search configuration is <c>simple</c>: no stemming and no stop words, the same for
 /// every language of a board.
 /// </summary>
-public sealed class PostgreSqlFullTextSearchSql : IYafFullTextSearchSql
+internal sealed class PostgreSqlFullTextSearchSql : IYafFullTextSearchSql
 {
     /// <summary>
     /// The text search configuration of the columns and the queries.

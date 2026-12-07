@@ -44,7 +44,7 @@ using YAF.Types.Objects;
 /// OrmLite engine.
 /// </summary>
 /// <param name="factory">The context factory.</param>
-public class EfDatabaseMaintenanceStore(IYafDbContextFactory factory) : IDatabaseMaintenanceStore
+internal class EfDatabaseMaintenanceStore(IYafDbContextFactory factory) : IDatabaseMaintenanceStore
 {
     /// <inheritdoc />
     public string ServerName

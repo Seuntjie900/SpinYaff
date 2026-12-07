@@ -30,7 +30,7 @@ using Autofac;
 /// <summary>
 /// Registers the PostgreSQL provider of the EF data layer (50-05).
 /// </summary>
-public class PostgreSqlEfModule : Module
+internal class PostgreSqlEfModule : Module
 {
     /// <inheritdoc />
     protected override void Load(ContainerBuilder builder)

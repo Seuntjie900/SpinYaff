@@ -124,7 +124,7 @@ public class YafDbContext : DbContext
 /// <summary>
 /// The options extension that carries the forum names and provider into the context and its model cache key.
 /// </summary>
-public sealed class YafDbContextOptionsExtension : IDbContextOptionsExtension
+internal sealed class YafDbContextOptionsExtension : IDbContextOptionsExtension
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="YafDbContextOptionsExtension"/> class.
@@ -197,7 +197,7 @@ public sealed class YafDbContextOptionsExtension : IDbContextOptionsExtension
 /// <summary>
 /// The model cache key factory: one model per context type, names (qualifier, schema) and provider.
 /// </summary>
-public sealed class YafModelCacheKeyFactory : IModelCacheKeyFactory
+internal sealed class YafModelCacheKeyFactory : IModelCacheKeyFactory
 {
     /// <inheritdoc />
     public object Create(DbContext context, bool designTime)

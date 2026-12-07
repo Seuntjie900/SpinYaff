@@ -39,7 +39,7 @@ using YAF.Types.Objects.Model;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfActiveStore(IRepository<Active> repository, IYafDbContextFactory factory) : IActiveStore
+internal class EfActiveStore(IRepository<Active> repository, IYafDbContextFactory factory) : IActiveStore
 {
     /// <inheritdoc />
     public List<ActiveUser> ListForum(int forumId)

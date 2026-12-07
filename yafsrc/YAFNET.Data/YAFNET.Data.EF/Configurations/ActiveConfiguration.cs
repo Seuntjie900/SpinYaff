@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="Active"/> (table <c>Active</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class ActiveConfiguration(YafDbNames names) : IEntityTypeConfiguration<Active>
+internal sealed class ActiveConfiguration(YafDbNames names) : IEntityTypeConfiguration<Active>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Active> builder)

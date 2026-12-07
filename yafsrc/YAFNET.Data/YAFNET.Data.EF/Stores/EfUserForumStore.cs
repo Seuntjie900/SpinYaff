@@ -39,7 +39,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfUserForumStore(IRepository<UserForum> repository, IYafDbContextFactory factory) : IUserForumStore
+internal class EfUserForumStore(IRepository<UserForum> repository, IYafDbContextFactory factory) : IUserForumStore
 {
     /// <inheritdoc />
     public bool Delete(int userId, int forumId)

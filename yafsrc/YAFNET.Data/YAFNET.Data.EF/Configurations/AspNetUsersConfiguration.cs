@@ -33,7 +33,7 @@ using YAF.Types.Models.Identity;
 /// The mapping of <see cref="AspNetUsers"/> (table <c>AspNetUsers</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class AspNetUsersConfiguration(YafDbNames names) : IEntityTypeConfiguration<AspNetUsers>
+internal sealed class AspNetUsersConfiguration(YafDbNames names) : IEntityTypeConfiguration<AspNetUsers>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<AspNetUsers> builder)

@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="SpamWords"/> (table <c>Spam_Words</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class SpamWordsConfiguration(YafDbNames names) : IEntityTypeConfiguration<SpamWords>
+internal sealed class SpamWordsConfiguration(YafDbNames names) : IEntityTypeConfiguration<SpamWords>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<SpamWords> builder)

@@ -39,7 +39,7 @@ using YAF.Types.Models;
 /// The EF implementation of <see cref="IProfileCustomStore"/> (50-07).
 /// </summary>
 /// <param name="factory">The context factory.</param>
-public class EfProfileCustomStore(IYafDbContextFactory factory) : IProfileCustomStore
+internal class EfProfileCustomStore(IYafDbContextFactory factory) : IProfileCustomStore
 {
     /// <inheritdoc />
     public List<Tuple<ProfileCustom, ProfileDefinition>> ListByUser(int userId)

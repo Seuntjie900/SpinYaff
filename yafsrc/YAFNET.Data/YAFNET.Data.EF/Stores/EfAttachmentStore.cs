@@ -45,7 +45,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfAttachmentStore(IRepository<Attachment> repository, IYafDbContextFactory factory) : IAttachmentStore
+internal class EfAttachmentStore(IRepository<Attachment> repository, IYafDbContextFactory factory) : IAttachmentStore
 {
     /// <summary>
     /// The attachment of a post: [attach]id[/attach] (like the bb code, any case).

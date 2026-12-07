@@ -46,7 +46,7 @@ using YAF.Types.Objects.Model;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfMessageStore(IRepository<Message> repository, IYafDbContextFactory factory) : IMessageStore
+internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFactory factory) : IMessageStore
 {
     /// <inheritdoc />
     public bool RepliedTopic(int topicId, int userId)

@@ -39,7 +39,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfRegistryStore(IRepository<Registry> repository, IYafDbContextFactory factory) : IRegistryStore
+internal class EfRegistryStore(IRepository<Registry> repository, IYafDbContextFactory factory) : IRegistryStore
 {
     /// <inheritdoc />
     public void UpdateMaxStats(int boardId)

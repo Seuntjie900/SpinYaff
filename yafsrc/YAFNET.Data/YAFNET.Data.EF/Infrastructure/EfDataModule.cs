@@ -39,7 +39,7 @@ using YAF.Types.Interfaces.Data.Stores;
 /// selects the EF engine (<see cref="DataEngineSelector"/>). The EF providers (<see cref="IYafDbProvider"/>) are
 /// registered by the modules of their assemblies.
 /// </summary>
-public class EfDataModule : Module
+internal class EfDataModule : Module
 {
     /// <inheritdoc />
     protected override void Load(ContainerBuilder builder)

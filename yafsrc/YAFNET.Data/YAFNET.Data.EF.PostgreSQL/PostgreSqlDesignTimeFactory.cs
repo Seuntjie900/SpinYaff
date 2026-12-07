@@ -38,7 +38,7 @@ using YAF.Data.EF.Migrations;
 /// </code>
 /// Then change the base class of the new migration to <see cref="YafMigration"/>.
 /// </summary>
-public class PostgreSqlDesignTimeFactory : IDesignTimeDbContextFactory<YafDbContext>
+internal class PostgreSqlDesignTimeFactory : IDesignTimeDbContextFactory<YafDbContext>
 {
     /// <inheritdoc />
     public YafDbContext CreateDbContext(string[] args)

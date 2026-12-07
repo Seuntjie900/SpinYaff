@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="EventLog"/> (table <c>EventLog</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class EventLogConfiguration(YafDbNames names) : IEntityTypeConfiguration<EventLog>
+internal sealed class EventLogConfiguration(YafDbNames names) : IEntityTypeConfiguration<EventLog>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<EventLog> builder)

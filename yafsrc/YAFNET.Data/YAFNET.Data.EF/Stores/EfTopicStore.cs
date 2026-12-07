@@ -45,7 +45,7 @@ using YAF.Types.Objects.Model;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory factory) : ITopicStore
+internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory factory) : ITopicStore
 {
     /// <inheritdoc />
     public async Task<Topic> GetTopicFromMessageAsync(int messageId)

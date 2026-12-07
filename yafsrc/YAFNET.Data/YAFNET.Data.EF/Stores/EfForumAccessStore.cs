@@ -40,7 +40,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfForumAccessStore(IRepository<ForumAccess> repository, IYafDbContextFactory factory) : IForumAccessStore
+internal class EfForumAccessStore(IRepository<ForumAccess> repository, IYafDbContextFactory factory) : IForumAccessStore
 {
     /// <inheritdoc />
     public async Task InitialAssignGroupAsync(int groupId, int accessMaskId)

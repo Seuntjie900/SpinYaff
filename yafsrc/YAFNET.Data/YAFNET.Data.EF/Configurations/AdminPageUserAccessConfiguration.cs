@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="AdminPageUserAccess"/> (table <c>AdminPageUserAccess</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class AdminPageUserAccessConfiguration(YafDbNames names) : IEntityTypeConfiguration<AdminPageUserAccess>
+internal sealed class AdminPageUserAccessConfiguration(YafDbNames names) : IEntityTypeConfiguration<AdminPageUserAccess>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<AdminPageUserAccess> builder)

@@ -38,7 +38,7 @@ using YAF.Data.EF.Migrations;
 /// </code>
 /// Then change the base class of the new migration to <see cref="YafMigration"/>.
 /// </summary>
-public class MySqlDesignTimeFactory : IDesignTimeDbContextFactory<YafDbContext>
+internal class MySqlDesignTimeFactory : IDesignTimeDbContextFactory<YafDbContext>
 {
     /// <inheritdoc />
     public YafDbContext CreateDbContext(string[] args)

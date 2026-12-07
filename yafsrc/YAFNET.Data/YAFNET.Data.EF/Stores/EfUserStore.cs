@@ -49,7 +49,7 @@ using YAF.Types.Objects.Model;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfUserStore(IRepository<User> repository, IYafDbContextFactory factory) : IUserStore
+internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory factory) : IUserStore
 {
     /// <inheritdoc />
     public async Task PromoteAsync(int userId)

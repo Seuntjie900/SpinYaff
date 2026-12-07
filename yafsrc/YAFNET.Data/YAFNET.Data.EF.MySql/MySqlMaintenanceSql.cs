@@ -31,7 +31,7 @@ using System.Linq;
 /// The database tools on MySQL (50-13): the statements of the OrmLite dialect provider. MySQL has no shrink and no
 /// re-index of a database: both run OPTIMIZE TABLE on the tables of the forum (as on the OrmLite engine).
 /// </summary>
-public class MySqlMaintenanceSql : IYafMaintenanceSql
+internal class MySqlMaintenanceSql : IYafMaintenanceSql
 {
     /// <inheritdoc />
     public string ServerName => "MySQL";

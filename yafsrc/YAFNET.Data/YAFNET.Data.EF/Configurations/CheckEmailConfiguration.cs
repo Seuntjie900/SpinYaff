@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="CheckEmail"/> (table <c>CheckEmail</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class CheckEmailConfiguration(YafDbNames names) : IEntityTypeConfiguration<CheckEmail>
+internal sealed class CheckEmailConfiguration(YafDbNames names) : IEntityTypeConfiguration<CheckEmail>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<CheckEmail> builder)

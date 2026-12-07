@@ -43,7 +43,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfActiveAccessStore(IRepository<ActiveAccess> repository, IYafDbContextFactory factory) : IActiveAccessStore
+internal class EfActiveAccessStore(IRepository<ActiveAccess> repository, IYafDbContextFactory factory) : IActiveAccessStore
 {
     /// <inheritdoc />
     public void InsertPageAccess(int boardId, int userId, bool isGuest)

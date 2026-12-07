@@ -39,7 +39,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfRankStore(IRepository<Rank> repository, IYafDbContextFactory factory) : IRankStore
+internal class EfRankStore(IRepository<Rank> repository, IYafDbContextFactory factory) : IRankStore
 {
     /// <inheritdoc />
     public async Task SaveAsync(int? rankId, int boardId, string name, RankFlags flags, int? minPosts, string style, short sortOrder, string description, int signatureChars, string signatureBBCodes, int userAlbums, int userAlbumImages)

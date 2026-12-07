@@ -29,7 +29,7 @@ using Autofac;
 /// <summary>
 /// Registers the SQL Server provider of the EF data layer (50-13).
 /// </summary>
-public class SqlServerEfModule : Module
+internal class SqlServerEfModule : Module
 {
     /// <inheritdoc />
     protected override void Load(ContainerBuilder builder)

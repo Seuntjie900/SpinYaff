@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="Buddy"/> (table <c>Buddy</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class BuddyConfiguration(YafDbNames names) : IEntityTypeConfiguration<Buddy>
+internal sealed class BuddyConfiguration(YafDbNames names) : IEntityTypeConfiguration<Buddy>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Buddy> builder)

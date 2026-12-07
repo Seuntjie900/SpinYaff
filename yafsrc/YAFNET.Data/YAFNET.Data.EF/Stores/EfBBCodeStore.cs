@@ -39,7 +39,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfBBCodeStore(IRepository<BBCode> repository, IYafDbContextFactory factory) : IBBCodeStore
+internal class EfBBCodeStore(IRepository<BBCode> repository, IYafDbContextFactory factory) : IBBCodeStore
 {
     /// <inheritdoc />
     public async Task SaveAsync(int? codeId, string name, string description, string onClickJs, string displayJs, string editJs, string displayCss, string searchRegEx, string replaceRegEx, string variables, bool? useModule, bool? useToolbar, string moduleClass, int execOrder, int? boardId = null)

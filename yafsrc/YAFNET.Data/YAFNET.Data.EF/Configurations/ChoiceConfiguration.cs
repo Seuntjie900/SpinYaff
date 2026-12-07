@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="Choice"/> (table <c>Choice</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class ChoiceConfiguration(YafDbNames names) : IEntityTypeConfiguration<Choice>
+internal sealed class ChoiceConfiguration(YafDbNames names) : IEntityTypeConfiguration<Choice>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Choice> builder)

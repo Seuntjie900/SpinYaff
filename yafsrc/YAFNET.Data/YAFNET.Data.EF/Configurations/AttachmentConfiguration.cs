@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="Attachment"/> (table <c>Attachment</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class AttachmentConfiguration(YafDbNames names) : IEntityTypeConfiguration<Attachment>
+internal sealed class AttachmentConfiguration(YafDbNames names) : IEntityTypeConfiguration<Attachment>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<Attachment> builder)

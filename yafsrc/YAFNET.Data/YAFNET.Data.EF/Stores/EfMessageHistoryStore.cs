@@ -39,7 +39,7 @@ using YAF.Types.Objects.Model;
 /// The EF implementation of <see cref="IMessageHistoryStore"/> (50-07).
 /// </summary>
 /// <param name="factory">The context factory.</param>
-public class EfMessageHistoryStore(IYafDbContextFactory factory) : IMessageHistoryStore
+internal class EfMessageHistoryStore(IYafDbContextFactory factory) : IMessageHistoryStore
 {
     /// <inheritdoc />
     public List<MessageHistoryTopic> List(int messageId, int daysToClean)

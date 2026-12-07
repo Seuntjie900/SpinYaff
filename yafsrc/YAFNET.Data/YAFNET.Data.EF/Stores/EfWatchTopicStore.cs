@@ -40,7 +40,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfWatchTopicStore(IRepository<WatchTopic> repository, IYafDbContextFactory factory) : IWatchTopicStore
+internal class EfWatchTopicStore(IRepository<WatchTopic> repository, IYafDbContextFactory factory) : IWatchTopicStore
 {
     /// <inheritdoc />
     public async Task AddAsync(int userId, int topicId)

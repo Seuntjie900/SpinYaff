@@ -30,7 +30,7 @@ using System.Text;
 /// <summary>
 /// The database tools on SQL Server (50-13): the statements of the OrmLite dialect provider.
 /// </summary>
-public class SqlServerMaintenanceSql : IYafMaintenanceSql
+internal class SqlServerMaintenanceSql : IYafMaintenanceSql
 {
     /// <inheritdoc />
     public string ServerName => "Microsoft SQL Server";

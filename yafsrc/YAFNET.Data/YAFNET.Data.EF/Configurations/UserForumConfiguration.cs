@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="UserForum"/> (table <c>UserForum</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class UserForumConfiguration(YafDbNames names) : IEntityTypeConfiguration<UserForum>
+internal sealed class UserForumConfiguration(YafDbNames names) : IEntityTypeConfiguration<UserForum>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<UserForum> builder)

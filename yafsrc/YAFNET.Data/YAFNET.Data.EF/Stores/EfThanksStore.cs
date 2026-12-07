@@ -39,7 +39,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfThanksStore(IRepository<Thanks> repository, IYafDbContextFactory factory) : IThanksStore
+internal class EfThanksStore(IRepository<Thanks> repository, IYafDbContextFactory factory) : IThanksStore
 {
     /// <inheritdoc />
     public long ThanksFromUser(int thanksFromUserId)

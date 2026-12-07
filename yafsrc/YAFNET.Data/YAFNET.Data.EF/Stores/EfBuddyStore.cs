@@ -45,7 +45,7 @@ using YAF.Types.Objects.Model;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfBuddyStore(IRepository<Buddy> repository, IYafDbContextFactory factory) : IBuddyStore
+internal class EfBuddyStore(IRepository<Buddy> repository, IYafDbContextFactory factory) : IBuddyStore
 {
     /// <inheritdoc />
     public bool AddRequest(int fromUserId, int toUserId)

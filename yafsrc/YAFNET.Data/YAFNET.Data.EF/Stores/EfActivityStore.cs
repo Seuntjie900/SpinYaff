@@ -43,7 +43,7 @@ using YAF.Types.Notifications;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfActivityStore(IRepository<Activity> repository, IYafDbContextFactory factory) : IActivityStore
+internal class EfActivityStore(IRepository<Activity> repository, IYafDbContextFactory factory) : IActivityStore
 {
     /// <summary>
     /// Counts notifications by type key.

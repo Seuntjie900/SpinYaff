@@ -37,7 +37,7 @@ using YAF.Types.Models;
 /// The EF implementation of <see cref="IUserAchievementStore"/> (50-07).
 /// </summary>
 /// <param name="factory">The context factory.</param>
-public class EfUserAchievementStore(IYafDbContextFactory factory) : IUserAchievementStore
+internal class EfUserAchievementStore(IYafDbContextFactory factory) : IUserAchievementStore
 {
     /// <inheritdoc />
     public Dictionary<int, int> CountUsers(List<int> achievementIds)

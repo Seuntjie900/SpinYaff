@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="IgnoreUser"/> (table <c>IgnoreUser</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class IgnoreUserConfiguration(YafDbNames names) : IEntityTypeConfiguration<IgnoreUser>
+internal sealed class IgnoreUserConfiguration(YafDbNames names) : IEntityTypeConfiguration<IgnoreUser>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<IgnoreUser> builder)

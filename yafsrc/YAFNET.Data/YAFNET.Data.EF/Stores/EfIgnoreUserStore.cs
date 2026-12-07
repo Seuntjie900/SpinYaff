@@ -39,7 +39,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfIgnoreUserStore(IRepository<IgnoreUser> repository, IYafDbContextFactory factory) : IIgnoreUserStore
+internal class EfIgnoreUserStore(IRepository<IgnoreUser> repository, IYafDbContextFactory factory) : IIgnoreUserStore
 {
     /// <inheritdoc />
     public async Task<bool> DeleteAsync(int userId, int ignoreUserId)

@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="VAccessFull"/> (view <c>vaccessfull</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class VAccessFullConfiguration(YafDbNames names) : IEntityTypeConfiguration<VAccessFull>
+internal sealed class VAccessFullConfiguration(YafDbNames names) : IEntityTypeConfiguration<VAccessFull>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<VAccessFull> builder)

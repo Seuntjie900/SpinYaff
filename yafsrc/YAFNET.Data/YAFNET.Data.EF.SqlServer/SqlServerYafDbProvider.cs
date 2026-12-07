@@ -35,7 +35,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 /// <summary>
 /// The SQL Server provider of the EF data layer (50-13).
 /// </summary>
-public class SqlServerYafDbProvider : IYafDbProvider
+internal class SqlServerYafDbProvider : IYafDbProvider
 {
     /// <summary>
     /// The provider name (<c>BoardConfiguration.ConnectionProviderName</c>), the same as the OrmLite provider's.

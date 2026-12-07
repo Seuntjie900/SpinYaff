@@ -36,7 +36,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 /// <summary>
 /// The PostgreSQL provider of the EF data layer (50-02).
 /// </summary>
-public class PostgreSqlYafDbProvider : IYafDbProvider
+internal class PostgreSqlYafDbProvider : IYafDbProvider
 {
     /// <summary>
     /// The provider name (<c>BoardConfiguration.ConnectionProviderName</c>), the same as the OrmLite provider's.
@@ -165,7 +165,7 @@ public class PostgreSqlYafDbProvider : IYafDbProvider
 /// </summary>
 /// <param name="qualifier">The object qualifier.</param>
 /// <param name="schema">The schema.</param>
-public class PostgreSqlYafDbNames(string qualifier, string schema) : YafDbNames(qualifier, schema)
+internal class PostgreSqlYafDbNames(string qualifier, string schema) : YafDbNames(qualifier, schema)
 {
     /// <inheritdoc />
     public override string PrimaryKey(string modelName)

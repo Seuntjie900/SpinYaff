@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="ForumReadTracking"/> (table <c>ForumReadTracking</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class ForumReadTrackingConfiguration(YafDbNames names) : IEntityTypeConfiguration<ForumReadTracking>
+internal sealed class ForumReadTrackingConfiguration(YafDbNames names) : IEntityTypeConfiguration<ForumReadTracking>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<ForumReadTracking> builder)

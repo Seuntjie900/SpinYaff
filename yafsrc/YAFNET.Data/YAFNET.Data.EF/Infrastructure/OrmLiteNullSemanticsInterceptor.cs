@@ -44,7 +44,7 @@ using Microsoft.EntityFrameworkCore.Diagnostics;
 /// A comparison with the constant <c>null</c> is not changed. EF drops the checks of the columns it knows are not
 /// null; the column of an outer join keeps it, as in OrmLite.
 /// </summary>
-public sealed class OrmLiteNullSemanticsInterceptor : IQueryExpressionInterceptor
+internal sealed class OrmLiteNullSemanticsInterceptor : IQueryExpressionInterceptor
 {
     /// <summary>
     /// Gets the instance.

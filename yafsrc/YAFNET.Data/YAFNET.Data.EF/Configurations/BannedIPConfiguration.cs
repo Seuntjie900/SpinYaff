@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="BannedIP"/> (table <c>BannedIP</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class BannedIPConfiguration(YafDbNames names) : IEntityTypeConfiguration<BannedIP>
+internal sealed class BannedIPConfiguration(YafDbNames names) : IEntityTypeConfiguration<BannedIP>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<BannedIP> builder)

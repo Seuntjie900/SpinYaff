@@ -39,7 +39,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfUserMedalStore(IRepository<UserMedal> repository, IYafDbContextFactory factory) : IUserMedalStore
+internal class EfUserMedalStore(IRepository<UserMedal> repository, IYafDbContextFactory factory) : IUserMedalStore
 {
     /// <inheritdoc />
     public List<Tuple<Medal, UserMedal, User>> List(int? userId, int medalId)

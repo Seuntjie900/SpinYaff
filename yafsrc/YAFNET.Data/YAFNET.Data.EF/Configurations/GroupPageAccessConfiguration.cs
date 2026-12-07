@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="GroupPageAccess"/> (table <c>GroupPageAccess</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class GroupPageAccessConfiguration(YafDbNames names) : IEntityTypeConfiguration<GroupPageAccess>
+internal sealed class GroupPageAccessConfiguration(YafDbNames names) : IEntityTypeConfiguration<GroupPageAccess>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<GroupPageAccess> builder)

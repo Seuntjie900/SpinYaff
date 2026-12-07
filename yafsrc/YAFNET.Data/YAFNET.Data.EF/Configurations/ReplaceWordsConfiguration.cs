@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="ReplaceWords"/> (table <c>Replace_Words</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class ReplaceWordsConfiguration(YafDbNames names) : IEntityTypeConfiguration<ReplaceWords>
+internal sealed class ReplaceWordsConfiguration(YafDbNames names) : IEntityTypeConfiguration<ReplaceWords>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<ReplaceWords> builder)

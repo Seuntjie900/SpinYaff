@@ -29,7 +29,7 @@ using System.Collections.Generic;
 /// <summary>
 /// The database tools on PostgreSQL (50-12): the statements of the OrmLite dialect provider.
 /// </summary>
-public class PostgreSqlMaintenanceSql : IYafMaintenanceSql
+internal class PostgreSqlMaintenanceSql : IYafMaintenanceSql
 {
     /// <inheritdoc />
     public string ServerName => "PostgreSQL";

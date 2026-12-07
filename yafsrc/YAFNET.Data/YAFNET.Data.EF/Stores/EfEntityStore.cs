@@ -50,7 +50,7 @@ using YAF.Types.Interfaces.Data.Stores;
 /// <typeparam name="T">The entity type.</typeparam>
 /// <param name="repository">The repository (board and events).</param>
 /// <param name="factory">The context factory.</param>
-public class EfEntityStore<T>(IRepository<T> repository, IYafDbContextFactory factory) : IEntityStore<T>
+internal class EfEntityStore<T>(IRepository<T> repository, IYafDbContextFactory factory) : IEntityStore<T>
     where T : class, IEntity, new()
 {
     /// <summary>
@@ -511,7 +511,7 @@ public class EfEntityStore<T>(IRepository<T> repository, IYafDbContextFactory fa
 /// <typeparam name="T">The entity type.</typeparam>
 /// <param name="repository">The repository (board and events).</param>
 /// <param name="factory">The context factory.</param>
-public class EfKeyedEntityStore<T>(IRepository<T> repository, IYafDbContextFactory factory)
+internal class EfKeyedEntityStore<T>(IRepository<T> repository, IYafDbContextFactory factory)
     : EfEntityStore<T>(repository, factory), IKeyedEntityStore<T>
     where T : class, IEntity, IHaveID, new()
 {

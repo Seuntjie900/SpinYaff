@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="AccessMask"/> (table <c>AccessMask</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class AccessMaskConfiguration(YafDbNames names) : IEntityTypeConfiguration<AccessMask>
+internal sealed class AccessMaskConfiguration(YafDbNames names) : IEntityTypeConfiguration<AccessMask>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<AccessMask> builder)

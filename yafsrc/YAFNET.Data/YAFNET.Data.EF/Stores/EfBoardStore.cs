@@ -42,7 +42,7 @@ using YAF.Types.Objects;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfBoardStore(IRepository<Board> repository, IYafDbContextFactory factory) : IBoardStore
+internal class EfBoardStore(IRepository<Board> repository, IYafDbContextFactory factory) : IBoardStore
 {
     /// <inheritdoc />
     public async Task<int> CreateAsync(string boardName, string boardDescription, string boardEmail, string culture, string languageFile, string userName, string userEmail, string userKey, bool isHostAdmin, string rolePrefix)

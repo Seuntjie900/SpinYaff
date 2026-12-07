@@ -44,7 +44,7 @@ using YAF.Types.Objects.Model;
 /// </summary>
 /// <param name="repository">The repository.</param>
 /// <param name="factory">The context factory.</param>
-public class EfForumStore(IRepository<Forum> repository, IYafDbContextFactory factory) : IForumStore
+internal class EfForumStore(IRepository<Forum> repository, IYafDbContextFactory factory) : IForumStore
 {
 
     /// <summary>

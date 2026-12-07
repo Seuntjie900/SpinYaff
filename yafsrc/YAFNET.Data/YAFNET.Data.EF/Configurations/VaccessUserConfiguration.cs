@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The mapping of <see cref="VaccessUser"/> (view <c>vaccess_user</c>), generated from the OrmLite model definition (50-02).
 /// </summary>
 /// <param name="names">The names of the database objects.</param>
-public sealed class VaccessUserConfiguration(YafDbNames names) : IEntityTypeConfiguration<VaccessUser>
+internal sealed class VaccessUserConfiguration(YafDbNames names) : IEntityTypeConfiguration<VaccessUser>
 {
     /// <inheritdoc />
     public void Configure(EntityTypeBuilder<VaccessUser> builder)

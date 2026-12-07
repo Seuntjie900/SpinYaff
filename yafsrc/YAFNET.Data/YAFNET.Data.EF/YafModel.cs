@@ -31,7 +31,7 @@ using YAF.Data.EF.Configurations;
 /// <summary>
 /// The model of the forum tables and views: the generated configurations (50-02).
 /// </summary>
-public static class YafModel
+internal static class YafModel
 {
     /// <summary>
     /// Applies the configurations of the forum tables and views.

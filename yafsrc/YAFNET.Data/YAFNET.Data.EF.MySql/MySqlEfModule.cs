@@ -29,7 +29,7 @@ using Autofac;
 /// <summary>
 /// Registers the MySQL provider of the EF data layer (50-13).
 /// </summary>
-public class MySqlEfModule : Module
+internal class MySqlEfModule : Module
 {
     /// <inheritdoc />
     protected override void Load(ContainerBuilder builder)
