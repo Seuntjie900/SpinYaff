@@ -475,3 +475,9 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
 2. **`GetRepository<T>`** moved from `IServiceLocatorExtensions` into `ServiceLocatorRepositoryExtensions` (same
    namespace `YAF.Types.Interfaces`, `[EditorBrowsable(Never)]`): source compatible, no caller changed. Verified
    together with step 1 (the edit was made while step 1's run was in progress).
+3. **Snapshot test.** `Architecture/PublicApiTests` writes the supported types (rules in `PublicApi`: the supported
+   namespaces, the supported types of other namespaces, minus `[EditorBrowsable(Never)]` types and members) with their
+   public and protected members to `docs/api/public-api.txt`, sorted, and compares; `YAF_RECORD_SNAPSHOTS=1` records it.
+   C# 14 extension blocks appear as their static methods (receiver first), the marker types are skipped. A second
+   test checks that the sample extension imports only namespaces with supported types. The first snapshot has 546
+   types: the unsupported types of the supported namespaces are not marked yet (step 5).
