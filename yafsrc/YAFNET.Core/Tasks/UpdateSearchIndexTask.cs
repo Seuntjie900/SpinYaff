@@ -36,7 +36,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The Update Search Index task.
 /// </summary>
-public class UpdateSearchIndexTask : LongBackgroundTask
+internal class UpdateSearchIndexTask : LongBackgroundTask
 {
     /// <summary>
     ///   Initializes a new instance of the <see cref = "UpdateSearchIndexTask" /> class.

@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The forum delete task.
 /// </summary>
-public class ForumDeleteTask : LongBackgroundTask, ICriticalBackgroundTask
+internal class ForumDeleteTask : LongBackgroundTask, ICriticalBackgroundTask
 {
     /// <summary>
     /// The Blocking Task Names.

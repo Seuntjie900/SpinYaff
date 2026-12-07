@@ -37,7 +37,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The digest send task.
 /// </summary>
-public class DigestSendTask : LongBackgroundTask
+internal class DigestSendTask : LongBackgroundTask
 {
     /// <summary>
     ///   Initializes a new instance of the <see cref = "DigestSendTask" /> class.

@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// Does some Linked topic cleaning...
 /// </summary>
-public class LinkedTopicCleanUpTask : IntermittentBackgroundTask
+internal class LinkedTopicCleanUpTask : IntermittentBackgroundTask
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="LinkedTopicCleanUpTask"/> class.

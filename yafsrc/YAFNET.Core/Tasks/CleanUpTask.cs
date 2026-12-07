@@ -29,7 +29,7 @@ using System.Threading.Tasks;
 /// <summary>
 /// Automatically cleans up the tasks if they are no longer running...
 /// </summary>
-public class CleanUpTask : IntermittentBackgroundTask, ICriticalBackgroundTask
+internal class CleanUpTask : IntermittentBackgroundTask, ICriticalBackgroundTask
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="CleanUpTask"/> class.

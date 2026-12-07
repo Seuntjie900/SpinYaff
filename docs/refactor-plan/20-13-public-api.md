@@ -569,3 +569,9 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
     every type hidden so far finds no other use; nor does a search of the `.cs` files of `YAFNET.UI` (the RazorPages package
     and the chat), which build against the NuGet packages and so are not compiled here.
     `YAF.Core.Navigation` left the unsupported list.
+14. **Hidden, area 8: tasks** (8 types `internal`): `BaseTaskModuleManager`, `CleanUpTask`, `DatabaseBackupTask`,
+    `DigestSendTask`, `ForumDeleteTask`, `LinkedTopicCleanUpTask`, `UpdateSearchIndexTask`, `UserCleanUpTask`.
+    **Correction to the inventory:** `BaseBackgroundTask`, `IntermittentBackgroundTask` and `LongBackgroundTask` stay
+    public (unsupported). They are the base classes of `PruneTopicTask`, which stays public because the `Admin/Prune`
+    page of the web project (and of the RazorPages package) starts it; a public class can't derive from an internal
+    one (CS0060).
