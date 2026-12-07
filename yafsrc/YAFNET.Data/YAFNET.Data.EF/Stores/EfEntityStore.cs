@@ -443,7 +443,7 @@ internal class EfEntityStore<T>(IRepository<T> repository, IYafDbContextFactory 
     protected static Action AddEntity(YafDbContext context, T entity)
     {
         var generated = EntityType(context).GetProperties()
-            .Where(p => p.ValueGenerated == ValueGenerated.OnAdd && p.PropertyInfo != null)
+            .Where(p => p.ValueGenerated == ValueGenerated.OnAdd && EntityExpressions.IsStoreGenerated(p) && p.PropertyInfo != null)
             .Select(p => (p.PropertyInfo, Value: p.PropertyInfo!.GetValue(entity)))
             .ToList();
 

@@ -155,6 +155,23 @@ public class UserStoreParityTests
     }
 
     /// <summary>
+    /// The notification settings of the profile: the selectively watched topics (0) are saved too.
+    /// </summary>
+    [Test]
+    public async Task Save_Notification()
+    {
+        (await this.parity.RunAsync(
+             async l =>
+             {
+                 await l.GetRepository<User>().SaveNotificationAsync(this.friendId, false, 0, true);
+
+                 return l.GetRepository<User>().GetById(this.friendId).NotificationType;
+             },
+             "User")).ShouldBeTheSame()
+            .OrmLite.Result.Should().Be(0);
+    }
+
+    /// <summary>
     /// Deleting a user (and so a board) on EF: the legacy private message tables are not in the EF model.
     /// </summary>
     [Test]
