@@ -31,7 +31,7 @@ using System.Threading.Tasks;
 /// skips the rules after <see cref="AccountPageRule"/>).
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class RegistrationDisabledRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class RegistrationDisabledRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <inheritdoc />
     public override int Order => 110;

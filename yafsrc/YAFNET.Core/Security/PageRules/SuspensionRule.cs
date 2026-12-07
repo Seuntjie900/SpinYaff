@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// A suspended user is sent to the info page; an expired suspension is ended (and the user notified).
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class SuspensionRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class SuspensionRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <inheritdoc />
     public override int Order => 300;

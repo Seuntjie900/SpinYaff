@@ -182,7 +182,7 @@ The public types of these namespaces are unsupported, except the supported types
   `YAF.Core.ForumModules`, `YAF.Core.Handlers`, `YAF.Core.Helpers`, `YAF.Core.Hubs`, `YAF.Core.Identity`,
   `YAF.Core.Logger`, `YAF.Core.Membership`, `YAF.Core.Middleware`, `YAF.Core.Model`,
   `YAF.Core.Modules`, `YAF.Core.Navigation`, `YAF.Core.Notifications`, `YAF.Core.Pages`, `YAF.Core.Security`,
-  `YAF.Core.Security.PageRules`, `YAF.Core.Tasks`, `YAF.Core.Utilities` and its sub-namespaces
+  `YAF.Core.Tasks`, `YAF.Core.Utilities` and its sub-namespaces
 - `YAF.Core.Services` and its sub-namespaces: the implementations. Use the service interfaces of
   `YAF.Types.Interfaces.Services` instead.
 - `YAF.Types`, `YAF.Types.EventProxies`, `YAF.Types.Exceptions`, `YAF.Types.Extensions`,

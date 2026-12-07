@@ -31,7 +31,7 @@ using System.Threading.Tasks;
 /// forum, topic or message in the route or query). A page without a forum is denied.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class ForumRightRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class ForumRightRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <inheritdoc />
     public override int Order => 850;

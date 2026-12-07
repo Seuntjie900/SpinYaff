@@ -31,7 +31,7 @@ using System.Threading.Tasks;
 /// page without a forum: of any forum) and the admins.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class ModeratorRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class ModeratorRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <inheritdoc />
     public override int Order => 520;

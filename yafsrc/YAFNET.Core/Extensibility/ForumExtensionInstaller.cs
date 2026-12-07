@@ -40,7 +40,7 @@ using YAF.Types.Models;
 /// An error is logged and the version is not stored, so the next start tries again.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class ForumExtensionInstaller(IServiceLocator serviceLocator) : IHaveServiceLocator
+internal class ForumExtensionInstaller(IServiceLocator serviceLocator) : IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;

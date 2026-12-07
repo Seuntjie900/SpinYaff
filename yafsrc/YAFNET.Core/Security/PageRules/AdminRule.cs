@@ -36,7 +36,7 @@ using YAF.Types.Models;
 /// (<see cref="GroupPageAccess"/>).
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class AdminRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class AdminRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <inheritdoc />
     public override int Order => 500;

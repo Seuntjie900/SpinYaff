@@ -305,19 +305,6 @@ abstract class YAF.Core.Context.UserPageBase
     protected ctor()
     protected virtual System.Void InitUserAndPage()
 
-class YAF.Core.Extensibility.ExtensionSettingsService : YAF.Core.Extensibility.IExtensionSettingsService, YAF.Types.Interfaces.IHaveServiceLocator
-    System.Void Save<TSettings>(TSettings settings, System.Int32? boardId = default)
-    TSettings Get<TSettings>(System.Int32? boardId = default)
-    YAF.Types.Interfaces.IServiceLocator ServiceLocator { get; }
-    ctor(YAF.Types.Interfaces.IServiceLocator serviceLocator)
-    static System.String GetPrefix(System.Type settingsType)
-
-class YAF.Core.Extensibility.ForumExtensionInstaller : YAF.Types.Interfaces.IHaveServiceLocator
-    System.Threading.Tasks.Task<System.Int32> RunAsync(System.Collections.Generic.IReadOnlyList<YAF.Core.Extensibility.IForumExtension> extensions = default)
-    YAF.Types.Interfaces.IServiceLocator ServiceLocator { get; }
-    ctor(YAF.Types.Interfaces.IServiceLocator serviceLocator)
-    static System.String GetVersionKey(YAF.Core.Extensibility.IForumExtension extension)
-
 static class YAF.Core.Extensibility.ForumExtensionServiceCollectionExtensions
     static Microsoft.Extensions.DependencyInjection.IServiceCollection AddForumExtension<T>(Microsoft.Extensions.DependencyInjection.IServiceCollection services)
 
@@ -386,17 +373,6 @@ sealed class YAF.Core.Security.Authorization.ForumAdminRequirement : Microsoft.A
     System.Threading.Tasks.Task<System.Boolean> IsMetAsync(YAF.Core.Security.Authorization.ForumRequirementContext context)
     ctor()
 
-class YAF.Core.Security.Authorization.ForumAuthorization : YAF.Core.Security.Authorization.IForumAuthorization, YAF.Types.Interfaces.IHaveServiceLocator
-    System.Threading.Tasks.Task<System.Boolean> IsMetAsync(YAF.Types.Interfaces.Services.IForumActor actor, YAF.Core.Security.Authorization.IForumRequirement requirement, System.Object resource = default)
-    YAF.Types.Interfaces.IServiceLocator ServiceLocator { get; }
-    YAF.Types.Interfaces.Services.IForumActor GetActor(System.Security.Claims.ClaimsPrincipal principal)
-    ctor(YAF.Types.Interfaces.IServiceLocator serviceLocator)
-
-class YAF.Core.Security.Authorization.ForumAuthorizationHandler : Microsoft.AspNetCore.Authorization.IAuthorizationHandler, YAF.Types.Interfaces.IHaveServiceLocator
-    System.Threading.Tasks.Task HandleAsync(Microsoft.AspNetCore.Authorization.AuthorizationHandlerContext context)
-    YAF.Types.Interfaces.IServiceLocator ServiceLocator { get; }
-    ctor(YAF.Types.Interfaces.IServiceLocator serviceLocator)
-
 static class YAF.Core.Security.Authorization.ForumAuthorizationServiceCollectionExtensions
     static Microsoft.Extensions.DependencyInjection.IServiceCollection AddForumAuthorization(Microsoft.Extensions.DependencyInjection.IServiceCollection services, System.Action<Microsoft.AspNetCore.Authorization.AuthorizationOptions> configure = default)
 
@@ -404,12 +380,6 @@ static class YAF.Core.Security.Authorization.ForumClaimTypes
     const System.String AuthenticationType = YAF
     const System.String BoardId = yaf:boardId
     const System.String UserId = yaf:userId
-
-class YAF.Core.Security.Authorization.ForumClaimsTransformation : Microsoft.AspNetCore.Authentication.IClaimsTransformation, YAF.Types.Interfaces.IHaveServiceLocator
-    System.Threading.Tasks.Task<System.Security.Claims.ClaimsPrincipal> TransformAsync(System.Security.Claims.ClaimsPrincipal principal)
-    YAF.Types.Interfaces.IServiceLocator ServiceLocator { get; }
-    ctor(YAF.Types.Interfaces.IServiceLocator serviceLocator)
-    protected virtual System.Threading.Tasks.Task<System.Security.Claims.ClaimsIdentity> CreateIdentityAsync(System.String name)
 
 sealed class YAF.Core.Security.Authorization.ForumModeratorRequirement : Microsoft.AspNetCore.Authorization.IAuthorizationRequirement, YAF.Core.Security.Authorization.IForumRequirement
     System.Int32? ForumId { get; }

@@ -37,7 +37,7 @@ using YAF.Types.Models;
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class ExtensionSettingsService(IServiceLocator serviceLocator) : IExtensionSettingsService, IHaveServiceLocator
+internal class ExtensionSettingsService(IServiceLocator serviceLocator) : IExtensionSettingsService, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;

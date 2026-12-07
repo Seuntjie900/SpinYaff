@@ -34,7 +34,7 @@ using YAF.Configuration;
 /// A board setting says who can see the page (<see cref="PageSecurity.ViewPermissionSetting"/>, e.g. the members list).
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class ViewPermissionSettingRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class ViewPermissionSettingRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <summary>
     /// The properties of the board settings by name.

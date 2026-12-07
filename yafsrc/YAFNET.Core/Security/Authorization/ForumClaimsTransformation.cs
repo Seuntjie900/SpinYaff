@@ -43,7 +43,7 @@ using YAF.Types.Models;
 /// A host that has its own claims transformation keeps it.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class ForumClaimsTransformation(IServiceLocator serviceLocator) : IClaimsTransformation, IHaveServiceLocator
+internal class ForumClaimsTransformation(IServiceLocator serviceLocator) : IClaimsTransformation, IHaveServiceLocator
 {
     /// <summary>
     /// The key of the claims of the request.

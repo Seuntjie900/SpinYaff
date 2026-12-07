@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 /// The pages for registered users (<see cref="PageAudience.Registered"/>) send guests to the login.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class RegisteredRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class RegisteredRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <inheritdoc />
     public override int Order => 400;

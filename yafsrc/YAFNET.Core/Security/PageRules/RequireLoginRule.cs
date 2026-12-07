@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 /// A board that requires a login sends guests to the login, except on the unprotected pages.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class RequireLoginRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class RequireLoginRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <inheritdoc />
     public override int Order => 200;

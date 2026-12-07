@@ -532,4 +532,12 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
    `MembershipMigration`, `LegacyUser`). ServiceStack's `Migrator` finds migrations
    with `Assembly.GetTypes()`, so internal ones still run. `DbAccessBase` stays public (the five OrmLite provider
    assemblies derive from it). `YAF.Core.Data.OrmLite` and `YAF.Core.Migrations` have no public types any more and left
-   the unsupported list. No other change was needed. `YAF.Tests.UpgradeTests` (9, the 1.x/2.x/3.x upgrades) pass.
+   the unsupported list. No other change was needed. `YAF.Tests.UpgradeTests` (9) pass.
+10. **Hidden, area 4: security and extensibility implementations** (21 types `internal`): the 14 page rules of
+    `YAF.Core.Security.PageRules` (their base `PageSecurityRule` included), `PageSecurityPipeline`,
+    `ForumAuthorization`, `ForumAuthorizationHandler`, `ForumClaimsTransformation`, `ExtensionSettingsService`,
+    `ForumExtensionBuilder` and `ForumExtensionInstaller`. The Autofac scan registers the rules and the services as
+    before. The supported contracts (`IPageSecurityRule`, `PageSecurityContext`, `ForumSecurityAttribute`, the
+    policies of `YAF.Core.Security.Authorization`) are unchanged. The snapshot loses the five implementations that
+    were public in supported namespaces (`ExtensionSettingsService`, `ForumExtensionInstaller`, `ForumAuthorization`,
+    `ForumAuthorizationHandler`, `ForumClaimsTransformation`); `YAF.Core.Security.PageRules` left the unsupported list.

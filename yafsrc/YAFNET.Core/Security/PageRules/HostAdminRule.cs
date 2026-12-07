@@ -31,7 +31,7 @@ using System.Threading.Tasks;
 /// to an admin does not open them.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class HostAdminRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class HostAdminRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <inheritdoc />
     public override int Order => 510;

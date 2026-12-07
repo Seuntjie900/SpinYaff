@@ -32,7 +32,7 @@ using Microsoft.AspNetCore.Authorization;
 /// The user must meet the authorization policy of the page (<see cref="PageSecurity.Policy"/>).
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class PolicyRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class PolicyRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <inheritdoc />
     public override int Order => 900;

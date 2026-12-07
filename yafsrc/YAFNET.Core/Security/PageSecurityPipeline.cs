@@ -32,7 +32,7 @@ using System.Threading.Tasks;
 /// Runs the page security rules in their order.
 /// </summary>
 /// <param name="rules">The rules.</param>
-public class PageSecurityPipeline(IEnumerable<IPageSecurityRule> rules) : IPageSecurityPipeline
+internal class PageSecurityPipeline(IEnumerable<IPageSecurityRule> rules) : IPageSecurityPipeline
 {
     /// <summary>
     /// The rules in their order.

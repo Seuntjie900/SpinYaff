@@ -33,7 +33,7 @@ using YAF.Types.Objects;
 /// (<see cref="PageSecurity.HostManagedAccountsBlock"/>).
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class HostManagedAccountsRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class HostManagedAccountsRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <inheritdoc />
     public override int Order => 100;

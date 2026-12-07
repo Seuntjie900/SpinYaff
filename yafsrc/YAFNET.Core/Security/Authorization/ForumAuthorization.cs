@@ -35,7 +35,7 @@ using YAF.Types.Attributes;
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class ForumAuthorization(IServiceLocator serviceLocator) : IForumAuthorization, IHaveServiceLocator
+internal class ForumAuthorization(IServiceLocator serviceLocator) : IForumAuthorization, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;

@@ -45,7 +45,7 @@ using YAF.Types.Notifications;
 /// <param name="services">The services.</param>
 /// <param name="registry">The registry.</param>
 [EditorBrowsable(EditorBrowsableState.Never)]
-public sealed class ForumExtensionBuilder(IForumExtension extension, IServiceCollection services, ForumExtensionRegistry registry)
+internal sealed class ForumExtensionBuilder(IForumExtension extension, IServiceCollection services, ForumExtensionRegistry registry)
     : IForumExtensionBuilder
 {
     /// <inheritdoc />

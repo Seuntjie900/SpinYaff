@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 /// The account pages (login, register...) skip the remaining rules and the checks of the page.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class AccountPageRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class AccountPageRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <inheritdoc />
     public override int Order => 150;

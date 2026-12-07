@@ -33,7 +33,7 @@ using YAF.Core.Security.Authorization;
 /// checked with the <see cref="ForumRoleRequirement"/>.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class RoleRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
+internal class RoleRule(IServiceLocator serviceLocator) : PageSecurityRule(serviceLocator)
 {
     /// <inheritdoc />
     public override int Order => 800;

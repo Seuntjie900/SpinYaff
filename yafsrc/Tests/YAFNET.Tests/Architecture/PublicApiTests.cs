@@ -232,7 +232,6 @@ public static class PublicApi
         "YAF.Core.Notifications",
         "YAF.Core.Pages",
         "YAF.Core.Security",
-        "YAF.Core.Security.PageRules",
         "YAF.Core.Services",
         "YAF.Core.Services.Access",
         "YAF.Core.Services.Accounts",

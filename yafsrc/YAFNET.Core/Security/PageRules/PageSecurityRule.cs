@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 /// The base class of the page security rules of the forum.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public abstract class PageSecurityRule(IServiceLocator serviceLocator) : IPageSecurityRule, IHaveServiceLocator
+internal abstract class PageSecurityRule(IServiceLocator serviceLocator) : IPageSecurityRule, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;

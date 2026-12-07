@@ -33,7 +33,7 @@ using Microsoft.AspNetCore.Authorization;
 /// of the principal (<see cref="IForumAuthorization.GetActor"/>) and the resource.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class ForumAuthorizationHandler(IServiceLocator serviceLocator) : IAuthorizationHandler, IHaveServiceLocator
+internal class ForumAuthorizationHandler(IServiceLocator serviceLocator) : IAuthorizationHandler, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;
