@@ -69,6 +69,21 @@ public static class RepositoryStoreExtensions
 public static class DataEngineStores
 {
     /// <summary>
+    /// The engine of <typeparamref name="TStore"/>: the engine of a <see cref="DataEngineScope"/>, otherwise the
+    /// engine of the configuration.
+    /// </summary>
+    /// <typeparam name="TStore">The store interface.</typeparam>
+    /// <param name="context">The component context.</param>
+    /// <returns>The engine (<see cref="DataEngines"/>).</returns>
+    public static string EngineOf<TStore>(IComponentContext context)
+        where TStore : class
+    {
+        return DataEngineScope.Engine ?? (context.TryResolve<IDataEngineSelector>(out var selector)
+                                              ? selector.EngineOf(typeof(TStore))
+                                              : DataEngines.OrmLite);
+    }
+
+    /// <summary>
     /// Resolves the store of the engine of <typeparamref name="TStore"/>.
     /// </summary>
     /// <typeparam name="TStore">The store interface.</typeparam>
@@ -78,9 +93,7 @@ public static class DataEngineStores
     public static TStore Resolve<TStore>(IComponentContext context, params Parameter[] parameters)
         where TStore : class
     {
-        var engine = context.TryResolve<IDataEngineSelector>(out var selector)
-                         ? selector.EngineOf(typeof(TStore))
-                         : DataEngines.OrmLite;
+        var engine = EngineOf<TStore>(context);
 
         return engine != DataEngines.OrmLite && context.IsRegisteredWithKey<TStore>(engine)
                    ? context.ResolveKeyed<TStore>(engine, parameters)

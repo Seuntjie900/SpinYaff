@@ -100,6 +100,44 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
     /// </returns>
     public async Task<bool> UpgradeAsync()
     {
+        // the errors of the upgrade steps, logged when the database is upgraded (the event log and the board
+        // settings of an old database can not be read or written before)
+        var errors = new List<Exception>();
+
+        // the legacy steps run on OrmLite, whatever the engine (50-04): until they are done the schema is the one of
+        // the old version (missing tables, columns of other types), which only OrmLite reads and writes. They bring
+        // the database to the schema of the EF baseline.
+        using (DataEngineScope.Use(DataEngines.OrmLite))
+        {
+            await this.UpgradeLegacyAsync(errors);
+        }
+
+        // EF: the baseline of a database without the EF history, then the EF migrations after it (50-04); nothing on
+        // OrmLite
+        this.SchemaStore.CompleteUpgrade();
+
+        await this.AddOrUpdateExtensionsAsync();
+
+        this.Get<IDataCache>().Remove(Constants.Cache.Version);
+
+        this.GetRepository<Registry>().Save("version", this.Get<BoardInfo>().AppVersion.ToString());
+
+        this.Get<ILogger<UpgradeService>>().Info($"YAF.NET Upgraded to Version {this.Get<BoardInfo>().AppVersionName}");
+
+        errors.ForEach(error => this.Get<ILogger<UpgradeService>>().Log(null, this, error));
+
+        return true;
+    }
+
+    /// <summary>
+    /// The legacy upgrade steps (OrmLite): the database of an older version gets the schema of the current OrmLite
+    /// migrations, which is the schema of the EF baseline (50-04), and its data is converted.
+    /// </summary>
+    /// <param name="errors">The errors of the steps, logged at the end of the upgrade.</param>
+    /// <returns>A Task representing the asynchronous operation.</returns>
+    private async Task UpgradeLegacyAsync(List<Exception> errors)
+    {
+        // the tables of the EF baseline (50-04 item 5): a table of a later schema change is created by its migrations
         this.CreateTablesIfNotExists();
 
         var prevVersion = this.GetRepository<Registry>().GetDbVersion();
@@ -124,10 +162,6 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
                                       db => db.Connection.Dictionary<int, string>(
                                           $"SELECT UserID, Password FROM {db.Connection.GetQuotedTableName<User>()}"))
                                   : [];
-
-        // the errors of the upgrade steps, logged when the database is upgraded (the event log and the board
-        // settings of an old database can not be read or written before)
-        var errors = new List<Exception>();
 
         if (prevVersion < 80)
         {
@@ -179,9 +213,6 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
         this.Migrate(prevVersion);
 
-        // EF: the baseline of a database without the EF history, then the EF migrations after it (50-04)
-        this.SchemaStore.CompleteUpgrade();
-
         // 1.x: these steps use the models of the current version (the users and roles of ASP.NET Identity, the
         // boards, the topics), so they run when the tables have all their columns
         if (prevVersion < 30)
@@ -200,17 +231,9 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
             this.GetRepository<Topic>().UnEncodeAllTopicsSubjects(HttpUtility.HtmlDecode);
         }
 
-        await this.AddOrUpdateExtensionsAsync();
-
-        this.Get<IDataCache>().Remove(Constants.Cache.Version);
-
-        this.GetRepository<Registry>().Save("version", this.Get<BoardInfo>().AppVersion.ToString());
-
-        this.Get<ILogger<UpgradeService>>().Info($"YAF.NET Upgraded to Version {this.Get<BoardInfo>().AppVersionName}");
-
-        errors.ForEach(error => this.Get<ILogger<UpgradeService>>().Log(null, this, error));
-
-        return true;
+        // the column types of 1.x/2.x that OrmLite reads but EF does not; on every upgrade, so a database upgraded
+        // before gets them too (nothing to do on a database of a new install)
+        this.DbAccess.Execute(db => LegacySchemaAlignment.WidenSmallIntegerColumns(db.Connection));
     }
 
     /// <summary>
@@ -311,6 +334,12 @@ public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEve
 
             migrator.Run();
         }
+
+        // Migration1012 is the schema of the EF baseline (50-04). A later schema change (50-04 item 5) is an EF
+        // migration, and while OrmLite is an engine also an OrmLite migration here. That one runs only on the OrmLite
+        // engine (DataEngineStores.EngineOf<IDatabaseSchemaStore>(...) == DataEngines.OrmLite), because on the EF
+        // engine the EF migration makes the change in CompleteUpgrade, and the legacy steps must stop at the baseline.
+        // Its new tables are created by the two migrations, never by CreateTablesIfNotExists.
     }
 
     /// <summary>

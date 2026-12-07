@@ -41,9 +41,9 @@ public class BasicRepository<T> : IRepository<T>, IDataStoreHost
     private readonly ILifetimeScope scope;
 
     /// <summary>
-    /// The data stores of this repository (one per store type, bound to this repository).
+    /// The data stores of this repository (one per store type and DataEngineScope engine, bound to this repository).
     /// </summary>
-    private readonly Dictionary<Type, object> stores = [];
+    private readonly Dictionary<(Type Store, string Engine), object> stores = [];
 
     /// <summary>
     /// Initializes a new instance of the <see cref="BasicRepository{T}"/> class.
@@ -99,12 +99,15 @@ public class BasicRepository<T> : IRepository<T>, IDataStoreHost
     {
         lock (this.stores)
         {
-            if (!this.stores.TryGetValue(typeof(TStore), out var store))
+            // a store per DataEngineScope engine (the legacy upgrade, 50-04); null: the engine of the configuration
+            var key = (typeof(TStore), DataEngineScope.Engine);
+
+            if (!this.stores.TryGetValue(key, out var store))
             {
                 var repository = new TypedParameter(typeof(IRepository<T>), this);
-                // the engine of the configuration (50-05), OrmLite when the engine has no such store
+                // the engine of the scope or the configuration (50-05), OrmLite when the engine has no such store
                 store = DataEngineStores.Resolve<TStore>(this.scope, repository);
-                this.stores[typeof(TStore)] = store;
+                this.stores[key] = store;
             }
 
             return (TStore)store;

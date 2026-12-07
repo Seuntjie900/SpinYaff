@@ -25,6 +25,8 @@
 
 namespace YAF.Tests.Data;
 
+using System.Threading.Tasks;
+
 using Autofac;
 
 using Microsoft.Extensions.Configuration;
@@ -96,6 +98,38 @@ public class DataEngineSelectorTests
 
         // no EF store: OrmLite
         board.Current.GetRepository<Topic>().Stores.Get<ITopicStore>().Should().BeOfType<OrmLiteTopicStore>();
+    }
+
+    [Test]
+    [Description("The legacy upgrade (50-04) runs on OrmLite whatever the configured engine")]
+    public async Task A_Scope_Uses_The_Stores_Of_Its_Engine()
+    {
+        var efRegistryStore = Substitute.For<IRegistryStore>();
+
+        using var board = new TestBoardContext(
+            builder =>
+            {
+                builder.RegisterInstance(new DataEngineSelector(Configuration(("Data:Engine", "EF"))))
+                    .As<IDataEngineSelector>();
+                builder.RegisterInstance(efRegistryStore).Keyed<IRegistryStore>(DataEngines.EF);
+            },
+            useDatabase: true);
+
+        var repository = board.Current.GetRepository<Registry>();
+
+        repository.Stores.Get<IRegistryStore>().Should().BeSameAs(efRegistryStore);
+
+        using (DataEngineScope.Use(DataEngines.OrmLite))
+        {
+            // the scope flows into the async calls
+            await Task.Yield();
+
+            DataEngineScope.Engine.Should().Be(DataEngines.OrmLite);
+            repository.Stores.Get<IRegistryStore>().Should().BeOfType<OrmLiteRegistryStore>();
+        }
+
+        DataEngineScope.Engine.Should().BeNull();
+        repository.Stores.Get<IRegistryStore>().Should().BeSameAs(efRegistryStore);
     }
 
     private static IConfiguration Configuration(params (string Key, string Value)[] values)

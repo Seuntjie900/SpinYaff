@@ -3,7 +3,6 @@ AlterColumn: Column yaf_Active.IP is VARCHAR(39) NOT NULL in the database, NVARC
 AlterColumn: Column yaf_Attachment.FileData is IMAGE(MAX) NULL in the database, VARBINARY(MAX) NULL in Attachment
 AlterColumn: Column yaf_CheckEmail.Email is NVARCHAR(255) NOT NULL in the database, NVARCHAR(255) NULL in CheckEmail
 AlterColumn: Column yaf_EventLog.Description is NVARCHAR(MAX) NOT NULL in the database, NVARCHAR(MAX) NULL in EventLog
-AlterColumn: Column yaf_GroupMedal.SortOrder is TINYINT NOT NULL in the database, INT NOT NULL in GroupMedal
 AlterColumn: Column yaf_Medal.Description is NVARCHAR(MAX) NOT NULL in the database, NVARCHAR(MAX) NULL in Medal
 AlterColumn: Column yaf_Message.IP is VARCHAR(39) NOT NULL in the database, NVARCHAR(39) NOT NULL in Message
 AlterColumn: Column yaf_Message.Message is NVARCHAR(MAX) NOT NULL in the database, NVARCHAR(MAX) NULL in Message
@@ -15,7 +14,6 @@ AlterColumn: Column yaf_User.AvatarImage is IMAGE(MAX) NULL in the database, VAR
 AlterColumn: Column yaf_User.Culture is VARCHAR(10) NULL in the database, NVARCHAR(10) NULL in User
 AlterColumn: Column yaf_User.ProviderUserKey is NVARCHAR(64) NULL in the database, NVARCHAR(255) NULL in User
 AlterColumn: Column yaf_User.UserStyle is VARCHAR(510) NULL in the database, NVARCHAR(510) NULL in User
-AlterColumn: Column yaf_UserMedal.SortOrder is TINYINT NOT NULL in the database, INT NOT NULL in UserMedal
 AlterDefault: Default of yaf_ActiveAccess.IsGuestX is no default in the database, DEFAULT ((1)) in ActiveAccess
 AlterDefault: Default of yaf_Attachment.MessageID is DEFAULT ((0)) in the database, no default in Attachment
 AlterDefault: Default of yaf_EventLog.EventTime is DEFAULT (getutcdate()) in the database, no default in EventLog

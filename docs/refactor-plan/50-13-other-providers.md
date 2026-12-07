@@ -85,16 +85,11 @@ the upgrade tests. The docker images `mcr.microsoft.com/mssql/server` and `maria
 6. **Upgrade tests on the EF engine** (`Data__Engine=EF`):
    - SQL Server 3.2.19 passes. Its schema list is `3.2.19-SqlServer.schema.EF.txt`, because the EF new install has
      unique indexes. `UpgradeTests.CompareSchemaAsync` uses a `.EF` list when one exists.
-   - **Not working: the SQL Server upgrades from 1.x/2.x on the EF engine** (1.9.1, 1.9.6.1, 2.2.4.15, 2.3.1.16).
-     The legacy OrmLite migrations (Migration82 and others) call repositories, which on the EF engine are EF
-     stores. These run before the schema is at the baseline: tables are missing, and the columns are tinyint or
-     smallint where the model has int. Also, 1.9.1's membership migration uses `LegacyUser`, which is not in the
-     EF model.
-     - Upgraded old databases also keep drift that OrmLite tolerates but EF's strict reader does not:
-       `yaf_GroupMedal.SortOrder` / `yaf_UserMedal.SortOrder` stay tinyint (`*-SqlServer.schema.txt`).
-     - This is the open 50-04 point: the legacy upgrade has to run on OrmLite (`YAFNET.Data.Legacy`), and the old
-       databases have to be brought to the baseline types, or there must be a cut-off release.
-     - On the OrmLite engine all five upgrades pass.
+   - **The SQL Server upgrades from 1.x/2.x on the EF engine** (1.9.1, 1.9.6.1, 2.2.4.15, 2.3.1.16) first failed:
+     the legacy steps called EF stores before the schema reached the baseline (missing tables, SMALLINT/TINYINT
+     columns, `LegacyUser` not in the EF model). Fixed later in 50-04 ("1.x/2.x upgrades on the EF engine"): the
+     legacy steps run on OrmLite, the small integer columns become INT, and every release has a `.EF` schema list.
+     All five pass on both engines.
 7. **Not done:**
    - **SQLite.** EF supports only Microsoft.Data.Sqlite, so the two SQLite variants merge. It needs its own
      baseline, connection settings and harness provider.
@@ -106,7 +101,7 @@ the upgrade tests. The docker images `mcr.microsoft.com/mssql/server` and `maria
    - Parity, PostgreSQL: 73 of 74 pass. `CoreStoreParityTests.Topic_Writes` sometimes counts 2 more `EventLog`
      rows (timing); it passed on two reruns.
    - Upgrade tests:
-     - SQL Server: 5/5 on OrmLite; on EF, 3.2.19 passes and the 1.x/2.x releases fail (point 6);
+     - SQL Server: 5/5 on OrmLite; on EF, 3.2.19 passed and the 1.x/2.x releases failed (point 6, fixed in 50-04);
      - MySQL 3.2.19: passes on both engines.
    - Unit tests: 2692 passed and 29 failed, the same as before this part (the known Lucene tests).
    - The 5 web projects build.

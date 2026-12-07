@@ -46,6 +46,52 @@ public static class DataEngines
 }
 
 /// <summary>
+/// Runs code on one data engine, whatever the configuration says (50-04): the upgrade of a 1.x/2.x/3.x database runs
+/// its legacy steps on OrmLite until the database has the schema of the EF baseline.
+/// <code>
+/// using (DataEngineScope.Use(DataEngines.OrmLite)) { ... }
+/// </code>
+/// The scope flows with the async calls (<see cref="System.Threading.AsyncLocal{T}"/>); the stores resolved inside it
+/// are of its engine.
+/// </summary>
+public static class DataEngineScope
+{
+    private readonly static System.Threading.AsyncLocal<string> Current = new();
+
+    /// <summary>
+    /// Gets the engine of the current scope, null outside a scope.
+    /// </summary>
+    public static string Engine => Current.Value;
+
+    /// <summary>
+    /// Starts a scope of an engine.
+    /// </summary>
+    /// <param name="engine">The engine (<see cref="DataEngines"/>).</param>
+    /// <returns>The scope; disposing it restores the engine of before.</returns>
+    public static IDisposable Use(string engine)
+    {
+        var previous = Current.Value;
+
+        Current.Value = engine;
+
+        return new Restore(previous);
+    }
+
+    /// <summary>
+    /// Restores the engine of before the scope.
+    /// </summary>
+    /// <param name="previous">The engine of before.</param>
+    private sealed class Restore(string previous) : IDisposable
+    {
+        /// <inheritdoc />
+        public void Dispose()
+        {
+            Current.Value = previous;
+        }
+    }
+}
+
+/// <summary>
 /// Selects the data engine of a data store.
 /// </summary>
 public interface IDataEngineSelector
