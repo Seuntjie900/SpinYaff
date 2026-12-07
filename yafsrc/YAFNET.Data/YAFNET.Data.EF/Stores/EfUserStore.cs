@@ -380,12 +380,8 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
         await BoardContext.Current.GetRepository<PrivateMessage>().DeleteAsync(x => x.FromUserId == user.ID);
         await BoardContext.Current.GetRepository<PrivateMessage>().DeleteAsync(x => x.ToUserId == user.ID);
 
-        // legacy private messages
-        if (await BoardContext.Current.GetRepository<UserPMessage>().TableExistsAsync())
-        {
-            await BoardContext.Current.GetRepository<UserPMessage>().DeleteAsync(x => x.UserID == user.ID);
-            await BoardContext.Current.GetRepository<PMessage>().DeleteAsync(x => x.FromUserID == user.ID);
-        }
+        // no legacy private messages (UserPMessage, PMessage): Migration1001 moved them and dropped the tables,
+        // it runs before the EF baseline, so they are not in the EF model
 
         await BoardContext.Current.GetRepository<Thanks>()
             .DeleteAsync(x => x.ThanksFromUserID == user.ID || x.ThanksToUserID == user.ID);

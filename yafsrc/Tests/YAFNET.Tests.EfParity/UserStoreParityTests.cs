@@ -154,6 +154,51 @@ public class UserStoreParityTests
              "Buddy")).ShouldBeTheSame();
     }
 
+    /// <summary>
+    /// Deleting a user (and so a board) on EF: the legacy private message tables are not in the EF model.
+    /// </summary>
+    [Test]
+    public async Task Delete_User()
+    {
+        (await this.parity.RunAsync(
+             async l =>
+             {
+                 var users = l.GetRepository<User>();
+
+                 // the stores take the guest (who gets the posts of the deleted user) from the page data of the
+                 // request
+                 var guest = users.GetSingle(u => u.BoardID == BoardId && (u.Flags & 4) == 4);
+
+                 l.PageData = Tuple.Create(
+                     new YAF.Types.Objects.UserRequestData(),
+                     Tuple.Create(
+                         new YAF.Types.Objects.Model.PageLoad { GuestUserID = guest.ID },
+                         users.GetById(this.adminId),
+                         new Category(),
+                         new Forum(),
+                         new Topic(),
+                         new Message()),
+                     new YAF.Types.Objects.UserLazyData(),
+                     new YAF.Types.Objects.PageQueryData());
+
+                 try
+                 {
+                     await users.DeleteAsync(users.GetById(this.otherId));
+                 }
+                 finally
+                 {
+                     l.PageData = null;
+                 }
+
+                 return true;
+             },
+             "User",
+             "Buddy",
+             "IgnoreUser",
+             "Thanks")).ShouldBeTheSame()
+            .OrmLite.Error.Should().BeNull();
+    }
+
     [Test]
     public async Task IgnoredUsers()
     {
