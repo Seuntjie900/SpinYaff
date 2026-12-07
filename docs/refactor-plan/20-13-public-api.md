@@ -494,9 +494,9 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
    `[EditorBrowsable(Never)]` (the inventory's 169 less the 4 marked in note 4), all in `YAF.Types`:
    `Objects` 64, `Interfaces` 29, `Interfaces.Services` 23, `Constants` 21, `Models` 12, `Objects.Model` 6,
    `Attributes` 4, `Interfaces.Events` 3, `Notifications` 2, `Objects.Commands.Admin` 1. Only attributes and
-   `using System.ComponentModel;` changed. The snapshot has 362 types. `PublicApi.UnsupportedNamespaces` lists the
-   70 namespaces with public types that are not supported, and a fourth test fails when a namespace is in neither
-   list (or a listed one has no public types any more); `docs/extensions.md` has the same list under "Unsupported
+   `using System.ComponentModel;` changed. The snapshot has 376 types (541 after note 4).
+   `PublicApi.UnsupportedNamespaces` lists the 70 namespaces with public types that are not supported, and a fourth
+   test fails when a namespace is in neither list (or a listed one has no public types any more); `docs/extensions.md` has the same list under "Unsupported
    namespaces". The 10 types of supported namespaces that the inventory makes `internal` are left for step 7.
 6. **`InternalsVisibleTo`** (step 5 of the order). One conditioned item list in `yafsrc/Directory.Build.props`:
    `YAF.Types`, `YAF.Configuration`, `YAF.Core`, `YAF.Web` and every `YAF.Data*` assembly give access to each other
@@ -594,3 +594,27 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
     public members of `Diff` use it, and `Diff`/`DiffMatchPatch` stay public for the web project's `MessageHistory`
     page. `IDateTimeServiceExtensions` stays public for the chat, as decided.
     `YAF.Core`, `YAF.Core.Utilities.MinifyUtils` and `YAF.Web.ViewFeatures` left the unsupported list.
+17. **Documentation and package versions** (step 7 of the order, and decision 4). `docs/extensions.md` has "What you
+    can use" (the supported namespaces and types, the extension points to implement, a link to
+    `docs/api/public-api.txt`), "Versioning" (the policy above, short) and "Unsupported namespaces". The services
+    catalogue says that the service interfaces are for calling, not implementing, names the extension points, and
+    marks `IUserNotificationService`, `IMaintenanceService`, `ITestDataService` and `IDatabaseBackupService`
+    "(unsupported)". The dependencies between the forum's packages are exact: `[4.1.1]` in every `YAFNET.*`
+    `<dependency>` of the nuspec files and in the `YAFNET.*` package references of `YAFNET.RazorPages` and
+    `YAFNET.UI.Chat` (both still restore). `YAFNET.Web.nuspec` had no dependency on Types, Configuration and Core at
+    all; it has them now. The version itself stays 4.1.1: it becomes 5.0.0 when the release is made (with it the
+    exact ranges become `[5.0.0]`), as RazorPages and the chat build against the 4.1.1 packages until then.
+
+**Result of step 4.** Supported: 367 types in `docs/api/public-api.txt` (546 in the first snapshot).
+`[EditorBrowsable(Never)]`: 170 public types and 12 members. `internal`: 556 types in ten areas (562 listed, less
+the 6 kept public below), plus `NotificationPipeline` of the tests. Corrections to the inventory, all by its own
+rule that what the web project uses stays public: `CoreNotificationTypes`, `AchievementService`, `PruneTopicTask`'s
+three base classes and `Diff`'s `Operation`.
+
+**Left public (unsupported) that should become internal later:** `YAF.Core.Model` (the repository extensions) and
+`IRepository<T>`/`IDbAccess`, once the 24 views use services and 50-15 has decided the extension data; the view
+models and modals in service signatures (`YAF.Types.Modals`, `YAF.Types.InputModels`, borderline 6), once the
+services take commands; the unsupported members of `BoardContext` and `UserPageBase`, once an `IForumPageContext`
+(borderline 4) replaces them; the types the views use only for a constant or a helper (`AchievementService`,
+`CoreNotificationTypes`, `Diff`/`DiffMatchPatch`, `PruneTopicTask`, `DataBroker`), once that moves to a supported
+or view-model place; `YAF.Data.EF`'s `YafDbContext`, provider interfaces and migration base classes (50-15).

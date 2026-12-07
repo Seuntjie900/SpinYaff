@@ -39,6 +39,17 @@ if (!result.Succeeded)
 **Queries** return the data or `null` / empty when the actor can't see it. Admin services check that the ids
 belong to the board of the admin (`IsBoard...` methods) and deny other boards.
 
+**Use them, don't implement them.** The service interfaces are implemented by the forum only, so a minor release
+may add members to them (versioning policy, `docs/extensions.md`). An extension calls them; it does not implement
+or replace them. The interfaces an extension implements are the extension points: `IForumExtension`,
+`INavigationContributor`, `IPageSecurityRule`, `IForumRequirement`, `ILanguageResourceSource`,
+`INotificationTypeProvider`, `INotificationChannel`, `IRecipientResolver`, `INotificationRenderer`,
+`IExternalLinkRenderer` and `IHandleEvent<T>` / `IHandleEventAsync<T>`.
+
+**Unsupported services.** `IUserNotificationService`, `IMaintenanceService`, `ITestDataService` and
+`IDatabaseBackupService` serve the forum's own pages and are not part of the public API (`[EditorBrowsable(Never)]`);
+they can change in any release. They are marked "(unsupported)" below.
+
 ## An example custom page
 
 ```csharp
@@ -152,7 +163,7 @@ Check the XML documentation of each method for its parameters and the errors it 
 | `IPollService` | Creating and editing the poll of a topic (the PollEdit page). | `GetPollEditAsync`, `RemovePoll`, `SavePollAsync`, `VoteAsync` |
 | `IPrivateMessageService` | The private messages (the messages page). | `CountBoardMessages`, `GetConversationPartnerAsync`, `GetConversationsAsync`, `GetLatestConversationUserAsync`, `PruneAllAsync` |
 | `IUserMailService` | Emails from one user to another (the email page of a user). | `GetRecipientAsync`, `SendToUserAsync` |
-| `IUserNotificationService` | The notifications of a user (the notification page; the notification inbox of 40-x replaces it). | `GetNotificationPageAsync`, `GetNotifications`, `MarkAchievementRead`, `MarkAllRead`, `MarkRead` |
+| `IUserNotificationService` (unsupported) | The notifications of a user (the notification page; the notification inbox of 40-x replaces it). | `GetNotificationPageAsync`, `GetNotifications`, `MarkAchievementRead`, `MarkAllRead`, `MarkRead` |
 
 ### Admin
 
@@ -170,13 +181,13 @@ Check the XML documentation of each method for its parameters and the errors it 
 | `IForumAdminService` | The forums of the board (the Forums, EditForum and DeleteForum admin pages). | `DeleteAsync`, `Get`, `GetAccess`, `GetNextSortOrder`, `GetParentForums`, `GetSubForumCount`, `IsBoardForum`, `ListAll`, `SaveAsync`, `SaveOrderAsync`, `SortAll` |
 | `IGroupAdminService` | The roles (groups) of the board and the access of a role to the forums (the Groups and EditGroup admin pages). The roles of the identity provider are kept in sync. | `AddAsync`, `DeleteAsync`, `DeleteProviderRoleAsync`, `Get`, `GetAccessMasks`, `GetForumAccess`, `GetForumAccessTree`, `GetList`, `IsBoardGroup`, `SaveAsync`, `SetForumAccessAsync`, `SyncRolesAsync` |
 | `IMailAdminService` | The mails of the admins to the members of a role (the Mail admin page). | `GetRoles`, `SendToRoleAsync` |
-| `IMaintenanceService` | The maintenance of the database (the ReIndex and RunSql admin pages of the host admin). | `ChangeRecoveryModeAsync`, `GetDatabaseSizeAsync`, `GetFragmentationInfoAsync`, `GetServerInfo`, `GetSqlVersionAsync`, `ReIndexAsync`, `RunSql`, `ShrinkAsync` |
+| `IMaintenanceService` (unsupported) | The maintenance of the database (the ReIndex and RunSql admin pages of the host admin). | `ChangeRecoveryModeAsync`, `GetDatabaseSizeAsync`, `GetFragmentationInfoAsync`, `GetServerInfo`, `GetSqlVersionAsync`, `ReIndexAsync`, `RunSql`, `ShrinkAsync` |
 | `IMedalAdminService` | The medals of the board and their awards (the Medals and EditMedal admin pages). | `Delete`, `Get`, `GetCategories`, `GetGroupAward`, `GetGroupAwards`, `GetGroups`, `GetUserAward`, `GetUserAwards`, `IsBoardMedal`, `List`, `RemoveGroupAsync`, `RemoveUserAsync`, `Save`, `SaveGroupAward`, `SaveUserAwardAsync` |
 | `IProfileDefinitionAdminService` | The custom profile fields of the board (the ProfileDefinitions admin page). | `DeleteAsync`, `Get`, `ListAsync`, `SaveAsync` |
 | `IRankAdminService` | The ranks of the board (the Ranks and EditRank admin pages). | `DeleteAsync`, `Get`, `GetOtherStartRankName`, `IsBoardRank`, `ListAsync`, `SaveAsync` |
 | `IRecycleBinService` | The deleted topics and posts of the board (the Restore admin page). | `DeleteAllPostsAsync`, `DeleteAllTopicsAsync`, `DeleteEmptyTopicsAsync`, `DeletePostAsync`, `DeleteTopicAsync`, `GetDeletedMessagesPaged`, `GetDeletedTopicsPaged`, `RestorePostAsync`, `RestoreTopicAsync` |
 | `ITagAdminService` | The tags of the board (the Tags admin page). | `DeleteAsync`, `ListAsync` |
-| `ITestDataService` | The test data generator (the TestData admin page, host admins only). | `CreateAsync`, `GetAccessMasksAsync`, `GetBoardsAsync`, `GetCategories`, `GetForums`, `GetTopics` |
+| `ITestDataService` (unsupported) | The test data generator (the TestData admin page, host admins only). | `CreateAsync`, `GetAccessMasksAsync`, `GetBoardsAsync`, `GetCategories`, `GetForums`, `GetTopics` |
 | `IUserAdminService` | The user management of the admins (the user editor and its tabs). | `ApproveAsync`, `BulkApproveAsync`, `BulkDeleteAsync`, `BulkSetRoleAsync`, `BulkSuspendAsync`, `BulkUnsuspendAsync`, `DeleteAttachmentsAsync`, `DeleteAvatarAsync`, `DeleteUserAsync`, `GetAttachments`, `GetListRanks`, `GetListRoles`, `GetOpenedUser`, `GetPostsAndAddresses`, `GetRoles`, `GetUsersForExport`, `GetUsersPaged`, `KillAsync`, `LockInactiveAccountsAsync`, `OpenUserAsync`, `SetGalleryAvatarAsync`, `SetPointsAsync`, `SetRolesAsync`, `SuspendAsync`, `UnlockAsync`, `UnsuspendAsync`, `UpdateInfoAsync`, `UpdateProfileAsync`, `UpdateSettingsAsync`, `UpdateSignatureAsync`, `UploadAvatarAsync`, `ValidateSignatureAsync` |
 | `IWordListAdminService` | The spam words and the replace words of the board (the SpamWords and ReplaceWords admin pages). | `DeleteReplaceWordAsync`, `DeleteSpamWordAsync`, `ExportReplaceWordsAsync`, `ExportSpamWordsAsync`, `GetReplaceWord`, `GetReplaceWordsAsync`, `GetSpamWord`, `GetSpamWordsPaged`, `SaveReplaceWordAsync`, `SaveSpamWordAsync` |
 | `ISettingsAdminService` | The settings of a board (the Settings admin page). | `GetAccessMasksAsync`, `GetBoardAsync`, `GetDefaultForumAccessMaskId`, `Save` |
@@ -192,7 +203,7 @@ The older services next to them (`YAF.Types.Interfaces.Services`) got actor-base
 | `IReactions` | The reactions to a post (`ReactAsync`). |
 | `IReputation` | The reputation votes (`CanVoteAsync`, `VoteUpAsync`, `VoteDownAsync`). |
 | `IAchievementService` | The achievements of the users. |
-| `IDatabaseBackupService` | The database backup settings of the host admin (`SaveSettings`). |
+| `IDatabaseBackupService` (unsupported) | The database backup settings of the host admin (`SaveSettings`). |
 | `ICurrentForumUser`, `IForumActorFactory` | The actor of the request, and actors for other users. |
 
 ## Notes

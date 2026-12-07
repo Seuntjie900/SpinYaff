@@ -163,6 +163,64 @@ later gets the extension at the next start of the application.
 Put CSS, scripts and images in the `wwwroot` folder of a Razor class library. ASP.NET Core serves them at
 `_content/<assembly name>/...`, for example `~/_content/Content.Forum/css/content.css`.
 
+## What you can use
+
+The public API of the forum is what an extension or a custom page compiles against. Every supported type, with its
+public and protected members, is listed in [`docs/api/public-api.txt`](api/public-api.txt); a test compares that file
+with the assemblies, so every change to the API shows up there.
+
+**Supported namespaces** (all public types in them, except the ones marked `[EditorBrowsable(Never)]`):
+
+- `YAF.Types.Attributes`, `YAF.Types.Constants`, `YAF.Types.Flags`, `YAF.Types.Models`, `YAF.Types.Navigation`,
+  `YAF.Types.Notifications`, `YAF.Types.Pages`
+- `YAF.Types.Interfaces`, `YAF.Types.Interfaces.Events`, `YAF.Types.Interfaces.Services` (the services, see the
+  [services catalogue](refactor-plan/services-catalogue.md))
+- `YAF.Types.Objects`, `YAF.Types.Objects.Commands.Accounts`, `.Admin`, `.Posting`, `.Profiles`,
+  `YAF.Types.Objects.Language`, `YAF.Types.Objects.Model`
+- `YAF.Core.Extensibility` (`IForumExtension` and its context), `YAF.Core.Security.Authorization` (the policies)
+
+**Supported types in other namespaces:** the page base classes `ForumPage` and `CustomForumPage`, `BoardContext`
+and `UserPageBase` (without the members marked `[EditorBrowsable(Never)]`), `BoardSettings`, the page security
+contracts (`ForumSecurityAttribute`, `IPageSecurityRule`, `PageSecurityContext`), the language sources
+(`EmbeddedLanguageResourceSource`, `FileLanguageResourceSource`), `ISettingsAdminService` with
+`SaveBoardSettingsCommand`, the startup extensions (`AddYafCore`, `UseYafCore`, ...), the event proxies an extension
+handles (`PostPublishedEvent`, `UserRegisteredEvent`, ...), and the HTML and tag helpers used in custom pages
+(`DisplayDateTime`, `Icon`, `LocalizedText`, `UserLink`; the `<alert>` tag helper, the button helper on `<button>`
+and `<a>`, and the forum page link `<a yaf-page="...">`). `public-api.txt` has
+the full list.
+
+**Implement or call.** The interfaces an extension implements are the extension points: `IForumExtension`,
+`INavigationContributor`, `IPageSecurityRule`, `IForumRequirement`, `ILanguageResourceSource`,
+`INotificationTypeProvider`, `INotificationChannel`, `IRecipientResolver`, `INotificationRenderer`,
+`IExternalLinkRenderer` and `IHandleEvent<T>` / `IHandleEventAsync<T>`. The other interfaces, the services above all,
+are implemented by the forum only: call them, don't implement them.
+
+## Versioning
+
+The forum's packages (`YAFNET.Types`, `YAFNET.Configuration`, `YAFNET.Core`, `YAFNET.Web`, the `YAFNET.Data.*`
+providers, `YAFNET.RazorPages`, `YAFNET.UI.Chat`) share one version and depend on each other's exact version; update
+them together. The supported API follows semantic versioning:
+
+- **Major**: a breaking change to the supported API.
+- **Minor**: new supported API, extension points, settings; schema migrations that only add.
+- **Patch**: fixes without API changes.
+
+**Breaking** (only in a major release): removing or renaming a supported type, member, parameter or enum value;
+changing a signature, return type, base type or generic constraint; sealing a type; making a property read only;
+adding a member without a default implementation to an extension point (the interfaces above); changing behaviour
+callers rely on (the access checks of a service, the failure it returns, the events it raises, the meaning of a page
+key or route, the defaults of a notification type); removing or renaming a column of a supported model or a board
+setting.
+
+**Not breaking**: new types, members and overloads; new members of interfaces that only the forum implements; new
+optional parameters at the end of methods that only the forum implements; new enum values (except in `[Flags]` enums
+an extension stores); new settings and columns.
+
+**Deprecation.** A supported member that goes away is marked `[Obsolete("Use X; removed in N.0")]` for at least one
+minor release and removed in the next major.
+
+The unsupported types (below) can change in a minor release; the internal types in any release.
+
 ## Unsupported namespaces
 
 An extension compiles against the public API: the supported namespaces and types, listed with their members in
@@ -176,17 +234,17 @@ The public types of these namespaces are unsupported, except the supported types
 (for example `CustomForumPage`, `ForumPage`, `BoardContext`, `BoardSettings` and the tag and HTML helpers):
 
 - `YAF.Configuration`, `YAF.Configuration.Pattern`
-- `YAF.Core`, `YAF.Core.BBCode`, `YAF.Core.BasePages`, `YAF.Core.Context`, `YAF.Core.Controllers`,
-  `YAF.Core.Controllers.Modals`, `YAF.Core.Data`, `YAF.Core.Events`, `YAF.Core.Extensions`, `YAF.Core.Filters`,
-  `YAF.Core.Helpers`, `YAF.Core.Hubs`, `YAF.Core.Model`, `YAF.Core.Notifications`, `YAF.Core.Pages`,
-  `YAF.Core.Security`, `YAF.Core.Tasks`, `YAF.Core.Utilities` and its sub-namespaces
+- `YAF.Core.BBCode`, `YAF.Core.BasePages`, `YAF.Core.Context`, `YAF.Core.Controllers`, `YAF.Core.Controllers.Modals`,
+  `YAF.Core.Data`, `YAF.Core.Events`, `YAF.Core.Extensions`, `YAF.Core.Filters`, `YAF.Core.Helpers`, `YAF.Core.Hubs`,
+  `YAF.Core.Model`, `YAF.Core.Notifications`, `YAF.Core.Pages`, `YAF.Core.Security`, `YAF.Core.Tasks`,
+  `YAF.Core.Utilities` and its sub-namespaces
 - `YAF.Core.Services` and its sub-namespaces: the implementations. Use the service interfaces of
   `YAF.Types.Interfaces.Services` instead.
 - `YAF.Types`, `YAF.Types.EventProxies`, `YAF.Types.Exceptions`, `YAF.Types.Extensions`,
   `YAF.Types.Extensions.Data`, `YAF.Types.InputModels`, `YAF.Types.Interfaces.CheckForSpam`,
   `YAF.Types.Interfaces.Data`, `YAF.Types.Interfaces.Identity`, `YAF.Types.Interfaces.Tasks`, `YAF.Types.Modals`,
   `YAF.Types.Models.Identity`
-- `YAF.Web.BBCodes`, `YAF.Web.Extensions`, `YAF.Web.HtmlHelpers`, `YAF.Web.TagHelpers`, `YAF.Web.ViewFeatures`
+- `YAF.Web.BBCodes`, `YAF.Web.Extensions`, `YAF.Web.HtmlHelpers`, `YAF.Web.TagHelpers`
 - all of the `YAF.Data.*` assemblies (the database providers, the EF context and the stores)
 
 `Architecture/PublicApiTests` checks that every namespace of `YAF.Types`, `YAF.Configuration`, `YAF.Core` and
