@@ -33,7 +33,7 @@ using YAF.Types.Notifications;
 /// Registers the notification pipeline (40-x) in a test container: the registry with the types of the forum, the
 /// preferences, the service and the channels of the forum.
 /// </summary>
-public static class NotificationPipeline
+internal static class NotificationPipeline
 {
     /// <summary>
     /// The key of the builder property that marks the pipeline as registered.

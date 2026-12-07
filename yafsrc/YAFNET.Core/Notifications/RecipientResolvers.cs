@@ -37,7 +37,7 @@ using YAF.Types.Notifications;
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class RoleRecipientResolver(IServiceLocator serviceLocator) : IRecipientResolver, IHaveServiceLocator
+internal class RoleRecipientResolver(IServiceLocator serviceLocator) : IRecipientResolver, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;
@@ -64,7 +64,7 @@ public class RoleRecipientResolver(IServiceLocator serviceLocator) : IRecipientR
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class AdminsRecipientResolver(IServiceLocator serviceLocator) : IRecipientResolver, IHaveServiceLocator
+internal class AdminsRecipientResolver(IServiceLocator serviceLocator) : IRecipientResolver, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;
@@ -90,7 +90,7 @@ public class AdminsRecipientResolver(IServiceLocator serviceLocator) : IRecipien
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class ForumModeratorsRecipientResolver(IServiceLocator serviceLocator) : IRecipientResolver, IHaveServiceLocator
+internal class ForumModeratorsRecipientResolver(IServiceLocator serviceLocator) : IRecipientResolver, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;
@@ -115,7 +115,7 @@ public class ForumModeratorsRecipientResolver(IServiceLocator serviceLocator) : 
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class TopicWatchersRecipientResolver(IServiceLocator serviceLocator) : IRecipientResolver, IHaveServiceLocator
+internal class TopicWatchersRecipientResolver(IServiceLocator serviceLocator) : IRecipientResolver, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;
@@ -146,7 +146,7 @@ public class TopicWatchersRecipientResolver(IServiceLocator serviceLocator) : IR
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class ForumWatchersRecipientResolver(IServiceLocator serviceLocator) : IRecipientResolver, IHaveServiceLocator
+internal class ForumWatchersRecipientResolver(IServiceLocator serviceLocator) : IRecipientResolver, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;

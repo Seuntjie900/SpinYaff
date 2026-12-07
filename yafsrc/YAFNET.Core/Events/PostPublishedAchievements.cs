@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// Checks the achievements of the author of a published post (the posts and topics are counted).
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class PostPublishedAchievements : IHaveServiceLocator, IHandleEvent<PostPublishedEvent>
+internal class PostPublishedAchievements : IHaveServiceLocator, IHandleEvent<PostPublishedEvent>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="PostPublishedAchievements"/> class.

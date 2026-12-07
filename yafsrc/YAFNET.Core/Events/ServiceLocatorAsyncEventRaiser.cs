@@ -34,7 +34,7 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// The service locator async event raiser.
 /// </summary>
-public class ServiceLocatorAsyncEventRaiser : IRaiseEventAsync
+internal class ServiceLocatorAsyncEventRaiser : IRaiseEventAsync
 {
     /// <summary>
     ///     The _service locator.

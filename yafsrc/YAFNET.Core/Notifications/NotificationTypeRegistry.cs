@@ -34,7 +34,7 @@ using YAF.Types.Notifications;
 /// The notification types: the types of the forum (<see cref="CoreNotificationTypes"/>) first, then the types of
 /// the other providers (the extensions) and the types registered later.
 /// </summary>
-public sealed class NotificationTypeRegistry : INotificationTypeRegistry
+internal sealed class NotificationTypeRegistry : INotificationTypeRegistry
 {
     private readonly Lock sync = new();
 

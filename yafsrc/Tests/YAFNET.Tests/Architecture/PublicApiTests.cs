@@ -218,7 +218,6 @@ public static class PublicApi
         "YAF.Core.Helpers",
         "YAF.Core.Hubs",
         "YAF.Core.Model",
-        "YAF.Core.Navigation",
         "YAF.Core.Notifications",
         "YAF.Core.Pages",
         "YAF.Core.Security",

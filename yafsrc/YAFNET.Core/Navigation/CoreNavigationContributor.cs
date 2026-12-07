@@ -34,7 +34,7 @@ using YAF.Types.Navigation;
 /// entries in their partial views; the entries of extensions are added after them.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class CoreNavigationContributor(IServiceLocator serviceLocator) : INavigationContributor, IHaveServiceLocator
+internal class CoreNavigationContributor(IServiceLocator serviceLocator) : INavigationContributor, IHaveServiceLocator
 {
     /// <summary>
     /// The sections of the admin menu.

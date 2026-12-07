@@ -32,7 +32,7 @@ using System;
 /// <typeparam name="T">
 /// The Typed Parameter
 /// </typeparam>
-public class FireEvent<T> : IFireEvent<T>
+internal class FireEvent<T> : IFireEvent<T>
     where T : IAmEvent
 {
     /// <summary>

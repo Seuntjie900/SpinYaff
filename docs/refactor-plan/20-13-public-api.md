@@ -557,3 +557,15 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
     and the two cache event handlers of `YAF.Core.Events.Cache`. `UseMiddleware<T>` and the DI container create
     internal classes as before. Seven namespaces (`Events.Cache`, `Handlers`, `Identity`, `Logger`, `Membership`,
     `Middleware`, `Services.Cache`) left the unsupported list.
+13. **Hidden, area 7: event handlers, navigation, pages, notifications** (32 types `internal`): the 16 event
+    handlers and raisers of `YAF.Core.Events` (`FireEvent<T>`, `FireEventAsync<T>`, the service-locator event
+    raisers, `AppInitTaskManager` and the handlers); `CoreNavigationContributor`, `NavigationService`;
+    `AttributePageDescriptorProvider`, `PageRegistry`; 12 of `YAF.Core.Notifications` (the three channels, the
+    preference, render and notification services, `NotificationTypeRegistry`, the five recipient resolvers).
+    **Correction to the inventory:** `CoreNotificationTypes` stays public (unsupported): the web project's
+    `Profile/Subscriptions` page uses it, which the inventory missed (rule: what the web project uses stays
+    public). The test helper `NotificationPipeline` (in `YAF.Tests`) is now `internal`, as its signature names the
+    internal registry. A search of the `.cshtml` files of the web project, `YAF.Web` and `YAFNET.UI` for the names of
+    every type hidden so far finds no other use; nor does a search of the `.cs` files of `YAFNET.UI` (the RazorPages package
+    and the chat), which build against the NuGet packages and so are not compiled here.
+    `YAF.Core.Navigation` left the unsupported list.

@@ -34,7 +34,7 @@ using YAF.Types.Pages;
 /// All pages the forum knows, from the <see cref="IPageDescriptorProvider"/>s: the pages of the forum and the custom
 /// pages. A key registered twice is an error at startup.
 /// </summary>
-public class PageRegistry : IPageRegistry
+internal class PageRegistry : IPageRegistry
 {
     /// <summary>
     /// The pages by key.

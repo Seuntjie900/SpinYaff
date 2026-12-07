@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// The update Topic last post.
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class UpdateTopicLastPost : IHaveServiceLocator, IHandleEventAsync<UpdateTopicLastPostEvent>
+internal class UpdateTopicLastPost : IHaveServiceLocator, IHandleEventAsync<UpdateTopicLastPostEvent>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="UpdateTopicLastPost"/> class.

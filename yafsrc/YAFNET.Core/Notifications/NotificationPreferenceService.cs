@@ -38,7 +38,7 @@ using YAF.Types.Objects;
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class NotificationPreferenceService(IServiceLocator serviceLocator) : INotificationPreferenceService, IHaveServiceLocator
+internal class NotificationPreferenceService(IServiceLocator serviceLocator) : INotificationPreferenceService, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;

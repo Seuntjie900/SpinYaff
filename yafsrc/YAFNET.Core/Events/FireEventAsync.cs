@@ -34,7 +34,7 @@ using System;
 /// <typeparam name="T">
 /// The Typed Parameter
 /// </typeparam>
-public class FireEventAsync<T> : IFireEventAsync<T>
+internal class FireEventAsync<T> : IFireEventAsync<T>
     where T : IAmEventAsync
 {
     /// <summary>

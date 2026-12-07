@@ -38,7 +38,7 @@ using YAF.Types.Notifications;
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class InAppChannel(IServiceLocator serviceLocator) : INotificationChannel, IHaveServiceLocator
+internal class InAppChannel(IServiceLocator serviceLocator) : INotificationChannel, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;

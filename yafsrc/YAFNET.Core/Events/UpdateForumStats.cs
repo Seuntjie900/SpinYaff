@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// The update forum stats.
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class UpdateForumStats : IHaveServiceLocator, IHandleEvent<UpdateForumStatsEvent>
+internal class UpdateForumStats : IHaveServiceLocator, IHandleEvent<UpdateForumStatsEvent>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="UpdateForumStats"/> class.

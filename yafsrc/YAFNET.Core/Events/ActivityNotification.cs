@@ -33,7 +33,7 @@ using YAF.Types.Attributes;
 /// Activity Notification Event
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class ActivityNotification : IHaveServiceLocator, IHandleEvent<ActivityNotificationEvent>
+internal class ActivityNotification : IHaveServiceLocator, IHandleEvent<ActivityNotificationEvent>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ActivityNotification"/> class.

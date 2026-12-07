@@ -39,7 +39,7 @@ using YAF.Types.Navigation;
 /// The menus of the forum from the entries of all <see cref="INavigationContributor"/>s.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
-public class NavigationService(IServiceLocator serviceLocator) : INavigationService, IHaveServiceLocator
+internal class NavigationService(IServiceLocator serviceLocator) : INavigationService, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;

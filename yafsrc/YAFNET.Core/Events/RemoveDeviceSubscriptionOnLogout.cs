@@ -37,7 +37,7 @@ using YAF.Types.Models;
 /// gets the notifications of that user also when another user is logged in.
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class RemoveDeviceSubscriptionOnLogout : IHaveServiceLocator, IHandleEvent<UserLogoutEvent>
+internal class RemoveDeviceSubscriptionOnLogout : IHaveServiceLocator, IHandleEvent<UserLogoutEvent>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="RemoveDeviceSubscriptionOnLogout"/> class.

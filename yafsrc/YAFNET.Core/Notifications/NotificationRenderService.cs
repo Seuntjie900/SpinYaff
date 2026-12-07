@@ -42,7 +42,7 @@ using YAF.Types.Notifications;
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class NotificationRenderService(IServiceLocator serviceLocator) : INotificationRenderService, IHaveServiceLocator
+internal class NotificationRenderService(IServiceLocator serviceLocator) : INotificationRenderService, IHaveServiceLocator
 {
     /// <summary>
     /// The icon of a type without one.

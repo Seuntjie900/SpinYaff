@@ -41,7 +41,7 @@ using YAF.Types.Objects;
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class PushChannel(IServiceLocator serviceLocator) : INotificationChannel, IHaveServiceLocator
+internal class PushChannel(IServiceLocator serviceLocator) : INotificationChannel, IHaveServiceLocator
 {
     /// <inheritdoc />
     public IServiceLocator ServiceLocator { get; } = serviceLocator;

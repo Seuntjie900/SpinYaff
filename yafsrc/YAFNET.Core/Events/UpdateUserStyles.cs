@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// Updates the user styles
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class UpdateUserStyles : IHaveServiceLocator, IHandleEventAsync<UpdateUserStylesEvent>
+internal class UpdateUserStyles : IHaveServiceLocator, IHandleEventAsync<UpdateUserStylesEvent>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="UpdateUserStyles"/> class.

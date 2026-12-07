@@ -178,8 +178,8 @@ The public types of these namespaces are unsupported, except the supported types
 - `YAF.Configuration`, `YAF.Configuration.Pattern`
 - `YAF.Core`, `YAF.Core.BBCode`, `YAF.Core.BasePages`, `YAF.Core.Context`, `YAF.Core.Controllers`,
   `YAF.Core.Controllers.Modals`, `YAF.Core.Data`, `YAF.Core.Events`, `YAF.Core.Extensions`, `YAF.Core.Filters`,
-  `YAF.Core.Helpers`, `YAF.Core.Hubs`, `YAF.Core.Model`, `YAF.Core.Navigation`, `YAF.Core.Notifications`,
-  `YAF.Core.Pages`, `YAF.Core.Security`, `YAF.Core.Tasks`, `YAF.Core.Utilities` and its sub-namespaces
+  `YAF.Core.Helpers`, `YAF.Core.Hubs`, `YAF.Core.Model`, `YAF.Core.Notifications`, `YAF.Core.Pages`,
+  `YAF.Core.Security`, `YAF.Core.Tasks`, `YAF.Core.Utilities` and its sub-namespaces
 - `YAF.Core.Services` and its sub-namespaces: the implementations. Use the service interfaces of
   `YAF.Types.Interfaces.Services` instead.
 - `YAF.Types`, `YAF.Types.EventProxies`, `YAF.Types.Exceptions`, `YAF.Types.Extensions`,

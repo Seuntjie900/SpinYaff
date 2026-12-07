@@ -34,7 +34,7 @@ using YAF.Types.Pages;
 /// The custom pages of a set of assemblies: the classes with a <see cref="ForumPageDescriptorAttribute"/>.
 /// </summary>
 /// <param name="assemblies">The assemblies.</param>
-public class AttributePageDescriptorProvider(IEnumerable<Assembly> assemblies) : IPageDescriptorProvider
+internal class AttributePageDescriptorProvider(IEnumerable<Assembly> assemblies) : IPageDescriptorProvider
 {
     /// <summary>
     /// The assemblies.
