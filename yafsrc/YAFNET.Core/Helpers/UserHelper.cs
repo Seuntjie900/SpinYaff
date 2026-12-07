@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The user helper.
 /// </summary>
-public static class UserHelper
+internal static class UserHelper
 {
     /// <summary>
     /// Gets the user language file.

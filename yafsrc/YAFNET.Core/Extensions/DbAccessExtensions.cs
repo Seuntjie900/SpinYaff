@@ -27,7 +27,7 @@ namespace YAF.Core.Extensions;
 /// <summary>
 /// The db access extensions.
 /// </summary>
-public static class DbAccessV2Extensions
+internal static class DbAccessV2Extensions
 {
     /// <summary>
     /// The replace command text.

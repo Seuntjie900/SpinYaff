@@ -27,7 +27,7 @@ namespace YAF.Core.Extensions;
 /// <summary>
 /// Extensions for the <see cref="IBackgroundTask"/> interface
 /// </summary>
-public static class BackgroundTaskExtensions
+internal static class BackgroundTaskExtensions
 {
     /// <param name="backgroundTask">
     /// The background Task.

@@ -29,7 +29,7 @@ using System;
 /// <summary>
 /// The i task module manager extensions.
 /// </summary>
-public static class ITaskModuleManagerExtensions
+internal static class ITaskModuleManagerExtensions
 {
     /// <param name="taskModuleManager">
     /// The task module manager.

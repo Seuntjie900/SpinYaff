@@ -38,7 +38,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The role membership helper.
 /// </summary>
-public class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
+internal class AspNetRolesHelper : IAspNetRolesHelper, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AspNetRolesHelper"/> class.

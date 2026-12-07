@@ -585,3 +585,12 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
     `MyAchievements` view of the web project and of the RazorPages package reads `AchievementService.MaxFeatured`.
     Eleven sub-namespaces of `YAF.Core.Services` have no public types any more and left the unsupported list;
     `YAF.Core.Services`, `.Admin` and `.Localization` keep public (unsupported) types.
+16. **Hidden, area 10: helpers, extensions, utilities, container bootstrap** (46 types `internal`): 24 of
+    `YAF.Core.Helpers`, 13 of `YAF.Core.Extensions` (14 with `SyndicationItemExtensions` from area 9),
+    `GlobalContainer` and `AutoFacServiceLocatorProvider` of `YAF.Core`, `CrossSiteScriptingValidation`, `MimeTypes`,
+    `JsMinify`, `EmojiOne`, `Unidecoder`, `UnicodeEncoder`, and `PreviousNameAndId` of `YAF.Web.ViewFeatures`.
+    `EmojiOne` and `Unidecoder` are partial classes; every part changed (`EmojiOne.generated.cs` has no generator in
+    the repository). **Correction to the inventory:** the enum `Operation` stays public (unsupported), because the
+    public members of `Diff` use it, and `Diff`/`DiffMatchPatch` stay public for the web project's `MessageHistory`
+    page. `IDateTimeServiceExtensions` stays public for the chat, as decided.
+    `YAF.Core`, `YAF.Core.Utilities.MinifyUtils` and `YAF.Web.ViewFeatures` left the unsupported list.

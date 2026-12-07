@@ -46,7 +46,7 @@ using YAF.Types.Objects.Model;
 /// This is a stop-gap class to help with syncing operations
 /// with users/membership.
 /// </summary>
-public class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
+internal class AspNetUsersHelper : IAspNetUsersHelper, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AspNetUsersHelper"/> class.

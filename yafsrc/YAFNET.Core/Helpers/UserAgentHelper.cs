@@ -29,7 +29,7 @@ using System.Text.RegularExpressions;
 /// <summary>
 /// Helper for Figuring out the PageUser Agent.
 /// </summary>
-public static partial class UserAgentHelper
+internal static partial class UserAgentHelper
 {
     /// <summary>
     /// Spider Detection Regex

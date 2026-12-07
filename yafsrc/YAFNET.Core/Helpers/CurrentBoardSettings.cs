@@ -31,7 +31,7 @@ using System.Runtime.Caching;
 /// <summary>
 ///     The current board settings.
 /// </summary>
-public class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
+internal class CurrentBoardSettings : IReadWriteProvider<BoardSettings>
 {
     /// <summary>
     ///     The have board id.

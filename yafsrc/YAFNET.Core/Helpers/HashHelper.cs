@@ -30,7 +30,7 @@ using System.Security.Cryptography;
 /// <summary>
 /// The hash helper.
 /// </summary>
-public static class HashHelper
+internal static class HashHelper
 {
     /// <summary>
     /// Creates a password buffer from salt and password ready for hashing/encrypting

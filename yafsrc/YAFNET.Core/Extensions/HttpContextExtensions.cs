@@ -31,7 +31,7 @@ namespace YAF.Core.Extensions;
 /// <summary>
 ///     The HttpContextExtensions extensions.
 /// </summary>
-public static class HttpContextExtensions
+internal static class HttpContextExtensions
 {
     extension(HttpContext httpContext)
     {

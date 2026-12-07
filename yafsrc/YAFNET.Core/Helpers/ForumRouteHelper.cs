@@ -33,7 +33,7 @@ using YAF.Types.Extensions;
 /// Centralizes the short urls of the public pages, used by the route convention
 /// (<see cref="ShortRouteConvention"/>) and the redirects of the old urls (<see cref="LegacyUrlRedirectRule"/>).
 /// </summary>
-public static class ForumRouteHelper
+internal static class ForumRouteHelper
 {
     /// <summary>
     /// The first url segment of the pages with a short url, by page name.

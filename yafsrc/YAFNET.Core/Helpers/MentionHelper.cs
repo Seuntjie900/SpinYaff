@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The notifications of the users mentioned and quoted in a post.
 /// </summary>
-public static class MentionHelper
+internal static class MentionHelper
 {
     /// <summary>
     /// Adds the notifications of the users mentioned (@[userlink]name[/userlink]) and quoted

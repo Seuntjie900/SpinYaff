@@ -27,7 +27,7 @@ namespace YAF.Core.Helpers;
 /// <summary>
 /// Class StringHelper.
 /// </summary>
-public static class StringHelper
+internal static class StringHelper
 {
     /// <summary>
     /// Gets the abbreviation.

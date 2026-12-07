@@ -36,7 +36,7 @@ using YAF.Types.Extensions;
 /// both for the pages of the application and of the area. The page names stay the same,
 /// so the links to the pages get the short url without any change.
 /// </summary>
-public class ShortRouteConvention : IPageRouteModelConvention
+internal class ShortRouteConvention : IPageRouteModelConvention
 {
     /// <summary>
     /// The page registry, or null (the pages of the forum only).

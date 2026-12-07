@@ -27,7 +27,7 @@ namespace YAF.Core.Utilities.StringUtils;
 /// <summary>
 /// ASCII transliterations of Unicode text
 /// </summary>
-public static partial class Unidecoder
+internal static partial class Unidecoder
 {
     /// <summary>
     /// Transliterate an UniCode object into an ASCII string

@@ -32,7 +32,7 @@ using SkiaSharp;
 /// <summary>
 /// The image helper.
 /// </summary>
-public static class ImageHelper
+internal static class ImageHelper
 {
     /// <summary>
     /// The quality used when encoding images as WebP.

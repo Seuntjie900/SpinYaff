@@ -33,7 +33,7 @@ using YAF.Types.Attributes;
 /// <summary>
 ///     The assembly extensions.
 /// </summary>
-public static class AssemblyExtensions
+internal static class AssemblyExtensions
 {
     /// <summary>
     /// Finds the non-abstract classes with the attribute, public or not: a service can be internal (20-13 step 4).

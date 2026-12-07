@@ -30,7 +30,7 @@ using Microsoft.AspNetCore.Localization;
 /// <summary>
 /// The request cultures of the forum.
 /// </summary>
-public static class RequestLocalizationHelper
+internal static class RequestLocalizationHelper
 {
     /// <summary>
     /// The cultures of the forum languages.

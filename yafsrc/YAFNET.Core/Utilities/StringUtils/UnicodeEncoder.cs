@@ -29,7 +29,7 @@ using System.Collections.Generic;
 /// <summary>
 /// Special Encoding class to handle Unicode Chars
 /// </summary>
-public class UnicodeEncoder
+internal class UnicodeEncoder
 {
     /// <summary>
     /// The HTML unicode's

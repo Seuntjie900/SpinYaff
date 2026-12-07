@@ -31,7 +31,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// Imported from System.Web.CrossSiteScriptingValidation Class
 /// </summary>
-public static class CrossSiteScriptingValidation
+internal static class CrossSiteScriptingValidation
 {
     /// <summary>
     /// The starting chars

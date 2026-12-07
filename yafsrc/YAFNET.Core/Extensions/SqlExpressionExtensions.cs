@@ -29,7 +29,7 @@ using System;
 /// <summary>
 /// The SQL Expression Extensions
 /// </summary>
-public static class SqlExpressionExtensions
+internal static class SqlExpressionExtensions
 {
     /// <summary>
     /// Pages the specified page.

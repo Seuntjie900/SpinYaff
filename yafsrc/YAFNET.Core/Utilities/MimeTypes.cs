@@ -37,7 +37,7 @@ using YAF.Types.Objects;
 /// https://forums.asp.net/t/1964610.aspx?How+to+check+the+uploaded+file+is+SECURE+
 /// The mime types.
 /// </summary>
-public static class MimeTypes
+internal static class MimeTypes
 {
     /// <summary>
     /// The mime types.

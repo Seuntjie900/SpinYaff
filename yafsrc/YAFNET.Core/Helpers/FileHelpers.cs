@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 ///     The file helpers.
 /// </summary>
-public static class FileHelpers
+internal static class FileHelpers
 {
     /// <summary>
     /// Deletes an attachment from the file system. No exceptions are handled in this function.

@@ -32,7 +32,7 @@ using Microsoft.Extensions.Options;
 /// short routes too.
 /// </summary>
 /// <param name="registry">The page registry.</param>
-public class ShortRouteConventionSetup(IPageRegistry registry) : IConfigureOptions<RazorPagesOptions>
+internal class ShortRouteConventionSetup(IPageRegistry registry) : IConfigureOptions<RazorPagesOptions>
 {
     /// <inheritdoc />
     public void Configure(RazorPagesOptions options)

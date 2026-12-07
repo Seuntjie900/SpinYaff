@@ -9,7 +9,7 @@ using System.Text.RegularExpressions;
 /// <summary>
 /// The password generator.
 /// </summary>
-public static class PasswordGenerator
+internal static class PasswordGenerator
 {
     /// <summary>
     /// Generates a random password based on the rules passed in the parameters

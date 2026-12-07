@@ -34,7 +34,7 @@ using YAF.Core.Utilities.StringUtils;
 /// Checks the endpoints of web push subscriptions, they are sent by the browser (the client)
 /// and the forum sends a request to them for every notification.
 /// </summary>
-public static partial class PushEndpointHelper
+internal static partial class PushEndpointHelper
 {
     /// <summary>
     /// The push services of the browsers (Chrome, Edge, Firefox, Safari, ...).

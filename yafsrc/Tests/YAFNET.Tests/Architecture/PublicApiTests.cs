@@ -205,7 +205,6 @@ public static class PublicApi
     [
         "YAF.Configuration",
         "YAF.Configuration.Pattern",
-        "YAF.Core",
         "YAF.Core.BBCode",
         "YAF.Core.BasePages",
         "YAF.Core.Context",
@@ -226,7 +225,6 @@ public static class PublicApi
         "YAF.Core.Services.Localization",
         "YAF.Core.Tasks",
         "YAF.Core.Utilities",
-        "YAF.Core.Utilities.MinifyUtils",
         "YAF.Core.Utilities.StringUtils",
         "YAF.Types",
         "YAF.Types.EventProxies",
@@ -244,7 +242,6 @@ public static class PublicApi
         "YAF.Web.Extensions",
         "YAF.Web.HtmlHelpers",
         "YAF.Web.TagHelpers",
-        "YAF.Web.ViewFeatures"
     ];
 
     /// <summary>

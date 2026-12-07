@@ -31,7 +31,7 @@ using Autofac.Builder;
 /// <summary>
 ///     The i registration builder extension.
 /// </summary>
-public static class IRegistrationBuilderExtension
+internal static class IRegistrationBuilderExtension
 {
     /// <summary>
     /// The owned by yaf context.

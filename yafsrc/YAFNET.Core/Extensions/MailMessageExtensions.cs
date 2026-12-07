@@ -31,7 +31,7 @@ using MimeKit;
 /// <summary>
 /// The mail message extensions.
 /// </summary>
-public static class MailMessageExtensions
+internal static class MailMessageExtensions
 {
     /// <summary>
     /// Populates the specified mail message.
