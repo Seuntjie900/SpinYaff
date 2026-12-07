@@ -361,6 +361,47 @@ public class UserProfileServiceTests : ServiceTestBase
         broken.Severity.Should().Be(MessageTypes.danger);
     }
 
+    /// <summary>
+    /// An image that is not resized is decoded a second time to save it (SKBitmap.Decode disposes a stream it
+    /// reads, the upload was "a closed Stream" there).
+    /// </summary>
+    [Test]
+    public async Task Small_Avatar_Is_Saved()
+    {
+        this.Board.BoardSettings.AvatarUpload = true;
+        this.Board.BoardSettings.UseFileTable = true;
+        this.Board.BoardSettings.AvatarWidth = 50;
+        this.Board.BoardSettings.AvatarHeight = 80;
+        this.Board.BoardSettings.AvatarSize = 0;
+
+        byte[] png;
+
+        using (var bitmap = new SkiaSharp.SKBitmap(20, 20))
+        {
+            bitmap.Erase(SkiaSharp.SKColors.Red);
+
+            using var data = bitmap.Encode(SkiaSharp.SKEncodedImageFormat.Png, 100);
+            png = data.ToArray();
+        }
+
+        var result = await this.Profiles.UploadAvatarAsync(
+            this.Actors.Member,
+            this.Actors.MemberId,
+            new MemoryStream(png),
+            "a.png",
+            png.Length);
+
+        result.Succeeded.Should().BeTrue();
+        result.Value.ResizedFrom.Should().BeNull();
+
+        using var db = this.Database.Open();
+
+        var user = db.SingleById<User>(this.Actors.MemberId);
+
+        user.AvatarImage.Should().NotBeNullOrEmpty();
+        user.AvatarImageType.Should().Be("image/webp");
+    }
+
     /// <inheritdoc />
     protected override void RegisterServices(ContainerBuilder builder)
     {

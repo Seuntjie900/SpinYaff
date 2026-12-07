@@ -333,14 +333,17 @@ internal partial class UserProfileService
 
         try
         {
-            // the file is read more than once
-            using var upload = new MemoryStream();
-            await content.CopyToAsync(upload);
+            // the file is decoded more than once, and SKBitmap.Decode(Stream) disposes the stream it reads
+            byte[] upload;
+
+            using (var buffer = new MemoryStream())
+            {
+                await content.CopyToAsync(buffer);
+                upload = buffer.ToArray();
+            }
 
             MemoryStream resizedImage = null;
             (int Width, int Height)? resizedFrom = null;
-
-            upload.Position = 0;
 
             using (var image = SKBitmap.Decode(upload))
             {
@@ -403,12 +406,10 @@ internal partial class UserProfileService
                && (this.BoardSettings.AllowSignatures || actor.IsAdmin || actor.IsModeratorInAnyForum);
     }
 
-    private async Task SaveAvatarToTableAsync(int userId, MemoryStream upload, MemoryStream resized)
+    private async Task SaveAvatarToTableAsync(int userId, byte[] upload, MemoryStream resized)
     {
         if (resized is null)
         {
-            upload.Position = 0;
-
             using var image = SKBitmap.Decode(upload);
 
             var memoryStream = new MemoryStream();
@@ -423,7 +424,7 @@ internal partial class UserProfileService
         }
     }
 
-    private async Task SaveAvatarToFolderAsync(int userId, MemoryStream upload, string uploadName, MemoryStream resized)
+    private async Task SaveAvatarToFolderAsync(int userId, byte[] upload, string uploadName, MemoryStream resized)
     {
         var uploadFolderPath = Path.Combine(
             this.Get<IWebHostEnvironment>().WebRootPath,
@@ -466,8 +467,6 @@ internal partial class UserProfileService
 
         if (resized is null)
         {
-            upload.Position = 0;
-
             using var avatarImage = SKBitmap.Decode(upload);
             using var memory = new MemoryStream();
             await using var fs = new FileStream(filePath, FileMode.Create, FileAccess.ReadWrite);
