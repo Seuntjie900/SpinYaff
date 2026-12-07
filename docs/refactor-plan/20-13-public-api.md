@@ -549,3 +549,11 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
     Autofac scans (`RegisterAssemblyTypes`, the module scan), which include internal types. The BBCode modules that
     the database names by type (`YAF.Web.BBCodes`) stay public. `YAF.Core.BBCode.ReplaceRules`, `YAF.Core.BaseModules`,
     `YAF.Core.ForumModules` and `YAF.Core.Modules` left the unsupported list.
+12. **Hidden, area 6: middleware, identity, logger, membership, handlers, cache** (25 types `internal`): the 12
+    middleware types of `YAF.Core.Middleware` (the banned-IP/country/user-agent checks, `CrawlerSession`,
+    `InitializeDb`, the anti-XSS, robots.txt and security-header middleware with their extensions, `ErrorResponse`),
+    `AspNetUsersManager`, `AspNetRoleManager`, `UserStore`, `RoleStore`, `DbLogger`, `DbLoggerProvider`,
+    `SQLPasswordHasher`, `LocalizationProvider`, `ThemeProvider`, the three cache types of `YAF.Core.Services.Cache`
+    and the two cache event handlers of `YAF.Core.Events.Cache`. `UseMiddleware<T>` and the DI container create
+    internal classes as before. Seven namespaces (`Events.Cache`, `Handlers`, `Identity`, `Logger`, `Membership`,
+    `Middleware`, `Services.Cache`) left the unsupported list.

@@ -39,7 +39,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The startup initialize Database.
 /// </summary>
-public class InitializeDb : IHaveServiceLocator
+internal class InitializeDb : IHaveServiceLocator
 {
     /// <summary>
     /// The request delegate.

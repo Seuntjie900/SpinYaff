@@ -37,7 +37,7 @@ using Microsoft.AspNetCore.Http;
 /// <summary>
 /// Class SecurityHeaderMiddleware.
 /// </summary>
-public class SecurityHeaderMiddleware
+internal class SecurityHeaderMiddleware
 {
     /// <summary>
     /// The next.
@@ -97,7 +97,7 @@ public class SecurityHeaderMiddleware
 /// <summary>
 /// Class ASecurityHeaderMiddlewareExtension.
 /// </summary>
-public static class SecurityHeaderMiddlewareExtension
+internal static class SecurityHeaderMiddlewareExtension
 {
     /// <summary>
     /// Uses the security header.

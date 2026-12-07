@@ -49,7 +49,7 @@ using EventLog = YAF.Types.Models.EventLog;
 /// <summary>
 ///     The YAF Data Base logger.
 /// </summary>
-public class DbLogger : ILogger, IHaveServiceLocator
+internal class DbLogger : ILogger, IHaveServiceLocator
 {
 #if DEBUG
     /// <summary>

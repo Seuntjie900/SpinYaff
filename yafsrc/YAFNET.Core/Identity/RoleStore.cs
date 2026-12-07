@@ -34,7 +34,7 @@ using Microsoft.AspNetCore.Identity;
 /// <summary>
 /// The role store.
 /// </summary>
-public class RoleStore : IQueryableRoleStore<AspNetRoles>,
+internal class RoleStore : IQueryableRoleStore<AspNetRoles>,
                          IHaveServiceLocator
 {
     /// <summary>

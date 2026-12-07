@@ -30,7 +30,7 @@ using YAF.Types.Attributes;
 ///     The attachment event handle file delete.
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class NewUserClearActiveLazyEvent : IHandleEvent<NewUserRegisteredEvent>
+internal class NewUserClearActiveLazyEvent : IHandleEvent<NewUserRegisteredEvent>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="NewUserClearActiveLazyEvent"/> class.

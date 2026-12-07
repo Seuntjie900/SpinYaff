@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// The clear cache on events.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class ClearCacheOnEvents : IHaveServiceLocator,
+internal class ClearCacheOnEvents : IHaveServiceLocator,
                                   IHandleEvent<SuccessfulUserLoginEvent>,
                                   IHandleEvent<UpdateUserEvent>,
                                   IHandleEvent<UserLogoutEvent>,

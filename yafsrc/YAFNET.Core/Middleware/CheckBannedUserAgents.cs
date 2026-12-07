@@ -36,7 +36,7 @@ using YAF.Types.Models;
 /// <summary>
 /// Middleware to Check For Banned User Agents
 /// </summary>
-public class CheckBannedUserAgents : IHaveServiceLocator
+internal class CheckBannedUserAgents : IHaveServiceLocator
 {
     /// <summary>
     /// The request delegate.

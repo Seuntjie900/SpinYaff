@@ -33,7 +33,7 @@ using YAF.Types.Interfaces;
 /// <summary>
 /// The YAF DB logger provider.
 /// </summary>
-public class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
+internal class DbLoggerProvider : ILoggerProvider, ISupportExternalScope
 {
     /// <summary>
     /// The scope provider

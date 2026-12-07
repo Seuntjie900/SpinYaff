@@ -27,7 +27,7 @@ using System;
 /// <summary>
 /// The theme handler.
 /// </summary>
-public class ThemeProvider
+internal class ThemeProvider
 {
     /// <summary>
     ///   The init theme.

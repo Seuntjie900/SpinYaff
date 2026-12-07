@@ -33,7 +33,7 @@ using System.Threading.Tasks;
 /// <summary>
 /// The http runtime cache -- uses HttpRuntime cache to store cache information.
 /// </summary>
-public class HttpRuntimeCache : IDataCache
+internal class HttpRuntimeCache : IDataCache
 {
     /// <summary>
     ///   The _event raiser.

@@ -39,7 +39,7 @@ using PasswordVerificationResult = Microsoft.AspNetCore.Identity.PasswordVerific
 /// The SQL password hasher.
 /// </summary>
 [SuppressMessage("ReSharper", "InconsistentNaming")]
-public class SQLPasswordHasher : PasswordHasher<AspNetUsers>
+internal class SQLPasswordHasher : PasswordHasher<AspNetUsers>
 {
     /// <summary>
     /// The verify hashed password.

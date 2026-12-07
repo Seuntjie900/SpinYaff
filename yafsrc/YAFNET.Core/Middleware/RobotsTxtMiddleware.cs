@@ -34,7 +34,7 @@ using System.Threading.Tasks;
 /// Implements the <see cref="IHaveServiceLocator" />
 /// </summary>
 /// <seealso cref="IHaveServiceLocator" />
-public class RobotsTxtMiddleware : IHaveServiceLocator
+internal class RobotsTxtMiddleware : IHaveServiceLocator
 {
     /// <summary>
     /// The default robots.txt content
