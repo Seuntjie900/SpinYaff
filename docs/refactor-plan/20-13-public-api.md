@@ -472,3 +472,6 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
    `Architecture/InternalTypeScanTests`: the export scan, the Autofac type scan (`RegisterAssemblyTypes().AssignableTo`)
    and the module scan (`BaseModule.RegisterBaseModules`) find internal classes. Sonar S1133 is off in
    `.editorconfig`.
+2. **`GetRepository<T>`** moved from `IServiceLocatorExtensions` into `ServiceLocatorRepositoryExtensions` (same
+   namespace `YAF.Types.Interfaces`, `[EditorBrowsable(Never)]`): source compatible, no caller changed. Verified
+   together with step 1 (the edit was made while step 1's run was in progress).
