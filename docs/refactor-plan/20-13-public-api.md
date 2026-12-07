@@ -460,3 +460,15 @@ the web project is built after each step. The themes are SASS (`YAFNET.ThemeKit`
 5. S1133 off, so that `[Obsolete]` can be used for deprecation.
 6. The API snapshot test instead of `PublicApiAnalyzers`.
 7. The order of hiding.
+
+## Implementation notes (phase 2)
+
+Approved as written (owner, 2026-12-07). One commit per step; after each: the five web projects compile, the sample
+extension builds (`dotnet build`: `-t:Compile` leaves out its embedded language files, and the host tests then fail
+on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample's host tests (`ExtensionTests`, 8).
+
+1. **Prerequisites.** `AssemblyExtensions.FindClassesWithAttribute` reads `GetTypes()` (non-abstract classes) instead
+   of `GetExportedTypes()`; no non-public `[ExportService]` class existed, so the registered services are the same.
+   `Architecture/InternalTypeScanTests`: the export scan, the Autofac type scan (`RegisterAssemblyTypes().AssignableTo`)
+   and the module scan (`BaseModule.RegisterBaseModules`) find internal classes. Sonar S1133 is off in
+   `.editorconfig`.
