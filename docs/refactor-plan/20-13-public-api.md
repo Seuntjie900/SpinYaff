@@ -496,8 +496,9 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
    `Attributes` 4, `Interfaces.Events` 3, `Notifications` 2, `Objects.Commands.Admin` 1. Only attributes and
    `using System.ComponentModel;` changed. The snapshot has 376 types (541 after note 4).
    `PublicApi.UnsupportedNamespaces` lists the 70 namespaces with public types that are not supported, and a fourth
-   test fails when a namespace is in neither list (or a listed one has no public types any more); `docs/extensions.md` has the same list under "Unsupported
-   namespaces". The 10 types of supported namespaces that the inventory makes `internal` are left for step 7.
+   test fails when a namespace is in neither list (or a listed one has no public types any more);
+   `docs/extensions.md` has the same list under "Unsupported namespaces". The 10 types of supported namespaces that
+   the inventory makes `internal` were left for the hiding (notes 8 and 10).
 6. **`InternalsVisibleTo`** (step 5 of the order). One conditioned item list in `yafsrc/Directory.Build.props`:
    `YAF.Types`, `YAF.Configuration`, `YAF.Core`, `YAF.Web` and every `YAF.Data*` assembly give access to each other
    and to `YAF.Tests`, `YAF.Tests.EfParity`, `YAF.Tests.HostIntegration` and `YAF.Tests.UpgradeTests`; not to the web
@@ -566,8 +567,8 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
     `Profile/Subscriptions` page uses it, which the inventory missed (rule: what the web project uses stays
     public). The test helper `NotificationPipeline` (in `YAF.Tests`) is now `internal`, as its signature names the
     internal registry. A search of the `.cshtml` files of the web project, `YAF.Web` and `YAFNET.UI` for the names of
-    every type hidden so far finds no other use; nor does a search of the `.cs` files of `YAFNET.UI` (the RazorPages package
-    and the chat), which build against the NuGet packages and so are not compiled here.
+    every type hidden so far finds no other use; nor does a search of the `.cs` files of `YAFNET.UI` (the RazorPages
+    package and the chat), which build against the NuGet packages and so are not compiled here.
     `YAF.Core.Navigation` left the unsupported list.
 14. **Hidden, area 8: tasks** (8 types `internal`): `BaseTaskModuleManager`, `CleanUpTask`, `DatabaseBackupTask`,
     `DigestSendTask`, `ForumDeleteTask`, `LinkedTopicCleanUpTask`, `UpdateSearchIndexTask`, `UserCleanUpTask`.
