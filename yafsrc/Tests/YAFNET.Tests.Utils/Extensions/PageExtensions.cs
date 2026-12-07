@@ -471,6 +471,9 @@ public static class PageExtensions
         {
             var name = page.Locator("#Input_Name");
 
+            // the users page can still be loading (after a click in the menu), the visibility is checked on it
+            await name.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Attached });
+
             if (!await name.IsVisibleAsync())
             {
                 await page.Locator("[data-bs-target='#UserFilter']").ClickAsync();
