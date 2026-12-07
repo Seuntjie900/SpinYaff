@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="ICategoryStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteCategoryStore : ICategoryStore
+internal class OrmLiteCategoryStore : ICategoryStore
 {
     /// <summary>
     /// The repository the operations work on.

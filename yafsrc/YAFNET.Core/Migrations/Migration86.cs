@@ -39,7 +39,7 @@ using System;
 /// <summary>
 /// Version 86 Migrations
 /// </summary>
-public class Migration86 : IRepositoryMigration, IHaveServiceLocator
+internal class Migration86 : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
     /// Migrate Repositories (Database).

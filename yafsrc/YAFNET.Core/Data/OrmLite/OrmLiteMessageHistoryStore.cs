@@ -34,7 +34,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The OrmLite implementation of <see cref="IMessageHistoryStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteMessageHistoryStore : IMessageHistoryStore
+internal class OrmLiteMessageHistoryStore : IMessageHistoryStore
 {
     /// <summary>
     /// The repository the operations work on.

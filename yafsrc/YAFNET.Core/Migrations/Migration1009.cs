@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 1009 Migrations
 /// </summary>
 [Description("Adds the access of the groups to the admin pages (GroupPageAccess).")]
-public class Migration1009 : MigrationBase
+internal class Migration1009 : MigrationBase
 {
     /// <summary>
     /// Migrations

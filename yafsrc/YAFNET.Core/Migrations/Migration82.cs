@@ -40,7 +40,7 @@ using YAF.Types.Models;
 /// <summary>
 /// Version 82 Migrations
 /// </summary>
-public class Migration82 : IRepositoryMigration, IHaveServiceLocator
+internal class Migration82 : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
     /// Migrate Repositories (Database).

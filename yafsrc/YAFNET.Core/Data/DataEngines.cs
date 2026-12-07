@@ -32,7 +32,7 @@ using Microsoft.Extensions.Configuration;
 /// <summary>
 /// The data engines behind the data stores (50-05). Removed with OrmLite (50-14).
 /// </summary>
-public static class DataEngines
+internal static class DataEngines
 {
     /// <summary>
     /// The OrmLite stores of <c>YAF.Core.Data.OrmLite</c> (the default).
@@ -54,7 +54,7 @@ public static class DataEngines
 /// The scope flows with the async calls (<see cref="System.Threading.AsyncLocal{T}"/>); the stores resolved inside it
 /// are of its engine.
 /// </summary>
-public static class DataEngineScope
+internal static class DataEngineScope
 {
     private readonly static System.Threading.AsyncLocal<string> Current = new();
 
@@ -94,7 +94,7 @@ public static class DataEngineScope
 /// <summary>
 /// Selects the data engine of a data store.
 /// </summary>
-public interface IDataEngineSelector
+internal interface IDataEngineSelector
 {
     /// <summary>
     /// Gets the engine of a store interface (<see cref="DataEngines"/>).
@@ -115,7 +115,7 @@ public interface IDataEngineSelector
 /// A store that has no implementation for the selected engine uses OrmLite.
 /// </summary>
 /// <param name="configuration">The configuration.</param>
-public class DataEngineSelector(IConfiguration configuration) : IDataEngineSelector
+internal class DataEngineSelector(IConfiguration configuration) : IDataEngineSelector
 {
     private readonly ConcurrentDictionary<Type, string> engines = new();
 

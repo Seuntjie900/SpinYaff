@@ -32,7 +32,7 @@ using YAF.Types.Objects;
 /// <summary>
 ///     The Database connection provider base.
 /// </summary>
-public class DbAccessProvider : IDbAccessProvider
+internal class DbAccessProvider : IDbAccessProvider
 {
     /// <summary>
     /// The database access safe.

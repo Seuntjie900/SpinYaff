@@ -36,7 +36,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The OrmLite implementation of <see cref="IMessageReportedStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteMessageReportedStore : IMessageReportedStore
+internal class OrmLiteMessageReportedStore : IMessageReportedStore
 {
     /// <summary>
     /// The repository the operations work on.

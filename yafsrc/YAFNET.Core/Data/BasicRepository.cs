@@ -32,7 +32,7 @@ using System.Collections.Generic;
 /// </summary>
 /// <typeparam name="T">
 /// </typeparam>
-public class BasicRepository<T> : IRepository<T>, IDataStoreHost
+internal class BasicRepository<T> : IRepository<T>, IDataStoreHost
     where T : IEntity
 {
     /// <summary>

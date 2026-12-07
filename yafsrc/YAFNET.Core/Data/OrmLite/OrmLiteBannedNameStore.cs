@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IBannedNameStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteBannedNameStore : IBannedNameStore
+internal class OrmLiteBannedNameStore : IBannedNameStore
 {
     /// <summary>
     /// The repository the operations work on.

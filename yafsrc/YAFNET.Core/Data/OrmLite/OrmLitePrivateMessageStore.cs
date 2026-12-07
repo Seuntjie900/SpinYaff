@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IPrivateMessageStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLitePrivateMessageStore : IPrivateMessageStore
+internal class OrmLitePrivateMessageStore : IPrivateMessageStore
 {
     /// <summary>
     /// The repository the operations work on.

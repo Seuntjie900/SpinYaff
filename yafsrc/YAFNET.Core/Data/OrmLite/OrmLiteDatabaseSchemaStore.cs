@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// (<see cref="IDbInformation"/>). Moved unchanged from <c>InstallService.InitializeDatabase</c> (50-04).
 /// </summary>
 /// <param name="dbAccess">The database access.</param>
-public class OrmLiteDatabaseSchemaStore(IDbAccess dbAccess) : IDatabaseSchemaStore
+internal class OrmLiteDatabaseSchemaStore(IDbAccess dbAccess) : IDatabaseSchemaStore
 {
     /// <inheritdoc />
     public void Create()

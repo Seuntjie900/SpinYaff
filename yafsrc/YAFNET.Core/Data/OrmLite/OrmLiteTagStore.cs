@@ -31,7 +31,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="ITagStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteTagStore : ITagStore
+internal class OrmLiteTagStore : ITagStore
 {
     /// <summary>
     /// The repository the operations work on.

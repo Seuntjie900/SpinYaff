@@ -38,7 +38,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IActiveAccessStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteActiveAccessStore : IActiveAccessStore
+internal class OrmLiteActiveAccessStore : IActiveAccessStore
 {
     /// <summary>
     /// The repository the operations work on.

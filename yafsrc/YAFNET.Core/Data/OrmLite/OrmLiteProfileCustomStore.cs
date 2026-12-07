@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IProfileCustomStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteProfileCustomStore : IProfileCustomStore
+internal class OrmLiteProfileCustomStore : IProfileCustomStore
 {
     /// <summary>
     /// The repository the operations work on.

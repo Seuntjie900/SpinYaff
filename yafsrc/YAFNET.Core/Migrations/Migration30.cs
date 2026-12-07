@@ -52,7 +52,7 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// Version 30 Migrations
 /// </summary>
-public class Migration30 : IRepositoryMigration, IHaveServiceLocator
+internal class Migration30 : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
     /// Migrate Repositories (Database).
@@ -327,7 +327,7 @@ public class Migration30 : IRepositoryMigration, IHaveServiceLocator
 [Serializable]
 // the profile columns of the users of 1.x (before the membership provider)
 [Alias("User")]
-public class LegacyUser : IEntity, IHaveBoardID, IHaveID
+internal class LegacyUser : IEntity, IHaveBoardID, IHaveID
 {
     /// <summary>
     /// Gets or sets the id.

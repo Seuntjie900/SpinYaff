@@ -38,7 +38,7 @@ using YAF.Types.Models;
 /// The last legacy upgrade step (50-04): the drift of an old database that OrmLite reads, but the EF engine does not.
 /// It runs at the end of every legacy upgrade, so a database upgraded before (on OrmLite) gets it too.
 /// </summary>
-public static class LegacySchemaAlignment
+internal static class LegacySchemaAlignment
 {
     /// <summary>
     /// The databases of YAF.NET 1.x and 2.x (SQL Server) have SMALLINT and TINYINT columns (the sort orders, the topic

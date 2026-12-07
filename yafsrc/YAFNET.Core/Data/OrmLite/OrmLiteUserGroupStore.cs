@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IUserGroupStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteUserGroupStore : IUserGroupStore
+internal class OrmLiteUserGroupStore : IUserGroupStore
 {
     /// <summary>
     /// The repository the operations work on.

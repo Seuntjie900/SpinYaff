@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="ISpamWordsStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteSpamWordsStore : ISpamWordsStore
+internal class OrmLiteSpamWordsStore : ISpamWordsStore
 {
     /// <summary>
     /// The repository the operations work on.

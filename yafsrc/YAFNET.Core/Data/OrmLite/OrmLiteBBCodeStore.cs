@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IBBCodeStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteBBCodeStore : IBBCodeStore
+internal class OrmLiteBBCodeStore : IBBCodeStore
 {
     /// <summary>
     /// The repository the operations work on.

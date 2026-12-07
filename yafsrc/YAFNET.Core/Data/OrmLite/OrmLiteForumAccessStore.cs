@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IForumAccessStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteForumAccessStore : IForumAccessStore
+internal class OrmLiteForumAccessStore : IForumAccessStore
 {
     /// <summary>
     /// The repository the operations work on.

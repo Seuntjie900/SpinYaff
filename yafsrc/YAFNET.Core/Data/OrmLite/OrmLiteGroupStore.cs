@@ -35,7 +35,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The OrmLite implementation of <see cref="IGroupStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteGroupStore : IGroupStore
+internal class OrmLiteGroupStore : IGroupStore
 {
     /// <summary>
     /// The repository the operations work on.

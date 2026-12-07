@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IChoiceStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteChoiceStore : IChoiceStore
+internal class OrmLiteChoiceStore : IChoiceStore
 {
     /// <summary>
     /// The repository the operations work on.

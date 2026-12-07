@@ -31,7 +31,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IBannedCountryStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteBannedCountryStore : IBannedCountryStore
+internal class OrmLiteBannedCountryStore : IBannedCountryStore
 {
     /// <summary>
     /// The repository the operations work on.

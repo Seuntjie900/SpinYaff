@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 1001 Migrations
 /// </summary>
 [Description("Adds Description to the board table, and adds the Referer and Country column to the Active table. Imports old PM from YAF 3 in to the new private message system")]
-public class Migration1001 : MigrationBase
+internal class Migration1001 : MigrationBase
 {
     /// <summary>
     /// Migrations

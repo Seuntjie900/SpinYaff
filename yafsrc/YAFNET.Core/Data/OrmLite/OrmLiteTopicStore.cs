@@ -40,7 +40,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The OrmLite implementation of <see cref="ITopicStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteTopicStore : ITopicStore
+internal class OrmLiteTopicStore : ITopicStore
 {
     /// <summary>
     /// The repository the operations work on.

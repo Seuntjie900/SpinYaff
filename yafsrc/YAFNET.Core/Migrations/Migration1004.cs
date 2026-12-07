@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 1004 Migrations
 /// </summary>
 [Description("Remove old Board Settings")]
-public class Migration1004 : MigrationBase
+internal class Migration1004 : MigrationBase
 {
     /// <summary>
     /// Migrations

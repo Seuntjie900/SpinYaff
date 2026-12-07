@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IAccessMaskStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteAccessMaskStore : IAccessMaskStore
+internal class OrmLiteAccessMaskStore : IAccessMaskStore
 {
     /// <summary>
     /// The repository the operations work on.

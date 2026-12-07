@@ -45,7 +45,7 @@ using YAF.Types.Models;
 /// <summary>
 /// Version 80 Migrations
 /// </summary>
-public class Migration80 : IRepositoryMigration, IHaveServiceLocator
+internal class Migration80 : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
     /// Gets ServiceLocator.

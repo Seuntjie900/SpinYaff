@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IForumReadTrackingStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteForumReadTrackingStore : IForumReadTrackingStore
+internal class OrmLiteForumReadTrackingStore : IForumReadTrackingStore
 {
     /// <summary>
     /// The repository the operations work on.

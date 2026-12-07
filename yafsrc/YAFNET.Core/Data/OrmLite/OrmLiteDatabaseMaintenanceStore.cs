@@ -36,7 +36,7 @@ using YAF.Types.Objects;
 /// The database tools on the OrmLite engine: the statements of its dialect provider, run through
 /// <see cref="IDbAccess"/> (moved from <c>MaintenanceService</c>, 50-12).
 /// </summary>
-public class OrmLiteDatabaseMaintenanceStore : IDatabaseMaintenanceStore
+internal class OrmLiteDatabaseMaintenanceStore : IDatabaseMaintenanceStore
 {
     /// <summary>
     /// The database access.

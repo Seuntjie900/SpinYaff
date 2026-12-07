@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IAdminPageUserAccessStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteAdminPageUserAccessStore : IAdminPageUserAccessStore
+internal class OrmLiteAdminPageUserAccessStore : IAdminPageUserAccessStore
 {
     /// <summary>
     /// The repository the operations work on.

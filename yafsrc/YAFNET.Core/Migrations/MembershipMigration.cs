@@ -53,7 +53,7 @@ using YAF.Types.Models.Identity;
 /// address, the same user name twice) the column is widened, allows NULL or keeps no unique index, so no user is
 /// lost. Role memberships of deleted users or roles are not imported, roles with the same name are imported once.
 /// </remarks>
-public class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
+internal class MembershipMigration : IRepositoryMigration, IHaveServiceLocator
 {
     /// <summary>
     /// The profile columns of the YAF.NET provider and the columns of the users they are imported into

@@ -36,7 +36,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The OrmLite implementation of <see cref="IEventLogStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteEventLogStore : IEventLogStore
+internal class OrmLiteEventLogStore : IEventLogStore
 {
     /// <summary>
     /// The event types of the spam log.

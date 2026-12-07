@@ -39,7 +39,7 @@ using YAF.Types.Interfaces.Data.Stores;
 /// extensions, moved unchanged).
 /// </summary>
 /// <typeparam name="T">The entity type.</typeparam>
-public class OrmLiteEntityStore<T> : IEntityStore<T>
+internal class OrmLiteEntityStore<T> : IEntityStore<T>
     where T : class, IEntity, new()
 {
     /// <summary>
@@ -301,7 +301,7 @@ public class OrmLiteEntityStore<T> : IEntityStore<T>
 /// The OrmLite implementation of <see cref="IKeyedEntityStore{T}"/>.
 /// </summary>
 /// <typeparam name="T">The entity type.</typeparam>
-public class OrmLiteKeyedEntityStore<T> : OrmLiteEntityStore<T>, IKeyedEntityStore<T>
+internal class OrmLiteKeyedEntityStore<T> : OrmLiteEntityStore<T>, IKeyedEntityStore<T>
     where T : class, IEntity, IHaveID, new()
 {
     /// <summary>

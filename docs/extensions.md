@@ -178,9 +178,9 @@ The public types of these namespaces are unsupported, except the supported types
 - `YAF.Configuration`, `YAF.Configuration.Pattern`
 - `YAF.Core`, `YAF.Core.BaseModules`, `YAF.Core.BasePages`, `YAF.Core.BBCode`, `YAF.Core.BBCode.ReplaceRules`,
   `YAF.Core.Context`, `YAF.Core.Controllers`, `YAF.Core.Controllers.Modals`, `YAF.Core.Data`,
-  `YAF.Core.Data.OrmLite`, `YAF.Core.Events`, `YAF.Core.Events.Cache`, `YAF.Core.Extensions`, `YAF.Core.Filters`,
+  `YAF.Core.Events`, `YAF.Core.Events.Cache`, `YAF.Core.Extensions`, `YAF.Core.Filters`,
   `YAF.Core.ForumModules`, `YAF.Core.Handlers`, `YAF.Core.Helpers`, `YAF.Core.Hubs`, `YAF.Core.Identity`,
-  `YAF.Core.Logger`, `YAF.Core.Membership`, `YAF.Core.Middleware`, `YAF.Core.Migrations`, `YAF.Core.Model`,
+  `YAF.Core.Logger`, `YAF.Core.Membership`, `YAF.Core.Middleware`, `YAF.Core.Model`,
   `YAF.Core.Modules`, `YAF.Core.Navigation`, `YAF.Core.Notifications`, `YAF.Core.Pages`, `YAF.Core.Security`,
   `YAF.Core.Security.PageRules`, `YAF.Core.Tasks`, `YAF.Core.Utilities` and its sub-namespaces
 - `YAF.Core.Services` and its sub-namespaces: the implementations. Use the service interfaces of

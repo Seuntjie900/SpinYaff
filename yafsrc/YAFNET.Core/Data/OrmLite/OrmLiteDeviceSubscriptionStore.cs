@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IDeviceSubscriptionStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteDeviceSubscriptionStore : IDeviceSubscriptionStore
+internal class OrmLiteDeviceSubscriptionStore : IDeviceSubscriptionStore
 {
     /// <summary>
     /// The repository the operations work on.

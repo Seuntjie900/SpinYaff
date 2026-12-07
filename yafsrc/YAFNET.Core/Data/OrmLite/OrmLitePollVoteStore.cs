@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IPollVoteStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLitePollVoteStore : IPollVoteStore
+internal class OrmLitePollVoteStore : IPollVoteStore
 {
     /// <summary>
     /// The repository the operations work on.

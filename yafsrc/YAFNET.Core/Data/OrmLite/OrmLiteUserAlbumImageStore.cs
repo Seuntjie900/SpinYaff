@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IUserAlbumImageStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteUserAlbumImageStore : IUserAlbumImageStore
+internal class OrmLiteUserAlbumImageStore : IUserAlbumImageStore
 {
     /// <summary>
     /// The repository the operations work on.

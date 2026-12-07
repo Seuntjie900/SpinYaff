@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// Version 1005 Migrations
 /// </summary>
 [Description("Increase the push endpoint of the device subscriptions, the tag name and the report text to unlimited text, hide the existing forums from the users without read access.")]
-public class Migration1005 : MigrationBase
+internal class Migration1005 : MigrationBase
 {
     /// <summary>
     /// Migrations

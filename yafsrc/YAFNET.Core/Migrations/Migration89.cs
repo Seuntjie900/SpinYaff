@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 92 Migrations
 /// </summary>
 [Description("create private message table")]
-public class Migration89 : MigrationBase
+internal class Migration89 : MigrationBase
 {
     /// <summary>
     /// Migrations

@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IWatchTopicStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteWatchTopicStore : IWatchTopicStore
+internal class OrmLiteWatchTopicStore : IWatchTopicStore
 {
     /// <summary>
     /// The repository the operations work on.

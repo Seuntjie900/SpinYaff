@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 89 Migrations
 /// </summary>
 [Description("Remove Nntp tables and reset 2fa for all accounts to false")]
-public class Migration91 : MigrationBase
+internal class Migration91 : MigrationBase
 {
     /// <summary>
     /// Migrations

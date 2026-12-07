@@ -38,7 +38,7 @@ using static YAF.Core.Model.CheckEmailRepositoryExtensions;
 /// <summary>
 /// The OrmLite implementation of <see cref="ICheckEmailStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteCheckEmailStore : ICheckEmailStore
+internal class OrmLiteCheckEmailStore : ICheckEmailStore
 {
     /// <summary>
     /// The repository the operations work on.

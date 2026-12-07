@@ -40,7 +40,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The OrmLite implementation of <see cref="IMessageStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteMessageStore : IMessageStore
+internal class OrmLiteMessageStore : IMessageStore
 {
 
     private static int GetMessageCount(

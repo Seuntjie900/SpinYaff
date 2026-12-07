@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IUserAchievementStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteUserAchievementStore : IUserAchievementStore
+internal class OrmLiteUserAchievementStore : IUserAchievementStore
 {
     /// <summary>
     /// The repository the operations work on.

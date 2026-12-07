@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// Version 1007 Migrations
 /// </summary>
 [Description("Adds the board to the event log entries (the existing entries get the board of their user) and the achievements (the tables and the default achievements of the boards).")]
-public class Migration1007 : MigrationBase
+internal class Migration1007 : MigrationBase
 {
     /// <summary>
     /// Migrations

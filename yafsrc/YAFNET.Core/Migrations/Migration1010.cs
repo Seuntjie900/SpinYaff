@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 1010 Migrations
 /// </summary>
 [Description("Adds the links of entities of extensions to topics and attachments (ExternalLink).")]
-public class Migration1010 : MigrationBase
+internal class Migration1010 : MigrationBase
 {
     /// <summary>
     /// Migrations

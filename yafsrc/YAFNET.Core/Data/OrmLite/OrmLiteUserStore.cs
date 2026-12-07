@@ -45,7 +45,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The OrmLite implementation of <see cref="IUserStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteUserStore : IUserStore
+internal class OrmLiteUserStore : IUserStore
 {
     /// <summary>
     /// The repository the operations work on.

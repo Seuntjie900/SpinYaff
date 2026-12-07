@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 92 Migrations
 /// </summary>
 [Description("Remove DarkMode column from user table.")]
-public class Migration92 : MigrationBase
+internal class Migration92 : MigrationBase
 {
     /// <summary>
     /// Migrations

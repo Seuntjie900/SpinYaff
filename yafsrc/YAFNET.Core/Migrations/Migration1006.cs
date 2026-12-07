@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 1006 Migrations
 /// </summary>
 [Description("Adds the reaction column to the thanks table, the existing thanks are a love.")]
-public class Migration1006 : MigrationBase
+internal class Migration1006 : MigrationBase
 {
     /// <summary>
     /// Migrations

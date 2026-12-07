@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 1011 Migrations
 /// </summary>
 [Description("Adds the notification type, the entity, the link and the payload to the notifications (Activity), and the index of the notification list.")]
-public class Migration1011 : MigrationBase
+internal class Migration1011 : MigrationBase
 {
     /// <summary>
     /// Migrations

@@ -36,7 +36,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The OrmLite implementation of <see cref="IExternalLinkStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteExternalLinkStore : IExternalLinkStore
+internal class OrmLiteExternalLinkStore : IExternalLinkStore
 {
 
     private static void Validate(ExternalLinkRef entity)

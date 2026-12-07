@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 01 Migrations
 /// </summary>
 [Description("Create Initial Database")]
-public class Migration01 : MigrationBase
+internal class Migration01 : MigrationBase
 {
     /// <summary>
     /// Migrations

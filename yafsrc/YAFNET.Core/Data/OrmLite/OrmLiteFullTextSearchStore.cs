@@ -34,7 +34,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The full-text search of the database is not on the OrmLite engine (50-11): its index is created by an EF migration.
 /// </summary>
-public class OrmLiteFullTextSearchStore : IFullTextSearchStore
+internal class OrmLiteFullTextSearchStore : IFullTextSearchStore
 {
     /// <summary>
     /// The message of the error.

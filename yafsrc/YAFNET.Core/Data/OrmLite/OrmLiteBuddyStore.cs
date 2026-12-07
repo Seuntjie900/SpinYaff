@@ -40,7 +40,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The OrmLite implementation of <see cref="IBuddyStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteBuddyStore : IBuddyStore
+internal class OrmLiteBuddyStore : IBuddyStore
 {
     /// <summary>
     /// The repository the operations work on.

@@ -39,7 +39,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IAttachmentStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteAttachmentStore : IAttachmentStore
+internal class OrmLiteAttachmentStore : IAttachmentStore
 {
     /// <summary>
     /// The attachment of a post: [attach]id[/attach] (like the bb code, any case).

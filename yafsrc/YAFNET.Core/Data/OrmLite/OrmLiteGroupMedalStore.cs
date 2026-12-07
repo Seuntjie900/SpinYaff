@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The OrmLite implementation of <see cref="IGroupMedalStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteGroupMedalStore : IGroupMedalStore
+internal class OrmLiteGroupMedalStore : IGroupMedalStore
 {
     /// <summary>
     /// The repository the operations work on.

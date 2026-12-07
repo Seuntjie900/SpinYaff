@@ -30,7 +30,7 @@ using ServiceStack.DataAnnotations;
 /// Version 94 Migrations
 /// </summary>
 [Description("Increase user profile field interests to 4000.")]
-public class Migration94 : MigrationBase
+internal class Migration94 : MigrationBase
 {
     /// <summary>
     /// Migrations

@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 1002 Migrations
 /// </summary>
 [Description("Adds the path column to the active table")]
-public class Migration1002 : MigrationBase
+internal class Migration1002 : MigrationBase
 {
     /// <summary>
     /// Migrations

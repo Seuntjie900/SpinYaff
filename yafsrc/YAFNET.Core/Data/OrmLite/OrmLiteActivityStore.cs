@@ -38,7 +38,7 @@ using YAF.Types.Notifications;
 /// <summary>
 /// The OrmLite implementation of <see cref="IActivityStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteActivityStore : IActivityStore
+internal class OrmLiteActivityStore : IActivityStore
 {
 
     /// <summary>

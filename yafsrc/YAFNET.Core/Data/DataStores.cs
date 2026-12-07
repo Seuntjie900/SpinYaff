@@ -33,7 +33,7 @@ using YAF.Types.Interfaces.Data.Stores;
 /// <summary>
 /// A repository that hands out the data stores bound to it (50-01).
 /// </summary>
-public interface IDataStoreHost
+internal interface IDataStoreHost
 {
     /// <summary>
     /// Gets the data store <typeparamref name="TStore"/> bound to the repository.
@@ -47,7 +47,7 @@ public interface IDataStoreHost
 /// <summary>
 /// The access from the repository extensions (the forwarders in <c>YAF.Core.Model</c>) to the data stores.
 /// </summary>
-public static class RepositoryStoreExtensions
+internal static class RepositoryStoreExtensions
 {
     /// <param name="repository">The repository.</param>
     /// <typeparam name="T">The entity type.</typeparam>
@@ -66,7 +66,7 @@ public static class RepositoryStoreExtensions
 /// Resolves a store of the configured data engine (50-05): the store registered with the key of the engine, the
 /// OrmLite store when the engine has no such store.
 /// </summary>
-public static class DataEngineStores
+internal static class DataEngineStores
 {
     /// <summary>
     /// The engine of <typeparamref name="TStore"/>: the engine of a <see cref="DataEngineScope"/>, otherwise the
@@ -104,7 +104,7 @@ public static class DataEngineStores
 /// <summary>
 /// The registration of the data stores (50-01).
 /// </summary>
-public static class DataStoreRegistration
+internal static class DataStoreRegistration
 {
     /// <summary>
     /// Registers the OrmLite data stores: each <c>YAF.Core.Data.OrmLite.OrmLite*Store</c> as its store interfaces.

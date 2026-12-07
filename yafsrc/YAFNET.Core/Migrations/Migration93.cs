@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 93 Migrations
 /// </summary>
 [Description("Add UserAgent column to Active table.")]
-public class Migration93 : MigrationBase
+internal class Migration93 : MigrationBase
 {
     /// <summary>
     /// Migrations

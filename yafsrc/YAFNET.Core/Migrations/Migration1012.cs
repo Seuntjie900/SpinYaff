@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 1012 Migrations
 /// </summary>
 [Description("Adds the notification channels users choose per notification type (UserNotificationPreference).")]
-public class Migration1012 : MigrationBase
+internal class Migration1012 : MigrationBase
 {
     /// <summary>
     /// Migrations

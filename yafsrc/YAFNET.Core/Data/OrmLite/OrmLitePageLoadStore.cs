@@ -39,7 +39,7 @@ using YAF.Types.Objects.Model;
 ///     The OrmLite implementation of <see cref="IPageLoadStore"/>: the former <c>DataBroker</c> (multistep DB
 ///     operations so they can be cached, etc.), moved unchanged (50-01).
 /// </summary>
-public class OrmLitePageLoadStore : IPageLoadStore, IHaveServiceLocator
+internal class OrmLitePageLoadStore : IPageLoadStore, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="OrmLitePageLoadStore"/> class.

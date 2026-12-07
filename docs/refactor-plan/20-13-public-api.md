@@ -525,3 +525,11 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
    `YAF.Types.Interfaces.Data.Stores` and `YAF.Types.Interfaces.Auth` have no public types any more and left the
    unsupported list. `verify.sh` now compares the failed unit tests by name with the 29 known Lucene failures; the
    earlier runs had 28 or 29 failures in total, so none was hidden by the old count-only check.
+9. **Hidden, area 3: the OrmLite data layer** (101 types `internal`): 11 of `YAF.Core.Data` (`BasicRepository<T>`,
+   `DbAccessProvider`, the engine selection `DataEngines`, `DataEngineScope`, `DataEngineSelector`, `DataEngineStores`,
+   `DataStoreRegistration` and their helpers), the 60 OrmLite stores of `YAF.Core.Data.OrmLite` and
+   the 30 types of `YAF.Core.Migrations` (the OrmLite migrations, `LegacySchemaAlignment`,
+   `MembershipMigration`, `LegacyUser`). ServiceStack's `Migrator` finds migrations
+   with `Assembly.GetTypes()`, so internal ones still run. `DbAccessBase` stays public (the five OrmLite provider
+   assemblies derive from it). `YAF.Core.Data.OrmLite` and `YAF.Core.Migrations` have no public types any more and left
+   the unsupported list. No other change was needed. `YAF.Tests.UpgradeTests` (9, the 1.x/2.x/3.x upgrades) pass.

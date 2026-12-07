@@ -39,7 +39,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The OrmLite implementation of <see cref="IForumStore"/> (the bodies of the former repository extensions, moved unchanged).
 /// </summary>
-public class OrmLiteForumStore : IForumStore
+internal class OrmLiteForumStore : IForumStore
 {
 
     /// <summary>

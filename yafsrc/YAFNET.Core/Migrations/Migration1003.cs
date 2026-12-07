@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// Version 1003 Migrations
 /// </summary>
 [Description("Adds the DeviceSubscription and the BannedCountry table.")]
-public class Migration1003 : MigrationBase
+internal class Migration1003 : MigrationBase
 {
     /// <summary>
     /// Migrations
