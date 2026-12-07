@@ -41,7 +41,7 @@ using YAF.Types.Objects;
 /// <summary>
 ///     Functions to send email via SMTP
 /// </summary>
-public class MailService : IMailService, IHaveServiceLocator
+internal class MailService : IMailService, IHaveServiceLocator
 {
     /// <summary>
     ///     Gets the service locator.

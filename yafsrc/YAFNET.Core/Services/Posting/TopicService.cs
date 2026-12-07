@@ -38,7 +38,7 @@ using YAF.Types.Objects.Model;
 /// Moderating and watching topics (moved from the Posts and Moderate/Forums pages and <c>PostsModalController</c>).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class TopicService : ITopicService, IHaveServiceLocator
+internal class TopicService : ITopicService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="TopicService"/> class.

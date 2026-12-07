@@ -46,7 +46,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// The ban lists of the board (moved from the Banned* pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class BanAdminService : IBanAdminService, IHaveServiceLocator
+internal class BanAdminService : IBanAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="BanAdminService"/> class.

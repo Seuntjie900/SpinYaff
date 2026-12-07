@@ -47,7 +47,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The Send Push Notification Service.
 /// </summary>
-public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
+internal class SendPushNotification : IHaveServiceLocator, ISendPushNotification
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SendPushNotification"/> class.

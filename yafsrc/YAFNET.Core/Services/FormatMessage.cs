@@ -36,7 +36,7 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// YAF FormatMessage provides functions related to formatting the post messages.
 /// </summary>
-public class FormatMessage : IFormatMessage, IHaveServiceLocator
+internal class FormatMessage : IFormatMessage, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Services.FormatMessage"/> class.

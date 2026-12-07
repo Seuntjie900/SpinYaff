@@ -39,7 +39,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class AdminPageAccessService : IAdminPageAccessService, IHaveServiceLocator
+internal class AdminPageAccessService : IAdminPageAccessService, IHaveServiceLocator
 {
     /// <summary>
     /// The admin index, it is always granted.

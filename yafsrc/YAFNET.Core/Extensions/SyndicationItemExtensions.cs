@@ -38,7 +38,7 @@ using DateTime = System.DateTime;
 /// <summary>
 /// The syndication item extensions.
 /// </summary>
-public static class SyndicationItemExtensions
+internal static class SyndicationItemExtensions
 {
     /// <summary>
     /// The add syndication item.

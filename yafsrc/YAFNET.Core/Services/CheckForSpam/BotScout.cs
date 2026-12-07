@@ -35,7 +35,7 @@ using YAF.Types.Interfaces.CheckForSpam;
 /// <summary>
 /// Spam Checking Class for the BotScout.com API
 /// </summary>
-public class BotScout : ICheckForBot
+internal class BotScout : ICheckForBot
 {
     /// <summary>
     /// Checks if user is a Bot.

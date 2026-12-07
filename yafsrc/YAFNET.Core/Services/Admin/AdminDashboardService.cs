@@ -41,7 +41,7 @@ using YAF.Types.Objects.Model;
 /// The admin dashboard (moved from the Admin page).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class AdminDashboardService : IAdminDashboardService, IHaveServiceLocator
+internal class AdminDashboardService : IAdminDashboardService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AdminDashboardService"/> class.

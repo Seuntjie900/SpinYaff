@@ -29,7 +29,7 @@ using YAF.Types.Models;
 /// <summary>
 /// An actor with fixed values (a user loaded from the database, or the system actor).
 /// </summary>
-public sealed class ForumActor : IForumActor
+internal sealed class ForumActor : IForumActor
 {
     /// <inheritdoc />
     public int BoardId { get; init; }

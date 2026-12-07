@@ -39,7 +39,7 @@ using YAF.Types.Objects.Language;
 /// <summary>
 /// The YAF localization.
 /// </summary>
-public class Localization : ILocalization
+internal class Localization : ILocalization
 {
     /// <summary>
     /// The begin no parse regex.

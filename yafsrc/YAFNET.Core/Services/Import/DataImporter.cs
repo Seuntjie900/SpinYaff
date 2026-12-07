@@ -44,7 +44,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The data importer service.
 /// </summary>
-public class DataImporter : IHaveServiceLocator, IDataImporter
+internal class DataImporter : IHaveServiceLocator, IDataImporter
 {
     /// <summary>
     ///     Gets or sets the service locator.

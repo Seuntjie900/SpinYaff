@@ -38,7 +38,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// The achievements of the board (moved from the Achievements and EditAchievement pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class AchievementAdminService : IAchievementAdminService, IHaveServiceLocator
+internal class AchievementAdminService : IAchievementAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AchievementAdminService"/> class.

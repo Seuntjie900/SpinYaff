@@ -38,7 +38,7 @@ using YAF.Types.Objects;
 /// Reading the forums of a board and watching forums (moved from the Index and Topics pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class ForumQueryService : IForumQueryService, IHaveServiceLocator
+internal class ForumQueryService : IForumQueryService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ForumQueryService"/> class.

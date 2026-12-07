@@ -60,7 +60,7 @@ using YAF.Types.Objects;
 /// </summary>
 /// <seealso cref="ISearch" />
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
-public class Search : ISearch, IHaveServiceLocator, IDisposable
+internal class Search : ISearch, IHaveServiceLocator, IDisposable
 {
     /// <summary>
     /// The write lock file.

@@ -44,7 +44,7 @@ using YAF.Types.Objects.Commands.Profiles;
 /// The signature, the settings, the profile and the avatar of a user (moved from the UsersSignature, UsersSettings,
 /// UsersProfile and UsersAvatar tabs).
 /// </summary>
-public partial class UserAdminService
+internal partial class UserAdminService
 {
     /// <summary>
     /// The page of the texts of the user editor.

@@ -45,7 +45,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// The medals of the board (moved from the Medals and EditMedal pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class MedalAdminService : IMedalAdminService, IHaveServiceLocator
+internal class MedalAdminService : IMedalAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="MedalAdminService"/> class.

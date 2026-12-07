@@ -40,7 +40,7 @@ using YAF.Types.Objects.Model;
 /// The read side of the members (moved from the user profile, account, team, active users and members pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class MemberQueryService : IMemberQueryService, IHaveServiceLocator
+internal class MemberQueryService : IMemberQueryService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="MemberQueryService"/> class.

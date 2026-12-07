@@ -33,7 +33,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// Class with link building functions.
 /// </summary>
-public class LinkBuilder : IHaveServiceLocator, ILinkBuilder
+internal class LinkBuilder : IHaveServiceLocator, ILinkBuilder
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="LinkBuilder"/> class.

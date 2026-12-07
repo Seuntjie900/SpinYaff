@@ -48,7 +48,7 @@ using YAF.Types.Objects.Commands.Profiles;
 /// <summary>
 /// The signature, the block options and the avatar.
 /// </summary>
-public partial class UserProfileService
+internal partial class UserProfileService
 {
     private const string EditSignaturePage = "EDIT_SIGNATURE";
 

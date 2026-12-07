@@ -42,7 +42,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// <summary>
 /// The attachments of a user and the deletion of a spammer (moved from the UsersAttachments and UsersKill tabs).
 /// </summary>
-public partial class UserAdminService
+internal partial class UserAdminService
 {
     /// <summary>
     /// The encoder of the names in the ban reasons (like the html encoding of the pages).

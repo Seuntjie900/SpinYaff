@@ -34,7 +34,7 @@ using YAF.Types.Constants;
 /// <summary>
 /// Class that generates all feeds
 /// </summary>
-public class FeedItem : SyndicationFeed
+internal class FeedItem : SyndicationFeed
 {
     /// <summary>
     /// The feed categories.

@@ -37,7 +37,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// Spam Checking Class for the StopForumSpam.com API
 /// </summary>
-public class StopForumSpam : ICheckForBot
+internal class StopForumSpam : ICheckForBot
 {
     /// <summary>
     /// Checks if user is a Bot.

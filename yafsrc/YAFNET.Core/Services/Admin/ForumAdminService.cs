@@ -41,7 +41,7 @@ using YAF.Types.Objects.Model;
 /// The forums of the board (moved from the Forums, EditForum and DeleteForum pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class ForumAdminService : IForumAdminService, IHaveServiceLocator
+internal class ForumAdminService : IForumAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// The texts of the forum editor.

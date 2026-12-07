@@ -59,7 +59,7 @@ using YAF.Types.Objects.Commands.Profiles;
 /// The profile and the settings of a user (moved from the profile pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public partial class UserProfileService : IUserProfileService, IHaveServiceLocator
+internal partial class UserProfileService : IUserProfileService, IHaveServiceLocator
 {
     private const string EditProfilePage = "EDIT_PROFILE";
 

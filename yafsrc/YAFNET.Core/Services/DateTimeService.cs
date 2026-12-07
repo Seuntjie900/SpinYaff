@@ -31,7 +31,7 @@ using FarsiLibrary.Core.Utils;
 /// <summary>
 /// The YAF DateTime.
 /// </summary>
-public class DateTimeService : IDateTimeService, IHaveServiceLocator
+internal class DateTimeService : IDateTimeService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="DateTimeService"/> class.

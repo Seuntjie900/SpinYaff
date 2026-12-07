@@ -40,7 +40,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// The ranks of the board (moved from the Ranks and EditRank pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class RankAdminService : IRankAdminService, IHaveServiceLocator
+internal class RankAdminService : IRankAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// The page of the texts of the rank editor.

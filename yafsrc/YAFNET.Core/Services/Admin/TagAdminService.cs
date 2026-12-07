@@ -40,7 +40,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// The tags of the board (moved from the Tags page).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class TagAdminService : ITagAdminService, IHaveServiceLocator
+internal class TagAdminService : ITagAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="TagAdminService"/> class.

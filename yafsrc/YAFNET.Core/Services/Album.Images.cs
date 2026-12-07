@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The album images of the image controllers.
 /// </summary>
-public partial class Album
+internal partial class Album
 {
     /// <inheritdoc />
     public Task<Tuple<UserAlbumImage, UserAlbum>> GetImageAsync(int imageId)

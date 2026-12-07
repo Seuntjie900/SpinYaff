@@ -34,7 +34,7 @@ using YAF.Types.Objects;
 /// every value is read when it is used.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope, null, typeof(ICurrentForumUser), typeof(IForumActor))]
-public class CurrentForumUser : ICurrentForumUser
+internal class CurrentForumUser : ICurrentForumUser
 {
     /// <summary>
     /// The HTTP context accessor.

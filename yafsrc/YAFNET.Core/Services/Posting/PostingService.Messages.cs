@@ -37,7 +37,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// Deleting, restoring and moving messages (moved from the DeleteMessage, MoveMessage and MessageHistory pages).
 /// </summary>
-public partial class PostingService
+internal partial class PostingService
 {
     /// <inheritdoc />
     public async Task<bool> CanDeleteAsync(IForumActor actor, int messageId)

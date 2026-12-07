@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// <summary>
 /// PageUser Ignored Service for the current user.
 /// </summary>
-public class UserIgnored : IUserIgnored, IHaveServiceLocator
+internal class UserIgnored : IUserIgnored, IHaveServiceLocator
 {
     /// <summary>
     ///   The user ignore list.

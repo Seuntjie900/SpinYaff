@@ -49,7 +49,7 @@ using YAF.Types.Objects.Commands.Accounts;
 /// the admin's register user page).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public partial class AccountService : IAccountService, IHaveServiceLocator
+internal partial class AccountService : IAccountService, IHaveServiceLocator
 {
     private const string RegisterPage = "REGISTER";
 

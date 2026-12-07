@@ -58,7 +58,7 @@ using YAF.Types.Objects;
 /// All words must be in the text or all in the subject of the topic; the author and the tags are not searched.
 /// </remarks>
 /// <param name="serviceLocator">The service locator.</param>
-public class DatabaseSearch(IServiceLocator serviceLocator) : ISearch, IHaveServiceLocator
+internal class DatabaseSearch(IServiceLocator serviceLocator) : ISearch, IHaveServiceLocator
 {
     /// <summary>
     /// The most fragments of a highlighted post (as the Lucene search).

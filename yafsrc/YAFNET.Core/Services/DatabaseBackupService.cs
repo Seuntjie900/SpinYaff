@@ -47,7 +47,7 @@ using YAF.Types.Objects;
 /// Creates, lists and deletes the zipped database backups, with the native backup of the database type
 /// (the <see cref="IDbBackupProvider"/> named with the provider name of the database access).
 /// </summary>
-public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServiceLocator
+internal partial class DatabaseBackupService : IDatabaseBackupService, IHaveServiceLocator
 {
     /// <summary>
     /// How long the result of the support check is cached.

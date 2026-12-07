@@ -37,7 +37,7 @@ namespace YAF.Core.Services;
 /// <summary>
 /// The BBCode Class to Format Message From BB Code to HTML and Reverse.
 /// </summary>
-public class BBCodeService : IBBCodeService, IHaveServiceLocator
+internal class BBCodeService : IBBCodeService, IHaveServiceLocator
 {
     /// <summary>
     ///   The _options.

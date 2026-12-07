@@ -34,7 +34,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// YAF Friends service. The methods without an actor work for the current user.
 /// </summary>
-public class Friends : IFriends, IHaveServiceLocator
+internal class Friends : IFriends, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Friends"/> class.

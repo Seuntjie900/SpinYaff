@@ -44,7 +44,7 @@ using YAF.Types.Objects;
 /// The mails of the admins to the members of a role (moved from the Mail page).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class MailAdminService : IMailAdminService, IHaveServiceLocator
+internal class MailAdminService : IMailAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="MailAdminService"/> class.

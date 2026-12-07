@@ -42,7 +42,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The albums of the users (moved from the Album, Albums and EditAlbumImages pages).
 /// </summary>
-public partial class Album
+internal partial class Album
 {
     /// <summary>
     /// The encoder of the file names in the messages.

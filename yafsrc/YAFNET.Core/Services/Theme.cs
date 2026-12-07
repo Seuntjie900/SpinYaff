@@ -27,7 +27,7 @@ using System.IO;
 /// <summary>
 /// The YAF theme.
 /// </summary>
-public class Theme : ITheme
+internal class Theme : ITheme
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Theme"/> class.

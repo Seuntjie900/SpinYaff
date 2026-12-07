@@ -48,7 +48,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// The boards of the host admin (moved from the Boards and EditBoard pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class BoardAdminService : IBoardAdminService, IHaveServiceLocator
+internal class BoardAdminService : IBoardAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="BoardAdminService"/> class.

@@ -29,7 +29,7 @@ using System;
 /// <summary>
 /// The panel session state.
 /// </summary>
-public class PanelSessionState : IPanelSessionState
+internal class PanelSessionState : IPanelSessionState
 {
     /// <summary>
     ///   Gets panel session state.

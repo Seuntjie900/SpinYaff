@@ -48,7 +48,7 @@ using YAF.Types.Objects.Commands.Accounts;
 /// <summary>
 /// The e-mail verification, sign in and out, the password and deleting the own account.
 /// </summary>
-public partial class AccountService
+internal partial class AccountService
 {
     private const int MaxFailedAttempts = 10;
 

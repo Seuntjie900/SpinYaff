@@ -36,7 +36,7 @@ using YAF.Types.Objects;
 /// Reporting posts to the moderators.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class MessageReportService : IMessageReportService, IHaveServiceLocator
+internal class MessageReportService : IMessageReportService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="MessageReportService"/> class.

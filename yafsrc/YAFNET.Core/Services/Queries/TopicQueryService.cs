@@ -39,7 +39,7 @@ using YAF.Types.Objects.Model;
 /// Reading topics and their posts (moved from the Posts, Post, PrintTopic and Topics pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class TopicQueryService : ITopicQueryService, IHaveServiceLocator
+internal class TopicQueryService : ITopicQueryService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="TopicQueryService"/> class.

@@ -39,7 +39,7 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// Latest Information service class
 /// </summary>
-public class LatestInformationService : IHaveServiceLocator, ILatestInformationService
+internal class LatestInformationService : IHaveServiceLocator, ILatestInformationService
 {
     /// <summary>
     /// The release package name for each database provider.

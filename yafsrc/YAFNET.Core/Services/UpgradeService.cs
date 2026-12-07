@@ -56,7 +56,7 @@ using YAF.Types.Models;
 /// <param name="access">
 /// The access.
 /// </param>
-public class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEvent, IDbAccess access) : IHaveServiceLocator
+internal class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseEvent, IDbAccess access) : IHaveServiceLocator
 {
     /// <summary>
     ///     The BBCode extensions import xml file.

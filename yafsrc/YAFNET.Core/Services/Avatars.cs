@@ -34,7 +34,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// The avatars.
 /// </summary>
-public class Avatars : IAvatars, IHaveServiceLocator
+internal class Avatars : IAvatars, IHaveServiceLocator
 {
     /// <summary>
     /// The YAF board settings.

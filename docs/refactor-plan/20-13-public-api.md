@@ -575,3 +575,13 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
     public (unsupported). They are the base classes of `PruneTopicTask`, which stays public because the `Admin/Prune`
     page of the web project (and of the RazorPages package) starts it; a public class can't derive from an internal
     one (CS0060).
+15. **Hidden, area 9: service implementations** (88 types `internal`): the `[ExportService]` and registered
+    implementations of `YAF.Core.Services` (40) and its sub-namespaces (`Admin` 22, `Profiles` 4, `Social` 3,
+    `CheckForSpam` 3, `Actors` 3, `Queries` 2, `Posting` 2, `Moderation` 2, `Localization` 2, `Syndication`,
+    `Import`, `Accounts`, `Access` 1 each). Five of them are partial classes with `public` on more than one part
+    (`AccountService`, `UserAdminService`, `Album`, `PostingService`, `UserProfileService`); every part changed.
+    `SyndicationItemExtensions` (area 10) became `internal` here, as its public method takes the now internal
+    `FeedItem`. **Correction to the inventory:** `AchievementService` stays public (unsupported): the
+    `MyAchievements` view of the web project and of the RazorPages package reads `AchievementService.MaxFeatured`.
+    Eleven sub-namespaces of `YAF.Core.Services` have no public types any more and left the unsupported list;
+    `YAF.Core.Services`, `.Admin` and `.Localization` keep public (unsupported) types.

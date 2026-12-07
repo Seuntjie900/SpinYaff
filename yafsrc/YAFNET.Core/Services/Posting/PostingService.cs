@@ -42,7 +42,7 @@ using YAF.Types.Objects.Commands.Posting;
 /// EditMessage pages and the quick reply of <c>PostsModalController</c>).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public partial class PostingService : IPostingService, IHaveServiceLocator
+internal partial class PostingService : IPostingService, IHaveServiceLocator
 {
     /// <summary>
     /// The localization page of new topics.

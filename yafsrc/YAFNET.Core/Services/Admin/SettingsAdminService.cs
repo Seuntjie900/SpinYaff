@@ -41,7 +41,7 @@ using YAF.Types.Objects;
 /// The settings of a board (moved from the Settings page).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class SettingsAdminService : ISettingsAdminService, IHaveServiceLocator
+internal class SettingsAdminService : ISettingsAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SettingsAdminService"/> class.

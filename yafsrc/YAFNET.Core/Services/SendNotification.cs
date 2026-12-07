@@ -40,7 +40,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The YAF Send Notification.
 /// </summary>
-public class SendNotification : ISendNotification, IHaveServiceLocator
+internal class SendNotification : ISendNotification, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SendNotification"/> class.

@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// Creates actors for users other than the current request user.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class ForumActorFactory : IForumActorFactory, IHaveServiceLocator
+internal class ForumActorFactory : IForumActorFactory, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ForumActorFactory"/> class.

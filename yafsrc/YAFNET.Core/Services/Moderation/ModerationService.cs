@@ -43,7 +43,7 @@ using YAF.Types.Objects.Model;
 /// The moderation of the forums (moved from the moderation pages and the forum user dialog).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class ModerationService : IModerationService, IHaveServiceLocator
+internal class ModerationService : IModerationService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ModerationService"/> class.

@@ -36,7 +36,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The YAF bad word replace.
 /// </summary>
-public class SpamWordCheck : ISpamWordCheck, IHaveServiceLocator
+internal class SpamWordCheck : ISpamWordCheck, IHaveServiceLocator
 {
     /// <summary>
     ///   The _options.

@@ -29,7 +29,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The permissions.
 /// </summary>
-public class Permissions : IPermissions, IHaveServiceLocator
+internal class Permissions : IPermissions, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Permissions"/> class.

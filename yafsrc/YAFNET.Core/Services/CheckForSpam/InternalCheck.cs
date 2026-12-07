@@ -36,7 +36,7 @@ using YAF.Types.Models;
 /// <summary>
 /// Spam Checking Class for the Internal Spam Check
 /// </summary>
-public class InternalCheck : ICheckForBot
+internal class InternalCheck : ICheckForBot
 {
     /// <summary>
     /// Checks if user is a Bot.

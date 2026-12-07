@@ -37,7 +37,7 @@ using YAF.Types.Objects.Model;
 /// The event log of the board (moved from the EventLog and SpamLog pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class EventLogService : IEventLogService, IHaveServiceLocator
+internal class EventLogService : IEventLogService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="EventLogService"/> class.

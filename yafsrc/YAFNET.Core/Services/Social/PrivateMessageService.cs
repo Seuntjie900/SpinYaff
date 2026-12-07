@@ -40,7 +40,7 @@ using YAF.Types.Objects.Model;
 /// The private messages (moved from the messages page).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class PrivateMessageService : IPrivateMessageService, IHaveServiceLocator
+internal class PrivateMessageService : IPrivateMessageService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="PrivateMessageService"/> class.

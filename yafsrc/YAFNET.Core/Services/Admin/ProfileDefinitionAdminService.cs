@@ -40,7 +40,7 @@ using YAF.Types.Objects;
 /// The custom profile fields of the board (moved from the ProfileDefinitions page).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class ProfileDefinitionAdminService : IProfileDefinitionAdminService, IHaveServiceLocator
+internal class ProfileDefinitionAdminService : IProfileDefinitionAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ProfileDefinitionAdminService"/> class.

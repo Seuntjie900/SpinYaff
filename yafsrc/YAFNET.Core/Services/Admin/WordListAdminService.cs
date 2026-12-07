@@ -41,7 +41,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// The spam words and the replace words of the board (moved from the SpamWords and ReplaceWords pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class WordListAdminService : IWordListAdminService, IHaveServiceLocator
+internal class WordListAdminService : IWordListAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="WordListAdminService"/> class.

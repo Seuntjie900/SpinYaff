@@ -38,7 +38,7 @@ using YAF.Types.Models;
 /// The notifications of a user (moved from the notification page).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class UserNotificationService : IUserNotificationService, IHaveServiceLocator
+internal class UserNotificationService : IUserNotificationService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="UserNotificationService"/> class.

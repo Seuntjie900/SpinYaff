@@ -52,7 +52,7 @@ using YAF.Types.Objects.Model;
 /// The test data generator (moved from the TestData page).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class TestDataService : ITestDataService, IHaveServiceLocator
+internal class TestDataService : ITestDataService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="TestDataService"/> class.

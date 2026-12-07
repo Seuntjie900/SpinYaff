@@ -42,7 +42,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// The bb code extensions of the board (moved from the BBCodes and EditBBCode pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class BBCodeAdminService : IBBCodeAdminService, IHaveServiceLocator
+internal class BBCodeAdminService : IBBCodeAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// The page of the texts of the list.

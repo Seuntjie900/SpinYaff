@@ -31,7 +31,7 @@ using YAF.Types.Attributes;
 /// Outside a request (background tasks) every value is empty, like <see cref="NullRequestInfo"/>.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class RequestInfo : IRequestInfo
+internal class RequestInfo : IRequestInfo
 {
     /// <summary>
     /// The HTTP context accessor.
@@ -71,7 +71,7 @@ public class RequestInfo : IRequestInfo
 /// <summary>
 /// The request info for code that runs outside a request (background tasks): every value is empty.
 /// </summary>
-public sealed class NullRequestInfo : IRequestInfo
+internal sealed class NullRequestInfo : IRequestInfo
 {
     /// <summary>
     /// The shared instance.

@@ -49,7 +49,7 @@ using YAF.Types.Objects.Model;
 /// The access to the page can be given to users that are not admins (the page checks it), so these methods do not
 /// need an admin: the bulk actions skip moderators when the actor is not an admin.
 /// </remarks>
-public partial class UserAdminService
+internal partial class UserAdminService
 {
     /// <summary>
     /// The source of the event log entries (the page wrote them before).

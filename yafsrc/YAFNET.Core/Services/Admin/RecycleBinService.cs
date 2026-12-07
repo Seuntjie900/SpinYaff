@@ -38,7 +38,7 @@ using YAF.Types.Objects.Model;
 /// The deleted topics and posts of the board (moved from the Restore page).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class RecycleBinService : IRecycleBinService, IHaveServiceLocator
+internal class RecycleBinService : IRecycleBinService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="RecycleBinService"/> class.

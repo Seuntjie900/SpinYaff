@@ -38,7 +38,7 @@ using YAF.Types.Objects;
 /// The attachments (moved from the attachments page of the profile).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class AttachmentService : IAttachmentService, IHaveServiceLocator
+internal class AttachmentService : IAttachmentService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AttachmentService"/> class.

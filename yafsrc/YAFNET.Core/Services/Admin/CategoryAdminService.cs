@@ -40,7 +40,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// The categories of the board (moved from the EditCategory and Forums pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class CategoryAdminService : ICategoryAdminService, IHaveServiceLocator
+internal class CategoryAdminService : ICategoryAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="CategoryAdminService"/> class.

@@ -44,7 +44,7 @@ using YAF.Types.Objects;
 /// Emails from one user to another (moved from the email page).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class UserMailService : IUserMailService, IHaveServiceLocator
+internal class UserMailService : IUserMailService, IHaveServiceLocator
 {
     private const string EmailTopicPage = "EMAILTOPIC";
 

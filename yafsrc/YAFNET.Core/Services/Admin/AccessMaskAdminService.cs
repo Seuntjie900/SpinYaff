@@ -39,7 +39,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// The access masks of the board (moved from the AccessMasks and EditAccessMask pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class AccessMaskAdminService : IAccessMaskAdminService, IHaveServiceLocator
+internal class AccessMaskAdminService : IAccessMaskAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AccessMaskAdminService"/> class.

@@ -29,7 +29,7 @@ using System;
 /// <summary>
 /// Transforms the style.
 /// </summary>
-public class StyleTransform : IStyleTransform
+internal class StyleTransform : IStyleTransform
 {
     /// <summary>
     /// Decode Style by String

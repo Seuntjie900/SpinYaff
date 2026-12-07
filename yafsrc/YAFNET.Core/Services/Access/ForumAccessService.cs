@@ -37,7 +37,7 @@ using YAF.Types.Objects;
 /// The rights of any user in any forum, read from the access view (<c>vaccess</c>).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class ForumAccessService : IForumAccessService, IHaveServiceLocator
+internal class ForumAccessService : IForumAccessService, IHaveServiceLocator
 {
     /// <summary>
     /// The access view rows per user (scope cache).

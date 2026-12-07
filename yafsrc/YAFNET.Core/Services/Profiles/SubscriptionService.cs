@@ -42,7 +42,7 @@ using YAF.Types.Notifications;
 /// The subscriptions of a user (moved from the subscriptions page).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class SubscriptionService : ISubscriptionService, IHaveServiceLocator
+internal class SubscriptionService : ISubscriptionService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SubscriptionService"/> class.

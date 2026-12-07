@@ -43,7 +43,7 @@ using YAF.Types.Objects.Commands.Admin;
 /// The roles (groups) of the board (moved from the Groups and EditGroup pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class GroupAdminService : IGroupAdminService, IHaveServiceLocator
+internal class GroupAdminService : IGroupAdminService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="GroupAdminService"/> class.

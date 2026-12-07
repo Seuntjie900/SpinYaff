@@ -32,7 +32,7 @@ using YAF.Types.Notifications;
 /// <summary>
 /// The YAF Activity Stream.
 /// </summary>
-public class ActivityStream : IActivityStream, IHaveServiceLocator
+internal class ActivityStream : IActivityStream, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ActivityStream"/> class.

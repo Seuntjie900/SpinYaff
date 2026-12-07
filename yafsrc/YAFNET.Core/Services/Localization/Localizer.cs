@@ -35,7 +35,7 @@ using YAF.Types.Objects.Language;
 /// <summary>
 /// YAF Localizer
 /// </summary>
-public class Localizer
+internal class Localizer
 {
     /// <summary>
     ///   The current page.

@@ -37,7 +37,7 @@ using YAF.Types.Objects;
 /// The maintenance of the database (moved from the ReIndex and RunSql pages).
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class MaintenanceService : IMaintenanceService, IHaveServiceLocator
+internal class MaintenanceService : IMaintenanceService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="MaintenanceService"/> class.

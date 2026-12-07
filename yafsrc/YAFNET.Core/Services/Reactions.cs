@@ -37,7 +37,7 @@ using YAF.Types.Objects;
 /// <summary>
 ///  Reactions Class to handle the reactions (thanks) of the posts
 /// </summary>
-public class Reactions : IReactions, IHaveServiceLocator
+internal class Reactions : IReactions, IHaveServiceLocator
 {
     /// <summary>
     /// The emoji of the reactions.

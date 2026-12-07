@@ -34,7 +34,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// All references to session should go into this class
 /// </summary>
-public class SessionService : ISessionService
+internal class SessionService : ISessionService
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SessionService"/> class.

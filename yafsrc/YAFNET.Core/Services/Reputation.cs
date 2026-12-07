@@ -36,7 +36,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// Class to Generate The Reputation Bar
 /// </summary>
-public class Reputation : IReputation, IHaveServiceLocator
+internal class Reputation : IReputation, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Reputation"/> class.
