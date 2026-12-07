@@ -108,6 +108,9 @@ public class UsersKillModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostKillAsync()
     {
+        // the name for the message: the opened user is gone from the cache once the account is deleted
+        var name = this.Get<IUserAdminService>().GetOpenedUser(this.Get<ICurrentForumUser>(), this.Input.UserId)?.Item1.Name;
+
         // the checks come first (the admin, the guest and admins cannot be deleted), the bans and the deleted
         // posts can not be undone
         var result = await this.Get<IUserAdminService>().KillAsync(
@@ -142,8 +145,6 @@ public class UsersKillModel : AdminPage
         if (result.Value)
         {
             // the account was deleted
-            var name = this.Get<IUserAdminService>().GetOpenedUser(this.Get<ICurrentForumUser>(), this.Input.UserId).Item1.Name;
-
             this.PageBoardContext.SessionNotify(
                 this.GetTextFormatted("MSG_USER_KILLED", this.HtmlEncode(name)),
                 MessageTypes.success);
