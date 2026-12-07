@@ -172,7 +172,9 @@ public static class PageExtensions
             await page.GotoAsync($"{testSettings.TestForumUrl}Profile/Subscriptions");
 
             await page.GetByLabel("Select email notification").SelectOptionAsync(["0"]);
-            await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Save" }).ClickAsync();
+
+            // the notification types have a save button too
+            await page.Locator("button[formaction$='/Subscriptions/Save']").ClickAsync();
             await page.GotoAsync($"{testSettings.TestForumUrl}Profile/Subscriptions");
 
             return await page.ContentAsync();

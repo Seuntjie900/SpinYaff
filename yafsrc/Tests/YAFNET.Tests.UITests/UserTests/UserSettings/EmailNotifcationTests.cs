@@ -378,7 +378,7 @@ public class EmailNotificationTests(ComposeScenario scenario) : DatabaseTestBase
                 await page.GotoAsync($"{this.TestSettings.TestForumUrl}Profile/Subscriptions");
 
                 await page.GetByText("Receive once daily digest/").ClickAsync();
-                await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Save" }).ClickAsync();
+                await page.Locator("button[formaction$='/Subscriptions/Save']").ClickAsync();
 
                 // Login back as Admin make test post and enable email digest
                 await page.LoginAdminUserAsync(this.TestSettings);
