@@ -25,12 +25,14 @@
 namespace YAF.Types.Objects.Model;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 using YAF.Types.Modals;
 
 /// <summary>
 /// The model of the topic discussion (the posts of a topic page, the quick reply and the pager).
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class TopicDiscussionModel
 {
     /// <summary>

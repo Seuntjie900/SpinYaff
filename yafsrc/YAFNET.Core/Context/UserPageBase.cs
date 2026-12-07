@@ -26,6 +26,7 @@ namespace YAF.Core.Context;
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading;
 
 using YAF.Types.Models;
@@ -154,6 +155,7 @@ public abstract class UserPageBase
     /// <summary>
     ///   Gets or sets Page.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public virtual Tuple<UserRequestData, Tuple<PageLoad, User, Category, Forum, Topic, Message>, UserLazyData, PageQueryData> PageData
     {
         get
@@ -341,6 +343,7 @@ public abstract class UserPageBase
     /// Gets or sets the page links (breadcrumb).
     /// </summary>
     /// <value>The page links.</value>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public List<PageLink> PageLinks { get; set; }
 
     /// <summary>

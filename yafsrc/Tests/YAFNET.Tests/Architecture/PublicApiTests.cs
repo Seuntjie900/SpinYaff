@@ -66,6 +66,30 @@ public class PublicApiTests
     }
 
     [Test]
+    public void The_Public_API_Uses_Only_Supported_Types()
+    {
+        var supported = PublicApi.SupportedTypes().ToHashSet();
+        var violations = new SortedSet<string>(StringComparer.Ordinal);
+
+        foreach (var type in supported)
+        {
+            foreach (var (member, used) in PublicApi.ReferencedTypes(type))
+            {
+                if (PublicApi.IsForumType(used) && !supported.Contains(used))
+                {
+                    violations.Add($"{PublicApi.Name(type)}{member} uses {PublicApi.Name(used)}");
+                }
+            }
+        }
+
+        if (violations.Count > 0)
+        {
+            Assert.Fail("A supported signature must not expose an unsupported type:" + Environment.NewLine
+                        + string.Join(Environment.NewLine, violations));
+        }
+    }
+
+    [Test]
     public void The_Sample_Extension_Uses_Only_The_Public_API()
     {
         var supported = PublicApi.SupportedTypes().Select(t => t.FullName).ToHashSet(StringComparer.Ordinal);

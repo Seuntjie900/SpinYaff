@@ -481,3 +481,12 @@ on the missing texts), `YAFNET.Tests` (29 known Lucene failures) and the sample'
    C# 14 extension blocks appear as their static methods (receiver first), the marker types are skipped. A second
    test checks that the sample extension imports only namespaces with supported types. The first snapshot has 546
    types: the unsupported types of the supported namespaces are not marked yet (step 5).
+4. **Leak fixes and the closure test.** `PublicApiTests.The_Public_API_Uses_Only_Supported_Types` fails when a supported
+   signature (base type, interface, member, parameter, generic argument) names a type that is neither supported nor
+   a framework type; it lists all violations. Marked `[EditorBrowsable(Never)]` (decisions 3-5): `BoardContext`
+   `CurrentForumController`, `Globals`, `SessionMessageService`, `InlineElements`, `Settings`, `Vars`;
+   `UserPageBase.PageData`, `PageLinks`; the full `BoardSettings` constructor and `Registry`, `RegistryBoard`; the
+   `AddForumExtension` overload that takes a registry; `ForumExtensionRegistry` and `ForumExtensionBuilder`. The test
+   also found three types the inventory had left supported, marked here rather than in step 5: `IRepositoryExtensions`
+   (its `Fire*` methods take `IRepository<T>`), `ITestDataService` (`TestDataInputModel`) and `TopicDiscussionModel`
+   (`QuickReplyModal`); all three are used only by the forum. No code changed, only attributes.

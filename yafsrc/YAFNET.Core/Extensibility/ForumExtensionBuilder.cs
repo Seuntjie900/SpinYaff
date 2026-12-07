@@ -25,6 +25,7 @@
 namespace YAF.Core.Extensibility;
 
 using System;
+using System.ComponentModel;
 using System.Reflection;
 
 using Microsoft.AspNetCore.Authorization;
@@ -43,6 +44,7 @@ using YAF.Types.Notifications;
 /// <param name="extension">The extension.</param>
 /// <param name="services">The services.</param>
 /// <param name="registry">The registry.</param>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public sealed class ForumExtensionBuilder(IForumExtension extension, IServiceCollection services, ForumExtensionRegistry registry)
     : IForumExtensionBuilder
 {

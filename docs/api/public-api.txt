@@ -196,8 +196,6 @@ class YAF.Configuration.BoardSettings
     System.String StopForumSpamApiKey { get; set; }
     System.String Theme { get; set; }
     System.String TitleTemplate { get; set; }
-    YAF.Configuration.Pattern.RegistryDictionary RegistryBoard { get; set; }
-    YAF.Configuration.Pattern.RegistryDictionaryOverride Registry { get; set; }
     YAF.Types.Constants.BotSpamService BotSpamService { get; }
     YAF.Types.Constants.CollapsiblePanelState DefaultCollapsiblePanelState { get; set; }
     YAF.Types.Constants.EnterMode EditorEnterMode { get; set; }
@@ -205,7 +203,6 @@ class YAF.Configuration.BoardSettings
     YAF.Types.Constants.SpamService SpamService { get; }
     YAF.Types.Constants.UserNotificationSetting DefaultNotificationSetting { get; set; }
     ctor()
-    ctor(System.Int32 boardId, System.String boardName, System.String boardDescription, YAF.Configuration.Pattern.RegistryDictionaryOverride registry, YAF.Configuration.Pattern.RegistryDictionary registryBoard)
 
 abstract class YAF.Core.BasePages.CustomForumPage : YAF.Core.BasePages.ForumPage, Microsoft.AspNetCore.Mvc.Filters.IAsyncPageFilter, Microsoft.AspNetCore.Mvc.Filters.IFilterMetadata, Microsoft.AspNetCore.Mvc.Filters.IPageFilter, YAF.Types.Interfaces.IHaveLocalization, YAF.Types.Interfaces.IHaveServiceLocator, YAF.Types.Interfaces.ILocatablePage
     protected ctor(YAF.Types.Pages.PageKey key)
@@ -241,13 +238,7 @@ class YAF.Core.Context.BoardContext : YAF.Core.Context.UserPageBase, System.IDis
     System.Void SessionNotify(System.String message, YAF.Types.Constants.MessageTypes messageType)
     System.Void ShowConfirmModal(System.String title, System.String text, System.String yes, System.String no, System.String link)
     YAF.Configuration.BoardSettings BoardSettings { get; set; }
-    YAF.Configuration.ControlSettings Settings { get; }
-    YAF.Configuration.Pattern.TypeDictionary Vars { get; }
-    YAF.Core.BasePages.ForumBaseController CurrentForumController { get; set; }
     YAF.Core.BasePages.ForumPage CurrentForumPage { get; set; }
-    YAF.Core.Context.ContextVariableRepository Globals { get; }
-    YAF.Core.Services.InlineElements InlineElements { get; }
-    YAF.Core.Services.SessionMessageService SessionMessageService { get; }
     YAF.Types.Interfaces.IServiceLocator ServiceLocator { get; }
     YAF.Types.Models.Identity.AspNetUsers MembershipUser { get; set; }
     YAF.Types.Models.User PageUser { get; }
@@ -281,7 +272,6 @@ abstract class YAF.Core.Context.UserPageBase
     System.Boolean UserHasBuddies { get; }
     System.Boolean UserHasPrivateConversations { get; }
     System.Boolean UserPageDataLoaded { get; set; }
-    System.Collections.Generic.List<YAF.Types.Objects.PageLink> PageLinks { get; set; }
     System.DateTime LastPendingBuddies { get; }
     System.DateTime LastUnreadPrivate { get; }
     System.DateTime SuspendedUntil { get; }
@@ -314,7 +304,6 @@ abstract class YAF.Core.Context.UserPageBase
     YAF.Types.Models.Topic PageTopic { get; }
     protected ctor()
     protected virtual System.Void InitUserAndPage()
-    virtual System.Tuple<YAF.Types.Objects.UserRequestData, System.Tuple<YAF.Types.Objects.Model.PageLoad, YAF.Types.Models.User, YAF.Types.Models.Category, YAF.Types.Models.Forum, YAF.Types.Models.Topic, YAF.Types.Models.Message>, YAF.Types.Objects.UserLazyData, YAF.Types.Objects.PageQueryData> PageData { get; set; }
 
 class YAF.Core.Extensibility.ExtensionSettingsService : YAF.Core.Extensibility.IExtensionSettingsService, YAF.Types.Interfaces.IHaveServiceLocator
     System.Void Save<TSettings>(TSettings settings, System.Int32? boardId = default)
@@ -323,38 +312,13 @@ class YAF.Core.Extensibility.ExtensionSettingsService : YAF.Core.Extensibility.I
     ctor(YAF.Types.Interfaces.IServiceLocator serviceLocator)
     static System.String GetPrefix(System.Type settingsType)
 
-sealed class YAF.Core.Extensibility.ForumExtensionBuilder : YAF.Core.Extensibility.IForumExtensionBuilder
-    YAF.Core.Extensibility.IForumExtension Extension { get; }
-    YAF.Core.Extensibility.IForumExtensionBuilder AddLanguageFiles(System.String directory)
-    YAF.Core.Extensibility.IForumExtensionBuilder AddLanguageResources(System.Reflection.Assembly assembly, System.String prefix)
-    YAF.Core.Extensibility.IForumExtensionBuilder AddNavigation<T>()
-    YAF.Core.Extensibility.IForumExtensionBuilder AddNotificationTypes(params YAF.Types.Notifications.NotificationType[] types)
-    YAF.Core.Extensibility.IForumExtensionBuilder AddNotificationTypes<T>()
-    YAF.Core.Extensibility.IForumExtensionBuilder AddPageSecurityRule<T>()
-    YAF.Core.Extensibility.IForumExtensionBuilder AddPages(System.Reflection.Assembly assembly)
-    YAF.Core.Extensibility.IForumExtensionBuilder AddPolicies(System.Action<Microsoft.AspNetCore.Authorization.AuthorizationOptions> configure)
-    YAF.Core.Extensibility.IForumExtensionBuilder AddSettings<TSettings>()
-    ctor(YAF.Core.Extensibility.IForumExtension extension, Microsoft.Extensions.DependencyInjection.IServiceCollection services, YAF.Core.Extensibility.ForumExtensionRegistry registry)
-
 class YAF.Core.Extensibility.ForumExtensionInstaller : YAF.Types.Interfaces.IHaveServiceLocator
     System.Threading.Tasks.Task<System.Int32> RunAsync(System.Collections.Generic.IReadOnlyList<YAF.Core.Extensibility.IForumExtension> extensions = default)
     YAF.Types.Interfaces.IServiceLocator ServiceLocator { get; }
     ctor(YAF.Types.Interfaces.IServiceLocator serviceLocator)
     static System.String GetVersionKey(YAF.Core.Extensibility.IForumExtension extension)
 
-sealed class YAF.Core.Extensibility.ForumExtensionRegistry
-    System.Boolean Add(YAF.Core.Extensibility.IForumExtension extension)
-    System.Collections.Generic.IReadOnlyList<System.Reflection.Assembly> Assemblies { get; }
-    System.Collections.Generic.IReadOnlyList<YAF.Core.Extensibility.IForumExtension> Extensions { get; }
-    System.Void AddAssembly(System.Reflection.Assembly assembly)
-    System.Void AddSettings(System.Type settingsType, YAF.Core.Extensibility.IForumExtension extension)
-    System.Void Clear()
-    YAF.Core.Extensibility.IForumExtension GetSettingsOwner(System.Type settingsType)
-    ctor()
-    static YAF.Core.Extensibility.ForumExtensionRegistry Default { get; }
-
 static class YAF.Core.Extensibility.ForumExtensionServiceCollectionExtensions
-    static Microsoft.Extensions.DependencyInjection.IServiceCollection AddForumExtension(Microsoft.Extensions.DependencyInjection.IServiceCollection services, YAF.Core.Extensibility.IForumExtension extension, YAF.Core.Extensibility.ForumExtensionRegistry registry = default)
     static Microsoft.Extensions.DependencyInjection.IServiceCollection AddForumExtension<T>(Microsoft.Extensions.DependencyInjection.IServiceCollection services)
 
 interface YAF.Core.Extensibility.IExtensionSettingsService
@@ -1663,11 +1627,6 @@ interface YAF.Types.Interfaces.IReplaceRule
     System.String RuleDescription { get; }
     System.Threading.Tasks.Task<System.String> ReplaceAsync(System.String text, YAF.Types.Interfaces.IReplaceBlocks replacement)
 
-static class YAF.Types.Interfaces.IRepositoryExtensions
-    static System.Void FireDeleted<T>(YAF.Types.Interfaces.Data.IRepository<T> repository)
-    static System.Void FireNew<T>(YAF.Types.Interfaces.Data.IRepository<T> repository)
-    static System.Void FireUpdated<T>(YAF.Types.Interfaces.Data.IRepository<T> repository)
-
 interface YAF.Types.Interfaces.IReputation
     System.Boolean CheckIfAllowReputationVoting(System.Object voteDateToCheck)
     System.Single ConvertPointsToPercentage(System.Int32 points)
@@ -2321,14 +2280,6 @@ interface YAF.Types.Interfaces.Services.ISubscriptionService
 interface YAF.Types.Interfaces.Services.ITagAdminService
     System.Threading.Tasks.Task<System.Boolean> DeleteAsync(YAF.Types.Interfaces.Services.IForumActor admin, System.Int32 tagId)
     System.Threading.Tasks.Task<System.ValueTuple<YAF.Types.Objects.Commands.Admin.PagedItems<YAF.Types.Models.Tag>, System.Collections.Generic.Dictionary<System.Int32, System.Int32>>> ListAsync(YAF.Types.Interfaces.Services.IForumActor admin, System.String filter, System.Int32 pageIndex, System.Int32 pageSize)
-
-interface YAF.Types.Interfaces.Services.ITestDataService
-    System.Collections.Generic.List<YAF.Types.Models.Category> GetCategories(YAF.Types.Interfaces.Services.IForumActor host)
-    System.Collections.Generic.List<YAF.Types.Objects.Model.ForumSorted> GetForums(YAF.Types.Interfaces.Services.IForumActor host, System.Int32 categoryId)
-    System.Collections.Generic.List<YAF.Types.Objects.Model.PagedTopic> GetTopics(YAF.Types.Interfaces.Services.IForumActor host, System.Int32 forumId)
-    System.Threading.Tasks.Task<System.Collections.Generic.List<YAF.Types.Models.AccessMask>> GetAccessMasksAsync(YAF.Types.Interfaces.Services.IForumActor host)
-    System.Threading.Tasks.Task<System.Collections.Generic.List<YAF.Types.Models.Board>> GetBoardsAsync(YAF.Types.Interfaces.Services.IForumActor host)
-    System.Threading.Tasks.Task<YAF.Types.Objects.Commands.Admin.TestDataReport> CreateAsync(YAF.Types.Interfaces.Services.IForumActor host, YAF.Types.InputModels.TestDataInputModel input)
 
 interface YAF.Types.Interfaces.Services.ITheme
     System.String BuildMappedThemePath(System.String filename)
@@ -5230,17 +5181,6 @@ class YAF.Types.Objects.Model.ReportedMessage
     System.String UserDisplayName { get; set; }
     System.String UserName { get; set; }
     System.String UserStyle { get; set; }
-    ctor()
-
-class YAF.Types.Objects.Model.TopicDiscussionModel
-    System.Boolean ShowPager { get; set; }
-    System.Collections.Generic.List<YAF.Types.Objects.Model.PagedMessage> Messages { get; set; }
-    System.Int32 ForumId { get; set; }
-    System.Int32 PageIndex { get; set; }
-    System.Int32 PageSize { get; set; }
-    System.Int32 TopicId { get; set; }
-    System.String TopicName { get; set; }
-    YAF.Types.Modals.QuickReplyModal QuickReply { get; set; }
     ctor()
 
 class YAF.Types.Objects.Model.UserAvatar

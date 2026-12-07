@@ -25,6 +25,7 @@
 namespace YAF.Core.Extensibility;
 
 using System;
+using System.ComponentModel;
 
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -60,6 +61,7 @@ public static class ForumExtensionServiceCollectionExtensions
     /// <param name="extension">The extension.</param>
     /// <param name="registry">The registry, the registry of the application when null.</param>
     /// <returns>The services.</returns>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public static IServiceCollection AddForumExtension(
         this IServiceCollection services,
         IForumExtension extension,

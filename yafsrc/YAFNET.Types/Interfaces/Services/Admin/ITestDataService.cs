@@ -25,6 +25,7 @@
 namespace YAF.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
 
 using YAF.Types.InputModels;
@@ -37,6 +38,7 @@ using YAF.Types.Objects.Model;
 /// The test data generator (the TestData admin page, host admins only).
 /// </summary>
 /// <remarks>All methods throw <see cref="System.UnauthorizedAccessException"/> for other users.</remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface ITestDataService
 {
     /// <summary>

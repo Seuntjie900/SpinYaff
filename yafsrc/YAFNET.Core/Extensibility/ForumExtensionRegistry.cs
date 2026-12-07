@@ -26,6 +26,7 @@ namespace YAF.Core.Extensibility;
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Reflection;
 using System.Threading;
 
@@ -33,6 +34,7 @@ using System.Threading;
 /// The extensions registered with <c>AddForumExtension</c>, their assemblies (scanned like the assemblies of the
 /// forum) and their settings types. It is filled while the services are registered, before the container is built.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public sealed class ForumExtensionRegistry
 {
     private readonly Lock sync = new();

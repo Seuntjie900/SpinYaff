@@ -24,11 +24,14 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 using YAF.Types.EventProxies;
 
 /// <summary>
 ///     The repository extensions.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public static class IRepositoryExtensions
 {
     /// <param name="repository">

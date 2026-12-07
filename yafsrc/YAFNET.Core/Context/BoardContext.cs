@@ -28,6 +28,7 @@ using System.Collections.Generic;
 namespace YAF.Core.Context;
 
 using System;
+using System.ComponentModel;
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
@@ -104,22 +105,26 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// Gets or sets the current forum controller.
     /// </summary>
     /// <value>The current forum controller.</value>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public ForumBaseController CurrentForumController { get; set; }
 
     /// <summary>
     /// Gets the Access to the Context Global Variable Repository Class which is a helper class that accesses BoardContext.Vars with strongly typed properties for primary variables.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public ContextVariableRepository Globals { get; }
 
     /// <summary>
     /// Gets the current Page Load Message
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public SessionMessageService SessionMessageService => field ??= new SessionMessageService();
 
     /// <summary>
     /// Gets the inline elements.
     /// </summary>
     /// <value>The inline elements.</value>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public InlineElements InlineElements => field ??= new InlineElements();
 
     /// <summary>
@@ -130,6 +135,7 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// <summary>
     /// Gets the Current Page Control Settings from Forum Control
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public ControlSettings Settings => this.Get<ControlSettings>();
 
     /// <summary>
@@ -150,6 +156,7 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// <summary>
     /// Gets the YAF Context Global Instance Variables Use for plugins or other situations where a value is needed per instance.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public TypeDictionary Vars { get; } = [];
 
     /// <summary>
