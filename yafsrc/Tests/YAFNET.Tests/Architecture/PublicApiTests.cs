@@ -210,8 +210,6 @@ public static class PublicApi
         "YAF.Core.Context",
         "YAF.Core.Controllers",
         "YAF.Core.Controllers.Modals",
-        "YAF.Core.Data",
-        "YAF.Core.Events",
         "YAF.Core.Extensions",
         "YAF.Core.Filters",
         "YAF.Core.Helpers",

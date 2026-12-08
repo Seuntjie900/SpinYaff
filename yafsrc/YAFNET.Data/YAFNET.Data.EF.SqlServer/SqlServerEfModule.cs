@@ -26,6 +26,8 @@ namespace YAF.Data.EF.SqlServer;
 
 using Autofac;
 
+using YAF.Types.Interfaces.Data;
+
 /// <summary>
 /// Registers the SQL Server provider of the EF data layer (50-13).
 /// </summary>
@@ -35,5 +37,7 @@ internal class SqlServerEfModule : Module
     protected override void Load(ContainerBuilder builder)
     {
         builder.RegisterType<SqlServerYafDbProvider>().As<IYafDbProvider>().SingleInstance();
+        builder.RegisterType<SqlServerDbBackupProvider>().Named<IDbBackupProvider>(SqlServerYafDbProvider.Name)
+            .InstancePerLifetimeScope();
     }
 }

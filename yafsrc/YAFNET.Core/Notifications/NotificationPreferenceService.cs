@@ -75,7 +75,7 @@ internal class NotificationPreferenceService(IServiceLocator serviceLocator) : I
         var ids = userIds is List<int> list ? list : [.. userIds];
 
         var rows = await this.GetRepository<UserNotificationPreference>()
-                       .GetAsync(p => p.TypeKey == typeKey && Sql.In(p.UserID, ids));
+                       .GetAsync(p => p.TypeKey == typeKey && ids.Contains(p.UserID));
 
         return rows.ToDictionary(p => p.UserID, p => (NotificationChannels)p.Channels);
     }

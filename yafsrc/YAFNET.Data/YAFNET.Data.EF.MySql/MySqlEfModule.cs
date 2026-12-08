@@ -26,6 +26,8 @@ namespace YAF.Data.EF.MySql;
 
 using Autofac;
 
+using YAF.Types.Interfaces.Data;
+
 /// <summary>
 /// Registers the MySQL provider of the EF data layer (50-13).
 /// </summary>
@@ -35,5 +37,7 @@ internal class MySqlEfModule : Module
     protected override void Load(ContainerBuilder builder)
     {
         builder.RegisterType<MySqlYafDbProvider>().As<IYafDbProvider>().SingleInstance();
+        builder.RegisterType<MySqlDbBackupProvider>().Named<IDbBackupProvider>(MySqlYafDbProvider.Name)
+            .InstancePerLifetimeScope();
     }
 }

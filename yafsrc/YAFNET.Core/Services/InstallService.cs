@@ -24,7 +24,6 @@
 
 using System.Threading.Tasks;
 
-using YAF.Core.Migrations;
 
 namespace YAF.Core.Services;
 

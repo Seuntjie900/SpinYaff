@@ -42,6 +42,7 @@ using YAF.Core.Data;
 using YAF.Core.Events;
 using YAF.Core.Extensions;
 using YAF.Core.Services.Import;
+using YAF.Data.Legacy;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;
 using YAF.Types.Exceptions;

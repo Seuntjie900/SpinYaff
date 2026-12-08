@@ -115,7 +115,7 @@ internal class LatestInformationService : IHaveServiceLocator, ILatestInformatio
 
         try
         {
-            providerName = this.Get<IDbAccess>().Information.ProviderName;
+            providerName = this.Get<BoardConfiguration>().ConnectionProviderName;
         }
         catch (Exception x)
         {

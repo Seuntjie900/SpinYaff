@@ -32,8 +32,6 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using ServiceStack.OrmLite;
-
 using YAF.Configuration;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;

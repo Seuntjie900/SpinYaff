@@ -10,6 +10,7 @@
     <PackageReference Include="MySql.EntityFrameworkCore" Version="10.0.12" />
     <!-- the version of the OrmLite provider -->
     <PackageReference Include="MySql.Data" Version="26.10.0" />
+    <PackageReference Include="MySqlBackup.NET" Version="2.7.1" />
     <PackageReference Include="Autofac" Version="9.3.4" />
     <!-- dotnet ef: the design-time factory of the migrations (50-04), not passed on to the forum -->
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14">

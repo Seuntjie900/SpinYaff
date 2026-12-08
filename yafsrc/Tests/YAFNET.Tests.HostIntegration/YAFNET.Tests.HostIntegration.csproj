@@ -11,10 +11,11 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
   </ItemGroup>
   <ItemGroup>
-    <!-- the forum pages of the application the CI build tests, with the SQLite data provider -->
+    <!-- the forum pages of the application the CI build tests -->
     <ProjectReference Include="..\..\YetAnotherForum.NET\YAF-SqlServer.csproj" />
-    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" />
-    <!-- 50-13: the EF provider of SQLite, for a run on the EF engine (Data__Engine=EF) -->
+    <!-- System.Data.SQLite: the tests open the database of the forum with it (the forum accepts both SQLite provider names) -->
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+    <!-- the EF provider of SQLite, the database of the tests -->
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.Sqlite\YAFNET.Data.EF.Sqlite.csproj" />
     <!-- the sample extension, registered with AddForumExtension -->
     <ProjectReference Include="..\..\samples\YAFNET.Sample.Extension\YAFNET.Sample.Extension.csproj" />

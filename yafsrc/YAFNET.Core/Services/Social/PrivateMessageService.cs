@@ -29,8 +29,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
-
 using YAF.Core.Model;
 using YAF.Types.Attributes;
 using YAF.Types.Models;
@@ -129,7 +127,7 @@ internal class PrivateMessageService : IPrivateMessageService, IHaveServiceLocat
 
         var ids = lastIds.Values.ToList();
 
-        var messages = await repository.GetAsync(p => Sql.In(p.ID, ids));
+        var messages = await repository.GetAsync(p => ids.Contains(p.ID));
 
         return messages.ToDictionary(p => p.FromUserId == userId ? p.ToUserId : p.FromUserId);
     }

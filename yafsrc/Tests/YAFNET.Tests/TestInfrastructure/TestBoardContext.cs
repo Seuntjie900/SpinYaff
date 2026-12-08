@@ -131,11 +131,11 @@ public sealed class TestBoardContext : IDisposable
             builder.RegisterModule(new global::YAF.Data.EF.Infrastructure.EfDataModule());
             builder.RegisterInstance(this.Database.Factory).As<global::YAF.Data.EF.Infrastructure.IYafDbContextFactory>();
 
-            // the legacy upgrade steps run on OrmLite (50-04), on the same database
+            // the legacy upgrade steps run on OrmLite (YAFNET.Data.Legacy), on the same database
             builder.RegisterInstance(LegacyTestDatabase.CreateDbAccess(this.Database.ConnectionString)).As<IDbAccess>();
             builder.RegisterGeneric(typeof(BasicRepository<>)).As(typeof(IRepository<>)).InstancePerDependency();
             DataStoreRegistration.RegisterStores(builder);
-            DataStoreRegistration.RegisterLegacyStores(builder);
+            builder.RegisterModule(new global::YAF.Data.Legacy.LegacyModule());
 
             // the business services every page relies on (they read the database)
             // per dependency: the tests act like several requests in one container, the rights are cached per request
@@ -201,9 +201,10 @@ public sealed class TestBoardContext : IDisposable
     public DefaultHttpContext HttpContext { get; } = CreateHttpContext();
 
     /// <summary>
-    /// Gets the board configuration (the appsettings <c>BoardConfiguration</c> section, always registered in production).
+    /// Gets the board configuration (the appsettings <c>BoardConfiguration</c> section, always registered in production),
+    /// with the provider name of the test database.
     /// </summary>
-    public BoardConfiguration Configuration { get; } = new();
+    public BoardConfiguration Configuration { get; } = new() { ConnectionProviderName = "Microsoft.Data.Sqlite" };
 
     /// <summary>
     /// Gets the fake localization (returns <c>[PAGE.TAG]</c> for unknown texts).

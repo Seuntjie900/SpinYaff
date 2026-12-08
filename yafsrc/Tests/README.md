@@ -22,11 +22,7 @@ All commands below are run from the `yafsrc` folder.
 dotnet test Tests/YAFNET.Tests/YAFNET.Tests.csproj
 ```
 
-The tests create their own in-memory SQLite database, no setup is needed. They use System.Data.SQLite (`YAFNET.Data.Sqlite`), to run them with Microsoft.Data.Sqlite (`YAFNET.Data.Sqlite.Data`, the provider of `YAF.NET-SqliteData.slnx`):
-
-```bash
-dotnet test Tests/YAFNET.Tests/YAFNET.Tests.csproj -p:SqliteProvider=Microsoft.Data.Sqlite
-```
+The tests create their own in-memory SQLite database, no setup is needed. They run on EF Core with Microsoft.Data.Sqlite (`YAFNET.Data.EF.Sqlite`); the tests of the upgrade from old versions use the OrmLite code of `YAFNET.Data.Legacy` on the same database.
 
 With code coverage (Cobertura report in `Tests/YAFNET.Tests/TestResults`):
 

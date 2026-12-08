@@ -26,6 +26,8 @@ namespace YAF.Data.EF.Sqlite;
 
 using Autofac;
 
+using YAF.Types.Interfaces.Data;
+
 /// <summary>
 /// Registers the SQLite provider of the EF data layer (50-13), once for each provider name of the SQLite forums.
 /// </summary>
@@ -36,5 +38,10 @@ internal class SqliteEfModule : Module
     {
         builder.RegisterInstance(new SqliteYafDbProvider(SqliteYafDbProvider.SystemDataSqlite)).As<IYafDbProvider>();
         builder.RegisterInstance(new SqliteYafDbProvider(SqliteYafDbProvider.MicrosoftDataSqlite)).As<IYafDbProvider>();
+
+        foreach (var name in (string[])[SqliteYafDbProvider.SystemDataSqlite, SqliteYafDbProvider.MicrosoftDataSqlite])
+        {
+            builder.RegisterType<SqliteDbBackupProvider>().Named<IDbBackupProvider>(name).InstancePerLifetimeScope();
+        }
     }
 }

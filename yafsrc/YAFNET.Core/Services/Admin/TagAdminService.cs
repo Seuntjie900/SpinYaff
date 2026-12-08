@@ -30,8 +30,6 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
-
 using YAF.Types.Attributes;
 using YAF.Types.Models;
 using YAF.Types.Objects.Commands.Admin;
@@ -82,7 +80,7 @@ internal class TagAdminService : ITagAdminService, IHaveServiceLocator
 
         var usageCounts = ids.Count == 0
                               ? []
-                              : (await this.GetRepository<TopicTag>().GetAsync(x => Sql.In(x.TagID, ids)))
+                              : (await this.GetRepository<TopicTag>().GetAsync(x => ids.Contains(x.TagID)))
                               .GroupBy(x => x.TagID).ToDictionary(g => g.Key, g => g.Count());
 
         return (new PagedItems<Tag>(list, count), usageCounts);

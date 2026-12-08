@@ -86,6 +86,11 @@ internal partial class DatabaseBackupService : IDatabaseBackupService, IHaveServ
     public IServiceLocator ServiceLocator { get; }
 
     /// <summary>
+    /// Gets the provider name of the database (the name of its backup provider).
+    /// </summary>
+    private string ProviderName => this.Get<BoardConfiguration>().ConnectionProviderName;
+
+    /// <summary>
     /// Gets the full path of the backup folder of the application.
     /// </summary>
     public string BackupFolder
@@ -166,8 +171,7 @@ internal partial class DatabaseBackupService : IDatabaseBackupService, IHaveServ
 
         try
         {
-            var dbAccess = this.Get<IDbAccess>();
-            var provider = this.backupProviders[dbAccess.Information.ProviderName];
+            var provider = this.backupProviders[this.ProviderName];
             var folder = this.BackupFolder;
 
             Directory.CreateDirectory(folder);
@@ -180,7 +184,7 @@ internal partial class DatabaseBackupService : IDatabaseBackupService, IHaveServ
 
             try
             {
-                await provider.CreateBackupAsync(dbAccess, backupPath);
+                await provider.CreateBackupAsync(backupPath);
 
                 if (!File.Exists(backupPath))
                 {
@@ -311,11 +315,9 @@ internal partial class DatabaseBackupService : IDatabaseBackupService, IHaveServ
     {
         try
         {
-            var dbAccess = this.Get<IDbAccess>();
-
-            if (!this.backupProviders.TryGetValue(dbAccess.Information.ProviderName, out var provider))
+            if (!this.backupProviders.TryGetValue(this.ProviderName, out var provider))
             {
-                return DbBackupSupport.NotSupported($"There is no database backup for {dbAccess.Information.ProviderName}.");
+                return DbBackupSupport.NotSupported($"There is no database backup for {this.ProviderName}.");
             }
 
             var folder = this.BackupFolder;
@@ -342,7 +344,7 @@ internal partial class DatabaseBackupService : IDatabaseBackupService, IHaveServ
                 return DbBackupSupport.NotSupported($"The application can't write to the backup folder ({folder}): {ex.Message}");
             }
 
-            return await provider.CheckSupportAsync(dbAccess, folder);
+            return await provider.CheckSupportAsync(folder);
         }
         catch (Exception ex)
         {

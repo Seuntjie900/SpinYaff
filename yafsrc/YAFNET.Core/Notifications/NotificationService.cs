@@ -159,7 +159,7 @@ internal class NotificationService(IServiceLocator serviceLocator) : INotificati
 
         var ids = userIds.Distinct().Where(id => id != request.ExcludeUserId).ToList();
 
-        var users = ids.Count == 0 ? [] : await this.GetRepository<User>().GetAsync(u => Sql.In(u.ID, ids), ct);
+        var users = ids.Count == 0 ? [] : await this.GetRepository<User>().GetAsync(u => ids.Contains(u.ID), ct);
 
         if (type.FilterRecipients)
         {
@@ -175,7 +175,7 @@ internal class NotificationService(IServiceLocator serviceLocator) : INotificati
                 var fromUserId = request.FromUserId.Value;
 
                 var ignoring = (await this.GetRepository<IgnoreUser>()
-                                    .GetAsync(i => i.IgnoredUserID == fromUserId && Sql.In(i.UserID, userList), ct))
+                                    .GetAsync(i => i.IgnoredUserID == fromUserId && userList.Contains(i.UserID), ct))
                     .Select(i => i.UserID).ToHashSet();
 
                 users.RemoveAll(u => ignoring.Contains(u.ID));

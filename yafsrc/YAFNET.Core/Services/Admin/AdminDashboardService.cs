@@ -149,7 +149,7 @@ internal class AdminDashboardService : IAdminDashboardService, IHaveServiceLocat
     {
         try
         {
-            return await this.Get<IDbAccess>().GetDatabaseSizeAsync();
+            return await this.Get<YAF.Types.Interfaces.Data.Stores.IDatabaseMaintenanceStore>().GetSizeAsync();
         }
         catch (Exception)
         {

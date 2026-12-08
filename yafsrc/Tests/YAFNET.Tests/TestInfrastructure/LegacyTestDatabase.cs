@@ -30,8 +30,8 @@ using ServiceStack.OrmLite;
 
 using YAF.Configuration;
 using YAF.Core.Events;
-using YAF.Core.Migrations;
-using YAF.Data.Sqlite;
+using YAF.Data.Legacy.Migrations;
+using YAF.Data.Legacy.Sqlite;
 using YAF.Types.Extensions.Data;
 using YAF.Types.Flags;
 using YAF.Types.Models;

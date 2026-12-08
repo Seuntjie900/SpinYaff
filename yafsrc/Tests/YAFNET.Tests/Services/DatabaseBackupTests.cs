@@ -38,7 +38,7 @@ using NSubstitute;
 using YAF.Core.Extensions;
 using YAF.Core.Services;
 using YAF.Core.Tasks;
-using YAF.Data.Sqlite;
+using YAF.Data.EF.Sqlite;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;
 using YAF.Types.Interfaces;
@@ -69,8 +69,8 @@ public class DatabaseBackupTests
         this.board = new TestBoardContext(
             b =>
             {
-                b.RegisterInstance(new BoardConfiguration { BackupFolder = this.folder });
-                b.RegisterType<SqliteDbBackupProvider>().Named<IDbBackupProvider>(SqliteDbAccess.ProviderTypeName);
+                b.RegisterInstance(new BoardConfiguration { ConnectionProviderName = SqliteYafDbProvider.MicrosoftDataSqlite, BackupFolder = this.folder });
+                b.RegisterType<SqliteDbBackupProvider>().Named<IDbBackupProvider>(SqliteYafDbProvider.MicrosoftDataSqlite);
                 b.RegisterType<DatabaseBackupService>().As<IDatabaseBackupService>();
             },
             useDatabase: true);
@@ -229,7 +229,7 @@ public class DatabaseBackupTests
         using var testBoard = new TestBoardContext(
             b =>
             {
-                b.RegisterInstance(new BoardConfiguration { BackupFolder = "App_Data/Backups" });
+                b.RegisterInstance(new BoardConfiguration { ConnectionProviderName = SqliteYafDbProvider.MicrosoftDataSqlite, BackupFolder = "App_Data/Backups" });
                 b.RegisterInstance(Environment("C:/app", "C:/app/wwwroot")).As<IWebHostEnvironment>();
                 b.RegisterType<DatabaseBackupService>().As<IDatabaseBackupService>();
             });
@@ -245,9 +245,9 @@ public class DatabaseBackupTests
         using var testBoard = new TestBoardContext(
             b =>
             {
-                b.RegisterInstance(new BoardConfiguration { BackupFolder = Path.Combine(this.folder, "wwwroot", "backups") });
+                b.RegisterInstance(new BoardConfiguration { ConnectionProviderName = SqliteYafDbProvider.MicrosoftDataSqlite, BackupFolder = Path.Combine(this.folder, "wwwroot", "backups") });
                 b.RegisterInstance(Environment(this.folder, Path.Combine(this.folder, "wwwroot"))).As<IWebHostEnvironment>();
-                b.RegisterType<SqliteDbBackupProvider>().Named<IDbBackupProvider>(SqliteDbAccess.ProviderTypeName);
+                b.RegisterType<SqliteDbBackupProvider>().Named<IDbBackupProvider>(SqliteYafDbProvider.MicrosoftDataSqlite);
                 b.RegisterType<DatabaseBackupService>().As<IDatabaseBackupService>();
             },
             useDatabase: true);
@@ -275,7 +275,7 @@ public class DatabaseBackupTests
         using var testBoard = new TestBoardContext(
             b =>
             {
-                b.RegisterInstance(new BoardConfiguration { BackupFolder = this.folder });
+                b.RegisterInstance(new BoardConfiguration { ConnectionProviderName = SqliteYafDbProvider.MicrosoftDataSqlite, BackupFolder = this.folder });
                 b.RegisterType<DatabaseBackupService>().As<IDatabaseBackupService>();
             },
             useDatabase: true);
@@ -283,7 +283,7 @@ public class DatabaseBackupTests
         var support = await testBoard.Resolve<IDatabaseBackupService>().GetSupportAsync(true);
 
         support.IsSupported.Should().BeFalse();
-        support.Reason.Should().Contain(SqliteDbAccess.ProviderTypeName);
+        support.Reason.Should().Contain(SqliteYafDbProvider.MicrosoftDataSqlite);
     }
 
     [Test]
@@ -292,13 +292,13 @@ public class DatabaseBackupTests
     {
         var provider = Substitute.For<IDbBackupProvider>();
         provider.FileExtension.Returns(".bak");
-        provider.CheckSupportAsync(Arg.Any<IDbAccess>(), Arg.Any<string>()).Returns(DbBackupSupport.Supported());
+        provider.CheckSupportAsync(Arg.Any<string>()).Returns(DbBackupSupport.Supported());
 
         using var testBoard = new TestBoardContext(
             b =>
             {
-                b.RegisterInstance(new BoardConfiguration { BackupFolder = this.folder });
-                b.RegisterInstance(provider).Named<IDbBackupProvider>(SqliteDbAccess.ProviderTypeName);
+                b.RegisterInstance(new BoardConfiguration { ConnectionProviderName = SqliteYafDbProvider.MicrosoftDataSqlite, BackupFolder = this.folder });
+                b.RegisterInstance(provider).Named<IDbBackupProvider>(SqliteYafDbProvider.MicrosoftDataSqlite);
                 b.RegisterType<DatabaseBackupService>().As<IDatabaseBackupService>();
             },
             useDatabase: true);
@@ -332,9 +332,9 @@ public class DatabaseBackupTests
         using var testBoard = new TestBoardContext(
             b =>
             {
-                b.RegisterInstance(new BoardConfiguration { BackupFolder = backupFolder });
+                b.RegisterInstance(new BoardConfiguration { ConnectionProviderName = SqliteYafDbProvider.MicrosoftDataSqlite, BackupFolder = backupFolder });
                 b.RegisterInstance(Environment(Path.Combine(this.folder, "site"), webRoot)).As<IWebHostEnvironment>();
-                b.RegisterType<SqliteDbBackupProvider>().Named<IDbBackupProvider>(SqliteDbAccess.ProviderTypeName);
+                b.RegisterType<SqliteDbBackupProvider>().Named<IDbBackupProvider>(SqliteYafDbProvider.MicrosoftDataSqlite);
                 b.RegisterType<DatabaseBackupService>().As<IDatabaseBackupService>();
             },
             useDatabase: true);

@@ -32,7 +32,7 @@ using System.Collections.Generic;
 /// </summary>
 /// <typeparam name="T">
 /// </typeparam>
-internal class BasicRepository<T> : IRepository<T>, IDataStoreHost
+internal class BasicRepository<T> : IRepository<T>, IDataStoreHost, IScopedRepository
     where T : IEntity
 {
     /// <summary>
@@ -48,20 +48,17 @@ internal class BasicRepository<T> : IRepository<T>, IDataStoreHost
     /// <summary>
     /// Initializes a new instance of the <see cref="BasicRepository{T}"/> class.
     /// </summary>
-    /// <param name="dbAccess">The database access.</param>
     /// <param name="raiseEvent">The raise event.</param>
     /// <param name="raiseAsyncEvent">The raise asynchronous event.</param>
     /// <param name="haveBoardId">The have board identifier.</param>
     /// <param name="scope">The scope the data stores are resolved from.</param>
     public BasicRepository(
-        IDbAccess dbAccess,
         IRaiseEvent raiseEvent,
         IRaiseEventAsync raiseAsyncEvent,
         IHaveBoardID haveBoardId,
         ILifetimeScope scope)
     {
         this.scope = scope;
-        this.DbAccess = dbAccess;
         this.DbEvent = raiseEvent;
         this.DbAsyncEvent = raiseAsyncEvent;
         this.BoardID = haveBoardId.BoardID;
@@ -73,9 +70,9 @@ internal class BasicRepository<T> : IRepository<T>, IDataStoreHost
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets the database access.
+    /// Gets the scope the data stores of this repository are resolved from.
     /// </summary>
-    public IDbAccess DbAccess { get; }
+    public ILifetimeScope Scope => this.scope;
 
     /// <summary>
     ///     Gets the database event.

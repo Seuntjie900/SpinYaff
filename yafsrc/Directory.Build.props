@@ -25,11 +25,7 @@
     <InternalsVisibleTo Include="YAF.Data.EF.PostgreSQL" />
     <InternalsVisibleTo Include="YAF.Data.EF.SqlServer" />
     <InternalsVisibleTo Include="YAF.Data.EF.Sqlite" />
-    <InternalsVisibleTo Include="YAF.Data.MySql" />
-    <InternalsVisibleTo Include="YAF.Data.PostgreSQL" />
-    <InternalsVisibleTo Include="YAF.Data.Sqlite" />
-    <InternalsVisibleTo Include="YAF.Data.Sqlite.Data" />
-    <InternalsVisibleTo Include="YAF.Data.SqlServer" />
+    <InternalsVisibleTo Include="YAF.Data.Legacy" />
     <InternalsVisibleTo Include="YAF.Tests" />
     <InternalsVisibleTo Include="YAF.Tests.EfParity" />
     <InternalsVisibleTo Include="YAF.Tests.HostIntegration" />

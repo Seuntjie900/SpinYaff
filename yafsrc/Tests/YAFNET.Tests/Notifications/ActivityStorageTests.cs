@@ -31,7 +31,7 @@ using System.Threading.Tasks;
 
 
 using YAF.Core.Extensions;
-using YAF.Core.Migrations;
+using YAF.Data.Legacy.Migrations;
 using YAF.Core.Model;
 using YAF.Core.Notifications;
 using YAF.Tests.TestInfrastructure;

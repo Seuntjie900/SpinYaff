@@ -50,7 +50,6 @@ internal class ServicesModule : BaseModule
     protected override void Load(ContainerBuilder builder)
     {
         RegisterServices(builder);
-        RegisterMigrationServices(builder);
         RegisterIdentityServices(builder);
         RegisterBoardContextServices(builder);
         RegisterHubs(builder);
@@ -168,18 +167,6 @@ internal class ServicesModule : BaseModule
 
         builder.RegisterType<HttpContextAccessor>().As<IHttpContextAccessor>().SingleInstance();
         builder.RegisterType<NotificationClient>().AsSelf().SingleInstance();
-    }
-
-    /// <summary>
-    /// Register Migration Services
-    /// </summary>
-    /// <param name="builder">
-    /// The builder.
-    /// </param>
-    private static void RegisterMigrationServices(ContainerBuilder builder)
-    {
-        builder.RegisterAssemblyTypes(Assembly.GetExecutingAssembly()).AssignableTo<IRepositoryMigration>().AsSelf()
-            .PreserveExistingDefaults();
     }
 
     /// <summary>

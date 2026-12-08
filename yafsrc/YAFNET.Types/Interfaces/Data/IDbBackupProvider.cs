@@ -29,7 +29,8 @@ using System.Threading.Tasks;
 using YAF.Types.Objects;
 
 /// <summary>
-/// Creates the native backup of a database type (registered named with the provider name of the <see cref="IDbAccess"/>).
+/// Creates the native backup of a database type (registered named with its provider name, see
+/// <c>BoardConfiguration.ConnectionProviderName</c>).
 /// </summary>
 public interface IDbBackupProvider
 {
@@ -41,16 +42,14 @@ public interface IDbBackupProvider
     /// <summary>
     /// Checks if a backup can be made with the current database, configuration and environment.
     /// </summary>
-    /// <param name="dbAccess">The database access.</param>
     /// <param name="backupFolder">The backup folder of the application (full path, exists and is writable).</param>
     /// <returns>The <see cref="DbBackupSupport"/>.</returns>
-    Task<DbBackupSupport> CheckSupportAsync(IDbAccess dbAccess, string backupFolder);
+    Task<DbBackupSupport> CheckSupportAsync(string backupFolder);
 
     /// <summary>
     /// Creates the backup file.
     /// </summary>
-    /// <param name="dbAccess">The database access.</param>
     /// <param name="filePath">The full path of the backup file (in the backup folder of the application).</param>
     /// <returns>The <see cref="Task"/>.</returns>
-    Task CreateBackupAsync(IDbAccess dbAccess, string filePath);
+    Task CreateBackupAsync(string filePath);
 }

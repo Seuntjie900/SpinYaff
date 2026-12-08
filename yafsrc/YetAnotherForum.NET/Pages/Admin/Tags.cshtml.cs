@@ -34,8 +34,6 @@ using System.Linq;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using ServiceStack.OrmLite;
-
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Types.Models;

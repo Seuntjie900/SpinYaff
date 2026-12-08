@@ -30,7 +30,7 @@ using Microsoft.AspNetCore.Hosting;
 
 using NSubstitute;
 
-using YAF.Data.SqlServer;
+using YAF.Data.EF.SqlServer;
 using YAF.Types.Interfaces;
 using YAF.Types.Objects;
 
@@ -79,6 +79,7 @@ public class SqlServerDbBackupProviderTests
 
         return new SqlServerDbBackupProvider(
             serviceLocator,
-            new BoardConfiguration { SqlServerBackupFolder = sqlServerBackupFolder });
+            new BoardConfiguration { SqlServerBackupFolder = sqlServerBackupFolder },
+            null);
     }
 }

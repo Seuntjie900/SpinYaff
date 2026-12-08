@@ -27,7 +27,7 @@ namespace YAF.Tests.Data;
 using System.Threading.Tasks;
 
 using YAF.Core.Data;
-using YAF.Core.Data.OrmLite;
+using YAF.Data.Legacy.Stores;
 using YAF.Core.Data.Stores;
 using YAF.Data.EF.Stores;
 using YAF.Tests.TestInfrastructure;

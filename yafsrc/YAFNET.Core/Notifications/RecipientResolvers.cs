@@ -189,7 +189,7 @@ internal static class RecipientQueries
             return [];
         }
 
-        var userIds = (await locator.GetRepository<UserGroup>().GetAsync(g => Sql.In(g.GroupID, groupIds), ct))
+        var userIds = (await locator.GetRepository<UserGroup>().GetAsync(g => groupIds.Contains(g.GroupID), ct))
             .Select(g => g.UserID).Distinct().ToList();
 
         if (!approvedOnly || userIds.Count == 0)
@@ -197,7 +197,7 @@ internal static class RecipientQueries
             return userIds;
         }
 
-        var users = await locator.GetRepository<User>().GetAsync(u => Sql.In(u.ID, userIds), ct);
+        var users = await locator.GetRepository<User>().GetAsync(u => userIds.Contains(u.ID), ct);
 
         return [.. users.Where(u => u.UserFlags.IsApproved && !u.UserFlags.IsDeleted).Select(u => u.ID)];
     }
@@ -223,7 +223,7 @@ internal static class RecipientQueries
         }
 
         var users = await locator.GetRepository<User>().GetAsync(
-                        u => Sql.In(u.ID, userIds) && u.NotificationType != (int)UserNotificationSetting.NoNotification,
+                        u => userIds.Contains(u.ID) && u.NotificationType != (int)UserNotificationSetting.NoNotification,
                         ct);
 
         // the mails contain the posts: only watchers who (still) can read the forum

@@ -7,12 +7,9 @@
     <RootNamespace>YAF.Tests</RootNamespace>
     <AssemblyName>YAF.Tests</AssemblyName>
   </PropertyGroup>
-  <!-- the tests run on the EF engine (50-14) with Microsoft.Data.Sqlite; the legacy upgrade steps (OrmLite) use the same
-       SQLite library, so both reach the same in-memory database, see TestInfrastructure/SqliteTestProvider.cs -->
+  <!-- the tests run on EF Core (50-14) with Microsoft.Data.Sqlite; the legacy upgrade steps (OrmLite, YAFNET.Data.Legacy)
+       use the same SQLite library, so both reach the same in-memory database, see TestInfrastructure/SqliteTestProvider.cs -->
   <PropertyGroup>
-    <SqliteProvider>Microsoft.Data.Sqlite</SqliteProvider>
-  </PropertyGroup>
-  <PropertyGroup Condition="'$(SqliteProvider)' == 'Microsoft.Data.Sqlite'">
     <DefineConstants>$(DefineConstants);MICROSOFT_DATA_SQLITE</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Deploy|AnyCPU'">
@@ -36,9 +33,8 @@
     <ProjectReference Include="..\..\YAFNET.Web\YAFNET.Web.csproj" />
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF\YAFNET.Data.EF.csproj" />
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.Sqlite\YAFNET.Data.EF.Sqlite.csproj" />
-    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" Condition="'$(SqliteProvider)' != 'Microsoft.Data.Sqlite'" />
-    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite.Data\YAFNET.Data.Sqlite.Data.csproj" Condition="'$(SqliteProvider)' == 'Microsoft.Data.Sqlite'" />
-    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.SqlServer\YAFNET.Data.SqlServer.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.SqlServer\YAFNET.Data.EF.SqlServer.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Legacy\YAFNET.Data.Legacy.csproj" />
     <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite.PostgreSQL\ServiceStack.OrmLite.PostgreSQL.Core.csproj" />
     <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite.MySql\ServiceStack.OrmLite.MySql.Core.csproj" />
   </ItemGroup>

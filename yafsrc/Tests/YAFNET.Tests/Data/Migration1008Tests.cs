@@ -26,7 +26,7 @@ namespace YAF.Tests.Data;
 
 using ServiceStack.OrmLite;
 
-using YAF.Core.Migrations;
+using YAF.Data.Legacy.Migrations;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Models;
 

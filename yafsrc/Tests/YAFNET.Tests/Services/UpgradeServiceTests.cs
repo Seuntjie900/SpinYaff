@@ -316,7 +316,6 @@ public class UpgradeServiceTests
 
         return new UpgradeService(
             this.board.Resolve<IServiceLocator>(),
-            this.board.Events,
-            this.board.Resolve<IDbAccess>());
+            this.board.Events);
     }
 }

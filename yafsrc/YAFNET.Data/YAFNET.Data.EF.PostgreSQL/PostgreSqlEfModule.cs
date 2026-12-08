@@ -27,6 +27,8 @@ namespace YAF.Data.EF.PostgreSQL;
 
 using Autofac;
 
+using YAF.Types.Interfaces.Data;
+
 /// <summary>
 /// Registers the PostgreSQL provider of the EF data layer (50-05).
 /// </summary>
@@ -39,5 +41,7 @@ internal class PostgreSqlEfModule : Module
         PostgreSqlYafDbProvider.UseNpgsqlSwitches();
 
         builder.RegisterType<PostgreSqlYafDbProvider>().As<IYafDbProvider>().SingleInstance();
+        builder.RegisterType<PostgreSQLDbBackupProvider>().Named<IDbBackupProvider>(PostgreSqlYafDbProvider.Name)
+            .InstancePerLifetimeScope();
     }
 }

@@ -27,8 +27,6 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 
-using ServiceStack.OrmLite;
-
 using YAF.Core.Data;
 using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;

@@ -62,17 +62,11 @@ internal class GeneralModule : BaseModule
     /// </param>
     private static void RegisterDataBindings(ContainerBuilder builder)
     {
-        // data
-        builder.RegisterType<DbAccessProvider>().As<IDbAccessProvider>().SingleInstance();
-        builder.Register(c => c.Resolve<IComponentContext>().Resolve<IDbAccessProvider>().Instance).As<IDbAccess>()
-            .InstancePerDependency().PreserveExistingDefaults();
-
         // register generic IRepository handler, which can be easily overriden by more advanced repository handler
         builder.RegisterGeneric(typeof(BasicRepository<>)).As(typeof(IRepository<>)).InstancePerDependency();
 
         // the data stores behind the repository extensions (50-01)
         DataStoreRegistration.RegisterStores(builder);
-        DataStoreRegistration.RegisterLegacyStores(builder);
 
 #pragma warning disable S125
         // register filters -- even if they require BoardContext, they MUST BE REGISTERED UNDER GENERAL SCOPE

@@ -29,7 +29,7 @@ using System.Linq;
 using ServiceStack;
 using ServiceStack.OrmLite;
 
-using YAF.Core.Migrations;
+using YAF.Data.Legacy.Migrations;
 
 /// <summary>
 /// The descriptions of the migrations, the migrator saves them in the migration table.

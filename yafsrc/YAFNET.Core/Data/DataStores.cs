@@ -45,6 +45,18 @@ internal interface IDataStoreHost
 }
 
 /// <summary>
+/// A repository with the scope its data stores are resolved from (the OrmLite database access of the legacy upgrade
+/// is resolved from it, 50-14).
+/// </summary>
+internal interface IScopedRepository
+{
+    /// <summary>
+    /// Gets the scope.
+    /// </summary>
+    Autofac.ILifetimeScope Scope { get; }
+}
+
+/// <summary>
 /// The access from the repository extensions (the forwarders in <c>YAF.Core.Model</c>) to the data stores.
 /// </summary>
 internal static class RepositoryStoreExtensions
@@ -104,25 +116,5 @@ internal static class DataStoreRegistration
                 t => t.Namespace == "YAF.Core.Data.Stores" && t.Name.EndsWith("Store", StringComparison.Ordinal) &&
                      !t.IsAbstract && !t.IsGenericTypeDefinition)
             .AsImplementedInterfaces().InstancePerDependency();
-    }
-
-    /// <summary>
-    /// Registers the OrmLite stores of the legacy upgrade: each <c>YAF.Core.Data.OrmLite.OrmLite*Store</c> with the key
-    /// <see cref="DataEngines.OrmLite"/> as its store interfaces.
-    /// </summary>
-    /// <param name="builder">The container builder.</param>
-    public static void RegisterLegacyStores(ContainerBuilder builder)
-    {
-        builder.RegisterAssemblyTypes(typeof(DataStoreRegistration).Assembly)
-            .Where(
-                t => t.Namespace == "YAF.Core.Data.OrmLite" && t.Name.StartsWith("OrmLite", StringComparison.Ordinal) &&
-                     t.Name.EndsWith("Store", StringComparison.Ordinal) && !t.IsAbstract && !t.IsGenericTypeDefinition)
-            .As(t => Array.ConvertAll(t.GetInterfaces(), i => (Service)new KeyedService(DataEngines.OrmLite, i)))
-            .InstancePerDependency();
-
-        builder.RegisterGeneric(typeof(OrmLite.OrmLiteEntityStore<>)).Keyed(DataEngines.OrmLite, typeof(IEntityStore<>))
-            .InstancePerDependency();
-        builder.RegisterGeneric(typeof(OrmLite.OrmLiteKeyedEntityStore<>))
-            .Keyed(DataEngines.OrmLite, typeof(IKeyedEntityStore<>)).InstancePerDependency();
     }
 }
