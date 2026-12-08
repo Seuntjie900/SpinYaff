@@ -24,3 +24,60 @@ Only after every provider runs on EF and one release has shipped with EF as the 
 - `YAF-Sqlite` and `YAF-SqliteData` both run on Microsoft.Data.Sqlite with EF. Without OrmLite, the only difference is
   the provider name in the configuration: keep both names (the EF module registers both) or drop one web project.
 - The unit tests' `TestDatabase` is still SQLite on OrmLite (`YAFNET.Tests`, `SqliteProvider`).
+
+## Implementation notes
+
+- **Release gate:** skipped by decision of the user; OrmLite was removed without a release on EF as the default.
+- **Steps 1, 4 (engine switch, data access):** the engine switch is gone; EF is the only engine. `GetRepository<` has
+  about 2100 uses (2047 when counted at the start), so `IRepository<T>` stays as a thin generic store on EF, and the
+  forwarder extensions in `YAFNET.Core/Model` stay too (they forward to the `I*Store` services). `IRepository.DbAccess`
+  is gone. The unit tests (`YAFNET.Tests`) run on EF SQLite; the legacy tests use `LegacyTestDatabase`.
+- **Step 3 (models):** the ServiceStack attributes, `using`s and `IHasId<TKey>` (on `AspNetUsers<TKey>` and
+  `AspNetRoles<TKey>`) are gone from `YAFNET.Types`, and Types has no ServiceStack reference any more.
+  - OrmLite's `[Required]` derives from the .NET `RequiredAttribute`, so EF and ASP.NET read it too. EF needs
+    `IsRequired()` on `Message.IsModeratorChanged` (a `bool?`) so that the model matches the migrations. ASP.NET's
+    automatic validation on `[ApiController]` read it on `DeviceSubscription`, the body of `SubscribeDevice`; see
+    "Open decisions".
+  - `CriteriaRewriter` (formerly `EntityExpressions`) no longer rewrites `Sql.In`; use `list.Contains(x)`.
+- **Step 5 (projects):** `YAFNET.Data.SqlServer/MySql/PostgreSQL/Sqlite/Sqlite.Data` are gone. Their SQL backup
+  providers moved to the EF provider projects. `yafsrc/ServiceStack/*` stays in the `.slnx` files, but only for
+  `YAFNET.Data.Legacy`. The Dockerfiles, the nuspecs (no `ServiceStack.OrmLite.dll` in Types/Core) and
+  `BUILDING.md` are updated. `Tools/EfModelGenerator` (it generated the EF configurations from the OrmLite
+  attributes) is removed.
+- **Step 6 (Legacy):** `YAFNET.Data.Legacy` is kept with its own OrmLite reference. It holds the upgrade path from
+  versions before the EF baseline: `DbAccessBase`/`DbAccessProvider`, the dialect `IDbAccess` per database, the OrmLite
+  stores that the legacy migrations need (keyed `DataEngines.OrmLite`), `Migration01..1012`, `MembershipMigration`,
+  `LegacyUpgrade` and `LegacyModule`.
+  - The OrmLite mapping now lives in `LegacyModelAttributes`, registered as runtime attributes (`Type.AddAttributes`,
+    `PropertyInfo.AddAttributes`) when the first `DbAccessBase` is created.
+  - Pitfall: the static constructor of `JsConfig` calls `Reset()`, which clears every runtime attribute. `Register()`
+    therefore runs that constructor first.
+  - Pitfall: the runtime attribute filter of `PlatformExtensions` compared the types the wrong way round: asking for
+    `ForeignKeyAttribute` returned the base `ReferencesAttribute`. This is fixed in `yafsrc/ServiceStack`.
+- **SQLite:** the WAL journal mode is set by `SqliteYafDbProvider.Initialize` (once per start). `YAF-Sqlite` and
+  `YAF-SqliteData` both stay; they differ only in the provider name.
+- **EfParity → store tests:** OrmLite no longer runs in the tests.
+  - Each store test compares EF with the OrmLite results recorded per provider in `Snapshots/<Provider>/*.json`
+    (`YAF_TEST_RECORD=1` recorded them before the removal; they cannot be recorded again).
+  - Each entry holds the seed time of its run (`reference`). A date in a result or a row matches when it is the same,
+    or when it lies within 400 days of the recorded run and is shifted by the same amount as the seed time.
+  - GUIDs and the random identity columns (`PasswordHash`, `SecurityStamp`, `ConcurrencyStamp`) are masked.
+  - The PostgreSQL `SearchVector` column is left out of the row comparison.
+  - `SchemaTests` compares a new install with an upgraded database (EF only); `MaintenanceStoreTests` checks EF alone.
+- **Step 7:** the grep shows only `YAFNET.Data.Legacy`, the tests of the legacy path (`YAFNET.Tests/Data`,
+  `LegacyTestDatabase`, `SqlExpressionExtensionsTests`, `UpgradeServiceTests`, `ActivityStorageTests`, the
+  UpgradeTests host), and `YAFNET.UI.Chat`.
+
+### Open decisions / follow-ups
+
+- **NuGet:** the packages `YAFNET.Data.SqlServer/MySql/PostgreSQL/Sqlite(.Data)` have no project any more, and the EF
+  provider projects have no nuspec. `NuGet/README.md` and `YAFNET.UI/YAFNET.RazorPages/README.md` still name the old
+  packages.
+- **Public API:** `AspNetUsers`, `AspNetUsers<TKey>`, `AspNetRoles` and `AspNetRoles<TKey>` no longer implement
+  `ServiceStack.Model.IHasId<>`. `docs/api/public-api.txt` is not re-recorded yet (`YAF_RECORD_SNAPSHOTS=1`).
+- **`SubscribeDevice`:** with OrmLite's `[Required]` on `DeviceSubscription`, `[ApiController]` probably answered real
+  requests with 400 (the client sends `device: ''` and no `userAgent`). Without it, the controller's own checks decide.
+- **`YAFNET.UI.Chat`**, the extension sample, builds against the YAFNET 4.1.1 NuGet packages. Its own table
+  (`ChatMessage`) uses the OrmLite attributes, and its page queries through OrmLite. Against packages built from
+  this branch it needs a port, because extensions can no longer bring their own tables through OrmLite. Until 50-15
+  (one DbContext per extension) lands, extensions have no way to bring their own tables. It is not part of this step.
