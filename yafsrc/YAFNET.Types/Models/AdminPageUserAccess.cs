@@ -22,34 +22,26 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 ///     A class which represents the AdminPageUserAccess table.
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(UserID), nameof(PageName))]
 public class AdminPageUserAccess : IEntity
 {
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [Required]
-    [References(typeof(User))]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the page name.
     /// </summary>
-    [Required]
-    [StringLength(128)]
     public string PageName { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether read access.
     /// </summary>
-    [Ignore]
     public bool ReadAccess { get; set; }
 }

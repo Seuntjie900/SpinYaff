@@ -22,7 +22,7 @@
  * under the License.
  */
 
-// the usings of YAFNET.Core that the stores use, without ServiceStack.OrmLite: an OrmLite call does not compile here
+// the usings of YAFNET.Core that the stores use
 global using System;
 global using System.Globalization;
 global using System.Linq;

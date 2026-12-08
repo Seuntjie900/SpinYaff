@@ -370,7 +370,7 @@ public static class PlatformExtensions
         {
             return !propertyAttributesMap.TryGetValue(propertyInfo.UniqueKey(), out var propertyAttrs)
                 ? []
-                : [.. propertyAttrs.Where(x => attrType.IsInstanceOf(x.GetType()))];
+                : [.. propertyAttrs.Where(x => x.GetType().IsInstanceOf(attrType))];
         }
 
         /// <summary>
@@ -625,7 +625,7 @@ public static class PlatformExtensions
         private IEnumerable<Attribute> GetRuntimeAttributes(Type attrType = null)
         {
             return typeAttributesMap.TryGetValue(type, out var attrs)
-                ? attrs.Where(x => attrType == null || attrType.IsInstanceOf(x.GetType()))
+                ? attrs.Where(x => attrType == null || x.GetType().IsInstanceOf(attrType))
                 : [];
         }
 

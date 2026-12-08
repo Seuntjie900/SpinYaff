@@ -22,54 +22,42 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the WatchTopic table.
 /// </summary>
 [Serializable]
-[UniqueConstraint(nameof(TopicID), nameof(UserID))]
 public class WatchTopic : IEntity, IHaveID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("WatchTopicID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the topic id.
     /// </summary>
-    [References(typeof(Topic))]
-    [Required]
     public int TopicID { get; set; }
 
     /// <summary>
     /// The Referenced Topic
     /// </summary>
-    [Reference]
     public Topic Topic { get; set; }
 
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the created.
     /// </summary>
-    [Required]
     public DateTime Created { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether
     /// selected for editing.
     /// </summary>
-    [Ignore]
     public bool Selected { get; set; }
 }

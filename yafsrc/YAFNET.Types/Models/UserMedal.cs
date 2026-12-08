@@ -22,54 +22,41 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the UserMedal table.
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(MedalID), nameof(UserID))]
 public class UserMedal : IEntity
 {
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the medal id.
     /// </summary>
-    [References(typeof(Medal))]
-    [Required]
     public int MedalID { get; set; }
 
     /// <summary>
     /// Gets or sets the message.
     /// </summary>
-    [StringLength(100)]
     public string Message { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether hide.
     /// </summary>
-    [Required]
-    [Default(typeof(bool), "0")]
     public bool Hide { get; set; }
 
     /// <summary>
     /// Gets or sets the sort order.
     /// </summary>
-    [Required]
-    [Default(255)]
     public byte SortOrder { get; set; }
 
     /// <summary>
     /// Gets or sets the date awarded.
     /// </summary>
-    [Required]
     public DateTime DateAwarded { get; set; }
 }

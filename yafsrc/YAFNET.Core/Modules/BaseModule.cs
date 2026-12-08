@@ -63,8 +63,7 @@ internal abstract class BaseModule : Autofac.Module, IHaveSortOrder
             .. ModuleScanner.GetModules("YAF*.dll")
                         .Concat(
                             AppDomain.CurrentDomain.GetAssemblies().Where(
-                                a => a.FullName.StartsWith("Autofac") || a.FullName.StartsWith("FarsiLibrary")
-                                                                      || a.FullName.StartsWith("ServiceStack.")))
+                                a => a.FullName.StartsWith("Autofac") || a.FullName.StartsWith("FarsiLibrary")))
                         .Except([Assembly.GetExecutingAssembly()]).Where(a => !a.IsDynamic).Distinct()
                         .OrderByDescending(x => x.GetAssemblySortOrder())
         ];

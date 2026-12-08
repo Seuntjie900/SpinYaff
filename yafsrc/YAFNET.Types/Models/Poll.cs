@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,15 +33,11 @@ public class Poll : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the Poll id.
     /// </summary>
-    [Alias("PollID")]
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the question.
     /// </summary>
-    [Required]
-    [StringLength(256)]
     public string Question { get; set; }
 
     /// <summary>
@@ -54,26 +48,21 @@ public class Poll : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [Required]
-    [Default(1)]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the object path.
     /// </summary>
-    [StringLength(255)]
     public string ObjectPath { get; set; }
 
     /// <summary>
     /// Gets or sets the flags.
     /// </summary>
-    [Default(0)]
     public int Flags { get; set; }
 
     /// <summary>
     /// Gets or sets the Poll flags.
     /// </summary>
-    [Ignore]
     public PollFlags PollFlags
     {
         get => new(this.Flags);

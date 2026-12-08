@@ -54,7 +54,7 @@ internal sealed class MessageConfiguration(YafDbNames names) : IEntityTypeConfig
         builder.Property(x => x.Edited);
         builder.Property(x => x.Flags).HasDefaultValue(23);
         builder.Property(x => x.EditReason).HasMaxLength(100);
-        builder.Property(x => x.IsModeratorChanged).HasDefaultValue(false);
+        builder.Property(x => x.IsModeratorChanged).IsRequired().HasDefaultValue(false);
         builder.Property(x => x.DeleteReason).HasMaxLength(100);
         builder.Property(x => x.EditedBy);
         builder.Property(x => x.ExternalMessageId).HasMaxLength(255);

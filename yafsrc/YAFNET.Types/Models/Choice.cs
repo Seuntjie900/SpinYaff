@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,34 +33,25 @@ public class Choice : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("ChoiceID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the poll id.
     /// </summary>
-    [References(typeof(Poll))]
-    [Required]
     public int PollID { get; set; }
 
     /// <summary>
     /// Gets or sets the choice name.
     /// </summary>
-    [Alias("Choice")]
-    [Required]
-    [StringLength(50)]
     public string ChoiceName { get; set; }
 
     /// <summary>
     /// Gets or sets the votes.
     /// </summary>
-    [Required]
     public int Votes { get; set; }
 
     /// <summary>
     /// Gets or sets the object path.
     /// </summary>
-    [StringLength(255)]
     public string ObjectPath { get; set; }
 }

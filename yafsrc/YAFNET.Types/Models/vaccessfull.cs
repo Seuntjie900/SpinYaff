@@ -24,15 +24,12 @@
 
 using System.ComponentModel;
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 ///     A class which represents the yaf_vaccessfull views.
 /// </summary>
 [Serializable]
-[Alias("vaccessfull")]
 [EditorBrowsable(EditorBrowsableState.Never)]
 public class VAccessFull : IEntity
 {
@@ -40,7 +37,6 @@ public class VAccessFull : IEntity
     /// Gets or sets the user identifier.
     /// </summary>
     /// <value>The user identifier.</value>
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>

@@ -22,34 +22,26 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// The channels a user chose for a notification type (a row only exists when the user changed the default).
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(UserID), nameof(TypeKey))]
 public class UserNotificationPreference : IEntity
 {
     /// <summary>
     /// Gets or sets the user.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the key of the notification type.
     /// </summary>
-    [Required]
-    [StringLength(128)]
     public string TypeKey { get; set; }
 
     /// <summary>
     /// Gets or sets the channels (<c>NotificationChannels</c> bits).
     /// </summary>
-    [Required]
     public int Channels { get; set; }
 }

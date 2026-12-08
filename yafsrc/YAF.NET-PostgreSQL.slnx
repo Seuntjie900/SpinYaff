@@ -23,9 +23,6 @@
     <Project Path="YAFNET.Data/YAFNET.Data.EF/YAFNET.Data.EF.csproj" />
     <Project Path="YAFNET.Data/YAFNET.Data.Legacy/YAFNET.Data.Legacy.csproj" />
   </Folder>
-  <Folder Name="/Tools/">
-    <Project Path="Tools/EfModelGenerator/EfModelGenerator.csproj" />
-  </Folder>
   <Project Path="YAFNET.Configuration/YAFNET.Configuration.csproj" />
   <Project Path="YAFNET.Core/YAFNET.Core.csproj" />
   <Project Path="YAFNET.Types/YAFNET.Types.csproj" />

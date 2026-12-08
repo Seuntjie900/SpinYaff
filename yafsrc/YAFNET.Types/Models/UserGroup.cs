@@ -22,29 +22,21 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the UserGroup table.
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(UserID), nameof(GroupID))]
 public class UserGroup : IEntity
 {
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
-    [Index]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the group id.
     /// </summary>
-    [References(typeof(Group))]
-    [Required]
     public int GroupID { get; set; }
 }

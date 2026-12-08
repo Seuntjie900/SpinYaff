@@ -35,12 +35,10 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Query;
 
-using ServiceStack.OrmLite;
-
 /// <summary>
 /// The translation of the OrmLite expressions the callers pass to the stores (50-06):
 /// the member initializations of <c>UpdateOnly</c>/<c>UpdateAdd</c> (<c>() =&gt; new T { A = a }</c>) to the setters of
-/// <c>ExecuteUpdate</c>, and the OrmLite helpers in criteria (<c>Sql.In</c>) to LINQ.
+/// <c>ExecuteUpdate</c>, and the criteria to what the EF providers translate.
 /// </summary>
 internal static class EntityExpressions
 {
@@ -178,14 +176,15 @@ internal static class EntityExpressions
     }
 
     /// <summary>
-    /// The criteria with the OrmLite helpers translated: <c>Sql.In(x.A, list)</c> becomes <c>list.Contains(x.A)</c>.
+    /// The criteria as the EF providers translate them: <c>s.Contains(char)</c> becomes <c>s.Contains(string)</c>
+    /// (<c>Sql.In</c> of OrmLite is gone with it, 50-14: a criteria uses <c>list.Contains(x.A)</c>).
     /// </summary>
     /// <typeparam name="TDelegate">The expression type.</typeparam>
     /// <param name="criteria">The criteria.</param>
     /// <returns>The criteria EF translates.</returns>
     public static Expression<TDelegate> ForEf<TDelegate>(Expression<TDelegate> criteria)
     {
-        return criteria == null ? null : (Expression<TDelegate>)new OrmLiteHelperRewriter().Visit(criteria);
+        return criteria == null ? null : (Expression<TDelegate>)new CriteriaRewriter().Visit(criteria);
     }
 
     /// <summary>
@@ -398,9 +397,9 @@ internal static class EntityExpressions
     }
 
     /// <summary>
-    /// Rewrites <c>Sql.In(value, list)</c> to <c>list.Contains(value)</c>.
+    /// Rewrites the string methods with a char to their string overload.
     /// </summary>
-    private sealed class OrmLiteHelperRewriter : ExpressionVisitor
+    private sealed class CriteriaRewriter : ExpressionVisitor
     {
         protected override Expression VisitMethodCall(MethodCallExpression node)
         {
@@ -415,44 +414,7 @@ internal static class EntityExpressions
                     Expression.Call(this.Visit(argument), typeof(char).GetMethod(nameof(char.ToString), Type.EmptyTypes)!));
             }
 
-            if (node.Method.DeclaringType != typeof(Sql))
-            {
-                return base.VisitMethodCall(node);
-            }
-
-            if (node.Method.Name != nameof(Sql.In) || node.Arguments.Count != 2)
-            {
-                throw new NotSupportedException($"The OrmLite helper {node.Method.Name} is not translated for EF: {node}");
-            }
-
-            var value = this.Visit(node.Arguments[0]);
-            var list = Evaluate(node.Arguments[1]);
-
-            if (list is not IEnumerable items || list is string)
-            {
-                throw new NotSupportedException($"Sql.In with a sub query is not translated for EF: {node}");
-            }
-
-            var itemType = value.Type;
-            var typed = (IList)Activator.CreateInstance(typeof(List<>).MakeGenericType(itemType))!;
-
-            // Sql.In(x, list) with a list binds to the params overload: the list is the only item (OrmLite flattens it)
-            foreach (var item in items)
-            {
-                if (item is IEnumerable nested and not string)
-                {
-                    foreach (var value2 in nested)
-                    {
-                        typed.Add(value2);
-                    }
-                }
-                else
-                {
-                    typed.Add(item);
-                }
-            }
-
-            return Expression.Call(EnumerableContains.MakeGenericMethod(itemType), Parameter(typed), value);
+            return base.VisitMethodCall(node);
         }
     }
 }

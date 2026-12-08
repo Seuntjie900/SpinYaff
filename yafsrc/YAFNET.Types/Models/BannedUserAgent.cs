@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,21 +33,15 @@ public class BannedUserAgent : IEntity, IHaveID, IHaveBoardID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("ID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [References(typeof(Board))]
-    [Required]
     public int BoardID { get; set; }
 
     /// <summary>
     /// Gets or sets the user agent.
     /// </summary>
-    [Required]
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string UserAgent { get; set; }
 }

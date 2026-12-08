@@ -22,29 +22,21 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the TopicTag table.
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(TagID), nameof(TopicID))]
 public class TopicTag : IEntity
 {
     /// <summary>
     /// Gets or sets the tag id.
     /// </summary>
-    [References(typeof(Tag))]
-    [Required]
     public int TagID { get; set; }
 
     /// <summary>
     /// Gets or sets the topic id.
     /// </summary>
-    [References(typeof(Topic))]
-    [Index]
-    [Required]
     public int TopicID { get; set; }
 }

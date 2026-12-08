@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models.Identity;
 
 /// <summary>
@@ -38,23 +36,15 @@ public class AspNetUserRoles : AspNetUserRoles<string, string>;
 /// </typeparam>
 /// <typeparam name="TRoleKey">
 /// </typeparam>
-[CompositePrimaryKey(nameof(UserId), nameof(RoleId))]
 public class AspNetUserRoles<TKey, TRoleKey> : IEntity
 {
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [StringLength(56)]
-    [ForeignKey(typeof(AspNetUsers), OnDelete = "CASCADE")]
-    [Required]
     public TKey UserId { get; set; }
 
     /// <summary>
     /// Gets or sets the role id.
     /// </summary>
-    [StringLength(56)]
-    [PrimaryKey]
-    [ForeignKey(typeof(AspNetRoles), OnDelete = "CASCADE")]
-    [Required]
     public TRoleKey RoleId { get; set; }
 }

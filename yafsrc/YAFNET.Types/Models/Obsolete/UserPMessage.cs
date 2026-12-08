@@ -24,8 +24,6 @@
 
 using System.ComponentModel;
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -38,36 +36,25 @@ public class UserPMessage : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("UserPMessageID")]
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
-    [Index]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the p message id.
     /// </summary>
-    [References(typeof(PMessage))]
-    [Required]
     public int PMessageID { get; set; }
 
     /// <summary>
     /// Gets or sets the flags.
     /// </summary>
-    [Required]
-    [Default(0)]
     public int Flags { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether is reply.
     /// </summary>
-    [Required]
-    [Default(0)]
     public bool IsReply { get; set; }
 }

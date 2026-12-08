@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,53 +33,41 @@ public class PrivateMessage : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("PMessageID")]
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the from user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
     public int FromUserId { get; set; }
 
     /// <summary>
     /// Gets or sets the to user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
     public int ToUserId { get; set; }
 
     /// <summary>
     /// Gets or sets the created.
     /// </summary>
-    [Required]
     public DateTime Created { get; set; }
 
     /// <summary>
     /// Gets or sets the message body.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Body { get; set; }
 
     /// <summary>
     /// Gets or sets the flags.
     /// </summary>
-    [Required]
-    [Default(23)]
     public int Flags { get; set; }
 
     /// <summary>
     /// Gets or sets the Private Message flags.
     /// </summary>
-    [Ignore]
     public PrivateMessageFlags PrivateMessageFlags => new(this.Flags);
 
     /// <summary>
     /// Gets or sets the date time.
     /// </summary>
     /// <value>The date time.</value>
-    [Ignore]
     public string DateTime { get; set; }
 }

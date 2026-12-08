@@ -22,11 +22,7 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models.Identity;
-
-using ServiceStack.Model;
 
 /// <summary>
 /// The asp net users.
@@ -93,7 +89,7 @@ public class AspNetUsers : AspNetUsers<string>
 /// <typeparam name="TKey">
 /// </typeparam>
 [Serializable]
-public class AspNetUsers<TKey> : IEntity, IHasId<TKey>
+public class AspNetUsers<TKey> : IEntity
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AspNetUsers{TKey}"/> class.
@@ -133,23 +129,16 @@ public class AspNetUsers<TKey> : IEntity, IHasId<TKey>
     /// <summary>
     /// Gets or sets the User ID
     /// </summary>
-    [StringLength(56)]
-    [Required]
     public TKey Id { get; set; }
 
     /// <summary>
     /// Gets or sets the User's name
     /// </summary>
-    [StringLength(50)]
-    [Index(Unique = true)]
-    [Required]
     public string UserName { get; set; }
 
     /// <summary>
     /// Gets or sets the Email
     /// </summary>
-    [StringLength(100)]
-    [Required]
     public virtual string Email { get; set; }
 
     /// <summary>
@@ -160,19 +149,16 @@ public class AspNetUsers<TKey> : IEntity, IHasId<TKey>
     /// <summary>
     ///    Gets or sets a value indicating whether The salted/hashed form of the user password
     /// </summary>
-    [StringLength(100)]
     public virtual string PasswordHash { get; set; }
 
     /// <summary>
     ///   Gets or sets a value indicating whether a random value that should change whenever a users credentials have changed (password changed, login removed)
     /// </summary>
-    [StringLength(100)]
     public virtual string SecurityStamp { get; set; }
 
     /// <summary>
     ///   Gets or sets the PhoneNumber for the user
     /// </summary>
-    [StringLength(40)]
     public virtual string PhoneNumber { get; set; }
 
     /// <summary>
@@ -242,10 +228,8 @@ public class AspNetUsers<TKey> : IEntity, IHasId<TKey>
     /// <value>The name of the lowered user.</value>
     public string LoweredUserName { get; set; }
 
-    [Ignore]
     public string NormalizedUserName { get; set; }
 
-    [Ignore]
     public string NormalizedEmail { get; set; }
 
     /// <summary>
@@ -322,7 +306,6 @@ public class AspNetUsers<TKey> : IEntity, IHasId<TKey>
     /// <summary>
     /// Gets or sets Blog.
     /// </summary>
-    [StringLength(255)]
     public string Profile_Blog { get; set; }
 
     /// <summary>
@@ -333,48 +316,40 @@ public class AspNetUsers<TKey> : IEntity, IHasId<TKey>
     /// <summary>
     /// Gets or sets Homepage.
     /// </summary>
-    [StringLength(255)]
     public string Profile_Homepage { get; set; }
 
     /// <summary>
     /// Gets or sets Interests.
     /// </summary>
-    [StringLength(4000)]
     public string Profile_Interests { get; set; }
 
     /// <summary>
     /// Gets or sets Location.
     /// </summary>
-    [StringLength(255)]
     public string Profile_Location { get; set; }
 
     /// <summary>
     /// Gets or sets Country.
     /// </summary>
-    [StringLength(2)]
     public string Profile_Country { get; set; }
 
     /// <summary>
     /// Gets or sets Region or State(US).
     /// </summary>
-    [StringLength(255)]
     public string Profile_Region { get; set; }
 
     /// <summary>
     /// Gets or sets a City.
     /// </summary>
-    [StringLength(255)]
     public string Profile_City { get; set; }
 
     /// <summary>
     /// Gets or sets Occupation.
     /// </summary>
-    [StringLength(400)]
     public string Profile_Occupation { get; set; }
 
     /// <summary>
     /// Gets or sets RealName.
     /// </summary>
-    [StringLength(255)]
     public string Profile_RealName { get; set; }
 }

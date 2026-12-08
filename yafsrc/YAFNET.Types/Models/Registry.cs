@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,28 +33,20 @@ public class Registry : IEntity, IHaveID
     /// <summary>
     ///     Gets or sets the Registry ID.
     /// </summary>
-    [AutoIncrement]
-    [Alias("RegistryID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the name.
     /// </summary>
-    [Required]
-    [Index]
-    [StringLength(100)]
     public string Name { get; set; }
 
     /// <summary>
     /// Gets or sets the value.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Value { get; set; }
 
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [References(typeof(Board))]
-    [Index]
     public int? BoardID { get; set; }
 }

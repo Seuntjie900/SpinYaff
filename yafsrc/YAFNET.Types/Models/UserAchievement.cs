@@ -22,49 +22,36 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the UserAchievement table: an achievement a user has unlocked.
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(AchievementID), nameof(UserID))]
 public class UserAchievement : IEntity
 {
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
-    [Index]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the achievement id.
     /// </summary>
-    [References(typeof(Achievement))]
-    [Required]
     public int AchievementID { get; set; }
 
     /// <summary>
     /// Gets or sets the date the achievement was unlocked.
     /// </summary>
-    [Required]
     public DateTime DateAwarded { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether the user has seen the "achievement unlocked" dialog.
     /// </summary>
-    [Required]
-    [Default(typeof(bool), "0")]
     public bool Seen { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether the user shows the achievement in the profile and with the posts.
     /// </summary>
-    [Required]
-    [Default(typeof(bool), "0")]
     public bool Featured { get; set; }
 }

@@ -22,35 +22,26 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the Tag table.
 /// </summary>
 [Serializable]
-[Alias("Tag")]
 public class Tag : IEntity, IHaveBoardID, IHaveID
 {
     /// <summary>
     /// Gets or sets the Tag id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("TagID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the topic id.
     /// </summary>
-    [References(typeof(Board))]
-    [Required]
     public int BoardID { get; set; }
 
     /// <summary>
     /// Gets or sets the tag name.
     /// </summary>
-    [Required]
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string TagName { get; set; }
 }

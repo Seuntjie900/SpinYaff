@@ -48,6 +48,9 @@ public abstract class DbAccessBase : IDbAccess
     protected DbAccessBase(
         Func<string, DbProviderFactory> dbProviderFactory, IDbInformation information)
     {
+        // the OrmLite attributes of the models, before OrmLite reads a model (50-14)
+        LegacyModelAttributes.Register();
+
         this.Information = information;
         this.DbProviderFactory = dbProviderFactory(information.ProviderName);
     }

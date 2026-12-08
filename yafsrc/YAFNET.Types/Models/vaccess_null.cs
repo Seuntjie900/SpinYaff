@@ -24,15 +24,12 @@
 
 using System.ComponentModel;
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 ///     A class which represents the yaf_vaccess_null views.
 /// </summary>
 [Serializable]
-[Alias("vaccess_null")]
 [EditorBrowsable(EditorBrowsableState.Never)]
 public class VaccessNull : IEntity
 {
@@ -40,21 +37,18 @@ public class VaccessNull : IEntity
     /// Gets or sets the user identifier.
     /// </summary>
     /// <value>The user identifier.</value>
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the forum identifier.
     /// </summary>
     /// <value>The forum identifier.</value>
-    [Required]
     public int ForumID { get; set; }
 
     /// <summary>
     /// Gets or sets the access mask identifier.
     /// </summary>
     /// <value>The access mask identifier.</value>
-    [Required]
     public int AccessMaskID { get; set; }
 
     /// <summary>

@@ -24,8 +24,6 @@
 
 using System.ComponentModel;
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -34,7 +32,6 @@ namespace YAF.Types.Models;
 /// </summary>
 /// <seealso cref="YAF.Types.Interfaces.Data.IEntity" />
 [Serializable]
-[Alias("vaccess_user")]
 [EditorBrowsable(EditorBrowsableState.Never)]
 public class VaccessUser : IEntity
 {
@@ -42,7 +39,6 @@ public class VaccessUser : IEntity
     /// Gets or sets the user identifier.
     /// </summary>
     /// <value>The user identifier.</value>
-    [AutoIncrement]
     public int UserID { get; set; }
 
     /// <summary>

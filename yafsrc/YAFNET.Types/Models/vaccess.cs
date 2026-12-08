@@ -22,21 +22,17 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 ///     A class which represents the yaf_vaccess views.
 /// </summary>
 [Serializable]
-[Alias("vaccess")]
 public class VAccess : IEntity
 {
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>

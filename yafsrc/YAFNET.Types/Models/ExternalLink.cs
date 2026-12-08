@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 using YAF.Types.Objects;
 
 namespace YAF.Types.Models;
@@ -33,66 +31,50 @@ namespace YAF.Types.Models;
 /// forum. The forum's tables stay unchanged: an extension keeps its own tables and links them here.
 /// </summary>
 [Serializable]
-[UniqueConstraint(nameof(ExtensionName), nameof(EntityType), nameof(EntityKey), nameof(TopicID), nameof(AttachmentID), Name = "UC_ExternalLink_Entity")]
 public class ExternalLink : IEntity, IHaveID, IHaveBoardID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("ExternalLinkID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [References(typeof(Board))]
-    [Required]
     public int BoardID { get; set; }
 
     /// <summary>
     /// Gets or sets the name of the extension (<c>Content</c>).
     /// </summary>
-    [Required]
-    [StringLength(64)]
     public string ExtensionName { get; set; }
 
     /// <summary>
     /// Gets or sets the type of the entity (<c>Submission</c>).
     /// </summary>
-    [Required]
-    [StringLength(64)]
     public string EntityType { get; set; }
 
     /// <summary>
     /// Gets or sets the key of the entity (<c>42</c>, a string so that GUID keys work too).
     /// </summary>
-    [Required]
-    [StringLength(128)]
     public string EntityKey { get; set; }
 
     /// <summary>
     /// Gets or sets the linked topic.
     /// </summary>
-    [References(typeof(Topic))]
-    [Index]
     public int? TopicID { get; set; }
 
     /// <summary>
     /// Gets or sets the linked attachment.
     /// </summary>
-    [References(typeof(Attachment))]
     public int? AttachmentID { get; set; }
 
     /// <summary>
     /// Gets or sets the date of the link.
     /// </summary>
-    [Required]
     public DateTime Created { get; set; }
 
     /// <summary>
     /// Gets the entity of the link.
     /// </summary>
-    [Ignore]
     public ExternalLinkRef Entity => new(this.ExtensionName, this.EntityType, this.EntityKey);
 }

@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 using YAF.Types.Constants;
@@ -38,14 +36,11 @@ public class EventLog : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("EventLogID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the event time.
     /// </summary>
-    [Required]
     public DateTime EventTime { get; set; }
 
     /// <summary>
@@ -62,27 +57,21 @@ public class EventLog : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the source.
     /// </summary>
-    [Required]
-    [StringLength(50)]
     public string Source { get; set; }
 
     /// <summary>
     /// Gets or sets the description.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Description { get; set; }
 
     /// <summary>
     /// Gets or sets the type.
     /// </summary>
-    [Required]
-    [Default(0)]
     public int Type { get; set; }
 
     /// <summary>
     /// Gets or sets the event type.
     /// </summary>
-    [Ignore]
     public EventLogTypes EventType
     {
         get => this.Type.ToEnum<EventLogTypes>();
@@ -94,6 +83,5 @@ public class EventLog : IEntity, IHaveID
     /// Gets or sets the exception.
     /// </summary>
     /// <value>The exception.</value>
-    [Ignore]
     public Exception Exception { get; set; }
 }

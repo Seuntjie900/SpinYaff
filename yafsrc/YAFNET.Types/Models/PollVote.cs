@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,22 +33,16 @@ public class PollVote : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("PollVoteID")]
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the poll id.
     /// </summary>
-    [References(typeof(Poll))]
-    [Required]
-    [Index]
     public int PollID { get; set; }
 
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [Index]
     public int? UserID { get; set; }
 
     /// <summary>

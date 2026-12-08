@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 using YAF.Types.Constants;
 
 namespace YAF.Types.Models;
@@ -37,42 +35,30 @@ public class Thanks : IEntity, IHaveID
     /// <summary>
     ///     Gets or sets the Thanks id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("ThanksID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the thanks from user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
-    [Index]
     public int ThanksFromUserID { get; set; }
 
     /// <summary>
     /// Gets or sets the thanks to user id.
     /// </summary>
-    [Required]
-    [Index]
     public int ThanksToUserID { get; set; }
 
     /// <summary>
     /// Gets or sets the message id.
     /// </summary>
-    [Required]
-    [Index]
     public int MessageID { get; set; }
 
     /// <summary>
     /// Gets or sets the thanks date.
     /// </summary>
-    [Required]
     public DateTime ThanksDate { get; set; }
 
     /// <summary>
     /// Gets or sets the reaction (see <see cref="ReactionType"/>), the thanks given before the reactions are a love.
     /// </summary>
-    [Required]
-    [Default(2)]
     public int Reaction { get; set; } = (int)ReactionType.Love;
 }

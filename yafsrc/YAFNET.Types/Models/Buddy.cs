@@ -22,21 +22,17 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the Buddy table.
 /// </summary>
 [Serializable]
-[UniqueConstraint(nameof(FromUserID), nameof(ToUserID))]
 public class Buddy : IEntity, IHaveID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
@@ -45,9 +41,6 @@ public class Buddy : IEntity, IHaveID
     /// <value>
     /// From user identifier.
     /// </value>
-    [References(typeof(User))]
-    [Required]
-    [Index]
     public int FromUserID { get; set; }
 
     /// <summary>
@@ -56,8 +49,6 @@ public class Buddy : IEntity, IHaveID
     /// <value>
     /// To user identifier.
     /// </value>
-    [Required]
-    [Index]
     public int ToUserID { get; set; }
 
     /// <summary>
@@ -66,7 +57,6 @@ public class Buddy : IEntity, IHaveID
     /// <value>
     ///   <c>true</c> if approved; otherwise, <c>false</c>.
     /// </value>
-    [Required]
     public bool Approved { get; set; }
 
     /// <summary>
@@ -75,6 +65,5 @@ public class Buddy : IEntity, IHaveID
     /// <value>
     /// The requested.
     /// </value>
-    [Required]
     public DateTime Requested { get; set; }
 }

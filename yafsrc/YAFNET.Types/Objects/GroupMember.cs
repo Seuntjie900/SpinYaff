@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Objects;
 
 /// <summary>
@@ -53,13 +51,11 @@ public class GroupMember
     /// Gets a value indicating whether this instance is member.
     /// </summary>
     /// <value><c>true</c> if this instance is member; otherwise, <c>false</c>.</value>
-    [Ignore]
     public bool IsMember => this.UserID.HasValue;
 
     /// <summary>
     /// Gets or sets a value indicating whether this <see cref="GroupMember"/> is selected.
     /// </summary>
     /// <value><c>true</c> if selected; otherwise, <c>false</c>.</value>
-    [Ignore]
     public bool Selected { get; set; }
 }

@@ -22,34 +22,26 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the ForumReadTracking table.
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(UserID), nameof(ForumID))]
 public class ForumReadTracking : IEntity
 {
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the forum id.
     /// </summary>
-    [References(typeof(Forum))]
-    [Required]
     public int ForumID { get; set; }
 
     /// <summary>
     /// Gets or sets the last access date.
     /// </summary>
-    [Required]
     public DateTime LastAccessDate { get; set; }
 }

@@ -22,21 +22,17 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the Spam_Words table.
 /// </summary>
 [Serializable]
-[Alias("Spam_Words")]
 public class SpamWords : IEntity, IHaveBoardID, IHaveID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
@@ -45,7 +41,6 @@ public class SpamWords : IEntity, IHaveBoardID, IHaveID
     /// <value>
     /// The board identifier.
     /// </value>
-    [Required]
     public int BoardID { get; set; }
 
     /// <summary>
@@ -54,6 +49,5 @@ public class SpamWords : IEntity, IHaveBoardID, IHaveID
     /// <value>
     /// The spam word.
     /// </value>
-    [StringLength(255)]
     public string SpamWord { get; set; }
 }

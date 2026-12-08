@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 using YAF.Types.Constants;
 
 namespace YAF.Types.Models;
@@ -38,29 +36,22 @@ public class Achievement : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [Required]
-    [Index]
     public int BoardID { get; set; }
 
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("AchievementID")]
-    [AutoIncrement]
-    [PrimaryKey]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the name, without a name the achievement has the localized name of its <see cref="TextKey"/>.
     /// </summary>
-    [StringLength(100)]
     public string Name { get; set; }
 
     /// <summary>
     /// Gets or sets the description, without a description the achievement has the localized description of
     /// its <see cref="TextKey"/>.
     /// </summary>
-    [StringLength(255)]
     public string Description { get; set; }
 
     /// <summary>
@@ -68,26 +59,21 @@ public class Achievement : IEntity, IHaveBoardID, IHaveID
     /// tags {key}_NAME and {key}_DESC), so it is shown in the language of the user until the administrator
     /// changes the text.
     /// </summary>
-    [StringLength(50)]
     public string TextKey { get; set; }
 
     /// <summary>
     /// Gets or sets the Font Awesome icon (one of <see cref="AchievementIcons.All"/>).
     /// </summary>
-    [Required]
-    [StringLength(50)]
     public string Icon { get; set; }
 
     /// <summary>
     /// Gets or sets what the achievement counts (see <see cref="AchievementType"/>).
     /// </summary>
-    [Required]
     public int Type { get; set; }
 
     /// <summary>
     /// Gets or sets the goal (e.g. 100 posts).
     /// </summary>
-    [Required]
     public int Threshold { get; set; }
 
     /// <summary>
@@ -103,46 +89,36 @@ public class Achievement : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the achievement points the user gets.
     /// </summary>
-    [Required]
-    [Default(0)]
     public int Points { get; set; }
 
     /// <summary>
     /// Gets or sets the rarity (see <see cref="AchievementRarity"/>).
     /// </summary>
-    [Required]
-    [Default(0)]
     public int Rarity { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether the achievement can be unlocked (an inactive achievement is not
     /// listed and not awarded, the users keep it).
     /// </summary>
-    [Required]
-    [Default(typeof(bool), "1")]
     public bool IsActive { get; set; } = true;
 
     /// <summary>
     /// Gets the type.
     /// </summary>
-    [Ignore]
     public AchievementType AchievementType => (AchievementType)this.Type;
 
     /// <summary>
     /// Gets the rarity.
     /// </summary>
-    [Ignore]
     public AchievementRarity AchievementRarity => (AchievementRarity)this.Rarity;
 
     /// <summary>
     /// Gets the type of the second goal.
     /// </summary>
-    [Ignore]
     public AchievementType? AchievementExtraType => this.HasExtraGoal ? (AchievementType)this.ExtraType!.Value : null;
 
     /// <summary>
     /// Gets a value indicating whether the achievement has a second goal.
     /// </summary>
-    [Ignore]
     public bool HasExtraGoal => this.ExtraType is > 0 && this.ExtraThreshold is > 0;
 }

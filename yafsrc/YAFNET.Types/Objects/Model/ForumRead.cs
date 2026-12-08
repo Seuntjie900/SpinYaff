@@ -24,8 +24,6 @@
 
 using System.ComponentModel;
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
@@ -158,7 +156,6 @@ public class ForumRead
     /// <summary>
     /// Gets or sets the forum flags.
     /// </summary>
-    [Ignore]
     public ForumFlags ForumFlags
     {
         get => new(this.Flags);

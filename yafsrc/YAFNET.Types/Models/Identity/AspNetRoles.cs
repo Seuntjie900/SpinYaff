@@ -22,11 +22,7 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models.Identity;
-
-using ServiceStack.Model;
 
 /// <summary>
 /// The asp net roles.
@@ -72,7 +68,7 @@ public class AspNetRoles : AspNetRoles<string>
 /// </summary>
 /// <typeparam name="TKey">
 /// </typeparam>
-public class AspNetRoles<TKey> : IEntity, IHasId<TKey>
+public class AspNetRoles<TKey> : IEntity
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AspNetRoles{TKey}"/> class.
@@ -112,18 +108,12 @@ public class AspNetRoles<TKey> : IEntity, IHasId<TKey>
     /// <summary>
     /// Gets or sets the Role ID
     /// </summary>
-    [StringLength(56)]
     public TKey Id { get; set; }
 
     /// <summary>
     /// Gets or sets the Role name
     /// </summary>
-    [StringLength(50)]
-    [Index(Unique = true)]
-    [Required]
     public string Name { get; set; }
 
-    [Ignore]
-    [StringLength(50)]
     public string NormalizedName { get; set; }
 }

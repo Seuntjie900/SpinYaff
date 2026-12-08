@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models.Identity;
 
 /// <summary>
@@ -36,29 +34,20 @@ public class AspNetUserLogins : AspNetUserLogins<string>;
 /// </summary>
 /// <typeparam name="TKey">
 /// </typeparam>
-[CompositePrimaryKey(nameof(UserId), nameof(LoginProvider), nameof(ProviderKey))]
 public class AspNetUserLogins<TKey> : IEntity
 {
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [StringLength(56)]
-    [Index(NonClustered = true)]
-    [ForeignKey(typeof(AspNetUsers), OnDelete = "CASCADE")]
-    [Required]
     public TKey UserId { get; set; }
 
     /// <summary>
     /// Gets or sets the login provider.
     /// </summary>
-    [StringLength(128)]
-    [Required]
     public string LoginProvider { get; set; }
 
     /// <summary>
     /// Gets or sets the provider key.
     /// </summary>
-    [StringLength(128)]
-    [Required]
     public string ProviderKey { get; set; }
 }

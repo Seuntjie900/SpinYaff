@@ -22,48 +22,36 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the GroupMedal table.
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(MedalID), nameof(GroupID))]
 public class GroupMedal : IEntity
 {
     /// <summary>
     /// Gets or sets the group id.
     /// </summary>
-    [References(typeof(Group))]
-    [Required]
     public int GroupID { get; set; }
 
     /// <summary>
     /// Gets or sets the medal id.
     /// </summary>
-    [References(typeof(Medal))]
-    [Required]
     public int MedalID { get; set; }
 
     /// <summary>
     /// Gets or sets the message.
     /// </summary>
-    [StringLength(100)]
     public string Message { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether hide.
     /// </summary>
-    [Required]
-    [Default(typeof(bool), "0")]
     public bool Hide { get; set; }
 
     /// <summary>
     /// Gets or sets the sort order.
     /// </summary>
-    [Required]
-    [Default(255)]
     public byte SortOrder { get; set; }
 }

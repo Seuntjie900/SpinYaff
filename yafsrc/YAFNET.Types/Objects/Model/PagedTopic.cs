@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
@@ -221,6 +219,5 @@ public class PagedTopic
     /// Gets or sets a value indicating whether this <see cref="PagedTopic"/> is selected.
     /// </summary>
     /// <value><c>true</c> if selected; otherwise, <c>false</c>.</value>
-    [Ignore]
     public bool Selected { get; set; }
 }

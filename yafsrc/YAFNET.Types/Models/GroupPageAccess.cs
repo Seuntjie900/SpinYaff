@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -31,21 +29,16 @@ namespace YAF.Types.Models;
 /// of the group may use the page as if it was granted to each of them (<see cref="AdminPageUserAccess"/>).
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(GroupID), nameof(PageName))]
 public class GroupPageAccess : IEntity
 {
     /// <summary>
     /// Gets or sets the group id.
     /// </summary>
-    [Required]
-    [References(typeof(Group))]
     public int GroupID { get; set; }
 
     /// <summary>
     /// Gets or sets the page name: the enum value of a page of the forum (<c>Admin_Users</c>), the key of a custom page
     /// (<c>Content/Review</c>).
     /// </summary>
-    [Required]
-    [StringLength(128)]
     public string PageName { get; set; }
 }
