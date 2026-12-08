@@ -35,6 +35,9 @@ internal class PostgreSqlEfModule : Module
     /// <inheritdoc />
     protected override void Load(ContainerBuilder builder)
     {
+        // at the start, before Npgsql is used: Npgsql reads its switches once
+        PostgreSqlYafDbProvider.UseNpgsqlSwitches();
+
         builder.RegisterType<PostgreSqlYafDbProvider>().As<IYafDbProvider>().SingleInstance();
     }
 }

@@ -26,7 +26,6 @@ namespace YAF.Tests.Services.Social;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Services.Social;
 using YAF.Tests.TestInfrastructure;

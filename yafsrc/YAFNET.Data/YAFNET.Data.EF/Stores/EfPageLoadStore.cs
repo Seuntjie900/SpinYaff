@@ -533,9 +533,11 @@ internal class EfPageLoadStore : IPageLoadStore, IHaveServiceLocator
                             Flags = activeFlags.BitValue
                         });
                 }
-                catch (DbException) when (!isCrawler && this.GetRepository<Active>().Exists(
-                                              x => x.BoardID == boardId && x.SessionID == sessionId))
+                catch (Exception exception) when (exception is DbException or DbUpdateException
+                                                  && !isCrawler && this.GetRepository<Active>().Exists(
+                                                      x => x.BoardID == boardId && x.SessionID == sessionId))
                 {
+                    // EF reports the unique key of the session as a DbUpdateException (the DbException is inside it)
                     // -- a parallel request of the same session (e.g. the first page and its requests)
                     // -- inserted the row after the check above
                     UpdateSession();

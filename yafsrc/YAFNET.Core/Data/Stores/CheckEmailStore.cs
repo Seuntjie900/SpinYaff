@@ -3,7 +3,7 @@
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
- * 
+ *
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
  * distributed with this work for additional information
@@ -22,56 +22,63 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
+namespace YAF.Core.Data.Stores;
 
+using System;
+using System.Security.Cryptography;
+using System.Text;
 using System.Threading.Tasks;
 
 using YAF.Core.Model;
 using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
+using static YAF.Core.Model.CheckEmailRepositoryExtensions;
+
 /// <summary>
-/// The OrmLite implementation of <see cref="IChoiceStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="ICheckEmailStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteChoiceStore : IChoiceStore
+internal class CheckEmailStore : ICheckEmailStore
 {
     /// <summary>
     /// The repository the operations work on.
     /// </summary>
-    private readonly IRepository<Choice> repository;
+    private readonly IRepository<CheckEmail> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteChoiceStore"/> class.
+    /// Initializes a new instance of the <see cref="CheckEmailStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteChoiceStore(IRepository<Choice> repository)
+    public CheckEmailStore(IRepository<CheckEmail> repository)
     {
         this.repository = repository;
     }
 
     /// <inheritdoc />
-    public int AddChoice(int pollId, string choice, string objectPath)
+    public Task SaveAsync(int userId, string key, string email)
     {
-        var entity = new Choice { PollID = pollId, ChoiceName = choice, Votes = 0, ObjectPath = objectPath };
-
-        var newId = repository.Insert(entity);
-
-        return newId;
+        return repository.InsertAsync(
+            new CheckEmail
+            {
+                UserID = userId, Email = email.ToLower(), Created = DateTime.UtcNow, Hash = HashKey(key)
+            });
     }
 
     /// <inheritdoc />
-    public void UpdateChoice(int choiceId, string choice, string objectPath)
+    public async Task<CheckEmail> UpdateAsync(string key)
     {
-        repository.UpdateOnly(
-            () => new Choice { ChoiceName = choice, ObjectPath = objectPath },
-            c => c.ID == choiceId);
-    }
+        if (key.IsNotSet())
+        {
+            return null;
+        }
 
-    /// <inheritdoc />
-    public Task VoteAsync(int choiceId)
-    {
-        return repository.UpdateAddAsync(() => new Choice { Votes = 1 }, a => a.ID == choiceId);
+        var hash = HashKey(key);
+
+        // links sent before the update contain the stored key itself
+        var mail = await repository.GetSingleAsync(c => c.Hash == hash || c.Hash == key);
+
+        return mail;
     }
 }

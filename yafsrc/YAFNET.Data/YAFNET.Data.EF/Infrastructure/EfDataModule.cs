@@ -34,9 +34,8 @@ using YAF.Core.Data;
 using YAF.Types.Interfaces.Data.Stores;
 
 /// <summary>
-/// The EF data layer (50-05): the context factory, and the EF stores of <c>YAF.Data.EF.Stores</c>, registered with
-/// the key <see cref="DataEngines.EF"/> as their store interfaces. The repositories pick them when the configuration
-/// selects the EF engine (<see cref="DataEngineSelector"/>). The EF providers (<see cref="IYafDbProvider"/>) are
+/// The EF data layer (50-05): the context factory, and the EF stores of <c>YAF.Data.EF.Stores</c>, registered as
+/// their store interfaces: the stores of the repositories (50-14). The EF providers (<see cref="IYafDbProvider"/>) are
 /// registered by the modules of their assemblies.
 /// </summary>
 internal class EfDataModule : Module
@@ -50,13 +49,11 @@ internal class EfDataModule : Module
             .Where(
                 t => t.Namespace == "YAF.Data.EF.Stores" && t.Name.StartsWith("Ef", StringComparison.Ordinal) &&
                      t.Name.EndsWith("Store", StringComparison.Ordinal) && !t.IsAbstract && !t.IsGenericTypeDefinition)
-            .As(t => Array.ConvertAll(t.GetInterfaces(), i => (Service)new KeyedService(DataEngines.EF, i)))
-            .InstancePerDependency();
+            .AsImplementedInterfaces().InstancePerDependency();
 
         // the generic operations (50-06)
-        builder.RegisterGeneric(typeof(Stores.EfEntityStore<>)).Keyed(DataEngines.EF, typeof(IEntityStore<>))
-            .InstancePerDependency();
-        builder.RegisterGeneric(typeof(Stores.EfKeyedEntityStore<>)).Keyed(DataEngines.EF, typeof(IKeyedEntityStore<>))
+        builder.RegisterGeneric(typeof(Stores.EfEntityStore<>)).As(typeof(IEntityStore<>)).InstancePerDependency();
+        builder.RegisterGeneric(typeof(Stores.EfKeyedEntityStore<>)).As(typeof(IKeyedEntityStore<>))
             .InstancePerDependency();
     }
 }

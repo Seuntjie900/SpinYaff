@@ -22,60 +22,60 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
-
-using System.Threading.Tasks;
+namespace YAF.Core.Data.Stores;
 
 using YAF.Core.Model;
 using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
-/// The OrmLite implementation of <see cref="IReplaceWordsStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="IBannedUserAgentStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteReplaceWordsStore : IReplaceWordsStore
+internal class BannedUserAgentStore : IBannedUserAgentStore
 {
     /// <summary>
     /// The repository the operations work on.
     /// </summary>
-    private readonly IRepository<ReplaceWords> repository;
+    private readonly IRepository<BannedUserAgent> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteReplaceWordsStore"/> class.
+    /// Initializes a new instance of the <see cref="BannedUserAgentStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteReplaceWordsStore(IRepository<ReplaceWords> repository)
+    public BannedUserAgentStore(IRepository<BannedUserAgent> repository)
     {
         this.repository = repository;
     }
 
     /// <inheritdoc />
-    public async Task<bool> SaveAsync(int? replaceWordId, string badWord, string goodWord, int? boardId = null)
+    public bool Save(int? id, string mask, int? boardId = null)
     {
-        // an id of another board is not changed
-        var saveBoardId = boardId ?? repository.BoardID;
-
-        if (replaceWordId is > 0 && !await repository.ExistsAsync(x => x.ID == replaceWordId && x.BoardID == saveBoardId))
-        {
-            return true;
-        }
-
-        // the bad word of another entry (also when an entry is changed to it)
-        if (await repository.ExistsAsync(x => x.BoardID == saveBoardId && x.BadWord == badWord && x.ID != (replaceWordId ?? 0)))
+        // the mask of another entry (also when an entry is changed to it)
+        if (repository.Exists(b => b.BoardID == repository.BoardID && b.UserAgent == mask && b.ID != (id ?? 0)))
         {
             return false;
         }
 
-        await repository.UpsertAsync(
-            new ReplaceWords
+        if (id.HasValue)
+        {
+            repository.UpdateOnly(
+                () => new BannedUserAgent { UserAgent = mask },
+                b => b.ID == id.Value && b.BoardID == repository.BoardID);
+
+            // UpdateOnly raises no event, the cached list must be refreshed
+            repository.FireUpdated();
+
+            return true;
+        }
+
+        repository.Insert(
+            new BannedUserAgent
             {
-                BoardID = saveBoardId,
-                ID = replaceWordId ?? 0,
-                BadWord = badWord,
-                GoodWord = goodWord
-            });
+                    BoardID = boardId ?? repository.BoardID,
+                    UserAgent = mask
+                });
 
         return true;
     }

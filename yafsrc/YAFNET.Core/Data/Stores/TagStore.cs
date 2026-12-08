@@ -1,4 +1,4 @@
-﻿/* Yet Another Forum.NET
+/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -22,65 +22,43 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
-
-using System;
+namespace YAF.Core.Data.Stores;
 
 using YAF.Core.Model;
 using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
-/// The OrmLite implementation of <see cref="IBannedNameStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="ITagStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteBannedNameStore : IBannedNameStore
+internal class TagStore : ITagStore
 {
     /// <summary>
     /// The repository the operations work on.
     /// </summary>
-    private readonly IRepository<BannedName> repository;
+    private readonly IRepository<Tag> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteBannedNameStore"/> class.
+    /// Initializes a new instance of the <see cref="TagStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteBannedNameStore(IRepository<BannedName> repository)
+    public TagStore(IRepository<Tag> repository)
     {
         this.repository = repository;
     }
 
     /// <inheritdoc />
-    public bool Save(int? id, string mask, string reason, int? boardId = null)
+    public int Add(string tagName, int? boardId = null)
     {
-        // the mask of another entry (also when an entry is changed to it)
-        if (repository.Exists(b => b.BoardID == repository.BoardID && b.Mask == mask && b.ID != (id ?? 0)))
-        {
-            return false;
-        }
-
-        if (id.HasValue)
-        {
-            repository.UpdateOnly(
-                () => new BannedName { Mask = mask, Reason = reason },
-                b => b.ID == id.Value && b.BoardID == repository.BoardID);
-
-            // UpdateOnly raises no event, it is raised like for every other change of the bans (the banned names are not cached)
-            repository.FireUpdated();
-
-            return true;
-        }
-
-        repository.Insert(
-            new BannedName
+        var newId = repository.Insert(
+            new Tag
                 {
                     BoardID = boardId ?? repository.BoardID,
-                    Mask = mask,
-                    Reason = reason,
-                    Since = DateTime.UtcNow
+                    TagName = tagName
                 });
 
-        return true;
+        return newId;
     }
 }

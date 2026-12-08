@@ -29,7 +29,6 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
@@ -193,6 +192,6 @@ public class PollEditServiceTests : ServiceTestBase
     {
         using var db = this.Database.Open();
 
-        return db.Select(db.From<Choice>().Where(c => c.PollID == pollId).OrderBy(c => c.ID));
+        return [.. db.Select<Choice>(c => c.PollID == pollId).OrderBy(c => c.ID)];
     }
 }

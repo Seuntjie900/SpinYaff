@@ -34,7 +34,6 @@ using Microsoft.AspNetCore.Hosting;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Services;
 using YAF.Core.Services.Admin;

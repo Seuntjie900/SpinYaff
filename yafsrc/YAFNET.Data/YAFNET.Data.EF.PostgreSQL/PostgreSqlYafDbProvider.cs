@@ -44,6 +44,26 @@ internal class PostgreSqlYafDbProvider : IYafDbProvider
     public const string Name = "Npgsql Data Provider";
 
     /// <summary>
+    /// Initializes static members of the <see cref="PostgreSqlYafDbProvider"/> class.
+    /// </summary>
+    static PostgreSqlYafDbProvider()
+    {
+        UseNpgsqlSwitches();
+    }
+
+    /// <summary>
+    /// Sets the Npgsql switches the forum's database was made with, for the whole process: the legacy timestamp
+    /// behaviour (<c>timestamp without time zone</c> columns hold UTC dates without a kind) and the parameter names
+    /// that ignore case. Before 50-14 the OrmLite PostgreSQL dialect set them at startup, and the EF engine ran with
+    /// them. Npgsql reads them at its first use, so they are set when the module is loaded.
+    /// </summary>
+    internal static void UseNpgsqlSwitches()
+    {
+        AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+        AppContext.SetSwitch("Npgsql.EnableLegacyCaseInsensitiveDbParameters", true);
+    }
+
+    /// <summary>
     /// The UTC dates: OrmLite writes and reads the dates as UTC (<c>DateStyle = Utc</c>) into
     /// <c>timestamp without time zone</c> columns. The values are written without a kind (in UTC) and read as UTC.
     /// </summary>

@@ -72,7 +72,7 @@ internal class GeneralModule : BaseModule
 
         // the data stores behind the repository extensions (50-01)
         DataStoreRegistration.RegisterStores(builder);
-        builder.RegisterType<DataEngineSelector>().As<IDataEngineSelector>().SingleInstance();
+        DataStoreRegistration.RegisterLegacyStores(builder);
 
 #pragma warning disable S125
         // register filters -- even if they require BoardContext, they MUST BE REGISTERED UNDER GENERAL SCOPE

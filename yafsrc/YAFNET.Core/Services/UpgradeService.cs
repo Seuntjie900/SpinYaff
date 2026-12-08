@@ -335,11 +335,8 @@ internal class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseE
             migrator.Run();
         }
 
-        // Migration1012 is the schema of the EF baseline (50-04). A later schema change (50-04 item 5) is an EF
-        // migration, and while OrmLite is an engine also an OrmLite migration here. That one runs only on the OrmLite
-        // engine (DataEngineStores.EngineOf<IDatabaseSchemaStore>(...) == DataEngines.OrmLite), because on the EF
-        // engine the EF migration makes the change in CompleteUpgrade, and the legacy steps must stop at the baseline.
-        // Its new tables are created by the two migrations, never by CreateTablesIfNotExists.
+        // Migration1012 is the schema of the EF baseline (50-04). A later schema change is an EF migration, made by
+        // CompleteUpgrade: the legacy steps stop at the baseline (50-14).
     }
 
     /// <summary>

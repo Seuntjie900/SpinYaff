@@ -28,7 +28,6 @@ using Autofac;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;

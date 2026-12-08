@@ -102,7 +102,8 @@ internal static class EntityExpressions
     /// <summary>
     /// The setters of <c>ExecuteUpdate</c> for a member initialization: <c>UpdateOnly</c> sets the values,
     /// <c>UpdateAdd</c> adds them to the numeric columns (<c>Count = Count + 1</c>) and sets the others, as OrmLite
-    /// does. The key and generated properties are skipped (OrmLite skips the primary key and auto increment fields).
+    /// does. A single-column key and the generated properties are skipped (OrmLite skips the auto increment fields);
+    /// a column of a composite key is written, as OrmLite does (moving the <c>UserForum</c> rows of a forum, 50-14).
     /// </summary>
     /// <typeparam name="T">The entity type.</typeparam>
     /// <param name="entityType">The entity type of the model.</param>
@@ -114,7 +115,7 @@ internal static class EntityExpressions
     {
         var setters = Assignments(fields)
             .Select(a => (a.Property, a.Value, Model: entityType.FindProperty(a.Property)))
-            .Where(a => a.Model != null && !a.Model.IsKey() && !IsStoreGenerated(a.Model))
+            .Where(a => a.Model != null && !IsSingleKey(a.Model) && !IsStoreGenerated(a.Model))
             .ToList();
 
         if (setters.Count == 0)
@@ -138,6 +139,16 @@ internal static class EntityExpressions
                 }
             }
         };
+    }
+
+    /// <summary>
+    /// Whether a property is the only column of the primary key.
+    /// </summary>
+    /// <param name="property">The property of the model.</param>
+    /// <returns><see langword="true"/> for the single-column key.</returns>
+    private static bool IsSingleKey(IReadOnlyProperty property)
+    {
+        return property.IsPrimaryKey() && property.DeclaringType.ContainingEntityType.FindPrimaryKey()!.Properties.Count == 1;
     }
 
     /// <summary>

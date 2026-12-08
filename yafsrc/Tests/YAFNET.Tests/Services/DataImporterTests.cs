@@ -30,7 +30,6 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Extensions;
 using YAF.Core.Services.Import;
@@ -260,6 +259,7 @@ public class DataImporterTests
     }
 
     private void Insert<T>(T entity)
+        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
     {
         using var connection = this.board.Database.Open();
         connection.Insert(entity);

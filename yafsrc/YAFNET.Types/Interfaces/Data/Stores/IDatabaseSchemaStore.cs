@@ -25,8 +25,8 @@
 namespace YAF.Types.Interfaces.Data.Stores;
 
 /// <summary>
-/// The schema of the forum database (50-04): created by the OrmLite migrations and views, or by the EF migrations.
-/// The engine is the one of <c>Data:Engine</c> (or <c>Data:Stores:IDatabaseSchemaStore</c>).
+/// The schema of the forum database (50-04): created by the EF migrations. The legacy upgrade steps use the
+/// OrmLite store (50-14).
 /// </summary>
 internal interface IDatabaseSchemaStore
 {

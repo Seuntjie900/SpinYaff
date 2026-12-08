@@ -22,9 +22,8 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
+namespace YAF.Core.Data.Stores;
 
-using System;
 using System.Threading.Tasks;
 
 using YAF.Core.Model;
@@ -32,46 +31,52 @@ using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
-/// The OrmLite implementation of <see cref="IReputationVoteStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="IReplaceWordsStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteReputationVoteStore : IReputationVoteStore
+internal class ReplaceWordsStore : IReplaceWordsStore
 {
     /// <summary>
     /// The repository the operations work on.
     /// </summary>
-    private readonly IRepository<ReputationVote> repository;
+    private readonly IRepository<ReplaceWords> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteReputationVoteStore"/> class.
+    /// Initializes a new instance of the <see cref="ReplaceWordsStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteReputationVoteStore(IRepository<ReputationVote> repository)
+    public ReplaceWordsStore(IRepository<ReplaceWords> repository)
     {
         this.repository = repository;
     }
 
     /// <inheritdoc />
-    public async Task UpdateOrAddAsync(int fromUserId, int toUserId)
+    public async Task<bool> SaveAsync(int? replaceWordId, string badWord, string goodWord, int? boardId = null)
     {
-        var voteDate = await repository.GetSingleAsync(
-            r => r.ReputationFromUserID == fromUserId && r.ReputationToUserID == toUserId);
+        // an id of another board is not changed
+        var saveBoardId = boardId ?? repository.BoardID;
 
-        if (voteDate != null)
+        if (replaceWordId is > 0 && !await repository.ExistsAsync(x => x.ID == replaceWordId && x.BoardID == saveBoardId))
         {
-           await repository.UpdateOnlyAsync(
-                    () => new ReputationVote { VoteDate = DateTime.UtcNow },
-                    r => r.ReputationFromUserID == fromUserId && r.ReputationToUserID == toUserId);
+            return true;
         }
-        else
+
+        // the bad word of another entry (also when an entry is changed to it)
+        if (await repository.ExistsAsync(x => x.BoardID == saveBoardId && x.BadWord == badWord && x.ID != (replaceWordId ?? 0)))
         {
-            await repository.InsertAsync(new ReputationVote
-                                                     {
-                                                         ReputationFromUserID = fromUserId,
-                                                         ReputationToUserID = toUserId,
-                                                         VoteDate = DateTime.UtcNow
-                                                     });
+            return false;
         }
+
+        await repository.UpsertAsync(
+            new ReplaceWords
+            {
+                BoardID = saveBoardId,
+                ID = replaceWordId ?? 0,
+                BadWord = badWord,
+                GoodWord = goodWord
+            });
+
+        return true;
     }
 }

@@ -127,9 +127,15 @@ public sealed class TestBoardContext : IDisposable
         {
             this.Database = new TestDatabase();
 
-            builder.RegisterInstance(this.Database.DbAccess).As<IDbAccess>();
+            // the EF engine of the forum (50-14) on the test database
+            builder.RegisterModule(new global::YAF.Data.EF.Infrastructure.EfDataModule());
+            builder.RegisterInstance(this.Database.Factory).As<global::YAF.Data.EF.Infrastructure.IYafDbContextFactory>();
+
+            // the legacy upgrade steps run on OrmLite (50-04), on the same database
+            builder.RegisterInstance(LegacyTestDatabase.CreateDbAccess(this.Database.ConnectionString)).As<IDbAccess>();
             builder.RegisterGeneric(typeof(BasicRepository<>)).As(typeof(IRepository<>)).InstancePerDependency();
             DataStoreRegistration.RegisterStores(builder);
+            DataStoreRegistration.RegisterLegacyStores(builder);
 
             // the business services every page relies on (they read the database)
             // per dependency: the tests act like several requests in one container, the rights are cached per request

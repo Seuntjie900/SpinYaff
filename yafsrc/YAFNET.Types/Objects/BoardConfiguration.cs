@@ -287,7 +287,7 @@ public class BoardConfiguration
 
     /// <summary>
     /// The provider of the search: Lucene (an index on disk) or Database (the full-text search of the database, only
-    /// PostgreSQL with Data:Engine EF; 50-11).
+    /// PostgreSQL; 50-11).
     ///
     /// ** Defaults to: Lucene  **
     /// </summary>

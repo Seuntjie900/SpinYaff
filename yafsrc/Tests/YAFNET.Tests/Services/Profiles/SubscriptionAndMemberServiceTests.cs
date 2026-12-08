@@ -28,7 +28,6 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Services.Profiles;
 using YAF.Tests.TestInfrastructure;

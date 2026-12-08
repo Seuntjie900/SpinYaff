@@ -54,10 +54,10 @@ internal class MaintenanceService : IMaintenanceService, IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; }
 
     /// <summary>
-    /// Gets the database tools of the engine (50-12).
+    /// Gets the database tools (50-12).
     /// </summary>
     private IDatabaseMaintenanceStore Store =>
-        DataEngineStores.Resolve<IDatabaseMaintenanceStore>(this.Get<Autofac.IComponentContext>());
+        this.Get<IDatabaseMaintenanceStore>();
 
     /// <inheritdoc />
     public (string ServerName, bool SupportsRecoveryMode) GetServerInfo(IForumActor host)

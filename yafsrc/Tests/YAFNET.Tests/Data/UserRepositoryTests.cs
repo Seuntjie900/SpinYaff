@@ -29,7 +29,6 @@ using System.Threading.Tasks;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -666,7 +665,7 @@ public class UserRepositoryTests
         }
     }
 
-    private void AddActivity(System.Data.IDbConnection connection, ActivityFlags flags, bool notification = true)
+    private void AddActivity(TestDb connection, ActivityFlags flags, bool notification = true)
     {
         connection.Insert(
             new Activity

@@ -32,7 +32,6 @@ using Autofac;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Services.Admin;
 using YAF.Tests.TestInfrastructure;

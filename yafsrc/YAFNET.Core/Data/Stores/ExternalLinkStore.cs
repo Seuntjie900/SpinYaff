@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
+namespace YAF.Core.Data.Stores;
 
 using System;
 using System.Collections.Generic;
@@ -34,9 +34,9 @@ using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
-/// The OrmLite implementation of <see cref="IExternalLinkStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="IExternalLinkStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteExternalLinkStore : IExternalLinkStore
+internal class ExternalLinkStore : IExternalLinkStore
 {
 
     private static void Validate(ExternalLinkRef entity)
@@ -53,12 +53,12 @@ internal class OrmLiteExternalLinkStore : IExternalLinkStore
     private readonly IRepository<ExternalLink> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteExternalLinkStore"/> class.
+    /// Initializes a new instance of the <see cref="ExternalLinkStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteExternalLinkStore(IRepository<ExternalLink> repository)
+    public ExternalLinkStore(IRepository<ExternalLink> repository)
     {
         this.repository = repository;
     }

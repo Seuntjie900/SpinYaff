@@ -36,7 +36,6 @@ using Microsoft.AspNetCore.Http;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Services;
 using YAF.Tests.TestInfrastructure;
@@ -226,6 +225,7 @@ public class AlbumServiceTests : ServiceTestBase
     }
 
     private long CountRows<T>(Expression<Func<T, bool>> where)
+        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
     {
         using var db = this.Database.Open();
 

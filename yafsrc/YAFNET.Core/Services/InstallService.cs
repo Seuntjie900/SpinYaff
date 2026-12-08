@@ -69,13 +69,9 @@ public class InstallService : IHaveServiceLocator
     /// <param name="raiseEvent">
     /// The raise Event.
     /// </param>
-    /// <param name="access">
-    /// The access.
-    /// </param>
-    public InstallService(IServiceLocator serviceLocator, IRaiseEvent raiseEvent, IDbAccess access)
+    public InstallService(IServiceLocator serviceLocator, IRaiseEvent raiseEvent)
     {
         this.RaiseEvent = raiseEvent;
-        this.DbAccess = access;
         this.ServiceLocator = serviceLocator;
     }
 
@@ -90,26 +86,14 @@ public class InstallService : IHaveServiceLocator
     public IRaiseEvent RaiseEvent { get; set; }
 
     /// <summary>
-    /// Gets or sets the database access.
-    /// </summary>
-    /// <value>
-    /// The database access.
-    /// </value>
-    public IDbAccess DbAccess { get; set; }
-
-    /// <summary>
     ///     Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Gets the schema store of the selected data engine (50-04). The OrmLite store gets the <see cref="DbAccess"/> of
-    /// the service (the EF store has its own connection).
+    /// Gets the schema store (50-04).
     /// </summary>
-    private IDatabaseSchemaStore SchemaStore =>
-        Data.DataEngineStores.Resolve<IDatabaseSchemaStore>(
-            this.Get<IComponentContext>(),
-            new Autofac.TypedParameter(typeof(IDbAccess), this.DbAccess));
+    private IDatabaseSchemaStore SchemaStore => this.Get<IDatabaseSchemaStore>();
 
     /// <summary>
     /// Initializes the forum.

@@ -31,7 +31,6 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Model;
 using YAF.Core.Notifications;

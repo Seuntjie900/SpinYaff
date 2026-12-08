@@ -1,9 +1,9 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
- *
+ * 
  * Licensed to the Apache Software Foundation (ASF) under one
  * or more contributor license agreements.  See the NOTICE file
  * distributed with this work for additional information
@@ -22,63 +22,60 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
+namespace YAF.Core.Data.Stores;
 
-using System;
-using System.Security.Cryptography;
-using System.Text;
 using System.Threading.Tasks;
 
 using YAF.Core.Model;
 using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
-using static YAF.Core.Model.CheckEmailRepositoryExtensions;
-
 /// <summary>
-/// The OrmLite implementation of <see cref="ICheckEmailStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="ISpamWordsStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteCheckEmailStore : ICheckEmailStore
+internal class SpamWordsStore : ISpamWordsStore
 {
     /// <summary>
     /// The repository the operations work on.
     /// </summary>
-    private readonly IRepository<CheckEmail> repository;
+    private readonly IRepository<SpamWords> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteCheckEmailStore"/> class.
+    /// Initializes a new instance of the <see cref="SpamWordsStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteCheckEmailStore(IRepository<CheckEmail> repository)
+    public SpamWordsStore(IRepository<SpamWords> repository)
     {
         this.repository = repository;
     }
 
     /// <inheritdoc />
-    public Task SaveAsync(int userId, string key, string email)
+    public async Task<bool> SaveAsync(int? spamWordId, string spamWord, int? boardId = null)
     {
-        return repository.InsertAsync(
-            new CheckEmail
-            {
-                UserID = userId, Email = email.ToLower(), Created = DateTime.UtcNow, Hash = HashKey(key)
-            });
-    }
+        // an id of another board is not changed
+        var saveBoardId = boardId ?? repository.BoardID;
 
-    /// <inheritdoc />
-    public async Task<CheckEmail> UpdateAsync(string key)
-    {
-        if (key.IsNotSet())
+        if (spamWordId is > 0 && !await repository.ExistsAsync(x => x.ID == spamWordId && x.BoardID == saveBoardId))
         {
-            return null;
+            return true;
         }
 
-        var hash = HashKey(key);
+        // the word of another entry (also when an entry is changed to it)
+        if (await repository.ExistsAsync(x => x.BoardID == saveBoardId && x.SpamWord == spamWord && x.ID != (spamWordId ?? 0)))
+        {
+            return false;
+        }
 
-        // links sent before the update contain the stored key itself
-        var mail = await repository.GetSingleAsync(c => c.Hash == hash || c.Hash == key);
+        await repository.UpsertAsync(
+            new SpamWords
+            {
+                BoardID = saveBoardId,
+                ID = spamWordId ?? 0,
+                SpamWord = spamWord
+            });
 
-        return mail;
+        return true;
     }
 }

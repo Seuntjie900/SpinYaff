@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
+namespace YAF.Core.Data.Stores;
 
 using System;
 using System.Collections.Generic;
@@ -33,9 +33,9 @@ using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
-/// The OrmLite implementation of <see cref="IUserAlbumStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="IUserAlbumStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteUserAlbumStore : IUserAlbumStore
+internal class UserAlbumStore : IUserAlbumStore
 {
     /// <summary>
     /// The repository the operations work on.
@@ -43,12 +43,12 @@ internal class OrmLiteUserAlbumStore : IUserAlbumStore
     private readonly IRepository<UserAlbum> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteUserAlbumStore"/> class.
+    /// Initializes a new instance of the <see cref="UserAlbumStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteUserAlbumStore(IRepository<UserAlbum> repository)
+    public UserAlbumStore(IRepository<UserAlbum> repository)
     {
         this.repository = repository;
     }

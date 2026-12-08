@@ -24,10 +24,11 @@
 
 namespace YAF.Tests.Notifications;
 
+using ServiceStack.OrmLite;
+
 using System.Linq;
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Extensions;
 using YAF.Core.Migrations;
@@ -77,7 +78,7 @@ public class ActivityStorageTests
     [Description("The upgrade adds the columns and the index of the notification list, a second run changes nothing")]
     public void Migration_Test()
     {
-        using var connection = this.db.Open();
+        using var connection = this.db.OpenLegacy();
 
         foreach (var column in new[] { "TypeKey", "EntityType", "EntityKey", "Url", "Data" })
         {

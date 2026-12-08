@@ -26,7 +26,6 @@ namespace YAF.Tests.Data;
 
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Events;
 using YAF.Core.Extensions;
@@ -324,7 +323,7 @@ public class ForumRepositoryTests
         var locked = this.db.AddForum("Locked", this.category, f => f.Flags = 1);
         var hidden = this.db.AddForum("Hidden", this.category, f => f.Flags = 2);
 
-        using (var connection = this.db.Open())
+        using (var connection = this.db.OpenLegacy())
         {
             new Migration1005 { Db = connection }.Up();
         }

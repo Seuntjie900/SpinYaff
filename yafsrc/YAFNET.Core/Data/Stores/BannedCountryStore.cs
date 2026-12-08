@@ -22,59 +22,57 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
-
-using System.Threading.Tasks;
+namespace YAF.Core.Data.Stores;
 
 using YAF.Core.Model;
 using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
-/// The OrmLite implementation of <see cref="ISpamWordsStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="IBannedCountryStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteSpamWordsStore : ISpamWordsStore
+internal class BannedCountryStore : IBannedCountryStore
 {
     /// <summary>
     /// The repository the operations work on.
     /// </summary>
-    private readonly IRepository<SpamWords> repository;
+    private readonly IRepository<BannedCountry> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteSpamWordsStore"/> class.
+    /// Initializes a new instance of the <see cref="BannedCountryStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteSpamWordsStore(IRepository<SpamWords> repository)
+    public BannedCountryStore(IRepository<BannedCountry> repository)
     {
         this.repository = repository;
     }
 
     /// <inheritdoc />
-    public async Task<bool> SaveAsync(int? spamWordId, string spamWord, int? boardId = null)
+    public bool Save(int? id, string mask, int? boardId = null)
     {
-        // an id of another board is not changed
-        var saveBoardId = boardId ?? repository.BoardID;
-
-        if (spamWordId is > 0 && !await repository.ExistsAsync(x => x.ID == spamWordId && x.BoardID == saveBoardId))
-        {
-            return true;
-        }
-
-        // the word of another entry (also when an entry is changed to it)
-        if (await repository.ExistsAsync(x => x.BoardID == saveBoardId && x.SpamWord == spamWord && x.ID != (spamWordId ?? 0)))
+        // a country can only be banned once (also when an entry is changed)
+        if (repository.Exists(b => b.BoardID == repository.BoardID && b.Country == mask && b.ID != (id ?? 0)))
         {
             return false;
         }
 
-        await repository.UpsertAsync(
-            new SpamWords
+        if (id.HasValue)
+        {
+            repository.UpdateOnly(
+                () => new BannedCountry { Country = mask },
+                b => b.ID == id.Value && b.BoardID == repository.BoardID);
+
+            return true;
+        }
+
+        repository.Insert(
+            new BannedCountry
             {
-                BoardID = saveBoardId,
-                ID = spamWordId ?? 0,
-                SpamWord = spamWord
-            });
+                    BoardID = boardId ?? repository.BoardID,
+                    Country = mask
+                });
 
         return true;
     }

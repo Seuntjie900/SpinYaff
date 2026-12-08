@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
+namespace YAF.Core.Data.Stores;
 
 using System.Collections.Generic;
 
@@ -31,9 +31,9 @@ using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
-/// The OrmLite implementation of <see cref="IGroupPageAccessStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="IGroupPageAccessStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteGroupPageAccessStore : IGroupPageAccessStore
+internal class GroupPageAccessStore : IGroupPageAccessStore
 {
     /// <summary>
     /// The repository the operations work on.
@@ -41,12 +41,12 @@ internal class OrmLiteGroupPageAccessStore : IGroupPageAccessStore
     private readonly IRepository<GroupPageAccess> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteGroupPageAccessStore"/> class.
+    /// Initializes a new instance of the <see cref="GroupPageAccessStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteGroupPageAccessStore(IRepository<GroupPageAccess> repository)
+    public GroupPageAccessStore(IRepository<GroupPageAccess> repository)
     {
         this.repository = repository;
     }
@@ -65,7 +65,7 @@ internal class OrmLiteGroupPageAccessStore : IGroupPageAccessStore
 
         return groupIds.Count == 0
                    ? []
-                   : [.. repository.Get(a => Sql.In(a.GroupID, groupIds)).Select(a => a.PageName).Distinct()];
+                   : [.. repository.Get(a => groupIds.Contains(a.GroupID)).Select(a => a.PageName).Distinct()];
     }
 
     /// <inheritdoc />
@@ -74,7 +74,7 @@ internal class OrmLiteGroupPageAccessStore : IGroupPageAccessStore
         var groupIds = BoardContext.Current.GetRepository<UserGroup>().Get(g => g.UserID == userId)
             .Select(g => g.GroupID).ToList();
 
-        return groupIds.Count > 0 && repository.Exists(a => Sql.In(a.GroupID, groupIds) && a.PageName == pageName);
+        return groupIds.Count > 0 && repository.Exists(a => groupIds.Contains(a.GroupID) && a.PageName == pageName);
     }
 
     /// <inheritdoc />

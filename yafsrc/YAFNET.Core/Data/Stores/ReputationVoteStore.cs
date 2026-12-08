@@ -22,58 +22,56 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
+namespace YAF.Core.Data.Stores;
+
+using System;
+using System.Threading.Tasks;
 
 using YAF.Core.Model;
 using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
-/// The OrmLite implementation of <see cref="IBannedCountryStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="IReputationVoteStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteBannedCountryStore : IBannedCountryStore
+internal class ReputationVoteStore : IReputationVoteStore
 {
     /// <summary>
     /// The repository the operations work on.
     /// </summary>
-    private readonly IRepository<BannedCountry> repository;
+    private readonly IRepository<ReputationVote> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteBannedCountryStore"/> class.
+    /// Initializes a new instance of the <see cref="ReputationVoteStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteBannedCountryStore(IRepository<BannedCountry> repository)
+    public ReputationVoteStore(IRepository<ReputationVote> repository)
     {
         this.repository = repository;
     }
 
     /// <inheritdoc />
-    public bool Save(int? id, string mask, int? boardId = null)
+    public async Task UpdateOrAddAsync(int fromUserId, int toUserId)
     {
-        // a country can only be banned once (also when an entry is changed)
-        if (repository.Exists(b => b.BoardID == repository.BoardID && b.Country == mask && b.ID != (id ?? 0)))
+        var voteDate = await repository.GetSingleAsync(
+            r => r.ReputationFromUserID == fromUserId && r.ReputationToUserID == toUserId);
+
+        if (voteDate != null)
         {
-            return false;
+           await repository.UpdateOnlyAsync(
+                    () => new ReputationVote { VoteDate = DateTime.UtcNow },
+                    r => r.ReputationFromUserID == fromUserId && r.ReputationToUserID == toUserId);
         }
-
-        if (id.HasValue)
+        else
         {
-            repository.UpdateOnly(
-                () => new BannedCountry { Country = mask },
-                b => b.ID == id.Value && b.BoardID == repository.BoardID);
-
-            return true;
+            await repository.InsertAsync(new ReputationVote
+                                                     {
+                                                         ReputationFromUserID = fromUserId,
+                                                         ReputationToUserID = toUserId,
+                                                         VoteDate = DateTime.UtcNow
+                                                     });
         }
-
-        repository.Insert(
-            new BannedCountry
-            {
-                    BoardID = boardId ?? repository.BoardID,
-                    Country = mask
-                });
-
-        return true;
     }
 }

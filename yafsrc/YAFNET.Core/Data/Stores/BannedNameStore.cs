@@ -22,38 +22,40 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
+namespace YAF.Core.Data.Stores;
+
+using System;
 
 using YAF.Core.Model;
 using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
-/// The OrmLite implementation of <see cref="IBannedUserAgentStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="IBannedNameStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteBannedUserAgentStore : IBannedUserAgentStore
+internal class BannedNameStore : IBannedNameStore
 {
     /// <summary>
     /// The repository the operations work on.
     /// </summary>
-    private readonly IRepository<BannedUserAgent> repository;
+    private readonly IRepository<BannedName> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteBannedUserAgentStore"/> class.
+    /// Initializes a new instance of the <see cref="BannedNameStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteBannedUserAgentStore(IRepository<BannedUserAgent> repository)
+    public BannedNameStore(IRepository<BannedName> repository)
     {
         this.repository = repository;
     }
 
     /// <inheritdoc />
-    public bool Save(int? id, string mask, int? boardId = null)
+    public bool Save(int? id, string mask, string reason, int? boardId = null)
     {
         // the mask of another entry (also when an entry is changed to it)
-        if (repository.Exists(b => b.BoardID == repository.BoardID && b.UserAgent == mask && b.ID != (id ?? 0)))
+        if (repository.Exists(b => b.BoardID == repository.BoardID && b.Mask == mask && b.ID != (id ?? 0)))
         {
             return false;
         }
@@ -61,20 +63,22 @@ internal class OrmLiteBannedUserAgentStore : IBannedUserAgentStore
         if (id.HasValue)
         {
             repository.UpdateOnly(
-                () => new BannedUserAgent { UserAgent = mask },
+                () => new BannedName { Mask = mask, Reason = reason },
                 b => b.ID == id.Value && b.BoardID == repository.BoardID);
 
-            // UpdateOnly raises no event, the cached list must be refreshed
+            // UpdateOnly raises no event, it is raised like for every other change of the bans (the banned names are not cached)
             repository.FireUpdated();
 
             return true;
         }
 
         repository.Insert(
-            new BannedUserAgent
-            {
+            new BannedName
+                {
                     BoardID = boardId ?? repository.BoardID,
-                    UserAgent = mask
+                    Mask = mask,
+                    Reason = reason,
+                    Since = DateTime.UtcNow
                 });
 
         return true;

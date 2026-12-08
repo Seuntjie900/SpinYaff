@@ -865,7 +865,10 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
     /// <inheritdoc />
     public Task<List<User>> GetRegisteredUsersByMonthAsync(int boardId)
     {
-        return repository.GetAsync(a => a.BoardID == boardId && a.Joined > DateTime.UtcNow - TimeSpan.FromDays(730));
+        // the date in C#: SQLite does not translate the date arithmetic (its dates are text)
+        var since = DateTime.UtcNow.AddDays(-730);
+
+        return repository.GetAsync(a => a.BoardID == boardId && a.Joined > since);
     }
 
     /// <inheritdoc />

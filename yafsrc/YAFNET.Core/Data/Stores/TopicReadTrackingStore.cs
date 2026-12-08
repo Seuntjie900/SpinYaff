@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
+namespace YAF.Core.Data.Stores;
 
 using System;
 
@@ -31,9 +31,9 @@ using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
-/// The OrmLite implementation of <see cref="ITopicReadTrackingStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="ITopicReadTrackingStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteTopicReadTrackingStore : ITopicReadTrackingStore
+internal class TopicReadTrackingStore : ITopicReadTrackingStore
 {
     /// <summary>
     /// The repository the operations work on.
@@ -41,12 +41,12 @@ internal class OrmLiteTopicReadTrackingStore : ITopicReadTrackingStore
     private readonly IRepository<TopicReadTracking> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteTopicReadTrackingStore"/> class.
+    /// Initializes a new instance of the <see cref="TopicReadTrackingStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteTopicReadTrackingStore(IRepository<TopicReadTracking> repository)
+    public TopicReadTrackingStore(IRepository<TopicReadTracking> repository)
     {
         this.repository = repository;
     }

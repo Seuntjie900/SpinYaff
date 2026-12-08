@@ -22,43 +22,56 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
+namespace YAF.Core.Data.Stores;
+
+using System.Threading.Tasks;
 
 using YAF.Core.Model;
 using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
-/// The OrmLite implementation of <see cref="ITagStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="IChoiceStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteTagStore : ITagStore
+internal class ChoiceStore : IChoiceStore
 {
     /// <summary>
     /// The repository the operations work on.
     /// </summary>
-    private readonly IRepository<Tag> repository;
+    private readonly IRepository<Choice> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteTagStore"/> class.
+    /// Initializes a new instance of the <see cref="ChoiceStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteTagStore(IRepository<Tag> repository)
+    public ChoiceStore(IRepository<Choice> repository)
     {
         this.repository = repository;
     }
 
     /// <inheritdoc />
-    public int Add(string tagName, int? boardId = null)
+    public int AddChoice(int pollId, string choice, string objectPath)
     {
-        var newId = repository.Insert(
-            new Tag
-                {
-                    BoardID = boardId ?? repository.BoardID,
-                    TagName = tagName
-                });
+        var entity = new Choice { PollID = pollId, ChoiceName = choice, Votes = 0, ObjectPath = objectPath };
+
+        var newId = repository.Insert(entity);
 
         return newId;
+    }
+
+    /// <inheritdoc />
+    public void UpdateChoice(int choiceId, string choice, string objectPath)
+    {
+        repository.UpdateOnly(
+            () => new Choice { ChoiceName = choice, ObjectPath = objectPath },
+            c => c.ID == choiceId);
+    }
+
+    /// <inheritdoc />
+    public Task VoteAsync(int choiceId)
+    {
+        return repository.UpdateAddAsync(() => new Choice { Votes = 1 }, a => a.ID == choiceId);
     }
 }

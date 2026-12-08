@@ -72,10 +72,10 @@ internal class DatabaseSearch(IServiceLocator serviceLocator) : ISearch, IHaveSe
     public bool HasOwnIndex => false;
 
     /// <summary>
-    /// Gets the store of the selected data engine.
+    /// Gets the full-text search store.
     /// </summary>
     private IFullTextSearchStore Store =>
-        Data.DataEngineStores.Resolve<IFullTextSearchStore>(this.Get<IComponentContext>());
+        this.Get<IFullTextSearchStore>();
 
     /// <inheritdoc />
     public void Optimize()

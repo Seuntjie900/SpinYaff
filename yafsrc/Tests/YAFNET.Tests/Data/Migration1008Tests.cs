@@ -37,12 +37,12 @@ using YAF.Types.Models;
 [NonParallelizable]
 public class Migration1008Tests
 {
-    private TestDatabase db;
+    private LegacyTestDatabase db;
 
     [SetUp]
     public void SetUp()
     {
-        this.db = new TestDatabase();
+        this.db = new LegacyTestDatabase();
     }
 
     [TearDown]

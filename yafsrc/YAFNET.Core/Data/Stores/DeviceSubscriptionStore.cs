@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.OrmLite;
+namespace YAF.Core.Data.Stores;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -32,9 +32,9 @@ using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
-/// The OrmLite implementation of <see cref="IDeviceSubscriptionStore"/> (the bodies of the former repository extensions, moved unchanged).
+/// The implementation of <see cref="IDeviceSubscriptionStore"/> over the generic operations of the repository (the bodies of the former repository extensions).
 /// </summary>
-internal class OrmLiteDeviceSubscriptionStore : IDeviceSubscriptionStore
+internal class DeviceSubscriptionStore : IDeviceSubscriptionStore
 {
     /// <summary>
     /// The repository the operations work on.
@@ -42,12 +42,12 @@ internal class OrmLiteDeviceSubscriptionStore : IDeviceSubscriptionStore
     private readonly IRepository<DeviceSubscription> repository;
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="OrmLiteDeviceSubscriptionStore"/> class.
+    /// Initializes a new instance of the <see cref="DeviceSubscriptionStore"/> class.
     /// </summary>
     /// <param name="repository">
     /// The repository.
     /// </param>
-    public OrmLiteDeviceSubscriptionStore(IRepository<DeviceSubscription> repository)
+    public DeviceSubscriptionStore(IRepository<DeviceSubscription> repository)
     {
         this.repository = repository;
     }

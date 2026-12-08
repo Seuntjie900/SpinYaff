@@ -155,7 +155,7 @@ public class UpgradeServiceTests
         var alice = this.board.Database.AddUser("Alice");
         var bob = this.board.Database.AddUser("Bob");
 
-        using (var db = this.board.Database.Open())
+        using (var db = this.board.Database.OpenLegacy())
         {
             db.DropTable<Thanks>();
 
@@ -172,10 +172,14 @@ public class UpgradeServiceTests
 
         await upgrade.UpgradeAsync();
 
+        using (var legacy = this.board.Database.OpenLegacy())
+        {
+            (await legacy.TableExistsAsync<Thanks>()).Should().BeTrue();
+            (await legacy.TableExistsAsync<PMessage>()).Should().BeFalse();
+        }
+
         using (var db = this.board.Database.Open())
         {
-            (await db.TableExistsAsync<Thanks>()).Should().BeTrue();
-            (await db.TableExistsAsync<PMessage>()).Should().BeFalse();
             db.Select<PrivateMessage>().Should().ContainSingle(m => m.FromUserId == alice && m.ToUserId == bob);
         }
     }

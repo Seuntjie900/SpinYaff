@@ -37,12 +37,12 @@ using YAF.Types.Models;
 [NonParallelizable]
 public class Migration1007Tests
 {
-    private TestDatabase db;
+    private LegacyTestDatabase db;
 
     [SetUp]
     public void SetUp()
     {
-        this.db = new TestDatabase();
+        this.db = new LegacyTestDatabase();
     }
 
     [TearDown]
@@ -67,7 +67,7 @@ public class Migration1007Tests
     public void Existing_Entries_Get_The_Board_Of_Their_User_Test()
     {
         var alice = this.db.AddUser("Alice");
-        var other = this.db.AddUser("Other", u => u.BoardID = TestDatabase.BoardId + 1);
+        var other = this.db.AddUser("Other", u => u.BoardID = LegacyTestDatabase.BoardId + 1);
 
         using var connection = this.db.Open();
 
@@ -84,8 +84,8 @@ public class Migration1007Tests
         new Migration1007 { Db = connection }.Up();
 
         connection.ColumnExists<EventLog>(x => x.BoardID).Should().BeTrue();
-        connection.Single<EventLog>(e => e.UserID == alice).BoardID.Should().Be(TestDatabase.BoardId);
-        connection.Single<EventLog>(e => e.UserID == other).BoardID.Should().Be(TestDatabase.BoardId + 1);
+        connection.Single<EventLog>(e => e.UserID == alice).BoardID.Should().Be(LegacyTestDatabase.BoardId);
+        connection.Single<EventLog>(e => e.UserID == other).BoardID.Should().Be(LegacyTestDatabase.BoardId + 1);
         connection.Single<EventLog>(e => e.UserID == null).BoardID.Should().BeNull();
     }
 
@@ -98,17 +98,17 @@ public class Migration1007Tests
         connection.DropTable<UserAchievement>();
         connection.DropTable<Achievement>();
 
-        connection.Insert(new Board { ID = TestDatabase.BoardId + 1, Name = "Second Board" });
+        connection.Insert(new Board { ID = LegacyTestDatabase.BoardId + 1, Name = "Second Board" });
 
         new Migration1007 { Db = connection }.Up();
 
         connection.TableExists<Achievement>().Should().BeTrue();
         connection.TableExists<UserAchievement>().Should().BeTrue();
 
-        var count = AchievementDefaults.Create(TestDatabase.BoardId).Count;
+        var count = AchievementDefaults.Create(LegacyTestDatabase.BoardId).Count;
 
-        connection.Count<Achievement>(a => a.BoardID == TestDatabase.BoardId).Should().Be(count);
-        connection.Count<Achievement>(a => a.BoardID == TestDatabase.BoardId + 1).Should().Be(count);
+        connection.Count<Achievement>(a => a.BoardID == LegacyTestDatabase.BoardId).Should().Be(count);
+        connection.Count<Achievement>(a => a.BoardID == LegacyTestDatabase.BoardId + 1).Should().Be(count);
 
         // a second run (e.g. an upgrade that is continued) doesn't add them again
         new Migration1007 { Db = connection }.Up();
@@ -123,7 +123,7 @@ public class Migration1007Tests
         using var connection = this.db.Open();
 
         connection.Insert(
-            new Achievement { BoardID = TestDatabase.BoardId, Name = "Own", Icon = "trophy", Type = 1, Threshold = 1 });
+            new Achievement { BoardID = LegacyTestDatabase.BoardId, Name = "Own", Icon = "trophy", Type = 1, Threshold = 1 });
 
         new Migration1007 { Db = connection }.Up();
 

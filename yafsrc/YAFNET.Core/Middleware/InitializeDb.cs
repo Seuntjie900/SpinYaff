@@ -93,11 +93,10 @@ internal class InitializeDb : IHaveServiceLocator
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Gets the schema store of the engine (its connection test, 50-12).
+    /// Gets the schema store (its connection test, 50-12).
     /// </summary>
     private YAF.Types.Interfaces.Data.Stores.IDatabaseSchemaStore SchemaStore =>
-        Data.DataEngineStores.Resolve<YAF.Types.Interfaces.Data.Stores.IDatabaseSchemaStore>(
-            this.Get<Autofac.IComponentContext>());
+        this.Get<YAF.Types.Interfaces.Data.Stores.IDatabaseSchemaStore>();
 
     /// <summary>
     /// The invoke.

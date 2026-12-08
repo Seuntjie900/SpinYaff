@@ -32,7 +32,6 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Identity;
 using YAF.Tests.TestInfrastructure;

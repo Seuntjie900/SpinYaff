@@ -38,7 +38,6 @@ using Microsoft.Extensions.Options;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Services;
 using YAF.Core.Services.Profiles;

@@ -32,7 +32,6 @@ using Microsoft.Extensions.Caching.Memory;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Services;
 using YAF.Core.Services.Social;

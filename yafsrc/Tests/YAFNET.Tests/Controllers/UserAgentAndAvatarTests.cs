@@ -34,7 +34,6 @@ using Microsoft.Extensions.Logging;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Controllers;
 using YAF.Core.Extensions;

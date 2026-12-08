@@ -63,28 +63,13 @@ internal static class RepositoryStoreExtensions
 }
 
 /// <summary>
-/// Resolves a store of the configured data engine (50-05): the store registered with the key of the engine, the
-/// OrmLite store when the engine has no such store.
+/// Resolves a data store: the EF store, or the OrmLite store of the legacy upgrade inside a
+/// <see cref="DataEngineScope"/> of <see cref="DataEngines.OrmLite"/> (50-14).
 /// </summary>
 internal static class DataEngineStores
 {
     /// <summary>
-    /// The engine of <typeparamref name="TStore"/>: the engine of a <see cref="DataEngineScope"/>, otherwise the
-    /// engine of the configuration.
-    /// </summary>
-    /// <typeparam name="TStore">The store interface.</typeparam>
-    /// <param name="context">The component context.</param>
-    /// <returns>The engine (<see cref="DataEngines"/>).</returns>
-    public static string EngineOf<TStore>(IComponentContext context)
-        where TStore : class
-    {
-        return DataEngineScope.Engine ?? (context.TryResolve<IDataEngineSelector>(out var selector)
-                                              ? selector.EngineOf(typeof(TStore))
-                                              : DataEngines.OrmLite);
-    }
-
-    /// <summary>
-    /// Resolves the store of the engine of <typeparamref name="TStore"/>.
+    /// Resolves the store <typeparamref name="TStore"/>.
     /// </summary>
     /// <typeparam name="TStore">The store interface.</typeparam>
     /// <param name="context">The component context.</param>
@@ -93,9 +78,9 @@ internal static class DataEngineStores
     public static TStore Resolve<TStore>(IComponentContext context, params Parameter[] parameters)
         where TStore : class
     {
-        var engine = EngineOf<TStore>(context);
+        var engine = DataEngineScope.Engine;
 
-        return engine != DataEngines.OrmLite && context.IsRegisteredWithKey<TStore>(engine)
+        return engine != null && context.IsRegisteredWithKey<TStore>(engine)
                    ? context.ResolveKeyed<TStore>(engine, parameters)
                    : context.Resolve<TStore>(parameters);
     }
@@ -107,20 +92,37 @@ internal static class DataEngineStores
 internal static class DataStoreRegistration
 {
     /// <summary>
-    /// Registers the OrmLite data stores: each <c>YAF.Core.Data.OrmLite.OrmLite*Store</c> as its store interfaces.
-    /// A store is bound to the repository it is resolved for, so it is created per dependency.
+    /// Registers the stores of <c>YAF.Core.Data.Stores</c>, which only use the generic operations of the repository,
+    /// as their store interfaces. A store is bound to the repository it is resolved for, so it is created per
+    /// dependency.
     /// </summary>
     /// <param name="builder">The container builder.</param>
     public static void RegisterStores(ContainerBuilder builder)
     {
         builder.RegisterAssemblyTypes(typeof(DataStoreRegistration).Assembly)
             .Where(
+                t => t.Namespace == "YAF.Core.Data.Stores" && t.Name.EndsWith("Store", StringComparison.Ordinal) &&
+                     !t.IsAbstract && !t.IsGenericTypeDefinition)
+            .AsImplementedInterfaces().InstancePerDependency();
+    }
+
+    /// <summary>
+    /// Registers the OrmLite stores of the legacy upgrade: each <c>YAF.Core.Data.OrmLite.OrmLite*Store</c> with the key
+    /// <see cref="DataEngines.OrmLite"/> as its store interfaces.
+    /// </summary>
+    /// <param name="builder">The container builder.</param>
+    public static void RegisterLegacyStores(ContainerBuilder builder)
+    {
+        builder.RegisterAssemblyTypes(typeof(DataStoreRegistration).Assembly)
+            .Where(
                 t => t.Namespace == "YAF.Core.Data.OrmLite" && t.Name.StartsWith("OrmLite", StringComparison.Ordinal) &&
                      t.Name.EndsWith("Store", StringComparison.Ordinal) && !t.IsAbstract && !t.IsGenericTypeDefinition)
-            .AsImplementedInterfaces().InstancePerDependency();
-
-        builder.RegisterGeneric(typeof(OrmLite.OrmLiteEntityStore<>)).As(typeof(IEntityStore<>)).InstancePerDependency();
-        builder.RegisterGeneric(typeof(OrmLite.OrmLiteKeyedEntityStore<>)).As(typeof(IKeyedEntityStore<>))
+            .As(t => Array.ConvertAll(t.GetInterfaces(), i => (Service)new KeyedService(DataEngines.OrmLite, i)))
             .InstancePerDependency();
+
+        builder.RegisterGeneric(typeof(OrmLite.OrmLiteEntityStore<>)).Keyed(DataEngines.OrmLite, typeof(IEntityStore<>))
+            .InstancePerDependency();
+        builder.RegisterGeneric(typeof(OrmLite.OrmLiteKeyedEntityStore<>))
+            .Keyed(DataEngines.OrmLite, typeof(IKeyedEntityStore<>)).InstancePerDependency();
     }
 }

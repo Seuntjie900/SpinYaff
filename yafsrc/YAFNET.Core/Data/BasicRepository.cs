@@ -99,13 +99,13 @@ internal class BasicRepository<T> : IRepository<T>, IDataStoreHost
     {
         lock (this.stores)
         {
-            // a store per DataEngineScope engine (the legacy upgrade, 50-04); null: the engine of the configuration
+            // a store per DataEngineScope engine (the legacy upgrade, 50-04); null: the EF stores
             var key = (typeof(TStore), DataEngineScope.Engine);
 
             if (!this.stores.TryGetValue(key, out var store))
             {
                 var repository = new TypedParameter(typeof(IRepository<T>), this);
-                // the engine of the scope or the configuration (50-05), OrmLite when the engine has no such store
+                // the OrmLite store inside a legacy upgrade scope, otherwise the EF store (50-14)
                 store = DataEngineStores.Resolve<TStore>(this.scope, repository);
                 this.stores[key] = store;
             }

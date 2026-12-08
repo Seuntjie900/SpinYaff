@@ -253,8 +253,7 @@ public class PostingServiceTests : ServiceTestBase
 
         using (var db = this.Database.Open())
         {
-            ServiceStack.OrmLite.OrmLiteWriteExpressionsApi.UpdateOnly(
-                db,
+            db.UpdateOnly(
                 () => new User { NumPosts = 10 },
                 u => u.ID == this.Actors.MemberId);
         }
@@ -355,8 +354,7 @@ public class PostingServiceTests : ServiceTestBase
     {
         using (var db = this.Database.Open())
         {
-            ServiceStack.OrmLite.OrmLiteWriteExpressionsApi.UpdateOnly(
-                db,
+            db.UpdateOnly(
                 () => new Topic { Flags = (int)TopicFlags.Flags.IsLocked },
                 t => t.ID == this.topicId);
         }
@@ -517,8 +515,7 @@ public class PostingServiceTests : ServiceTestBase
     {
         using var db = this.Database.Open();
 
-        ServiceStack.OrmLite.OrmLiteWriteExpressionsApi.UpdateOnly(
-            db,
+        db.UpdateOnly(
             () => new Forum { Flags = (int)ForumFlags.Flags.IsLocked },
             f => f.ID == this.Actors.ForumId);
     }
@@ -527,11 +524,11 @@ public class PostingServiceTests : ServiceTestBase
     {
         using var db = this.Database.Open();
 
-        var forum = ServiceStack.OrmLite.OrmLiteReadApi.SingleById<Forum>(db, this.Actors.ForumId);
+        var forum = db.SingleById<Forum>(this.Actors.ForumId);
         forum.Flags = (int)ForumFlags.Flags.IsModerated;
         configure?.Invoke(forum);
 
-        ServiceStack.OrmLite.OrmLiteWriteApi.Update(db, forum);
+        db.Update(forum);
     }
 
     private void DetectSpam(SpamPostHandling handling)

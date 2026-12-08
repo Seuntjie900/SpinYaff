@@ -30,7 +30,6 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
 
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Interfaces.Services;
