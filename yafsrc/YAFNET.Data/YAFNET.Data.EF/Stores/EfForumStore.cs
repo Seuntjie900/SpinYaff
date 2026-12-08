@@ -382,7 +382,9 @@ internal class EfForumStore(IRepository<Forum> repository, IYafDbContextFactory 
         // sub queries
         var total = query;
 
-        return await query.OrderBy(q => q.a.SortOrder).ThenBy(q => q.b.SortOrder).OrmLitePage(pageIndex, pageSize).Select(
+        // the IDs break ties of the sort order, so that the pages do not overlap or skip forums
+        return await query.OrderBy(q => q.a.SortOrder).ThenBy(q => q.a.ID).ThenBy(q => q.b.SortOrder).ThenBy(q => q.b.ID)
+                   .OrmLitePage(pageIndex, pageSize).Select(
                    q => new ForumRead
                    {
                        CategoryID = q.a.ID,

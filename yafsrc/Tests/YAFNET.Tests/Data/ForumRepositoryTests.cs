@@ -276,6 +276,28 @@ public class ForumRepositoryTests
     }
 
     [Test]
+    [Description("The pages of the forum index neither overlap nor skip forums when forums share a sort order")]
+    public async Task ListReadAsync_Pages_With_Equal_Sort_Order_Test()
+    {
+        var forumIds = Enumerable.Range(1, 25)
+            .Select(i => this.db.AddForum($"Forum {i}", this.category, f => f.SortOrder = 0))
+            .ToList();
+
+        forumIds.ForEach(id => this.board.GrantAccess(this.alice, id));
+
+        var listed = new List<int>();
+
+        for (var page = 0; page < 3; page++)
+        {
+            var forums = await this.Forums.ListReadAsync(TestDatabase.BoardId, this.alice, null, null, false, page, 10);
+
+            listed.AddRange(forums.Select(f => f.ForumID));
+        }
+
+        listed.Should().Equal(forumIds.Order(), "the forum ID breaks the tie of the sort order");
+    }
+
+    [Test]
     [Description("A forum without read access is listed (no access) unless it is hidden, a hidden forum with read access is listed")]
     public async Task ListReadAsync_No_Access_And_Hidden_Test()
     {
