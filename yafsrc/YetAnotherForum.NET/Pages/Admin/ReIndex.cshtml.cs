@@ -194,9 +194,14 @@ public class ReIndexModel : AdminPage
     /// <returns>The page with the message.</returns>
     private IActionResult NotifyResult(ServiceResult<string> result)
     {
-        return result.Succeeded
-                   ? this.PageBoardContext.Notify(result.Value.IsSet() ? result.Value : "Done", MessageTypes.success)
-                   : this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
+        if (!result.Succeeded)
+        {
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
+        }
+
+        var message = result.Value.IsSet() ? result.Value : "Done";
+
+        return this.PageBoardContext.Notify(message, MessageTypes.success);
     }
 
     /// <summary>
