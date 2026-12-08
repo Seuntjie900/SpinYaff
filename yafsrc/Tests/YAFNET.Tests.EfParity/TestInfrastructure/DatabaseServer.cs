@@ -30,8 +30,8 @@ using System.IO;
 using YAF.Data.EF;
 
 /// <summary>
-/// The database server of the tests (50-13): PostgreSQL by default, SQL Server or MySQL with the environment variable
-/// <c>YAF_TEST_PROVIDER</c> (<c>PostgreSQL</c>, <c>SqlServer</c>, <c>MySql</c>). Each fixture works on its own
+/// The database server of the tests (50-13): PostgreSQL by default, SQL Server, MySQL or SQLite with the environment
+/// variable <c>YAF_TEST_PROVIDER</c> (<c>PostgreSQL</c>, <c>SqlServer</c>, <c>MySql</c>, <c>Sqlite</c>). Each fixture works on its own
 /// database. Without a server the tests are ignored.
 /// </summary>
 public abstract class DatabaseServer
@@ -89,7 +89,7 @@ public abstract class DatabaseServer
     /// </summary>
     /// <param name="prefix">The prefix of the database name.</param>
     /// <returns>The connection string of the database.</returns>
-    public string CreateDatabase(string prefix)
+    public virtual string CreateDatabase(string prefix)
     {
         var name = $"{prefix}_{Guid.NewGuid():N}"[..Math.Min(prefix.Length + 33, 63)].ToLowerInvariant();
 
@@ -109,7 +109,7 @@ public abstract class DatabaseServer
     /// Drops a database of the tests.
     /// </summary>
     /// <param name="connectionString">The connection string of the database.</param>
-    public void DropDatabase(string connectionString)
+    public virtual void DropDatabase(string connectionString)
     {
         // YAF_TEST_KEEP_DATABASES=1 keeps the databases of a run to look at
         if (connectionString == null || Environment.GetEnvironmentVariable("YAF_TEST_KEEP_DATABASES") == "1")
@@ -185,6 +185,27 @@ public abstract class DatabaseServer
     /// <param name="name">The name.</param>
     /// <returns>The quoted name.</returns>
     public abstract string Quote(string name);
+
+    /// <summary>
+    /// The text of a column value in the compared rows, where both engines store the same value in different text.
+    /// </summary>
+    /// <param name="value">The value as text.</param>
+    /// <returns>The text to compare.</returns>
+    public virtual string NormalizeCell(string value)
+    {
+        return value;
+    }
+
+    /// <summary>
+    /// A known difference between the date OrmLite reads and the one EF reads (the EF date plus this value is a valid
+    /// OrmLite date), zero if there is none.
+    /// </summary>
+    /// <param name="value">The date EF read.</param>
+    /// <returns>The shift.</returns>
+    public virtual TimeSpan OrmLiteDateShift(DateTime value)
+    {
+        return TimeSpan.Zero;
+    }
 
     /// <summary>
     /// The SQL of the table names of the database (one column), ordered.
@@ -309,8 +330,9 @@ public abstract class DatabaseServer
         {
             "sqlserver" => new SqlServerDatabaseServer(),
             "mysql" => new MySqlDatabaseServer(),
+            "sqlite" => new SqliteDatabaseServer(),
             null or "" or "postgresql" => new PostgreSqlDatabaseServer(),
-            _ => throw new ArgumentOutOfRangeException(nameof(provider), provider, "YAF_TEST_PROVIDER: PostgreSQL, SqlServer or MySql")
+            _ => throw new ArgumentOutOfRangeException(nameof(provider), provider, "YAF_TEST_PROVIDER: PostgreSQL, SqlServer, MySql or Sqlite")
         };
     }
 }

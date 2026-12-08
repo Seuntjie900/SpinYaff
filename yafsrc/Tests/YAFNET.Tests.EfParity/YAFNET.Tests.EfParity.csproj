@@ -20,6 +20,8 @@
     <!-- 50-13: the MySQL providers (YAF_TEST_PROVIDER=MySql) -->
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.MySql\YAFNET.Data.MySql.csproj" />
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.MySql\YAFNET.Data.EF.MySql.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.Sqlite\YAFNET.Data.EF.Sqlite.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Update="expected-differences.*.json" CopyToOutputDirectory="Always" />

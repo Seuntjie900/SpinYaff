@@ -52,7 +52,7 @@ public class MaintenanceParityTests
 
     private IDatabaseMaintenanceStore ef;
 
-    private static string ServerName => DatabaseServer.Current.Name switch { "SqlServer" => "Microsoft SQL Server", "MySql" => "MySQL", _ => "PostgreSQL" };
+    private static string ServerName => DatabaseServer.Current.Name switch { "SqlServer" => "Microsoft SQL Server", "MySql" => "MySQL", "Sqlite" => "SQLite", _ => "PostgreSQL" };
 
     [OneTimeSetUp]
     public async Task CreateAsync()
@@ -94,7 +94,16 @@ public class MaintenanceParityTests
 
         var version = await this.ef.GetVersionAsync();
 
-        version.Should().StartWith($"{ServerName} ").And.Be(await this.ormLite.GetVersionAsync());
+        if (DatabaseServer.Current is SqliteDatabaseServer)
+        {
+            // the version of the SQLite library: EF's Microsoft.Data.Sqlite and OrmLite's System.Data.SQLite bring their own
+            version.Should().StartWith($"{ServerName} 3.");
+            (await this.ormLite.GetVersionAsync()).Should().StartWith($"{ServerName} 3.");
+        }
+        else
+        {
+            version.Should().StartWith($"{ServerName} ").And.Be(await this.ormLite.GetVersionAsync());
+        }
 
         var size = await this.ef.GetSizeAsync();
 
@@ -106,6 +115,14 @@ public class MaintenanceParityTests
     {
         var efInfo = await this.ef.GetFragmentationInfoAsync();
         var ormLiteInfo = await this.ormLite.GetFragmentationInfoAsync();
+
+        if (DatabaseServer.Current is SqliteDatabaseServer)
+        {
+            // SQLite has no fragmentation statistics
+            efInfo.Should().Be($"Not Supported by {ServerName} Server").And.Be(ormLiteInfo);
+
+            return;
+        }
 
         efInfo.Should().Contain(DatabaseServer.Current.Name switch { "SqlServer" => "TableName : yaf_Message ", "MySql" => ".yaf_Message ", _ => "tblname : yaf_Message " }).And.EndWith("\r\n");
 
@@ -170,6 +187,7 @@ public class MaintenanceParityTests
         {
             "SqlServer" => "select value from generate_series(1, 1001)",
             "MySql" => "select 1 from information_schema.collations a, information_schema.collations b limit 1001",
+            "Sqlite" => "with recursive n(x) as (select 1 union all select x + 1 from n where x < 1001) select x from n",
             _ => "select generate_series(1, 1001)"
         };
 
@@ -177,6 +195,15 @@ public class MaintenanceParityTests
         this.ef.RunSql(rows, 30).ToString().Should().Be(this.ormLite.RunSql(rows, 30).ToString());
 
         const string Wrong = "select * from no_such_table";
+
+        if (DatabaseServer.Current is SqliteDatabaseServer)
+        {
+            // the libraries word the error of SQLite differently
+            this.ef.RunSql(Wrong, 30).Error.Should().Contain("no such table: no_such_table");
+            this.ormLite.RunSql(Wrong, 30).Error.Should().Contain("no such table: no_such_table");
+
+            return;
+        }
 
         this.ef.RunSql(Wrong, 30).Error.Should().Contain("no_such_table").And.Be(this.ormLite.RunSql(Wrong, 30).Error);
     }
@@ -188,6 +215,19 @@ public class MaintenanceParityTests
 
         store.TestConnection(out var message).Should().BeTrue();
         message.Should().BeEmpty();
+
+        if (DatabaseServer.Current is SqliteDatabaseServer)
+        {
+            // SQLite creates a missing database file: a file in a missing folder can't be opened
+            var unreachable = DatabaseServer.Current.WithDatabase(
+                this.database,
+                System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"yaf_no_such_folder_{Guid.NewGuid():N}", "yaf.db"));
+
+            new EfDatabaseSchemaStore(new Contexts(unreachable)).TestConnection(out message).Should().BeFalse();
+            message.Should().Contain("unable to open database file");
+
+            return;
+        }
 
         var missing = DatabaseServer.Current.WithDatabase(this.database, "yaf_no_such_database");
         new EfDatabaseSchemaStore(new Contexts(missing)).TestConnection(out message).Should().BeFalse();

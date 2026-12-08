@@ -210,7 +210,7 @@ public sealed class ParityForum : IAsyncDisposable
 
             for (var i = 0; i < reader.FieldCount; i++)
             {
-                row.Append(reader.GetName(i)).Append('=').Append(reader.IsDBNull(i) ? "null" : Convert.ToString(reader.GetValue(i), System.Globalization.CultureInfo.InvariantCulture)).Append(ParityResult.Separator);
+                row.Append(reader.GetName(i)).Append('=').Append(reader.IsDBNull(i) ? "null" : DatabaseServer.Current.NormalizeCell(Convert.ToString(reader.GetValue(i), System.Globalization.CultureInfo.InvariantCulture))).Append(ParityResult.Separator);
             }
 
             rows.Add(row.ToString());
@@ -283,7 +283,23 @@ public sealed record ParityResult<TResult>(EngineRun<TResult> OrmLite, EngineRun
         this.Ef.Result.Should().BeEquivalentTo(
             this.OrmLite.Result,
             options => options.PreferringRuntimeMemberTypes()
-                .Using<DateTime>(date => date.Subject.Should().BeCloseTo(date.Expectation, TimeSpan.FromMilliseconds(1)))
+                .Using<DateTime>(
+                    date =>
+                    {
+                        // a known read difference of the provider (SQLite: OrmLite reads a date without time zone as
+                        // local time; it wrote the date as an SQL literal, which has no fraction of a second)
+                        var shift = DatabaseServer.Current.OrmLiteDateShift(date.Subject);
+
+                        if (shift != TimeSpan.Zero
+                            && date.Subject > DateTime.MinValue.AddDays(1)
+                            && date.Subject < DateTime.MaxValue.AddDays(-1)
+                            && (date.Subject + shift - date.Expectation).Duration() < TimeSpan.FromSeconds(1))
+                        {
+                            return;
+                        }
+
+                        date.Subject.Should().BeCloseTo(date.Expectation, TimeSpan.FromMilliseconds(1));
+                    })
                 .WhenTypeIs<DateTime>());
 
         foreach (var (table, rows) in this.OrmLite.Rows)

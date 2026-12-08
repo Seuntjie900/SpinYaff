@@ -1,0 +1,55 @@
+[
+  // A new install (OrmLite, System.Data.SQLite) against the EF migrations (50-13: the baseline with the views)
+  {
+    "only": "OrmLite",
+    "pattern": "constraint yaf_\\w+ UNIQUE \\(.*\\)",
+    "reason": "OrmLite creates unique constraints (SQLite keeps no name of them, their index is sqlite_autoindex_*), EF unique indexes with the name of the constraint (an EF alternate key would make the columns read-only). The same columns, the same uniqueness."
+  },
+  {
+    "only": "EF",
+    "pattern": "index yaf_\\w+ UC_\\w+: UNIQUE \\(.*\\)",
+    "reason": "OrmLite creates unique constraints, EF unique indexes (see above)."
+  },
+  {
+    "only": "OrmLite",
+    "pattern": "column yaf_\\w+\\.\\w+ (INTEGER|NVARCHAR\\(56\\)) null pk1",
+    "reason": "OrmLite does not write NOT NULL for a primary key column, EF does. An INTEGER PRIMARY KEY is the rowid and never NULL; the text keys of the identity tables (and the user of the claims, the key of the OrmLite model) always get a value from the forum."
+  },
+  {
+    "only": "EF",
+    "pattern": "column yaf_\\w+\\.\\w+ (INTEGER|NVARCHAR\\(56\\)) not null pk1",
+    "reason": "See above: EF writes NOT NULL for the primary key columns."
+  },
+  {
+    "only": "OrmLite",
+    "pattern": "(table yaf_Migration autoincrement|column yaf_Migration\\..*)",
+    "reason": "The history table of the OrmLite Migrator is no forum model; the EF migrations have their own history table (50-04)."
+  },
+
+  // An upgraded 3.2.19 database against a new install (as on the other databases)
+  {
+    "only": "Upgraded",
+    "pattern": "column yaf_Active\\.UserAgent NVARCHAR\\(500\\) null",
+    "reason": "3.2.19 created the column with 500 characters, the model has 300; the upgrade keeps the wider column (no data loss). On SQLite the length is no limit anyway."
+  },
+  {
+    "only": "NewInstall",
+    "pattern": "column yaf_Active\\.UserAgent NVARCHAR\\(300\\) null",
+    "reason": "See the upgraded database: the new install has the 300 characters of the model."
+  },
+  {
+    "only": "Upgraded",
+    "pattern": "column yaf_AspNetUsers\\.Profile_(Facebook|XMPP) NVARCHAR\\((400|255)\\) null|column yaf_Message\\.ReferenceMessageId NVARCHAR\\(255\\) null",
+    "reason": "Columns of 3.2.19 that are no longer in the models; the upgrade does not drop them (UpgradeTests snapshot 3.2.19-Sqlite.schema.txt). EF does not map them, they are nullable."
+  },
+  {
+    "only": "Upgraded",
+    "pattern": "column yaf_MessageReportedAudit\\.ReportText NVARCHAR\\(4000\\) null|column yaf_Tag\\.TagName NVARCHAR\\(8000\\) not null",
+    "reason": "Migration1005 makes the columns max text; SQLite cannot alter a column, OrmLite leaves the declared type. SQLite only keeps the affinity of a type (TEXT for both), the length is no limit: the same values are stored."
+  },
+  {
+    "only": "NewInstall",
+    "pattern": "column yaf_MessageReportedAudit\\.ReportText NVARCHAR\\(1000000\\) null|column yaf_Tag\\.TagName NVARCHAR\\(1000000\\) not null",
+    "reason": "See the upgraded database: the new install has the max text of the model."
+  }
+]

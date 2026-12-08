@@ -44,7 +44,7 @@ public class EngineInstallParityTests
     /// The values of a new install that differ between two installs: dates, keys and hashes of the accounts.
     /// </summary>
     private static readonly Regex Volatile = new(
-        @"^(?:\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}|\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}Z|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|AQAAAA.*|[A-Z0-9]{32})$",
+        @"^(?:\d{2}/\d{2}/\d{4} \d{2}:\d{2}:\d{2}|\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}(?:\.\d+)?Z?|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|AQAAAA.*|[A-Z0-9]{32})$",
         RegexOptions.CultureInvariant);
 
     [Test]
