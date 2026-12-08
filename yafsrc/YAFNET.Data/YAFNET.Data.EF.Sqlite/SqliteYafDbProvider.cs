@@ -196,6 +196,36 @@ internal class SqliteYafDbProvider(string providerName) : IYafDbProvider
         }
     }
 
+    /// <summary>
+    /// Sets the WAL journal mode, once per start (the mode is stored in the database file), so readers don't wait for
+    /// a writer. Not when the connection string sets a journal mode; an in-memory database keeps its own mode. Before
+    /// 50-14 the OrmLite provider did this (<c>SetSqliteDialectEvent</c>).
+    /// </summary>
+    /// <param name="connectionString">The configured connection string.</param>
+    public void Initialize(string connectionString)
+    {
+        if (string.IsNullOrWhiteSpace(connectionString)
+            || new DbConnectionStringBuilder { ConnectionString = connectionString }.ContainsKey("journal mode"))
+        {
+            return;
+        }
+
+        try
+        {
+            using var connection = new SqliteConnection(ConnectionString(connectionString));
+
+            connection.Open();
+
+            using var command = connection.CreateCommand();
+            command.CommandText = "PRAGMA journal_mode=WAL;";
+            command.ExecuteScalar();
+        }
+        catch (SqliteException)
+        {
+            // the journal mode is only an optimization, the next start tries it again
+        }
+    }
+
     /// <inheritdoc />
     public IYafFullTextSearchSql FullTextSearch => null;
 

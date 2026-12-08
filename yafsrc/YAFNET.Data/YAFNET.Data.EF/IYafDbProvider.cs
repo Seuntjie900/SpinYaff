@@ -80,4 +80,14 @@ public interface IYafDbProvider
     /// Gets the statements of the database tools of the host admin (50-12), <see langword="null"/> when the provider has none.
     /// </summary>
     IYafMaintenanceSql Maintenance { get; }
+
+    /// <summary>
+    /// Prepares the database once per start, before the first context of the forum is created (e.g. the WAL journal
+    /// mode of SQLite, 50-14). The provider handles its own errors: the start goes on.
+    /// </summary>
+    /// <param name="connectionString">The configured connection string.</param>
+    void Initialize(string connectionString)
+    {
+        // nothing to prepare
+    }
 }

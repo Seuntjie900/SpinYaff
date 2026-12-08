@@ -116,12 +116,17 @@ internal class YafDbContextFactory : IYafDbContextFactory
                         $"There is no EF provider for the database provider '{boardConfiguration.ConnectionProviderName}'.");
                 }
 
+                var connectionString = configuration.GetConnectionString("DefaultConnection");
+
+                // once per start, before the first context opens a connection
+                this.provider.Initialize(connectionString);
+
                 var names = this.provider.CreateNames(boardConfiguration.DatabaseObjectQualifier, null);
 
                 var options = new DbContextOptionsBuilder<YafDbContext>()
                     .UseYaf(
                         this.provider,
-                        configuration.GetConnectionString("DefaultConnection"),
+                        connectionString,
                         names,
                         boardConfiguration.SqlCommandTimeout)
                     .UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking)
