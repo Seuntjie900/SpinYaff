@@ -156,7 +156,7 @@ public class ContentStoreParityTests
                  return (list, count, page);
              })).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<Attachment>().GetMessageAttachments())).ShouldBeTheSame();
-        (await this.parity.RunAsync(l => l.GetRepository<Attachment>().GetUsages([this.attachmentId, this.attachmentId + 1, 999]))).ShouldBeTheSame().OrmLite.Result[this.attachmentId].Should().ContainSingle();
+        (await this.parity.RunAsync(l => l.GetRepository<Attachment>().GetUsages([this.attachmentId, this.attachmentId + 1, 999]))).ShouldBeTheSame().Ef.Result[this.attachmentId].Should().ContainSingle();
         (await this.parity.RunAsync(l => l.GetRepository<Attachment>().GetUsages([]))).ShouldBeTheSame();
     }
 
@@ -170,13 +170,13 @@ public class ContentStoreParityTests
     [Test]
     public async Task MessageHistory()
     {
-        (await this.parity.RunAsync(l => l.GetRepository<MessageHistory>().List(this.messageId, 30), "MessageHistory")).ShouldBeTheSame().OrmLite.Result.Should().HaveCount(3);
+        (await this.parity.RunAsync(l => l.GetRepository<MessageHistory>().List(this.messageId, 30), "MessageHistory")).ShouldBeTheSame().Ef.Result.Should().HaveCount(3);
     }
 
     [Test]
     public async Task ReportedMessages()
     {
-        (await this.parity.RunAsync(l => l.GetRepository<MessageReported>().ListReportedAsync(this.forumId))).ShouldBeTheSame().OrmLite.Result.Should().ContainSingle().Which.NumberOfReports.Should().Be(2);
+        (await this.parity.RunAsync(l => l.GetRepository<MessageReported>().ListReportedAsync(this.forumId))).ShouldBeTheSame().Ef.Result.Should().ContainSingle().Which.NumberOfReports.Should().Be(2);
         (await this.parity.RunAsync(l => l.GetRepository<MessageReported>().ListReportedAsync(-1))).ShouldBeTheSame();
     }
 
@@ -196,7 +196,7 @@ public class ContentStoreParityTests
     [Test]
     public async Task PrivateMessages()
     {
-        (await this.parity.RunAsync(l => l.GetRepository<PrivateMessage>().GetUserListAsync(this.adminId))).ShouldBeTheSame().OrmLite.Result.Should().HaveCount(2);
+        (await this.parity.RunAsync(l => l.GetRepository<PrivateMessage>().GetUserListAsync(this.adminId))).ShouldBeTheSame().Ef.Result.Should().HaveCount(2);
         (await this.parity.RunAsync(l => l.GetRepository<PrivateMessage>().GetLatestConversationUserAsync(this.adminId))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<PrivateMessage>().CountBoardMessages(BoardId))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<PrivateMessage>().GetConversationAsync(this.adminId, this.friendId), "PrivateMessage"))

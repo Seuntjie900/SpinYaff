@@ -39,7 +39,7 @@ using YAF.Types.Models;
 
 /// <summary>
 /// 50-11: the full-text search of PostgreSQL (the migration <c>FullTextSearch</c> and <see cref="EfFullTextSearchStore"/>)
-/// on a forum installed on the EF engine. The results are compared as sets of posts, as the Lucene search finds
+/// on an installed forum. The results are compared as sets of posts, as the Lucene search finds
 /// them: the readable forums, deleted and unapproved posts only for moderators, no deleted topics, no hidden content.
 /// </summary>
 [TestFixture]
@@ -89,11 +89,7 @@ public class FullTextSearchTests
 
         this.database = DatabaseServer.Current.CreateDatabase("yaf_fts");
 
-        var selector = new ParityForum.ParityEngineSelector { Engine = DataEngines.EF };
-
-        this.forum = await ForumApplication.InstallAsync(
-            this.database,
-            builder => builder.RegisterInstance(selector).As<IDataEngineSelector>());
+        this.forum = await ForumApplication.InstallAsync(this.database);
 
         var locator = BoardContext.Current;
 

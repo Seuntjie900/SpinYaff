@@ -24,31 +24,25 @@
 
 namespace YAF.Tests.EfParity;
 
-using Autofac;
 
 using YAF.Core.Context;
-using YAF.Core.Data;
-using YAF.Core.Data.OrmLite;
 using YAF.Data.EF.Infrastructure;
 using YAF.Data.EF.Stores;
 using YAF.Tests.EfParity.TestInfrastructure;
 using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
 using YAF.Types.Interfaces.Data.Stores;
 
 /// <summary>
 /// 50-12: the database tools of the host admin (version, size, fragmentation, shrink, re-index, recovery mode, run
-/// SQL) give the same results on both engines, on one database installed on the EF engine.
+/// SQL) on an installed forum. Their results were compared with the OrmLite tools until 50-14 removed them.
 /// </summary>
 [TestFixture]
 [NonParallelizable]
-public class MaintenanceParityTests
+public class MaintenanceStoreTests
 {
     private string database;
 
     private ForumApplication forum;
-
-    private IDatabaseMaintenanceStore ormLite;
 
     private IDatabaseMaintenanceStore ef;
 
@@ -59,19 +53,11 @@ public class MaintenanceParityTests
     {
         this.database = DatabaseServer.Current.CreateDatabase("yaf_maintenance");
 
-        var selector = new ParityForum.ParityEngineSelector { Engine = DataEngines.EF };
+        this.forum = await ForumApplication.InstallAsync(this.database);
 
-        this.forum = await ForumApplication.InstallAsync(
-            this.database,
-            builder => builder.RegisterInstance(selector).As<IDataEngineSelector>());
+        this.ef = BoardContext.Current.Get<IDatabaseMaintenanceStore>();
 
-        var locator = BoardContext.Current;
-
-        this.ormLite = new OrmLiteDatabaseMaintenanceStore(locator.Get<IDbAccess>());
-        this.ef = new EfDatabaseMaintenanceStore(locator.Get<IYafDbContextFactory>());
-
-        DataEngineStores.Resolve<IDatabaseMaintenanceStore>(locator.Get<IComponentContext>()).Should()
-            .BeOfType<EfDatabaseMaintenanceStore>("the forum runs on the EF engine");
+        this.ef.Should().BeOfType<EfDatabaseMaintenanceStore>();
     }
 
     [OneTimeTearDown]
@@ -89,37 +75,26 @@ public class MaintenanceParityTests
     [Test]
     public async Task The_Server_Its_Version_And_The_Size()
     {
-        this.ef.ServerName.Should().Be(ServerName).And.Be(this.ormLite.ServerName);
-        this.ef.SupportsRecoveryMode.Should().Be(DatabaseServer.Current is SqlServerDatabaseServer).And.Be(this.ormLite.SupportsRecoveryMode);
+        this.ef.ServerName.Should().Be(ServerName);
+        this.ef.SupportsRecoveryMode.Should().Be(DatabaseServer.Current is SqlServerDatabaseServer);
 
         var version = await this.ef.GetVersionAsync();
 
-        if (DatabaseServer.Current is SqliteDatabaseServer)
-        {
-            // the version of the SQLite library: EF's Microsoft.Data.Sqlite and OrmLite's System.Data.SQLite bring their own
-            version.Should().StartWith($"{ServerName} 3.");
-            (await this.ormLite.GetVersionAsync()).Should().StartWith($"{ServerName} 3.");
-        }
-        else
-        {
-            version.Should().StartWith($"{ServerName} ").And.Be(await this.ormLite.GetVersionAsync());
-        }
+        // the version of the server (on SQLite of the library)
+        version.Should().MatchRegex($@"^{ServerName} \d+");
 
-        var size = await this.ef.GetSizeAsync();
-
-        size.Should().BePositive().And.Be(await this.ormLite.GetSizeAsync());
+        (await this.ef.GetSizeAsync()).Should().BePositive();
     }
 
     [Test]
     public async Task The_Fragmentation_Has_A_Line_Per_Table()
     {
         var efInfo = await this.ef.GetFragmentationInfoAsync();
-        var ormLiteInfo = await this.ormLite.GetFragmentationInfoAsync();
 
         if (DatabaseServer.Current is SqliteDatabaseServer)
         {
             // SQLite has no fragmentation statistics
-            efInfo.Should().Be($"Not Supported by {ServerName} Server").And.Be(ormLiteInfo);
+            efInfo.Should().Be($"Not Supported by {ServerName} Server");
 
             return;
         }
@@ -127,7 +102,7 @@ public class MaintenanceParityTests
         efInfo.Should().Contain(DatabaseServer.Current.Name switch { "SqlServer" => "TableName : yaf_Message ", "MySql" => ".yaf_Message ", _ => "tblname : yaf_Message " }).And.EndWith("\r\n");
 
         // the estimates (and on SQL Server the order, by the fragmentation) can change between the calls, the lines and their columns not
-        Shape(efInfo).Should().BeEquivalentTo(Shape(ormLiteInfo));
+        Shape(efInfo).Should().BeEquivalentTo(Shape(await this.ef.GetFragmentationInfoAsync()));
     }
 
     [Test]
@@ -139,33 +114,30 @@ public class MaintenanceParityTests
             // second shrink finds nothing left
             var shrunk = await this.ef.ShrinkAsync("yaf_");
 
-            (await this.ormLite.ShrinkAsync("yaf_")).Should().BeOneOf([null, shrunk]);
             (await this.ef.ShrinkAsync("yaf_")).Should().BeOneOf([null, shrunk]);
         }
         else
         {
-            (await this.ef.ShrinkAsync("yaf_")).Should().Be(await this.ormLite.ShrinkAsync("yaf_"));
+            await this.ef.Invoking(s => s.ShrinkAsync("yaf_")).Should().NotThrowAsync();
         }
 
-        (await this.ef.ReIndexAsync("yaf_")).Should().Be(await this.ormLite.ReIndexAsync("yaf_"));
+        await this.ef.Invoking(s => s.ReIndexAsync("yaf_")).Should().NotThrowAsync();
 
         if (DatabaseServer.Current is SqlServerDatabaseServer)
         {
-            (await this.ef.ChangeRecoveryModeAsync("SIMPLE")).Should().Be(await this.ormLite.ChangeRecoveryModeAsync("SIMPLE"));
+            await this.ef.Invoking(s => s.ChangeRecoveryModeAsync("SIMPLE")).Should().NotThrowAsync();
 
             return;
         }
 
         await this.ef.Invoking(s => s.ChangeRecoveryModeAsync("FULL")).Should().ThrowAsync<NotSupportedException>()
             .WithMessage($"Not Supported by {ServerName} Server");
-        await this.ormLite.Invoking(s => s.ChangeRecoveryModeAsync("FULL")).Should().ThrowAsync<NotSupportedException>()
-            .WithMessage($"Not Supported by {ServerName} Server");
         await this.ef.Invoking(s => s.ChangeRecoveryModeAsync("FULL; drop table x")).Should()
             .ThrowAsync<ArgumentOutOfRangeException>();
     }
 
     [Test]
-    public void Run_Sql_Gives_The_Same_Result_Sets_Messages_And_Errors()
+    public void Run_Sql_Gives_The_Result_Sets_Messages_And_Errors()
     {
         const string Query = """select 1 as "One", null as "Nothing", 'a"b' as "Quote" union all select 2, 'x', 'c'""";
 
@@ -173,15 +145,15 @@ public class MaintenanceParityTests
 
         efResult.Error.Should().BeNull();
         efResult.ResultSets.Should().ContainSingle().Which.Rows.Should().HaveCount(2);
-        efResult.ToString().Should().Be(this.ormLite.RunSql(Query, 30).ToString());
+        efResult.ToString().Should().StartWith("RowNumber,One,Nothing,Quote").And.Contain("\"1\",\"1\",\"\",\"a\"\"b\"")
+            .And.Contain("\"2\",\"2\",\"x\",\"c\"");
 
         // MySQL quotes the names with backticks (no ANSI_QUOTES)
         var update = DatabaseServer.Current.Name == "MySql"
             ? "update `yaf_Board` set `Name` = `Name`"
             : """update "yaf_Board" set "Name" = "Name" """;
 
-        this.ef.RunSql(update, 30).ToString().Should().Be("1 Record(s) Affected" + Environment.NewLine)
-            .And.Be(this.ormLite.RunSql(update, 30).ToString());
+        this.ef.RunSql(update, 30).ToString().Should().Be("1 Record(s) Affected" + Environment.NewLine);
 
         var rows = DatabaseServer.Current.Name switch
         {
@@ -192,20 +164,17 @@ public class MaintenanceParityTests
         };
 
         this.ef.RunSql(rows, 30).ResultSets[0].Truncated.Should().BeTrue();
-        this.ef.RunSql(rows, 30).ToString().Should().Be(this.ormLite.RunSql(rows, 30).ToString());
 
         const string Wrong = "select * from no_such_table";
 
         if (DatabaseServer.Current is SqliteDatabaseServer)
         {
-            // the libraries word the error of SQLite differently
             this.ef.RunSql(Wrong, 30).Error.Should().Contain("no such table: no_such_table");
-            this.ormLite.RunSql(Wrong, 30).Error.Should().Contain("no such table: no_such_table");
 
             return;
         }
 
-        this.ef.RunSql(Wrong, 30).Error.Should().Contain("no_such_table").And.Be(this.ormLite.RunSql(Wrong, 30).Error);
+        this.ef.RunSql(Wrong, 30).Error.Should().Contain("no_such_table");
     }
 
     [Test]

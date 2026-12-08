@@ -38,32 +38,29 @@ using YAF.Data.EF.Migrations;
 using YAF.Tests.EfParity.TestInfrastructure;
 
 /// <summary>
-/// 50-03: the schema of a fresh OrmLite install, of a 3.2.19 database upgraded by the forum and of the schema
-/// the EF model creates. Every difference must be in <c>expected-differences.json</c>, with its reason.
+/// 50-03: the schema of a new install, of a 3.2.19 database upgraded by the forum and of the schema the EF
+/// migrations create. Every difference must be in <c>expected-differences.json</c>, with its reason. (Until 50-14 the
+/// new install was also compared with an install of the OrmLite engine.)
 /// </summary>
 [TestFixture]
 [NonParallelizable]
-public class SchemaParityTests
+public class SchemaTests
 {
     private readonly HashSet<ExpectedDifference> used = [];
 
     private IReadOnlyList<ExpectedDifference> expected;
 
-    private string ormLiteDatabase;
+    private string installDatabase;
 
     private string efDatabase;
 
     private string upgradedDatabase;
 
-    private SortedSet<string> ormLite;
+    private SortedSet<string> install;
 
     private SortedSet<string> ef;
 
     private SortedSet<string> upgraded;
-
-    private string upgradedEfDatabase;
-
-    private SortedSet<string> upgradedEf;
 
     [OneTimeSetUp]
     public async Task CreateDatabasesAsync()
@@ -72,12 +69,12 @@ public class SchemaParityTests
             await File.ReadAllTextAsync(Path.Combine(AppContext.BaseDirectory, $"expected-differences.{DatabaseServer.Current.Name}.json")),
             new JsonSerializerOptions { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip });
 
-        // A: a new install of the forum (OrmLite)
-        this.ormLiteDatabase = DatabaseServer.Current.CreateDatabase("yaf_schema_orm");
+        // A: a new install of the forum
+        this.installDatabase = DatabaseServer.Current.CreateDatabase("yaf_schema_new");
 
-        await using (await ForumApplication.InstallAsync(this.ormLiteDatabase))
+        await using (await ForumApplication.InstallAsync(this.installDatabase))
         {
-            this.ormLite = await DatabaseServer.Current.ReadSchemaAsync(this.ormLiteDatabase);
+            this.install = await DatabaseServer.Current.ReadSchemaAsync(this.installDatabase);
         }
 
         // B: the EF migrations (50-04: the baseline with the views) on an empty database
@@ -90,7 +87,8 @@ public class SchemaParityTests
 
         this.ef = await DatabaseServer.Current.ReadSchemaAsync(this.efDatabase);
 
-        // C: the 3.2.19 snapshot of the upgrade tests, upgraded by the first request of the forum
+        // C: the 3.2.19 snapshot of the upgrade tests, upgraded by the first request of the forum: the legacy upgrade
+        // steps (OrmLite), then the baseline is stamped (50-04)
         this.upgradedDatabase = DatabaseServer.Current.CreateDatabase("yaf_schema_upg");
         await DatabaseServer.Current.RestoreSnapshotAsync(this.upgradedDatabase);
 
@@ -100,75 +98,35 @@ public class SchemaParityTests
         }
 
         this.upgraded = await DatabaseServer.Current.ReadSchemaAsync(this.upgradedDatabase);
-
-        // D: the same snapshot upgraded on the EF engine: the OrmLite upgrade steps, then the baseline is stamped (50-04)
-        this.upgradedEfDatabase = DatabaseServer.Current.CreateDatabase("yaf_schema_upg_ef");
-        await DatabaseServer.Current.RestoreSnapshotAsync(this.upgradedEfDatabase);
-
-        var selector = new ParityForum.ParityEngineSelector { Engine = DataEngines.EF };
-
-        await using (var forum = await ForumApplication.StartAsync(
-                         this.upgradedEfDatabase,
-                         builder => builder.RegisterInstance(selector).As<IDataEngineSelector>()))
-        {
-            await RequestAsync(forum);
-        }
-
-        this.upgradedEf = await DatabaseServer.Current.ReadSchemaAsync(this.upgradedEfDatabase);
     }
 
     [OneTimeTearDown]
     public void DropDatabases()
     {
-        DatabaseServer.Current.DropDatabase(this.ormLiteDatabase);
+        DatabaseServer.Current.DropDatabase(this.installDatabase);
         DatabaseServer.Current.DropDatabase(this.efDatabase);
         DatabaseServer.Current.DropDatabase(this.upgradedDatabase);
-        DatabaseServer.Current.DropDatabase(this.upgradedEfDatabase);
     }
 
     [Test]
     [Order(1)]
-    public void The_EF_Schema_Is_The_Schema_Of_A_New_Install()
+    public void A_New_Install_Has_The_Schema_Of_The_EF_Migrations()
     {
-        var differences = SchemaSnapshot.Diff("OrmLite", this.ormLite, "EF", this.ef, this.expected, this.used);
+        var differences = SchemaSnapshot.Diff("NewInstall", this.install, "EF", this.ef, [], new HashSet<ExpectedDifference>());
 
         differences.Should().BeEmpty(string.Join(Environment.NewLine, differences));
-        this.ormLite.Should().Contain(f => f.StartsWith("table ", StringComparison.Ordinal));
-    }
-
-    [Test]
-    [Order(1)]
-    public async Task The_EF_Tables_Have_The_Column_Order_Of_A_New_Install()
-    {
-        // the snapshot leaves out the order; select * and the row comparisons of the parity tests see it (without the
-        // history tables of both and the generated columns of the full-text search, 50-11)
-        var ormLiteOrder = await ColumnOrderAsync(this.ormLiteDatabase);
-        var efOrder = await ColumnOrderAsync(this.efDatabase);
-
-        var differences = ormLiteOrder.Except(efOrder).Select(t => $"OrmLite {t}")
-            .Concat(efOrder.Except(ormLiteOrder).Select(t => $"EF      {t}")).OrderBy(t => t[8..], StringComparer.Ordinal).ToList();
-
-        differences.Should().BeEmpty(string.Join(Environment.NewLine, differences));
+        this.install.Should().Contain(f => f.StartsWith("table ", StringComparison.Ordinal));
     }
 
     [Test]
     [Order(2)]
-    public void An_Upgraded_Database_Has_The_Schema_Of_A_New_Install()
+    public async Task An_Upgraded_Database_Has_The_Schema_Of_A_New_Install_And_Stamps_The_Baseline()
     {
-        var differences = SchemaSnapshot.Diff("Upgraded", this.upgraded, "NewInstall", this.ormLite, this.expected, this.used);
-
-        differences.Should().BeEmpty(string.Join(Environment.NewLine, differences));
-    }
-
-    [Test]
-    [Order(2)]
-    public async Task The_EF_Upgrade_Gives_The_Schema_Of_The_OrmLite_Upgrade_And_Stamps_The_Baseline()
-    {
-        var differences = SchemaSnapshot.Diff("UpgradedOrmLite", this.upgraded, "UpgradedEF", this.upgradedEf, this.expected, this.used);
+        var differences = SchemaSnapshot.Diff("Upgraded", this.upgraded, "NewInstall", this.install, this.expected, this.used);
 
         differences.Should().BeEmpty(string.Join(Environment.NewLine, differences));
 
-        await using var context = EfContexts.Create(this.upgradedEfDatabase);
+        await using var context = EfContexts.Create(this.upgradedDatabase);
 
         (await context.Database.GetAppliedMigrationsAsync()).Should().Equal(context.Database.GetMigrations());
     }
@@ -220,29 +178,6 @@ public class SchemaParityTests
     {
         this.expected.Except(this.used).Select(e => $"{e.Only}: {e.Pattern}").Should().BeEmpty(
             "an expected difference that no longer occurs is removed from expected-differences.json");
-    }
-
-    /// <summary>
-    /// The columns of each table of the forum, in their order.
-    /// </summary>
-    /// <param name="connectionString">The connection string.</param>
-    /// <returns>One line per table: its name and its columns.</returns>
-    private async static Task<List<string>> ColumnOrderAsync(string connectionString)
-    {
-        await using var connection = await DatabaseServer.Current.OpenAsync(connectionString);
-        await using var command = connection.CreateCommand();
-
-        command.CommandText = DatabaseServer.Current.ColumnOrderSql;
-        await using var reader = await command.ExecuteReaderAsync();
-
-        var tables = new List<string>();
-
-        while (await reader.ReadAsync())
-        {
-            tables.Add(reader.GetString(0));
-        }
-
-        return tables;
     }
 
     /// <summary>

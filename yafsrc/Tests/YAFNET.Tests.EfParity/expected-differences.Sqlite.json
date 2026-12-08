@@ -1,32 +1,32 @@
 [
-  // A new install (OrmLite, System.Data.SQLite) against the EF migrations (50-13: the baseline with the views)
+  // An upgraded 3.2.19 database (created by OrmLite) against a new install (the EF migrations): what OrmLite creates differently
   {
-    "only": "OrmLite",
+    "only": "Upgraded",
     "pattern": "constraint yaf_\\w+ UNIQUE \\(.*\\)",
     "reason": "OrmLite creates unique constraints (SQLite keeps no name of them, their index is sqlite_autoindex_*), EF unique indexes with the name of the constraint (an EF alternate key would make the columns read-only). The same columns, the same uniqueness."
   },
   {
-    "only": "EF",
+    "only": "NewInstall",
     "pattern": "index yaf_\\w+ UC_\\w+: UNIQUE \\(.*\\)",
     "reason": "OrmLite creates unique constraints, EF unique indexes (see above)."
   },
   {
-    "only": "OrmLite",
+    "only": "Upgraded",
     "pattern": "column yaf_\\w+\\.\\w+ (INTEGER|NVARCHAR\\(56\\)) null pk1",
     "reason": "OrmLite does not write NOT NULL for a primary key column, EF does. An INTEGER PRIMARY KEY is the rowid and never NULL; the text keys of the identity tables (and the user of the claims, the key of the OrmLite model) always get a value from the forum."
   },
   {
-    "only": "EF",
+    "only": "NewInstall",
     "pattern": "column yaf_\\w+\\.\\w+ (INTEGER|NVARCHAR\\(56\\)) not null pk1",
     "reason": "See above: EF writes NOT NULL for the primary key columns."
   },
   {
-    "only": "OrmLite",
+    "only": "Upgraded",
     "pattern": "(table yaf_Migration autoincrement|column yaf_Migration\\..*)",
     "reason": "The history table of the OrmLite Migrator is no forum model; the EF migrations have their own history table (50-04)."
   },
 
-  // An upgraded 3.2.19 database against a new install (as on the other databases)
+  // An upgraded 3.2.19 database against a new install: what the upgrade keeps of 3.2.19
   {
     "only": "Upgraded",
     "pattern": "column yaf_Active\\.UserAgent NVARCHAR\\(500\\) null",

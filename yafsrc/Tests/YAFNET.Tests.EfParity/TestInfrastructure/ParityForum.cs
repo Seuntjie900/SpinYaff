@@ -38,10 +38,10 @@ using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
-/// The parity harness of the data stores (50-06): an installed forum (and its seed) is the template database, each
-/// run of an operation starts on a fresh copy of it (<c>CREATE DATABASE ... TEMPLATE</c>). An operation runs once with
-/// the OrmLite stores and once with the EF stores, and the results, the rows of the tables and the repository events
-/// are compared.
+/// The harness of the store tests (50-06): an installed forum (and its seed) is the template database, each run of an
+/// operation starts on a fresh copy of it (<c>CREATE DATABASE ... TEMPLATE</c>). The result of the operation, the rows
+/// of the tables and the repository events are compared with the run of the OrmLite stores, recorded before 50-14
+/// removed them (<see cref="StoreSnapshots"/>).
 /// </summary>
 public sealed class ParityForum : IAsyncDisposable
 {
@@ -49,15 +49,13 @@ public sealed class ParityForum : IAsyncDisposable
 
     private readonly string working;
 
-    private readonly ParityEngineSelector selector;
-
     private readonly ForumApplication forum;
 
-    private ParityForum(string template, string working, ParityEngineSelector selector, ForumApplication forum)
+    private ParityForum(string template, string working, ForumApplication forum, DateTime reference)
     {
+        this.Reference = reference;
         this.template = template;
         this.working = working;
-        this.selector = selector;
         this.forum = forum;
     }
 
@@ -67,13 +65,19 @@ public sealed class ParityForum : IAsyncDisposable
     public static BoardContext Locator => BoardContext.Current;
 
     /// <summary>
+    /// Gets the time the forum was seeded: the recorded dates near it are relative to it (<see cref="StoreSnapshots"/>).
+    /// </summary>
+    public DateTime Reference { get; }
+
+    /// <summary>
     /// Installs the forum into a template database, seeds it, and starts the forum on a copy.
     /// </summary>
     /// <param name="prefix">The prefix of the database names.</param>
-    /// <param name="seed">The seed, run with OrmLite after the install.</param>
+    /// <param name="seed">The seed, run after the install.</param>
     /// <returns>The harness.</returns>
     public async static Task<ParityForum> CreateAsync(string prefix, Func<BoardContext, Task> seed = null)
     {
+        var reference = DateTime.UtcNow;
         var template = DatabaseServer.Current.CreateDatabase($"{prefix}_t");
 
         await using (var install = await ForumApplication.InstallAsync(template))
@@ -90,41 +94,51 @@ public sealed class ParityForum : IAsyncDisposable
 
         CopyDatabase(template, working);
 
-        var selector = new ParityEngineSelector();
-
         var forum = await ForumApplication.StartAsync(
             working,
-            builder =>
-            {
-                builder.RegisterInstance(selector).As<IDataEngineSelector>();
-                builder.RegisterGeneric(typeof(RecordingHandler<>)).As(typeof(IHandleEvent<>)).InstancePerDependency();
-            });
+            builder => builder.RegisterGeneric(typeof(RecordingHandler<>)).As(typeof(IHandleEvent<>)).InstancePerDependency());
 
-        return new ParityForum(template, working, selector, forum);
+        return new ParityForum(template, working, forum, reference);
     }
 
     /// <summary>
-    /// Runs an operation with both engines, each on a fresh copy of the template.
+    /// Runs an operation on a fresh copy of the template, and reads the recorded run of OrmLite.
     /// </summary>
     /// <typeparam name="TResult">The result type.</typeparam>
     /// <param name="operation">The operation.</param>
     /// <param name="tables">The tables (model names) whose rows are compared after the operation.</param>
-    /// <returns>The results of both engines.</returns>
+    /// <returns>The recorded and the actual run.</returns>
     public async Task<ParityResult<TResult>> RunAsync<TResult>(Func<BoardContext, Task<TResult>> operation, params string[] tables)
     {
-        var ormLite = await this.RunAsync(DataEngines.OrmLite, operation, tables);
-        var ef = await this.RunAsync(DataEngines.EF, operation, tables);
+        var key = StoreSnapshots.NextKey();
 
-        return new ParityResult<TResult>(ormLite, ef);
+        var ef = await this.RunAsync("EF", operation, tables);
+
+        if (StoreSnapshots.Recording)
+        {
+            // an intended change of a result: the run becomes the expected one
+            StoreSnapshots.Record(key, ef, this.Reference, DateTime.UtcNow - this.Reference);
+        }
+
+        // the result of OrmLite, recorded before 50-14 removed it
+        var (expected, elapsed, recorded) = StoreSnapshots.Read<TResult>(key, this.Reference);
+
+        var tolerance = (elapsed > DateTime.UtcNow - this.Reference ? elapsed : DateTime.UtcNow - this.Reference)
+                        + TimeSpan.FromMinutes(1);
+
+        return new ParityResult<TResult>(expected, ef)
+                   {
+                       Reference = this.Reference, Recorded = recorded, RecentTolerance = tolerance
+                   };
     }
 
     /// <summary>
-    /// Runs an operation with both engines, each on a fresh copy of the template.
+    /// Runs an operation on a fresh copy of the template, and reads the recorded run of OrmLite.
     /// </summary>
     /// <typeparam name="TResult">The result type.</typeparam>
     /// <param name="operation">The operation.</param>
     /// <param name="tables">The tables (model names) whose rows are compared after the operation.</param>
-    /// <returns>The results of both engines.</returns>
+    /// <returns>The recorded and the actual run.</returns>
     public Task<ParityResult<TResult>> RunAsync<TResult>(Func<BoardContext, TResult> operation, params string[] tables)
     {
         return this.RunAsync(locator => Task.FromResult(operation(locator)), tables);
@@ -156,8 +170,6 @@ public sealed class ParityForum : IAsyncDisposable
 
         Locator.Get<IDataCache>().Clear();
         RecordingHandler.Events.Clear();
-
-        this.selector.Engine = engine;
 
         TResult result;
         Exception error = null;
@@ -220,16 +232,6 @@ public sealed class ParityForum : IAsyncDisposable
 
         return rows;
     }
-
-    /// <summary>
-    /// The engine of the test.
-    /// </summary>
-    internal sealed class ParityEngineSelector : IDataEngineSelector
-    {
-        public string Engine { get; set; } = DataEngines.OrmLite;
-
-        public string EngineOf(Type storeType) => this.Engine;
-    }
 }
 
 /// <summary>
@@ -268,6 +270,21 @@ public static class ParityResult
 public sealed record ParityResult<TResult>(EngineRun<TResult> OrmLite, EngineRun<TResult> Ef)
 {
     /// <summary>
+    /// Gets the time the forum was seeded (see <see cref="StoreSnapshots"/>).
+    /// </summary>
+    public DateTime Reference { get; init; }
+
+    /// <summary>
+    /// Gets the time the forum of the recorded run was seeded (see <see cref="StoreSnapshots"/>).
+    /// </summary>
+    public DateTime Recorded { get; init; }
+
+    /// <summary>
+    /// Gets the tolerance of the dates near <see cref="Reference"/>: they differ by the time the calls took.
+    /// </summary>
+    public TimeSpan RecentTolerance { get; init; }
+
+    /// <summary>
     /// Asserts that both engines did the same: the same exception type or none, equivalent results, the same rows and
     /// the same repository events.
     /// </summary>
@@ -275,17 +292,52 @@ public sealed record ParityResult<TResult>(EngineRun<TResult> OrmLite, EngineRun
     /// <returns>This result.</returns>
     public ParityResult<TResult> ShouldBeTheSame(params string[] ignoreColumns)
     {
-        this.Ef.Error?.GetType().Should().Be(this.OrmLite.Error?.GetType(), this.Ef.Error?.ToString());
-        this.OrmLite.Error?.GetType().Should().Be(this.Ef.Error?.GetType(), this.OrmLite.Error?.ToString());
+        ErrorName(this.Ef.Error).Should().Be(ErrorName(this.OrmLite.Error), this.Ef.Error?.ToString());
 
         // a date that OrmLite sends as a parameter and reads back has milliseconds (PageLoad.PreviousVisit), EF keeps
         // the exact value
         this.Ef.Result.Should().BeEquivalentTo(
             this.OrmLite.Result,
             options => options.PreferringRuntimeMemberTypes()
+                .Excluding(member => StoreSnapshots.RandomColumns.Contains(member.Name))
+                .Using<string>(
+                    text =>
+                    {
+                        // a value made at random: only its kind is the same
+                        if (Guid.TryParse(text.Expectation, out _))
+                        {
+                            Guid.TryParse(text.Subject, out _).Should().BeTrue($"{text.Subject} is a Guid");
+                            return;
+                        }
+
+                        if (text.Subject == text.Expectation)
+                        {
+                            return;
+                        }
+
+                        // a date (as text) made from the time of the run
+                        var expected = StoreSnapshots.RelatedOffset(text.Expectation, this.Recorded);
+
+                        if (expected != null)
+                        {
+                            var actual = StoreSnapshots.RelatedOffset(text.Subject, this.Reference);
+
+                            actual.Should().NotBeNull($"{text.Subject} is a date as {text.Expectation}");
+                            actual!.Value.Should().BeCloseTo(expected.Value, this.RecentTolerance);
+                            return;
+                        }
+
+                        text.Subject.Should().Be(text.Expectation);
+                    })
+                .WhenTypeIs<string>()
                 .Using<DateTime>(
                     date =>
                     {
+                        // a date near the seed time is recorded relative to it, the calls took their time
+                        var tolerance = (date.Expectation - this.Reference).Duration() <= StoreSnapshots.RecentWindow
+                                            ? this.RecentTolerance
+                                            : TimeSpan.FromMilliseconds(1);
+
                         // a known read difference of the provider (SQLite: OrmLite reads a date without time zone as
                         // local time; it wrote the date as an SQL literal, which has no fraction of a second)
                         var shift = DatabaseServer.Current.OrmLiteDateShift(date.Subject);
@@ -293,23 +345,98 @@ public sealed record ParityResult<TResult>(EngineRun<TResult> OrmLite, EngineRun
                         if (shift != TimeSpan.Zero
                             && date.Subject > DateTime.MinValue.AddDays(1)
                             && date.Subject < DateTime.MaxValue.AddDays(-1)
-                            && (date.Subject + shift - date.Expectation).Duration() < TimeSpan.FromSeconds(1))
+                            && (date.Subject + shift - date.Expectation).Duration() < tolerance + TimeSpan.FromSeconds(1))
                         {
                             return;
                         }
 
-                        date.Subject.Should().BeCloseTo(date.Expectation, TimeSpan.FromMilliseconds(1));
+                        // a date further away made from the time of the recorded run (e.g. a topic posted 60 days
+                        // before it): the same time before the seed time of this run
+                        if ((date.Expectation - this.Recorded).Duration() <= StoreSnapshots.RelatedWindow
+                            && (date.Subject - (date.Expectation + (this.Reference - this.Recorded))).Duration()
+                            <= this.RecentTolerance)
+                        {
+                            return;
+                        }
+
+                        date.Subject.Should().BeCloseTo(date.Expectation, tolerance);
                     })
                 .WhenTypeIs<DateTime>());
 
         foreach (var (table, rows) in this.OrmLite.Rows)
         {
-            Strip(this.Ef.Rows[table], ignoreColumns).Should().Equal(Strip(rows, ignoreColumns), $"the rows of {table} are the same");
+            // SearchVector: the full text column of PostgreSQL, computed by the database; the EF migrations add it,
+            // the OrmLite install of the recorded run had none
+            var actual = Strip(
+                StoreSnapshots.MaskRows(this.Ef.Rows[table], this.Reference),
+                [.. ignoreColumns, "SearchVector"]);
+            var expected = Strip(rows, ignoreColumns);
+
+            if (!this.SameRows(actual, expected))
+            {
+                actual.Should().Equal(expected, $"the rows of {table} are the same");
+            }
         }
 
         this.Ef.Events.Should().Equal(this.OrmLite.Events, "the repository events are the same");
 
         return this;
+    }
+
+    private static string ErrorName(Exception error)
+    {
+        return error is RecordedError recorded ? recorded.TypeName : error?.GetType().FullName;
+    }
+
+    /// <summary>
+    /// Compares the rows cell by cell: a date of the recorded run made from its time (e.g. a topic posted 60 days
+    /// before the seed) matches the same time before the seed of this run.
+    /// </summary>
+    private bool SameRows(List<string> actual, List<string> expected)
+    {
+        if (actual.Count != expected.Count)
+        {
+            return false;
+        }
+
+        // the rows are sorted by their text, which starts with the key: a moved date keeps the order
+        for (var row = 0; row < actual.Count; row++)
+        {
+            var actualCells = actual[row].Split("; ");
+            var expectedCells = expected[row].Split("; ");
+
+            if (actualCells.Length != expectedCells.Length)
+            {
+                return false;
+            }
+
+            for (var cell = 0; cell < actualCells.Length; cell++)
+            {
+                if (actualCells[cell] != expectedCells[cell] && !this.SameDate(actualCells[cell], expectedCells[cell]))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    private bool SameDate(string actualCell, string expectedCell)
+    {
+        var separator = actualCell.IndexOf('=');
+
+        if (separator < 0 || separator != expectedCell.IndexOf('=')
+            || actualCell[..separator] != expectedCell[..separator])
+        {
+            return false;
+        }
+
+        var expected = StoreSnapshots.RelatedOffset(expectedCell[(separator + 1)..], this.Recorded);
+        var actual = StoreSnapshots.RelatedOffset(actualCell[(separator + 1)..], this.Reference);
+
+        return expected != null && actual != null
+               && (actual.Value - expected.Value).Duration() <= this.RecentTolerance;
     }
 
     private static List<string> Strip(List<string> rows, string[] ignoreColumns)

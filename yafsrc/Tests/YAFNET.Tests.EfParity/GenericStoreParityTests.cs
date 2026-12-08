@@ -25,8 +25,6 @@
 
 namespace YAF.Tests.EfParity;
 
-using ServiceStack.OrmLite;
-
 using YAF.Core.Extensions;
 using YAF.Data.EF.Infrastructure;
 using YAF.Tests.EfParity.TestInfrastructure;
@@ -100,8 +98,8 @@ public class GenericStoreParityTests
     public async Task Reads()
     {
         (await this.parity.RunAsync(l => l.GetRepository<Tag>().Get(t => t.TagName.StartsWith("e") || t.TagName == "beta"))).ShouldBeTheSame();
-        (await this.parity.RunAsync(l => l.GetRepository<Tag>().GetAsync(t => Sql.In(t.TagName, new[] { "alpha", "gamma" })))).ShouldBeTheSame();
-        (await this.parity.RunAsync(l => l.GetRepository<Tag>().GetAsync(t => Sql.In(t.ID, new List<int> { 2, 4, 99 })))).ShouldBeTheSame();
+        (await this.parity.RunAsync(l => l.GetRepository<Tag>().GetAsync(t => new[] { "alpha", "gamma" }.Contains(t.TagName)))).ShouldBeTheSame();
+        (await this.parity.RunAsync(l => l.GetRepository<Tag>().GetAsync(t => new List<int> { 2, 4, 99 }.Contains(t.ID)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<Tag>().GetSingle(t => t.TagName == "gamma"))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<Tag>().GetSingleAsync(t => t.TagName == "none"))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<Tag>().GetAll().OrderBy(t => t.ID).ToList())).ShouldBeTheSame();
@@ -143,7 +141,7 @@ public class GenericStoreParityTests
 
         var rows = await this.parity.RunAsync(l => l.GetRepository<BannedIP>().GetAsync(b => b.Reason != "spam"));
 
-        rows.OrmLite.Result.Should().BeEmpty("OrmLite leaves out the null reason");
+        rows.Ef.Result.Should().BeEmpty("OrmLite leaves out the null reason");
     }
 
     [Test]

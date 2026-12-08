@@ -168,7 +168,7 @@ public class UserStoreParityTests
                  return l.GetRepository<User>().GetById(this.friendId).NotificationType;
              },
              "User")).ShouldBeTheSame()
-            .OrmLite.Result.Should().Be(0);
+            .Ef.Result.Should().Be(0);
     }
 
     /// <summary>

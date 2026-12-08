@@ -189,7 +189,7 @@ public class CoreStoreParityTests
         (await this.parity.RunAsync(l => l.GetRepository<Board>().PostStatsAsync(BoardId, true))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<Board>().PostStatsAsync(BoardId, false))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<Board>().PostStatsAsync(99, false))).ShouldBeTheSame();
-        (await this.parity.RunAsync(l => l.GetRepository<Board>().StatsAsync(BoardId))).ShouldBeTheSame().OrmLite.Result.Posts.Should().BeGreaterThan(0);
+        (await this.parity.RunAsync(l => l.GetRepository<Board>().StatsAsync(BoardId))).ShouldBeTheSame().Ef.Result.Posts.Should().BeGreaterThan(0);
         (await this.parity.RunAsync(l => l.GetRepository<Board>().GetAllBoardIdsAsync())).ShouldBeTheSame();
     }
 
@@ -202,7 +202,7 @@ public class CoreStoreParityTests
         (await this.parity.RunAsync(l => l.GetRepository<Forum>().ListParentForums(this.categoryId, this.forumId))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<Forum>().ListAllFromCategory(this.categoryId))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<Forum>().ListAllSorted(BoardId, this.adminId, string.Empty))).ShouldBeTheSame();
-        (await this.parity.RunAsync(l => l.GetRepository<Forum>().ListReadAsync(BoardId, this.adminId, null, null, true, 0, 10))).ShouldBeTheSame().OrmLite.Result.Should().NotBeEmpty();
+        (await this.parity.RunAsync(l => l.GetRepository<Forum>().ListReadAsync(BoardId, this.adminId, null, null, true, 0, 10))).ShouldBeTheSame().Ef.Result.Should().NotBeEmpty();
         (await this.parity.RunAsync(l => l.GetRepository<Forum>().ListReadAsync(BoardId, this.guestId, this.categoryId, null, false, 0, 1))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => l.GetRepository<Forum>().ModerateList(this.adminId, BoardId))).ShouldBeTheSame();
         (await this.parity.RunAsync(
@@ -242,11 +242,11 @@ public class CoreStoreParityTests
         var to = DateTime.UtcNow.AddDays(1);
 
         (await this.parity.RunAsync(l => l.GetRepository<Topic>().GetTopicFromMessageAsync(this.replyId))).ShouldBeTheSame();
-        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().ListWatchedPaged(this.adminId, since, to, 0, 10, true)))).ShouldBeTheSame().OrmLite.Result.Should().NotBeEmpty();
-        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().ListActivePaged(this.adminId, since, to, 0, 10, true)))).ShouldBeTheSame().OrmLite.Result.Should().NotBeEmpty();
+        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().ListWatchedPaged(this.adminId, since, to, 0, 10, true)))).ShouldBeTheSame().Ef.Result.Should().NotBeEmpty();
+        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().ListActivePaged(this.adminId, since, to, 0, 10, true)))).ShouldBeTheSame().Ef.Result.Should().NotBeEmpty();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().ListUnansweredPaged(this.adminId, since, to, 0, 10, false)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().ListByUserPaged(this.friendId, since, to, 0, 1, false)))).ShouldBeTheSame();
-        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().ListPaged(this.forumId, this.adminId, since, 0, 10, true)))).ShouldBeTheSame().OrmLite.Result.Should().NotBeEmpty();
+        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().ListPaged(this.forumId, this.adminId, since, 0, 10, true)))).ShouldBeTheSame().Ef.Result.Should().NotBeEmpty();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().ListPaged(this.forumId, this.adminId, null, 0, 10, false)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().ListAnnouncementsPaged(this.forumId, this.guestId, 0, 10, false)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().RssLatest(BoardId, 10, this.adminId)))).ShouldBeTheSame();
@@ -258,7 +258,7 @@ public class CoreStoreParityTests
         }
 
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().Latest(BoardId, this.categoryId, 1, this.friendId, false, false)))).ShouldBeTheSame();
-        (await this.parity.RunAsync(l => l.GetRepository<Topic>().GetDeletedTopicsAsync(BoardId, null))).ShouldBeTheSame().OrmLite.Result.Should().ContainSingle();
+        (await this.parity.RunAsync(l => l.GetRepository<Topic>().GetDeletedTopicsAsync(BoardId, null))).ShouldBeTheSame().Ef.Result.Should().ContainSingle();
         (await this.parity.RunAsync(l => l.GetRepository<Topic>().GetDeletedTopicsAsync(BoardId, "Del"))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().GetDeletedTopicsPaged(BoardId, null, 0, 10)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Topic>().GetTopic(this.topicId)))).ShouldBeTheSame();
@@ -283,7 +283,7 @@ public class CoreStoreParityTests
              "Topic",
              "Message",
              "User")).ShouldBeTheSame();
-        (await this.parity.RunAsync(l => l.GetRepository<Topic>().PruneAsync(BoardId, 0, 30, true), "Topic", "Message")).ShouldBeTheSame().OrmLite.Result.Should().Be(1);
+        (await this.parity.RunAsync(l => l.GetRepository<Topic>().PruneAsync(BoardId, 0, 30, true), "Topic", "Message")).ShouldBeTheSame().Ef.Result.Should().Be(1);
         (await this.parity.RunAsync(l => l.GetRepository<Topic>().PruneAsync(BoardId, this.forumId, 30, false), "Topic", "Message")).ShouldBeTheSame();
     }
 
@@ -293,9 +293,9 @@ public class CoreStoreParityTests
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().GetMessage(this.replyId)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().GetMessageAsTuple(this.replyId)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().GetMessageWithAccess(this.replyId, this.friendId)))).ShouldBeTheSame();
-        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().GetDeletedMessages(BoardId)))).ShouldBeTheSame().OrmLite.Result.Should().ContainSingle();
+        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().GetDeletedMessages(BoardId)))).ShouldBeTheSame().Ef.Result.Should().ContainSingle();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().GetDeletedMessagesPaged(BoardId, 0, 10)))).ShouldBeTheSame();
-        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().PostListPaged(this.topicId, this.friendId, false, false, DateTime.MinValue.AddYears(1902), DateTime.UtcNow.AddDays(1), 0, 10, 0)))).ShouldBeTheSame().OrmLite.Result.Should().HaveCount(2);
+        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().PostListPaged(this.topicId, this.friendId, false, false, DateTime.MinValue.AddYears(1902), DateTime.UtcNow.AddDays(1), 0, 10, 0)))).ShouldBeTheSame().Ef.Result.Should().HaveCount(2);
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().PostListPaged(this.topicId, this.adminId, false, true, DateTime.MinValue.AddYears(1902), DateTime.UtcNow.AddDays(1), 5, 1, 1)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().LastPosts(this.topicId)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().GetAllUserMessages(this.friendId).ToList()))).ShouldBeTheSame();
@@ -307,7 +307,7 @@ public class CoreStoreParityTests
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().FindUnread(this.topicId, 999999, Now.AddSeconds(30), false)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().FindUnread(this.topicId, null, DateTime.UtcNow.AddDays(1), true)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().FindUnread(this.topicId, null, DateTime.MinValue, false)))).ShouldBeTheSame();
-        (await this.parity.RunAsync(l => l.GetRepository<Message>().UnapprovedAsync(this.forumId))).ShouldBeTheSame().OrmLite.Result.Should().ContainSingle();
+        (await this.parity.RunAsync(l => l.GetRepository<Message>().UnapprovedAsync(this.forumId))).ShouldBeTheSame().Ef.Result.Should().ContainSingle();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().GetUserLastPosted(this.friendId)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Message>().GetUserLastPosted(this.friendId, "10.0.0.1")))).ShouldBeTheSame();
         (await this.parity.RunAsync(
@@ -329,7 +329,7 @@ public class CoreStoreParityTests
     [Test]
     public async Task Actives()
     {
-        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Active>().ListForum(this.forumId)))).ShouldBeTheSame().OrmLite.Result.Should().HaveCount(2);
+        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Active>().ListForum(this.forumId)))).ShouldBeTheSame().Ef.Result.Should().HaveCount(2);
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Active>().ListTopic(this.topicId)))).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Active>().List(true, 60)), "Active")).ShouldBeTheSame();
         (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<Active>().List(false, 60)), "Active")).ShouldBeTheSame();
@@ -347,7 +347,7 @@ public class CoreStoreParityTests
     [Test]
     public async Task PageLoad()
     {
-        static IPageLoadStore Store(YAF.Core.Context.BoardContext l) => DataEngineStores.Resolve<IPageLoadStore>(l.Get<ILifetimeScope>());
+        static IPageLoadStore Store(YAF.Core.Context.BoardContext l) => l.Get<IPageLoadStore>();
 
         (await this.parity.RunAsync(l => Task.FromResult(Store(l).GetType().Name))).Ef.Result.Should().Be("EfPageLoadStore");
 
@@ -367,49 +367,12 @@ public class CoreStoreParityTests
         (await this.parity.RunAsync(l => Store(l).BoardLayoutAsync(BoardId, this.adminId, 0, 10, 0, null))).ShouldBeTheSame();
     }
 
-    /// <summary>
-    /// The time of <c>GetPageLoad</c> (every request): a registered user on a message, after a warm-up. Explicit, the
-    /// times go to the output (50-08 target: EF at most 10 % slower).
-    /// </summary>
-    [Test]
-    [Explicit("a timing, not a check")]
-    public async Task PageLoad_Timing()
-    {
-        const int Runs = 300;
-
-        var times = await this.parity.RunAsync(
-                        l =>
-                        {
-                            var store = DataEngineStores.Resolve<IPageLoadStore>(l.Get<ILifetimeScope>());
-                            var userKey = l.GetRepository<User>().GetById(this.friendId).ProviderUserKey;
-
-                            void Load() =>
-                                store.GetPageLoad("timing-session", BoardId, userKey, "127.0.0.2", "/", null, null, "posts", "Chrome", "Mac", "agent", null, null, null, this.replyId, false, false);
-
-                            for (var i = 0; i < 50; i++)
-                            {
-                                Load();
-                            }
-
-                            var watch = System.Diagnostics.Stopwatch.StartNew();
-
-                            for (var i = 0; i < Runs; i++)
-                            {
-                                Load();
-                            }
-
-                            return Task.FromResult(watch.Elapsed.TotalMilliseconds / Runs);
-                        });
-
-        TestContext.Out.WriteLine($"GetPageLoad: OrmLite {times.OrmLite.Result:F2} ms, EF {times.Ef.Result:F2} ms");
-    }
-
     [Test]
     public async Task Service_Queries()
     {
         // 50-09: the queries the services ran on OrmLite
-        (await this.parity.RunAsync(l => l.GetRepository<User>().GetApprovedUserIdsAsync(BoardId))).ShouldBeTheSame().OrmLite.Result.Should().Contain(this.friendId);
-        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<User>().GetAvatars([this.adminId, this.friendId, 999])))).ShouldBeTheSame().OrmLite.Result.Should().HaveCount(2);
+        (await this.parity.RunAsync(l => l.GetRepository<User>().GetApprovedUserIdsAsync(BoardId))).ShouldBeTheSame().Ef.Result.Should().Contain(this.friendId);
+        (await this.parity.RunAsync(l => Task.FromResult(l.GetRepository<User>().GetAvatars([this.adminId, this.friendId, 999])))).ShouldBeTheSame().Ef.Result.Should().HaveCount(2);
 
         foreach (var approved in new[] { true, false })
         {
@@ -455,7 +418,7 @@ public class CoreStoreParityTests
         // Contains, StartsWith and EndsWith are the same LIKE (with the case) on both
         (await this.parity.RunAsync(
              l => l.GetRepository<User>().GetAsync(u => u.Name.Contains("rie") || u.DisplayName.StartsWith("fr") || u.Email.EndsWith("TEST")))).ShouldBeTheSame()
-            .OrmLite.Result.Should().ContainSingle();
+            .Ef.Result.Should().ContainSingle();
 
         (await this.parity.RunAsync(
              async l =>
@@ -469,7 +432,7 @@ public class CoreStoreParityTests
                  return await l.GetRepository<ProfileCustom>().UsageCountsAsync(BoardId);
              },
              "ProfileDefinition",
-             "ProfileCustom")).ShouldBeTheSame().OrmLite.Result.Should().ContainSingle().Which.Value.Should().Be(2);
+             "ProfileCustom")).ShouldBeTheSame().Ef.Result.Should().ContainSingle().Which.Value.Should().Be(2);
 
         (await this.parity.RunAsync(
              async l =>
@@ -485,7 +448,7 @@ public class CoreStoreParityTests
                  return l.GetRepository<UserAlbumImage>().CountByAlbums([album, 999]);
              },
              "UserAlbum",
-             "UserAlbumImage")).ShouldBeTheSame().OrmLite.Result.Should().ContainSingle().Which.Value.Should().Be(2);
+             "UserAlbumImage")).ShouldBeTheSame().Ef.Result.Should().ContainSingle().Which.Value.Should().Be(2);
 
         (await this.parity.RunAsync(
              async l =>
@@ -502,7 +465,7 @@ public class CoreStoreParityTests
 
                  return await repository.GetLastConversationIdsAsync(this.adminId);
              },
-             "PrivateMessage")).ShouldBeTheSame().OrmLite.Result.Should().ContainSingle();
+             "PrivateMessage")).ShouldBeTheSame().Ef.Result.Should().ContainSingle();
     }
 
 }
