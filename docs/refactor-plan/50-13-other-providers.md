@@ -28,7 +28,7 @@ Repeat per provider, after PostgreSQL runs fully on EF. Each provider is its own
 
 ## Implementation notes (SQL Server, MySQL/MariaDB)
 
-SQLite is not done (see the end). SQL Server and MySQL each have a provider project, a baseline, the parity harness and
+SQL Server and MySQL each have a provider project, a baseline, the parity harness and
 the upgrade tests. The docker images `mcr.microsoft.com/mssql/server` and `mariadb` were pulled for this
 (containers `yaf-upgrade-mssql` on port 8012 and `yaf-upgrade-mariadb` on port 8013, the ports of the upgrade tests).
 
@@ -91,8 +91,7 @@ the upgrade tests. The docker images `mcr.microsoft.com/mssql/server` and `maria
      legacy steps run on OrmLite, the small integer columns become INT, and every release has a `.EF` schema list.
      All five pass on both engines.
 7. **Not done:**
-   - **SQLite.** EF supports only Microsoft.Data.Sqlite, so the two SQLite variants merge. It needs its own
-     baseline, connection settings and harness provider.
+   - SQLite: done afterwards, see "Implementation notes (SQLite)".
    - The backup providers still use their own connections (`IDbBackupProvider`, 50-14).
 8. **Test status (2026-12-05):**
    - Parity, SQL Server (2022, docker): 65 passed, 9 skipped (full-text search), 0 failed.
@@ -105,3 +104,64 @@ the upgrade tests. The docker images `mcr.microsoft.com/mssql/server` and `maria
      - MySQL 3.2.19: passes on both engines.
    - Unit tests: 2692 passed and 29 failed, the same as before this part (the known Lucene tests).
    - The 5 web projects build.
+
+## Implementation notes (SQLite)
+
+1. **One EF provider for both variants:** `YAFNET.Data.EF.Sqlite` (`Microsoft.EntityFrameworkCore.Sqlite` 10.0.15).
+   - The Autofac module registers `SqliteYafDbProvider` twice, under the provider names of both OrmLite variants
+     (`System.Data.SQLite` for `YAF-Sqlite`, `Microsoft.Data.Sqlite` for `YAF-SqliteData`). Both web projects keep
+     their OrmLite provider and reference the EF one; `Data:Engine=EF` switches them like the other databases.
+   - EF always uses Microsoft.Data.Sqlite. In `YAF-SqliteData` NuGet resolves Microsoft.Data.Sqlite(.Core) 11.0.0 for
+     both engines (EF needs 10.0.15 or later, no downgrade warning).
+   - The connection string keeps only the keywords Microsoft.Data.Sqlite knows (`Version=3` of the System.Data.SQLite
+     strings is dropped) and turns the foreign keys off unless it sets them, as the OrmLite provider of
+     Microsoft.Data.Sqlite does (YAF deletes rows in an order that depends on that).
+2. **Column types and values of the OrmLite dialect** (`ConfigureModel`):
+   - `NVARCHAR(n)`, `NVARCHAR(8000)` for the default length, `NVARCHAR(1000000)` for max text;
+   - `VARCHAR(8000)` for dates, which are stored as text `yyyy-MM-dd HH:mm:ss.FFFFFFFZ` (UTC; a date of kind
+     Unspecified is taken as UTC, like OrmLite's `DateStyle = Utc`);
+   - text without a time zone (OrmLite SQL literals, `CURRENT_TIMESTAMP`) is read as UTC;
+   - the Guid (`AspNetUsers.ApplicationId`) is the 16-byte BLOB of System.Data.SQLite in a `CHAR(36)` column.
+   - The date arithmetic of the EF stores runs in C# and is passed as parameters, so the text dates compare as text.
+3. **Baseline** with `Baseline.Views.sql` and `Baseline.Drop.sql`, the views of the OrmLite install with `{YafQ}`.
+   The migrations tests (another qualifier, revert, no pending model changes, no literal qualifier) pass.
+4. **Case of `Contains`/`StartsWith`/`EndsWith`:** EF's SQLite provider translates them to `instr`/`substr`, which
+   tell upper and lower case apart; OrmLite used `LIKE`, which in SQLite does not (ASCII letters). The provider adds a
+   method translator (`SqliteLikeTranslator`, an options extension) that writes them as `LIKE` with the wildcards
+   escaped (`^`, as OrmLite). Without it the user search of the admin found nothing for "PARITY" in
+   "friend@parity.test". The other providers are unchanged.
+5. **Maintenance:** `SqliteMaintenanceSql` has the statements of the OrmLite dialect: `sqlite_version()`, the size from
+   `pragma_page_count`/`pragma_page_size`, `VACUUM` and `REINDEX`. Fragmentation and recovery mode are "Not Supported
+   by SQLite Server" on both engines. Differences users can see in the admin pages:
+   - the version is the one of the SQLite library of each engine (EF: e_sqlite3 3.53.x, System.Data.SQLite 1.0.119:
+     3.46.x);
+   - the text of an error in "Run SQL" is worded by the library (`SQLite Error 1: 'no such table: x'.` instead of
+     `SQL logic error no such table: x`).
+6. **Concurrency:** no change for users.
+   - Microsoft.Data.Sqlite retries a locked database (SQLITE_BUSY) until the command timeout (the board's
+     `SqlCommandTimeout`) and pools connections by default; OrmLite on System.Data.SQLite needed the busy timeout,
+     pooling and `SqliteDbAccess`'s retries.
+   - The WAL journal mode is stored in the database file. `SetSqliteDialectEvent` (OrmLite) sets it at startup, which
+     still runs on the EF engine while the OrmLite provider is referenced. 50-14 moves it to the EF provider.
+7. **Full-text search:** no database search on SQLite (`FullTextSearch => null`, like SQL Server and MySQL); the search
+   stays Lucene, which does not depend on the engine.
+8. **An OrmLite bug the EF engine doesn't have:** OrmLite's System.Data.SQLite converter reads a date stored without a
+   time zone as local time and converts it to UTC. On a server that does not run in UTC, dates OrmLite wrote as SQL
+   literals (e.g. `ActiveAccess.LastActive`, `PageLoad.PreviousVisit`) come back shifted by the UTC offset. The
+   docker images run in UTC. EF (and OrmLite on Microsoft.Data.Sqlite) read them as UTC.
+9. **Parity harness:** `YAF_TEST_PROVIDER=Sqlite` (`SqliteDatabaseServer`). The databases are files in
+   `YAF_TEST_SQLITE` (default `%TEMP%/yaf-ef-sqlite`); copies use SQLite's online backup, so a file still open in a
+   pooled connection can be replaced (retried while SQLite rebuilds the WAL index, SQLITE_BUSY_RECOVERY).
+   - Accepted schema differences (`expected-differences.Sqlite.json`): unique constraints vs `UC_` indexes, the
+     `null pk` columns of OrmLite, `yaf_Migration`, and the legacy columns of an upgraded 3.2.19 database.
+   - The rows compare a date without a time zone and with `Z` as the same value (`DatabaseServer.NormalizeCell`). The
+     results allow point 8 (`DatabaseServer.OrmLiteDateShift`).
+   - The maintenance tests have SQLite branches (version prefix, the error text, a missing folder for the connection
+     test: SQLite creates a missing file).
+10. **Upgrade tests:** `UpgradeTests` references the EF provider. 3.2.19 passes on both engines; the EF list is
+    `3.2.19-Sqlite.schema.EF.txt` (unique indexes, as on SQL Server). The 1.x/2.x upgrades are SQL Server only.
+11. **Test status (2026-12-08):**
+    - Parity, SQLite: 67 passed, 9 skipped, 0 failed (the 9 skipped are the PostgreSQL full-text search tests).
+    - Upgrade tests, SQLite 3.2.19: passes on EF and on OrmLite.
+    - Unit tests: 2701 passed and 29 failed (the known Lucene tests).
+    - The 5 web projects and `YAFNET.Tests.HostIntegration` (which now references the EF SQLite provider) build.

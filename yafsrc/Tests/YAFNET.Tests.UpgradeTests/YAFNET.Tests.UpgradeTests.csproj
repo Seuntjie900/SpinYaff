@@ -19,6 +19,7 @@
     <!-- 50-13: the EF providers of the other databases (Data__Engine=EF; the SQL Server one comes with YAF-SqlServer) -->
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.MySql\YAFNET.Data.EF.MySql.csproj" />
     <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.PostgreSQL\YAFNET.Data.EF.PostgreSQL.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.Sqlite\YAFNET.Data.EF.Sqlite.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- the helpers of the host integration tests: sending the forms of the pages, the sent mails -->

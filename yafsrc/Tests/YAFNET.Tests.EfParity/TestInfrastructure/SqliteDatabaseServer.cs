@@ -117,8 +117,31 @@ public sealed partial class SqliteDatabaseServer : DatabaseServer
     {
         this.ClearPools();
 
-        // the online backup replaces the content of the target through a connection: the file of the working
-        // database can still be open in a connection of the last run (deleting it fails on Windows)
+        // a connection of the last run that closes rebuilds the WAL index meanwhile: SQLITE_BUSY_RECOVERY, which the
+        // busy timeout doesn't wait for
+        for (var attempt = 1; ; attempt++)
+        {
+            try
+            {
+                Backup(template, target);
+
+                return;
+            }
+            catch (SQLiteException exception) when (((int)exception.ResultCode & 0xFF) == (int)SQLiteErrorCode.Busy && attempt < 10)
+            {
+                System.Threading.Thread.Sleep(100 * attempt);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Copies a database with the online backup, which replaces the content of the target through a connection: the
+    /// file of the working database can still be open in a connection of the last run (deleting it fails on Windows).
+    /// </summary>
+    /// <param name="template">The connection string of the source.</param>
+    /// <param name="target">The connection string of the target.</param>
+    private static void Backup(string template, string target)
+    {
         using var source = new SQLiteConnection(template);
         source.Open();
 
