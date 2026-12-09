@@ -1,0 +1,476 @@
+/**
+ * Build process for SpinYaff
+ *
+ * Usage: node build.js [task], or npm run [task] (see the scripts in package.json)
+ * Without a task the js and css files are built.
+ * node build.js --if-changed (run by the build of the YAF-*.csproj projects) skips webpack and the css files when their sources didn't change.
+ */
+
+const { execFileSync, execSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
+const { fileURLToPath } = require('node:url');
+
+const autoprefixer = require('autoprefixer');
+const CleanCSS = require('clean-css');
+const postcss = require('postcss');
+const sass = require('sass');
+const webp = require('webp-converter');
+
+const generateFontAwesomeIcons = require('./fontawesome-icons.js');
+const pkg = require('./package.json');
+
+process.chdir(__dirname);
+
+const themesFolder = 'wwwroot/lib/themes';
+
+/**
+ * The npm package @yafnet/theme-kit, the theme sources and forum styles to build a theme without the source code.
+ */
+const themeKitFolder = '../SpinYaff.ThemeKit';
+
+const themes = fs.readdirSync(themesFolder, { withFileTypes: true })
+	.filter(entry => entry.isDirectory())
+	.map(entry => entry.name);
+
+/**
+ * The css files as [source, destination].
+ */
+const stylesheets = [
+	['wwwroot/lib/flag-icons/flag-icons.scss', 'wwwroot/css/flag-icons.min.css'],
+	['wwwroot/lib/InstallWizard.scss', 'wwwroot/css/InstallWizard.min.css'],
+	['wwwroot/lib/forum.scss', 'wwwroot/css/forum.min.css'],
+	['wwwroot/lib/forum-admin.scss', 'wwwroot/css/forum-admin.min.css'],
+	...themes.map(theme => [`${themesFolder}/${theme}/bootstrap-forum.scss`, `wwwroot/css/themes/${theme}/bootstrap-forum.min.css`])
+];
+
+/**
+ * The themes import Bootstrap ("bootstrap/scss/bootstrap") and the forum styles ("forum/chat.scss", ...) from the load paths,
+ * not with relative paths, so a theme folder can be compiled outside of the source too (see the theme kit).
+ */
+const sassOptions = {
+	silenceDeprecations: ['color-functions', 'global-builtin', 'import', 'legacy-js-api', 'if-function'],
+	loadPaths: ['node_modules', 'wwwroot/lib']
+};
+
+/**
+ * The nuspec files of the packages which depend on other SpinYaff packages.
+ */
+const nuspecsWithDependencies = [
+	'../SpinYaff.Configuration/SpinYaff.Configuration.nuspec',
+	'../SpinYaff.Core/SpinYaff.Core.nuspec',
+	'../SpinYaff.Data/SpinYaff.Data.EF/SpinYaff.Data.EF.nuspec',
+	'../SpinYaff.Data/SpinYaff.Data.EF.SqlServer/SpinYaff.Data.EF.SqlServer.nuspec',
+	'../SpinYaff.Data/SpinYaff.Data.EF.MySql/SpinYaff.Data.EF.MySql.nuspec',
+	'../SpinYaff.Data/SpinYaff.Data.EF.PostgreSQL/SpinYaff.Data.EF.PostgreSQL.nuspec',
+	'../SpinYaff.Data/SpinYaff.Data.EF.Sqlite/SpinYaff.Data.EF.Sqlite.nuspec',
+	'../SpinYaff.Data/SpinYaff.Data.Legacy/SpinYaff.Data.Legacy.nuspec'
+];
+
+/**
+ * The project of the sample application, in the repository YAF.SampleApp next to this repository.
+ */
+const sampleAppProject = '../../../YAF.SampleApp/YAF.SampleApp/YAF.SampleApp.csproj';
+
+/**
+ * The patterns have no g flag unless noted: only the first match of each pattern is a SpinYaff version,
+ * third party package versions are left alone.
+ */
+const versionReplacements = [
+	{
+		files: [
+			'../Directory.Build.props',
+			'../ServiceStack/Directory.Build.props',
+			'../Tests/Directory.Build.props',
+			'../SpinYaff.UI/SpinYaff.RazorPages/SpinYaff.RazorPages.csproj',
+			'../SpinYaff.UI/YAFNET.UI.Chat/YAFNET.UI.Chat.csproj'
+		],
+		patterns: [
+			[/Version>([\d.]+)<\//, `Version>${pkg.version}</`],
+			[/AssemblyVersion>([\d.]+)<\//, `AssemblyVersion>${pkg.version}</`],
+			[/FileVersion>([\d.]+)<\//, `FileVersion>${pkg.version}</`]
+		]
+	},
+	{
+		files: [
+			...nuspecsWithDependencies,
+			'../SpinYaff.Types/SpinYaff.Types.nuspec',
+			'../SpinYaff.Web/SpinYaff.Web.nuspec'
+		],
+		patterns: [
+			[/version>([\d.]+)<\//, `version>${pkg.version}</`]
+		]
+	},
+	{
+		files: [`${themeKitFolder}/package.json`],
+		patterns: [
+			[/"version": "([\d.]+)"/, `"version": "${pkg.version}"`]
+		]
+	},
+	{
+		files: nuspecsWithDependencies,
+		patterns: [
+			// g flag: every dependency on a SpinYaff package is pinned to the same version
+			[/id="(SpinYaff\.[\w.]+)" version="\[([\d.]+)\]"/g, `id="$1" version="[${pkg.version}]"`]
+		]
+	},
+	{
+		// the sample application (repository YAF.SampleApp next to this one) builds against the SpinYaff packages:
+		// its version and all SpinYaff package references (g flag, they are all SpinYaff packages)
+		files: [sampleAppProject],
+		optional: true,
+		patterns: [
+			[/Version>([\d.]+)<\//, `Version>${pkg.version}</`],
+			[/Include="(SpinYaff\.[\w.]+)" Version="([\d.]+)"/g, `Include="$1" Version="${pkg.version}"`]
+		]
+	}
+];
+
+/**
+ * Copies the files of a folder (and its sub folders) which match the filter.
+ */
+function copyFiles(from, to, filter) {
+	let count = 0;
+
+	for (const entry of fs.readdirSync(from, { withFileTypes: true, recursive: true })) {
+		if (entry.isFile() && filter(entry.name)) {
+			const source = path.join(entry.parentPath, entry.name);
+			const destination = path.join(to, path.relative(from, source));
+
+			fs.mkdirSync(path.dirname(destination), { recursive: true });
+			fs.copyFileSync(source, destination);
+			count++;
+		}
+	}
+
+	console.log(`${from} -> ${to} (${count} files)`);
+}
+
+const hasExtension = (...extensions) => name => extensions.includes(path.extname(name));
+
+/**
+ * Compiles a scss file, adds the vendor prefixes and minifies the result.
+ */
+async function buildStylesheet([source, destination], prefixer) {
+	// compile (sync) is ~5 times faster than compileAsync, the async version doesn't run in parallel anyway
+	const compiled = sass.compile(source, sassOptions);
+	const prefixed = await prefixer.process(compiled.css, { from: destination, to: destination, map: false });
+
+	for (const warning of prefixed.warnings()) {
+		console.warn(`${destination}: ${warning}`);
+	}
+
+	fs.mkdirSync(path.dirname(destination), { recursive: true });
+	fs.writeFileSync(destination, prefixed.css);
+
+	const minified = new CleanCSS().minify([destination]);
+
+	if (minified.errors.length > 0) {
+		throw new Error(`${destination}: ${minified.errors.join(', ')}`);
+	}
+
+	// the themes import their web fonts from Google Fonts, these imports are kept on purpose
+	for (const warning of minified.warnings.filter(w => !w.startsWith('Skipping remote @import'))) {
+		console.warn(`${destination}: ${warning}`);
+	}
+
+	fs.writeFileSync(destination, minified.styles);
+}
+
+function runWebpack() {
+	execFileSync(process.execPath, [require.resolve('webpack-cli/bin/cli.js')], { stdio: 'inherit' });
+}
+
+// writes the Font Awesome icons used by the forum to wwwroot/lib/_fontawesome-icons.scss
+// (after webpack, the built scripts are scanned too)
+function findFontAwesomeIcons() {
+	generateFontAwesomeIcons(console.log);
+}
+
+async function buildStylesheets() {
+	const prefixer = postcss([autoprefixer({ overrideBrowserslist: 'defaults' })]);
+
+	await Promise.all(stylesheets.map(stylesheet => buildStylesheet(stylesheet, prefixer)));
+
+	console.log(`${stylesheets.length} css files created`);
+}
+
+/**
+ * The images which are converted to webp, the webp file is written next to the source image.
+ */
+const webpImages = 'wwwroot/**/*.{png,jpg,gif}';
+
+const webpQuality = 80;
+
+/**
+ * Converts the images to webp, gif files with gif2webp so animations are kept.
+ */
+async function convertToWebp() {
+	webp.grant_permission();
+
+	const images = fs.globSync(webpImages, { exclude: name => name === 'node_modules' });
+
+	if (images.length === 0) {
+		console.log(`no images found for ${webpImages}`);
+		return;
+	}
+
+	const results = await Promise.allSettled(images.map(async image => {
+		const destination = path.join(path.dirname(image), `${path.parse(image).name}.webp`);
+		const convert = path.extname(image).toLowerCase() === '.gif' ? webp.gwebp : webp.cwebp;
+
+		await convert(image, destination, `-q ${webpQuality}`);
+
+		console.log(`${image} -> ${destination}`);
+	}));
+
+	const failed = results.filter(result => result.status === 'rejected');
+
+	for (const { reason } of failed) {
+		console.error(reason.message);
+	}
+
+	if (failed.length > 0) {
+		throw new Error(`${failed.length} of ${images.length} images could not be converted`);
+	}
+
+	console.log(`${images.length} images converted`);
+}
+
+function buildEmailTemplates(template, config) {
+	for (const theme of themes) {
+		console.log(`Build ${theme} theme ${template}`);
+
+		execSync(
+			`bootstrap-email -f wwwroot/resources/${template} -d wwwroot/css/themes/${theme}/${template} -c ${themesFolder}/${theme}/${config}`,
+			{ stdio: 'inherit' });
+	}
+
+	fs.rmSync('.sass-cache', { recursive: true, force: true });
+}
+
+/**
+ * The files of the forum (outside the theme folders) which the themes import, found by compiling every theme.
+ */
+async function themeImports() {
+	const lib = path.resolve('wwwroot/lib') + path.sep;
+	const themesRoot = path.resolve(themesFolder) + path.sep;
+	const files = new Set();
+
+	for (const theme of themes) {
+		const compiled = sass.compile(`${themesFolder}/${theme}/bootstrap-forum.scss`, sassOptions);
+
+		compiled.loadedUrls
+			.map(url => fileURLToPath(url))
+			.filter(file => file.startsWith(lib) && !file.startsWith(themesRoot))
+			.forEach(file => files.add(path.relative(lib, file)));
+	}
+
+	return [...files].sort();
+}
+
+/**
+ * Creates the content of the theme kit package: the theme sources, the forum styles they import, the email sass files
+ * and templates, and the prebuilt email templates (used when bootstrap-email isn't installed).
+ */
+async function buildThemeKit() {
+	for (const folder of ['email', 'scss', 'themes']) {
+		fs.rmSync(path.join(themeKitFolder, folder), { recursive: true, force: true });
+	}
+
+	for (const file of await themeImports()) {
+		const destination = path.join(themeKitFolder, 'scss', file);
+
+		fs.mkdirSync(path.dirname(destination), { recursive: true });
+		fs.copyFileSync(path.join('wwwroot/lib', file), destination);
+		console.log(`scss/${file.replaceAll('\\', '/')}`);
+	}
+
+	fs.cpSync(themesFolder, path.join(themeKitFolder, 'themes'), { recursive: true });
+	fs.cpSync('wwwroot/lib/bootstrap-email', path.join(themeKitFolder, 'email/bootstrap-email'), { recursive: true });
+
+	fs.mkdirSync(path.join(themeKitFolder, 'email/resources'), { recursive: true });
+
+	for (const template of ['EmailTemplate.html', 'DigestTopicTemplate.html']) {
+		fs.copyFileSync(`wwwroot/resources/${template}`, path.join(themeKitFolder, 'email/resources', template));
+
+		for (const theme of themes) {
+			const destination = path.join(themeKitFolder, 'email/prebuilt', theme, template);
+
+			fs.mkdirSync(path.dirname(destination), { recursive: true });
+			fs.copyFileSync(`wwwroot/css/themes/${theme}/${template}`, destination);
+		}
+	}
+
+	fs.copyFileSync('../../LICENSE.md', path.join(themeKitFolder, 'LICENSE.md'));
+
+	// the kit has the version of the forum, and the Bootstrap and build tool versions the forum is built with
+	const kitPackageFile = path.join(themeKitFolder, 'package.json');
+	const kitPackage = JSON.parse(fs.readFileSync(kitPackageFile, 'utf8'));
+	const bootstrap = JSON.parse(fs.readFileSync('node_modules/bootstrap/package.json', 'utf8'));
+
+	kitPackage.version = pkg.version;
+	kitPackage.dependencies.bootstrap = bootstrap.version;
+
+	for (const dependency of ['autoprefixer', 'clean-css', 'postcss', 'sass']) {
+		kitPackage.dependencies[dependency] = pkg.devDependencies[dependency];
+	}
+
+	fs.writeFileSync(kitPackageFile, `${JSON.stringify(kitPackage, null, '\t')}\n`);
+
+	console.log(`theme kit ${kitPackage.version} with ${themes.length} themes and Bootstrap ${bootstrap.version} created in ${themeKitFolder}`);
+}
+
+/**
+ * With --if-changed (used by the build of the YAF-*.csproj projects) a step is skipped when none of its sources
+ * changed since it last ran and all its files exist. A stamp file records when a step ran (webpack doesn't
+ * rewrite unchanged scripts, so the dates of the built files can't be used). npm install changes
+ * node_modules/.package-lock.json and removes the stamps (they are in node_modules/.cache).
+ */
+const ifChanged = process.argv.includes('--if-changed');
+
+const stampFolder = 'node_modules/.cache/yafnet-build';
+
+const packageFiles = ['package.json', 'node_modules/.package-lock.json'];
+
+const steps = {
+	webpack: {
+		files: [...packageFiles, 'webpack.config.js', 'tsconfig.json'],
+		patterns: ['wwwroot/lib/**/*.{ts,js,css}'],
+		outputs: () => require('./webpack.config.js').flatMap(config => Object.keys(config.entry)
+			.map(name => path.join(config.output.path, config.output.filename.replace('[name]', name))))
+	},
+	css: {
+		// _fontawesome-icons.scss is only written when the used icons changed
+		files: [...packageFiles, 'build.js'],
+		patterns: ['wwwroot/lib/**/*.scss'],
+		outputs: () => stylesheets.map(([, destination]) => destination)
+	}
+};
+
+function newestModified({ files, patterns }) {
+	return Math.max(...[...files.filter(file => fs.existsSync(file)), ...fs.globSync(patterns)]
+		.map(file => fs.statSync(file).mtimeMs));
+}
+
+/**
+ * Runs the step unless --if-changed is set and its files are up to date.
+ */
+async function runStep(name, action) {
+	const step = steps[name];
+	const stamp = path.join(stampFolder, `${name}.stamp`);
+
+	if (ifChanged
+		&& fs.existsSync(stamp)
+		&& step.outputs().every(file => fs.existsSync(file))
+		&& newestModified(step) <= fs.statSync(stamp).mtimeMs) {
+		console.log(`${name} skipped, nothing changed (npm run build builds everything)`);
+		return;
+	}
+
+	// the time before the step, so files changed while it runs are built next time
+	const started = new Date();
+
+	await action();
+
+	fs.mkdirSync(stampFolder, { recursive: true });
+	fs.writeFileSync(stamp, '');
+	fs.utimesSync(stamp, started, started);
+}
+
+const tasks = {
+	async default() {
+		await runStep('webpack', runWebpack);
+		findFontAwesomeIcons();
+		await runStep('css', buildStylesheets);
+	},
+
+	async css() {
+		findFontAwesomeIcons();
+		await buildStylesheets();
+	},
+
+	webpack: runWebpack,
+
+	fontAwesomeIcons: findFontAwesomeIcons,
+
+	webp: convertToWebp,
+
+	updateFontAwesome() {
+		copyFiles('node_modules/@fortawesome/fontawesome-free/webfonts', 'wwwroot/webfonts', name => name.includes('.'));
+	},
+
+	updateBootswatchThemes() {
+		copyFiles('node_modules/bootswatch/dist', themesFolder, hasExtension('.scss'));
+	},
+
+	updateFlagIcons() {
+		copyFiles('node_modules/flag-icons/sass', 'wwwroot/lib/flag-icons', hasExtension('.scss'));
+		copyFiles('node_modules/flag-icons/flags', 'wwwroot/css/flags', hasExtension('.svg'));
+
+		const variables = 'wwwroot/lib/flag-icons/_variables.scss';
+
+		fs.writeFileSync(variables, fs.readFileSync(variables, 'utf8').replaceAll('../flags', 'flags'));
+	},
+
+	updateSCEditor() {
+		const dist = 'node_modules/@yafnet/sceditor/dist';
+
+		// the styles of the editor (the content styles of the editor are in forum.min.css)
+		copyFiles(dist, 'wwwroot/css', name => name === 'sceditor.min.css');
+		copyFiles(`${dist}/languages`, 'wwwroot/js/sceditor/languages', hasExtension('.js'));
+		copyFiles(dist, 'wwwroot/js/sceditor', name => name === 'sceditor.min.js');
+	},
+
+	emailTemplates() {
+		buildEmailTemplates('EmailTemplate.html', 'bootstrap_email.json');
+		buildEmailTemplates('DigestTopicTemplate.html', 'bootstrap_email-digest.json');
+	},
+
+	themeKit: buildThemeKit,
+
+	publishDocker() {
+		for (const database of ['sqlserver', 'mysql', 'postgresql', 'sqlite']) {
+			const image = `yafnet/yafnet:latest-${database}`;
+
+			execSync(`docker build -t ${image} -f docker/yaf-${database}/Dockerfile .`, { cwd: '..', stdio: 'inherit' });
+			execSync(`docker push ${image}`, { cwd: '..', stdio: 'inherit' });
+		}
+	},
+
+	updateVersionNumber() {
+		for (const { files, patterns, optional } of versionReplacements) {
+			for (const file of files) {
+				if (optional && !fs.existsSync(file)) {
+					console.log(`${file} not found, skipped`);
+					continue;
+				}
+
+				const content = fs.readFileSync(file, 'utf8');
+
+				fs.writeFileSync(file, patterns.reduce((text, [match, replacement]) => text.replace(match, replacement), content));
+			}
+		}
+
+		console.log(`version set to ${pkg.version}`);
+	}
+};
+
+async function main() {
+	const name = process.argv.slice(2).find(arg => !arg.startsWith('--')) ?? 'default';
+
+	if (!Object.hasOwn(tasks, name)) {
+		throw new Error(`Unknown task "${name}", available tasks: ${Object.keys(tasks).join(', ')}`);
+	}
+
+	const start = performance.now();
+
+	await tasks[name]();
+
+	console.log(`${name} finished in ${((performance.now() - start) / 1000).toFixed(1)}s`);
+}
+
+main().catch(error => {
+	console.error(error.formatted ?? error.message ?? error);
+	process.exitCode = 1;
+});

@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The EF Core data layer against the OrmLite one on PostgreSQL (refactor plan 50-02/50-03/50-06): a PostgreSQL
+       server is needed, see TestInfrastructure/PostgreSqlTestServer.cs. Without one the tests are ignored. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>SpinYaff.Tests.EfParity</RootNamespace>
+    <AssemblyName>SpinYaff.Tests.EfParity</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the forum (with the upgrade path of SpinYaff.Data.Legacy) and the EF PostgreSQL provider -->
+    <ProjectReference Include="..\..\SpinYaff\SpinYaff-PostgreSQL.csproj" />
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF.PostgreSQL\SpinYaff.Data.EF.PostgreSQL.csproj" />
+    <!-- the EF provider of SQL Server (YAF_TEST_PROVIDER=SqlServer) -->
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF.SqlServer\SpinYaff.Data.EF.SqlServer.csproj" />
+    <!-- the EF providers of MySQL and SQLite (YAF_TEST_PROVIDER=MySql, Sqlite) -->
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF.MySql\SpinYaff.Data.EF.MySql.csproj" />
+    <!-- System.Data.SQLite: the databases of the old releases are read and written as they wrote them -->
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF.Sqlite\SpinYaff.Data.EF.Sqlite.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="expected-differences.*.json" CopyToOutputDirectory="Always" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.15" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
+  </ItemGroup>
+</Project>

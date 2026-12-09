@@ -1,0 +1,493 @@
+﻿/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ * 
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+namespace SpinYaff.Web.TagHelpers;
+
+/// <summary>
+/// The message post tag helper.
+/// </summary>
+[HtmlTargetElement("message")]
+public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
+{
+    /// <summary>
+    ///   Gets Localization.
+    /// </summary>
+    public ILocalization Localization => field ??= this.Get<ILocalization>();
+
+    /// <summary>
+    /// Gets or sets the current message.
+    /// </summary>
+    /// <value>
+    /// The current message.
+    /// </value>
+    public Message CurrentMessage {
+        get;
+
+        set {
+            field = value ?? new Message();
+            this.MessageFlags = field.MessageFlags;
+        }
+    }
+
+    /// <summary>
+    ///   Gets Edited.
+    /// </summary>
+    public DateTime Edited => this.CurrentMessage.Edited ?? this.CurrentMessage.Posted;
+
+    /// <summary>
+    ///   Gets or sets a value indicating whether Show the Edit Message if needed.
+    /// </summary>
+    public bool ShowEditMessage { get; set; }
+
+    /// <summary>
+    ///   Gets or sets a value indicating whether ShowAttachments.
+    /// </summary>
+    public bool ShowAttachments { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether show answer message link.
+    /// </summary>
+    public bool ShowAnswerMessageLink { get; set; } = true;
+
+    /// <summary>
+    ///   Gets or sets a value indicating whether ShowSignature.
+    /// </summary>
+    public bool ShowSignature { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether this instance is ad.
+    /// </summary>
+    /// <value><c>true</c> if this instance is ad; otherwise, <c>false</c>.</value>
+    public bool IsAd { get; set; }
+
+    /// <summary>
+    /// Gets or sets the display user id.
+    /// </summary>
+    public int? DisplayUserId { get; set; }
+
+    /// <summary>
+    ///   Gets or sets the Words to highlight in this message
+    /// </summary>
+    public virtual IList<string> HighlightWords {
+        get => field ?? [];
+        set;
+    }
+
+    /// <summary>
+    ///   Gets or sets a value indicating whether IsModeratorChanged.
+    /// </summary>
+    public virtual bool IsModeratorChanged { get; set; }
+
+    /// <summary>
+    ///   Gets or sets Message.
+    /// </summary>
+    public virtual string Message { get; set; }
+
+    /// <summary>
+    ///   Gets or sets MessageID.
+    /// </summary>
+    public virtual int? MessageId {
+        get => field ?? 0;
+        set;
+    }
+
+    /// <summary>
+    ///   Gets or sets MessageFlags.
+    /// </summary>
+    public virtual MessageFlags MessageFlags {
+        get => field ?? new MessageFlags(0);
+        set;
+    }
+
+    /// <summary>
+    ///   Gets or sets Signature.
+    /// </summary>
+    public virtual string Signature { get; set; }
+
+    /// <summary>
+    ///   Gets or sets ServiceLocator.
+    /// </summary>
+    public IServiceLocator ServiceLocator => BoardContext.Current.ServiceLocator;
+
+    /// <summary>
+    /// The process.
+    /// </summary>
+    /// <param name="context">
+    /// The context.
+    /// </param>
+    /// <param name="output">
+    /// The output.
+    /// </param>
+    /// <returns>
+    /// The <see cref="Task"/>.
+    /// </returns>
+    public async override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
+    {
+        this.HighlightWords = [];
+
+        if (this.Message.IsSet())
+        {
+            output.TagName = HtmlTag.Div;
+
+            await this.RenderSimpleMessageAsync(output);
+
+            if (this.ShowSignature && this.Get<BoardSettings>().AllowSignatures && this.Signature.IsSet()
+                && !this.Signature.Equals("<p>&nbsp;</p>", StringComparison.CurrentCultureIgnoreCase)
+                && this.DisplayUserId.HasValue)
+            {
+                await this.RenderSignatureAsync(output);
+            }
+        }
+        else
+        {
+            if (this.CurrentMessage is not null && !this.MessageFlags.IsDeleted
+                                                && !this.Get<IAspNetUsersHelper>()
+                                                    .IsGuestUser(this.CurrentMessage.UserID))
+            {
+                this.DisplayUserId = this.CurrentMessage.UserID;
+            }
+
+            output.TagName = HtmlTag.Div;
+
+            output.Attributes.Add(HtmlAttribute.Id, this.CurrentMessage.ID.ToString());
+
+            output.Attributes.Add(HtmlAttribute.Class, "selectionQuoteable");
+
+            await this.RenderMessageAsync(output);
+
+            if (this.ShowSignature && this.Get<BoardSettings>().AllowSignatures && this.CurrentMessage.Signature.IsSet()
+                && !this.CurrentMessage.Signature.Equals("<p>&nbsp;</p>", StringComparison.CurrentCultureIgnoreCase)
+                && this.DisplayUserId.HasValue)
+            {
+                await this.RenderSignatureAsync(output);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Highlight a Message
+    /// </summary>
+    /// <param name="message">The Message to Highlight</param>
+    /// <param name="renderBbCode">if set to <c>true</c> Render Highlight as BB Code or as HTML Tags</param>
+    /// <returns>
+    /// The Message with the Span Tag and CSS Class "highlight" that Highlights it
+    /// </returns>
+    protected virtual string HighlightMessage(string message, bool renderBbCode = false)
+    {
+        if (this.HighlightWords.Count > 0)
+        {
+            // highlight word list
+            message = this.Get<IFormatMessage>().SurroundWordList(
+                message,
+                this.HighlightWords,
+                renderBbCode ? "[h]" : """<span class="highlight">""",
+                renderBbCode ? "[/h]" : "</span>");
+        }
+
+        return message;
+    }
+
+    /// <summary>
+    /// The render signature.
+    /// </summary>
+    /// <param name="output">
+    ///     The output.
+    /// </param>
+    protected async virtual Task RenderSignatureAsync(TagHelperOutput output)
+    {
+        // the signature below the message (styled by post-card.scss)
+        var signature = new TagBuilder(HtmlTag.Div);
+
+        signature.AddCssClass("card-message-signature post-signature");
+
+        var body = new TagBuilder(HtmlTag.Div);
+
+        body.AddCssClass("card-body");
+
+        this.Signature = Core.Helpers.HtmlTagHelper.StripHtml(this.Signature);
+
+        var formattedMessage = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
+            this.Signature, this.CurrentMessage.ID, this.DisplayUserId);
+
+        body.InnerHtml.AppendHtml(formattedMessage);
+
+        signature.InnerHtml.AppendHtml(body);
+
+        output.Content.AppendHtml(signature);
+    }
+
+    /// <summary>
+    /// The render deleted message.
+    /// </summary>
+    /// <param name="output">
+    /// The output.
+    /// </param>
+    protected virtual void RenderDeletedMessage(TagHelperOutput output)
+    {
+        this.IsModeratorChanged = this.CurrentMessage.IsModeratorChanged ?? false;
+
+        // the reason is stored html encoded, the output encodes it (once)
+        var deleteText = HttpUtility.HtmlDecode(this.CurrentMessage.DeleteReason).IsSet()
+                             ? HttpUtility.HtmlDecode(this.CurrentMessage.DeleteReason)
+                             : this.GetText("EDIT_REASON_NA");
+
+        // if message was deleted then write that instead of real body
+        if (!this.MessageFlags.IsDeleted)
+        {
+            return;
+        }
+
+        var alert = new TagBuilder(HtmlTag.Div);
+
+        alert.AddCssClass("alert alert-danger post-deleted-note mb-0");
+
+        alert.MergeAttribute(HtmlAttribute.Role, "alert");
+
+        var icon = new TagBuilder(HtmlTag.I);
+
+        icon.AddCssClass("fa fa-trash me-2");
+
+        alert.InnerHtml.AppendHtml(icon);
+
+        var strong = new TagBuilder(HtmlTag.Strong);
+
+        strong.InnerHtml.Append(
+            this.GetText("POSTS", this.IsModeratorChanged ? "MESSAGEDELETED_MOD" : "MESSAGEDELETED_USER"));
+
+        alert.InnerHtml.AppendHtml(strong);
+
+        if (deleteText.IsSet())
+        {
+            var span = new TagBuilder(HtmlTag.Span);
+
+            span.AddCssClass("ms-1");
+
+            span.InnerHtml.AppendFormat("{0}: {1}", this.GetText("EDIT_REASON"), deleteText);
+
+            alert.InnerHtml.AppendHtml(span);
+        }
+
+        output.Content.AppendHtml(alert);
+    }
+
+    /// <summary>
+    /// Renders the edited message.
+    /// </summary>
+    /// <param name="output">
+    /// The output.
+    /// </param>
+    /// <param name="edited">
+    /// The edited date time.
+    /// </param>
+    /// <param name="editReason">
+    /// The edit reason text.
+    /// </param>
+    /// <param name="msgId">
+    /// The message id.
+    /// </param>
+    protected virtual void RenderEditedMessage(TagHelperOutput output, DateTime edited, string editReason, int? msgId)
+    {
+        var editedDateTime = this.Get<IHtmlHelper>().DisplayDateTime(DateTimeFormat.Both, edited);
+
+        // message has been edited: when, who (the user or a moderator) and why
+        var whoChanged = this.IsModeratorChanged
+                             ? this.GetText("POSTS", "EDITED_BY_MOD")
+                             : this.GetText("POSTS", "EDITED_BY_USER");
+
+        var reason = HttpUtility.HtmlDecode(editReason);
+
+        var note = new TagBuilder(HtmlTag.Div);
+
+        note.AddCssClass("post-edited");
+
+        var when = new TagBuilder(HtmlTag.Span);
+
+        var icon = new TagBuilder(HtmlTag.I);
+
+        icon.AddCssClass("fa fa-edit me-1");
+
+        when.InnerHtml.AppendHtml(icon);
+
+        when.InnerHtml.AppendFormat("{0} {1} ", this.GetText("EDITED"), whoChanged);
+
+        when.InnerHtml.AppendHtml(editedDateTime);
+
+        note.InnerHtml.AppendHtml(when);
+
+        var em = new TagBuilder(HtmlTag.Em);
+
+        em.AddCssClass("post-edited-reason");
+
+        em.InnerHtml.Append($"{this.GetText("EDIT_REASON")}: {(reason.IsSet() ? reason : this.GetText("EDIT_REASON_NA"))}");
+
+        note.InnerHtml.AppendHtml(em);
+
+        if (!BoardContext.Current.IsGuest)
+        {
+            var link = new TagBuilder(HtmlTag.A);
+
+            link.AddCssClass("post-edited-history");
+
+            link.MergeAttribute(
+                HtmlAttribute.Href,
+                this.Get<ILinkBuilder>().GetLink(ForumPages.MessageHistory, new { m = msgId.ToType<int>() }));
+
+            var iconHistory = new TagBuilder(HtmlTag.I);
+
+            iconHistory.AddCssClass("fa fa-history me-1");
+
+            link.InnerHtml.AppendHtml(iconHistory);
+
+            link.InnerHtml.Append(this.GetText("MESSAGEHISTORY", "TITLE"));
+
+            note.InnerHtml.AppendHtml(link);
+        }
+
+        output.Content.AppendHtml(note);
+    }
+
+    /// <summary>
+    /// Renders the answer message.
+    /// </summary>
+    /// <param name="output">
+    /// The output.
+    /// </param>
+    /// <param name="answerMessageId">
+    /// The answer message identifier.
+    /// </param>
+    protected virtual void RenderAnswerMessage(TagHelperOutput output, int answerMessageId)
+    {
+        // the first post links to the answer of the topic
+        var link = new TagBuilder(HtmlTag.A);
+
+        link.AddCssClass("post-answer-link");
+        link.MergeAttribute(
+            HtmlAttribute.Href,
+            this.Get<ILinkBuilder>().GetMessageLink(BoardContext.Current.PageTopic, answerMessageId));
+
+        var icon = new TagBuilder(HtmlTag.I);
+
+        icon.AddCssClass("fa fa-check me-1");
+
+        link.InnerHtml.AppendHtml(icon);
+        link.InnerHtml.Append(this.GetText("GO_TO_ANSWER"));
+
+        var wrapper = new TagBuilder(HtmlTag.Div);
+
+        wrapper.InnerHtml.AppendHtml(link);
+
+        output.Content.AppendHtml(wrapper);
+    }
+
+    /// <summary>
+    /// The render message.
+    /// </summary>
+    /// <param name="output">
+    ///     The output.
+    /// </param>
+    protected async virtual Task RenderSimpleMessageAsync(TagHelperOutput output)
+    {
+        if (this.IsAd)
+        {
+            // just write out the message with no formatting...
+            output.Content.AppendHtml(this.Message);
+        }
+        else
+        {
+            var formattedMessage = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
+                this.HighlightMessage(this.Message, true), 0, this.DisplayUserId);
+
+            output.Content.AppendHtml(formattedMessage);
+        }
+    }
+
+    /// <summary>
+    /// The render message.
+    /// </summary>
+    /// <param name="output">
+    ///     The output.
+    /// </param>
+    protected async virtual Task RenderMessageAsync(TagHelperOutput output)
+    {
+        if (this.MessageFlags.IsDeleted)
+        {
+            // deleted message text...
+            this.RenderDeletedMessage(output);
+        }
+        else if (this.MessageFlags.NotFormatted)
+        {
+            // just write out the message with no formatting...
+            output.Content.Append(this.CurrentMessage.MessageText);
+        }
+        else if (this.CurrentMessage.Edited > this.CurrentMessage.Posted)
+        {
+            this.IsModeratorChanged = this.CurrentMessage.IsModeratorChanged ?? false;
+
+            // handle a message that's been edited...
+            var editedMessageDateTime = this.CurrentMessage.Posted;
+
+            if (this.Edited > this.CurrentMessage.Posted)
+            {
+                editedMessageDateTime = this.Edited;
+            }
+
+            var formattedMessage = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
+                this.HighlightMessage(this.CurrentMessage.MessageText, true),
+                this.CurrentMessage.ID,
+                this.DisplayUserId,
+                false,
+                editedMessageDateTime);
+
+            output.Content.AppendHtml(formattedMessage);
+
+            // Render Edit Message
+            if (this.ShowEditMessage
+                && this.Edited > this.CurrentMessage.Posted.AddSeconds(this.Get<BoardSettings>().EditTimeOut))
+            {
+                this.RenderEditedMessage(output, this.Edited, this.CurrentMessage.EditReason, this.CurrentMessage.ID);
+            }
+
+            // Render Go to Answer Message
+            if (this.CurrentMessage.AnswerMessageId.HasValue && this.CurrentMessage.Position.Equals(0)
+                                                             && this.ShowAnswerMessageLink)
+            {
+                this.RenderAnswerMessage(output, this.CurrentMessage.AnswerMessageId.Value);
+            }
+        }
+        else
+        {
+            var formattedMessage = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
+                this.HighlightMessage(this.CurrentMessage.MessageText, true), this.CurrentMessage.ID,
+                this.DisplayUserId);
+
+            output.Content.AppendHtml(formattedMessage);
+
+            // Render Go to Answer Message
+            if (this.CurrentMessage.AnswerMessageId.HasValue && this.CurrentMessage.Position.Equals(0))
+            {
+                this.RenderAnswerMessage(output, this.CurrentMessage.AnswerMessageId.Value);
+            }
+        }
+    }
+}

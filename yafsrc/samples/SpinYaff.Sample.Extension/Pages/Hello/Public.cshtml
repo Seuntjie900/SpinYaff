@@ -1,0 +1,11 @@
+@page
+@using SpinYaff.Web.HtmlHelpers
+@model Sample.HelloExtension.Pages.Hello.PublicModel
+
+<link rel="stylesheet" href="~/_content/Sample.HelloExtension/css/hello.css" asp-append-version="true" />
+
+<div class="hello-page">
+    <h2 class="h4">@Html.LocalizedText("HELLO", "TITLE")</h2>
+    <p class="hello-greeting">@Model.Greeting</p>
+    <a yaf-page="Hello/Members">@Html.LocalizedText("HELLO", "MEMBERS_LINK")</a>
+</div>

@@ -1,7 +1,7 @@
 # Building a forum extension
 
-An extension adds pages, menu entries, texts, policies, settings and services to YAF.NET without changing the
-forum. It is a class that implements `IForumExtension` (`YAF.Core.Extensibility`), registered in the website's
+An extension adds pages, menu entries, texts, policies, settings and services to SpinYaff without changing the
+forum. It is a class that implements `IForumExtension` (`SpinYaff.Core.Extensibility`), registered in the website's
 `Program.cs`:
 
 ```csharp
@@ -9,7 +9,7 @@ builder.Services.AddYafCore(builder.Configuration, "/")
        .AddForumExtension<ContentExtension>();
 ```
 
-The registration is explicit: the extension's assembly does not need a `YAF*.dll` file name. Its assembly is
+The registration is explicit: the extension's assembly does not need a `SpinYaff*.dll` file name. Its assembly is
 scanned like the assemblies of the forum, so `[ExportService]` classes, Autofac modules, page security rules and
 navigation contributors in it are registered.
 
@@ -63,9 +63,9 @@ pages: links (`LinkBuilder`), short routes, the active menu entry and the page s
 Razor class library (RCL) are added as an application part by `AddPages` (unless the website references the
 library already and ASP.NET Core found it), and the assembly is added to the forum's page registry. The pages of
 an RCL are compiled with the library's own `Pages/_ViewImports.cshtml`, not the website's: add the tag helpers
-there (`@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers`, `@addTagHelper YAF.Web.TagHelpers.*, YAF.Web`). The
+there (`@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers`, `@addTagHelper SpinYaff.Web.TagHelpers.*, SpinYaff.Web`). The
 layout of the forum (`_ViewStart`) applies. Put the pages where the forum's pages are: `Pages/` for a forum at the
-root, `Areas/Forums/Pages/` for a forum in an area. See `yafsrc/samples/YAFNET.Sample.Extension`.
+root, `Areas/Forums/Pages/` for a forum in an area. See `yafsrc/samples/SpinYaff.Sample.Extension`.
 
 ## Menu entries
 
@@ -171,13 +171,13 @@ with the assemblies, so every change to the API shows up there.
 
 **Supported namespaces** (all public types in them, except the ones marked `[EditorBrowsable(Never)]`):
 
-- `YAF.Types.Attributes`, `YAF.Types.Constants`, `YAF.Types.Flags`, `YAF.Types.Models`, `YAF.Types.Navigation`,
-  `YAF.Types.Notifications`, `YAF.Types.Pages`
-- `YAF.Types.Interfaces`, `YAF.Types.Interfaces.Events`, `YAF.Types.Interfaces.Services` (the services, see the
+- `SpinYaff.Types.Attributes`, `SpinYaff.Types.Constants`, `SpinYaff.Types.Flags`, `SpinYaff.Types.Models`, `SpinYaff.Types.Navigation`,
+  `SpinYaff.Types.Notifications`, `SpinYaff.Types.Pages`
+- `SpinYaff.Types.Interfaces`, `SpinYaff.Types.Interfaces.Events`, `SpinYaff.Types.Interfaces.Services` (the services, see the
   [services catalogue](refactor-plan/services-catalogue.md))
-- `YAF.Types.Objects`, `YAF.Types.Objects.Commands.Accounts`, `.Admin`, `.Posting`, `.Profiles`,
-  `YAF.Types.Objects.Language`, `YAF.Types.Objects.Model`
-- `YAF.Core.Extensibility` (`IForumExtension` and its context), `YAF.Core.Security.Authorization` (the policies)
+- `SpinYaff.Types.Objects`, `SpinYaff.Types.Objects.Commands.Accounts`, `.Admin`, `.Posting`, `.Profiles`,
+  `SpinYaff.Types.Objects.Language`, `SpinYaff.Types.Objects.Model`
+- `SpinYaff.Core.Extensibility` (`IForumExtension` and its context), `SpinYaff.Core.Security.Authorization` (the policies)
 
 **Supported types in other namespaces:** the page base classes `ForumPage` and `CustomForumPage`, `BoardContext`
 and `UserPageBase` (without the members marked `[EditorBrowsable(Never)]`), `BoardSettings`, the page security
@@ -197,8 +197,8 @@ are implemented by the forum only: call them, don't implement them.
 
 ## Versioning
 
-The forum's packages (`YAFNET.Types`, `YAFNET.Configuration`, `YAFNET.Core`, `YAFNET.Web`, the `YAFNET.Data.*`
-providers, `YAFNET.RazorPages`, `YAFNET.UI.Chat`) share one version and depend on each other's exact version; update
+The forum's packages (`SpinYaff.Types`, `SpinYaff.Configuration`, `SpinYaff.Core`, `SpinYaff.Web`, the `SpinYaff.Data.*`
+providers, `SpinYaff.RazorPages`, `YAFNET.UI.Chat`) share one version and depend on each other's exact version; update
 them together. The supported API follows semantic versioning:
 
 - **Major**: a breaking change to the supported API.
@@ -233,19 +233,19 @@ IntelliSense hides them when the forum comes from the NuGet packages.
 The public types of these namespaces are unsupported, except the supported types `public-api.txt` lists from them
 (for example `CustomForumPage`, `ForumPage`, `BoardContext`, `BoardSettings` and the tag and HTML helpers):
 
-- `YAF.Configuration`, `YAF.Configuration.Pattern`
-- `YAF.Core.BBCode`, `YAF.Core.BasePages`, `YAF.Core.Context`, `YAF.Core.Controllers`, `YAF.Core.Controllers.Modals`,
-  `YAF.Core.Extensions`, `YAF.Core.Filters`, `YAF.Core.Helpers`, `YAF.Core.Hubs`,
-  `YAF.Core.Model`, `YAF.Core.Notifications`, `YAF.Core.Pages`, `YAF.Core.Security`, `YAF.Core.Tasks`,
-  `YAF.Core.Utilities` and its sub-namespaces
-- `YAF.Core.Services` and its sub-namespaces: the implementations. Use the service interfaces of
-  `YAF.Types.Interfaces.Services` instead.
-- `YAF.Types`, `YAF.Types.EventProxies`, `YAF.Types.Exceptions`, `YAF.Types.Extensions`,
-  `YAF.Types.Extensions.Data`, `YAF.Types.InputModels`, `YAF.Types.Interfaces.CheckForSpam`,
-  `YAF.Types.Interfaces.Data`, `YAF.Types.Interfaces.Identity`, `YAF.Types.Interfaces.Tasks`, `YAF.Types.Modals`,
-  `YAF.Types.Models.Identity`
-- `YAF.Web.BBCodes`, `YAF.Web.Extensions`, `YAF.Web.HtmlHelpers`, `YAF.Web.TagHelpers`
-- all of the `YAF.Data.*` assemblies (the database providers, the EF context and the stores)
+- `SpinYaff.Configuration`, `SpinYaff.Configuration.Pattern`
+- `SpinYaff.Core.BBCode`, `SpinYaff.Core.BasePages`, `SpinYaff.Core.Context`, `SpinYaff.Core.Controllers`, `SpinYaff.Core.Controllers.Modals`,
+  `SpinYaff.Core.Extensions`, `SpinYaff.Core.Filters`, `SpinYaff.Core.Helpers`, `SpinYaff.Core.Hubs`,
+  `SpinYaff.Core.Model`, `SpinYaff.Core.Notifications`, `SpinYaff.Core.Pages`, `SpinYaff.Core.Security`, `SpinYaff.Core.Tasks`,
+  `SpinYaff.Core.Utilities` and its sub-namespaces
+- `SpinYaff.Core.Services` and its sub-namespaces: the implementations. Use the service interfaces of
+  `SpinYaff.Types.Interfaces.Services` instead.
+- `SpinYaff.Types`, `SpinYaff.Types.EventProxies`, `SpinYaff.Types.Exceptions`, `SpinYaff.Types.Extensions`,
+  `SpinYaff.Types.Extensions.Data`, `SpinYaff.Types.InputModels`, `SpinYaff.Types.Interfaces.CheckForSpam`,
+  `SpinYaff.Types.Interfaces.Data`, `SpinYaff.Types.Interfaces.Identity`, `SpinYaff.Types.Interfaces.Tasks`, `SpinYaff.Types.Modals`,
+  `SpinYaff.Types.Models.Identity`
+- `SpinYaff.Web.BBCodes`, `SpinYaff.Web.Extensions`, `SpinYaff.Web.HtmlHelpers`, `SpinYaff.Web.TagHelpers`
+- all of the `SpinYaff.Data.*` assemblies (the database providers, the EF context and the stores)
 
-`Architecture/PublicApiTests` checks that every namespace of `YAF.Types`, `YAF.Configuration`, `YAF.Core` and
-`YAF.Web` is in one of the two lists.
+`Architecture/PublicApiTests` checks that every namespace of `SpinYaff.Types`, `SpinYaff.Configuration`, `SpinYaff.Core` and
+`SpinYaff.Web` is in one of the two lists.

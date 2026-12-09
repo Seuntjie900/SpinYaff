@@ -1,0 +1,32 @@
+﻿@using SpinYaff.Core.Context
+@using SpinYaff.Web.HtmlHelpers
+@using SpinYaff.Types.Extensions
+
+@inject BoardContext Current
+
+@if (BoardContext.Current.IsAdmin)
+{
+	var currentPageName = Enum.GetName(Current.CurrentForumPage.PageName);
+
+	var isAdminPage = Current.CurrentForumPage.Descriptor.IsAdminPage
+                      && !Current.CurrentForumPage.PageName.IsHostAdminPage();
+
+    if (currentPageName != null && currentPageName.StartsWith("Host_"))
+    {
+	    isAdminPage = false;
+    }
+
+    <li class="nav-item dropdown">
+        <a class="@Html.Raw(isAdminPage ? " nav-link dropdown-toggle active" : "nav-link dropdown-toggle")"
+           role="button"
+           href="#"
+           data-bs-toggle="dropdown"
+           aria-expanded="false"
+           text-localized-page="ADMINMENU"
+           text-localized-tag="ADMIN">
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+            @await Html.AdminMenuAsync()
+        </ul>
+    </li>
+}

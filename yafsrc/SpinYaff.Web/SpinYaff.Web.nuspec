@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>SpinYaff.Web</id>
+	<title>SpinYaff.Web</title>
+	<copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
+    <version>4.1.1</version>
+    <authors>Ingo Herbote</authors>
+    <requireLicenseAcceptance>true</requireLicenseAcceptance>
+	<readme>README.md</readme>
+	<license type="file">LICENSE.md</license>
+	<icon>yaf.png</icon>
+    <projectUrl>https://github.com/Seuntjie900/YAFNET</projectUrl>
+	<description>SpinYaff Web Tag- and Html Helpers and BBCode Extensions. SpinYaff is based on YAF.NET (YetAnotherForum.NET).</description>
+    <tags>forums spinyaff yaf yaf.net forum</tags>
+    <repository type="git" url="https://github.com/Seuntjie900/YAFNET" />
+    <dependencies>
+		<group targetFramework="net10.0">
+			<dependency id="SpinYaff.Configuration" version="[4.1.1]" exclude="Build,Analyzers" />
+			<dependency id="SpinYaff.Core" version="[4.1.1]" exclude="Build,Analyzers" />
+			<dependency id="SpinYaff.Types" version="[4.1.1]" exclude="Build,Analyzers" />
+			<dependency id="GoogleAuthenticator" version="3.2.0" exclude="Build,Analyzers" />
+			<dependency id="HtmlProperties" version="1.0.2" exclude="Build,Analyzers" />
+			<dependency id="Microsoft.CSharp" version="4.7.0" exclude="Build,Analyzers" />
+			<dependency id="OEmbed.Core" version="2.0.7" exclude="Build,Analyzers" />
+		</group>
+    </dependencies>
+    <frameworkReferences>
+	    <group targetFramework="net10.0">
+		    <frameworkReference name="Microsoft.AspNetCore.App" />
+	    </group>
+    </frameworkReferences>
+  </metadata>
+  <files>
+    <file src="bin\Release\net10.0\SpinYaff.Web.dll" target="lib\net10.0\"/>
+	<file src="..\..\LICENSE.md" target=""/>
+    <file src="..\NuGet\README.md" target=""/>
+    <file src="..\yaf.png" target=""/>
+  </files>
+</package>

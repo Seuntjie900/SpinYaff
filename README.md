@@ -1,20 +1,18 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/YAFNET/YAFNET/master/yafsrc/YetAnotherForum.NET/wwwroot/images/Logos/YAFLogo.svg" alt="YAF.NET logo" width="400">
+  <img src="https://raw.githubusercontent.com/Seuntjie900/YAFNET/master/yafsrc/SpinYaff/wwwroot/images/Logos/YAFLogo.svg" alt="SpinYaff logo" width="400">
 </p>
 
 <p align="center">
-  <a href="LICENSE.md"><img src="https://img.shields.io/github/license/yafnet/yafnet" alt="license"></a>
-  <a href="https://github.com/YAFNET/YAFNET/actions/workflows/build.yml"><img src="https://github.com/yafnet/yafnet/actions/workflows/build.yml/badge.svg" alt="build status (4.x)"></a>
-  <a href="https://github.com/YAFNET/YAFNET/actions/workflows/build-netfx.yml"><img src="https://github.com/yafnet/yafnet/actions/workflows/build-netfx.yml/badge.svg" alt="build status (3.x)"></a>
-  <a href="https://github.com/YAFNET/YAFNET/actions/workflows/build.yml"><img src="https://github.com/YAFNET/YAFNET/raw/badges/badge_linecoverage.svg" alt="code coverage (4.x)"></a>
-  <a href="https://github.com/YAFNET/YAFNET/actions/workflows/build-netfx.yml"><img src="https://github.com/YAFNET/YAFNET/raw/badges-netfx/badge_linecoverage.svg" alt="code coverage (3.x)"></a>
-  <a href="https://hub.docker.com/r/yafnet/yafnet"><img src="https://img.shields.io/docker/pulls/yafnet/yafnet" alt="docker pulls"></a>
-  <a href="https://ko-fi.com/w8tcha"><img src="https://img.shields.io/badge/Ko--fi-Support%20Me-ff5e5b?logo=ko-fi&logoColor=white" alt="Support Me"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/github/license/Seuntjie900/YAFNET" alt="license"></a>
+  <a href="https://github.com/Seuntjie900/YAFNET/actions/workflows/build.yml"><img src="https://github.com/Seuntjie900/YAFNET/actions/workflows/build.yml/badge.svg" alt="build status"></a>
 </p>
 
-**YetAnotherForum.NET** (YAF.NET) is an open source forum for ASP.NET. The project is an international collaboration of like-minded, skilled and creative people who strive to make YAF.NET the most robust and flexible forum solution available.
+**SpinYaff** is an open source forum for ASP.NET Core.
 
-See a live YAF.NET forum in action at the [community support forum](https://yetanotherforum.net/Forums).
+> [!NOTE]
+> This project is a fork of [YAF.NET (YetAnotherForum.NET)](https://github.com/YAFNET/YAFNET) by Ingo Herbote and the YAF.NET contributors, licensed under the Apache License 2.0. It is modified: the data layer uses EF Core instead of OrmLite (the OrmLite code remains only for upgrading old databases), and the projects, namespaces and packages are renamed from `YAF`/`YAFNET` to `SpinYaff`. The database tables, the configuration keys and the upgrade from YAF.NET databases stay compatible.
+
+See a live YAF.NET forum in action at the [YAF.NET community support forum](https://yetanotherforum.net/Forums).
 
 ## Contents
 
@@ -31,23 +29,23 @@ See a live YAF.NET forum in action at the [community support forum](https://yeta
 
 | Version   | Platform                       | Branch                                                 | Status         |
 |-----------|--------------------------------|--------------------------------------------------------|----------------|
-| YAF 4.x   | ASP.NET Core / .NET 10 or 11   | [`master`](https://github.com/YAFNET/YAFNET)           | Stable         |
-| YAF 3.2.x | ASP.NET / .NET Framework 4.8.1 | [`netfx`](https://github.com/YAFNET/YAFNET/tree/netfx) | Stable         |
+| SpinYaff 4.x   | ASP.NET Core / .NET 10 or 11   | [`master`](https://github.com/Seuntjie900/YAFNET)      | in development |
+| YAF.NET 3.2.x  | ASP.NET / .NET Framework 4.8.1 | [`netfx` of YAF.NET](https://github.com/YAFNET/YAFNET/tree/netfx) | upstream |
 
-YAF supports the following databases:
+SpinYaff supports the following databases:
 
 - Microsoft SQL Server
 - MySQL / MariaDB
 - PostgreSQL
-- SQLite, in YAF 4.x with one of two providers:
-  - System.Data.SQLite (`YAF.NET-Sqlite.slnx`, release package `YAF.Sqlite`)
-  - Microsoft.Data.Sqlite (`YAF.NET-SqliteData.slnx`, release package `YAF.SqliteData`), which also runs on ARM64 (e.g. Windows on ARM, Apple silicon, Raspberry Pi)
+- SQLite with Microsoft.Data.Sqlite; the connection provider name can be one of two:
+  - `System.Data.SQLite` (`SpinYaff-Sqlite.slnx`, release package `YAF.Sqlite`)
+  - `Microsoft.Data.Sqlite` (`SpinYaff-SqliteData.slnx`, release package `YAF.SqliteData`), which also runs on ARM64 (e.g. Windows on ARM, Apple silicon, Raspberry Pi)
 
   Both use the same database file format, so a forum can switch between them.
 
-YAF 4.x can run inside an **Umbraco** 18 site: the [YAF.Umbraco.Plugins.Forums project](https://github.com/YAFNET/YAF.Umbraco.Plugins.Forums) (NuGet package [`YAFNET.Umbraco.Forums`](https://www.nuget.org/packages/YAFNET.Umbraco.Forums)) serves the forum under `/Forums`, with single sign-on through Umbraco Members.
+YAF.NET 4.x can run inside an **Umbraco** 18 site: the [YAF.Umbraco.Plugins.Forums project](https://github.com/YAFNET/YAF.Umbraco.Plugins.Forums) (NuGet package [`YAFNET.Umbraco.Forums`](https://www.nuget.org/packages/YAFNET.Umbraco.Forums)) serves the forum under `/Forums`, with single sign-on through Umbraco Members.
 
-YAF 3.x is also available as a module for these CMSs:
+YAF.NET 3.x is also available as a module for these CMSs:
 
 - **DNN** (DotNetNuke): see the [YAFNET-DNN project](https://github.com/YAFNET/YAFNET-DNN).
 - **mojoPortal**: see the [YAFNET-mojoPortal project](https://github.com/YAFNET/YAFNET-mojoPortal).
@@ -56,7 +54,7 @@ Release notes are in [CHANGES.md](CHANGES.md).
 
 ## Quick start with Docker
 
-Prebuilt images are published on Docker Hub as [`yafnet/yafnet`](https://hub.docker.com/r/yafnet/yafnet), with a Docker Compose file for each database provider. From the `yafsrc` folder:
+The Docker Compose files build or use the image `yafnet/yafnet` (the prebuilt images on [Docker Hub](https://hub.docker.com/r/yafnet/yafnet) are those of YAF.NET), with a Docker Compose file for each database provider. From the `yafsrc` folder:
 
 ```bash
 docker compose -f docker-compose-SqlServer.yml up -d
@@ -70,6 +68,8 @@ Then open <http://localhost:8001>. On the first start you are taken to the insta
 Compose files for MySQL, PostgreSQL and SQLite, configuration via environment variables, mail setup and data volumes are described in the [Docker guide](https://github.com/YAFNET/YAFNET/wiki/Docker).
 
 ## Installation & upgrade
+
+The YAF.NET documentation mostly applies to SpinYaff:
 
 - [New installation](https://github.com/YAFNET/YAFNET/wiki#getting-started) (IIS, Linux with nginx, Docker)
 - [Upgrade YAF.NET v4 to a newer v4 version](https://github.com/YAFNET/YAFNET/wiki/Upgrade-YAF.NET-v4.x.x) (IIS, Linux, Docker, NuGet)
@@ -97,28 +97,28 @@ BoardConfiguration__Install__AdminEmail=admin@example.com
 BoardConfiguration__Install__AdminPassword=...
 
 # or user secrets (development)
-cd yafsrc/YetAnotherForum.NET
-dotnet user-secrets set "BoardConfiguration:Install:AdminPassword" "..." --project YAF-SqlServer.csproj
+cd yafsrc/SpinYaff
+dotnet user-secrets set "BoardConfiguration:Install:AdminPassword" "..." --project SpinYaff-SqlServer.csproj
 ```
 
 The values are only used while no forum is installed: remove the password after the first start. If a value is missing or the install fails, the error is logged and the install wizard is shown.
 
-More documentation can be found in the [GitHub wiki](https://github.com/YAFNET/YAFNET/wiki).
+More documentation can be found in the [YAF.NET GitHub wiki](https://github.com/YAFNET/YAFNET/wiki).
 
 ## Building from source
 
 Prerequisites: the [.NET 11.0 SDK](https://dotnet.microsoft.com/download) and [Node.js](https://nodejs.org/).
 
 ```bash
-cd yafsrc/YetAnotherForum.NET
+cd yafsrc/SpinYaff
 npm install
 npm run build                           # compile the JS and CSS files (build.js)
 
 cd ..
-dotnet build YAF.NET-SqlServer.slnx     # or YAF.NET-MySql / -PostgreSQL / -Sqlite / -SqliteData
+dotnet build SpinYaff-SqlServer.slnx    # or SpinYaff-MySql / -PostgreSQL / -Sqlite / -SqliteData
 ```
 
-See the wiki for the full instructions: [command line](https://github.com/YAFNET/YAFNET/wiki/Build-with-Command-Line) and [Visual Studio](https://github.com/YAFNET/YAFNET/wiki/Build-with-Visual-Studio). How to run the unit and UI tests is described in the [tests README](yafsrc/Tests/README.md).
+See [BUILDING.md](BUILDING.md) and the YAF.NET wiki for the full instructions: [command line](https://github.com/YAFNET/YAFNET/wiki/Build-with-Command-Line) and [Visual Studio](https://github.com/YAFNET/YAFNET/wiki/Build-with-Visual-Studio). How to run the unit and UI tests is described in the [tests README](yafsrc/Tests/README.md).
 
 ## Screenshots
 
@@ -140,9 +140,9 @@ See the wiki for the full instructions: [command line](https://github.com/YAFNET
 
 ## Support
 
-- Ask questions and get help from the community at the [YAF.NET support forum](https://yetanotherforum.net/Forums).
-- Report bugs and request features in the [issue tracker](https://github.com/YAFNET/YAFNET/issues).
-- Read the [wiki](https://github.com/YAFNET/YAFNET/wiki) for documentation.
+- Report bugs and request features of SpinYaff in the [issue tracker of the fork](https://github.com/Seuntjie900/YAFNET/issues), not at YAF.NET.
+- For YAF.NET itself: the [YAF.NET support forum](https://yetanotherforum.net/Forums) and the [YAF.NET issue tracker](https://github.com/YAFNET/YAFNET/issues).
+- Read the [YAF.NET wiki](https://github.com/YAFNET/YAFNET/wiki) for documentation.
 
 ## Security
 
@@ -150,4 +150,4 @@ Please do **not** report security vulnerabilities in public issues. See [SECURIT
 
 ## License
 
-YAF.NET is licensed under the [Apache License 2.0](LICENSE.md).
+SpinYaff, like YAF.NET, is licensed under the [Apache License 2.0](LICENSE.md). YAF.NET is © Ingo Herbote and the YAF.NET contributors; the copyright headers of the source files are kept.

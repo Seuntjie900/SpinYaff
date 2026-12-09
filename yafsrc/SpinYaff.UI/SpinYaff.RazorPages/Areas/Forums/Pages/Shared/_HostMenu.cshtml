@@ -1,0 +1,27 @@
+﻿@using SpinYaff.Core.Context
+@using SpinYaff.Web.HtmlHelpers
+@using SpinYaff.Types.Extensions
+
+@inject BoardContext Current
+
+@if (Current.PageUser.UserFlags.IsHostAdmin)
+{
+	var currentPageName = Enum.GetName(Current.CurrentForumPage.PageName);
+
+	var isHostPage = Current.CurrentForumPage.PageName.IsHostAdminPage() ||
+	                 currentPageName != null && currentPageName.StartsWith("Host_");
+
+	<li class="nav-item dropdown">
+		<a class="@Html.Raw(isHostPage ? "nav-link dropdown-toggle active" : "nav-link dropdown-toggle")"
+		   role="button"
+		   href="#"
+		   data-bs-toggle="dropdown"
+		   aria-expanded="false">
+			<span class="ms-1">@Html.LocalizedText("TOOLBAR", "HOST")</span>
+			
+		</a>
+        <ul class="dropdown-menu" aria-labelledby="hostDropdown">
+	        @await Html.HostMenuAsync()
+        </ul>
+    </li>
+}

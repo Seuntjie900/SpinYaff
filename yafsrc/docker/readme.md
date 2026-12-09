@@ -1,10 +1,10 @@
-# Running YAF.NET with Docker
+# Running SpinYaff with Docker
 
-The full Docker guide is in the wiki: [Running YAF.NET with Docker](https://github.com/YAFNET/YAFNET/wiki/Docker). It covers configuration via environment variables, passwords, mail, data volumes, reverse proxies and the test compose files.
+The full Docker guide of YAF.NET, which mostly applies to SpinYaff, is in the YAF.NET wiki: [Running YAF.NET with Docker](https://github.com/YAFNET/YAFNET/wiki/Docker). It covers configuration via environment variables, passwords, mail, data volumes, reverse proxies and the test compose files.
 
 ## Quick start
 
-Prebuilt images are published on Docker Hub as [`yafnet/yafnet`](https://hub.docker.com/r/yafnet/yafnet). Run all commands from the `yafsrc` folder, because the compose files mount the database init scripts from `./docker/...`.
+The compose files use the image name `yafnet/yafnet` (the prebuilt images on [Docker Hub](https://hub.docker.com/r/yafnet/yafnet) are those of YAF.NET). Run all commands from the `yafsrc` folder, because the compose files mount the database init scripts from `./docker/...`.
 
 1. Change the default password `MyPass@word` in the compose file for your database.
 2. Start the stack:

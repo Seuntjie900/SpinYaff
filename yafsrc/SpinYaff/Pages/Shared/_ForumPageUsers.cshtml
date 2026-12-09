@@ -1,0 +1,24 @@
+﻿@using SpinYaff.Core.Context
+@using SpinYaff.Core.Model
+@using SpinYaff.Types.Extensions
+@using SpinYaff.Web.HtmlHelpers
+@using SpinYaff.Types.Interfaces
+@using SpinYaff.Types.Models
+
+@inject BoardContext Current
+
+@{
+    var activeUsers = Current.GetRepository<Active>().ListForum(Current.PageForumID);
+}
+
+@if (activeUsers.HasItems() && (activeUsers.Any(x => !x.IsGuest) && Current.IsAdmin))
+{
+	<div class="card">
+		<div class="card-header">
+			@Html.LocalizedText("FORUMUSERS")
+		</div>
+		<div class="card-body">
+			@Html.ActiveUsers(activeUsers)
+		</div>
+	</div>
+}

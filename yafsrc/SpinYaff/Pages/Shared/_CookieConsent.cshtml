@@ -1,0 +1,34 @@
+﻿@using SpinYaff.Core.Context
+@using SpinYaff.Core.Helpers
+@using SpinYaff.Core.Utilities
+@using SpinYaff.Types.Constants
+@using SpinYaff.Types.Extensions
+@using SpinYaff.Web.HtmlHelpers
+
+@inject BoardContext Current
+
+<script>
+    @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.CookieConsentJs))
+</script>
+
+<div class="alert alert-dismissible text-center cookiealert" role="alert">
+    @* not a heading: the banner is shown on top of every page and is not a part of its outline *@
+    <div class="alert-heading h4">
+        @Html.LocalizedText("COMMON", "COOKIE_HEADER")
+    </div>
+   
+    @* the cookie is set by the script, the button only closes the notice (a post back of the page failed on pages
+       without a post handler for their data) *@
+    <p>
+        @Html.LocalizedTextFormatted("COOKIE", Html.Encode(Current.BoardSettings.Name))
+        <a asp-page="@ForumPages.Cookies.GetPageName()" button-style="Link"
+           text-localized-page="COOKIE" text-localized-tag="COOKIE_DETAILS">
+        </a>
+        <button type="button" button-style="Primary"
+                onclick="addConsentCookie('YAF-AcceptCookies', 'true', 365)"
+                icon="check-square"
+                data-bs-dismiss="alert" aria-label="Close"
+                text-localized-page="COOKIE" text-localized-tag="COOKIE_AGREE">
+        </button>
+    </p>
+</div>

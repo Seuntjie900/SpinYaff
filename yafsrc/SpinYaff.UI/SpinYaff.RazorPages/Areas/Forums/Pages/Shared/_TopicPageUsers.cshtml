@@ -1,0 +1,25 @@
+﻿@using SpinYaff.Core.Context
+@using SpinYaff.Core.Model
+@using SpinYaff.Types.Extensions
+@using SpinYaff.Web.HtmlHelpers
+@using SpinYaff.Types.Models
+@using SpinYaff.Types.Interfaces
+
+@inject BoardContext Current
+
+@{
+    var activeUsers = Current.GetRepository<Active>().ListTopic(Current.PageTopicID);
+}
+
+@if (activeUsers.HasItems() && (activeUsers.Any(x => !x.IsGuest) && Current.IsAdmin))
+{
+	<div class="card">
+		<div class="card-header similar-topics-header">
+			@Html.Icon("users")
+			<span>@Html.LocalizedText("TOPICBROWSERS")</span>
+		</div>
+		<div class="card-body">
+			@Html.ActiveUsers(activeUsers)
+		</div>
+	</div>
+}

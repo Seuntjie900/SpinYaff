@@ -1,0 +1,109 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ * 
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+namespace SpinYaff.Core.Tasks;
+
+using System;
+using System.Threading.Tasks;
+
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
+
+/// <summary>
+/// Does some user clean up tasks such as un-suspending users...
+/// </summary>
+internal class UserCleanUpTask : IntermittentBackgroundTask
+{
+    /// <summary>
+    /// Initializes a new instance of the <see cref="UserCleanUpTask"/> class.
+    /// </summary>
+    public UserCleanUpTask()
+    {
+        // set interval values...
+        this.RunPeriodMs = 3600000;
+        this.StartDelayMs = 30000;
+    }
+
+    /// <summary>
+    /// Gets the name of the task.
+    /// </summary>
+    /// <value>
+    /// The name of the task.
+    /// </value>
+    public override string TaskName => nameof(UserCleanUpTask);
+
+    /// <summary>
+    /// Gets the task description.
+    /// </summary>
+    /// <value>
+    /// The task description.
+    /// </value>
+    public override string TaskDescription => "(Un)suspend users after suspension time is over.";
+
+    /// <summary>
+    /// The run once.
+    /// </summary>
+    public async override Task RunOnceAsync()
+    {
+        try
+        {
+            // get all boards...
+            var boardIds = await this.GetRepository<Board>().GetAllBoardIdsAsync();
+
+            // go through each board...
+            foreach (var i in boardIds)
+            {
+                await Task.Run(() => this.CleanUpUsersAsync(i));
+            }
+        }
+        catch (Exception x)
+        {
+            this.Logger.Error(x, $"Error In {this.TaskName} Task");
+        }
+    }
+
+    /// <summary>
+    /// Cleans up users asynchronous.
+    /// </summary>
+    /// <param name="boardId">The board identifier.</param>
+    /// <returns>Task.</returns>
+    private async Task CleanUpUsersAsync(int boardId)
+    {
+        // Check for users ...
+        var users = await this.GetRepository<User>().GetAsync(
+                        u => u.BoardID == boardId && u.Suspended.HasValue && u.Suspended < DateTime.UtcNow);
+
+        // un-suspend these users...
+        foreach (var user in users)
+        {
+            await this.GetRepository<User>().SuspendAsync(user.ID);
+
+            // like when the user visits the forum after the suspension (then the mail was only sent when the user
+            // came back before this task ran)
+            await this.Get<ISendNotification>().SendUserSuspensionEndedNotificationAsync(user);
+
+            this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(user.ID));
+        }
+    }
+}

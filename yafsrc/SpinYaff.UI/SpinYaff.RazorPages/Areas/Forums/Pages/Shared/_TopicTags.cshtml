@@ -1,0 +1,32 @@
+﻿@using SpinYaff.Core.Context
+@using SpinYaff.Core.Model
+@using SpinYaff.Types.Extensions
+@using SpinYaff.Web.HtmlHelpers
+@using SpinYaff.Types.Constants
+@using SpinYaff.Types.Interfaces
+@using SpinYaff.Types.Models
+
+@inject BoardContext Current
+
+@{
+    var tagsList = Current.GetRepository<TopicTag>().List(Current.PageTopicID);
+}
+
+@if (!tagsList.NullOrEmpty())
+{
+    <div class="row mb-3">
+        <div class="col">
+            <h5>
+                @foreach (var tag in tagsList)
+                {
+                    <span class="badge text-bg-primary">
+                        @Html.Icon("tag")
+                        <a href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.Search, new { tag = tag.Item2.TagName} ))"
+                           class="link-light">@(tag.Item2.TagName)
+                        </a>
+                    </span>
+                }
+            </h5>
+        </div>
+    </div>
+}

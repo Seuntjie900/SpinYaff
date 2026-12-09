@@ -1,0 +1,176 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ * 
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+namespace SpinYaff.Core.Model;
+
+using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+
+using SpinYaff.Core.Data;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
+
+/// <summary>
+/// The UserAlbumImage Repository Extensions
+/// </summary>
+public static class UserAlbumImageRepositoryExtensions
+{
+    /// <param name="repository">
+    /// The repository.
+    /// </param>
+        extension(IRepository<UserAlbumImage> repository)
+    {
+        /// <summary>
+        /// Gets the number of images on the album with AlbumID.
+        /// </summary>
+        /// <param name="albumId">
+        /// The album Id.
+        /// </param>
+        public long CountAlbumImages(int albumId)
+        {
+            return repository.Stores.Get<IUserAlbumImageStore>().CountAlbumImages(albumId);
+        }
+
+        /// <summary>
+        /// Lists all the images associated with the Album Id.
+        /// </summary>
+        /// <param name="albumId">
+        /// The album Id.
+        /// </param>
+        /// <returns>
+        /// a Data table containing the image(s).
+        /// </returns>
+        public List<UserAlbumImage> List(int albumId)
+        {
+            return repository.Stores.Get<IUserAlbumImageStore>().List(albumId);
+        }
+
+        /// <summary>
+        /// Lists all the images associated with the Album Id.
+        /// </summary>
+        /// <param name="albumId">
+        /// The album Id.
+        /// </param>
+        /// <param name="pageIndex">
+        /// The page Index.
+        /// </param>
+        /// <param name="pageSize">
+        /// The page Size.
+        /// </param>
+        /// <returns>
+        /// a Data table containing the image(s).
+        /// </returns>
+        public List<UserAlbumImage> ListPaged(int albumId, int pageIndex, int pageSize)
+        {
+            return repository.Stores.Get<IUserAlbumImageStore>().ListPaged(albumId, pageIndex, pageSize);
+        }
+
+        /// <summary>
+        /// Lists all the images associated with the AlbumID or
+        ///   the image with the ImageID.
+        /// </summary>
+        /// <param name="imageId">
+        /// The image Id.
+        /// </param>
+        /// <returns>
+        /// a Data table containing the image(s).
+        /// </returns>
+        public Task<Tuple<UserAlbumImage, UserAlbum>> GetImageAsync(int imageId)
+        {
+            return repository.Stores.Get<IUserAlbumImageStore>().GetImageAsync(imageId);
+        }
+
+        /// <summary>
+        /// Gets the paged list of all users Album Images
+        /// </summary>
+        /// <param name="userId">The user identifier.</param>
+        /// <param name="pageIndex">Index of the page.</param>
+        /// <param name="pageSize">Size of the page.</param>
+        /// <returns>
+        /// Returns the list of entities
+        /// </returns>
+        public List<UserAlbumImage> GetUserAlbumImagesPaged(int userId, int pageIndex = 0, int pageSize = 10000000)
+        {
+            return repository.Stores.Get<IUserAlbumImageStore>().GetUserAlbumImagesPaged(userId, pageIndex, pageSize);
+        }
+
+        /// <summary>
+        /// Gets the user album image count.
+        /// </summary>
+        /// <param name="userId">The user identifier.</param>
+        /// <returns>
+        /// Returns the list of entities
+        /// </returns>
+        public int GetUserAlbumImageCount(int userId)
+        {
+            return repository.Stores.Get<IUserAlbumImageStore>().GetUserAlbumImageCount(userId);
+        }
+
+        /// <summary>
+        /// Increments the image's download times.
+        /// </summary>
+        /// <param name="imageId">The image identifier.</param>
+        public Task IncrementDownloadAsync(int imageId)
+        {
+            return repository.Stores.Get<IUserAlbumImageStore>().IncrementDownloadAsync(imageId);
+        }
+
+        /// <summary>
+        /// Inserts/Saves a user image.
+        /// </summary>
+        /// <param name="imageId">
+        /// The image Id.
+        /// </param>
+        /// <param name="albumId">
+        /// the album id for adding a new image.
+        /// </param>
+        /// <param name="caption">
+        /// the caption of the existing/new image.
+        /// </param>
+        /// <param name="fileName">
+        /// the file name of the new image.
+        /// </param>
+        /// <param name="bytes">
+        /// the size of the new image.
+        /// </param>
+        /// <param name="contentType">
+        /// the content type.
+        /// </param>
+        public void Save(int? imageId, int albumId, string caption, string fileName, int bytes, string contentType)
+        {
+            repository.Stores.Get<IUserAlbumImageStore>().Save(imageId, albumId, caption, fileName, bytes, contentType);
+        }
+
+        /// <summary>
+        /// The number of the images of each album.
+        /// </summary>
+        /// <param name="albumIds">The album ids.</param>
+        /// <returns>The image count by album id.</returns>
+        public Dictionary<int, int> CountByAlbums(List<int> albumIds)
+        {
+            return repository.Stores.Get<IUserAlbumImageStore>().CountByAlbums(albumIds);
+        }
+    }
+}

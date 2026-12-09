@@ -1,0 +1,16 @@
+@page
+@using SpinYaff.Web.HtmlHelpers
+@model Sample.HelloExtension.Pages.Hello.MembersModel
+
+<div class="hello-page">
+    <h2 class="h4">@Html.LocalizedText("HELLO", "MEMBERS_TITLE")</h2>
+    <p class="hello-members">@Html.LocalizedText("HELLO", "MEMBERS_TEXT")</p>
+    <form method="post">
+        <button type="submit"
+                asp-page-handler="Wave"
+                button-style="Primary"
+                Icon="hand-sparkles"
+                text-localized-page="HELLO"
+                text-localized-tag="WAVE"></button>
+    </form>
+</div>

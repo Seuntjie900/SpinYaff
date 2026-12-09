@@ -1,0 +1,13 @@
+@using SpinYaff.Core.Context
+
+@inject BoardContext Current
+
+@if (Current.BoardSettings.EnableWysiwygEditor)
+{
+    <script src="~/js/sceditor/sceditor.min.js" asp-append-version="true"></script>
+}
+else
+{
+	@await Html.PartialAsync("_EditorScriptsPartial")
+}
+

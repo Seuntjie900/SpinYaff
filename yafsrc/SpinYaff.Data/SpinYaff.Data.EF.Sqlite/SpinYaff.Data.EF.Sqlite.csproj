@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>SpinYaff.Data.EF.Sqlite</RootNamespace>
+    <AssemblyName>SpinYaff.Data.EF.Sqlite</AssemblyName>
+    <NuspecFile>SpinYaff.Data.EF.Sqlite.nuspec</NuspecFile>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Microsoft.Data.Sqlite: the provider of EF Core; it serves both SQLite forums, System.Data.SQLite and
+         Microsoft.Data.Sqlite (50-13) -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />
+    <PackageReference Include="Autofac" Version="9.3.4" />
+    <!-- dotnet ef: the design-time factory of the migrations (50-04), not passed on to the forum -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the SQL of the migrations (not in a folder "Sql": the .gitignore leaves out every "sql") -->
+    <EmbeddedResource Include="Migrations\Scripts\*.sql" LogicalName="%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SpinYaff.Data.EF\SpinYaff.Data.EF.csproj" />
+  </ItemGroup>
+</Project>

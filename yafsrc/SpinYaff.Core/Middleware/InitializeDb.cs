@@ -1,0 +1,308 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ * 
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+using Microsoft.AspNetCore.Http.Extensions;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
+
+namespace SpinYaff.Core.Middleware;
+
+using System.Threading;
+using System.Threading.Tasks;
+
+using SpinYaff.Core.Extensibility;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+
+/// <summary>
+/// The startup initialize Database.
+/// </summary>
+internal class InitializeDb : IHaveServiceLocator
+{
+    /// <summary>
+    /// The request delegate.
+    /// </summary>
+    private readonly RequestDelegate requestDelegate;
+
+    /// <summary>
+    /// A board exists (checked once, a board is never removed again).
+    /// The middleware is created once for the app.
+    /// </summary>
+    private volatile bool boardExists;
+
+    /// <summary>
+    /// The install from the configuration (section BoardConfiguration:Install) was done or is not configured.
+    /// </summary>
+    private volatile bool configurationInstallChecked;
+
+    /// <summary>
+    /// Only one request installs the forum from the configuration.
+    /// </summary>
+    private readonly static SemaphoreSlim ConfigurationInstallLock = new(1, 1);
+
+    /// <summary>
+    /// The extensions were installed or upgraded for the boards (once for the app).
+    /// </summary>
+    private volatile bool extensionsInstalled;
+
+    /// <summary>
+    /// Only one request installs the extensions.
+    /// </summary>
+    private readonly static SemaphoreSlim ExtensionsInstallLock = new(1, 1);
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="InitializeDb"/> class.
+    /// </summary>
+    /// <param name="next">
+    /// The next.
+    /// </param>
+    /// <param name="serviceLocator">
+    /// The service locator.
+    /// </param>
+    public InitializeDb(RequestDelegate next, IServiceLocator serviceLocator)
+    {
+        this.ServiceLocator = serviceLocator;
+        this.requestDelegate = next;
+    }
+
+    /// <summary>
+    /// Gets or sets ServiceLocator.
+    /// </summary>
+    public IServiceLocator ServiceLocator { get; set; }
+
+    /// <summary>
+    /// Gets the schema store (its connection test, 50-12).
+    /// </summary>
+    private SpinYaff.Types.Interfaces.Data.Stores.IDatabaseSchemaStore SchemaStore =>
+        this.Get<SpinYaff.Types.Interfaces.Data.Stores.IDatabaseSchemaStore>();
+
+    /// <summary>
+    /// The invoke.
+    /// </summary>
+    /// <param name="context">
+    /// The context.
+    /// </param>
+    /// <returns>
+    /// The <see cref="Task"/>.
+    /// </returns>
+    public async Task InvokeAsync(HttpContext context)
+    {
+        // init the modules and run them immediately...
+        var baseModules = this.Get<IModuleManager<IBaseForumModule>>();
+        baseModules.GetAll().ForEach(module => module.Init());
+
+        var response = context.Response;
+
+        var path  = context.Request.Path.ToString();
+
+        // the forum is installed with the values of the configuration on the first request, before anyone could
+        // open the install wizard (also a request of the wizard installs it)
+        if (!this.boardExists && !this.configurationInstallChecked && await this.InstallFromConfigurationAsync(context))
+        {
+            // the request starts again with the installed forum (the settings of the new board)
+            response.Redirect(context.Request.GetEncodedPathAndQuery());
+            return;
+        }
+
+        if (!path.Contains("/Install") && !path.Contains("/Error"))
+        {
+            if (this.Get<IDataCache>().Get("Install") != null)
+            {
+                response.Redirect(this.Get<BoardConfiguration>().Area.IsSet()
+                    ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
+                    : "/Install/Install");
+
+                return;
+            }
+
+            if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection") == null)
+            {
+                // attempt to create a connection string...
+                response.Redirect(this.Get<BoardConfiguration>().Area.IsSet() ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
+                    : "/Install/Install");
+
+                return;
+            }
+
+            // attempt to init the db...
+            if (!this.SchemaStore.TestConnection(out var errorString))
+            {
+                // unable to connect to the DB...
+                context.Session.SetString("StartupException", errorString);
+
+                response.Redirect(ForumPages.Error.GetPageName());
+                return;
+            }
+
+            // step 2: validate the database version...
+            var versionType = this.GetRepository<Registry>().ValidateVersion(this.Get<BoardInfo>().AppVersion);
+
+            switch (versionType)
+            {
+                case DbVersionType.Upgrade:
+                    // Run Auto Upgrade
+                    // from the scope of the request: the upgrade uses the identity services of the request
+                    // (e.g. the role manager), the middleware has the service locator of the application
+                    await BoardContext.Current.ServiceLocator.Get<UpgradeService>().UpgradeAsync();
+                    break;
+                case DbVersionType.NewInstall:
+                    // fake the board settings
+                    BoardContext.Current.BoardSettings = new BoardSettings();
+                    response.Redirect(this.Get<BoardConfiguration>().Area.IsSet()
+                        ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
+                        : "/Install/Install");
+                    return;
+            }
+
+            // an install that stopped after the database was initialized (no board yet): the pages failed with
+            // "No data for board ID: 1", the install is continued
+            if (!this.boardExists)
+            {
+                if (!this.Get<InstallService>().IsForumInstalled)
+                {
+                    BoardContext.Current.BoardSettings = new BoardSettings();
+                    response.Redirect(this.Get<BoardConfiguration>().Area.IsSet()
+                        ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
+                        : "/Install/Install");
+                    return;
+                }
+
+                this.boardExists = true;
+            }
+
+            if (!this.extensionsInstalled)
+            {
+                await this.InstallExtensionsAsync();
+            }
+        }
+
+        await this.requestDelegate(context);
+    }
+
+    /// <summary>
+    /// Installs or upgrades the extensions (<see cref="ForumExtensionInstaller"/>) once, before the first page.
+    /// </summary>
+    private async Task InstallExtensionsAsync()
+    {
+        if (ForumExtensionRegistry.Default.Extensions.Count == 0)
+        {
+            this.extensionsInstalled = true;
+            return;
+        }
+
+        await ExtensionsInstallLock.WaitAsync();
+
+        try
+        {
+            if (!this.extensionsInstalled)
+            {
+                await BoardContext.Current.ServiceLocator.Get<ForumExtensionInstaller>().RunAsync();
+                this.extensionsInstalled = true;
+            }
+        }
+        finally
+        {
+            ExtensionsInstallLock.Release();
+        }
+    }
+
+    /// <summary>
+    /// Installs the forum with the values of the configuration section <see cref="InstallConfiguration.SectionName"/>
+    /// (appsettings.json, user secrets or environment variables), when they are set and no forum is installed.
+    /// </summary>
+    /// <param name="context">The context.</param>
+    /// <returns>If the forum was installed.</returns>
+    private async Task<bool> InstallFromConfigurationAsync(HttpContext context)
+    {
+        var configuration = this.Get<IConfiguration>().GetSection(InstallConfiguration.SectionName)
+            .Get<InstallConfiguration>();
+
+        if (configuration is not { IsSet: true })
+        {
+            // the install wizard installs the forum
+            this.configurationInstallChecked = true;
+            return false;
+        }
+
+        // without a database the request shows the error (the next request tries again)
+        if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection") == null
+            || !this.SchemaStore.TestConnection(out _))
+        {
+            return false;
+        }
+
+        await ConfigurationInstallLock.WaitAsync(context.RequestAborted);
+
+        try
+        {
+            // installed by a request that waited for the lock before
+            if (this.configurationInstallChecked)
+            {
+                return false;
+            }
+
+            // from the scope of the request: the admin is created with the user manager of the request
+            var installService = BoardContext.Current.ServiceLocator.Get<InstallService>();
+
+            if (installService.IsForumInstalled)
+            {
+                this.configurationInstallChecked = true;
+                return false;
+            }
+
+            // fake the board settings
+            BoardContext.Current.BoardSettings = new BoardSettings();
+
+            var (result, message) =
+                await installService.InstallFromConfigurationAsync(configuration, context.Request.BaseUrl());
+
+            // the install is tried once, after an error the wizard is shown
+            this.configurationInstallChecked = true;
+
+            var logger = this.Get<ILogger<InitializeDb>>();
+
+            if (result)
+            {
+                logger.LogInformation(
+                    "The forum was installed with the values of the configuration section {Section}, the admin is {AdminUserName}.",
+                    InstallConfiguration.SectionName,
+                    configuration.AdminUserName);
+
+                return true;
+            }
+
+            logger.LogError(
+                "The forum could not be installed with the values of the configuration section {Section}: {Message} The install wizard is shown.",
+                InstallConfiguration.SectionName,
+                message);
+
+            return false;
+        }
+        finally
+        {
+            ConfigurationInstallLock.Release();
+        }
+    }
+}

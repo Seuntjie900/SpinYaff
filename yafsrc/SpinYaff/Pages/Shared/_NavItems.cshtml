@@ -1,0 +1,47 @@
+@using SpinYaff.Core.Context
+@using SpinYaff.Types.Interfaces
+@using SpinYaff.Types.Interfaces.Services
+@using SpinYaff.Types.Navigation
+@using SpinYaff.Web.HtmlHelpers
+
+@model NavMenu
+
+@inject BoardContext Current
+
+@* the entries of the extensions in the main navigation or the user menu (the entries of the forum are in the layout and the user menu) *@
+@{
+    var navigation = Current.Get<INavigationService>();
+    var items = await navigation.GetMenuAsync(Model);
+    var user = Current.Get<ICurrentForumUser>();
+}
+
+@foreach (var item in items)
+{
+    var active = navigation.IsActive(item);
+    var text = item.Text ?? Current.Get<ILocalization>().GetText(item.TextPage, item.TextTag);
+    var link = Current.Get<ILinkBuilder>().GetLink(item.Page, item.RouteValues);
+    var badge = item.Badge?.Invoke(user) ?? 0;
+
+    if (Model == NavMenu.Main)
+    {
+        <li class="nav-item">
+            <a class="@(active ? "nav-link active" : "nav-link")" role="button" href="@link" title="@text" data-bs-toggle="tooltip">
+                @Html.Icon(item.Icon)<span class="ms-1">@text</span>
+                @if (badge > 0)
+                {
+                    <span class="badge text-bg-danger ms-1">@badge</span>
+                }
+            </a>
+        </li>
+    }
+    else
+    {
+        <a class="@(active ? "dropdown-item active" : "dropdown-item")" role="button" href="@link" title="@text" data-bs-toggle="tooltip">
+            @Html.Icon(item.Icon)@text
+            @if (badge > 0)
+            {
+                <span class="badge text-bg-danger ms-1">@badge</span>
+            }
+        </a>
+    }
+}

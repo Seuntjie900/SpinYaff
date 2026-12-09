@@ -14,12 +14,12 @@ updates:
     time: "04:00"
   open-pull-requests-limit: 10
 - package-ecosystem: npm
-  directory: "/yafsrc/YetAnotherForum.NET/"
+  directory: "/yafsrc/SpinYaff/"
   schedule:
     interval: daily
   open-pull-requests-limit: 10
 - package-ecosystem: npm
-  directory: "/yafsrc/YAFNET.ThemeKit/"
+  directory: "/yafsrc/SpinYaff.ThemeKit/"
   schedule:
     interval: daily
   open-pull-requests-limit: 10

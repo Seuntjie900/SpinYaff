@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+	<NuspecFile>SpinYaff.Web.nuspec</NuspecFile>
+	  <RootNamespace>SpinYaff.Web</RootNamespace>
+	  <AssemblyName>SpinYaff.Web</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="HtmlProperties" Version="1.0.2" />
+    <PackageReference Include="OEmbed.Core" Version="2.0.7" />
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\SpinYaff.Configuration\SpinYaff.Configuration.csproj" />
+    <ProjectReference Include="..\SpinYaff.Core\SpinYaff.Core.csproj" />
+    <ProjectReference Include="..\SpinYaff.Types\SpinYaff.Types.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>SpinYaff.Tests.UpgradeTests</RootNamespace>
+    <AssemblyName>SpinYaff.Tests.UpgradeTests</AssemblyName>
+    <!-- the coverage only instruments the forum assemblies -->
+    <RunSettingsFilePath>$(MSBuildProjectDirectory)\coverage.runsettings</RunSettingsFilePath>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the forum pages of the application, the tests switch the data provider -->
+    <ProjectReference Include="..\..\SpinYaff\SpinYaff-SqlServer.csproj" />
+    <!-- System.Data.SQLite: the databases of the old releases are read and written as they wrote them -->
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+    <!-- the EF providers of the other databases (the SQL Server one comes with YAF-SqlServer, the upgrade path of all four with SpinYaff.Data.Legacy) -->
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF.MySql\SpinYaff.Data.EF.MySql.csproj" />
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF.PostgreSQL\SpinYaff.Data.EF.PostgreSQL.csproj" />
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF.Sqlite\SpinYaff.Data.EF.Sqlite.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the helpers of the host integration tests: sending the forms of the pages, the sent mails -->
+    <Compile Include="..\SpinYaff.Tests.HostIntegration\TestInfrastructure\HtmlForms.cs" Link="Infrastructure\HtmlForms.cs" />
+    <Compile Include="..\SpinYaff.Tests.HostIntegration\TestInfrastructure\RecordingMailService.cs" Link="Infrastructure\RecordingMailService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AngleSharp" Version="1.11.0" />
+    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageReference Include="coverlet.collector" Version="10.1.1">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.AspNetCore.TestHost" Version="10.0.15" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <!-- drives the install wizard of the old releases (only the snapshot generator) -->
+    <PackageReference Include="Microsoft.Playwright" Version="1.65.1" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,116 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ * 
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+namespace SpinYaff.Core.Services.CheckForSpam;
+
+using System;
+using System.Net.Http;
+using System.Net.Http.Json;
+using System.Threading.Tasks;
+
+using Microsoft.Extensions.Logging;
+
+using SpinYaff.Types.Interfaces.CheckForSpam;
+using SpinYaff.Types.Objects;
+
+/// <summary>
+/// Spam Checking Class for the StopForumSpam.com API
+/// </summary>
+internal class StopForumSpam : ICheckForBot
+{
+    /// <summary>
+    /// Checks if user is a Bot.
+    /// </summary>
+    /// <param name="ipAddress">The IP Address.</param>
+    /// <param name="emailAddress">The email Address.</param>
+    /// <param name="userName">Name of the user.</param>
+    /// <returns>Returns if User is Bot or Not</returns>
+    public async Task<(string ResponseText, bool IsBot)> IsBotAsync(
+        string ipAddress,
+        string emailAddress,
+        string userName)
+    {
+        var responseText = string.Empty;
+
+        try
+        {
+            var url =
+                $"https://www.stopforumspam.com/api?{(ipAddress.IsSet() ? $"ip={Uri.EscapeDataString(ipAddress)}" : string.Empty)}{(emailAddress.IsSet() ? $"&email={Uri.EscapeDataString(emailAddress)}" : string.Empty)}{(userName.IsSet() ? $"&username={Uri.EscapeDataString(userName)}" : string.Empty)}&f=json";
+
+            var client = BoardContext.Current.Get<IHttpClientFactory>().CreateClient();
+
+            var stopForumResponse = await client.GetFromJsonAsync<StopForumSpamResponse>(url);
+
+            if (!stopForumResponse.Success)
+            {
+                return (responseText, false);
+            }
+
+            // a value that was not checked is not in the response
+            var nameAppears = stopForumResponse.UserName?.Appears == true;
+            var emailAppears = stopForumResponse.Email?.Appears == true;
+            var ipAppears = stopForumResponse.IpAddress?.Appears == true;
+
+            // Match name + email address, name + IP address or IP + email address
+            return (responseText, nameAppears && (emailAppears || ipAppears) || ipAppears && emailAppears);
+        }
+        catch (Exception ex)
+        {
+            BoardContext.Current.Get<ILogger<StopForumSpam>>().Error(ex, "Error while Checking for Bot");
+
+            return (responseText, false);
+        }
+    }
+
+    /// <summary>
+    /// Reports the user as bot.
+    /// </summary>
+    /// <param name="ipAddress">The IP address.</param>
+    /// <param name="emailAddress">The email address.</param>
+    /// <param name="userName">Name of the user.</param>
+    /// <returns>Returns If the report was successful or not</returns>
+    public async Task<bool> ReportUserAsBotAsync(
+        string ipAddress,
+        string emailAddress,
+        string userName)
+    {
+        var parameters =
+            $"username={Uri.EscapeDataString(userName ?? string.Empty)}&ip_addr={Uri.EscapeDataString(ipAddress ?? string.Empty)}&email={Uri.EscapeDataString(emailAddress ?? string.Empty)}&api_key={Uri.EscapeDataString(BoardContext.Current.BoardSettings.StopForumSpamApiKey ?? string.Empty)}";
+
+        var client = BoardContext.Current.Get<IHttpClientFactory>().CreateClient();
+        using var response = await client.GetAsync($"https://www.stopforumspam.com/add.php?{parameters}");
+
+        var result = await response.Content.ReadAsStringAsync();
+
+        if (!result.Contains("success"))
+        {
+            BoardContext.Current.Get<ILogger<StopForumSpam>>().Log(
+                null,
+                " Report to StopForumSpam.com Failed",
+                result);
+        }
+
+        return result.Contains("success");
+    }
+}

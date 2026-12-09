@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ProductVersion />
+    <TargetFramework>net10.0</TargetFramework>
+    <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>	  
+    <RootNamespace>SpinYaff.Tests.Utils</RootNamespace>
+    <AssemblyName>SpinYaff.Tests.Utils</AssemblyName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Deploy|AnyCPU'">
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Playwright" Version="1.65.1" />
+    <PackageReference Include="MimeKit" Version="4.18.2" />
+	  <PackageReference Include="NUnit" Version="5.0.0" />
+	  <PackageReference Include="SmtpServer" Version="11.1.0" />
+	  <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768">
+	    <PrivateAssets>all</PrivateAssets>
+	    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+	  </PackageReference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\SpinYaff.Types\SpinYaff.Types.csproj" />
+    <ProjectReference Include="..\..\SpinYaff\SpinYaff-SqlServer.csproj" />
+  </ItemGroup>
+</Project>
