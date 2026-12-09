@@ -1,24 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
-    <id>YAFNET.Core</id>
-	<title>YAFNET.Core</title>
+    <id>SpinYaff.Core</id>
+	<title>SpinYaff.Core</title>
 	<copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
 	<version>4.1.1</version>
     <authors>Ingo Herbote</authors>
-    <owners>Ingo Herbote, YAFNET</owners>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
 	<readme>README.md</readme>
 	<license type="file">LICENSE.md</license>
 	<icon>yaf.png</icon>
-    <projectUrl>https://yetanotherforum.net/</projectUrl>
-    <description>YAF.NET Core Library.</description>
-    <tags>forums yaf yaf.net YetAnotherForum.net forum</tags>
-    <repository type="git" url="https://github.com/YAFNET/YAFNET" />
+    <projectUrl>https://github.com/Seuntjie900/YAFNET</projectUrl>
+    <description>SpinYaff Core Library. SpinYaff is based on YAF.NET (YetAnotherForum.NET).</description>
+    <tags>forums spinyaff yaf yaf.net forum</tags>
+    <repository type="git" url="https://github.com/Seuntjie900/YAFNET" />
     <dependencies>
 		<group targetFramework="net10.0">
-			<dependency id="YAFNET.Configuration" version="[4.1.1]" exclude="Build,Analyzers" />
-			<dependency id="YAFNET.Types" version="[4.1.1]" exclude="Build,Analyzers" />
+			<dependency id="SpinYaff.Configuration" version="[4.1.1]" exclude="Build,Analyzers" />
+			<dependency id="SpinYaff.Types" version="[4.1.1]" exclude="Build,Analyzers" />
 			<dependency id="Autofac" version="9.3.4" exclude="Build,Analyzers" />
 			<dependency id="Autofac.Extensions.DependencyInjection" version="11.0.2" exclude="Build,Analyzers" />
 			<dependency id="BouncyCastle.Cryptography" version="2.7.0" exclude="Build,Analyzers" />

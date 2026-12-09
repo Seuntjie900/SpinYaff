@@ -54,16 +54,17 @@ const sassOptions = {
 };
 
 /**
- * The nuspec files of the packages which depend on other YAF.NET packages.
+ * The nuspec files of the packages which depend on other SpinYaff packages.
  */
 const nuspecsWithDependencies = [
 	'../SpinYaff.Configuration/SpinYaff.Configuration.nuspec',
 	'../SpinYaff.Core/SpinYaff.Core.nuspec',
-	'../SpinYaff.Data/SpinYaff.Data.MySql/SpinYaff.Data.MySql.nuspec',
-	'../SpinYaff.Data/SpinYaff.Data.PostgreSQL/SpinYaff.Data.PostgreSQL.nuspec',
-	'../SpinYaff.Data/SpinYaff.Data.Sqlite/SpinYaff.Data.Sqlite.nuspec',
-	'../SpinYaff.Data/SpinYaff.Data.Sqlite.Data/SpinYaff.Data.Sqlite.Data.nuspec',
-	'../SpinYaff.Data/SpinYaff.Data.SqlServer/SpinYaff.Data.SqlServer.nuspec'
+	'../SpinYaff.Data/SpinYaff.Data.EF/SpinYaff.Data.EF.nuspec',
+	'../SpinYaff.Data/SpinYaff.Data.EF.SqlServer/SpinYaff.Data.EF.SqlServer.nuspec',
+	'../SpinYaff.Data/SpinYaff.Data.EF.MySql/SpinYaff.Data.EF.MySql.nuspec',
+	'../SpinYaff.Data/SpinYaff.Data.EF.PostgreSQL/SpinYaff.Data.EF.PostgreSQL.nuspec',
+	'../SpinYaff.Data/SpinYaff.Data.EF.Sqlite/SpinYaff.Data.EF.Sqlite.nuspec',
+	'../SpinYaff.Data/SpinYaff.Data.Legacy/SpinYaff.Data.Legacy.nuspec'
 ];
 
 /**
@@ -72,8 +73,8 @@ const nuspecsWithDependencies = [
 const sampleAppProject = '../../../YAF.SampleApp/YAF.SampleApp/YAF.SampleApp.csproj';
 
 /**
- * The patterns have no g flag on purpose: only the first match of each pattern is a YAF.NET version,
- * e.g. the first dependency with exclude in a nuspec is a YAF.NET package, the others are third party packages.
+ * The patterns have no g flag unless noted: only the first match of each pattern is a SpinYaff version,
+ * third party package versions are left alone.
  */
 const versionReplacements = [
 	{
@@ -109,20 +110,18 @@ const versionReplacements = [
 	{
 		files: nuspecsWithDependencies,
 		patterns: [
-			[/version="([\d.]+)" exclude/, `version="${pkg.version}" exclude`],
-			[/id="SpinYaff.Configuration" version="([\d.]+)"/, `id="SpinYaff.Configuration" version="${pkg.version}"`],
-			[/id="SpinYaff.Core" version="([\d.]+)"/, `id="SpinYaff.Core" version="${pkg.version}"`],
-			[/id="SpinYaff.Types" version="([\d.]+)"/, `id="SpinYaff.Types" version="${pkg.version}"`]
+			// g flag: every dependency on a SpinYaff package is pinned to the same version
+			[/id="(SpinYaff\.[\w.]+)" version="\[([\d.]+)\]"/g, `id="$1" version="[${pkg.version}]"`]
 		]
 	},
 	{
-		// the sample application (repository YAF.SampleApp next to this one) builds against the YAF.NET packages:
-		// its version and all YAFNET package references (g flag, they are all YAF.NET packages)
+		// the sample application (repository YAF.SampleApp next to this one) builds against the SpinYaff packages:
+		// its version and all SpinYaff package references (g flag, they are all SpinYaff packages)
 		files: [sampleAppProject],
 		optional: true,
 		patterns: [
 			[/Version>([\d.]+)<\//, `Version>${pkg.version}</`],
-			[/Include="(YAFNET\.[\w.]+)" Version="([\d.]+)"/g, `Include="$1" Version="${pkg.version}"`]
+			[/Include="(SpinYaff\.[\w.]+)" Version="([\d.]+)"/g, `Include="$1" Version="${pkg.version}"`]
 		]
 	}
 ];

@@ -5,6 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>SpinYaff.Data.Legacy</RootNamespace>
     <AssemblyName>SpinYaff.Data.Legacy</AssemblyName>
+    <NuspecFile>SpinYaff.Data.Legacy.nuspec</NuspecFile>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>

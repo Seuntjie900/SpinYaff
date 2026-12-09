@@ -3,6 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>SpinYaff.Data.EF.PostgreSQL</RootNamespace>
     <AssemblyName>SpinYaff.Data.EF.PostgreSQL</AssemblyName>
+    <NuspecFile>SpinYaff.Data.EF.PostgreSQL.nuspec</NuspecFile>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>

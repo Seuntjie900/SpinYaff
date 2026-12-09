@@ -1,64 +1,59 @@
-![YAFLogo](https://raw.githubusercontent.com/YAFNET/YAFNET/master/yafsrc/YetAnotherForum.NET/wwwroot/images/Logos/YAFLogo.svg)
+![SpinYaff logo](https://raw.githubusercontent.com/Seuntjie900/YAFNET/master/yafsrc/SpinYaff/wwwroot/images/Logos/YAFLogo.svg)
 
-
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Me-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/w8tcha)
-
-[YAF.NET](https://yetanotherforum.net) Razor Pages Client Library  
+SpinYaff Razor Pages Client Library. SpinYaff is a fork of [YAF.NET (YetAnotherForum.NET)](https://github.com/YAFNET/YAFNET) by Ingo Herbote.
 
 ## Prerequisites:
-* ASP.NET Core 10.0 (YAF v4.x)
+* ASP.NET Core 10.0 (SpinYaff v4.x)
 
 # Quick Guide
 
-## Add the YAF Nuget Packages
-1. Install the [YAFNET.RazorPages](https://www.nuget.org/packages/YAFNET.RazorPages/) Package via Nuget Browser or the console
+## Add the SpinYaff Nuget Packages
+1. Install the [SpinYaff.RazorPages](https://www.nuget.org/packages/SpinYaff.RazorPages/) Package via Nuget Browser or the console
 
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.RazorPages.svg)](https://nuget.org/packages/YAFNET.RazorPages)
+[![NuGet](https://img.shields.io/nuget/v/SpinYaff.RazorPages.svg)](https://nuget.org/packages/SpinYaff.RazorPages)
 
 ``` cmd
-> dotnet add package YAFNET.RazorPages
+> dotnet add package SpinYaff.RazorPages
 ```
 
-2. Depending on which Data Provider you want top use add the package ..
+2. Depending on which database you want to use add the data provider package ..
 
-[**YAFNET.Data.SqlServer**](https://www.nuget.org/packages/YAFNET.Data.SqlServer/) Package via Nuget Browser or the console
+[**SpinYaff.Data.EF.SqlServer**](https://www.nuget.org/packages/SpinYaff.Data.EF.SqlServer/) for Microsoft SQL Server
 
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.SqlServer.svg)](https://nuget.org/packages/YAFNET.Data.SqlServer)
+[![NuGet](https://img.shields.io/nuget/v/SpinYaff.Data.EF.SqlServer.svg)](https://nuget.org/packages/SpinYaff.Data.EF.SqlServer)
 
 ``` cmd
-> dotnet add package YAFNET.Data.SqlServer
+> dotnet add package SpinYaff.Data.EF.SqlServer
 ```
 
-[**YAF.Data.MySQL**](https://www.nuget.org/packages/YAFNET.Data.MySQL/) Package via Nuget Browser or the console
+[**SpinYaff.Data.EF.MySql**](https://www.nuget.org/packages/SpinYaff.Data.EF.MySql/) for MySQL / MariaDB
 
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.MySQL.svg)](https://nuget.org/packages/YAFNET.Data.MySQL)
+[![NuGet](https://img.shields.io/nuget/v/SpinYaff.Data.EF.MySql.svg)](https://nuget.org/packages/SpinYaff.Data.EF.MySql)
 
 ``` cmd
-> dotnet add package YAFNET.Data.MySQL
+> dotnet add package SpinYaff.Data.EF.MySql
 ```
 
-[**YAFNET.Data.PostgreSQL**](https://www.nuget.org/packages/YAFNET.Data.PostgreSQL/) Package via Nuget Browser or the console
+[**SpinYaff.Data.EF.PostgreSQL**](https://www.nuget.org/packages/SpinYaff.Data.EF.PostgreSQL/) for PostgreSQL
 
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.PostgreSQL.svg)](https://nuget.org/packages/YAFNET.Data.PostgreSQL)
+[![NuGet](https://img.shields.io/nuget/v/SpinYaff.Data.EF.PostgreSQL.svg)](https://nuget.org/packages/SpinYaff.Data.EF.PostgreSQL)
 
 ``` cmd
-> dotnet add package YAFNET.Data.PostgreSQL
+> dotnet add package SpinYaff.Data.EF.PostgreSQL
 ```
 
-[**YAFNET.Data.Sqlite**](https://www.nuget.org/packages/YAFNET.Data.Sqlite/) Package via Nuget Browser or the console
+[**SpinYaff.Data.EF.Sqlite**](https://www.nuget.org/packages/SpinYaff.Data.EF.Sqlite/) for SQLite with Microsoft.Data.Sqlite (also runs on ARM64; `"ConnectionProviderName"` can be `System.Data.SQLite` or `Microsoft.Data.Sqlite`)
 
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.Sqlite.svg)](https://nuget.org/packages/YAFNET.Data.Sqlite)
+[![NuGet](https://img.shields.io/nuget/v/SpinYaff.Data.EF.Sqlite.svg)](https://nuget.org/packages/SpinYaff.Data.EF.Sqlite)
 
 ``` cmd
-> dotnet add package YAFNET.Data.Sqlite
+> dotnet add package SpinYaff.Data.EF.Sqlite
 ```
 
-[**YAFNET.Data.Sqlite.Data**](https://www.nuget.org/packages/YAFNET.Data.Sqlite.Data/) Package via Nuget Browser or the console, SQLite with Microsoft.Data.Sqlite instead of System.Data.SQLite (also runs on ARM64, set `"ConnectionProviderName": "Microsoft.Data.Sqlite"`)
-
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.Sqlite.Data.svg)](https://nuget.org/packages/YAFNET.Data.Sqlite.Data)
+3. Add the [**SpinYaff.Data.Legacy**](https://www.nuget.org/packages/SpinYaff.Data.Legacy/) package, it upgrades databases from versions before the EF Core baseline and every application needs it
 
 ``` cmd
-> dotnet add package YAFNET.Data.Sqlite.Data
+> dotnet add package SpinYaff.Data.Legacy
 ```
 
 ## Getting Started
@@ -163,13 +158,8 @@ The login and register links of the forum go to the `Account/Login` and `Account
 
 ## Community Support Forum
 
-See a real live YAF Forum by visiting the YetAnotherForum.NET community support forum: https://yetanotherforum.net/forums. Also, get your questions answered by the YAF community.
+SpinYaff is based on YAF.NET. See a real live YAF.NET forum by visiting the YetAnotherForum.NET community support forum: https://yetanotherforum.net/forums. Report SpinYaff bugs in the issue tracker of the fork: https://github.com/Seuntjie900/YAFNET/issues.
 
 ## License
 
-Yet Another Forum.NET is licensed under the Apache 2.0 license. 
-
-
-### Yet Another Forum Community Support
-
-If you have any questions, please visit the YAF Community Support forum: [https://yetanotherforum.net/forums](https://yetanotherforum.net/forums), or visit the Wiki for More Informations.
+SpinYaff, like Yet Another Forum.NET, is licensed under the Apache 2.0 license.

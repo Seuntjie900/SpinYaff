@@ -3,6 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <RootNamespace>SpinYaff.Data.EF.MySql</RootNamespace>
     <AssemblyName>SpinYaff.Data.EF.MySql</AssemblyName>
+    <NuspecFile>SpinYaff.Data.EF.MySql.nuspec</NuspecFile>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>

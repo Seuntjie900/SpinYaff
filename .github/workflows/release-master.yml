@@ -174,7 +174,7 @@ jobs:
         shell: pwsh
         run: |
           $expected = "${{ needs.check-version.outputs.version }}"
-          $nuspecs = Get-ChildItem -Path yafsrc -Recurse -Filter "YAFNET.*.nuspec"
+          $nuspecs = Get-ChildItem -Path yafsrc -Recurse -Filter "SpinYaff.*.nuspec"
           foreach ($file in $nuspecs) {
             $content = Get-Content $file.FullName -Raw
             if ($content -notmatch "<version>$([regex]::Escape($expected))</version>") {
@@ -193,11 +193,12 @@ jobs:
             "yafsrc/SpinYaff.Configuration/SpinYaff.Configuration.csproj",
             "yafsrc/SpinYaff.Core/SpinYaff.Core.csproj",
             "yafsrc/SpinYaff.Web/SpinYaff.Web.csproj",
-            "yafsrc/SpinYaff.Data/SpinYaff.Data.MySql/SpinYaff.Data.MySql.csproj",
-            "yafsrc/SpinYaff.Data/SpinYaff.Data.PostgreSQL/SpinYaff.Data.PostgreSQL.csproj",
-            "yafsrc/SpinYaff.Data/SpinYaff.Data.Sqlite/SpinYaff.Data.Sqlite.csproj",
-            "yafsrc/SpinYaff.Data/SpinYaff.Data.Sqlite.Data/SpinYaff.Data.Sqlite.Data.csproj",
-            "yafsrc/SpinYaff.Data/SpinYaff.Data.SqlServer/SpinYaff.Data.SqlServer.csproj"
+            "yafsrc/SpinYaff.Data/SpinYaff.Data.EF/SpinYaff.Data.EF.csproj",
+            "yafsrc/SpinYaff.Data/SpinYaff.Data.EF.SqlServer/SpinYaff.Data.EF.SqlServer.csproj",
+            "yafsrc/SpinYaff.Data/SpinYaff.Data.EF.MySql/SpinYaff.Data.EF.MySql.csproj",
+            "yafsrc/SpinYaff.Data/SpinYaff.Data.EF.PostgreSQL/SpinYaff.Data.EF.PostgreSQL.csproj",
+            "yafsrc/SpinYaff.Data/SpinYaff.Data.EF.Sqlite/SpinYaff.Data.EF.Sqlite.csproj",
+            "yafsrc/SpinYaff.Data/SpinYaff.Data.Legacy/SpinYaff.Data.Legacy.csproj"
           )
 
           foreach ($proj in $projects) {

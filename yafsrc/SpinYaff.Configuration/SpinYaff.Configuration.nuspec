@@ -1,23 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
-    <id>YAFNET.Configuration</id>
-	<title>YAFNET.Configuration</title>
+    <id>SpinYaff.Configuration</id>
+	<title>SpinYaff.Configuration</title>
 	<copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
     <version>4.1.1</version>
     <authors>Ingo Herbote</authors>
 	<readme>README.md</readme>
-	<owners>Ingo Herbote, YAFNET</owners>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
 	<license type="file">LICENSE.md</license>
 	<icon>yaf.png</icon>
-    <projectUrl>https://yetanotherforum.net/</projectUrl>
-    <description>YAF.NET Configurations.</description>
-    <tags>forums yaf yaf.net YetAnotherForum.net forum</tags>
-    <repository type="git" url="https://github.com/YAFNET/YAFNET" />
+    <projectUrl>https://github.com/Seuntjie900/YAFNET</projectUrl>
+    <description>SpinYaff Configurations. SpinYaff is based on YAF.NET (YetAnotherForum.NET).</description>
+    <tags>forums spinyaff yaf yaf.net forum</tags>
+    <repository type="git" url="https://github.com/Seuntjie900/YAFNET" />
     <dependencies>
 		<group targetFramework="net10.0">
-			<dependency id="YAFNET.Types" version="[4.1.1]" exclude="Build,Analyzers" />
+			<dependency id="SpinYaff.Types" version="[4.1.1]" exclude="Build,Analyzers" />
 		</group>
     </dependencies>
     <frameworkReferences>
