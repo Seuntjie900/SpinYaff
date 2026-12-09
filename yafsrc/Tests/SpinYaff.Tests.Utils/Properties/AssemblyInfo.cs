@@ -32,7 +32,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyProduct("SpinYaff.Tests.Utils")]
-[assembly: AssemblyCompany("YAF.NET")]
+[assembly: AssemblyCompany("SpinYaff")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 

@@ -25,7 +25,7 @@
 namespace SpinYaff.Tests.Helpers;
 
 /// <summary>
-/// YAF.Utils BBCodeHelper Tests
+/// SpinYaff BBCodeHelper Tests
 /// </summary>
 [TestFixture]
 public class BBCodeHelperTests

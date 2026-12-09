@@ -25,7 +25,7 @@
 namespace SpinYaff.Tests.Helpers;
 
 /// <summary>
-/// YAF.Utils UrlHelper Tests
+/// SpinYaff UrlHelper Tests
 /// </summary>
 [TestFixture]
 public class UrlHelperTests

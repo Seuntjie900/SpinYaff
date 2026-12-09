@@ -29,7 +29,7 @@ using System.Reflection;
 using SpinYaff.Core.Utilities.StringUtils;
 
 /// <summary>
-/// YAF.Utils.Helpers EmojiOne Tests
+/// SpinYaff EmojiOne Tests
 /// </summary>
 [TestFixture]
 public class EmojiOneTests

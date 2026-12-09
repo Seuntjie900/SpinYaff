@@ -25,7 +25,7 @@
 namespace SpinYaff.Tests.Helpers;
 
 /// <summary>
-/// YAF.Utils.Helpers ValidationHelper Tests
+/// SpinYaff ValidationHelper Tests
 /// </summary>
 [TestFixture]
 public class ValidationHelperTests
