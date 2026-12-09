@@ -68,11 +68,19 @@ Only after every provider runs on EF and one release has shipped with EF as the 
   `LegacyTestDatabase`, `SqlExpressionExtensionsTests`, `UpgradeServiceTests`, `ActivityStorageTests`, the
   UpgradeTests host), and `YAFNET.UI.Chat`.
 
-### Open decisions / follow-ups
+### Decisions
 
-- **NuGet:** the packages `YAFNET.Data.SqlServer/MySql/PostgreSQL/Sqlite(.Data)` have no project any more, and the EF
-  provider projects have no nuspec. `NuGet/README.md` and `YAFNET.UI/YAFNET.RazorPages/README.md` still name the old
-  packages.
+The project is a spin-off of YAF.NET named SpinYaff. A later step renames the package IDs, namespaces and projects;
+nothing is renamed here.
+
+- **NuGet:** wait for the SpinYaff rename, which creates the EF provider packages under the new names. For that step:
+  - The deleted nuspecs are `YAFNET.Data.SqlServer`, `YAFNET.Data.MySql`, `YAFNET.Data.PostgreSQL`,
+    `YAFNET.Data.Sqlite` and `YAFNET.Data.Sqlite.Data` (all under `yafsrc/YAFNET.Data/<name>/<name>.nuspec`).
+  - None of the EF provider projects has a nuspec: `YAFNET.Data.EF`, `YAFNET.Data.EF.SqlServer`,
+    `YAFNET.Data.EF.MySql`, `YAFNET.Data.EF.PostgreSQL` and `YAFNET.Data.EF.Sqlite`. The remaining nuspecs are those
+    of Configuration, Core, Types and Web.
+  - These READMEs still name the old `YAFNET.Data.*` packages: `yafsrc/NuGet/README.md` (the package table and
+    `dotnet add package`) and `yafsrc/YAFNET.UI/YAFNET.RazorPages/README.md` (one section per provider).
 - **Public API:** `AspNetUsers`, `AspNetUsers<TKey>`, `AspNetRoles` and `AspNetRoles<TKey>` no longer implement
   `ServiceStack.Model.IHasId<>`. `docs/api/public-api.txt` is not re-recorded yet (`YAF_RECORD_SNAPSHOTS=1`).
 - **`SubscribeDevice`:** with OrmLite's `[Required]` on `DeviceSubscription`, `[ApiController]` probably answered real
