@@ -8,20 +8,20 @@ EXPOSE 443
 FROM mcr.microsoft.com/dotnet/sdk:11.0 AS build
 WORKDIR /src
 COPY ["ServiceStack/Directory.Build.props", "ServiceStack/"]
-COPY ["YetAnotherForum.NET/YAF-PostgreSQL.csproj", "YetAnotherForum.NET/"]
+COPY ["SpinYaff/SpinYaff-PostgreSQL.csproj", "SpinYaff/"]
 
-COPY ["YAF.NET-PostgreSQL.slnx", ""]
-COPY ["YAFNET.Core/YAFNET.Core.csproj", "YAFNET.Core/"]
-COPY ["Tests/YAFNET.Tests/YAFNET.Tests.csproj", "Tests/YAFNET.Tests/"]
+COPY ["SpinYaff-PostgreSQL.slnx", ""]
+COPY ["SpinYaff.Core/SpinYaff.Core.csproj", "SpinYaff.Core/"]
+COPY ["Tests/SpinYaff.Tests/SpinYaff.Tests.csproj", "Tests/SpinYaff.Tests/"]
 COPY ["ServiceStack/ServiceStack.OrmLite/ServiceStack.OrmLite.Core.csproj", "ServiceStack/ServiceStack.OrmLite/"]
-COPY ["YAFNET.Configuration/YAFNET.Configuration.csproj", "YAFNET.Configuration/"]
-COPY ["YAFNET.Types/YAFNET.Types.csproj", "YAFNET.Types/"]
-COPY ["YAFNET.Data/YAFNET.Data.Legacy/YAFNET.Data.Legacy.csproj", "YAFNET.Data/YAFNET.Data.Legacy/"]
+COPY ["SpinYaff.Configuration/SpinYaff.Configuration.csproj", "SpinYaff.Configuration/"]
+COPY ["SpinYaff.Types/SpinYaff.Types.csproj", "SpinYaff.Types/"]
+COPY ["SpinYaff.Data/SpinYaff.Data.Legacy/SpinYaff.Data.Legacy.csproj", "SpinYaff.Data/SpinYaff.Data.Legacy/"]
 COPY ["ServiceStack/ServiceStack.OrmLite.PostgreSQL/ServiceStack.OrmLite.PostgreSQL.Core.csproj", "ServiceStack/ServiceStack.OrmLite.PostgreSQL/"]
 COPY ["WebEssentials.PWA/WebEssentials.AspNetCore.Pwa.csproj", "WebEssentials.PWA/"]
-COPY ["YAFNET.Web/YAFNET.Web.csproj", "YAFNET.Web/"]
+COPY ["SpinYaff.Web/SpinYaff.Web.csproj", "SpinYaff.Web/"]
 COPY . .
-WORKDIR "/src/YetAnotherForum.NET"
+WORKDIR "/src/SpinYaff"
 
 # install NodeJS
 # see https://github.com/nodesource/distributions/blob/master/README.md#deb
@@ -33,7 +33,7 @@ RUN apt-get install -y nodejs
 RUN npm install
 
 FROM build AS publish
-RUN dotnet publish "YAF-PostgreSQL.csproj" -c Release -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "SpinYaff-PostgreSQL.csproj" -c Release -o /app/publish /p:UseAppHost=false
 
 FROM base AS final
 

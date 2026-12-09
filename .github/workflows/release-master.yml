@@ -22,14 +22,14 @@ jobs:
         with:
           ref: ${{ github.event.workflow_run.head_sha }}
           sparse-checkout: |
-            yafsrc/YetAnotherForum.NET/package.json
+            yafsrc/SpinYaff/package.json
 
       - name: Read version from package.json
         id: version
         run: |
-          version=$(grep -m1 -oP '"version":\s*"\K[^"]+' yafsrc/YetAnotherForum.NET/package.json)
+          version=$(grep -m1 -oP '"version":\s*"\K[^"]+' yafsrc/SpinYaff/package.json)
           if [ -z "$version" ]; then
-            echo "Could not find version in yafsrc/YetAnotherForum.NET/package.json" >&2
+            echo "Could not find version in yafsrc/SpinYaff/package.json" >&2
             exit 1
           fi
           echo "Found version: $version"
@@ -66,23 +66,23 @@ jobs:
       matrix:
         include:
           - name: SqlServer
-            slnx: YAF.NET-SqlServer.slnx
+            slnx: SpinYaff-SqlServer.slnx
             appsettings: appsettings-SqlServer.json
             zipPrefix: YAF.SqlServer
           - name: MySql
-            slnx: YAF.NET-MySql.slnx
+            slnx: SpinYaff-MySql.slnx
             appsettings: appsettings-MySql.json
             zipPrefix: YAF.MySql
           - name: PostgreSQL
-            slnx: YAF.NET-PostgreSQL.slnx
+            slnx: SpinYaff-PostgreSQL.slnx
             appsettings: appsettings-PostgreSQL.json
             zipPrefix: YAF.PostgreSQL
           - name: Sqlite
-            slnx: YAF.NET-Sqlite.slnx
+            slnx: SpinYaff-Sqlite.slnx
             appsettings: appsettings-Sqlite.json
             zipPrefix: YAF.Sqlite
           - name: SqliteData
-            slnx: YAF.NET-SqliteData.slnx
+            slnx: SpinYaff-SqliteData.slnx
             appsettings: appsettings-SqliteData.json
             zipPrefix: YAF.SqliteData
     steps:
@@ -102,7 +102,7 @@ jobs:
           node-version: latest
 
       - name: Install Node Packages
-        working-directory: ./yafsrc/YetAnotherForum.NET
+        working-directory: ./yafsrc/SpinYaff
         run: npm install
 
       - name: Install YAFNET.LanguageManager tool
@@ -111,7 +111,7 @@ jobs:
       - name: Publish ${{ matrix.name }}
         shell: pwsh
         run: |
-          $publishDir = "yafsrc/YetAnotherForum.NET/bin/Release/net10.0/publish"
+          $publishDir = "yafsrc/SpinYaff/bin/Release/net10.0/publish"
           if (Test-Path $publishDir) {
             Remove-Item $publishDir -Recurse -Force
           }
@@ -121,16 +121,16 @@ jobs:
       - name: Minify language files
         shell: pwsh
         run: |
-          $languagesDir = "yafsrc/YetAnotherForum.NET/bin/Release/net10.0/publish/wwwroot/languages/"
+          $languagesDir = "yafsrc/SpinYaff/bin/Release/net10.0/publish/wwwroot/languages/"
           yaf-langmgr $languagesDir -minify
           if ($LASTEXITCODE -ne 0) { throw "yaf-langmgr failed" }
 
       - name: Prepare publish folder for ${{ matrix.name }}
         shell: pwsh
         run: |
-          $publishDir = "yafsrc/YetAnotherForum.NET/bin/Release/net10.0/publish"
+          $publishDir = "yafsrc/SpinYaff/bin/Release/net10.0/publish"
 
-          Copy-Item "yafsrc/YetAnotherForum.NET/${{ matrix.appsettings }}" "$publishDir/appsettings.json" -Force
+          Copy-Item "yafsrc/SpinYaff/${{ matrix.appsettings }}" "$publishDir/appsettings.json" -Force
           Copy-Item "README.md" "$publishDir/README.md" -Force
 
           Remove-Item "$publishDir/appsettings-*.json" -Force -ErrorAction SilentlyContinue
@@ -143,7 +143,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path yafsrc/deploy | Out-Null
           $zipName = "${{ matrix.zipPrefix }}-v${{ needs.check-version.outputs.version }}.zip"
-          Compress-Archive -Path "yafsrc/YetAnotherForum.NET/bin/Release/net10.0/publish/*" -DestinationPath "yafsrc/deploy/$zipName" -Force
+          Compress-Archive -Path "yafsrc/SpinYaff/bin/Release/net10.0/publish/*" -DestinationPath "yafsrc/deploy/$zipName" -Force
 
       - name: Upload ${{ matrix.name }} artifact
         uses: actions/upload-artifact@v7
@@ -189,15 +189,15 @@ jobs:
           New-Item -ItemType Directory -Force -Path $out | Out-Null
 
           $projects = @(
-            "yafsrc/YAFNET.Types/YAFNET.Types.csproj",
-            "yafsrc/YAFNET.Configuration/YAFNET.Configuration.csproj",
-            "yafsrc/YAFNET.Core/YAFNET.Core.csproj",
-            "yafsrc/YAFNET.Web/YAFNET.Web.csproj",
-            "yafsrc/YAFNET.Data/YAFNET.Data.MySql/YAFNET.Data.MySql.csproj",
-            "yafsrc/YAFNET.Data/YAFNET.Data.PostgreSQL/YAFNET.Data.PostgreSQL.csproj",
-            "yafsrc/YAFNET.Data/YAFNET.Data.Sqlite/YAFNET.Data.Sqlite.csproj",
-            "yafsrc/YAFNET.Data/YAFNET.Data.Sqlite.Data/YAFNET.Data.Sqlite.Data.csproj",
-            "yafsrc/YAFNET.Data/YAFNET.Data.SqlServer/YAFNET.Data.SqlServer.csproj"
+            "yafsrc/SpinYaff.Types/SpinYaff.Types.csproj",
+            "yafsrc/SpinYaff.Configuration/SpinYaff.Configuration.csproj",
+            "yafsrc/SpinYaff.Core/SpinYaff.Core.csproj",
+            "yafsrc/SpinYaff.Web/SpinYaff.Web.csproj",
+            "yafsrc/SpinYaff.Data/SpinYaff.Data.MySql/SpinYaff.Data.MySql.csproj",
+            "yafsrc/SpinYaff.Data/SpinYaff.Data.PostgreSQL/SpinYaff.Data.PostgreSQL.csproj",
+            "yafsrc/SpinYaff.Data/SpinYaff.Data.Sqlite/SpinYaff.Data.Sqlite.csproj",
+            "yafsrc/SpinYaff.Data/SpinYaff.Data.Sqlite.Data/SpinYaff.Data.Sqlite.Data.csproj",
+            "yafsrc/SpinYaff.Data/SpinYaff.Data.SqlServer/SpinYaff.Data.SqlServer.csproj"
           )
 
           foreach ($proj in $projects) {
@@ -240,15 +240,15 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
 
       - name: Install Node Packages
-        working-directory: ./yafsrc/YetAnotherForum.NET
+        working-directory: ./yafsrc/SpinYaff
         run: npm install
 
       - name: Create the theme kit
-        working-directory: ./yafsrc/YetAnotherForum.NET
+        working-directory: ./yafsrc/SpinYaff
         run: npm run themeKit
 
       - name: Publish @yafnet/theme-kit to npm
-        working-directory: ./yafsrc/YAFNET.ThemeKit
+        working-directory: ./yafsrc/SpinYaff.ThemeKit
         shell: pwsh
         run: |
           $version = "${{ needs.check-version.outputs.version }}"

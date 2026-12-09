@@ -1,0 +1,58 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <ProductVersion />
+    <TargetFramework>net10.0</TargetFramework>
+    <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <IsTestProject>true</IsTestProject>
+    <RootNamespace>YAF.Tests</RootNamespace>
+    <AssemblyName>YAF.Tests</AssemblyName>
+  </PropertyGroup>
+  <!-- the tests run on EF Core (50-14) with Microsoft.Data.Sqlite; the legacy upgrade steps (OrmLite, SpinYaff.Data.Legacy)
+       use the same SQLite library, so both reach the same in-memory database, see TestInfrastructure/SqliteTestProvider.cs -->
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);MICROSOFT_DATA_SQLITE</DefineConstants>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Deploy|AnyCPU'">
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- all language files, the tests load each one -->
+    <None Include="..\..\SpinYaff\wwwroot\languages\*.json" LinkBase="languages" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the JSON resources of the forum, the tests read them into their types -->
+    <None Include="..\..\SpinYaff\wwwroot\resources\*.json" LinkBase="resources" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the language files of a test extension, embedded -->
+    <EmbeddedResource Include="TestInfrastructure\languages\*.json" LogicalName="YafTests.languages.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- the chat project references the released YAF.NET packages, its rules file is compiled here -->
+    <Compile Include="..\..\SpinYaff.UI\YAFNET.UI.Chat\ChatRules.cs" Link="Chat\ChatRules.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\SpinYaff.Core\SpinYaff.Core.csproj" />
+    <ProjectReference Include="..\..\SpinYaff.Web\SpinYaff.Web.csproj" />
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF\SpinYaff.Data.EF.csproj" />
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF.Sqlite\SpinYaff.Data.EF.Sqlite.csproj" />
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF.SqlServer\SpinYaff.Data.EF.SqlServer.csproj" />
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.Legacy\SpinYaff.Data.Legacy.csproj" />
+    <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite.PostgreSQL\ServiceStack.OrmLite.PostgreSQL.Core.csproj" />
+    <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite.MySql\ServiceStack.OrmLite.MySql.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Acornima" Version="1.9.2" />
+    <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
+    <PackageReference Include="coverlet.collector" Version="10.1.1">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
+    <PackageReference Include="NSubstitute" Version="6.2.0" />
+    <PackageReference Include="NUnit" Version="5.0.0" />
+    <PackageReference Include="NUnit3TestAdapter" Version="6.3.1" />
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+</Project>

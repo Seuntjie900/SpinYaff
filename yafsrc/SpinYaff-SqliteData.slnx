@@ -1,0 +1,27 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Folder Name="/Third-Party Libs/" />
+  <Folder Name="/Third-Party Libs/ServiceStack/">
+    <File Path="ServiceStack/Directory.Build.props" />
+    <Project Path="ServiceStack/ServiceStack.OrmLite.MySql/ServiceStack.OrmLite.MySql.Core.csproj" />
+    <Project Path="ServiceStack/ServiceStack.OrmLite.PostgreSQL/ServiceStack.OrmLite.PostgreSQL.Core.csproj" />
+    <Project Path="ServiceStack/ServiceStack.OrmLite.SqlServer/ServiceStack.OrmLite.SqlServer.Core.csproj" />
+    <Project Path="ServiceStack/ServiceStack.OrmLite.Sqlite.Data/ServiceStack.OrmLite.Sqlite.Data.Core.csproj" />
+    <Project Path="ServiceStack/ServiceStack.OrmLite/ServiceStack.OrmLite.Core.csproj" />
+  </Folder>
+  <Folder Name="/Third-Party Libs/WebEssentials.PWA/">
+    <Project Path="WebEssentials.PWA/WebEssentials.AspNetCore.Pwa.csproj" />
+  </Folder>
+  <Folder Name="/SpinYaff.Data/">
+    <Project Path="SpinYaff.Data/SpinYaff.Data.EF.Sqlite/SpinYaff.Data.EF.Sqlite.csproj" />
+    <Project Path="SpinYaff.Data/SpinYaff.Data.EF/SpinYaff.Data.EF.csproj" />
+    <Project Path="SpinYaff.Data/SpinYaff.Data.Legacy/SpinYaff.Data.Legacy.csproj" />
+  </Folder>
+  <Project Path="SpinYaff.Configuration/SpinYaff.Configuration.csproj" />
+  <Project Path="SpinYaff.Core/SpinYaff.Core.csproj" />
+  <Project Path="SpinYaff.Types/SpinYaff.Types.csproj" />
+  <Project Path="SpinYaff.Web/SpinYaff.Web.csproj" />
+  <Project DefaultStartup="true" Path="SpinYaff/SpinYaff-SqliteData.csproj" />
+</Solution>

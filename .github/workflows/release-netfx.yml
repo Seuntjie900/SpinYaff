@@ -77,7 +77,7 @@ jobs:
           dotnet-version: '11.0.x'
 
       - name: Restore Packages
-        run: msbuild ./yafsrc/YAF.NET-SqlServer.slnx -t:restore -p:RestorePackagesConfig=true
+        run: msbuild ./yafsrc/SpinYaff-SqlServer.slnx -t:restore -p:RestorePackagesConfig=true
 
       - name: Build release packages
         working-directory: ./yafsrc
