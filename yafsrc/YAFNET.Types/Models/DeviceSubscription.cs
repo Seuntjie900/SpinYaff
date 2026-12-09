@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Models;
 
+using System.ComponentModel.DataAnnotations;
+
 /// <summary>
 /// A class which represents the DeviceSubscription table.
 /// </summary>
@@ -62,6 +64,7 @@ public class DeviceSubscription : IEntity, IHaveBoardID
     /// <value>
     /// The end point.
     /// </value>
+    [Required]
     public string EndPoint { get; set; }
 
     /// <summary>
@@ -70,6 +73,7 @@ public class DeviceSubscription : IEntity, IHaveBoardID
     /// <value>
     /// The P256DH.
     /// </value>
+    [Required]
     public string P256dh { get; set; }
 
     /// <summary>
@@ -78,5 +82,6 @@ public class DeviceSubscription : IEntity, IHaveBoardID
     /// <value>
     /// The authentication.
     /// </value>
+    [Required]
     public string Auth { get; set; }
 }

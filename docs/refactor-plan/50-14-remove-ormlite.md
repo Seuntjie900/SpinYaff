@@ -84,8 +84,15 @@ nothing is renamed here.
 - **Public API:** `AspNetUsers`, `AspNetUsers<TKey>`, `AspNetRoles` and `AspNetRoles<TKey>` no longer implement
   `ServiceStack.Model.IHasId<>`. Decision: accepted. `docs/api/public-api.txt` is re-recorded, and the only change
   is `AspNetUsers` and `AspNetUsers<TKey>`; the `AspNetRoles` types are not in the snapshot.
-- **`SubscribeDevice`:** with OrmLite's `[Required]` on `DeviceSubscription`, `[ApiController]` probably answered real
-  requests with 400 (the client sends `device: ''` and no `userAgent`). Without it, the controller's own checks decide.
+- **`SubscribeDevice`:** OrmLite's `[Required]` was on every field of `DeviceSubscription`. Through `[ApiController]`
+  it most likely made real push sign-ups fail with a 400, because `subscriptions.ts` sends `device: ''` and no
+  `userAgent`; the controller fills both in from the request.
+  - Decision: .NET `[Required]` (System.ComponentModel.DataAnnotations) only on `EndPoint`, `P256dh` and `Auth`.
+    The EF model is unchanged.
+  - `PushSubscriptionTests` (HostIntegration) posts like the script through the MVC pipeline and expects 200. A
+    request without `endPoint` gets 400.
+  - With `[Required]` back on `Device`, the first test fails with "The Device field is required.", so the old
+    attributes did break the sign-up.
 - **`YAFNET.UI.Chat`**, the extension sample, builds against the YAFNET 4.1.1 NuGet packages. Its own table
   (`ChatMessage`) uses the OrmLite attributes, and its page queries through OrmLite. Against packages built from
   this branch it needs a port, because extensions can no longer bring their own tables through OrmLite. Until 50-15
