@@ -4730,7 +4730,7 @@
           },
           {
             "@tag": "HEADER",
-            "#text": "YetAnotherForum vaidmenys"
+            "#text": "SpinYaff vaidmenys"
           },
           {
             "@tag": "IS_ADMIN",
@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "Rodyti YetAnotherForum versiją:"
+            "#text": "Rodyti SpinYaff versiją:"
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "Bandomasis el. laiškas iš Yet Another Forum.NET"
+            "#text": "Bandomasis el. laiškas iš SpinYaff"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "Jūsų YAF.NET versija: <b>{0}</b> (data: {1})."
+            "#text": "Jūsų SpinYaff versija: <b>{0}</b> (data: {1})."
           },
           {
             "@tag": "TITLE",
@@ -12469,7 +12469,7 @@
           },
           {
             "@tag": "TITLE",
-            "#text": "YetAnotherForum.NET Pagalba"
+            "#text": "SpinYaff Pagalba"
           },
           {
             "@tag": "WELCOME",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "YAF.NET duomenų bazės ryšys"
+            "#text": "SpinYaff duomenų bazės ryšys"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "Sveiki atvykę į YAF.NET diegimą"
+            "#text": "Sveiki atvykę į SpinYaff diegimą"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "Ši diegimo programa padės jums atlikti veiksmus, reikalingus YetAnotherForum.NET (YAF.NET) įdiegti."
+            "#text": "Ši diegimo programa padės jums atlikti veiksmus, reikalingus SpinYaff įdiegti."
           },
           {
             "@tag": "YES",

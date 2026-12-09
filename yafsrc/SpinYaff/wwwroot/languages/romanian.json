@@ -4730,7 +4730,7 @@
           },
           {
             "@tag": "HEADER",
-            "#text": "Roluri YetAnotherForum"
+            "#text": "Roluri SpinYaff"
           },
           {
             "@tag": "IS_ADMIN",
@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "Afișați versiunea YetAnotherForum:"
+            "#text": "Afișați versiunea SpinYaff:"
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "E-mail de test de la Yet Another Forum.NET"
+            "#text": "E-mail de test de la SpinYaff"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "Versiunea dumneavoastră YAF.NET: <b>{0}</b> (data: {1})."
+            "#text": "Versiunea dumneavoastră SpinYaff: <b>{0}</b> (data: {1})."
           },
           {
             "@tag": "TITLE",
@@ -12469,7 +12469,7 @@
           },
           {
             "@tag": "TITLE",
-            "#text": "Ajutor YetAnotherForum.NET"
+            "#text": "Ajutor SpinYaff"
           },
           {
             "@tag": "WELCOME",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "Conexiunea la baza de date YAF.NET"
+            "#text": "Conexiunea la baza de date SpinYaff"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "Bine ați venit la instalarea YAF.NET"
+            "#text": "Bine ați venit la instalarea SpinYaff"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "Acest program de instalare vă va ghida prin etapele necesare instalării YetAnotherForum.NET (YAF.NET)."
+            "#text": "Acest program de instalare vă va ghida prin etapele necesare instalării SpinYaff."
           },
           {
             "@tag": "YES",

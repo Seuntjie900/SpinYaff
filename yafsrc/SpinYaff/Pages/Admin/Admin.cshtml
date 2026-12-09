@@ -54,8 +54,10 @@
 	<div class="d-flex flex-wrap align-items-center gap-2 dashboard-version" id="DashboardVersion">
 		<span class="badge bg-body-tertiary text-body-secondary border"
 		      title="@HtmlTagHelper.StripHtml(Model.RunningVersion)">
-			@Html.Icon("code-branch")YAF.NET @Model.AppVersionName
+			@Html.Icon("code-branch")SpinYaff @Model.AppVersionName
 		</span>
+		@* SpinYaff is a fork of YAF.NET: the credit to YAF.NET *@
+		<a class="small text-body-secondary" href="https://github.com/YAFNET/YAFNET" target="_blank" rel="noopener">based on YAF.NET</a>
 		@if (Model.UpdateHighlight.IsSet())
 		{
 			<a class="badge text-bg-warning text-decoration-none version-new" href="@Model.UpdateHighlight"

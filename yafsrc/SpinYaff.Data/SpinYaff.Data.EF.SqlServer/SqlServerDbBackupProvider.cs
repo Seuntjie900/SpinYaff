@@ -202,7 +202,7 @@ internal class SqlServerDbBackupProvider : IDbBackupProvider
 
                 // COPY_ONLY: the backup doesn't change the backup chain of other (regular) backups of the database
                 command.CommandText =
-                    "DECLARE @database sysname = DB_NAME(); BACKUP DATABASE @database TO DISK = @path WITH COPY_ONLY, INIT, FORMAT, NAME = N'YAF.NET Database Backup'";
+                    "DECLARE @database sysname = DB_NAME(); BACKUP DATABASE @database TO DISK = @path WITH COPY_ONLY, INIT, FORMAT, NAME = N'SpinYaff Database Backup'";
                 command.CommandTimeout = this.boardConfiguration.SqlCommandTimeout;
 
                 AddParameter(command, "@path", sqlServerPath);

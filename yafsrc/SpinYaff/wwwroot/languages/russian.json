@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "Показывать версию YetAnotherForum:"
+            "#text": "Показывать версию SpinYaff:"
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "Тестовое письмо от Yet Another Forum.NET"
+            "#text": "Тестовое письмо от SpinYaff"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "Ваша версия YAF.NET: <b>{0}</b> (дата: {1})."
+            "#text": "Ваша версия SpinYaff: <b>{0}</b> (дата: {1})."
           },
           {
             "@tag": "TITLE",
@@ -12469,7 +12469,7 @@
           },
           {
             "@tag": "TITLE",
-            "#text": "Помощь YetAnotherForum.NET"
+            "#text": "Помощь SpinYaff"
           },
           {
             "@tag": "WELCOME",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "Подключение к базе данных YAF.NET"
+            "#text": "Подключение к базе данных SpinYaff"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "Добро пожаловать в установку YAF.NET"
+            "#text": "Добро пожаловать в установку SpinYaff"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "Этот установщик проведет вас через шаги, необходимые для установки YetAnotherForum.NET (YAF.NET)."
+            "#text": "Этот установщик проведет вас через шаги, необходимые для установки SpinYaff."
           },
           {
             "@tag": "YES",

@@ -4730,7 +4730,7 @@
           },
           {
             "@tag": "HEADER",
-            "#text": "Role w YetAnotherForum"
+            "#text": "Role w SpinYaff"
           },
           {
             "@tag": "IS_ADMIN",
@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "Pokaż wersję YetAnotherForum:"
+            "#text": "Pokaż wersję SpinYaff:"
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "Testowy e-mail z Yet Another Forum.NET"
+            "#text": "Testowy e-mail z SpinYaff"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "Twoja wersja YAF.NET: <b>{0}</b> (data: {1})."
+            "#text": "Twoja wersja SpinYaff: <b>{0}</b> (data: {1})."
           },
           {
             "@tag": "TITLE",
@@ -12469,7 +12469,7 @@
           },
           {
             "@tag": "TITLE",
-            "#text": "YetAnotherForum.NET Pomoc"
+            "#text": "SpinYaff Pomoc"
           },
           {
             "@tag": "WELCOME",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "Połączenie z bazą danych YAF.NET"
+            "#text": "Połączenie z bazą danych SpinYaff"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "Witamy w instalacji YAF.NET"
+            "#text": "Witamy w instalacji SpinYaff"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "Ten instalator przeprowadzi cię przez kroki wymagane do zainstalowania YetAnotherForum.NET (YAF.NET)."
+            "#text": "Ten instalator przeprowadzi cię przez kroki wymagane do zainstalowania SpinYaff."
           },
           {
             "@tag": "YES",

@@ -4730,7 +4730,7 @@
           },
           {
             "@tag": "HEADER",
-            "#text": "YetAnotherForum-rollen"
+            "#text": "SpinYaff-rollen"
           },
           {
             "@tag": "IS_ADMIN",
@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "YetAnotherForum-versie tonen:"
+            "#text": "SpinYaff-versie tonen:"
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "Test-e-mail van Yet Another Forum.NET"
+            "#text": "Test-e-mail van SpinYaff"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "Je YAF.NET-versie: <b>{0}</b> (datum: {1})."
+            "#text": "Je SpinYaff-versie: <b>{0}</b> (datum: {1})."
           },
           {
             "@tag": "TITLE",
@@ -12469,7 +12469,7 @@
           },
           {
             "@tag": "TITLE",
-            "#text": "YetAnotherForum.NET Hulp"
+            "#text": "SpinYaff Hulp"
           },
           {
             "@tag": "WELCOME",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "YAF.NET-databaseverbinding"
+            "#text": "SpinYaff-databaseverbinding"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "Welkom bij de YAF.NET-installatie"
+            "#text": "Welkom bij de SpinYaff-installatie"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "Dit installatieprogramma leidt je door de stappen die nodig zijn om YetAnotherForum.NET (YAF.NET) te installeren."
+            "#text": "Dit installatieprogramma leidt je door de stappen die nodig zijn om SpinYaff te installeren."
           },
           {
             "@tag": "YES",

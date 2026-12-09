@@ -4730,7 +4730,7 @@
           },
           {
             "@tag": "HEADER",
-            "#text": "Ruoli di YetAnotherForum"
+            "#text": "Ruoli di SpinYaff"
           },
           {
             "@tag": "IS_ADMIN",
@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "Mostra la versione di YetAnotherForum:"
+            "#text": "Mostra la versione di SpinYaff:"
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "E-mail di prova da Yet Another Forum.NET"
+            "#text": "E-mail di prova da SpinYaff"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "La tua versione di YAF.NET: <b>{0}</b> (data: {1})."
+            "#text": "La tua versione di SpinYaff: <b>{0}</b> (data: {1})."
           },
           {
             "@tag": "TITLE",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "Connessione al database YAF.NET"
+            "#text": "Connessione al database SpinYaff"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "Benvenuto nell'installazione di YAF.NET"
+            "#text": "Benvenuto nell'installazione di SpinYaff"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "Questo programma di installazione ti guiderà attraverso i passaggi necessari per installare YetAnotherForum.NET (YAF.NET)."
+            "#text": "Questo programma di installazione ti guiderà attraverso i passaggi necessari per installare SpinYaff."
           },
           {
             "@tag": "YES",

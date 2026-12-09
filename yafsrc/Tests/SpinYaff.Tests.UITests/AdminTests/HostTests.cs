@@ -159,10 +159,10 @@ public class HostTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                 var version = page.Locator("#DashboardVersion");
 
-                Assert.That(await version.InnerTextAsync(), Does.Contain("YAF.NET"), "The version is not shown");
+                Assert.That(await version.InnerTextAsync(), Does.Contain("SpinYaff"), "The version is not shown");
                 Assert.That(
                     await version.Locator("span[title]").First.GetAttributeAsync("title"),
-                    Does.Contain("Your YAF.NET Version"),
+                    Does.Contain("Your SpinYaff Version"),
                     "The running version is not in the title");
 
                 var response = await page.GotoAsync($"{this.TestSettings.TestForumUrl}Admin/Version");

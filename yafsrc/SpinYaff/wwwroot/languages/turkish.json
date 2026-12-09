@@ -4730,7 +4730,7 @@
           },
           {
             "@tag": "HEADER",
-            "#text": "YetAnotherForum Rolleri"
+            "#text": "SpinYaff Rolleri"
           },
           {
             "@tag": "IS_ADMIN",
@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "YetAnotherForum Sürümünü Göster:"
+            "#text": "SpinYaff Sürümünü Göster:"
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "Yet Another Forum.NET'ten Test E-postası"
+            "#text": "SpinYaff'ten Test E-postası"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "YAF.NET sürümünüz: <b>{0}</b> (Tarih: {1})."
+            "#text": "SpinYaff sürümünüz: <b>{0}</b> (Tarih: {1})."
           },
           {
             "@tag": "TITLE",
@@ -12469,7 +12469,7 @@
           },
           {
             "@tag": "TITLE",
-            "#text": "YetAnotherForum.NET Yardım"
+            "#text": "SpinYaff Yardım"
           },
           {
             "@tag": "WELCOME",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "YAF.NET Veritabanı Bağlantısı"
+            "#text": "SpinYaff Veritabanı Bağlantısı"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "YAF.NET Kurulumuna Hoşgeldiniz"
+            "#text": "SpinYaff Kurulumuna Hoşgeldiniz"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "Bu Yükleyici, YetAnotherForum.NET'i (YAF.NET) yüklemek için gerekli adımlarda size rehberlik edecektir."
+            "#text": "Bu Yükleyici, SpinYaff'i (SpinYaff) yüklemek için gerekli adımlarda size rehberlik edecektir."
           },
           {
             "@tag": "YES",

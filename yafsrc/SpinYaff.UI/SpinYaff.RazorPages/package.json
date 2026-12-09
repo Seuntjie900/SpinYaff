@@ -1,7 +1,7 @@
 {
     "name": "yafnet-razorpages",
     "version": "4.0.9",
-    "description": "YAF.NET UI using ASP.NET Core MVC Razor Pages.",
+    "description": "SpinYaff UI using ASP.NET Core MVC Razor Pages, based on YAF.NET.",
     "repository": {
         "type": "git",
         "url": "git+https://github.com/YAFNET/YAF.SampleWebApplication.git"

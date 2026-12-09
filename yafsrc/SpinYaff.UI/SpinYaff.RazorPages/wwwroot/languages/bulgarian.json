@@ -4730,7 +4730,7 @@
           },
           {
             "@tag": "HEADER",
-            "#text": "Роли в YetAnotherForum"
+            "#text": "Роли в SpinYaff"
           },
           {
             "@tag": "IS_ADMIN",
@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "Показване на версията на YetAnotherForum:"
+            "#text": "Показване на версията на SpinYaff:"
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "Тестов имейл от Yet Another Forum.NET"
+            "#text": "Тестов имейл от SpinYaff"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "Вашата версия на YAF.NET: <b>{0}</b> (дата: {1})."
+            "#text": "Вашата версия на SpinYaff: <b>{0}</b> (дата: {1})."
           },
           {
             "@tag": "TITLE",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "Връзка с базата данни на YAF.NET"
+            "#text": "Връзка с базата данни на SpinYaff"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "Добре дошли в инсталацията YAF.NET"
+            "#text": "Добре дошли в инсталацията SpinYaff"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "Този инсталатор ще ви преведе през стъпките за инсталиране на YetAnotherForum.NET (YAF.NET)."
+            "#text": "Този инсталатор ще ви преведе през стъпките за инсталиране на SpinYaff."
           },
           {
             "@tag": "YES",

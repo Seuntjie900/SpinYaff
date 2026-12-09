@@ -4738,7 +4738,7 @@
                 },
                 {
                     "@tag": "HEADER",
-                    "#text": "YetAnotherForum Roles"
+                    "#text": "SpinYaff Roles"
                 },
                 {
                     "@tag": "IS_ADMIN",
@@ -6471,7 +6471,7 @@
                 },
                 {
                     "@tag": "SHOW_YAFVERSION",
-                    "#text": "Show YetAnotherForum Version:"
+                    "#text": "Show SpinYaff Version:"
                 },
                 {
                     "@tag": "SHOW_YAFVERSION_HELP",
@@ -6833,7 +6833,7 @@
                 },
                 {
                     "@tag": "TEST_SUBJECT",
-                    "#text": "Test Email From Yet Another Forum.NET"
+                    "#text": "Test Email From SpinYaff"
                 },
                 {
                     "@tag": "TEST_SUCCESS",
@@ -8138,7 +8138,7 @@
                 },
                 {
                     "@tag": "RUNNING_VERSION",
-                    "#text": "Your YAF.NET Version: <b>{0}</b> (Date: {1})."
+                    "#text": "Your SpinYaff Version: <b>{0}</b> (Date: {1})."
                 },
                 {
                     "@tag": "TITLE",
@@ -12477,7 +12477,7 @@
                 },
                 {
                     "@tag": "TITLE",
-                    "#text": "YetAnotherForum.NET Help"
+                    "#text": "SpinYaff Help"
                 },
                 {
                     "@tag": "WELCOME",
@@ -12721,7 +12721,7 @@
                 },
                 {
                     "@tag": "DBCONNECTION",
-                    "#text": "YAF.NET Database Connection"
+                    "#text": "SpinYaff Database Connection"
                 },
                 {
                     "@tag": "ERROR",
@@ -12833,7 +12833,7 @@
                 },
                 {
                     "@tag": "WELCOMEINSTALL",
-                    "#text": "Welcome to the YAF.NET Installation"
+                    "#text": "Welcome to the SpinYaff Installation"
                 },
                 {
                     "@tag": "WELCOMEINSTALLDESC",
@@ -12841,7 +12841,7 @@
                 },
                 {
                     "@tag": "WELCOMEINSTALLTEXT",
-                    "#text": "This Installer will guide you through the steps required to Install YetAnotherForum.NET (YAF.NET)."
+                    "#text": "This Installer will guide you through the steps required to Install SpinYaff."
                 },
                 {
                     "@tag": "YES",

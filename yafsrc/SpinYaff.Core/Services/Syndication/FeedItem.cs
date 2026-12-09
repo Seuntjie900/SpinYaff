@@ -70,7 +70,7 @@ internal class FeedItem : SyndicationFeed
             $"{BoardContext.Current.Get<BoardInfo>().ForumBaseUrl}{BoardContext.Current.Get<IUrlHelper>().Action("GetLatestPosts", "Feed")}");
         this.Links.Add(SyndicationLink.CreateSelfLink(slink));
 
-        this.Generator = "YetAnotherForum.NET";
+        this.Generator = "SpinYaff";
         this.LastUpdatedTime = DateTime.UtcNow;
         this.Language = BoardContext.Current.Get<ILocalization>().LanguageCode;
         this.ImageUrl = new Uri(

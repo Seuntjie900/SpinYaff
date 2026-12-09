@@ -4730,7 +4730,7 @@
           },
           {
             "@tag": "HEADER",
-            "#text": "أدوار YetAnotherForum"
+            "#text": "أدوار SpinYaff"
           },
           {
             "@tag": "IS_ADMIN",
@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "عرض إصدار YetAnotherForum:"
+            "#text": "عرض إصدار SpinYaff:"
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "بريد تجريبي من Yet Another Forum.NET"
+            "#text": "بريد تجريبي من SpinYaff"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "إصدار YAF.NET لديك: <b>{0}</b> (التاريخ: {1})."
+            "#text": "إصدار SpinYaff لديك: <b>{0}</b> (التاريخ: {1})."
           },
           {
             "@tag": "TITLE",
@@ -12469,7 +12469,7 @@
           },
           {
             "@tag": "TITLE",
-            "#text": "YetAnotherForum.NET تعليمات"
+            "#text": "SpinYaff تعليمات"
           },
           {
             "@tag": "WELCOME",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "اتصال قاعدة بيانات YAF.NET"
+            "#text": "اتصال قاعدة بيانات SpinYaff"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "مرحبًا بك في تثبيت YAF.NET"
+            "#text": "مرحبًا بك في تثبيت SpinYaff"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "سيقوم هذا المثبت بإرشادك خلال الخطوات المطلوبة لتثبيت YetAnotherForum.NET (YAF.NET)."
+            "#text": "سيقوم هذا المثبت بإرشادك خلال الخطوات المطلوبة لتثبيت SpinYaff."
           },
           {
             "@tag": "YES",

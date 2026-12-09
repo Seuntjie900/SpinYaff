@@ -4730,7 +4730,7 @@
           },
           {
             "@tag": "HEADER",
-            "#text": "YetAnotherForumi rollid"
+            "#text": "SpinYaffi rollid"
           },
           {
             "@tag": "IS_ADMIN",
@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "Näita YetAnotherForumi versiooni:"
+            "#text": "Näita SpinYaffi versiooni:"
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "Test-e-kiri Yet Another Forum.NET-ist"
+            "#text": "Test-e-kiri SpinYaff-ist"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "Teie YAF.NET-i versioon: <b>{0}</b> (kuupäev: {1})."
+            "#text": "Teie SpinYaff-i versioon: <b>{0}</b> (kuupäev: {1})."
           },
           {
             "@tag": "TITLE",
@@ -12469,7 +12469,7 @@
           },
           {
             "@tag": "TITLE",
-            "#text": "YetAnotherForum.NET abi"
+            "#text": "SpinYaff abi"
           },
           {
             "@tag": "WELCOME",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "YAF.NET-i andmebaasiühendus"
+            "#text": "SpinYaff-i andmebaasiühendus"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "Tere tulemast YAF.NET-i paigaldusse"
+            "#text": "Tere tulemast SpinYaff-i paigaldusse"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "See paigaldusprogramm juhendab teid läbi sammude, mis on vajalikud YetAnotherForum.NET-i (YAF.NET) paigaldamiseks."
+            "#text": "See paigaldusprogramm juhendab teid läbi sammude, mis on vajalikud SpinYaff-i (SpinYaff) paigaldamiseks."
           },
           {
             "@tag": "YES",

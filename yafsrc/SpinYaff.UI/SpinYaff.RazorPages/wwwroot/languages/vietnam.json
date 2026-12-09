@@ -4730,7 +4730,7 @@
           },
           {
             "@tag": "HEADER",
-            "#text": "Vai trò YetAnotherForum"
+            "#text": "Vai trò SpinYaff"
           },
           {
             "@tag": "IS_ADMIN",
@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "Hiển thị phiên bản YetAnotherForum:"
+            "#text": "Hiển thị phiên bản SpinYaff:"
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "Email thử nghiệm từ Yet Another Forum.NET"
+            "#text": "Email thử nghiệm từ SpinYaff"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "Phiên bản YAF.NET của bạn: <b>{0}</b> (Ngày: {1})."
+            "#text": "Phiên bản SpinYaff của bạn: <b>{0}</b> (Ngày: {1})."
           },
           {
             "@tag": "TITLE",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "Kết nối cơ sở dữ liệu YAF.NET"
+            "#text": "Kết nối cơ sở dữ liệu SpinYaff"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "Chào mừng bạn đến với Cài đặt YAF.NET"
+            "#text": "Chào mừng bạn đến với Cài đặt SpinYaff"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "Trình cài đặt này sẽ hướng dẫn bạn các bước cần thiết để Cài đặt YetAnotherForum.NET (YAF.NET)."
+            "#text": "Trình cài đặt này sẽ hướng dẫn bạn các bước cần thiết để Cài đặt SpinYaff."
           },
           {
             "@tag": "YES",

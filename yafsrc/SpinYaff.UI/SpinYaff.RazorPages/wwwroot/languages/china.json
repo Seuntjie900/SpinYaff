@@ -4730,7 +4730,7 @@
           },
           {
             "@tag": "HEADER",
-            "#text": "YetAnotherForum 角色"
+            "#text": "SpinYaff 角色"
           },
           {
             "@tag": "IS_ADMIN",
@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "显示 YetAnotherForum 版本："
+            "#text": "显示 SpinYaff 版本："
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "来自 Yet Another Forum.NET 的测试邮件"
+            "#text": "来自 SpinYaff 的测试邮件"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "你的 YAF.NET 版本：<b>{0}</b>（日期：{1}）。"
+            "#text": "你的 SpinYaff 版本：<b>{0}</b>（日期：{1}）。"
           },
           {
             "@tag": "TITLE",
@@ -12469,7 +12469,7 @@
           },
           {
             "@tag": "TITLE",
-            "#text": "YetAnotherForum.NET 帮助"
+            "#text": "SpinYaff 帮助"
           },
           {
             "@tag": "WELCOME",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "YAF.NET 数据库连接"
+            "#text": "SpinYaff 数据库连接"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "欢迎使用 YAF.NET 安装程序"
+            "#text": "欢迎使用 SpinYaff 安装程序"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "此安装程序将引导你完成安装 YetAnotherForum.NET（YAF.NET）所需的步骤。"
+            "#text": "此安装程序将引导你完成安装 SpinYaff（SpinYaff）所需的步骤。"
           },
           {
             "@tag": "YES",

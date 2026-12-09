@@ -32,7 +32,7 @@ public class InstallWizard(DatabaseFixture fixture, TestConfig testSettings)
 {
     public async Task InstallAsync()
     {
-        await TestContext.Progress.WriteLineAsync($"🚀 [{fixture.Scenario}] Starting installing YAF.NET...");
+        await TestContext.Progress.WriteLineAsync($"🚀 [{fixture.Scenario}] Starting installing SpinYaff...");
 
         // Step 1: Welcome
         var welcome = new WelcomePage(fixture.Page);
@@ -94,7 +94,7 @@ public class InstallWizard(DatabaseFixture fixture, TestConfig testSettings)
 
         content.Should().Contain(testSettings.TestApplicationName);
 
-        await TestContext.Progress.WriteLineAsync($"🆕 YAF.NET with {fixture.Scenario} has been installed!");
+        await TestContext.Progress.WriteLineAsync($"🆕 SpinYaff with {fixture.Scenario} has been installed!");
     }
 
     public async Task RegisterTestUserAsync(string userName, string password)

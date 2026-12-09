@@ -4730,7 +4730,7 @@
           },
           {
             "@tag": "HEADER",
-            "#text": "YetAnotherForum-roller"
+            "#text": "SpinYaff-roller"
           },
           {
             "@tag": "IS_ADMIN",
@@ -6463,7 +6463,7 @@
           },
           {
             "@tag": "SHOW_YAFVERSION",
-            "#text": "Vis YetAnotherForum-versjon:"
+            "#text": "Vis SpinYaff-versjon:"
           },
           {
             "@tag": "SHOW_YAFVERSION_HELP",
@@ -6825,7 +6825,7 @@
           },
           {
             "@tag": "TEST_SUBJECT",
-            "#text": "Test-e-post fra Yet Another Forum.NET"
+            "#text": "Test-e-post fra SpinYaff"
           },
           {
             "@tag": "TEST_SUCCESS",
@@ -8130,7 +8130,7 @@
           },
           {
             "@tag": "RUNNING_VERSION",
-            "#text": "Din YAF.NET-versjon: <b>{0}</b> (dato: {1})."
+            "#text": "Din SpinYaff-versjon: <b>{0}</b> (dato: {1})."
           },
           {
             "@tag": "TITLE",
@@ -12469,7 +12469,7 @@
           },
           {
             "@tag": "TITLE",
-            "#text": "YetAnotherForum.NET Hjelp"
+            "#text": "SpinYaff Hjelp"
           },
           {
             "@tag": "WELCOME",
@@ -12713,7 +12713,7 @@
           },
           {
             "@tag": "DBCONNECTION",
-            "#text": "YAF.NET databasetilkobling"
+            "#text": "SpinYaff databasetilkobling"
           },
           {
             "@tag": "ERROR",
@@ -12825,7 +12825,7 @@
           },
           {
             "@tag": "WELCOMEINSTALL",
-            "#text": "Velkommen til YAF.NET-installasjonen"
+            "#text": "Velkommen til SpinYaff-installasjonen"
           },
           {
             "@tag": "WELCOMEINSTALLDESC",
@@ -12833,7 +12833,7 @@
           },
           {
             "@tag": "WELCOMEINSTALLTEXT",
-            "#text": "Dette installasjonsprogrammet veileder deg gjennom trinnene som kreves for å installere YetAnotherForum.NET (YAF.NET)."
+            "#text": "Dette installasjonsprogrammet veileder deg gjennom trinnene som kreves for å installere SpinYaff."
           },
           {
             "@tag": "YES",

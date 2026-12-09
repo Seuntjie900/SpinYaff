@@ -93,11 +93,11 @@ public static class FooterHtmlHelper
         var yafUrlTag = new TagBuilder(HtmlTag.A);
 
         yafUrlTag.MergeAttribute(HtmlAttribute.Target, "_blank");
-        yafUrlTag.MergeAttribute(HtmlAttribute.Title, "YetAnotherForum.NET");
-        yafUrlTag.MergeAttribute(HtmlAttribute.Href, "https://www.yetanotherforum.net");
+        yafUrlTag.MergeAttribute(HtmlAttribute.Title, "SpinYaff");
+        yafUrlTag.MergeAttribute(HtmlAttribute.Href, "https://github.com/Seuntjie900/YAFNET");
 
         yafUrlTag.InnerHtml.Append(
-            $"{BoardContext.Current.Get<ILocalization>().GetText("COMMON", "POWERED_BY")} YAF.NET");
+            $"{BoardContext.Current.Get<ILocalization>().GetText("COMMON", "POWERED_BY")} SpinYaff");
 
         if (BoardContext.Current.BoardSettings.ShowYAFVersion)
         {
@@ -116,7 +116,8 @@ public static class FooterHtmlHelper
         yafCopyrightTag.MergeAttribute(HtmlAttribute.Title, "YetAnotherForum.NET");
         yafCopyrightTag.MergeAttribute(HtmlAttribute.Href, "https://www.yetanotherforum.net");
 
-        yafCopyrightTag.InnerHtml.Append($"YAF.NET © 2003-{DateTime.UtcNow.Year} Yet Another Forum.NET");
+        // SpinYaff is a fork of YAF.NET: the credit and the copyright of YAF.NET stay in the footer
+        yafCopyrightTag.InnerHtml.Append($"based on YAF.NET © 2003-{DateTime.UtcNow.Year} Yet Another Forum.NET");
 
         yafCopyrightTag.TagRenderMode = TagRenderMode.Normal;
 

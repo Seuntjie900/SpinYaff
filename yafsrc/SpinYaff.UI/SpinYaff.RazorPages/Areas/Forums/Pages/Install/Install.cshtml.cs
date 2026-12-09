@@ -121,7 +121,7 @@ public class InstallModel : InstallPage
                     fromEmail.Trim(),
                     toEmail.Trim(),
                     fromEmail.Trim(),
-                    "Test Email From Yet Another Forum.NET",
+                    "Test Email From SpinYaff",
                     "The email sending appears to be working from your YAF installation.");
 
                 testEmailSuccess = true;

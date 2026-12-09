@@ -113,7 +113,7 @@ internal class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseE
 
         this.GetRepository<Registry>().Save("version", this.Get<BoardInfo>().AppVersion.ToString());
 
-        this.Get<ILogger<UpgradeService>>().Info($"YAF.NET Upgraded to Version {this.Get<BoardInfo>().AppVersionName}");
+        this.Get<ILogger<UpgradeService>>().Info($"SpinYaff Upgraded to Version {this.Get<BoardInfo>().AppVersionName}");
 
         errors.ForEach(error => this.Get<ILogger<UpgradeService>>().Log(null, this, error));
 

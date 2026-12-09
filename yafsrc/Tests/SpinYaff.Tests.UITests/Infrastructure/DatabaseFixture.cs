@@ -247,7 +247,7 @@ public abstract class DatabaseFixture : IAsyncDisposable
             return;
         }
 
-        // Install YAF.NET
+        // Install SpinYaff
         var installer = new InstallWizard(this, testSettings);
         await installer.InstallAsync();
 

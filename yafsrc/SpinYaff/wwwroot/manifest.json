@@ -1,7 +1,7 @@
 ﻿{
-	"name": "YetAnotherForum.NET",
-	"short_name": "YAF.NET",
-	"description": "YetAnotherForum.NET (YAF.NET) ASP.NET Core Open Source Forum solution! ",
+	"name": "SpinYaff",
+	"short_name": "SpinYaff",
+	"description": "SpinYaff ASP.NET Core Open Source Forum solution, based on YAF.NET (YetAnotherForum.NET)",
 	"start_url": "/",
 	"scope": "/",
 	"display": "standalone",

@@ -97,7 +97,7 @@ public class BoardRepositoryTests
         (await this.Repository<ForumAccess>().CountAsync(a => a.ForumID == forum.ID)).Should().Be(3);
 
         var welcome = await this.Repository<Topic>().GetSingleAsync(t => t.ForumID == forum.ID);
-        welcome.TopicName.Should().Contain("Hello from YAF.NET");
+        welcome.TopicName.Should().Contain("Hello from SpinYaff");
         welcome.UserID.Should().Be(admin.ID);
         (await this.Repository<Message>().CountAsync(m => m.TopicID == welcome.ID)).Should().Be(1);
 
