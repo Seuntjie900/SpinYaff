@@ -279,8 +279,8 @@ public class WebServiceClientTests
         var version = await service.GetLatestVersionAsync();
 
         ((string)version.Version).Should().Be("5.0.0");
-        ((string)version.UpgradeUrl).Should().Be("https://github.com/Seuntjie900/YAFNET/releases");
-        this.handler.Requests.Single().RequestUri!.ToString().Should().Be("https://api.github.com/repos/Seuntjie900/YAFNET/releases/latest");
+        ((string)version.UpgradeUrl).Should().Be("https://github.com/Seuntjie900/SpinYaff/releases");
+        this.handler.Requests.Single().RequestUri!.ToString().Should().Be("https://api.github.com/repos/Seuntjie900/SpinYaff/releases/latest");
         this.handler.Requests.Single().Headers.UserAgent.ToString().Should().Be("SpinYaff");
 
         // the test board runs on SQLite, so the SQLite package is linked
@@ -291,23 +291,23 @@ public class WebServiceClientTests
 #endif
         this.handler.Respond(
             $$"""
-            {"tag_name":"v5.0.1","published_at":"2026-10-01T00:00:00Z","html_url":"https://github.com/Seuntjie900/YAFNET/releases/tag/v5.0.1",
-              "assets":[{"name":"SpinYaff.SqlServer-v5.0.1.zip","browser_download_url":"https://github.com/Seuntjie900/YAFNET/releases/download/v5.0.1/SpinYaff.SqlServer-v5.0.1.zip"},
-                        {"name":"{{sqlitePackage}}-v5.0.1.zip","browser_download_url":"https://github.com/Seuntjie900/YAFNET/releases/download/v5.0.1/{{sqlitePackage}}-v5.0.1.zip"}]}
+            {"tag_name":"v5.0.1","published_at":"2026-10-01T00:00:00Z","html_url":"https://github.com/Seuntjie900/SpinYaff/releases/tag/v5.0.1",
+              "assets":[{"name":"SpinYaff.SqlServer-v5.0.1.zip","browser_download_url":"https://github.com/Seuntjie900/SpinYaff/releases/download/v5.0.1/SpinYaff.SqlServer-v5.0.1.zip"},
+                        {"name":"{{sqlitePackage}}-v5.0.1.zip","browser_download_url":"https://github.com/Seuntjie900/SpinYaff/releases/download/v5.0.1/{{sqlitePackage}}-v5.0.1.zip"}]}
             """);
 
         ((string)(await service.GetLatestVersionAsync()).UpgradeUrl).Should()
-            .Be($"https://github.com/Seuntjie900/YAFNET/releases/download/v5.0.1/{sqlitePackage}-v5.0.1.zip");
+            .Be($"https://github.com/Seuntjie900/SpinYaff/releases/download/v5.0.1/{sqlitePackage}-v5.0.1.zip");
 
         // no package for this database, the release page is linked
         this.handler.Respond(
             """
-            {"tag_name":"v5.0.1","published_at":"2026-10-01T00:00:00Z","html_url":"https://github.com/Seuntjie900/YAFNET/releases/tag/v5.0.1",
-              "assets":[{"name":"SpinYaff.SqlServer-v5.0.1.zip","browser_download_url":"https://github.com/Seuntjie900/YAFNET/releases/download/v5.0.1/SpinYaff.SqlServer-v5.0.1.zip"}]}
+            {"tag_name":"v5.0.1","published_at":"2026-10-01T00:00:00Z","html_url":"https://github.com/Seuntjie900/SpinYaff/releases/tag/v5.0.1",
+              "assets":[{"name":"SpinYaff.SqlServer-v5.0.1.zip","browser_download_url":"https://github.com/Seuntjie900/SpinYaff/releases/download/v5.0.1/SpinYaff.SqlServer-v5.0.1.zip"}]}
             """);
 
         ((string)(await service.GetLatestVersionAsync()).UpgradeUrl).Should()
-            .Be("https://github.com/Seuntjie900/YAFNET/releases/tag/v5.0.1");
+            .Be("https://github.com/Seuntjie900/SpinYaff/releases/tag/v5.0.1");
 
         // no release yet
         this.handler.Respond(HttpStatusCode.NotFound, """{"message":"Not Found"}""");

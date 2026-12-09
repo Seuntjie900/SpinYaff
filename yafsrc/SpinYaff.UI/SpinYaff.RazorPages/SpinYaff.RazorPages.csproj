@@ -36,8 +36,8 @@
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.md</PackageLicenseFile>
 		<Authors>Ingo Herbote</Authors>
-		<PackageProjectUrl>https://github.com/Seuntjie900/YAFNET</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/Seuntjie900/YAFNET</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/Seuntjie900/SpinYaff</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/Seuntjie900/SpinYaff</RepositoryUrl>
 	</PropertyGroup>
 
 	<UsingTask TaskName="ExtractReleaseNotes" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">

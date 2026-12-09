@@ -94,7 +94,7 @@ public static class FooterHtmlHelper
 
         yafUrlTag.MergeAttribute(HtmlAttribute.Target, "_blank");
         yafUrlTag.MergeAttribute(HtmlAttribute.Title, "SpinYaff");
-        yafUrlTag.MergeAttribute(HtmlAttribute.Href, "https://github.com/Seuntjie900/YAFNET");
+        yafUrlTag.MergeAttribute(HtmlAttribute.Href, "https://github.com/Seuntjie900/SpinYaff");
 
         yafUrlTag.InnerHtml.Append(
             $"{BoardContext.Current.Get<ILocalization>().GetText("COMMON", "POWERED_BY")} SpinYaff");

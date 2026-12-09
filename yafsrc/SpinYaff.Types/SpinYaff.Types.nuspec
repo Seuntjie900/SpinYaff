@@ -8,12 +8,12 @@
     <authors>Ingo Herbote</authors>
 	<readme>README.md</readme>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
-    <projectUrl>https://github.com/Seuntjie900/YAFNET</projectUrl>
+    <projectUrl>https://github.com/Seuntjie900/SpinYaff</projectUrl>
 	<license type="file">LICENSE.md</license>
 	<icon>yaf.png</icon>
 	<description>SpinYaff Types and Definitions. SpinYaff is based on YAF.NET (YetAnotherForum.NET).</description>
     <tags>forums spinyaff yaf yaf.net forum</tags>
-    <repository type="git" url="https://github.com/Seuntjie900/YAFNET" />
+    <repository type="git" url="https://github.com/Seuntjie900/SpinYaff" />
     <dependencies>
 		<group targetFramework="net10.0">
 			<dependency id="GoogleAuthenticator" version="3.2.0" exclude="Build,Analyzers" />

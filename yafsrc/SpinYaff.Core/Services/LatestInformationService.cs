@@ -46,12 +46,12 @@ internal class LatestInformationService : IHaveServiceLocator, ILatestInformatio
     /// <summary>
     /// The latest release of SpinYaff on GitHub.
     /// </summary>
-    private const string LatestReleaseUrl = "https://api.github.com/repos/Seuntjie900/YAFNET/releases/latest";
+    private const string LatestReleaseUrl = "https://api.github.com/repos/Seuntjie900/SpinYaff/releases/latest";
 
     /// <summary>
     /// The releases page of SpinYaff, linked when a release has no url.
     /// </summary>
-    private const string ReleasesUrl = "https://github.com/Seuntjie900/YAFNET/releases";
+    private const string ReleasesUrl = "https://github.com/Seuntjie900/SpinYaff/releases";
 #pragma warning restore S1075
 
     /// <summary>
