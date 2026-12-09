@@ -88,4 +88,5 @@ nothing is renamed here.
 - **`YAFNET.UI.Chat`**, the extension sample, builds against the YAFNET 4.1.1 NuGet packages. Its own table
   (`ChatMessage`) uses the OrmLite attributes, and its page queries through OrmLite. Against packages built from
   this branch it needs a port, because extensions can no longer bring their own tables through OrmLite. Until 50-15
-  (one DbContext per extension) lands, extensions have no way to bring their own tables. It is not part of this step.
+  (one DbContext per extension) lands, extensions have no way to bring their own tables.
+  Decision: Chat stays as it is, on the 4.1.1 packages. 50-15 comes next and ports Chat as its first real user.
