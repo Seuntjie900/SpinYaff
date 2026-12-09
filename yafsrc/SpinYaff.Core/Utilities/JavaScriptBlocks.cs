@@ -624,6 +624,27 @@ public static class JavaScriptBlocks
                      
                      const noAttachmentsText = '{{{HttpUtility.HtmlEncode(BoardContext.Current.Get<ILocalization>().GetText("ATTACHMENTS", "NO_ATTACHMENTS"))}}}';
 
+                     /* a quote with nothing but its header (the name): the text in the header is the text of the user (e.g. all was selected and replaced, the new text is in the header), it was the name of an empty quote and the parser removed the empty quote with the text */
+                     const quoteHandler = sceditor.formats.bbcode.get('quote');
+
+                     if (quoteHandler && !quoteHandler.keepsHeaderText) {
+                         const quoteFormat = quoteHandler.format;
+
+                         sceditor.formats.bbcode.set('quote', {
+                             keepsHeaderText: true,
+                             format: function (element, content) {
+                                 const cite = Array.from(element.children).find(child => child.tagName === 'CITE');
+                                 const onlyHeader = cite && Array.from(element.childNodes).every(node => node === cite || node.nodeName === 'BR' || (node.nodeType === 3 && !node.textContent.trim()));
+
+                                 if (onlyHeader && cite.textContent.trim()) {
+                                     return cite.textContent.trim();
+                                 }
+
+                                 return quoteFormat.call(this, element, content);
+                             }
+                         });
+                     }
+
                      sceditor.create(textarea, {
                          autoUpdate: true,
                          autoExpand: true,
