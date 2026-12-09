@@ -59,7 +59,7 @@ public static class ServiceCollectionExtensionsExtensions
     extension(IServiceCollection services)
     {
         /// <summary>
-        /// Adds YAF.NET core service extensions.
+        /// Adds SpinYaff core service extensions.
         /// </summary>
         /// <returns>IServiceCollection.</returns>
         public IServiceCollection AddYafExtensions()
@@ -92,7 +92,7 @@ public static class ServiceCollectionExtensionsExtensions
         }
 
         /// <summary>
-        /// Adds YAF.NET core service Identity Options.
+        /// Adds SpinYaff core service Identity Options.
         /// </summary>
         /// <returns>IServiceCollection.</returns>
         public IServiceCollection AddYafIdentityOptions()
@@ -142,7 +142,7 @@ public static class ServiceCollectionExtensionsExtensions
         }
 
         /// <summary>
-        /// Adds the identity services for the YAF.NET identity models (managers, validators, password hasher),
+        /// Adds the identity services for the SpinYaff identity models (managers, validators, password hasher),
         /// without identity options, token providers and authentication schemes. Services that are registered
         /// already are kept.
         /// </summary>
@@ -163,7 +163,7 @@ public static class ServiceCollectionExtensionsExtensions
         }
 
         /// <summary>
-        ///  Adds YAF.NET core services to the specified services collection.
+        ///  Adds SpinYaff core services to the specified services collection.
         /// </summary>
         /// <param name="configuration"></param>
         /// <param name="routesToPreCache">A comma separated list of routes to pre-cache when service worker installs in the browser.</param>
@@ -174,7 +174,7 @@ public static class ServiceCollectionExtensionsExtensions
         }
 
         /// <summary>
-        ///  Adds YAF.NET core services to the specified services collection.
+        ///  Adds SpinYaff core services to the specified services collection.
         /// </summary>
         /// <param name="configuration"></param>
         /// <param name="routesToPreCache">A comma separated list of routes to pre-cache when service worker installs in the browser.</param>

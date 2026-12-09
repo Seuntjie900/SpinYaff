@@ -1,5 +1,5 @@
 /**
- * Build process for YetAnotherForum.NET
+ * Build process for SpinYaff
  *
  * Usage: node build.js [task], or npm run [task] (see the scripts in package.json)
  * Without a task the js and css files are built.
@@ -68,7 +68,7 @@ const nuspecsWithDependencies = [
 ];
 
 /**
- * The project of the sample application, in the repository YAF.SampleApp next to the YAF.NET repository.
+ * The project of the sample application, in the repository YAF.SampleApp next to this repository.
  */
 const sampleAppProject = '../../../YAF.SampleApp/YAF.SampleApp/YAF.SampleApp.csproj';
 

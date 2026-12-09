@@ -186,7 +186,7 @@ public class BoardConfiguration
     public bool UseHttpsRedirection { get; set; } = true;
 
     /// <summary>
-    /// This setting is needed if YAF.NET is embedded into another application. This sets the Areas folder name.
+    /// This setting is needed if SpinYaff is embedded into another application. This sets the Areas folder name.
     /// More info here: https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application
     /// 
     /// ** Defaults to: Empty  **

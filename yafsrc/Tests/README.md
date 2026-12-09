@@ -1,52 +1,52 @@
-# YAF.NET Tests
+# SpinYaff Tests
 
-This folder contains the automated tests for YAF.NET 4.x. All projects use [NUnit](https://nunit.org/) and target .NET 10.0.
+This folder contains the automated tests for SpinYaff 4.x. All projects use [NUnit](https://nunit.org/) and target .NET 10.0.
 
 | Project                          | What it tests                                                                      | Needs                                    |
 |----------------------------------|------------------------------------------------------------------------------------|------------------------------------------|
-| `YAFNET.Tests`                   | Unit and repository tests (services, helpers, data access, migrations)             | Nothing, uses an in-memory SQLite database |
-| `YAFNET.Tests.HostIntegration`  | The forum inside of a web application that manages the accounts and sets up ASP.NET Core Identity itself (options, cookie, and the forum stores or its own) | Nothing, runs in-process with SQLite database files |
-| `YAFNET.Tests.UpgradeTests`      | The upgrade of the databases of old releases (1.9.1 and later) to the current version | Docker (SQL Server, MariaDB, PostgreSQL), for new snapshots also Windows with IIS Express and Chromium |
-| `YAFNET.Tests.UITests`           | End-to-end browser tests with [Playwright](https://playwright.dev/dotnet/), run against every database provider | Docker, Chromium for Playwright |
-| `YAFNET.Tests.MiddlewareTests`   | HTTP level tests (security headers, banned IPs, sitemap)                           | An installed forum database              |
-| `YAFNET.Tests.LighthouseTests`   | [Lighthouse](https://developer.chrome.com/docs/lighthouse) audits of the forum pages | An installed forum database            |
-| `YAFNET.Tests.Utils`             | Shared helpers: test configuration, Docker Compose fixture, in-process test host   | -                                        |
+| `SpinYaff.Tests`                   | Unit and repository tests (services, helpers, data access, migrations)             | Nothing, uses an in-memory SQLite database |
+| `SpinYaff.Tests.HostIntegration`  | The forum inside of a web application that manages the accounts and sets up ASP.NET Core Identity itself (options, cookie, and the forum stores or its own) | Nothing, runs in-process with SQLite database files |
+| `SpinYaff.Tests.UpgradeTests`      | The upgrade of the databases of old releases (1.9.1 and later) to the current version | Docker (SQL Server, MariaDB, PostgreSQL), for new snapshots also Windows with IIS Express and Chromium |
+| `SpinYaff.Tests.UITests`           | End-to-end browser tests with [Playwright](https://playwright.dev/dotnet/), run against every database provider | Docker, Chromium for Playwright |
+| `SpinYaff.Tests.MiddlewareTests`   | HTTP level tests (security headers, banned IPs, sitemap)                           | An installed forum database              |
+| `SpinYaff.Tests.LighthouseTests`   | [Lighthouse](https://developer.chrome.com/docs/lighthouse) audits of the forum pages | An installed forum database            |
+| `SpinYaff.Tests.Utils`             | Shared helpers: test configuration, Docker Compose fixture, in-process test host   | -                                        |
 
-`YAFNET.Tests` is part of every solution (`YAF.NET-SqlServer.slnx`, `YAF.NET-MySql.slnx`, ...) except `YAF.NET-SqliteData.slnx`, and is run by the CI build. All other test projects are only in `YAF.NET-Core.slnx`.
+`SpinYaff.Tests` is part of every solution (`SpinYaff-SqlServer.slnx`, `SpinYaff-MySql.slnx`, ...) except `SpinYaff-SqliteData.slnx`, and is run by the CI build. All other test projects are only in `YAF.NET-Core.slnx`.
 
 All commands below are run from the `yafsrc` folder.
 
 ## Unit tests
 
 ```bash
-dotnet test Tests/YAFNET.Tests/YAFNET.Tests.csproj
+dotnet test Tests/SpinYaff.Tests/SpinYaff.Tests.csproj
 ```
 
-The tests create their own in-memory SQLite database, no setup is needed. They run on EF Core with Microsoft.Data.Sqlite (`YAFNET.Data.EF.Sqlite`); the tests of the upgrade from old versions use the OrmLite code of `YAFNET.Data.Legacy` on the same database.
+The tests create their own in-memory SQLite database, no setup is needed. They run on EF Core with Microsoft.Data.Sqlite (`SpinYaff.Data.EF.Sqlite`); the tests of the upgrade from old versions use the OrmLite code of `SpinYaff.Data.Legacy` on the same database.
 
-With code coverage (Cobertura report in `Tests/YAFNET.Tests/TestResults`):
+With code coverage (Cobertura report in `Tests/SpinYaff.Tests/TestResults`):
 
 ```bash
-dotnet test Tests/YAFNET.Tests/YAFNET.Tests.csproj --settings Tests/YAFNET.Tests/coverage.runsettings --collect "XPlat Code Coverage"
+dotnet test Tests/SpinYaff.Tests/SpinYaff.Tests.csproj --settings Tests/SpinYaff.Tests/coverage.runsettings --collect "XPlat Code Coverage"
 ```
 
 ## Host integration tests
 
 ```bash
-dotnet test Tests/YAFNET.Tests.HostIntegration/YAFNET.Tests.HostIntegration.csproj
+dotnet test Tests/SpinYaff.Tests.HostIntegration/SpinYaff.Tests.HostIntegration.csproj
 ```
 
 The tests start a web application with the forum pages on the ASP.NET Core test server, install the forum into a temporary SQLite database and request pages as guest, user and admin. The application manages the accounts (`HostManagesAccounts`) and sets up identity itself (`useHostIdentity`) in two ways: for the identity models of the forum, with the accounts in the forum stores; and for its own user and role types in an EF Core database of its own, with adapter stores for the forum. A third fixture leaves identity to the forum. The fixtures with an application pipeline of its own (`UseYafCoreForArea`) check that the forum middlewares only run for the forum requests.
 
-The project is part of `YAF.NET-SqlServer.slnx`, so the CI build runs it. It uses the pages of that forum application with the SQLite data provider. Building that application runs `node build.js`, so run `npm install` in `YetAnotherForum.NET` first.
+The project is part of `SpinYaff-SqlServer.slnx`, so the CI build runs it. It uses the pages of that forum application with the SQLite data provider. Building that application runs `node build.js`, so run `npm install` in `YetAnotherForum.NET` first.
 
 ## Upgrade tests
 
 ```bash
-dotnet test Tests/YAFNET.Tests.UpgradeTests/YAFNET.Tests.UpgradeTests.csproj
+dotnet test Tests/SpinYaff.Tests.UpgradeTests/SpinYaff.Tests.UpgradeTests.csproj
 ```
 
-Each test restores the database of an old release (a snapshot in `Tests/YAFNET.Tests.UpgradeTests/Snapshots`), starts the current forum on the ASP.NET Core test server with that database and lets the first request upgrade it, like a real update. Then it checks:
+Each test restores the database of an old release (a snapshot in `Tests/SpinYaff.Tests.UpgradeTests/Snapshots`), starts the current forum on the ASP.NET Core test server with that database and lets the first request upgrade it, like a real update. Then it checks:
 
 - the database version is the one of the application, the upgrade and the pages write no errors into the event log
 - the data of the old release is still there (users, the topic and its posts), the files of the attachments of 1.x and 2.x are renamed (the test puts a file for each attachment into the uploads folder of its own web root before the upgrade)
@@ -60,7 +60,7 @@ The releases are listed in `Infrastructure/ForumRelease.cs`: 1.9.1 (the users ar
 The snapshots are made once by the `SnapshotGenerator`, it is only run on demand:
 
 ```bash
-dotnet test Tests/YAFNET.Tests.UpgradeTests/YAFNET.Tests.UpgradeTests.csproj --filter "FullyQualifiedName~SnapshotGenerator"
+dotnet test Tests/SpinYaff.Tests.UpgradeTests/SpinYaff.Tests.UpgradeTests.csproj --filter "FullyQualifiedName~SnapshotGenerator"
 ```
 
 For each release and database type it downloads the install package from the GitHub release (kept in `%LOCALAPPDATA%\YAFNET.UpgradeTests\releases`; the 1.x packages are not on GitHub, copy them into that folder, e.g. `YAF-v1.9.1-FINAL-BIN.zip`), runs the old forum (.NET Framework; 1.x needs ASP.NET 2.0, the Windows feature .NET Framework 3.5) in IIS Express on port `8090`, installs it with the install wizard in Chromium (Playwright), signs in as the admin, registers a user, posts a topic, replies to it as the user, and writes the database into the Snapshots folder (a compressed SQL Server backup, a gzipped SQLite file, a gzipped SQL dump of MySQL or PostgreSQL). It needs Windows with IIS Express. Add `&Name~3.2.19` to the filter for one release, set `HEADED=1` to watch the browser. When a step fails, the screenshot of the page is in `%LOCALAPPDATA%\YAFNET.UpgradeTests`.
@@ -78,7 +78,7 @@ The UI tests drive a real browser through the forum: they run the installation w
 - PowerShell (`pwsh`). After the build the project runs `playwright install chromium` to download the browser. If that fails, run it manually:
 
   ```powershell
-  pwsh Tests/YAFNET.Tests.UITests/bin/Debug/net10.0/playwright.ps1 install chromium
+  pwsh Tests/SpinYaff.Tests.UITests/bin/Debug/net10.0/playwright.ps1 install chromium
   ```
 
 - The ports `8001` (forum) and `2525` (test mail server) must be free
@@ -100,20 +100,20 @@ A stack is reused by all test classes of the same provider and only replaced whe
 All providers (this takes a while, every provider builds its own image):
 
 ```bash
-dotnet test Tests/YAFNET.Tests.UITests/YAFNET.Tests.UITests.csproj
+dotnet test Tests/SpinYaff.Tests.UITests/SpinYaff.Tests.UITests.csproj
 ```
 
 Only one or some providers, with the `YAF_TEST_SCENARIOS` environment variable:
 
 ```bash
 # bash
-YAF_TEST_SCENARIOS=Sqlite dotnet test Tests/YAFNET.Tests.UITests/YAFNET.Tests.UITests.csproj
+YAF_TEST_SCENARIOS=Sqlite dotnet test Tests/SpinYaff.Tests.UITests/SpinYaff.Tests.UITests.csproj
 ```
 
 ```powershell
 # PowerShell
 $env:YAF_TEST_SCENARIOS = "SqlServer,MySql"
-dotnet test Tests/YAFNET.Tests.UITests/YAFNET.Tests.UITests.csproj
+dotnet test Tests/SpinYaff.Tests.UITests/SpinYaff.Tests.UITests.csproj
 ```
 
 Valid names are `SqlServer`, `MySql`, `PostgreSQL`, `Sqlite` and `SqliteData`. SQLite starts the fastest and is the best choice while working on a test. `SqliteData` is SQLite with Microsoft.Data.Sqlite (`docker-compose-SqliteData-test.yml`), it only runs when `YAF_TEST_SCENARIOS` names it, not in a run of all providers.
@@ -121,20 +121,20 @@ Valid names are `SqlServer`, `MySql`, `PostgreSQL`, `Sqlite` and `SqliteData`. S
 Only some tests, with an NUnit filter:
 
 ```bash
-dotnet test Tests/YAFNET.Tests.UITests/YAFNET.Tests.UITests.csproj --filter "FullyQualifiedName~AdminPagesTests"
+dotnet test Tests/SpinYaff.Tests.UITests/SpinYaff.Tests.UITests.csproj --filter "FullyQualifiedName~AdminPagesTests"
 ```
 
 Show the test progress (Docker commands, browser console, failed HTTP requests) while it runs:
 
 ```bash
-dotnet test Tests/YAFNET.Tests.UITests/YAFNET.Tests.UITests.csproj --logger "console;verbosity=detailed"
+dotnet test Tests/SpinYaff.Tests.UITests/SpinYaff.Tests.UITests.csproj --logger "console;verbosity=detailed"
 ```
 
 The tests can also be run from the Visual Studio or Rider test explorer. Set `YAF_TEST_SCENARIOS` as a system or user environment variable and restart the IDE to limit the providers there.
 
 ### Configuration
 
-The settings are in `Tests/YAFNET.Tests.UITests/appSettings.json` (section `TestSettings`). Each value can be overridden with an environment variable, e.g. `TestSettings__RecordVideos=false`.
+The settings are in `Tests/SpinYaff.Tests.UITests/appSettings.json` (section `TestSettings`). Each value can be overridden with an environment variable, e.g. `TestSettings__RecordVideos=false`.
 
 | Setting                                  | Description                                                                   |
 |------------------------------------------|-------------------------------------------------------------------------------|
@@ -159,11 +159,11 @@ Other environment variables:
 - **Screenshots** of failed tests: `screenshots/<TestName>.png`
 - **Videos** (with `RecordVideos`): `videos/`
 
-Both folders are created in the output folder of the test project (`Tests/YAFNET.Tests.UITests/bin/<Configuration>/net10.0`).
+Both folders are created in the output folder of the test project (`Tests/SpinYaff.Tests.UITests/bin/<Configuration>/net10.0`).
 
 ### Without Docker
 
-With `"UseDocker": false` the tests start the forum in-process on `TestForumUrl`, using the configuration of the `YetAnotherForum.NET` project (`appsettings.json`) and its database. Only the provider that matches the configured `BoardConfiguration:ConnectionProviderName` is tested, the other providers are skipped. Set `NewInstall` to `false` if that database is already installed.
+With `"UseDocker": false` the tests start the forum in-process on `TestForumUrl`, using the configuration of the `SpinYaff` project (`appsettings.json`) and its database. Only the provider that matches the configured `BoardConfiguration:ConnectionProviderName` is tested, the other providers are skipped. Set `NewInstall` to `false` if that database is already installed.
 
 ### Troubleshooting
 
@@ -193,15 +193,15 @@ docker compose -f docker-compose-Sqlite-test.yml up --build -d
 
 ## Middleware and Lighthouse tests
 
-Both projects start the forum in-process on `TestForumUrl` from their `appSettings.json` (default `https://localhost:44308/`), using the configuration and database of the `YetAnotherForum.NET` project. Install the forum on that database first, then run:
+Both projects start the forum in-process on `TestForumUrl` from their `appSettings.json` (default `https://localhost:44308/`), using the configuration and database of the `SpinYaff` project. Install the forum on that database first, then run:
 
 ```bash
-dotnet test Tests/YAFNET.Tests.MiddlewareTests/YAFNET.Tests.MiddlewareTests.csproj
-dotnet test Tests/YAFNET.Tests.LighthouseTests/YAFNET.Tests.LighthouseTests.csproj
+dotnet test Tests/SpinYaff.Tests.MiddlewareTests/SpinYaff.Tests.MiddlewareTests.csproj
+dotnet test Tests/SpinYaff.Tests.LighthouseTests/SpinYaff.Tests.LighthouseTests.csproj
 ```
 
 The Lighthouse tests need Node.js with `npm install -g lighthouse playwright playwright-lighthouse`. `PageTests` audits the pages a guest can open; `LoggedInPageTests` logs in as `AdminUserName` once, saves the cookies as Playwright storage state and audits all other pages (profile, moderate, admin, host settings, edit user tabs) with it. Pages that need an id (message, user, album, language, ...) are opened by the first matching link on a list page, the test is ignored when there is no such link. The html reports are written to `bin/Debug/net10.0/lighthouse`. A full run takes about half an hour, one page:
 
 ```bash
-dotnet test Tests/YAFNET.Tests.LighthouseTests/YAFNET.Tests.LighthouseTests.csproj --filter "Name=Lighthouse_User_MyAccount"
+dotnet test Tests/SpinYaff.Tests.LighthouseTests/SpinYaff.Tests.LighthouseTests.csproj --filter "Name=Lighthouse_User_MyAccount"
 ```
