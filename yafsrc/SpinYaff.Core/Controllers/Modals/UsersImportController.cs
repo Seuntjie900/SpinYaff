@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Core.Controllers.Modals;
+namespace SpinYaff.Core.Controllers.Modals;
 
 using System;
 using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.BasePages;
-using YAF.Core.Filters;
-using YAF.Types.Attributes;
-using YAF.Types.Objects;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Filters;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Users Import Controller

@@ -24,7 +24,7 @@
 
 using System.Threading;
 
-namespace YAF.Tests.UITests.Infrastructure;
+namespace SpinYaff.Tests.UITests.Infrastructure;
 
 /// <summary>
 /// Keeps the docker stack of the current scenario running across all test classes.

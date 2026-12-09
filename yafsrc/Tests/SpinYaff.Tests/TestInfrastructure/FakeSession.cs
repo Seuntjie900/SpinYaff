@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using System.Threading;
 using System.Threading.Tasks;

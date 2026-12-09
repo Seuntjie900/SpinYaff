@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
 /// <summary>
-/// YAF.Core.Helpers HashHelper Tests
+/// SpinYaff.Core.Helpers HashHelper Tests
 /// </summary>
 [TestFixture]
 public class HashHelperTests

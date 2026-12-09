@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Types.EventProxies;
+namespace SpinYaff.Types.EventProxies;
 
-using YAF.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Events;
 
 /// <summary>
 /// The forum page init event.

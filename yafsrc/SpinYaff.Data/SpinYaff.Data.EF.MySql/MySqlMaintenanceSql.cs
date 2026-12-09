@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.MySql;
+namespace SpinYaff.Data.EF.MySql;
 
 using System.Collections.Generic;
 using System.Linq;

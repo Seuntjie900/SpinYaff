@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Notifications;
+namespace SpinYaff.Core.Notifications;
 
 using System;
 using System.Collections.Generic;
@@ -32,11 +32,11 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
-using YAF.Types.Objects;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Sends the notifications: resolves the recipients, the channels of each recipient, and delivers through the

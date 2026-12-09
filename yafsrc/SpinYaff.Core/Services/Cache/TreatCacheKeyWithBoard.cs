@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Cache;
+namespace SpinYaff.Core.Services.Cache;
 
 /// <summary>
 /// The treat cache key with board.

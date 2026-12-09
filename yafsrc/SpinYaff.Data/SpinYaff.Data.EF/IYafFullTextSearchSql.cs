@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF;
+namespace SpinYaff.Data.EF;
 
 /// <summary>
 /// The SQL of the full-text search of a provider (50-11): the database keeps the index of the posts and topics (an EF

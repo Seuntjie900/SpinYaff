@@ -22,18 +22,18 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.Stores;
+namespace SpinYaff.Core.Data.Stores;
 
 using System;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
 
-using static YAF.Core.Model.CheckEmailRepositoryExtensions;
+using static SpinYaff.Core.Model.CheckEmailRepositoryExtensions;
 
 /// <summary>
 /// The implementation of <see cref="ICheckEmailStore"/> over the generic operations of the repository (the bodies of the former repository extensions).

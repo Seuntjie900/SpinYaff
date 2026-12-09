@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Queries;
+namespace SpinYaff.Tests.Services.Queries;
 
 using System;
 using System.Linq;
@@ -31,9 +31,9 @@ using System.Threading.Tasks;
 using Autofac;
 
 
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The service methods of the notification, subscription, stats, tags and search controllers, and of the topic

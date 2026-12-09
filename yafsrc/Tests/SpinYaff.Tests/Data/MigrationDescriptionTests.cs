@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using System.Linq;
 
 using ServiceStack;
 using ServiceStack.OrmLite;
 
-using YAF.Data.Legacy.Migrations;
+using SpinYaff.Data.Legacy.Migrations;
 
 /// <summary>
 /// The descriptions of the migrations, the migrator saves them in the migration table.

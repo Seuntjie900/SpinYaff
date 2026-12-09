@@ -24,7 +24,7 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using Microsoft.AspNetCore.Hosting;
 
@@ -38,7 +38,7 @@ using Model;
 
 using Types.Models;
 
-using YAF.Core.BasePages;
+using SpinYaff.Core.BasePages;
 
 /// <summary>
 /// The Albums controller.

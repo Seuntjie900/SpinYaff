@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Threading.Tasks;
 
@@ -31,10 +31,10 @@ using Microsoft.Extensions.Logging;
 
 using MimeKit;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Services;
-using YAF.Types.Extensions;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// The Share Topic via email

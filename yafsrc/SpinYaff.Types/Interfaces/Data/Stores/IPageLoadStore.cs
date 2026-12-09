@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Data.Stores;
+namespace SpinYaff.Types.Interfaces.Data.Stores;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The multistep data operations of the page load, the board layout, the lazy user data, the digest and the moderator

@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Constants;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Reading topics and their posts: what a custom page shows as the "discussion" of a topic.

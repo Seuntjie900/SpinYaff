@@ -30,7 +30,7 @@ using LighthousePlaywright.Net.Objects;
 
 using Microsoft.Extensions.Configuration;
 
-namespace YAF.Tests.LighthouseTests;
+namespace SpinYaff.Tests.LighthouseTests;
 
 /// <summary>
 /// The base of the lighthouse tests, starts the forum and runs the audits.

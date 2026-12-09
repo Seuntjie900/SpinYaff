@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using Autofac;
 
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Models;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The poll helpers: remaining days, closed polls and the width of the vote bars.

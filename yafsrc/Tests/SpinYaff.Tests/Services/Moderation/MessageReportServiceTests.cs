@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Moderation;
+namespace SpinYaff.Tests.Services.Moderation;
 
 using System.Threading.Tasks;
 
@@ -30,15 +30,15 @@ using Autofac;
 
 using NSubstitute;
 
-using YAF.Core.Extensions;
-using YAF.Core.Services.Moderation;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services.Moderation;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// <see cref="MessageReportService"/> (the ReportPost page).

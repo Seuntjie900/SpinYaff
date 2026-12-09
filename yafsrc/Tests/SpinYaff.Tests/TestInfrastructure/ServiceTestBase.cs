@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using Autofac;
 
-using YAF.Core.Services.Actors;
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Core.Services.Actors;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// The base of the tests of the business services (<c>Tests/Services/&lt;Area&gt;</c>): a

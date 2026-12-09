@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Extensions.Data;
+namespace SpinYaff.Types.Extensions.Data;
 
 using System.Data;
 

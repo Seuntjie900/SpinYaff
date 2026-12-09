@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 using System.Threading.Tasks;
@@ -38,21 +38,21 @@ using NSubstitute;
 
 using ServiceStack.OrmLite;
 
-using YAF.Core.Extensions;
-using YAF.Core.Identity;
-using YAF.Core.Model;
-using YAF.Core.Services;
-using YAF.Core.Services.Import;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Identity;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Import;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The upgrade of an installed forum: the migrations since the installed version, the default BBCodes and spam
@@ -205,6 +205,55 @@ public class UpgradeServiceTests
     }
 
     [Test]
+    [Description("The module classes of BBCodes from before the SpinYaff rename are renamed, an installed default stays one")]
+    public async Task Upgrade_Renames_Legacy_BBCode_Modules_Test()
+    {
+        var upgrade = this.CreateUpgradeService();
+
+        var installed = LegacyCode("LEGACYSPOILER", "YAF.Web.BBCodes.SpoilerBBCodeModule, YAF.Web");
+        var changed = LegacyCode("LEGACYHIDE", "YAF.Web.BBCodes.HideBBCodeModule, YAF.Web");
+        var extension = LegacyCode("ACMESHOUT", "Acme.BBCodes.Shout, Acme");
+
+        using (var db = this.board.Database.Open())
+        {
+            db.Insert(installed);
+            db.Insert(changed);
+            db.Insert(extension);
+        }
+
+        this.Registry.Save(DataImporter.DefaultHashName(installed.Name), DataImporter.DefinitionHash(installed), TestDatabase.BoardId);
+        this.Registry.Save(DataImporter.DefaultHashName(changed.Name), "changed by an admin", TestDatabase.BoardId);
+        this.Registry.Save("version", "1004");
+
+        await upgrade.UpgradeAsync();
+
+        var codes = await this.Repository<BBCode>().GetAsync(b => b.BoardID == TestDatabase.BoardId);
+
+        var renamed = codes.Single(b => b.Name == installed.Name);
+        renamed.ModuleClass.Should().Be("SpinYaff.Web.BBCodes.SpoilerBBCodeModule, SpinYaff.Web");
+        this.BoardValue(DataImporter.DefaultHashName(installed.Name)).Should()
+            .Be(DataImporter.DefinitionHash(renamed), "the renamed BBCode is still the installed default");
+
+        codes.Single(b => b.Name == changed.Name).ModuleClass.Should().Be("SpinYaff.Web.BBCodes.HideBBCodeModule, SpinYaff.Web");
+        this.BoardValue(DataImporter.DefaultHashName(changed.Name)).Should().Be("changed by an admin");
+
+        codes.Single(b => b.Name == extension.Name).ModuleClass.Should().Be("Acme.BBCodes.Shout, Acme");
+
+        return;
+
+        static BBCode LegacyCode(string name, string moduleClass) =>
+            new()
+            {
+                BoardID = TestDatabase.BoardId,
+                Name = name,
+                SearchRegex = $@"\[{name}\](?<inner>.*?)\[/{name}\]",
+                UseModule = true,
+                ModuleClass = moduleClass,
+                ExecOrder = 1
+            };
+    }
+
+    [Test]
     [Description("The old \"Registered\" role is renamed to \"Registered Users\", the name of the member group")]
     public async Task Upgrade_Renames_Registered_Role_Test()
     {
@@ -255,6 +304,11 @@ public class UpgradeServiceTests
         {
             db.Insert(role);
         }
+    }
+
+    private string BoardValue(string name)
+    {
+        return this.Registry.GetSingle(r => r.Name == name && r.BoardID == TestDatabase.BoardId)?.Value;
     }
 
     private string Global(string name)

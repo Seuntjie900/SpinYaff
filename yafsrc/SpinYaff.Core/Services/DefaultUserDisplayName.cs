@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System.Collections.Generic;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The default user display name.

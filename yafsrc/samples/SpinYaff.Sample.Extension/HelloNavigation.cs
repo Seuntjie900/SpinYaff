@@ -24,10 +24,10 @@
 
 namespace Sample.HelloExtension;
 
-using YAF.Core.Extensibility;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Navigation;
+using SpinYaff.Core.Extensibility;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Navigation;
 
 using Sample.HelloExtension.Pages.Hello;
 

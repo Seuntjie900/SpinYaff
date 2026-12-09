@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Web.HtmlHelpers;
+namespace SpinYaff.Web.HtmlHelpers;
 
 /// <summary>
 /// Class AlphaSortHtmlHelper.

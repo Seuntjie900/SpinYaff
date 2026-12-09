@@ -22,19 +22,19 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.SqlServer;
+namespace SpinYaff.Data.EF.SqlServer;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-using YAF.Data.EF.Migrations;
+using SpinYaff.Data.EF.Migrations;
 
 /// <summary>
 /// The context of <c>dotnet ef migrations add</c> (50-04, 50-13): the model with the placeholder qualifier, so the
 /// generated migrations hold no literal qualifier (see <see cref="YafMigration"/>). Generate with the provider project
 /// as the startup project:
 /// <code>
-/// dotnet ef migrations add &lt;Name&gt; -p YAFNET.Data/YAFNET.Data.EF.SqlServer -s YAFNET.Data/YAFNET.Data.EF.SqlServer -o Migrations
+/// dotnet ef migrations add &lt;Name&gt; -p SpinYaff.Data/SpinYaff.Data.EF.SqlServer -s SpinYaff.Data/SpinYaff.Data.EF.SqlServer -o Migrations
 /// </code>
 /// Then change the base class of the new migration to <see cref="YafMigration"/>.
 /// </summary>

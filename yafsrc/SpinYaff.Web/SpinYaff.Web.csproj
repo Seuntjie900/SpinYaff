@@ -3,8 +3,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
 	<NuspecFile>SpinYaff.Web.nuspec</NuspecFile>
-	  <RootNamespace>YAF.Web</RootNamespace>
-	  <AssemblyName>YAF.Web</AssemblyName>
+	  <RootNamespace>SpinYaff.Web</RootNamespace>
+	  <AssemblyName>SpinYaff.Web</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="HtmlProperties" Version="1.0.2" />

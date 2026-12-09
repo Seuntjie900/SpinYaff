@@ -22,19 +22,19 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 
 using Google.Authenticator;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Class TwoFactorAuthService.
-/// Implements the <see cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// Implements the <see cref="SpinYaff.Types.Interfaces.IHaveServiceLocator" />
 /// </summary>
-/// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// <seealso cref="SpinYaff.Types.Interfaces.IHaveServiceLocator" />
 internal class TwoFactorAuthService : IHaveServiceLocator, ITwoFactorAuthService
 {
     /// <summary>

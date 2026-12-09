@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Security;
+namespace SpinYaff.Tests.Security;
 
 using System;
 using System.Linq;
@@ -38,20 +38,20 @@ using Microsoft.Extensions.DependencyInjection;
 
 using NSubstitute;
 
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Core.Security;
-using YAF.Core.Security.Authorization;
-using YAF.Core.Services.Actors;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Pages;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Security;
+using SpinYaff.Core.Security.Authorization;
+using SpinYaff.Core.Services.Actors;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The authorization of the forum: the requirements with the user of the forum and a resource, the user of a

@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects.Commands.Admin;
+namespace SpinYaff.Types.Objects.Commands.Admin;
 
 using System.Collections.Generic;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Saves a role (group) of the board.

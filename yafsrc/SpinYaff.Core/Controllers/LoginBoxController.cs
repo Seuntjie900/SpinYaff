@@ -22,21 +22,21 @@
  * under the License.
  */
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System;
 
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Modals;
-using YAF.Types.Objects;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Objects;
 
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Identity;
 
-using YAF.Core.BasePages;
+using SpinYaff.Core.BasePages;
 
 /// <summary>
 /// The Albums controller.

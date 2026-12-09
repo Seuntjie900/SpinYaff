@@ -24,13 +24,13 @@
 
 using System;
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using System.IO;
 
 using Microsoft.AspNetCore.Hosting;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 ///     The file helpers.

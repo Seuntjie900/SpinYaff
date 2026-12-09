@@ -22,24 +22,24 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Configuration;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.EventProxies;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The medals of the board (moved from the Medals and EditMedal pages).

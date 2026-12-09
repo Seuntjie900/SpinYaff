@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Types.EventProxies;
+namespace SpinYaff.Types.EventProxies;
 
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The page load event.

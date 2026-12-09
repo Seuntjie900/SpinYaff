@@ -24,11 +24,11 @@
 
 namespace Sample.HelloExtension.Pages.Hello;
 
-using YAF.Core.BasePages;
-using YAF.Core.Extensibility;
-using YAF.Types.Interfaces;
-using YAF.Types.Notifications;
-using YAF.Types.Pages;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Extensibility;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Notifications;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The public page of the extension: the greeting of the settings.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using System.Collections.Generic;
 using System.Text.RegularExpressions;

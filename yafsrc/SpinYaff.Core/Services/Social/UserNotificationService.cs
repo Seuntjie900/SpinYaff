@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Social;
+namespace SpinYaff.Core.Services.Social;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The notifications of a user (moved from the notification page).

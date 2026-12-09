@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Hubs;
+namespace SpinYaff.Core.Hubs;
 
 using System;
 using System.Collections.Concurrent;
@@ -33,9 +33,9 @@ using System.Web;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The Notification Hub

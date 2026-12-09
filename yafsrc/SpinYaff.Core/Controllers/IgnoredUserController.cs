@@ -24,16 +24,16 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using Microsoft.AspNetCore.Authorization;
 
 using System;
 using System.Collections.Generic;
 
-using YAF.Core.BasePages;
-using YAF.Types.Constants;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The IgnoredUser controller.

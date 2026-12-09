@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Admin;
+namespace SpinYaff.Tests.Services.Admin;
 
 using System.Linq;
 using System.Threading.Tasks;
@@ -30,13 +30,13 @@ using System.Threading.Tasks;
 using Autofac;
 
 
-using YAF.Core.Services.Admin;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Core.Services.Admin;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// <see cref="ICategoryAdminService"/> and <see cref="IForumAdminService"/>: the categories and forums of the board.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 using System.Threading.Tasks;
@@ -39,21 +39,21 @@ using Microsoft.Extensions.Options;
 
 using NSubstitute;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Identity;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.EventProxies;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Identity;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Deleting users (admin delete and the spam "delete and ban"): albums with their files are removed,

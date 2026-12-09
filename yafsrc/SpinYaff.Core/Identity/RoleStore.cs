@@ -24,7 +24,7 @@
 
 using System;
 
-namespace YAF.Core.Identity;
+namespace SpinYaff.Core.Identity;
 
 using System.Threading;
 using System.Threading.Tasks;

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.UpgradeTests.Infrastructure;
+namespace SpinYaff.Tests.UpgradeTests.Infrastructure;
 
 using System.Data.Common;
 

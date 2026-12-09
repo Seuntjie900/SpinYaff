@@ -1,10 +1,10 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
-using YAF.Data.EF.Migrations;
+using SpinYaff.Data.EF.Migrations;
 
 #nullable disable
 
-namespace YAF.Data.EF.SqlServer.Migrations
+namespace SpinYaff.Data.EF.SqlServer.Migrations
 {
     /// <inheritdoc />
     internal partial class Baseline : YafMigration

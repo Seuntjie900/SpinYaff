@@ -2,7 +2,7 @@
 
 global using System;
 
-global using YAF.Types.Attributes;
-global using YAF.Types.Flags;
-global using YAF.Types.Interfaces;
-global using YAF.Types.Interfaces.Data;
+global using SpinYaff.Types.Attributes;
+global using SpinYaff.Types.Flags;
+global using SpinYaff.Types.Interfaces;
+global using SpinYaff.Types.Interfaces.Data;

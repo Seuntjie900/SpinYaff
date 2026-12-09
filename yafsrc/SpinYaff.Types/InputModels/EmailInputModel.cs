@@ -24,7 +24,7 @@
 
 using System.ComponentModel.DataAnnotations;
 
-namespace YAF.Types.InputModels;
+namespace SpinYaff.Types.InputModels;
 
 /// <summary>
 /// The input model.

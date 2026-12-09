@@ -23,7 +23,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Constants;
+namespace SpinYaff.Types.Constants;
 
 /// <summary>
 ///     The event log types. Always use the same numbers in the enumeration and NEVER change the pairs.

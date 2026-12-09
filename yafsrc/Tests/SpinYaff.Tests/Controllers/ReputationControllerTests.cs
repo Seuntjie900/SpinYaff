@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.Threading.Tasks;
 
@@ -30,14 +30,14 @@ using Autofac;
 
 using NSubstitute;
 
-using YAF.Core.Controllers;
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Reputation votes: the rules the post page uses to show the vote buttons must also hold for direct requests.

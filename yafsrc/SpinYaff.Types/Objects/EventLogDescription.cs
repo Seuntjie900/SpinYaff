@@ -27,7 +27,7 @@ using System.ComponentModel;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 /// <summary>
 /// The description of an event log entry, which the logger (DbLogger) saves as JSON, e.g.

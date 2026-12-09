@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensions;
+namespace SpinYaff.Tests.Extensions;
 
 using System.Globalization;
 
-using YAF.Configuration.Pattern;
+using SpinYaff.Configuration.Pattern;
 
 /// <summary>
 /// The registry stores its values in the invariant culture, independent of the culture of the request.

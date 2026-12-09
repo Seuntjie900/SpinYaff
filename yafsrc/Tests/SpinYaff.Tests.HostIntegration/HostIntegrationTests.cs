@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration;
+namespace SpinYaff.Tests.HostIntegration;
 
 using System.Data.SQLite;
 using System.Net.Http.Json;
 
 using Microsoft.Extensions.DependencyInjection;
 
-using YAF.Core.Identity;
-using YAF.Tests.HostIntegration.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
+using SpinYaff.Core.Identity;
+using SpinYaff.Tests.HostIntegration.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// The forum inside of a web application, with the tests of every identity setup.

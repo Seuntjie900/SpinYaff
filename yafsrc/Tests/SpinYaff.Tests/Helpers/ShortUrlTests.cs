@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc.ApplicationModels;
 using Microsoft.AspNetCore.Rewrite;
 
-using YAF.Configuration;
-using YAF.Core.Helpers;
-using YAF.Tests.TestInfrastructure;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Tests.TestInfrastructure;
 
 /// <summary>
 /// The short urls of the public pages: the routes, the redirects of the old urls and the slugs.

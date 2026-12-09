@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity.TestInfrastructure;
+namespace SpinYaff.Tests.EfParity.TestInfrastructure;
 
 using System.IO;
 using System.IO.Compression;

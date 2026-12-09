@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The payload of a web push notification (System.Text.Json): the service worker (wwwroot/lib/serviceWorker.ts)

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Net;
 using System.Net.Http;
@@ -37,13 +37,13 @@ using NSubstitute;
 
 using WebEssentials.AspNetCore.Pwa.WebPush;
 
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Sending the push notifications of new topics and posts to the push services of the subscribed devices.

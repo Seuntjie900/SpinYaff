@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// Information control displaying feedback information to users.

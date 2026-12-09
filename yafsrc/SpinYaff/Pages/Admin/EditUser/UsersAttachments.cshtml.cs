@@ -26,7 +26,7 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace YAF.Pages.Admin.EditUser;
+namespace SpinYaff.Pages.Admin.EditUser;
 
 using System.Collections.Generic;
 using System.Linq;
@@ -35,19 +35,19 @@ using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Types.Extensions;
-using YAF.Types.Interfaces;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// Class UsersAttachmentsModel.
-/// Implements the <see cref="YAF.Core.BasePages.AdminPage" />
+/// Implements the <see cref="SpinYaff.Core.BasePages.AdminPage" />
 /// </summary>
-/// <seealso cref="YAF.Core.BasePages.AdminPage" />
+/// <seealso cref="SpinYaff.Core.BasePages.AdminPage" />
 public class UsersAttachmentsModel : AdminPage
 {
     /// <summary>

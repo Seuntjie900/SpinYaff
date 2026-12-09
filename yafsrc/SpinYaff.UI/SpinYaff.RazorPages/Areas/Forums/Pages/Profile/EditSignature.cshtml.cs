@@ -24,12 +24,12 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages.Profile;
+namespace SpinYaff.Pages.Profile;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Profiles;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Profiles;
 
 /// <summary>
 /// The edit user signature page

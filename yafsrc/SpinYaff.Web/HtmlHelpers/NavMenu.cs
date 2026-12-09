@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Web.HtmlHelpers;
+namespace SpinYaff.Web.HtmlHelpers;
 
-using YAF.Types.Navigation;
+using SpinYaff.Types.Navigation;
 
 /// <summary>
 /// Renders the entries of a menu of the forum (<see cref="INavigationService"/>) as the items of a dropdown menu: the

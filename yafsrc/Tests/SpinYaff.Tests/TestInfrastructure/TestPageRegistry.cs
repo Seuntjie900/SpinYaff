@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
-using YAF.Core.BasePages;
-using YAF.Core.Pages;
-using YAF.Types.Pages;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Pages;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The page registry of the tests: the pages of the forum and the custom test pages of this assembly.

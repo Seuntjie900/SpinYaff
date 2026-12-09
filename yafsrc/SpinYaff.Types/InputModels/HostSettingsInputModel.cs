@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.InputModels;
+namespace SpinYaff.Types.InputModels;
 
 /// <summary>
 /// Class HostSettings Input Model.
@@ -343,7 +343,7 @@ public class HostSettingsInputModel
     public int LockPosts { get; set; }
 
     /// <summary>
-    /// Gets or sets who can see the share topic (a <see cref="YAF.Types.Constants.ViewPermissions"/> value, like the other permissions).
+    /// Gets or sets who can see the share topic (a <see cref="SpinYaff.Types.Constants.ViewPermissions"/> value, like the other permissions).
     /// </summary>
     public int ShowShareTopicTo { get; set; }
 
@@ -516,12 +516,12 @@ public class HostSettingsInputModel
     public bool ShowMoved { get; set; }
 
     /// <summary>
-    /// Gets or sets who can see the help (a <see cref="YAF.Types.Constants.ViewPermissions"/> value, like the other permissions).
+    /// Gets or sets who can see the help (a <see cref="SpinYaff.Types.Constants.ViewPermissions"/> value, like the other permissions).
     /// </summary>
     public int ShowHelpTo { get; set; }
 
     /// <summary>
-    /// Gets or sets who can see the team (a <see cref="YAF.Types.Constants.ViewPermissions"/> value, like the other permissions).
+    /// Gets or sets who can see the team (a <see cref="SpinYaff.Types.Constants.ViewPermissions"/> value, like the other permissions).
     /// </summary>
     public int ShowTeamTo { get; set; }
 

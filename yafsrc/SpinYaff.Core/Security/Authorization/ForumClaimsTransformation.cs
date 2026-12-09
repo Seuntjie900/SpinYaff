@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Security.Authorization;
+namespace SpinYaff.Core.Security.Authorization;
 
 using System;
 using System.Collections.Generic;
@@ -32,9 +32,9 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Model;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Adds the claims of the forum to a signed-in user: the user (<see cref="ForumClaimTypes.UserId"/>), the board

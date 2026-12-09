@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.BasePages;
+namespace SpinYaff.Core.BasePages;
 
 /// <summary>
 /// Profile Page Registered Class

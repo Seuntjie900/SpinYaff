@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using System.IO;
 using System.Threading.Tasks;
@@ -35,20 +35,20 @@ using Microsoft.AspNetCore.Routing;
 using NSubstitute;
 
 
-using YAF.Core.BBCode;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// SendNotification: watch mails, moderator mails and the account related mails.
@@ -121,7 +121,7 @@ public class SendNotificationTests
                 b.RegisterType<FormatMessage>().As<IFormatMessage>();
                 b.RegisterType<BBCodeService>().As<IBBCodeService>();
                 b.Register<Func<IEnumerable<bool>, IProcessReplaceRules>>(_ => _ => new ProcessReplaceRules());
-                b.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
+                b.Register(c => new SpinYaff.Core.Services.DataBroker(c.Resolve<SpinYaff.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
                 b.RegisterType<BoardInfo>().AsSelf();
                 b.RegisterType<BoardFolders>().AsSelf();
                 b.RegisterInstance(new BoardConfiguration());
@@ -287,10 +287,10 @@ public class SendNotificationTests
             connection.Insert(new WatchTopic { UserID = this.carol, TopicID = this.topic, Created = DateTime.UtcNow });
         }
 
-        await this.board.Resolve<YAF.Types.Notifications.INotificationPreferenceService>().SetChannelsAsync(
+        await this.board.Resolve<SpinYaff.Types.Notifications.INotificationPreferenceService>().SetChannelsAsync(
             await this.Repository<User>().GetByIdAsync(this.carol),
-            this.board.Resolve<YAF.Types.Notifications.INotificationTypeRegistry>().Get(YAF.Types.Notifications.NotificationTypeKeys.WatchTopicReply),
-            YAF.Types.Notifications.NotificationChannels.InApp);
+            this.board.Resolve<SpinYaff.Types.Notifications.INotificationTypeRegistry>().Get(SpinYaff.Types.Notifications.NotificationTypeKeys.WatchTopicReply),
+            SpinYaff.Types.Notifications.NotificationChannels.InApp);
 
         await this.Notifications.ToWatchingUsersAsync(message);
 
@@ -305,12 +305,12 @@ public class SendNotificationTests
         this.board.Database.AddForumAccess(this.bob, this.forum, TestDatabase.MemberAccess | AccessFlags.Flags.ModeratorAccess);
         this.board.Database.AddForumAccess(this.carol, this.forum, TestDatabase.MemberAccess | AccessFlags.Flags.ModeratorAccess);
 
-        var registry = this.board.Resolve<YAF.Types.Notifications.INotificationTypeRegistry>();
+        var registry = this.board.Resolve<SpinYaff.Types.Notifications.INotificationTypeRegistry>();
 
-        await this.board.Resolve<YAF.Types.Notifications.INotificationPreferenceService>().SetChannelsAsync(
+        await this.board.Resolve<SpinYaff.Types.Notifications.INotificationPreferenceService>().SetChannelsAsync(
             await this.Repository<User>().GetByIdAsync(this.carol),
-            registry.Get(YAF.Types.Notifications.NotificationTypeKeys.MessageReported),
-            YAF.Types.Notifications.NotificationChannels.Email | YAF.Types.Notifications.NotificationChannels.InApp);
+            registry.Get(SpinYaff.Types.Notifications.NotificationTypeKeys.MessageReported),
+            SpinYaff.Types.Notifications.NotificationChannels.Email | SpinYaff.Types.Notifications.NotificationChannels.InApp);
 
         await this.Notifications.ToModeratorsThatMessageWasReportedAsync(this.forum, 1, this.alice, "spam");
 
@@ -321,7 +321,7 @@ public class SendNotificationTests
         var row = rows.Should().ContainSingle().Which;
 
         (row.UserID, row.TypeKey, row.FromUserID, row.Flags).Should()
-            .Be((this.carol, YAF.Types.Notifications.NotificationTypeKeys.MessageReported, (int?)this.alice, 0));
+            .Be((this.carol, SpinYaff.Types.Notifications.NotificationTypeKeys.MessageReported, (int?)this.alice, 0));
         row.Data.Should().Be("{\"Title\":\"Forum\"}");
     }
 
@@ -330,11 +330,11 @@ public class SendNotificationTests
     public async Task User_Notifications_Settings_Test()
     {
         var user = await this.Repository<User>().GetByIdAsync(this.bob);
-        var preferences = this.board.Resolve<YAF.Types.Notifications.INotificationPreferenceService>();
-        var registry = this.board.Resolve<YAF.Types.Notifications.INotificationTypeRegistry>();
+        var preferences = this.board.Resolve<SpinYaff.Types.Notifications.INotificationPreferenceService>();
+        var registry = this.board.Resolve<SpinYaff.Types.Notifications.INotificationTypeRegistry>();
 
-        await preferences.SetChannelsAsync(user, registry.Get(YAF.Types.Notifications.NotificationTypeKeys.MedalAwarded), YAF.Types.Notifications.NotificationChannels.None);
-        await preferences.SetChannelsAsync(user, registry.Get(YAF.Types.Notifications.NotificationTypeKeys.Suspended), YAF.Types.Notifications.NotificationChannels.None);
+        await preferences.SetChannelsAsync(user, registry.Get(SpinYaff.Types.Notifications.NotificationTypeKeys.MedalAwarded), SpinYaff.Types.Notifications.NotificationChannels.None);
+        await preferences.SetChannelsAsync(user, registry.Get(SpinYaff.Types.Notifications.NotificationTypeKeys.Suspended), SpinYaff.Types.Notifications.NotificationChannels.None);
 
         await this.Notifications.ToUserWithNewMedalAsync(this.bob, "Gold");
         await this.Notifications.SendUserSuspensionNotificationAsync(DateTime.UtcNow.AddDays(1), "spam", user);

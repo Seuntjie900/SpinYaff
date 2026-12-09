@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensibility;
+namespace SpinYaff.Tests.Extensibility;
 
 using System;
 using System.Collections.Generic;
@@ -36,14 +36,14 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 
-using YAF.Core.Extensibility;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Core.Services.Actors;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensibility;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services.Actors;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The extensions of the forum: the registration, the settings and the install and upgrade per board.

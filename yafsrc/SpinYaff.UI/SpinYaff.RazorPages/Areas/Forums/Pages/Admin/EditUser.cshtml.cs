@@ -25,15 +25,15 @@
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Globalization;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Types.Extensions;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// The Admin edit user page.

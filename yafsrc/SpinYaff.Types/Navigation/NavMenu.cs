@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Navigation;
+namespace SpinYaff.Types.Navigation;
 
 /// <summary>
 /// The menus of the forum that pages contribute items to.

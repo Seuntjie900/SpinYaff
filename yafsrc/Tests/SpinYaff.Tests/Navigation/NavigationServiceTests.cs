@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Navigation;
+namespace SpinYaff.Tests.Navigation;
 
 using System.Collections.Generic;
 using System.IO;
@@ -37,19 +37,19 @@ using Microsoft.AspNetCore.Authorization;
 
 using NSubstitute;
 
-using YAF.Core.BasePages;
-using YAF.Core.Handlers;
-using YAF.Core.Model;
-using YAF.Core.Navigation;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Navigation;
-using YAF.Types.Pages;
-using YAF.Web.HtmlHelpers;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Handlers;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Navigation;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Navigation;
+using SpinYaff.Types.Pages;
+using SpinYaff.Web.HtmlHelpers;
 
 /// <summary>
 /// The entries of an extension in the menus of the forum: the security of their pages, their conditions and

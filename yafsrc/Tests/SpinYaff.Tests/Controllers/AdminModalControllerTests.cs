@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.IO;
 using System.Text;
@@ -36,23 +36,23 @@ using Microsoft.AspNetCore.Mvc;
 using NSubstitute;
 
 
-using YAF.Core.Controllers;
-using YAF.Core.Controllers.Modals;
-using YAF.Core.Events;
-using YAF.Core.Events.Cache;
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Core.Services.CheckForSpam;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Controllers.Modals;
+using SpinYaff.Core.Events;
+using SpinYaff.Core.Events.Cache;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.CheckForSpam;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The admin dialogs (replace words, spam words, banned e-mails / names, medals, user forum access)
@@ -324,7 +324,7 @@ public class AdminModalControllerTests
         var group = this.db.AddForumAccess(this.bob, this.forum);
         var controller = this.board.CreateController<MedalController>();
 
-        var key = string.Format(YAF.Types.Constants.Constants.Cache.UserMedals, this.bob);
+        var key = string.Format(SpinYaff.Types.Constants.Constants.Cache.UserMedals, this.bob);
         this.board.Cache.Set(key, "cached");
 
         controller.EditGroupMedal(new GroupMedalEditModal { GroupId = group, MedalId = medal, GroupMessage = "team" });

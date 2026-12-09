@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
-using YAF.Tests.TestInfrastructure;
+using SpinYaff.Tests.TestInfrastructure;
 
 /// <summary>
 /// DateTimeHelper.ToRelativeTime Tests (uses ILocalization through BoardContext)

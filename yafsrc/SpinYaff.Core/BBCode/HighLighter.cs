@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.BBCode;
+namespace SpinYaff.Core.BBCode;
 
 using StackTraceBeautify;
 

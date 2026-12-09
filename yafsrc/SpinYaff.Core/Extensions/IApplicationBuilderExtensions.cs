@@ -35,11 +35,11 @@ using Microsoft.Extensions.Options;
 
 using UAParser.Extensions;
 
-using YAF.Core.Middleware;
-using YAF.Types;
-using YAF.Types.Objects;
+using SpinYaff.Core.Middleware;
+using SpinYaff.Types;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 /// <summary>
 /// Extensions for the <see cref="IApplicationBuilder"/>.

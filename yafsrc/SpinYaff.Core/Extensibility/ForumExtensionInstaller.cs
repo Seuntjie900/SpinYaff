@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensibility;
+namespace SpinYaff.Core.Extensibility;
 
 using System;
 using System.Collections.Generic;
@@ -30,8 +30,8 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Installs and upgrades the extensions for each board: the installed version of an extension is stored in the

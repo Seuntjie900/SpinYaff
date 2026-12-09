@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity;
+namespace SpinYaff.Tests.EfParity;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 
-using YAF.Data.EF;
-using YAF.Data.EF.Migrations;
-using YAF.Tests.EfParity.TestInfrastructure;
+using SpinYaff.Data.EF;
+using SpinYaff.Data.EF.Migrations;
+using SpinYaff.Tests.EfParity.TestInfrastructure;
 
 /// <summary>
 /// 50-04: the EF migrations of the PostgreSQL provider.
@@ -46,7 +46,7 @@ public class MigrationTests
         using var context = DatabaseServer.Current.CreateDesignTimeContext();
 
         context.Database.HasPendingModelChanges().Should().BeFalse(
-            $"a change of the model needs a migration: dotnet ef migrations add <Name> -p YAFNET.Data/YAFNET.Data.EF.{DatabaseServer.Current.Name} -s YAFNET.Data/YAFNET.Data.EF.{DatabaseServer.Current.Name} -o Migrations");
+            $"a change of the model needs a migration: dotnet ef migrations add <Name> -p SpinYaff.Data/SpinYaff.Data.EF.{DatabaseServer.Current.Name} -s SpinYaff.Data/SpinYaff.Data.EF.{DatabaseServer.Current.Name} -o Migrations");
     }
 
     [Test]
@@ -99,7 +99,7 @@ public class MigrationTests
                 (await context.Database.GetPendingMigrationsAsync()).Should().BeEmpty();
 
                 // the views work with the tables of the qualifier
-                await context.Set<YAF.Types.Models.VAccess>().Take(1).ToListAsync();
+                await context.Set<SpinYaff.Types.Models.VAccess>().Take(1).ToListAsync();
 
                 snapshots[qualifier] = await DatabaseServer.Current.ReadSchemaAsync(database);
             }

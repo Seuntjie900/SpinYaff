@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Exceptions;
+namespace SpinYaff.Types.Exceptions;
 
 /// <summary>
 /// The no valid guest user for board exception.

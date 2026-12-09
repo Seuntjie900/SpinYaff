@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 using System.Net;
@@ -35,9 +35,9 @@ using Microsoft.AspNetCore.Hosting;
 
 using NSubstitute;
 
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// The country lookup of the GeoIP database (the database of the web project is used).

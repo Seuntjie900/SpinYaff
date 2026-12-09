@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Types.Models;
+namespace SpinYaff.Types.Models;
 
-using YAF.Types.Constants;
-using YAF.Types.Extensions;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// A class which represents the EventLog table.

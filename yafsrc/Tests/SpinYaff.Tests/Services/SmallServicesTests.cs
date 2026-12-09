@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Threading.Tasks;
 
@@ -32,15 +32,15 @@ using Microsoft.AspNetCore.Mvc;
 
 using NSubstitute;
 
-using YAF.Core.Context;
-using YAF.Core.Controllers;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Small services: the style of user names, the page timer, the list of the custom BBCodes for the editor and the
@@ -118,7 +118,7 @@ public class SmallServicesTests
     [Description("The page gets the lazy data of the user (e.g. the counts of the menu)")]
     public void Lazy_User_Data_Test()
     {
-        this.board = new TestBoardContext(b => b.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf(), useDatabase: true);
+        this.board = new TestBoardContext(b => b.Register(c => new SpinYaff.Core.Services.DataBroker(c.Resolve<SpinYaff.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf(), useDatabase: true);
 
         var alice = this.board.Database.AddUser("Alice");
 

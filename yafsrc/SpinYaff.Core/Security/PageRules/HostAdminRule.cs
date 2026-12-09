@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Security.PageRules;
+namespace SpinYaff.Core.Security.PageRules;
 
 using System.Threading.Tasks;
 

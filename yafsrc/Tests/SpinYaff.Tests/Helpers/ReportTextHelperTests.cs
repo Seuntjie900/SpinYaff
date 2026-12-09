@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
-using YAF.Core.Helpers;
+using SpinYaff.Core.Helpers;
 
 /// <summary>
 /// The report text of a user and a post ("date??text" joined with "|").

@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The deleted topics and posts of the board (the Restore admin page).

@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.Navigation;
+namespace SpinYaff.Types.Navigation;
 
 using System.Collections.Generic;
 
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// Adds entries (and sections) to the menus of the forum, e.g. the pages of an extension. The contributors are

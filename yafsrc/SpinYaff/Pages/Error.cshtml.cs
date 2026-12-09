@@ -24,14 +24,14 @@
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Context;
+using SpinYaff.Core.Context;
 
-using YAF.Types.Extensions;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// The error model.

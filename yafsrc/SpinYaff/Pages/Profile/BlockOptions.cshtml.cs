@@ -24,12 +24,12 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages.Profile;
+namespace SpinYaff.Pages.Profile;
 
 using System.Collections.Generic;
 
-using YAF.Core.Extensions;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// PageUser Page To Manage PageUser Block Option and handle Ignored Users

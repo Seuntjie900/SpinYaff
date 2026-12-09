@@ -31,10 +31,10 @@ using Microsoft.AspNetCore.SignalR;
 
 using NSubstitute;
 
-using YAF.Core.Context;
-using YAF.Core.Hubs;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Hubs;
 
-namespace YAF.Tests.Hubs;
+namespace SpinYaff.Tests.Hubs;
 
 /// <summary>
 /// Tests of the <see cref="HubHttpContextFilter"/>: the hub methods of a long polling connection ran without

@@ -22,16 +22,16 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.Stores;
+namespace SpinYaff.Core.Data.Stores;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The implementation of <see cref="IExternalLinkStore"/> over the generic operations of the repository (the bodies of the former repository extensions).

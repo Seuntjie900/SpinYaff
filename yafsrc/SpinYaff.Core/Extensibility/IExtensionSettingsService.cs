@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensibility;
+namespace SpinYaff.Core.Extensibility;
 
 /// <summary>
 /// The settings of the extensions (<see cref="IForumExtensionBuilder.AddSettings{TSettings}"/>), stored in the

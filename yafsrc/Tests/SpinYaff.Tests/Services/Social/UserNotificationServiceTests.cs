@@ -22,16 +22,16 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Social;
+namespace SpinYaff.Tests.Services.Social;
 
 using Autofac;
 
 
-using YAF.Core.Services.Social;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
+using SpinYaff.Core.Services.Social;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// <see cref="IUserNotificationService"/>.

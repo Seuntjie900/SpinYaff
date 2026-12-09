@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.Security.PageRules;
+namespace SpinYaff.Core.Security.PageRules;
 
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The admin pages (<see cref="PageAudience.Admin"/> and <see cref="PageAudience.HostAdmin"/>) need an admin. An

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Threading.Tasks;
 
@@ -33,15 +33,15 @@ using MimeKit;
 using NSubstitute;
 
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Services;
-using YAF.Core.Services.Cache;
-using YAF.Core.Tasks;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Cache;
+using SpinYaff.Core.Tasks;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// <see cref="DigestSendTask"/>: sends the digest of every board that is due to the users who want it.

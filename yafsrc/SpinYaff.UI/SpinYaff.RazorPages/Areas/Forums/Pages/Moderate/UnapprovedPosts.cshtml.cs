@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Pages.Moderate;
+namespace SpinYaff.Pages.Moderate;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Moderating Page for Unapproved Posts.

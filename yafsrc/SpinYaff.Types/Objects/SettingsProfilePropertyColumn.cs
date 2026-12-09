@@ -27,7 +27,7 @@ using System.ComponentModel;
 using System.Configuration;
 using System.Data;
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 /// <summary>
 /// The settings property column.

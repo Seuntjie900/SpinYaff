@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 using System.Threading.Tasks;
@@ -34,20 +34,20 @@ using Microsoft.AspNetCore.Identity;
 
 using NSubstitute;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Services;
-using YAF.Core.Services.Cache;
-using YAF.Core.Services.Import;
-using YAF.Data.EF.Infrastructure;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Cache;
+using SpinYaff.Core.Services.Import;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The installer: creating the database and the first board with its default BBCodes and spam words.

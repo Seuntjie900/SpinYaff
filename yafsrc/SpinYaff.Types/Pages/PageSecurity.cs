@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Types.Pages;
+namespace SpinYaff.Types.Pages;
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// The security of a page, as data: the security rules of the forum read it before the page runs.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.IO;
 using System.Text;
@@ -36,13 +36,13 @@ using Microsoft.AspNetCore.Mvc;
 using NSubstitute;
 using NSubstitute.ExceptionExtensions;
 
-using YAF.Core.Controllers;
-using YAF.Core.Controllers.Modals;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Objects;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Controllers.Modals;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The admin user import dialog and the search api.

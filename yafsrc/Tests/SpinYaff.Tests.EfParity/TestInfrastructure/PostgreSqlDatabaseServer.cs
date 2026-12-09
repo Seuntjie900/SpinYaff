@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity.TestInfrastructure;
+namespace SpinYaff.Tests.EfParity.TestInfrastructure;
 
 using System.Data.Common;
 
 using Npgsql;
 
-using YAF.Data.EF;
-using YAF.Data.EF.PostgreSQL;
+using SpinYaff.Data.EF;
+using SpinYaff.Data.EF.PostgreSQL;
 
 /// <summary>
 /// The PostgreSQL server of the tests: the connection string is in the environment variable <c>YAF_TEST_POSTGRES</c>

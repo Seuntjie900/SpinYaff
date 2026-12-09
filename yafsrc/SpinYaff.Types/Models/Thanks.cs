@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
-namespace YAF.Types.Models;
+namespace SpinYaff.Types.Models;
 
 /// <summary>
 ///     A class which represents the Thanks table in the Database.

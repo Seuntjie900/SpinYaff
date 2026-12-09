@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Models;
+namespace SpinYaff.Types.Models;
 
 /// <summary>
 /// The channels a user chose for a notification type (a row only exists when the user changed the default).

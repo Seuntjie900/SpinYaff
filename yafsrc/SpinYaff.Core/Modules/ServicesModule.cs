@@ -22,21 +22,21 @@
  * under the License.
  */
 
-namespace YAF.Core.Modules;
+namespace SpinYaff.Core.Modules;
 
 using System.Reflection;
 
 using Microsoft.AspNetCore.Identity;
 
-using YAF.Core.BaseModules;
-using YAF.Core.BBCode;
-using YAF.Core.Handlers;
-using YAF.Core.Hubs;
-using YAF.Core.Identity;
-using YAF.Core.Services;
-using YAF.Core.Services.Cache;
-using YAF.Core.Services.Import;
-using YAF.Types.Objects;
+using SpinYaff.Core.BaseModules;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.Handlers;
+using SpinYaff.Core.Hubs;
+using SpinYaff.Core.Identity;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Cache;
+using SpinYaff.Core.Services.Import;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Registers all Service Modules
@@ -84,7 +84,7 @@ internal class ServicesModule : BaseModule
             .PreserveExistingDefaults();
         builder.RegisterType<FormatMessage>().As<IFormatMessage>().InstancePerLifetimeScope()
             .PreserveExistingDefaults();
-        builder.Register(c => new DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf()
+        builder.Register(c => new DataBroker(c.Resolve<SpinYaff.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf()
             .InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<Avatars>().As<IAvatars>().InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<Album>().As<IAlbum>().InstancePerLifetimeScope().PreserveExistingDefaults();

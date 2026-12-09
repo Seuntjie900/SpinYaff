@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Types.Notifications;
+namespace SpinYaff.Types.Notifications;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// A recipient of a notification: a user of the forum, or only an e-mail address

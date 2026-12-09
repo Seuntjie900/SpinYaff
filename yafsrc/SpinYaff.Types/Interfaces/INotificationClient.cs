@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces;
+namespace SpinYaff.Types.Interfaces;
 
 using System.ComponentModel;
 
 using System.Threading.Tasks;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Interface INotificationClient

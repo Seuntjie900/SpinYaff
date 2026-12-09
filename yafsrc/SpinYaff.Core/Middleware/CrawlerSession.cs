@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Middleware;
+namespace SpinYaff.Core.Middleware;
 
 using System;
 using System.Collections.Generic;
@@ -34,7 +34,7 @@ using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Session;
 using Microsoft.Extensions.Options;
 
-using YAF.Core.Helpers;
+using SpinYaff.Core.Helpers;
 
 /// <summary>
 /// Search engines and bots get no session when "Abandon Sessions for Don't Track Users" is on: a crawler

@@ -22,21 +22,21 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Profiles;
+namespace SpinYaff.Core.Services.Profiles;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Configuration;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Notifications;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The subscriptions of a user (moved from the subscriptions page).

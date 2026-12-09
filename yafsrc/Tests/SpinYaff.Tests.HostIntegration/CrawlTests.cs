@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration;
+namespace SpinYaff.Tests.HostIntegration;
 
 using System.Text.RegularExpressions;
 
-using YAF.Tests.HostIntegration.TestInfrastructure;
+using SpinYaff.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
 /// Follows every link of the forum (with test data) as a guest, a member and the admin: no page may fail

@@ -22,20 +22,20 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Core.Services;
-using YAF.Types.Attributes;
-using YAF.Types.Constants;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The settings of a board (moved from the Settings page).

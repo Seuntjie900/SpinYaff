@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Web.BBCodes;
+namespace SpinYaff.Web.BBCodes;
 
 /// <summary>
 /// Hide Group BBCode Module

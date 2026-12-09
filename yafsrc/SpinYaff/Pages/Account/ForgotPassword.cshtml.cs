@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Pages.Account;
+namespace SpinYaff.Pages.Account;
 
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Authorization;
 
-using YAF.Core.Extensions;
+using SpinYaff.Core.Extensions;
 
 /// <summary>
 /// The recover Password Page.

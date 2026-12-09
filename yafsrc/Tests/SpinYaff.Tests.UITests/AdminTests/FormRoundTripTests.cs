@@ -26,9 +26,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.AdminTests;
+namespace SpinYaff.Tests.UITests.AdminTests;
 
 /// <summary>
 /// Saves the forms of the edit pages without changes: the page must not fail and the values must stay

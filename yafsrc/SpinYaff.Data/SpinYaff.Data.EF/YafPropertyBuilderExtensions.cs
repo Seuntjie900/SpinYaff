@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF;
+namespace SpinYaff.Data.EF;
 
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;

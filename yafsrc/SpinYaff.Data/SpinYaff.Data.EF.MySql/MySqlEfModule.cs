@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.MySql;
+namespace SpinYaff.Data.EF.MySql;
 
 using Autofac;
 
-using YAF.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Data;
 
 /// <summary>
 /// Registers the MySQL provider of the EF data layer (50-13).

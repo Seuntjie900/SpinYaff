@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Pages.Account;
+namespace SpinYaff.Pages.Account;
 
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Authorization;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// The User Account Verification Page.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Migrations;
+namespace SpinYaff.Data.Legacy.Migrations;
 
 using System;
 using System.Collections.Generic;
@@ -32,14 +32,14 @@ using System.Threading.Tasks;
 
 using ServiceStack.OrmLite;
 
-using YAF.Configuration;
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// The upgrade of YAF.NET 1.x and 2.x (SQL Server) to ASP.NET Identity: creates the identity tables (like a new

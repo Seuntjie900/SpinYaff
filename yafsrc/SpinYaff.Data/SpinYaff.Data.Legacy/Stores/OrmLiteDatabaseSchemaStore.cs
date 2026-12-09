@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Stores;
+namespace SpinYaff.Data.Legacy.Stores;
 
-using YAF.Data.Legacy.Migrations;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
+using SpinYaff.Data.Legacy.Migrations;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The OrmLite schema: the migrations from <see cref="Migration01"/> on and the views of the provider

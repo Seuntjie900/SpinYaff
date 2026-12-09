@@ -24,9 +24,9 @@
 
 using System.IO;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Core.Middleware;
+namespace SpinYaff.Core.Middleware;
 
 using System;
 using System.Threading.Tasks;

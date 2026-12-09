@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Constants;
+namespace SpinYaff.Types.Constants;
 
 /// <summary>
 /// Sets the behavior of the Enter key.

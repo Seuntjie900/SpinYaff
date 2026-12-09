@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity.TestInfrastructure;
+namespace SpinYaff.Tests.EfParity.TestInfrastructure;
 
 using System.Data.Common;
 using System.IO;
 
-using YAF.Data.EF;
+using SpinYaff.Data.EF;
 
 /// <summary>
 /// The database server of the tests (50-13): PostgreSQL by default, SQL Server, MySQL or SQLite with the environment

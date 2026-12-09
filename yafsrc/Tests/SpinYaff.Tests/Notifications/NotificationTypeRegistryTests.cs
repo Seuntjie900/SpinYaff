@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Notifications;
+namespace SpinYaff.Tests.Notifications;
 
 using System;
 using System.Collections.Generic;
@@ -30,9 +30,9 @@ using System.Linq;
 
 using Microsoft.Extensions.DependencyInjection;
 
-using YAF.Core.Extensibility;
-using YAF.Core.Notifications;
-using YAF.Types.Notifications;
+using SpinYaff.Core.Extensibility;
+using SpinYaff.Core.Notifications;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The registry of the notification types (40-01).

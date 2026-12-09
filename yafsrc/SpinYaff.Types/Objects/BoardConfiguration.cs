@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 using System.ComponentModel;
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 ///    Board Configuration from the AppSettings
@@ -98,7 +98,7 @@ public class BoardConfiguration
     /// 'Microsoft.Data.SqlClient' - Use for SqlServer
     /// 'Npgsql Data Provider' - Use for PostgreSQL
     /// 'System.Data.SQLite' - Use for SQLite
-    /// 'Microsoft.Data.Sqlite' - Use for SQLite with Microsoft.Data.Sqlite (YAF-SqliteData.csproj, e.g. for ARM64)
+    /// 'Microsoft.Data.Sqlite' - Use for SQLite with Microsoft.Data.Sqlite (SpinYaff-SqliteData.csproj, e.g. for ARM64)
     /// 'MySql.Data.MySqlClient' - Use for MySQL
     /// 
     /// ** Defaults to: Empty  **

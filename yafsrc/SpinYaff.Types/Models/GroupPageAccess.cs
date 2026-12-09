@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Models;
+namespace SpinYaff.Types.Models;
 
 /// <summary>
 /// The access of the members of a group to an admin page (e.g. a custom admin page of an extension): the admins

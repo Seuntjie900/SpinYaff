@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensions;
+namespace SpinYaff.Tests.Extensions;
 
-using YAF.Types.Interfaces;
-using YAF.Types.Objects;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Objects;
 
 /// <summary>
-/// Tests for IPagerExtensions (YAF.Types)
+/// Tests for IPagerExtensions (SpinYaff.Types)
 /// </summary>
 [TestFixture]
 public class PagerExtensionsTests

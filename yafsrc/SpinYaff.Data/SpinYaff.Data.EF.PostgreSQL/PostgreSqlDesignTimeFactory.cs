@@ -22,19 +22,19 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.PostgreSQL;
+namespace SpinYaff.Data.EF.PostgreSQL;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 
-using YAF.Data.EF.Migrations;
+using SpinYaff.Data.EF.Migrations;
 
 /// <summary>
 /// The context of <c>dotnet ef migrations add</c> (50-04): the model with the placeholder qualifier, so the
 /// generated migrations hold no literal qualifier (see <see cref="YafMigration"/>). Generate with the provider project
 /// as the startup project (it references <c>Microsoft.EntityFrameworkCore.Design</c>, not passed on):
 /// <code>
-/// dotnet ef migrations add &lt;Name&gt; -p YAFNET.Data/YAFNET.Data.EF.PostgreSQL -s YAFNET.Data/YAFNET.Data.EF.PostgreSQL -o Migrations
+/// dotnet ef migrations add &lt;Name&gt; -p SpinYaff.Data/SpinYaff.Data.EF.PostgreSQL -s SpinYaff.Data/SpinYaff.Data.EF.PostgreSQL -o Migrations
 /// </code>
 /// Then change the base class of the new migration to <see cref="YafMigration"/>.
 /// </summary>

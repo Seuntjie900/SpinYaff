@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Sqlite;
+namespace SpinYaff.Data.EF.Sqlite;
 
 using System.Collections.Generic;
 

@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensions;
+namespace SpinYaff.Tests.Extensions;
 
 using System.Reflection;
 
-using YAF.Types.Flags;
+using SpinYaff.Types.Flags;
 
 /// <summary>
 /// Checks every flags class: each bit of its <c>Flags</c> enum maps to the bool property with the

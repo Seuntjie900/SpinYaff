@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Data.EF;
+namespace SpinYaff.Data.EF;
 
 using Microsoft.EntityFrameworkCore;
 
 /// <summary>
 /// A database provider of the EF data layer (50-05): registered by the provider assembly
-/// (<c>YAF.Data.EF.PostgreSQL</c>, ...) and selected by <c>BoardConfiguration.ConnectionProviderName</c>.
+/// (<c>SpinYaff.Data.EF.PostgreSQL</c>, ...) and selected by <c>BoardConfiguration.ConnectionProviderName</c>.
 /// </summary>
 public interface IYafDbProvider
 {

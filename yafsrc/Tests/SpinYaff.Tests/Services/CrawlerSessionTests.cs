@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Text;
 using System.Threading.Tasks;
@@ -33,9 +33,9 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Options;
 
-using YAF.Core.Middleware;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
+using SpinYaff.Core.Middleware;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// "Abandon Sessions for Don't Track Users": search engines without a session cookie get a session only for the

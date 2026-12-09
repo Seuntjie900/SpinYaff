@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using Autofac;
 
@@ -30,17 +30,17 @@ using Microsoft.AspNetCore.Hosting;
 
 using NSubstitute;
 
-using YAF.Configuration;
-using YAF.Core.Events.Cache;
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Models;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Events.Cache;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Models;
 
-using Constants = YAF.Types.Constants.Constants;
+using Constants = SpinYaff.Types.Constants.Constants;
 
 /// <summary>
 /// Each cache handler of <see cref="ClearCacheOnEvents"/> drops the cached data it depends on, and <see cref="BoardInfo"/>.

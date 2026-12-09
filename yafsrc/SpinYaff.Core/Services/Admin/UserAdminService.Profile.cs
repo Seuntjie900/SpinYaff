@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.IO;
@@ -31,14 +31,14 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Model;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.InputModels;
-using YAF.Types.Objects.Commands.Admin;
-using YAF.Types.Objects.Commands.Profiles;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.InputModels;
+using SpinYaff.Types.Objects.Commands.Admin;
+using SpinYaff.Types.Objects.Commands.Profiles;
 
 /// <summary>
 /// The signature, the settings, the profile and the avatar of a user (moved from the UsersSignature, UsersSettings,

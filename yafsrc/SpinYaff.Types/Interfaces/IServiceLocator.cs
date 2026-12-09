@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces;
+namespace SpinYaff.Types.Interfaces;
 
 using System.Collections.Generic;
 

@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using YAF.Core.Helpers;
+using SpinYaff.Core.Helpers;
 
 /// <summary>
-/// YAF.Core.Helpers HtmlContentHelper Tests
+/// SpinYaff.Core.Helpers HtmlContentHelper Tests
 /// </summary>
 [TestFixture]
 public class HtmlContentHelperTests

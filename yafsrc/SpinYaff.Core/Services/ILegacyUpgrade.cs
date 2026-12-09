@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
 /// <summary>
-/// The legacy upgrade steps (50-14, in <c>YAF.Data.Legacy</c>): the OrmLite steps that bring the database of an older
+/// The legacy upgrade steps (50-14, in <c>SpinYaff.Data.Legacy</c>): the OrmLite steps that bring the database of an older
 /// version (1.x, 2.x, 3.x) to the schema of the EF baseline.
 /// </summary>
 internal interface ILegacyUpgrade

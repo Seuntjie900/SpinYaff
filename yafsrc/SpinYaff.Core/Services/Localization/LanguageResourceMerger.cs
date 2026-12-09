@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Localization;
+namespace SpinYaff.Core.Services.Localization;
 
 using System;
 using System.Collections.Generic;
 
-using YAF.Types.Objects.Language;
+using SpinYaff.Types.Objects.Language;
 
 /// <summary>
 /// Adds the pages of the language sources of the extensions (<see cref="ILanguageResourceSource"/>) to a language

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Collections.Generic;
@@ -34,15 +34,15 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The boards of the host admin (moved from the Boards and EditBoard pages).

@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Data.Stores;
+namespace SpinYaff.Types.Interfaces.Data.Stores;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The full-text search of the database (50-11, <c>BoardConfiguration:SearchProvider = Database</c>): the database

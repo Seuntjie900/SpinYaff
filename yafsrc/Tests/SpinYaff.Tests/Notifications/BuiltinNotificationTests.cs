@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Notifications;
+namespace SpinYaff.Tests.Notifications;
 
 using System.Linq;
 using System.Threading.Tasks;
@@ -30,13 +30,13 @@ using System.Threading.Tasks;
 using Autofac;
 
 
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The notifications of the forum through the notification pipeline (40-07): the same rows, mails and push

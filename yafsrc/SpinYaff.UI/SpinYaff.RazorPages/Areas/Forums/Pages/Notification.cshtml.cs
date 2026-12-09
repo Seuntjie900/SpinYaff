@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Collections.Generic;
 using System.Linq;
@@ -34,9 +34,9 @@ using Microsoft.Extensions.Primitives;
 
 using Types.Models;
 
-using YAF.Core.Extensions;
-using YAF.Core.Notifications;
-using YAF.Types.Notifications;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Notifications;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The notifications of the user.

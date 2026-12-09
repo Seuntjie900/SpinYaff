@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 using System;
 
-using YAF.Core.BasePages;
-using YAF.Types.Objects;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Turns a <see cref="ServiceResult"/> into the UI feedback of a forum page.

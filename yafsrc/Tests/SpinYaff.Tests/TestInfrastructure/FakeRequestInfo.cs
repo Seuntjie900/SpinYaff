@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using System.Globalization;
 
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// An <see cref="IRequestInfo"/> with settable values.

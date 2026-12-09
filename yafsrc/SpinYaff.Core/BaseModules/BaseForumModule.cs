@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.BaseModules;
+namespace SpinYaff.Core.BaseModules;
 
 using System;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// The base forum module.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Admin;
+namespace SpinYaff.Tests.Services.Admin;
 
 using System.Linq;
 using System.Threading.Tasks;
@@ -30,10 +30,10 @@ using System.Threading.Tasks;
 using Autofac;
 
 
-using YAF.Core.Services.Admin;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
+using SpinYaff.Core.Services.Admin;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// <see cref="IAdminPageAccessService"/>: the admin pages granted to the admins of the board.

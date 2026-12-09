@@ -24,19 +24,19 @@
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Objects.Model;
 
 using System.Collections.Generic;
 using System.Linq;
 
-using YAF.Types.Extensions;
-using YAF.Types.Objects;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The Edit PageUser Album Images Page.

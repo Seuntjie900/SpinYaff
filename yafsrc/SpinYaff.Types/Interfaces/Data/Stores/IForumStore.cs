@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Data.Stores;
+namespace SpinYaff.Types.Interfaces.Data.Stores;
 
 using System;
 using System.Collections.Generic;
@@ -30,10 +30,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
 
-using YAF.Types.Constants;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The data operations of <see cref="Forum"/> (50-01: the engine behind the repository extensions).

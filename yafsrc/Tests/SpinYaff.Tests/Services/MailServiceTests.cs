@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 using System.Net;
@@ -36,10 +36,10 @@ using Microsoft.Extensions.Options;
 
 using MimeKit;
 
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Exceptions;
-using YAF.Types.Objects;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Exceptions;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Sending several mails at once (<see cref="MailService.SendAllAsync"/>) against a small smtp server.

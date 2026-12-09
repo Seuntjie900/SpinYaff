@@ -24,9 +24,9 @@
 
 using System.Collections.Generic;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
-namespace YAF.Types.InputModels;
+namespace SpinYaff.Types.InputModels;
 
 /// <summary>
 /// The input model.

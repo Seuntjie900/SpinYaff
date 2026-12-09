@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
-using YAF.Types.Objects.Language;
+using SpinYaff.Types.Objects.Language;
 
 /// <summary>
 /// The texts of an extension: a language file (<c>english.json</c>, <c>german.json</c>...) in the format of the

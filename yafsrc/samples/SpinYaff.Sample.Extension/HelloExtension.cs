@@ -24,8 +24,8 @@
 
 namespace Sample.HelloExtension;
 
-using YAF.Core.Extensibility;
-using YAF.Types.Interfaces;
+using SpinYaff.Core.Extensibility;
+using SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// A small extension of the forum: three pages (for everyone, for members, for admins), an entry of the main menu,

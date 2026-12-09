@@ -24,7 +24,7 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Types.Interfaces.Events;
+namespace SpinYaff.Types.Interfaces.Events;
 
 /// <summary>
 /// The interface for DI classes that handle async TEvent

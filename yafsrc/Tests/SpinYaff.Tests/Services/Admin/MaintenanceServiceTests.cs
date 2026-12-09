@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Admin;
+namespace SpinYaff.Tests.Services.Admin;
 
 using System;
 using System.Collections.Generic;
@@ -36,12 +36,12 @@ using MimeKit;
 using NSubstitute;
 
 
-using YAF.Core.Services.Admin;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Services.Admin;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// <see cref="IMaintenanceService"/>, <see cref="IEventLogService"/> and <see cref="IMailAdminService"/>.

@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The read side of the members: the profile of a user, the account page, the team, the active users and the

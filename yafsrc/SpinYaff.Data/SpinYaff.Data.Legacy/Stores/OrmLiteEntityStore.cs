@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Stores;
+namespace SpinYaff.Data.Legacy.Stores;
 
 using System;
 using System.Collections;
@@ -32,7 +32,7 @@ using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
 
-using YAF.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Interfaces.Data.Stores;
 
 /// <summary>
 /// The OrmLite implementation of <see cref="IEntityStore{T}"/> (the bodies of the former generic repository

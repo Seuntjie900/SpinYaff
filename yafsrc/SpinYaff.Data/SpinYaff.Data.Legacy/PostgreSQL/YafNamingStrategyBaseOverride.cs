@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.PostgreSQL;
+namespace SpinYaff.Data.Legacy.PostgreSQL;
 
 /// <summary>
 /// The YAF naming strategy base override.

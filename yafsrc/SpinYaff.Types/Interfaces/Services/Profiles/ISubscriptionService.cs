@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Constants;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
-using YAF.Types.Objects;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The subscriptions of a user: the watched forums and topics and the notification settings (the subscriptions

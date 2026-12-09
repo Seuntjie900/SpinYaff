@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Security.Authorization;
+namespace SpinYaff.Core.Security.Authorization;
 
 /// <summary>
 /// The names of the authorization policies of the forum (<see cref="ForumAuthorizationServiceCollectionExtensions.AddForumAuthorization"/>),

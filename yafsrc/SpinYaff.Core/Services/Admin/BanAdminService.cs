@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Collections.Generic;
@@ -33,14 +33,14 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Constants;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The ban lists of the board (moved from the Banned* pages).
@@ -150,7 +150,7 @@ internal class BanAdminService : IBanAdminService, IHaveServiceLocator
         {
             this.Get<ILogger<BanAdminService>>().Log(
                 admin.UserId,
-                " YAF.Pages.Admin.bannedip",
+                " SpinYaff.Pages.Admin.bannedip",
                 $"IP or mask {mask} was deleted by {admin.User.DisplayOrUserName()}.",
                 EventLogTypes.IpBanLifted);
         }

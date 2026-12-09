@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Cache;
+namespace SpinYaff.Core.Services.Cache;
 
 using System;
 using System.Collections.Generic;

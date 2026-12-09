@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Identity;
+namespace SpinYaff.Core.Identity;
 
 using System;
 using System.Collections.Generic;
@@ -32,7 +32,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
-using YAF.Core.Membership;
+using SpinYaff.Core.Membership;
 
 /// <summary>
 /// The asp net users manager.

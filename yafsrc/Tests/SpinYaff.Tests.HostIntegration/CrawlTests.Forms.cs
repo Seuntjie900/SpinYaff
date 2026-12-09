@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration;
+namespace SpinYaff.Tests.HostIntegration;
 
 using System.Text.RegularExpressions;
 
 using AngleSharp.Html.Parser;
 
-using YAF.Tests.HostIntegration.TestInfrastructure;
+using SpinYaff.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
 /// Submits every form of the pages with the values the page shows (empty text fields get a text), like a user

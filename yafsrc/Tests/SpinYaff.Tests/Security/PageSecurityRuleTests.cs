@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Security;
+namespace SpinYaff.Tests.Security;
 
 using System.Security.Claims;
 using System.Threading.Tasks;
@@ -37,19 +37,19 @@ using Microsoft.AspNetCore.Routing;
 
 using NSubstitute;
 
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Handlers;
-using YAF.Core.Model;
-using YAF.Core.Security;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Pages;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Handlers;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Security;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The page security rules that the pages of the forum don't use (roles, forum right, policy), custom rules, the

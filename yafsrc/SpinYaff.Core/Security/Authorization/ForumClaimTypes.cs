@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Security.Authorization;
+namespace SpinYaff.Core.Security.Authorization;
 
 /// <summary>
 /// The claims the forum adds to the user of a request (<see cref="ForumClaimsTransformation"/>). The groups of the

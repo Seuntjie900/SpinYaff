@@ -24,7 +24,7 @@
 
 using Microsoft.AspNetCore.Http;
 
-namespace YAF.Web.BBCodes;
+namespace SpinYaff.Web.BBCodes;
 
 using OEmbed.Core.Interfaces;
 

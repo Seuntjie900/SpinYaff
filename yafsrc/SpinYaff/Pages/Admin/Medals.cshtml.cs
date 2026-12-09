@@ -22,21 +22,21 @@
  * under the License.
  */
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Web;
 
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Types.EventProxies;
-using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// Administration Page for managing medals.

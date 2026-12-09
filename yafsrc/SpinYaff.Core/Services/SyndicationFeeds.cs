@@ -22,18 +22,18 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Collections.Generic;
 using System.ServiceModel.Syndication;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Core.Services.Syndication;
-using YAF.Core.Utilities.StringUtils;
-using YAF.Types.Constants;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services.Syndication;
+using SpinYaff.Core.Utilities.StringUtils;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The Syndication feeds.

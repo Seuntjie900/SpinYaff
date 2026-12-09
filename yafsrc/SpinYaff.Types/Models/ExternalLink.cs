@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Types.Models;
+namespace SpinYaff.Types.Models;
 
 /// <summary>
 /// A link of an entity of an extension (e.g. a submission of a content extension) to a topic or an attachment of the

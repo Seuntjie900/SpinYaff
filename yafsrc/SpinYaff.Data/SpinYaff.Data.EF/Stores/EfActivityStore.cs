@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Stores;
+namespace SpinYaff.Data.EF.Stores;
 
 using System;
 using System.Collections.Generic;
@@ -31,12 +31,12 @@ using System.Threading.Tasks;
 
 using Microsoft.EntityFrameworkCore;
 
-using YAF.Core.Model;
-using YAF.Core.Notifications;
-using YAF.Data.EF.Infrastructure;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Notifications;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The EF implementation of <see cref="IActivityStore"/> (50-07).

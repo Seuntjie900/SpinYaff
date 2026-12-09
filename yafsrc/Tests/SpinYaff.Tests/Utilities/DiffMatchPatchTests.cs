@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.Utilities;
+namespace SpinYaff.Tests.Utilities;
 
 using System.Text;
 
-using YAF.Core.Utilities.StringUtils;
+using SpinYaff.Core.Utilities.StringUtils;
 
 /// <summary>
 /// Tests for DiffMatchPatch (used by the message history diff view)

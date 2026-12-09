@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Navigation;
+namespace SpinYaff.Core.Navigation;
 
 using System.Collections.Generic;
 
-using YAF.Types.Navigation;
+using SpinYaff.Types.Navigation;
 
 /// <summary>
 /// The entries of the forum in the admin menu and the host menu (the same entries, order, icons and texts as the

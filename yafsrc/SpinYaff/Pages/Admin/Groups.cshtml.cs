@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Threading.Tasks;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Primary administrator interface for groups/roles editing.

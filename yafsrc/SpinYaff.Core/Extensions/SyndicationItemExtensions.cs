@@ -22,16 +22,16 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 using System;
 using System.Collections.Generic;
 using System.ServiceModel.Syndication;
 
-using YAF.Core.Context;
-using YAF.Core.Services.Syndication;
-using YAF.Types.Extensions;
-using YAF.Types.Interfaces;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Services.Syndication;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Interfaces;
 
 using DateTime = System.DateTime;
 

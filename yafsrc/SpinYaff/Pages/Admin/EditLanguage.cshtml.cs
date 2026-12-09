@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.Json;
 
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Types.Extensions;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Objects;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Logging;
@@ -227,7 +227,7 @@ public class EditLanguageModel : AdminPage
 
         if (page is null)
         {
-            page = new YAF.Types.Objects.Language.Page { Name = pageName, Resource = [] };
+            page = new SpinYaff.Types.Objects.Language.Page { Name = pageName, Resource = [] };
             translationResource.Resources.Page.Add(page);
         }
 
@@ -241,7 +241,7 @@ public class EditLanguageModel : AdminPage
 
                 if (resource is null)
                 {
-                    resource = new YAF.Types.Objects.Language.Resource { Tag = translation.ResourceName };
+                    resource = new SpinYaff.Types.Objects.Language.Resource { Tag = translation.ResourceName };
                     page.Resource.Add(resource);
                 }
 
@@ -366,10 +366,10 @@ public class EditLanguageModel : AdminPage
         this.FileName = x;
 
         // the pages of the extensions are not in the language files of the forum, they are shown read only
-        this.ExtensionPages = YAF.Core.Services.Localization.LanguageResourceMerger.GetSourcePages(
+        this.ExtensionPages = SpinYaff.Core.Services.Localization.LanguageResourceMerger.GetSourcePages(
             this.translations.Select(t => t.PageName).Distinct(),
             x,
-            [.. this.Get<IEnumerable<YAF.Types.Interfaces.Services.ILanguageResourceSource>>()])
+            [.. this.Get<IEnumerable<SpinYaff.Types.Interfaces.Services.ILanguageResourceSource>>()])
             .Where(s => s.Pages.Count > 0).ToList();
 
         this.Locals = this.translations.FindAll(check => check.PageName.Equals(this.Input.Pages));

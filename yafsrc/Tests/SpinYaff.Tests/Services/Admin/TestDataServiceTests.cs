@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Admin;
+namespace SpinYaff.Tests.Services.Admin;
 
 using System;
 using System.Threading.Tasks;
@@ -30,11 +30,11 @@ using System.Threading.Tasks;
 using Autofac;
 
 
-using YAF.Core.Services.Admin;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.InputModels;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
+using SpinYaff.Core.Services.Admin;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.InputModels;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// <see cref="ITestDataService"/>: the test data generator.

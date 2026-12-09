@@ -11,7 +11,7 @@
         <Variables />
         <UseModule>true</UseModule>
         <UseToolbar>true</UseToolbar>
-        <ModuleClass>YAF.Web.BBCodes.MediaBBCodeModule, YAF.Web</ModuleClass>
+        <ModuleClass>SpinYaff.Web.BBCodes.MediaBBCodeModule, SpinYaff.Web</ModuleClass>
         <ExecOrder>1</ExecOrder>
     </YafBBCode>
 	<YafBBCode>
@@ -73,7 +73,7 @@
     <Variables></Variables>
     <UseModule>true</UseModule>
     <UseToolbar>false</UseToolbar>
-    <ModuleClass>YAF.Web.BBCodes.SpoilerBBCodeModule, YAF.Web</ModuleClass>
+    <ModuleClass>SpinYaff.Web.BBCodes.SpoilerBBCodeModule, SpinYaff.Web</ModuleClass>
     <ExecOrder>50</ExecOrder>
   </YafBBCode>
   <YafBBCode>
@@ -88,7 +88,7 @@
     <Variables></Variables>
     <UseModule>true</UseModule>
     <UseToolbar>false</UseToolbar>
-    <ModuleClass>YAF.Web.BBCodes.UserLinkBBCodeModule, YAF.Web</ModuleClass>
+    <ModuleClass>SpinYaff.Web.BBCodes.UserLinkBBCodeModule, SpinYaff.Web</ModuleClass>
     <ExecOrder>75</ExecOrder>
   </YafBBCode>
   <YafBBCode>
@@ -118,7 +118,7 @@
     <Variables></Variables>
     <UseModule>true</UseModule>
     <UseToolbar>false</UseToolbar>
-    <ModuleClass>YAF.Web.BBCodes.HideBBCodeModule, YAF.Web</ModuleClass>
+    <ModuleClass>SpinYaff.Web.BBCodes.HideBBCodeModule, SpinYaff.Web</ModuleClass>
     <ExecOrder>60</ExecOrder>
   </YafBBCode>
   <YafBBCode>
@@ -133,7 +133,7 @@
     <Variables>group</Variables>
     <UseModule>true</UseModule>
     <UseToolbar>false</UseToolbar>
-    <ModuleClass>YAF.Web.BBCodes.GroupHide, YAF.Web</ModuleClass>
+    <ModuleClass>SpinYaff.Web.BBCodes.GroupHide, SpinYaff.Web</ModuleClass>
     <ExecOrder>1</ExecOrder>
   </YafBBCode>
   <YafBBCode>
@@ -148,7 +148,7 @@
     <Variables>thanks</Variables>
     <UseModule>true</UseModule>
     <UseToolbar>false</UseToolbar>
-    <ModuleClass>YAF.Web.BBCodes.HideBBCodeModule, YAF.Web</ModuleClass>
+    <ModuleClass>SpinYaff.Web.BBCodes.HideBBCodeModule, SpinYaff.Web</ModuleClass>
     <ExecOrder>1</ExecOrder>
   </YafBBCode>
   <YafBBCode>
@@ -163,7 +163,7 @@
     <Variables></Variables>
     <UseModule>true</UseModule>
     <UseToolbar>false</UseToolbar>
-    <ModuleClass>YAF.Web.BBCodes.HideReplyThanksModule, YAF.Web</ModuleClass>
+    <ModuleClass>SpinYaff.Web.BBCodes.HideReplyThanksModule, SpinYaff.Web</ModuleClass>
     <ExecOrder>1</ExecOrder>
   </YafBBCode>
   <YafBBCode>
@@ -178,7 +178,7 @@
     <Variables></Variables>
     <UseModule>true</UseModule>
     <UseToolbar>false</UseToolbar>
-    <ModuleClass>YAF.Web.BBCodes.HideReplyModule, YAF.Web</ModuleClass>
+    <ModuleClass>SpinYaff.Web.BBCodes.HideReplyModule, SpinYaff.Web</ModuleClass>
     <ExecOrder>1</ExecOrder>
   </YafBBCode>
   <YafBBCode>
@@ -193,7 +193,7 @@
     <Variables>posts</Variables>
     <UseModule>true</UseModule>
     <UseToolbar>false</UseToolbar>
-    <ModuleClass>YAF.Web.BBCodes.HideBBCodeModule, YAF.Web</ModuleClass>
+    <ModuleClass>SpinYaff.Web.BBCodes.HideBBCodeModule, SpinYaff.Web</ModuleClass>
     <ExecOrder>2</ExecOrder>
   </YafBBCode>
   <YafBBCode>
@@ -208,7 +208,7 @@
     <Variables></Variables>
     <UseModule>true</UseModule>
     <UseToolbar>false</UseToolbar>
-    <ModuleClass>YAF.Web.BBCodes.AlbumImage, YAF.Web</ModuleClass>
+    <ModuleClass>SpinYaff.Web.BBCodes.AlbumImage, SpinYaff.Web</ModuleClass>
     <ExecOrder>30</ExecOrder>
   </YafBBCode>
   <YafBBCode>
@@ -223,7 +223,7 @@
     <Variables></Variables>
     <UseModule>true</UseModule>
     <UseToolbar>false</UseToolbar>
-    <ModuleClass>YAF.Web.BBCodes.Attach, YAF.Web</ModuleClass>
+    <ModuleClass>SpinYaff.Web.BBCodes.Attach, SpinYaff.Web</ModuleClass>
     <ExecOrder>31</ExecOrder>
   </YafBBCode>
   <YafBBCode>

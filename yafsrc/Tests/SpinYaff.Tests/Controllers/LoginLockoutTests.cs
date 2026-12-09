@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.Threading.Tasks;
 
@@ -33,15 +33,15 @@ using Microsoft.AspNetCore.Mvc;
 
 using NSubstitute;
 
-using YAF.Core.Controllers;
-using YAF.Core.Membership;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Flags;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Membership;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// Brute force protection of the login box: failed attempts lock the account, and a locked account

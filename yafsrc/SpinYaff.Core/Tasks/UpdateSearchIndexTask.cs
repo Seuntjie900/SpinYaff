@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Tasks;
+namespace SpinYaff.Core.Tasks;
 
 using System;
 using System.Threading;
@@ -30,8 +30,8 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The Update Search Index task.

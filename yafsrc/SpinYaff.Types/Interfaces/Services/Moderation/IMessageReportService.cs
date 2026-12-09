@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Threading.Tasks;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Reporting posts to the moderators.

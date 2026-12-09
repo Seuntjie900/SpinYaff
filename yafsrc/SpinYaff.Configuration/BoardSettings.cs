@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Configuration;
+namespace SpinYaff.Configuration;
 
 using System.ComponentModel;
 
@@ -47,7 +47,7 @@ public class BoardSettings
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="T:YAF.Configuration.BoardSettings" /> class.
+    /// Initializes a new instance of the <see cref="T:SpinYaff.Configuration.BoardSettings" /> class.
     /// </summary>
     /// <param name="boardId">The board identifier.</param>
     /// <param name="boardName">Name of the board.</param>

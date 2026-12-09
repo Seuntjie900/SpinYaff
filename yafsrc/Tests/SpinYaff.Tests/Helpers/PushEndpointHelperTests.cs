@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 /// <summary>
 /// Only https endpoints of the browser push services are used (<see cref="PushEndpointHelper"/>).

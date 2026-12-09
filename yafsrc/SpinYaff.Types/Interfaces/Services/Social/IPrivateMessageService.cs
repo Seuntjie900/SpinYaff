@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Threading.Tasks;
 
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The private messages (the messages page).

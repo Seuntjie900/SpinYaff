@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Data;
+namespace SpinYaff.Core.Data;
 
 using System;
 
 using Autofac.Core;
 
-using YAF.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Interfaces.Data.Stores;
 
 /// <summary>
 /// A repository that hands out the data stores bound to it (50-01).
@@ -57,7 +57,7 @@ internal interface IScopedRepository
 }
 
 /// <summary>
-/// The access from the repository extensions (the forwarders in <c>YAF.Core.Model</c>) to the data stores.
+/// The access from the repository extensions (the forwarders in <c>SpinYaff.Core.Model</c>) to the data stores.
 /// </summary>
 internal static class RepositoryStoreExtensions
 {
@@ -104,7 +104,7 @@ internal static class DataEngineStores
 internal static class DataStoreRegistration
 {
     /// <summary>
-    /// Registers the stores of <c>YAF.Core.Data.Stores</c>, which only use the generic operations of the repository,
+    /// Registers the stores of <c>SpinYaff.Core.Data.Stores</c>, which only use the generic operations of the repository,
     /// as their store interfaces. A store is bound to the repository it is resolved for, so it is created per
     /// dependency.
     /// </summary>
@@ -113,7 +113,7 @@ internal static class DataStoreRegistration
     {
         builder.RegisterAssemblyTypes(typeof(DataStoreRegistration).Assembly)
             .Where(
-                t => t.Namespace == "YAF.Core.Data.Stores" && t.Name.EndsWith("Store", StringComparison.Ordinal) &&
+                t => t.Namespace == "SpinYaff.Core.Data.Stores" && t.Name.EndsWith("Store", StringComparison.Ordinal) &&
                      !t.IsAbstract && !t.IsGenericTypeDefinition)
             .AsImplementedInterfaces().InstancePerDependency();
     }

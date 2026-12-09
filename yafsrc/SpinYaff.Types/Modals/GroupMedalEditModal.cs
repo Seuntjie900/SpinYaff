@@ -24,7 +24,7 @@
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-namespace YAF.Types.Modals;
+namespace SpinYaff.Types.Modals;
 
 /// <summary>
 /// Class GroupMedalEditModal.

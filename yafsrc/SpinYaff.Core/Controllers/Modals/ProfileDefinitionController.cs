@@ -25,14 +25,14 @@
 using System;
 using System.Threading.Tasks;
 
-namespace YAF.Core.Controllers.Modals;
+namespace SpinYaff.Core.Controllers.Modals;
 
-using YAF.Core.BasePages;
-using YAF.Core.Filters;
-using YAF.Types.Attributes;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Filters;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Profile Definition Controller

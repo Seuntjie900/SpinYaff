@@ -24,13 +24,13 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
-using YAF.Core.Extensions;
+using SpinYaff.Core.Extensions;
 
-using YAF.Types.Extensions;
-using YAF.Types.Flags;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// Admin Page for Editing or Creating an Forum Access Mask

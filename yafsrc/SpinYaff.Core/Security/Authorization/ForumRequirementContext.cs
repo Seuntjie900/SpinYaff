@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Security.Authorization;
+namespace SpinYaff.Core.Security.Authorization;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// What a <see cref="IForumRequirement"/> checks: the user of the forum, the resource and the services.

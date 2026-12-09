@@ -24,7 +24,7 @@
 
 using System.ComponentModel;
 
-namespace YAF.Types.Models;
+namespace SpinYaff.Types.Models;
 
 /// <summary>
 ///     A class which represents the yaf_vaccess_null views.

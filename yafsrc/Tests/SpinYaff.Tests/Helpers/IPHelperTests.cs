@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 using System.Net;
 using System.Threading.Tasks;
@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 
 /// <summary>
-/// YAF.Core.Helpers IPHelper Tests
+/// SpinYaff.Core.Helpers IPHelper Tests
 /// </summary>
 [TestFixture]
 [NonParallelizable]

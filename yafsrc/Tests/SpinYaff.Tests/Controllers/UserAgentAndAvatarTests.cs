@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.IO;
 using System.Threading.Tasks;
@@ -35,19 +35,19 @@ using Microsoft.Extensions.Logging;
 using NSubstitute;
 
 
-using YAF.Core.Controllers;
-using YAF.Core.Extensions;
-using YAF.Core.Controllers.Modals;
-using YAF.Core.Events;
-using YAF.Core.Events.Cache;
-using YAF.Core.Middleware;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Modals;
-using YAF.Types.Models;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Controllers.Modals;
+using SpinYaff.Core.Events;
+using SpinYaff.Core.Events.Cache;
+using SpinYaff.Core.Middleware;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Banned user agents (middleware and admin dialog) and the avatar images.

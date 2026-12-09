@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration;
+namespace SpinYaff.Tests.HostIntegration;
 
-using YAF.Tests.HostIntegration.TestInfrastructure;
+using SpinYaff.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
 /// The same application without an identity setup of its own: the forum sets up identity and stores it in its database.

@@ -4,8 +4,8 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <IsTestProject>true</IsTestProject>
-    <RootNamespace>YAF.Tests.EfParity</RootNamespace>
-    <AssemblyName>YAF.Tests.EfParity</AssemblyName>
+    <RootNamespace>SpinYaff.Tests.EfParity</RootNamespace>
+    <AssemblyName>SpinYaff.Tests.EfParity</AssemblyName>
   </PropertyGroup>
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />

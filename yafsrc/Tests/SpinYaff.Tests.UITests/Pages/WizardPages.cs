@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.UITests.Pages;
+namespace SpinYaff.Tests.UITests.Pages;
 
 /// <summary>Step 1 – Welcome page.</summary>
 public sealed class WelcomePage(IPage page) : BasePage(page)

@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Data;
+namespace SpinYaff.Types.Interfaces.Data;
 
-using YAF.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Events;
 
 /// <summary>
 /// The Repository interface.

@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Security.PageRules;
+namespace SpinYaff.Core.Security.PageRules;
 
 using System.Threading.Tasks;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// When the host application manages the accounts, the account management pages of the forum are not available

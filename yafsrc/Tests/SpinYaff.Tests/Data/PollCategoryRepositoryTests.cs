@@ -22,18 +22,18 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using System.Threading.Tasks;
 
 
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Poll and category repositories.

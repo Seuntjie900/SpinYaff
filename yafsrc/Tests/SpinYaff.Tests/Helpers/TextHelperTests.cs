@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
-using YAF.Configuration;
+using SpinYaff.Configuration;
 
 /// <summary>
 /// Tests for the text related helpers: StringHelper, HtmlTagHelper, UrlRewriteHelper and BBCodeHelper

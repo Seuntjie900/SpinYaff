@@ -23,11 +23,11 @@
  */
 
 
-namespace YAF.Data.EF.PostgreSQL;
+namespace SpinYaff.Data.EF.PostgreSQL;
 
 using Autofac;
 
-using YAF.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Data;
 
 /// <summary>
 /// Registers the PostgreSQL provider of the EF data layer (50-05).

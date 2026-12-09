@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.EventProxies;
+namespace SpinYaff.Types.EventProxies;
 
 using System.Runtime.Caching;
 
-using YAF.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Events;
 
 /// <summary>
 /// The cache item removed event.

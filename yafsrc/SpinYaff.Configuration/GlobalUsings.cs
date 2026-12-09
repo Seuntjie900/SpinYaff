@@ -5,6 +5,6 @@ global using System.Collections.Generic;
 global using System.Globalization;
 global using System.Linq;
 
-global using YAF.Configuration.Pattern;
-global using YAF.Types.Constants;
-global using YAF.Types.Extensions;
+global using SpinYaff.Configuration.Pattern;
+global using SpinYaff.Types.Constants;
+global using SpinYaff.Types.Extensions;

@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity;
+namespace SpinYaff.Tests.EfParity;
 
 using System.Security.Claims;
 using System.Threading;
 
 using Microsoft.AspNetCore.Identity;
 
-using YAF.Core.Identity;
-using YAF.Tests.EfParity.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Models.Identity;
+using SpinYaff.Core.Identity;
+using SpinYaff.Tests.EfParity.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// 50-10: the identity stores of the forum (<see cref="UserStore"/>, <see cref="RoleStore"/>) only use the generic

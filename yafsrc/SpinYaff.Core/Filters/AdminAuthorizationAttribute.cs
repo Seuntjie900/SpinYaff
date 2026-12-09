@@ -22,24 +22,24 @@
  * under the License.
  */
 
-namespace YAF.Core.Filters;
+namespace SpinYaff.Core.Filters;
 
 using Microsoft.AspNetCore.Authorization;
 
 using System;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Class AdminAuthorizationAttribute.
 /// Implements the <see cref="AuthorizeAttribute" />
 /// Implements the <see cref="Microsoft.AspNetCore.Mvc.Filters.IAuthorizationFilter" />
-/// Implements the <see cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// Implements the <see cref="SpinYaff.Types.Interfaces.IHaveServiceLocator" />
 /// </summary>
 /// <seealso cref="AuthorizeAttribute" />
 /// <seealso cref="Microsoft.AspNetCore.Mvc.Filters.IAuthorizationFilter" />
-/// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// <seealso cref="SpinYaff.Types.Interfaces.IHaveServiceLocator" />
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method, AllowMultiple = true)]
 public class AdminAuthorizationAttribute : AuthorizeAttribute, IAuthorizationFilter, IHaveServiceLocator
 {

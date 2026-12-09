@@ -24,10 +24,10 @@
 
 using Microsoft.Extensions.Configuration;
 
-using YAF.Core.Context;
-using YAF.Types.Interfaces;
+using SpinYaff.Core.Context;
+using SpinYaff.Types.Interfaces;
 
-namespace YAF.Data.Legacy.Sqlite;
+namespace SpinYaff.Data.Legacy.Sqlite;
 
 using Microsoft.Data.Sqlite;
 

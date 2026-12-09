@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Modals;
+namespace SpinYaff.Types.Modals;
 
 /// <summary>
 /// Class ModForumUserModal.

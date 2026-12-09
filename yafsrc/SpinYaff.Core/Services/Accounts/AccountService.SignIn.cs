@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Accounts;
+namespace SpinYaff.Core.Services.Accounts;
 
 using System;
 using System.Linq;
@@ -34,16 +34,16 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Caching.Memory;
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Helpers;
-using YAF.Core.Identity;
-using YAF.Core.Model;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Accounts;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Identity;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Accounts;
 
 /// <summary>
 /// The e-mail verification, sign in and out, the password and deleting the own account.

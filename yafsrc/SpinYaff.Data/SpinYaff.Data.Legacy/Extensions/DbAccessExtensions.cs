@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 /// <summary>
 /// The db access extensions.

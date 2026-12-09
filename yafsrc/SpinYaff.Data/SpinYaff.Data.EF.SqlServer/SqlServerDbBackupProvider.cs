@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.SqlServer;
+namespace SpinYaff.Data.EF.SqlServer;
 
 using System;
 using System.Collections.Generic;
@@ -31,12 +31,12 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Hosting;
-using YAF.Data.EF.Infrastructure;
-using YAF.Types.Extensions;
-using YAF.Types.Interfaces;
-using YAF.Configuration;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Objects;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Configuration;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The SQL Server database backup (BACKUP DATABASE ... TO DISK). SQL Server writes the file itself, on its own disk:

@@ -24,13 +24,13 @@
 
 using System;
 
-namespace YAF.Core.Events;
+namespace SpinYaff.Core.Events;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Ban user (Adds IP/Email/Name to internal Spam Check List)

@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Objects.Commands.Accounts;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Objects.Commands.Accounts;
 
 /// <summary>
 /// The Admin Page for manually user registration

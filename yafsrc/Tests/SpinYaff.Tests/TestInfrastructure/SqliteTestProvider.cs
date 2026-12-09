@@ -24,7 +24,7 @@
 
 
 // The tests run on System.Data.SQLite, or on Microsoft.Data.Sqlite with
-// dotnet test -p:SqliteProvider=Microsoft.Data.Sqlite (YAFNET.Data.Sqlite.Data, the provider of YAF-SqliteData.csproj).
+// dotnet test -p:SqliteProvider=Microsoft.Data.Sqlite (SpinYaff.Data.Sqlite.Data, the provider of SpinYaff-SqliteData.csproj).
 // The aliases let the tests use the names of System.Data.SQLite for both.
 #if MICROSOFT_DATA_SQLITE
 global using SQLiteConnection = Microsoft.Data.Sqlite.SqliteConnection;
@@ -34,7 +34,7 @@ global using SQLiteFactory = Microsoft.Data.Sqlite.SqliteFactory;
 global using System.Data.SQLite;
 #endif
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 /// <summary>
 /// What differs between System.Data.SQLite and Microsoft.Data.Sqlite in the tests.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Flags;
+namespace SpinYaff.Types.Flags;
 
 /// <summary>
 /// Abstract class as a foundation for various flags implementations

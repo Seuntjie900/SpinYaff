@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Configuration;
+namespace SpinYaff.Configuration;
 
 /// <summary>
 /// Class provides glue/settings transfer between YAF forum control and base classes

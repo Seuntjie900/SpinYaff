@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Removing a poll and voting (moved from the poll controller).

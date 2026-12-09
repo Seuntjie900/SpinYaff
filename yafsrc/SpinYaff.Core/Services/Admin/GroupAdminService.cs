@@ -22,22 +22,22 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.EventProxies;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The roles (groups) of the board (moved from the Groups and EditGroup pages).

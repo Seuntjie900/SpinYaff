@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Notifications;
+namespace SpinYaff.Core.Notifications;
 
 using System.Collections.Generic;
 
-using YAF.Types.Notifications;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The notification types of the forum. The channels are the channels each notification uses today; the entries of

@@ -24,13 +24,13 @@
 
 using System.ComponentModel;
 
-namespace YAF.Types.Models;
+namespace SpinYaff.Types.Models;
 
 /// <summary>
 /// A class which represents the yaf_vaccess_user views.
-/// Implements the <see cref="YAF.Types.Interfaces.Data.IEntity" />
+/// Implements the <see cref="SpinYaff.Types.Interfaces.Data.IEntity" />
 /// </summary>
-/// <seealso cref="YAF.Types.Interfaces.Data.IEntity" />
+/// <seealso cref="SpinYaff.Types.Interfaces.Data.IEntity" />
 [Serializable]
 [EditorBrowsable(EditorBrowsableState.Never)]
 public class VaccessUser : IEntity

@@ -22,18 +22,18 @@
  * under the License.
  */
 
-using YAF.Core.Model;
-using YAF.Types.Attributes;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.OutputCaching;
 
-using YAF.Core.BasePages;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The Push Notification Subscription controller.

@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Tests.Pages;
+namespace SpinYaff.Tests.Pages;
 
 using System.IO;
 
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-using YAF.Configuration;
-using YAF.Core.Pages;
-using YAF.Types.Constants;
-using YAF.Types.Pages;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Pages;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The descriptors of the forum pages say what the page classes say: for every page model in

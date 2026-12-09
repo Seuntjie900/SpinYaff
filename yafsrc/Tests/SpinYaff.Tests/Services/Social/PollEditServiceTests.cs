@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Social;
+namespace SpinYaff.Tests.Services.Social;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -30,12 +30,12 @@ using System.Threading.Tasks;
 using Autofac;
 
 
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.InputModels;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.InputModels;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// <see cref="IPollService"/> (the PollEdit page).

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Notifications;
+namespace SpinYaff.Tests.Notifications;
 
 using System.Collections.Generic;
 using System.IO;
@@ -37,17 +37,17 @@ using Microsoft.AspNetCore.Hosting;
 using NSubstitute;
 
 
-using YAF.Core.BBCode;
-using YAF.Core.Extensions;
-using YAF.Core.Notifications;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
-using YAF.Types.Objects;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Notifications;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The notification service and the channels of the forum (40-04): a request of a test type ends as a row in the

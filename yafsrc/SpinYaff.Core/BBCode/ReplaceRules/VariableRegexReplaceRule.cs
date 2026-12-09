@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.BBCode.ReplaceRules;
+namespace SpinYaff.Core.BBCode.ReplaceRules;
 
 using System.Text.RegularExpressions;
 using System.Web;

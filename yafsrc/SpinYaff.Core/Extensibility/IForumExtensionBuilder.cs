@@ -22,16 +22,16 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensibility;
+namespace SpinYaff.Core.Extensibility;
 
 using System;
 using System.Reflection;
 
 using Microsoft.AspNetCore.Authorization;
 
-using YAF.Core.Security;
-using YAF.Types.Notifications;
-using YAF.Types.Navigation;
+using SpinYaff.Core.Security;
+using SpinYaff.Types.Notifications;
+using SpinYaff.Types.Navigation;
 
 /// <summary>
 /// Adds the parts of an extension to the forum (<see cref="IForumExtension.ConfigureForum"/>).

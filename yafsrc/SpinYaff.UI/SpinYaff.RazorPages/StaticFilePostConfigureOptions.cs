@@ -27,7 +27,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 
-namespace YAF.RazorPages;
+namespace SpinYaff.RazorPages;
 
 /// <summary>
 /// Configures the StaticFileOptions type.

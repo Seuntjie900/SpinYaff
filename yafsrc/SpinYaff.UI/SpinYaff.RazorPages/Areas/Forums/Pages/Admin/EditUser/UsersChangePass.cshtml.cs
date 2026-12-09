@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Types.Extensions;
+using SpinYaff.Types.Extensions;
 
-namespace YAF.Pages.Admin.EditUser;
+namespace SpinYaff.Pages.Admin.EditUser;
 
 using System.Linq;
 using System.Threading.Tasks;
@@ -34,20 +34,20 @@ using Microsoft.AspNetCore.Mvc;
 
 using MimeKit;
 
-using YAF.Configuration;
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Class UsersChangePassModel.
-/// Implements the <see cref="YAF.Core.BasePages.AdminPage" />
+/// Implements the <see cref="SpinYaff.Core.BasePages.AdminPage" />
 /// </summary>
-/// <seealso cref="YAF.Core.BasePages.AdminPage" />
+/// <seealso cref="SpinYaff.Core.BasePages.AdminPage" />
 public class UsersChangePassModel : AdminPage
 {
     /// <summary>

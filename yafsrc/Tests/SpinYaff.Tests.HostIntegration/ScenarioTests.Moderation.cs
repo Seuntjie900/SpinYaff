@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration;
+namespace SpinYaff.Tests.HostIntegration;
 
 using AngleSharp.Html.Parser;
 
-using YAF.Tests.HostIntegration.TestInfrastructure;
+using SpinYaff.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
 /// Moderating the topics of a forum (lock, unlock, move, delete) and restoring a deleted topic in the admin.

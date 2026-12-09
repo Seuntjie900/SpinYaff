@@ -23,18 +23,18 @@
  */
 
 
-namespace YAF.Data.EF.Infrastructure;
+namespace SpinYaff.Data.EF.Infrastructure;
 
 using System;
 
 using Autofac;
 using Autofac.Core;
 
-using YAF.Core.Data;
-using YAF.Types.Interfaces.Data.Stores;
+using SpinYaff.Core.Data;
+using SpinYaff.Types.Interfaces.Data.Stores;
 
 /// <summary>
-/// The EF data layer (50-05): the context factory, and the EF stores of <c>YAF.Data.EF.Stores</c>, registered as
+/// The EF data layer (50-05): the context factory, and the EF stores of <c>SpinYaff.Data.EF.Stores</c>, registered as
 /// their store interfaces: the stores of the repositories (50-14). The EF providers (<see cref="IYafDbProvider"/>) are
 /// registered by the modules of their assemblies.
 /// </summary>
@@ -47,7 +47,7 @@ internal class EfDataModule : Module
 
         builder.RegisterAssemblyTypes(typeof(EfDataModule).Assembly)
             .Where(
-                t => t.Namespace == "YAF.Data.EF.Stores" && t.Name.StartsWith("Ef", StringComparison.Ordinal) &&
+                t => t.Namespace == "SpinYaff.Data.EF.Stores" && t.Name.StartsWith("Ef", StringComparison.Ordinal) &&
                      t.Name.EndsWith("Store", StringComparison.Ordinal) && !t.IsAbstract && !t.IsGenericTypeDefinition)
             .AsImplementedInterfaces().InstancePerDependency();
 

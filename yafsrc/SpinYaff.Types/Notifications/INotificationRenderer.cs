@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Types.Notifications;
+namespace SpinYaff.Types.Notifications;
 
 using System.Threading;
 using System.Threading.Tasks;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Shows the notifications of a type in the notification list (<see cref="NotificationType.RendererType"/>), instead of

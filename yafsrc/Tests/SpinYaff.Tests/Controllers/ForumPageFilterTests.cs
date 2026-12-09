@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.Threading.Tasks;
 
@@ -36,18 +36,18 @@ using Microsoft.AspNetCore.Routing;
 
 using NSubstitute;
 
-using YAF.Core.BasePages;
-using YAF.Core.Extensions;
-using YAF.Core.Handlers;
-using YAF.Core.Pages;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.EventProxies;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Handlers;
+using SpinYaff.Core.Pages;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// The security checks every forum page runs before its handler (<see cref="ForumPage.OnPageHandlerExecutionAsync"/>).

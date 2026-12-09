@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.IO;
 using System.Text;
@@ -37,22 +37,22 @@ using Microsoft.AspNetCore.Mvc;
 using NSubstitute;
 using NSubstitute.ExceptionExtensions;
 
-using YAF.Core.Controllers.Modals;
-using YAF.Core.Data;
-using YAF.Core.Events;
-using YAF.Core.Extensions;
-using YAF.Core.Services.Import;
-using YAF.Data.Legacy;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Exceptions;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Controllers.Modals;
+using SpinYaff.Core.Data;
+using SpinYaff.Core.Events;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services.Import;
+using SpinYaff.Data.Legacy;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Exceptions;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The admin import dialogs (banned e-mails, user agents, spam words), the banned user agent dialog

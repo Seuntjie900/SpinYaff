@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using System.Threading.Tasks;
 
-using YAF.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Events;
 
 /// <summary>
 /// An <see cref="IRaiseEvent"/> / <see cref="IRaiseEventAsync"/> that runs no handlers and

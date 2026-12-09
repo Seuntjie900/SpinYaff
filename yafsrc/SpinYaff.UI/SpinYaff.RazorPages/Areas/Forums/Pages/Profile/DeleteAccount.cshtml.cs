@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Pages.Profile;
+namespace SpinYaff.Pages.Profile;
 
 using System.Threading.Tasks;
 
-using YAF.Core.Extensions;
-using YAF.Types.Objects.Commands.Accounts;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Objects.Commands.Accounts;
 
 /// <summary>
 /// User Page To Delete (deactivate) his account

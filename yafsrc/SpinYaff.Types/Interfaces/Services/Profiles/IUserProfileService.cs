@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Collections.Generic;
 using System.IO;
@@ -30,10 +30,10 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using YAF.Types.InputModels;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Profiles;
+using SpinYaff.Types.InputModels;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Profiles;
 
 /// <summary>
 /// The profile and the settings of a user (the profile pages). A user changes the own profile, an admin the

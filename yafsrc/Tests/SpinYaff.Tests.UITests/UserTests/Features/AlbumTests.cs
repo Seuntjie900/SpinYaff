@@ -27,9 +27,9 @@ using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.UserTests.Features;
+namespace SpinYaff.Tests.UITests.UserTests.Features;
 
 /// <summary>
 /// The user album tests.

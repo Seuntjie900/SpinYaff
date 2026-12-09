@@ -27,9 +27,9 @@ using Microsoft.AspNetCore.Mvc;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
-namespace YAF.Types.InputModels;
+namespace SpinYaff.Types.InputModels;
 
 /// <summary>
 /// The input model.

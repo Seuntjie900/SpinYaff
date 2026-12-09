@@ -24,9 +24,9 @@
 
 using HtmlProperties;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.UserTests.Authentication;
+namespace SpinYaff.Tests.UITests.UserTests.Authentication;
 
 /// <summary>
 /// The login/log off user tester.

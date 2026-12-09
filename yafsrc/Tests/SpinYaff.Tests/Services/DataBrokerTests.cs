@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Threading.Tasks;
 
@@ -31,16 +31,16 @@ using Autofac;
 using NSubstitute;
 
 
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// <see cref="DataBroker"/>: the per-request page load (who is where, with which access) and cached lookups.
@@ -75,7 +75,7 @@ public class DataBrokerTests
         this.board = new TestBoardContext(
             b =>
             {
-                b.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
+                b.Register(c => new SpinYaff.Core.Services.DataBroker(c.Resolve<SpinYaff.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
                 b.RegisterInstance(aspNetUsers).As<IAspNetUsersHelper>();
             },
             useDatabase: true);

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Profiles;
+namespace SpinYaff.Tests.Services.Profiles;
 
 using System.Linq;
 using System.Threading.Tasks;
@@ -30,10 +30,10 @@ using System.Threading.Tasks;
 using Autofac;
 
 
-using YAF.Core.Services.Profiles;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
+using SpinYaff.Core.Services.Profiles;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The service methods of the attachment, avatar and user controllers: the own attachments of the editor, the

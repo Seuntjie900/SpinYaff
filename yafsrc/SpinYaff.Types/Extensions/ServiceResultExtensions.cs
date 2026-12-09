@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.Extensions;
+namespace SpinYaff.Types.Extensions;
 
 using System.Globalization;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Shows the errors of a <see cref="ServiceResult"/>.

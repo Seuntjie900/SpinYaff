@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 using System.Collections.Generic;
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// The kind of an expected failure of a service call, so a page can choose between

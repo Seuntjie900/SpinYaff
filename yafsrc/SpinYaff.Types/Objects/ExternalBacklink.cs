@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 /// <summary>
 /// The link of a topic back to the entity of an extension (see <see cref="Interfaces.Services.IExternalLinkRenderer"/>).

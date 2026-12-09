@@ -24,12 +24,12 @@
 
 using System;
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 using System.Collections.Generic;
 
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The PageLink Extensions

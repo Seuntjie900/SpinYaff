@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects.Commands.Admin;
+namespace SpinYaff.Types.Objects.Commands.Admin;
 
 using System.Collections.Generic;
 
-using YAF.Types.Flags;
-using YAF.Types.Models;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Saves an access mask of the board.

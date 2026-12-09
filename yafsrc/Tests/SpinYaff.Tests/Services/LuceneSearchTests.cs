@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Globalization;
 using System.IO;
@@ -40,14 +40,14 @@ using Lucene.Net.Util;
 
 using NSubstitute;
 
-using YAF.Core.BBCode;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Exceptions;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Objects;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Exceptions;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The real Lucene <see cref="Search"/> service against an index in a temp web root, with forum
@@ -618,7 +618,7 @@ public class LuceneSearchTests
         // the event log entries of the errors
         var logged = this.searchLogger.ReceivedCalls()
             .SelectMany(call => call.GetArguments())
-            .OfType<YAF.Types.Models.EventLog>()
+            .OfType<SpinYaff.Types.Models.EventLog>()
             .Select(entry => entry.Exception)
             .ToList();
 

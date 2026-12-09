@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Stores;
+namespace SpinYaff.Data.EF.Stores;
 
 using System;
 using System.Collections;
@@ -36,10 +36,10 @@ using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
-using YAF.Data.EF.Infrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Data.Stores;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Data.Stores;
 
 /// <summary>
 /// The generic data operations on EF Core (50-06): the same results and repository events as

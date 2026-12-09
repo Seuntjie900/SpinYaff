@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.MiddlewareTests;
+namespace SpinYaff.Tests.MiddlewareTests;
 
 /// <summary>
 /// Runs once for the whole test assembly, after all fixtures are done.

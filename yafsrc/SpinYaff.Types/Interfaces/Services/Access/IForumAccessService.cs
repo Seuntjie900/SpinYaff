@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Constants;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The rights of any user in any forum ("can user X do Y in forum Z").

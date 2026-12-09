@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System;
 using System.Collections.Generic;
 
 using Microsoft.AspNetCore.Authorization;
 
-using YAF.Core.BasePages;
-using YAF.Types.Constants;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The Friends controller.

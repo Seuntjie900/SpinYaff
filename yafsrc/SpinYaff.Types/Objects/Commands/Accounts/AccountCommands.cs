@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects.Commands.Accounts;
+namespace SpinYaff.Types.Objects.Commands.Accounts;
 
 using System.Collections.Generic;
 
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// A new account (the register page or an admin).

@@ -20,7 +20,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Handlers;
+namespace SpinYaff.Core.Handlers;
 
 using System;
 

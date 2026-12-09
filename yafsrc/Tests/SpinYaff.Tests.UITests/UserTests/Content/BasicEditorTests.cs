@@ -24,9 +24,9 @@
 
 using System.Text.RegularExpressions;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.UserTests.Content;
+namespace SpinYaff.Tests.UITests.UserTests.Content;
 
 /// <summary>
 /// The BB code editor of the post pages, it is used when the WYSIWYG editor is turned off in the host settings

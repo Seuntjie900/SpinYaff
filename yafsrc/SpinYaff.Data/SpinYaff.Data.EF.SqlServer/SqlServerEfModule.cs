@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.SqlServer;
+namespace SpinYaff.Data.EF.SqlServer;
 
 using Autofac;
 
-using YAF.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Data;
 
 /// <summary>
 /// Registers the SQL Server provider of the EF data layer (50-13).

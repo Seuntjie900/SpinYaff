@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Web.Extensions;
+namespace SpinYaff.Web.Extensions;
 
-using YAF.Core.BasePages;
+using SpinYaff.Core.BasePages;
 
 /// <summary>
 /// Class ForumPageExtensions.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Stores;
+namespace SpinYaff.Data.EF.Stores;
 
 using System;
 using System.Collections.Generic;
@@ -33,13 +33,13 @@ using Microsoft.Extensions.Logging;
 
 using Microsoft.EntityFrameworkCore;
 
-using YAF.Core.Model;
-using YAF.Types.Constants;
-using YAF.Data.EF.Infrastructure;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Constants;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The EF implementation of <see cref="IMessageStore"/> (50-08).

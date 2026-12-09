@@ -26,7 +26,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Text.Json.Serialization;
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 /// <summary>
 /// Class GitHubRelease.

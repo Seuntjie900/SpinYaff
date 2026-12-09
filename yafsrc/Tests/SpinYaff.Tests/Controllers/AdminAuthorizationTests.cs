@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.Reflection;
 using System.Security.Claims;
@@ -33,14 +33,14 @@ using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Routing;
 
-using YAF.Core.Controllers.Modals;
-using YAF.Core.Extensions;
-using YAF.Core.Filters;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Models;
+using SpinYaff.Core.Controllers.Modals;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Filters;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The admin api (the dialogs of the admin pages) needs the access to the admin page like the page itself.

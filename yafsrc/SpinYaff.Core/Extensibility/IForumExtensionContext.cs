@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensibility;
+namespace SpinYaff.Core.Extensibility;
 
 /// <summary>
 /// What the install and the upgrade of an extension get: the board and the services of the forum.

@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The attachments: the attachments page of the profile, the upload and the attachments of the editor, and the

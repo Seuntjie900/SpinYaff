@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using Autofac;
 
-using YAF.Configuration;
-using YAF.Core;
-using YAF.Core.Context;
-using YAF.Types;
-using YAF.Types.Interfaces;
+using SpinYaff.Configuration;
+using SpinYaff.Core;
+using SpinYaff.Core.Context;
+using SpinYaff.Types;
+using SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// Makes sure the test harness itself wires up and isolates the board context.

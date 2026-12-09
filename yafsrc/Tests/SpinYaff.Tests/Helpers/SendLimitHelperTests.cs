@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 using Microsoft.Extensions.Caching.Memory;
 

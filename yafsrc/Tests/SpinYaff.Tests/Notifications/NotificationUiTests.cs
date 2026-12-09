@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Notifications;
+namespace SpinYaff.Tests.Notifications;
 
 using System.Threading;
 using System.Threading.Tasks;
@@ -32,15 +32,15 @@ using Autofac;
 using NSubstitute;
 
 
-using YAF.Core.Model;
-using YAF.Core.Notifications;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
-using YAF.Types.Objects;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Notifications;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The notification list of the types (40-06): the default text of a type, the renderer of a type, the counts of the

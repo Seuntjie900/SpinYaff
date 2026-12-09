@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Security.PageRules;
+namespace SpinYaff.Core.Security.PageRules;
 
 using System;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// A suspended user is sent to the info page; an expired suspension is ended (and the user notified).

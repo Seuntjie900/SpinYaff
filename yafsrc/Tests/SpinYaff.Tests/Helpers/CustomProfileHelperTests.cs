@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
-using YAF.Types.Constants;
-using YAF.Types.Models;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// <see cref="CustomProfileHelper.FindInvalidField"/>: the custom profile fields are checked against

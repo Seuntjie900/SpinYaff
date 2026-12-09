@@ -29,10 +29,10 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.BBCode;
-using YAF.Core.BBCode.ReplaceRules;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.BBCode.ReplaceRules;
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 /// <summary>
 /// The BBCode Class to Format Message From BB Code to HTML and Reverse.
@@ -121,7 +121,9 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
         foreach (var (codeRow, value) in this.CustomBBCode)
         {
             // a missing module (e.g. extension not installed) leaves the text as it is
-            var module = Type.GetType(codeRow.ModuleClass, false, false);
+            // a name of the forum from before the SpinYaff rename (YAF.Web.BBCodes.*, YAF.Web) is mapped to the new one
+            var module = Type.GetType(codeRow.ModuleClass, false, false)
+                         ?? Type.GetType(LegacyBBCodeModuleNames.Map(codeRow.ModuleClass), false, false);
 
             if (module is null || !typeof(BBCodeControl).IsAssignableFrom(module))
             {

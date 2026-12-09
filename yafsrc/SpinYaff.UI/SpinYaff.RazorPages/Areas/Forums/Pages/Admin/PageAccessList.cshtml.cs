@@ -24,13 +24,13 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The Admin Page Admin Access list page

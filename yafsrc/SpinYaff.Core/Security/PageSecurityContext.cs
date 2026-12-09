@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Security;
+namespace SpinYaff.Core.Security;
 
 /// <summary>
 /// What the page security rules check: the page, the board context of the request (user, settings, forum access) and
@@ -48,7 +48,7 @@ public sealed class PageSecurityContext
     /// <summary>
     /// Gets the board settings.
     /// </summary>
-    public YAF.Configuration.BoardSettings Settings => this.Board.BoardSettings;
+    public SpinYaff.Configuration.BoardSettings Settings => this.Board.BoardSettings;
 
     /// <summary>
     /// Gets the security of the page.

@@ -22,19 +22,19 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Constants;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The custom profile fields of the board (moved from the ProfileDefinitions page).

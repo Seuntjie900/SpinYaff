@@ -4,8 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <IsTestProject>true</IsTestProject>
-    <RootNamespace>YAF.Tests</RootNamespace>
-    <AssemblyName>YAF.Tests</AssemblyName>
+    <RootNamespace>SpinYaff.Tests</RootNamespace>
+    <AssemblyName>SpinYaff.Tests</AssemblyName>
   </PropertyGroup>
   <!-- the tests run on EF Core (50-14) with Microsoft.Data.Sqlite; the legacy upgrade steps (OrmLite, SpinYaff.Data.Legacy)
        use the same SQLite library, so both reach the same in-memory database, see TestInfrastructure/SqliteTestProvider.cs -->

@@ -27,9 +27,9 @@ using System.Net.Http;
 using System.Text;
 using System.Xml.Linq;
 
-using YAF.Types.Extensions;
+using SpinYaff.Types.Extensions;
 
-namespace YAF.Tests.MiddlewareTests;
+namespace SpinYaff.Tests.MiddlewareTests;
 
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]

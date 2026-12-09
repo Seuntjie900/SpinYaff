@@ -24,7 +24,7 @@
 
 using SkiaSharp;
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System;
 using System.Collections.Generic;
@@ -36,9 +36,9 @@ using Microsoft.Extensions.Logging;
 
 using Model;
 
-using YAF.Types.Models;
-using YAF.Core.BasePages;
-using YAF.Types.Objects;
+using SpinYaff.Types.Models;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The File Upload controller.

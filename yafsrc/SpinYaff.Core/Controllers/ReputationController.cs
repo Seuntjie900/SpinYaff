@@ -26,16 +26,16 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Authorization;
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System;
 using System.Collections.Generic;
 
-using YAF.Core.BasePages;
-using YAF.Core.Model;
-using YAF.Types.Constants;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The Reputation controller.

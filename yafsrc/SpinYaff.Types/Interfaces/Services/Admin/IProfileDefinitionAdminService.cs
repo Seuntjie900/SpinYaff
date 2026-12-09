@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Models;
-using YAF.Types.Modals;
-using YAF.Types.Objects;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The custom profile fields of the board (the ProfileDefinitions admin page).

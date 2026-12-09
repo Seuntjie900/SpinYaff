@@ -24,7 +24,7 @@
 
 using System;
 
-namespace YAF.Data.Legacy.Migrations;
+namespace SpinYaff.Data.Legacy.Migrations;
 
 using ServiceStack.OrmLite;
 
@@ -33,14 +33,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-using YAF.Configuration;
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.Extensions;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Models;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Version 80 Migrations

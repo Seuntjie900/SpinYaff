@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 using System.Text;
@@ -35,14 +35,14 @@ using Microsoft.AspNetCore.Identity;
 
 using NSubstitute;
 
-using YAF.Core.Extensions;
-using YAF.Core.Services.Import;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services.Import;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// The admin user import (<see cref="DataImporter.ImportingUsersAsync"/>) from the xml export and from csv files.

@@ -22,19 +22,19 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using Microsoft.AspNetCore.Mvc;
 
-using YAF.Core.Controllers.Modals;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Controllers.Modals;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The admin banned countries dialog and the optional sort order of modules.

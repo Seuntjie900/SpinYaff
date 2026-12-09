@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects.Model;
+namespace SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The album limits of a user (the highest values of the groups and the rank of the user).

@@ -29,7 +29,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
 
-namespace YAF.Tests.Utils;
+namespace SpinYaff.Tests.Utils;
 
 /// <summary>
 /// Manages a single docker-compose stack lifecycle.

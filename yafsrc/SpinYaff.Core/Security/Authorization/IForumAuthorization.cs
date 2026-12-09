@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Security.Authorization;
+namespace SpinYaff.Core.Security.Authorization;
 
 using System.Security.Claims;
 using System.Threading.Tasks;

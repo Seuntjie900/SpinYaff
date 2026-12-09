@@ -22,18 +22,18 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Text.Json.Nodes;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Extensions;
-using YAF.Core.Logger;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Logger;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// <see cref="DbLogger"/> writes the YAF logger extensions (Info, Error, Log, ...) to the event log table.
@@ -52,7 +52,7 @@ public class DbLoggerTests
         this.board = new TestBoardContext(useDatabase: true);
 
         var provider = new DbLoggerProvider(this.board.Resolve<IInjectServices>());
-        this.logger = provider.CreateLogger("YAF.Tests.Category");
+        this.logger = provider.CreateLogger("SpinYaff.Tests.Category");
 
         this.board.BoardSettings.LogInformation = true;
         this.board.BoardSettings.LogWarning = true;
@@ -104,7 +104,7 @@ public class DbLoggerTests
         error["Url"].ToString().Should().Contain("forum.example.com/Posts/5");
         error["UserAgent"].ToString().Should().Be("TestAgent/1.0");
 
-        entries.Should().OnlyContain(e => e.Source == "YAF.Tests.Category", "without a source the logger category is used");
+        entries.Should().OnlyContain(e => e.Source == "SpinYaff.Tests.Category", "without a source the logger category is used");
     }
 
     [Test]
@@ -162,7 +162,7 @@ public class DbLoggerTests
         var provider = new DbLoggerProvider(this.board.Resolve<IInjectServices>());
         ((ISupportExternalScope)provider).SetScopeProvider(new LoggerExternalScopeProvider());
 
-        provider.CreateLogger("YAF.Tests.Category").UserDeleted(5, "user deleted");
+        provider.CreateLogger("SpinYaff.Tests.Category").UserDeleted(5, "user deleted");
 
         this.Entries().Should().ContainSingle().Which.UserID.Should().Be(5);
     }

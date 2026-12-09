@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Threading.Tasks;
 
@@ -36,14 +36,14 @@ using NSubstitute;
 using UAParser;
 using UAParser.Interfaces;
 
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Middleware;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.EventProxies;
-using YAF.Types.Objects;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Middleware;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Request pipeline pieces: the security headers, the page query / request information handlers

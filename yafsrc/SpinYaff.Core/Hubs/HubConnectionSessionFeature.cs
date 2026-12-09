@@ -29,7 +29,7 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Http.Features;
 
-namespace YAF.Core.Hubs;
+namespace SpinYaff.Core.Hubs;
 
 /// <summary>
 /// The session of a hub connection without session: the long polling transport copies the first request of

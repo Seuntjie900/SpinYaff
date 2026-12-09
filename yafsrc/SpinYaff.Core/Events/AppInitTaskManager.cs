@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Core.Events;
+namespace SpinYaff.Core.Events;
 
 using System;
 using System.Collections.Generic;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// Initializes the Application task manager.

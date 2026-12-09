@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Notifications;
+namespace SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The entity a notification is about (e.g. <c>Content.Submission</c> <c>42</c>).

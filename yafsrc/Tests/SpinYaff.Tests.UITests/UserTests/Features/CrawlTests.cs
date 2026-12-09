@@ -26,9 +26,9 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.UserTests.Features;
+namespace SpinYaff.Tests.UITests.UserTests.Features;
 
 /// <summary>
 /// Follows the links of the forum (only GET requests) as admin, member and guest and reports

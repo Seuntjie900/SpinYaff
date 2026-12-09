@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Collections.Generic;
 
-using YAF.Types.Constants;
-using YAF.Types.Objects;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The load message.

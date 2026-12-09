@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.UITests.Mockup;
+namespace SpinYaff.Tests.UITests.Mockup;
 
 public record MockupForum(string Name, string Description);
 

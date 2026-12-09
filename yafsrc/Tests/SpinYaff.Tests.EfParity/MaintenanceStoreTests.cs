@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity;
+namespace SpinYaff.Tests.EfParity;
 
 
-using YAF.Core.Context;
-using YAF.Data.EF.Infrastructure;
-using YAF.Data.EF.Stores;
-using YAF.Tests.EfParity.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data.Stores;
+using SpinYaff.Core.Context;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Data.EF.Stores;
+using SpinYaff.Tests.EfParity.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data.Stores;
 
 /// <summary>
 /// 50-12: the database tools of the host admin (version, size, fragmentation, shrink, re-index, recovery mode, run
@@ -227,12 +227,12 @@ public class MaintenanceStoreTests
     {
         public bool IsAvailable => true;
 
-        public YAF.Data.EF.YafDbNames Names => throw new NotSupportedException();
+        public SpinYaff.Data.EF.YafDbNames Names => throw new NotSupportedException();
 
-        public YAF.Data.EF.YafDbContext CreateDbContext() => EfContexts.Create(connectionString);
+        public SpinYaff.Data.EF.YafDbContext CreateDbContext() => EfContexts.Create(connectionString);
 
         public Task<TResult> ExecuteInTransactionAsync<TResult>(
-            Func<YAF.Data.EF.YafDbContext, Task<TResult>> action,
+            Func<SpinYaff.Data.EF.YafDbContext, Task<TResult>> action,
             System.Threading.CancellationToken token = default) => throw new NotSupportedException();
     }
 }

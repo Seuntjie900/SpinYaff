@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 using System.Globalization;
@@ -30,10 +30,10 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using YAF.Core.Controllers;
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Types.Extensions;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// The Admin Board Announcement Page.

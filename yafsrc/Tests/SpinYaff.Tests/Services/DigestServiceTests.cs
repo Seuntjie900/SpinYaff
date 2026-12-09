@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 
@@ -34,14 +34,14 @@ using MimeKit;
 
 using NSubstitute;
 
-using YAF.Core.BBCode;
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The digest e-mail of a user: new and active topics of the readable forums, rendered into the theme templates.
@@ -84,7 +84,7 @@ public class DigestServiceTests
                 b.RegisterType<DigestService>().As<IDigestService>();
                 b.RegisterType<FormatMessage>().As<IFormatMessage>();
                 b.Register<Func<IEnumerable<bool>, IProcessReplaceRules>>(_ => _ => new ProcessReplaceRules());
-                b.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
+                b.Register(c => new SpinYaff.Core.Services.DataBroker(c.Resolve<SpinYaff.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
                 b.RegisterType<BoardInfo>().AsSelf();
                 b.RegisterType<BoardFolders>().AsSelf();
                 b.RegisterInstance(new BoardConfiguration());
@@ -94,7 +94,7 @@ public class DigestServiceTests
             },
             useDatabase: true);
 
-        this.board.LinkBuilder.GetAbsoluteLink(Arg.Any<YAF.Types.Constants.ForumPages>(), Arg.Any<object>())
+        this.board.LinkBuilder.GetAbsoluteLink(Arg.Any<SpinYaff.Types.Constants.ForumPages>(), Arg.Any<object>())
             .Returns("https://forum.example.com/post");
 
         this.db = this.board.Database;

@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Tasks;
+namespace SpinYaff.Core.Tasks;
 
 using System;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Does some Linked topic cleaning...

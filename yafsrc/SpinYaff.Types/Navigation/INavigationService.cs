@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Navigation;
+namespace SpinYaff.Types.Navigation;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;

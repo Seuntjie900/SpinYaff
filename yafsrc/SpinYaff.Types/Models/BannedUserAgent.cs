@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Models;
+namespace SpinYaff.Types.Models;
 
 /// <summary>
 /// The banned user agent table.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Security.Claims;
 using System.Threading;
@@ -37,17 +37,17 @@ using Microsoft.Extensions.Options;
 
 using NSubstitute;
 
-using YAF.Core.Events;
-using YAF.Core.Extensions;
-using YAF.Core.Hubs;
-using YAF.Core.Identity;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
-using YAF.Types.Flags;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
+using SpinYaff.Core.Events;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Hubs;
+using SpinYaff.Core.Identity;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The real-time updates: a connection joins the groups of the forums the user (or guest) can read,

@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration;
+namespace SpinYaff.Tests.HostIntegration;
 
 using System.Net.Http.Json;
 
-using YAF.Tests.HostIntegration.TestInfrastructure;
+using SpinYaff.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
 /// The actions the crawler leaves out because they end the session or remove data (accounts, passwords,

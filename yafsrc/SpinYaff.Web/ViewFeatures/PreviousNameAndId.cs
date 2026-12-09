@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Web.ViewFeatures;
+namespace SpinYaff.Web.ViewFeatures;
 
 /// <summary>
 /// Class PreviousNameAndId. This class cannot be inherited.

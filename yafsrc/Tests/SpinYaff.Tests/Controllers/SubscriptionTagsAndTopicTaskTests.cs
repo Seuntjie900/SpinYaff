@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.Threading.Tasks;
 
@@ -33,17 +33,17 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 using NSubstitute;
 
-using YAF.Core.Controllers;
-using YAF.Core.Events;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Core.Tasks;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Events;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Tasks;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Push device subscriptions, the tag select list and the prune / linked topic clean up tasks.

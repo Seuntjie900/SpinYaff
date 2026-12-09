@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using System.Threading.Tasks;
 
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Objects;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// An in-memory <see cref="ISearch"/> that records index changes instead of writing a Lucene index.

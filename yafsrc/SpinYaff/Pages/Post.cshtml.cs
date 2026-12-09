@@ -24,7 +24,7 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Collections.Generic;
 using System.Linq;
@@ -32,14 +32,14 @@ using System.Web;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.Exceptions;
-using YAF.Types.Extensions;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Exceptions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The Posts list page

@@ -22,22 +22,22 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Moderation;
+namespace SpinYaff.Core.Services.Moderation;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Configuration;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The moderation of the forums (moved from the moderation pages and the forum user dialog).

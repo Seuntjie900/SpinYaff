@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using System;
 
-using YAF.Core.Utilities.MinifyUtils;
+using SpinYaff.Core.Utilities.MinifyUtils;
 
 /// <summary>
 /// The JS and CSS helper.

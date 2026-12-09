@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.PostgreSQL;
+namespace SpinYaff.Data.EF.PostgreSQL;
 
 using System;
 using System.Collections.Generic;
@@ -36,10 +36,10 @@ using Microsoft.Extensions.Configuration;
 
 using Npgsql;
 
-using YAF.Types.Extensions;
-using YAF.Configuration;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Objects;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Configuration;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The PostgreSQL database backup: a SQL dump made by pg_dump (it must be installed, e.g. the package postgresql-client,

@@ -1,12 +1,12 @@
 ﻿@page "{handler?}"
 @using UAParser
-@using YAF.Core.Helpers
-@using YAF.Web.HtmlHelpers
-@using YAF.Types.Extensions
-@using YAF.Types.Interfaces
-@using YAF.Types.Objects
+@using SpinYaff.Core.Helpers
+@using SpinYaff.Web.HtmlHelpers
+@using SpinYaff.Types.Extensions
+@using SpinYaff.Types.Interfaces
+@using SpinYaff.Types.Objects
 
-@model YAF.Pages.Profile.SubscriptionsModel
+@model SpinYaff.Pages.Profile.SubscriptionsModel
 
 <form method="post">
 
@@ -138,7 +138,7 @@
 											foreach (var preference in category)
 											{
 												var type = preference.Type;
-												var name = YAF.Pages.Profile.SubscriptionsModel.ChannelsName(type);
+												var name = SpinYaff.Pages.Profile.SubscriptionsModel.ChannelsName(type);
 
 												<tr>
 													<td>

@@ -24,7 +24,7 @@
 
 using Microsoft.AspNetCore.Hosting;
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Collections.Generic;
@@ -47,19 +47,19 @@ using Lucene.Net.Util;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Configuration;
-using YAF.Core.Context;
-using YAF.Types.Constants;
-using YAF.Types.Exceptions;
-using YAF.Types.Extensions;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Context;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Exceptions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The YAF Search Functions
 /// </summary>
 /// <seealso cref="ISearch" />
-/// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// <seealso cref="SpinYaff.Types.Interfaces.IHaveServiceLocator" />
 internal class Search : ISearch, IHaveServiceLocator, IDisposable
 {
     /// <summary>

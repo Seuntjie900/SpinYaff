@@ -2,8 +2,8 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <IsTestProject>true</IsTestProject>
-    <RootNamespace>YAF.Tests.HostIntegration</RootNamespace>
-    <AssemblyName>YAF.Tests.HostIntegration</AssemblyName>
+    <RootNamespace>SpinYaff.Tests.HostIntegration</RootNamespace>
+    <AssemblyName>SpinYaff.Tests.HostIntegration</AssemblyName>
     <!-- the coverage only instruments the forum assemblies, all assemblies make the hosted forum ~20x slower -->
     <RunSettingsFilePath>$(MSBuildProjectDirectory)\coverage.runsettings</RunSettingsFilePath>
   </PropertyGroup>

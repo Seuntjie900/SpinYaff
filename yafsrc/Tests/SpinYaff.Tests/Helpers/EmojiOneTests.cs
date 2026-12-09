@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 using System.Reflection;
 
-using YAF.Core.Utilities.StringUtils;
+using SpinYaff.Core.Utilities.StringUtils;
 
 /// <summary>
 /// YAF.Utils.Helpers EmojiOne Tests

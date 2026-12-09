@@ -23,7 +23,7 @@
  */
 
 
-namespace YAF.Tests.EfParity.TestInfrastructure;
+namespace SpinYaff.Tests.EfParity.TestInfrastructure;
 
 using System.Collections.Concurrent;
 using System.Runtime.Caching;
@@ -31,11 +31,11 @@ using System.Text;
 
 using Autofac;
 
-using YAF.Core.Context;
-using YAF.Core.Data;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Events;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Data;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Events;
 
 /// <summary>
 /// The harness of the store tests (50-06): an installed forum (and its seed) is the template database, each run of an
@@ -484,7 +484,7 @@ public sealed class RecordingHandler<TEvent> : IHandleEvent<TEvent>
 
         if (RecordingHandler.InRun.Value && type.IsGenericType && type.GetGenericTypeDefinition() == typeof(RepositoryEvent<>))
         {
-            RecordingHandler.Events.Enqueue($"{type.GetGenericArguments()[0].Name}.{type.GetProperty(nameof(RepositoryEvent<YAF.Types.Models.Tag>.RepositoryEventType))!.GetValue(@event)}");
+            RecordingHandler.Events.Enqueue($"{type.GetGenericArguments()[0].Name}.{type.GetProperty(nameof(RepositoryEvent<SpinYaff.Types.Models.Tag>.RepositoryEventType))!.GetValue(@event)}");
         }
     }
 }

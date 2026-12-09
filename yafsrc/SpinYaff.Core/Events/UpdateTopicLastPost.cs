@@ -25,11 +25,11 @@
 using System;
 using System.Threading.Tasks;
 
-namespace YAF.Core.Events;
+namespace SpinYaff.Core.Events;
 
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The update Topic last post.

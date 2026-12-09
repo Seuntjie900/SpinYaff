@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Security;
+namespace SpinYaff.Tests.Security;
 
 using System.Threading.Tasks;
 
@@ -32,21 +32,21 @@ using Microsoft.AspNetCore.Mvc;
 
 using NSubstitute;
 
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Handlers;
-using YAF.Core.Model;
-using YAF.Core.Pages;
-using YAF.Core.Security;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Pages;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Handlers;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Pages;
+using SpinYaff.Core.Security;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The page security rules give the same result as the security checks of <c>ForumPage</c> before 30-03 (copied
@@ -288,7 +288,7 @@ public class PageSecurityParityTests
         var links = current.Get<ILinkBuilder>();
         var permissions = current.Get<IPermissions>();
 
-        if (current.Get<YAF.Types.Objects.BoardConfiguration>().HostManagesAccounts &&
+        if (current.Get<SpinYaff.Types.Objects.BoardConfiguration>().HostManagesAccounts &&
             pageName is ForumPages.Account_ForgotPassword
                 or ForumPages.Account_ResetPassword or ForumPages.Account_Approve or ForumPages.Account_Authorize
                 or ForumPages.Profile_ChangePassword or ForumPages.Profile_DeleteAccount or ForumPages.Admin_RegisterUser)

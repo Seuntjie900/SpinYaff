@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Web.HtmlHelpers;
+namespace SpinYaff.Web.HtmlHelpers;
 
 using System.Reflection;
 
-using YAF.Core.Services;
+using SpinYaff.Core.Services;
 
 /// <summary>
 /// The footer html helper.

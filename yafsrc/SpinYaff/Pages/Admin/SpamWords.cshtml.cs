@@ -24,7 +24,7 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 using System.IO;
@@ -34,11 +34,11 @@ using System.Xml.Linq;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Types.Extensions;
-using YAF.Types.Modals;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The Admin spam words page.

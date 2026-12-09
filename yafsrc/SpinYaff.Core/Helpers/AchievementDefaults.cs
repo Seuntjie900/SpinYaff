@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using System.Collections.Generic;
 
-using YAF.Types.Constants;
-using YAF.Types.Models;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The achievements a new board gets (and the boards of the time before the achievements). Their texts are in the

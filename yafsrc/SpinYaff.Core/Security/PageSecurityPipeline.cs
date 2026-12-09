@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Security;
+namespace SpinYaff.Core.Security;
 
 using System;
 using System.Collections.Generic;

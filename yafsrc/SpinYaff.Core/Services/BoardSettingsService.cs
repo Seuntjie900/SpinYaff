@@ -22,23 +22,23 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Configuration.Pattern;
-using YAF.Core.Model;
-using YAF.Types.Exceptions;
-using YAF.Types.Models;
+using SpinYaff.Configuration.Pattern;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Exceptions;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Class BoardSettingsService.
-/// Implements the <see cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// Implements the <see cref="SpinYaff.Types.Interfaces.IHaveServiceLocator" />
 /// </summary>
-/// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// <seealso cref="SpinYaff.Types.Interfaces.IHaveServiceLocator" />
 public class BoardSettingsService : IHaveServiceLocator
 {
-    /// <summary>Initializes a new instance of the <see cref="T:YAF.Core.Services.BoardSettingsService" /> class.</summary>
+    /// <summary>Initializes a new instance of the <see cref="T:SpinYaff.Core.Services.BoardSettingsService" /> class.</summary>
     /// <param name="logger">The logger.</param>
     /// <param name="serviceLocator">The service locator.</param>
     public BoardSettingsService(ILogger<BoardSettingsService> logger, IServiceLocator serviceLocator)
@@ -61,7 +61,7 @@ public class BoardSettingsService : IHaveServiceLocator
     /// <param name="boardId">The board identifier.</param>
     /// <param name="board">The board.</param>
     /// <returns>BoardSettings.</returns>
-    /// <exception cref="YAF.Types.Exceptions.EmptyBoardSettingException">No data for board ID: {boardId}</exception>
+    /// <exception cref="SpinYaff.Types.Exceptions.EmptyBoardSettingException">No data for board ID: {boardId}</exception>
     public BoardSettings LoadBoardSettings(int boardId, Board board)
     {
         if (board == null)

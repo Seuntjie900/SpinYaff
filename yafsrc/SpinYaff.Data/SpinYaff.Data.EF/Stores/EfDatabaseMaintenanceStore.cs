@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Stores;
+namespace SpinYaff.Data.EF.Stores;
 
 using System;
 using System.Collections.Generic;
@@ -34,9 +34,9 @@ using System.Threading.Tasks;
 
 using Microsoft.EntityFrameworkCore;
 
-using YAF.Data.EF.Infrastructure;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Objects;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The database tools on the EF engine (50-12): the statements of the provider

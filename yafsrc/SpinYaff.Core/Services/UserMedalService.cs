@@ -22,14 +22,14 @@
  * under the License.
  */
 
-using YAF.Core.Model;
+using SpinYaff.Core.Model;
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Web;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Class to get the User Medals

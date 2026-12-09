@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Data.Stores;
+namespace SpinYaff.Types.Interfaces.Data.Stores;
 
 using System;
 using System.Collections.Generic;
@@ -31,8 +31,8 @@ using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
 
-using YAF.Types.Constants;
-using YAF.Types.Models;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The data operations of <see cref="CheckEmail"/> (50-01: the engine behind the repository extensions).

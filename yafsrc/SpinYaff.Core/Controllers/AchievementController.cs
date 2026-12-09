@@ -22,16 +22,16 @@
  * under the License.
  */
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Authorization;
 
-using YAF.Core.BasePages;
-using YAF.Types.Attributes;
-using YAF.Types.Objects;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The achievements of the current user: the "achievement unlocked" dialog and the achievements the user shows.

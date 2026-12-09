@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Collections.Generic;
@@ -31,12 +31,12 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The bb code extensions of the board (moved from the BBCodes and EditBBCode pages).

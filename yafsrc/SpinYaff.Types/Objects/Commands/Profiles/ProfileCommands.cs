@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects.Commands.Profiles;
+namespace SpinYaff.Types.Objects.Commands.Profiles;
 
 /// <summary>
 /// The result of saving a profile, the settings or a signature.

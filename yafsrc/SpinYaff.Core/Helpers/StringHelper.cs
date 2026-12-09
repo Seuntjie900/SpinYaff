@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 /// <summary>
 /// Class StringHelper.

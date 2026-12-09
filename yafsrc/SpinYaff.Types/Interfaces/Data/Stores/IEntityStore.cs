@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Data.Stores;
+namespace SpinYaff.Types.Interfaces.Data.Stores;
 
 using System.Collections;
 using System.Collections.Generic;
@@ -32,7 +32,7 @@ using System.Threading;
 using System.Threading.Tasks;
 
 /// <summary>
-/// The generic data operations of an entity (50-01: the engine behind <c>YAF.Core.Extensions.IRepositoryExtensions</c>).
+/// The generic data operations of an entity (50-01: the engine behind <c>SpinYaff.Core.Extensions.IRepositoryExtensions</c>).
 /// The writes raise the repository events where the OrmLite version raised them.
 /// </summary>
 /// <typeparam name="T">The entity type.</typeparam>

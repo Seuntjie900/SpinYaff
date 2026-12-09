@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.Notifications;
+namespace SpinYaff.Core.Notifications;
 
 using System;
 
-using YAF.Types.Models;
-using YAF.Types.Notifications;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The notification type of an activity: its <see cref="Activity.TypeKey"/>, or for the rows written before the

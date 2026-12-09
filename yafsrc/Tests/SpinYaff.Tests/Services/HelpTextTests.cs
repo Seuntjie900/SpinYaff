@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 using System.Text.Json;
 
-using YAF.Core.Helpers;
-using YAF.Types.Constants;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// The help texts name the labels of the forum with tokens ([[PAGE.TAG]], [[help:topic]], [[page:ForumPage]]).

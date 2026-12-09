@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Data;
+namespace SpinYaff.Types.Interfaces.Data;
 
 using System.Threading.Tasks;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Creates the native backup of a database type (registered named with its provider name, see

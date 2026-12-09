@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.Utilities;
+namespace SpinYaff.Tests.Utilities;
 
 using System.Text.Json;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Tests for the shared System.Text.Json options (<see cref="JsonDefaults"/>), which replace Newtonsoft.Json.
@@ -207,10 +207,10 @@ public class JsonDefaultsTests
     {
         System.Reflection.Assembly[] assemblies =
         [
-            typeof(JsonDefaults).Assembly, // YAF.Types
-            typeof(YAF.Configuration.BoardSettings).Assembly,
-            typeof(YAF.Core.Logger.DbLogger).Assembly,
-            typeof(YAF.Web.HtmlHelpers.AdminMenuHtmlHelper).Assembly
+            typeof(JsonDefaults).Assembly, // SpinYaff.Types
+            typeof(SpinYaff.Configuration.BoardSettings).Assembly,
+            typeof(SpinYaff.Core.Logger.DbLogger).Assembly,
+            typeof(SpinYaff.Web.HtmlHelpers.AdminMenuHtmlHelper).Assembly
         ];
 
         assemblies.SelectMany(a => a.GetReferencedAssemblies().Select(r => $"{a.GetName().Name} -> {r.Name}"))

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.PostgreSQL;
+namespace SpinYaff.Data.EF.PostgreSQL;
 
 using System.Collections.Generic;
 using System.Linq;

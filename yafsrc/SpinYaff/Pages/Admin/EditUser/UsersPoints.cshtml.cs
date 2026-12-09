@@ -24,20 +24,20 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages.Admin.EditUser;
+namespace SpinYaff.Pages.Admin.EditUser;
 
 using Microsoft.AspNetCore.Mvc;
 
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Types.Models;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// Class UsersPointsModel.
-/// Implements the <see cref="YAF.Core.BasePages.AdminPage" />
+/// Implements the <see cref="SpinYaff.Core.BasePages.AdminPage" />
 /// </summary>
-/// <seealso cref="YAF.Core.BasePages.AdminPage" />
+/// <seealso cref="SpinYaff.Core.BasePages.AdminPage" />
 public class UsersPointsModel : AdminPage
 {
     /// <summary>

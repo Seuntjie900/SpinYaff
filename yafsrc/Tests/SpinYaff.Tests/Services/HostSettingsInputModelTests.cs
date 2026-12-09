@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Reflection;
 
-using YAF.Configuration;
-using YAF.Types.InputModels;
+using SpinYaff.Configuration;
+using SpinYaff.Types.InputModels;
 
 /// <summary>
 /// The host settings page copies its fields to the board settings by name and type

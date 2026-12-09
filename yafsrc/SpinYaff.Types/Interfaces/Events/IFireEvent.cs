@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Events;
+namespace SpinYaff.Types.Interfaces.Events;
 
 using System.ComponentModel;
 

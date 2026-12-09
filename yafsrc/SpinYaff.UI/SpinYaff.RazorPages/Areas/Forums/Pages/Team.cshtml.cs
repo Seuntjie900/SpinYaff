@@ -25,14 +25,14 @@
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Collections.Generic;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The Team Page

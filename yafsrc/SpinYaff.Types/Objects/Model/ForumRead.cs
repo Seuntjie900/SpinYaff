@@ -24,7 +24,7 @@
 
 using System.ComponentModel;
 
-namespace YAF.Types.Objects.Model;
+namespace SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The forum read.

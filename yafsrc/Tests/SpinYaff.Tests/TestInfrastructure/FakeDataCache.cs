@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using System.Threading.Tasks;
 
-using YAF.Types.Interfaces;
+using SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// A dictionary backed <see cref="IDataCache"/> for unit tests. Unlike HttpRuntimeCache it does not

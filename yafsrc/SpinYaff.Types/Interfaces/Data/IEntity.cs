@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Data;
+namespace SpinYaff.Types.Interfaces.Data;
 
 /// <summary>
 /// The Entity interface.

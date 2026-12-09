@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Navigation;
+namespace SpinYaff.Types.Navigation;
 
 /// <summary>
 /// A section (sub menu) of a menu, e.g. "Settings" of the admin menu. It is shown when it has an entry the user can

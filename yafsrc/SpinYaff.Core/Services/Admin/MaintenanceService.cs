@@ -22,16 +22,16 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Threading.Tasks;
 
-using YAF.Core.Data;
-using YAF.Types.Attributes;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Constants;
-using YAF.Types.Objects;
+using SpinYaff.Core.Data;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The maintenance of the database (moved from the ReIndex and RunSql pages).
@@ -160,7 +160,7 @@ internal class MaintenanceService : IMaintenanceService, IHaveServiceLocator
         return ServiceResult.Ok(
             this.Store.RunSql(
                 CommandTextHelpers.GetCommandTextReplaced(sql.Trim()),
-                YAF.Configuration.Config.SqlCommandTimeout));
+                SpinYaff.Configuration.Config.SqlCommandTimeout));
     }
 
     /// <summary>

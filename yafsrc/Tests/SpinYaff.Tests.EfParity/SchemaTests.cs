@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity;
+namespace SpinYaff.Tests.EfParity;
 
 using System.IO;
 using System.Text.Json;
@@ -33,9 +33,9 @@ using Microsoft.AspNetCore.TestHost;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 
-using YAF.Core.Data;
-using YAF.Data.EF.Migrations;
-using YAF.Tests.EfParity.TestInfrastructure;
+using SpinYaff.Core.Data;
+using SpinYaff.Data.EF.Migrations;
+using SpinYaff.Tests.EfParity.TestInfrastructure;
 
 /// <summary>
 /// 50-03: the schema of a new install, of a 3.2.19 database upgraded by the forum and of the schema the EF

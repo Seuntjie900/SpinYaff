@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects.Model;
+namespace SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The paged topic.

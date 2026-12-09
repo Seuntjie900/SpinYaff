@@ -24,11 +24,11 @@
 
 using Microsoft.AspNetCore.Hosting;
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Class provides helper functions related to the forum path and URLs as well as forum version information.

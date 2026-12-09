@@ -23,14 +23,14 @@
  * under the License.
  */
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 using System.Linq;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The Admin Edit Admin Page Access Page
@@ -145,7 +145,7 @@ public class PageAccessEditModel : AdminPage
     {
         // a custom admin page (its key): the title of its localization page
         if (!pageName.StartsWith("Admin_", System.StringComparison.Ordinal)
-            && this.Get<YAF.Types.Pages.IPageRegistry>().TryGet(pageName, out var descriptor))
+            && this.Get<SpinYaff.Types.Pages.IPageRegistry>().TryGet(pageName, out var descriptor))
         {
             var customTitle = descriptor.TranslationPage.IsSet() ? this.GetText(descriptor.TranslationPage, "TITLE") : null;
 

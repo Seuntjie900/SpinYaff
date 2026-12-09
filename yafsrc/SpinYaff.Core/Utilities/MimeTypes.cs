@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Utilities;
+namespace SpinYaff.Core.Utilities;
 
 using System.Collections.Generic;
 using System.IO;
@@ -30,7 +30,7 @@ using System.Text.Json;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Based on a solution by

@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using ServiceStack.OrmLite;
 
-using YAF.Data.Legacy.Migrations;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Flags;
-using YAF.Types.Models;
+using SpinYaff.Data.Legacy.Migrations;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The upgrades of the 4.0 versions: new columns and tables, the import of the old private messages and the

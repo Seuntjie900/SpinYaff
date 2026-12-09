@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using Microsoft.AspNetCore.Rewrite;
 using Microsoft.AspNetCore.Routing;
 
-using YAF.Types.Extensions;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// Centralizes the /category/{id}/{name} route definition

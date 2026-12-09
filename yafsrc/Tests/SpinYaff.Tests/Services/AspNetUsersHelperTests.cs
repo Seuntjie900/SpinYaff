@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Security.Claims;
 using System.Threading.Tasks;
@@ -38,18 +38,18 @@ using Microsoft.AspNetCore.Hosting;
 using NSubstitute;
 
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Identity;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Exceptions;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Identity;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Exceptions;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// <see cref="AspNetUsersHelper"/> on top of the real <see cref="AspNetUsersManager"/> and <see cref="UserStore"/>.
@@ -95,8 +95,8 @@ public class AspNetUsersHelperTests
                 environment.WebRootPath.Returns(System.IO.Path.GetTempPath());
                 b.RegisterInstance(environment).As<IWebHostEnvironment>();
                 b.RegisterType<BoardFolders>().AsSelf();
-                b.RegisterInstance(new YAF.Types.Objects.BoardConfiguration());
-                b.RegisterType<Album>().As<YAF.Types.Interfaces.Services.IAlbum>();
+                b.RegisterInstance(new SpinYaff.Types.Objects.BoardConfiguration());
+                b.RegisterType<Album>().As<SpinYaff.Types.Interfaces.Services.IAlbum>();
             },
             useDatabase: true);
 
@@ -562,12 +562,12 @@ public class AspNetUsersHelperTests
         page[0].TotalRows.Should().Be(2);
     }
 
-    private static List<string> Names(List<YAF.Types.Objects.Model.PagedUser> users)
+    private static List<string> Names(List<SpinYaff.Types.Objects.Model.PagedUser> users)
     {
         return [.. users.Select(u => u.Name)];
     }
 
-    private List<YAF.Types.Objects.Model.PagedUser> Members(
+    private List<SpinYaff.Types.Objects.Model.PagedUser> Members(
         int? groupId = null,
         char startLetter = char.MinValue,
         string name = null,
@@ -651,7 +651,7 @@ public class AspNetUsersHelperTests
     }
 
     private void Insert<T>(T entity)
-        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
+        where T : class, SpinYaff.Types.Interfaces.Data.IEntity, new()
     {
         using var connection = this.db.Open();
         connection.Insert(entity);

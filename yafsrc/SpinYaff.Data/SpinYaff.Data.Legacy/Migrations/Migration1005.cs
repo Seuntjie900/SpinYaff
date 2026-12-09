@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Migrations;
+namespace SpinYaff.Data.Legacy.Migrations;
 
 using System.Data;
 
 using ServiceStack.DataAnnotations;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Version 1005 Migrations

@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Core.Extensions;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The My Achievements page: the achievements the user has unlocked and the progress of the others.

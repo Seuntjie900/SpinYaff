@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.AdminTests;
+namespace SpinYaff.Tests.UITests.AdminTests;
 
 /// <summary>
 /// The tests of the spam protection pages (spam words, banned emails, ips, names and user agents).

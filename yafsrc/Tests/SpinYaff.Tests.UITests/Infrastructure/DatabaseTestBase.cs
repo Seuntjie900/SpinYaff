@@ -27,7 +27,7 @@ using System.IO;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace YAF.Tests.UITests.Infrastructure;
+namespace SpinYaff.Tests.UITests.Infrastructure;
 
 [TestFixtureSource(typeof(DatabaseFixtureSource))]
 public abstract class DatabaseTestBase

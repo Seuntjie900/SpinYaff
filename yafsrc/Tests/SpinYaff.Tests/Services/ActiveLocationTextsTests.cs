@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 using System.Text.Json.Nodes;
 
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Web.HtmlHelpers;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Web.HtmlHelpers;
 
 /// <summary>
 /// The location of the active users: every page has a text of the page ACTIVELOCATION (a missing text was shown

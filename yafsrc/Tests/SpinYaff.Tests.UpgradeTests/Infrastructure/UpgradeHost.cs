@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.UpgradeTests.Infrastructure;
+namespace SpinYaff.Tests.UpgradeTests.Infrastructure;
 
 using System.Data.Common;
 using System.Net.Http.Json;
@@ -41,20 +41,20 @@ using Microsoft.Extensions.Hosting;
 
 using ServiceStack.OrmLite;
 
-using YAF.Configuration;
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Identity;
-using YAF.Core.Model;
-using YAF.Core.Services;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Tests.HostIntegration.TestInfrastructure;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Identity;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Tests.HostIntegration.TestInfrastructure;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// What the forum reads from its database after the upgrade.
@@ -118,7 +118,7 @@ public sealed class UpgradeHost : IAsyncDisposable
             new WebApplicationOptions
             {
                 // the forum pages, view components and controllers are application parts of the forum assembly
-                ApplicationName = "YAF",
+                ApplicationName = "SpinYaff",
                 ContentRootPath = contentRoot,
                 WebRootPath = webRoot,
                 EnvironmentName = Environments.Development
@@ -390,13 +390,13 @@ public sealed class UpgradeHost : IAsyncDisposable
     }
 
     /// <summary>
-    /// The tables of the forum: the models of YAF.Types.
+    /// The tables of the forum: the models of SpinYaff.Types.
     /// </summary>
     private static IEnumerable<Type> ModelTypes =>
         typeof(Board).Assembly.GetTypes().Where(
             t => t is { IsClass: true, IsAbstract: false, IsGenericTypeDefinition: false }
                  && typeof(IEntity).IsAssignableFrom(t)
-                 && t.Namespace is "YAF.Types.Models" or "YAF.Types.Models.Identity");
+                 && t.Namespace is "SpinYaff.Types.Models" or "SpinYaff.Types.Models.Identity");
 
     /// <summary>
     /// The web root of the test: links to the folders of the wwwroot of the forum (languages, resources and static

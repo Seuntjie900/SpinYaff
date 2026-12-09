@@ -44,11 +44,11 @@ using UAParser.Extensions;
 
 using WebEssentials.AspNetCore.Pwa;
 
-using YAF.Core.Hubs;
-using YAF.Core.Security.Authorization;
-using YAF.Types.Objects;
+using SpinYaff.Core.Hubs;
+using SpinYaff.Core.Security.Authorization;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 /// <summary>
 ///     The Service Collection extensions.

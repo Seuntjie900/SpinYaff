@@ -4,8 +4,8 @@
     <TargetFramework>net10.0</TargetFramework>
     <SolutionDir Condition="$(SolutionDir) == '' Or $(SolutionDir) == '*Undefined*'">..\</SolutionDir>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>	  
-    <RootNamespace>YAF.Tests.Utils</RootNamespace>
-    <AssemblyName>YAF.Tests.Utils</AssemblyName>
+    <RootNamespace>SpinYaff.Tests.Utils</RootNamespace>
+    <AssemblyName>SpinYaff.Tests.Utils</AssemblyName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Deploy|AnyCPU'">
     <DefineConstants>TRACE</DefineConstants>

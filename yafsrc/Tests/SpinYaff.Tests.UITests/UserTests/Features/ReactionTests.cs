@@ -24,9 +24,9 @@
 
 using System.Collections.Generic;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.UserTests.Features;
+namespace SpinYaff.Tests.UITests.UserTests.Features;
 
 /// <summary>
 /// The reactions of the posts (they replace the thanks).

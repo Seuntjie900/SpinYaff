@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity;
+namespace SpinYaff.Tests.EfParity;
 
 using Autofac;
 
-using YAF.Core.Data;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Tests.EfParity.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
+using SpinYaff.Core.Data;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Tests.EfParity.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// 50-08: the core stores (board, forum, user, topic, message, active, page load) give the same results, rows and
@@ -347,7 +347,7 @@ public class CoreStoreParityTests
     [Test]
     public async Task PageLoad()
     {
-        static IPageLoadStore Store(YAF.Core.Context.BoardContext l) => l.Get<IPageLoadStore>();
+        static IPageLoadStore Store(SpinYaff.Core.Context.BoardContext l) => l.Get<IPageLoadStore>();
 
         (await this.parity.RunAsync(l => Task.FromResult(Store(l).GetType().Name))).Ef.Result.Should().Be("EfPageLoadStore");
 

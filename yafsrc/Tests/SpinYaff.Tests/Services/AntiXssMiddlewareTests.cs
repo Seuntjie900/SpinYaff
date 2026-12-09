@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 using System.Text;
@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Http;
 
-using YAF.Core.Middleware;
+using SpinYaff.Core.Middleware;
 
 /// <summary>
 /// <see cref="AntiXssMiddleware"/>: rejects requests with HTML / character references in the path,

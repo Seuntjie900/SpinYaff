@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Collections;
 
@@ -30,13 +30,13 @@ using Microsoft.AspNetCore.Http;
 
 using NSubstitute;
 
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The values of the session are stored as JSON (System.Text.Json): every type the forum keeps in the session

@@ -47,4 +47,4 @@ RUN apt-get update \
 
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "YAF.dll"]
+ENTRYPOINT ["dotnet", "SpinYaff.dll"]

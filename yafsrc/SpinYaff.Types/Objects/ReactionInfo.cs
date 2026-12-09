@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 /// <summary>
 /// The reactions of a post, the answer of the reaction api.

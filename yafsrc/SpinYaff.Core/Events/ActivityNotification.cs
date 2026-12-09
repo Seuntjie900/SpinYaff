@@ -24,10 +24,10 @@
 
 using System;
 
-namespace YAF.Core.Events;
+namespace SpinYaff.Core.Events;
 
-using YAF.Core.Hubs;
-using YAF.Types.Attributes;
+using SpinYaff.Core.Hubs;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// Activity Notification Event

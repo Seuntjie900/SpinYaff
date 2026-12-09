@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Identity;
+namespace SpinYaff.Core.Identity;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;

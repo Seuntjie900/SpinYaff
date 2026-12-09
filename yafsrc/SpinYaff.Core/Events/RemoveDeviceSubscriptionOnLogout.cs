@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Core.Events;
+namespace SpinYaff.Core.Events;
 
 using System;
 
 using Microsoft.AspNetCore.Http;
 
-using YAF.Core.Helpers;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Removes the push subscription of the browser for the user who logs out, otherwise the browser

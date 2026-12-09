@@ -27,9 +27,9 @@ using System.ComponentModel.DataAnnotations;
 
 using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
-namespace YAF.Types.InputModels;
+namespace SpinYaff.Types.InputModels;
 
 /// <summary>
 /// The input model.

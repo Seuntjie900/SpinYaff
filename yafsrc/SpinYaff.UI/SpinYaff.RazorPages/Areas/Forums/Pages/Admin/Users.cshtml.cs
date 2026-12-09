@@ -23,7 +23,7 @@
  * under the License.
  */
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Net;
 using System.Collections.Generic;
@@ -36,15 +36,15 @@ using System.Web;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Types.Extensions;
-using YAF.Types.Flags;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Admin Members Page.

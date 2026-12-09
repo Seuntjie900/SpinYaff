@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using ServiceStack.OrmLite;
 
-using YAF.Data.Legacy.Migrations;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Models;
+using SpinYaff.Data.Legacy.Migrations;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The upgrade of the thanks to the reactions.

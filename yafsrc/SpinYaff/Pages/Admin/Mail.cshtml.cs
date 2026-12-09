@@ -25,9 +25,9 @@
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Extensions;
+using SpinYaff.Types.Extensions;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 using System.Linq;
@@ -35,9 +35,9 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using YAF.Core.Extensions;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 ///     Admin Interface to send Mass email's to user groups.

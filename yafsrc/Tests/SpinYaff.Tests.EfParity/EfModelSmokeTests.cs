@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity;
+namespace SpinYaff.Tests.EfParity;
 
 using Microsoft.EntityFrameworkCore;
 
-using YAF.Tests.EfParity.TestInfrastructure;
+using SpinYaff.Tests.EfParity.TestInfrastructure;
 
 /// <summary>
 /// 50-02 step 3: the EF model on a database the OrmLite installer created: every entity can be read.
@@ -88,8 +88,8 @@ public class EfModelSmokeTests
     {
         await using var context = EfContexts.Create(this.connectionString);
 
-        var board = await context.Set<YAF.Types.Models.Board>().SingleAsync();
-        var admin = await context.Set<YAF.Types.Models.User>().SingleAsync(u => u.Name == ForumApplication.AdminName);
+        var board = await context.Set<SpinYaff.Types.Models.Board>().SingleAsync();
+        var admin = await context.Set<SpinYaff.Types.Models.User>().SingleAsync(u => u.Name == ForumApplication.AdminName);
 
         board.Name.Should().Be("Parity Forum");
         admin.Joined.Kind.Should().Be(DateTimeKind.Utc);

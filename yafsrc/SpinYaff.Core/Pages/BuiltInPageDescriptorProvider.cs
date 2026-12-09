@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.Pages;
+namespace SpinYaff.Core.Pages;
 
 using System;
 using System.Collections.Generic;
 
-using YAF.Types.Pages;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The pages of the forum: one descriptor per value of <see cref="ForumPages"/> (except

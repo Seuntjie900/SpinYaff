@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Logger;
+using SpinYaff.Core.Logger;
 
 /// <summary>
 /// Class DbLoggerExtensions.

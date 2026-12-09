@@ -25,9 +25,9 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.IO;
 using System.Threading.Tasks;

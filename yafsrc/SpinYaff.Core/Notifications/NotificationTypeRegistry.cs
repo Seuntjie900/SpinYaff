@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Notifications;
+namespace SpinYaff.Core.Notifications;
 
 using System;
 using System.Collections.Generic;
 using System.Threading;
 
-using YAF.Types.Notifications;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The notification types: the types of the forum (<see cref="CoreNotificationTypes"/>) first, then the types of

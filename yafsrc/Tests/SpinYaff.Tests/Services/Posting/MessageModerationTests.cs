@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Posting;
+namespace SpinYaff.Tests.Services.Posting;
 
 using System.Globalization;
 using System.Threading.Tasks;
@@ -30,14 +30,14 @@ using System.Threading.Tasks;
 using Autofac;
 
 
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Deleting, restoring and moving messages (<see cref="IPostingService"/>) and the topic operations

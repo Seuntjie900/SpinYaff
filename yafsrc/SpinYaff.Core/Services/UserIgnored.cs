@@ -24,12 +24,12 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System.Collections.Generic;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// PageUser Ignored Service for the current user.

@@ -22,22 +22,22 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Threading.Tasks;
 
 using Autofac;
 
 
-using YAF.Core.Events;
-using YAF.Core.Services;
-using YAF.Core.Services.CheckForSpam;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
+using SpinYaff.Core.Events;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.CheckForSpam;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Spam checks: spam words and links in posts, and the internal bot check (banned e-mails, IPs and names)
@@ -221,7 +221,7 @@ public class SpamCheckTests
     }
 
     private void Insert<T>(T entity)
-        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
+        where T : class, SpinYaff.Types.Interfaces.Data.IEntity, new()
     {
         using var connection = this.board.Database.Open();
         connection.Insert(entity);

@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 using System.ComponentModel;
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// The Message Notification

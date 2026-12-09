@@ -5,7 +5,7 @@
       <DataCollector friendlyName="XPlat code coverage">
         <Configuration>
           <Format>cobertura</Format>
-          <Include>[YAF.Core]*,[YAF.Types]*,[YAF.Configuration]*</Include>
+          <Include>[SpinYaff.Core]*,[SpinYaff.Types]*,[SpinYaff.Configuration]*</Include>
           <ExcludeByAttribute>GeneratedCodeAttribute,CompilerGeneratedAttribute,ExcludeFromCodeCoverageAttribute</ExcludeByAttribute>
           <ExcludeByFile>**/EmojiOne.generated.cs,**/Characters.cs</ExcludeByFile>
         </Configuration>

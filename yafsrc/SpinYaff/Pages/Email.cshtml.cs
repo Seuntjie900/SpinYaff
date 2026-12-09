@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Threading.Tasks;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Send Email from one user to the user

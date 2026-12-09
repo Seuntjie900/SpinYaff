@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Collections.Generic;
@@ -33,11 +33,11 @@ using System.Web;
 
 using Microsoft.AspNetCore.Hosting;
 
-using YAF.Core.Model;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The albums of the users (moved from the Album, Albums and EditAlbumImages pages).

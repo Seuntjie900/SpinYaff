@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Pages.Account;
+namespace SpinYaff.Pages.Account;
 
 using System.Threading.Tasks;
 

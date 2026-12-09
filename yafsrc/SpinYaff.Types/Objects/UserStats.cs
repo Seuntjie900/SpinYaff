@@ -25,7 +25,7 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 /// <summary>
 /// Class UserStats.

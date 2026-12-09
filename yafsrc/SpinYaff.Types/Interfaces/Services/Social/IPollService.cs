@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Threading.Tasks;
 
-using YAF.Types.InputModels;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Types.InputModels;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Creating and editing the poll of a topic (the PollEdit page).

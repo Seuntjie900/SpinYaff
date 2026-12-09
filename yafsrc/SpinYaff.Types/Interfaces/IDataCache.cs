@@ -24,7 +24,7 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Types.Interfaces;
+namespace SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// Interface to the cache system.

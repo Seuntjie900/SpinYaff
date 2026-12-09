@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Web.HtmlHelpers;
+namespace SpinYaff.Web.HtmlHelpers;
 
 using System.Net;
 
-using YAF.Core.Pages;
-using YAF.Types.Pages;
+using SpinYaff.Core.Pages;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The active location html helper.

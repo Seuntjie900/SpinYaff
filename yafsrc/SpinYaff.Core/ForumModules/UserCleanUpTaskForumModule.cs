@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.ForumModules;
+namespace SpinYaff.Core.ForumModules;
 
 using System;
 
-using YAF.Core.BaseModules;
-using YAF.Types.Attributes;
+using SpinYaff.Core.BaseModules;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// The user clean up task module.

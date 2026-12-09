@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.CheckForSpam;
+namespace SpinYaff.Core.Services.CheckForSpam;
 
 using System;
 using System.Text.RegularExpressions;
@@ -30,8 +30,8 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Interfaces.CheckForSpam;
-using YAF.Types.Models;
+using SpinYaff.Types.Interfaces.CheckForSpam;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Spam Checking Class for the Internal Spam Check

@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensibility;
+namespace SpinYaff.Core.Extensibility;
 
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The settings of the extensions in the registry of the forum.

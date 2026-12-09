@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.InputModels;
+namespace SpinYaff.Types.InputModels;
 
 /// <summary>
 /// Class SettingsModel.

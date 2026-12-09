@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Collections.Generic;
@@ -31,13 +31,13 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Model;
-using YAF.Core.Services.CheckForSpam;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services.CheckForSpam;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The attachments of a user and the deletion of a spammer (moved from the UsersAttachments and UsersKill tabs).

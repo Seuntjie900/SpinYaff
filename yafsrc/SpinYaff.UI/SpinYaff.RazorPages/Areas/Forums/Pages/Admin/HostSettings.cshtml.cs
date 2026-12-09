@@ -22,19 +22,19 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 using System.Linq;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using YAF.Configuration;
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Types.Extensions;
-using YAF.Types.Extensions.Data;
-using YAF.Types.Interfaces.Data;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Extensions.Data;
+using SpinYaff.Types.Interfaces.Data;
 
 /// <summary>
 /// The Host Settings Page.

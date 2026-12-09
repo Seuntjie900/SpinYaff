@@ -24,7 +24,7 @@
 
 using ServiceStack.Data;
 
-namespace YAF.Types.Extensions.Data;
+namespace SpinYaff.Types.Extensions.Data;
 
 using System.Collections.Generic;
 using System.Data;
@@ -36,8 +36,8 @@ using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Objects;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 ///     The DBAccess extensions.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Collections.Generic;
 

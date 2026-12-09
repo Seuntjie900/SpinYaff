@@ -24,7 +24,7 @@
 
 using System;
 
-namespace YAF.Core.BaseModules;
+namespace SpinYaff.Core.BaseModules;
 
 using System.Collections.Generic;
 

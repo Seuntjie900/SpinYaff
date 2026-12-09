@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Posting;
+namespace SpinYaff.Core.Services.Posting;
 
 using System;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Flags;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Moderating and watching topics (moved from the Posts and Moderate/Forums pages and <c>PostsModalController</c>).

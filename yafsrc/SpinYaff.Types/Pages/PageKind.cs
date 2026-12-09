@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Pages;
+namespace SpinYaff.Types.Pages;
 
 /// <summary>
 /// The kind of page: where it belongs in the forum.

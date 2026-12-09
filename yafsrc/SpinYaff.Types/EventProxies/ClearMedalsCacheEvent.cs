@@ -23,9 +23,9 @@
  */
 
 
-namespace YAF.Types.EventProxies;
+namespace SpinYaff.Types.EventProxies;
 
-using YAF.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Events;
 
 /// <summary>
 /// The clear medals cache event. Removes the cached medals of all users.

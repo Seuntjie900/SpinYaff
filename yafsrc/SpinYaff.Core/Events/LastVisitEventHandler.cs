@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Events;
+namespace SpinYaff.Core.Events;
 
 using System;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// The last visit handler.

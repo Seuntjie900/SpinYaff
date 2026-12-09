@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using System.Collections;
 using System.Data.Common;
@@ -30,11 +30,11 @@ using System.Linq.Expressions;
 
 using Microsoft.EntityFrameworkCore;
 
-using YAF.Data.EF;
-using YAF.Data.EF.Infrastructure;
-using YAF.Data.EF.Stores;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Events;
+using SpinYaff.Data.EF;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Data.EF.Stores;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Events;
 
 /// <summary>
 /// Seeds and reads the rows of a <see cref="TestDatabase"/> without the forum's services: the generic EF stores of the

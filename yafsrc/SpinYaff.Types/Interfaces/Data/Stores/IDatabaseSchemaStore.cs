@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Data.Stores;
+namespace SpinYaff.Types.Interfaces.Data.Stores;
 
 /// <summary>
 /// The schema of the forum database (50-04): created by the EF migrations. The legacy upgrade steps use the

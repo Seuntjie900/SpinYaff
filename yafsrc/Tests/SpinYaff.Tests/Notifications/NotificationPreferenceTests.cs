@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Notifications;
+namespace SpinYaff.Tests.Notifications;
 
 using System.Linq;
 using System.Threading.Tasks;
@@ -30,15 +30,15 @@ using System.Threading.Tasks;
 using Autofac;
 
 
-using YAF.Core.Model;
-using YAF.Core.Notifications;
-using YAF.Core.Services.Profiles;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
-using YAF.Types.Objects;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Notifications;
+using SpinYaff.Core.Services.Profiles;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The channels per user and notification type (40-03).

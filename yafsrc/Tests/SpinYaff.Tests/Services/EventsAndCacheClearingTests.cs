@@ -22,23 +22,23 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Threading.Tasks;
 
 using Autofac;
 
-using YAF.Core.Events;
-using YAF.Core.Events.Cache;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.EventProxies;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Models;
+using SpinYaff.Core.Events;
+using SpinYaff.Core.Events.Cache;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The real event raisers (<see cref="ServiceLocatorEventRaiser"/>, <see cref="ServiceLocatorAsyncEventRaiser"/>)

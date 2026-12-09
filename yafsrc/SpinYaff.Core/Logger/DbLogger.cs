@@ -24,7 +24,7 @@
 
 using Microsoft.AspNetCore.Diagnostics;
 
-namespace YAF.Core.Logger;
+namespace SpinYaff.Core.Logger;
 
 using System;
 using System.Collections.Generic;
@@ -35,16 +35,16 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.Extensions.Logging;
 
-using YAF.Configuration;
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Types.Constants;
-using YAF.Types.Extensions;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Objects;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Objects;
 
-using EventLog = YAF.Types.Models.EventLog;
+using EventLog = SpinYaff.Types.Models.EventLog;
 
 /// <summary>
 ///     The YAF Data Base logger.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Admin;
+namespace SpinYaff.Tests.Services.Admin;
 
 using System.IO;
 using System.Threading.Tasks;
@@ -35,20 +35,20 @@ using Microsoft.AspNetCore.Identity;
 using NSubstitute;
 
 
-using YAF.Core.Services;
-using YAF.Core.Services.Admin;
-using YAF.Core.Services.Profiles;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
-using YAF.Types.InputModels;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
-using YAF.Types.Objects.Commands.Profiles;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Admin;
+using SpinYaff.Core.Services.Profiles;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.InputModels;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
+using SpinYaff.Types.Objects.Commands.Profiles;
 
 /// <summary>
 /// <see cref="IUserAdminService"/>: the signature, settings and profile tabs of the user editor.

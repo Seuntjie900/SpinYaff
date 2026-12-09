@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensibility;
+namespace SpinYaff.Core.Extensibility;
 
 using System;
 using System.ComponentModel;
@@ -37,7 +37,7 @@ public static class ForumExtensionServiceCollectionExtensions
 {
     /// <summary>
     /// Registers an extension of the forum: its services, its parts (<see cref="IForumExtension.ConfigureForum"/>) and
-    /// its assembly, which is scanned like the assemblies of the forum (no <c>YAF*.dll</c> file name needed).
+    /// its assembly, which is scanned like the assemblies of the forum (no <c>SpinYaff*.dll</c> file name needed).
     /// </summary>
     /// <example>
     /// <code>

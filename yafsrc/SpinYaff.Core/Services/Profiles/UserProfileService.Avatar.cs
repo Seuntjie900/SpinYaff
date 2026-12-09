@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Profiles;
+namespace SpinYaff.Core.Services.Profiles;
 
 using System;
 using System.Collections.Generic;
@@ -36,14 +36,14 @@ using Microsoft.Extensions.Logging;
 
 using SkiaSharp;
 
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.EventProxies;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Profiles;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Profiles;
 
 /// <summary>
 /// The signature, the block options and the avatar.

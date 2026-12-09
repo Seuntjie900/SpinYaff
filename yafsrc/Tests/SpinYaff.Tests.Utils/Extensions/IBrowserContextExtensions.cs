@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Utils.Extensions;
+namespace SpinYaff.Tests.Utils.Extensions;
 
 using System;
 using System.Diagnostics.CodeAnalysis;

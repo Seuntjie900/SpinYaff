@@ -27,15 +27,15 @@ using System.Globalization;
 
 using Microsoft.Extensions.Logging;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Threading.Tasks;
 
 using MimeKit;
 
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Types.Extensions;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// Manage Forum Digest Sending

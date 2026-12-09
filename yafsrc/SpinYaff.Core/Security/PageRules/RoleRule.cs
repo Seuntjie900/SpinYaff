@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Security.PageRules;
+namespace SpinYaff.Core.Security.PageRules;
 
 using System.Threading.Tasks;
 
-using YAF.Core.Security.Authorization;
+using SpinYaff.Core.Security.Authorization;
 
 /// <summary>
 /// The user must be in one of the groups of the forum (roles) of the page (<see cref="PageSecurity.RequiredRoles"/>),

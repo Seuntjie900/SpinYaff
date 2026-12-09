@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.MiddlewareTests;
+namespace SpinYaff.Tests.MiddlewareTests;
 
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]

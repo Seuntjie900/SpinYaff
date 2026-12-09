@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using System;
 using System.Linq;
 using System.Text.RegularExpressions;
 
-using YAF.Core.Utilities.StringUtils;
+using SpinYaff.Core.Utilities.StringUtils;
 
 /// <summary>
 /// Checks the endpoints of web push subscriptions, they are sent by the browser (the client)

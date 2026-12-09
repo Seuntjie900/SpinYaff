@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Tasks;
+namespace SpinYaff.Types.Interfaces.Tasks;
 
 /// <summary>
 /// Marker interface for a task that is very important and shouldn't be stopped

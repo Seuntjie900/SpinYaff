@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.BBCode;
+namespace SpinYaff.Core.BBCode;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.Context;
+using SpinYaff.Core.Context;
 
 /// <summary>
 /// The YAF BBCode control.

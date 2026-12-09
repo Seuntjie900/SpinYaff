@@ -24,9 +24,9 @@
 
 using System.Collections.Generic;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Core.Services.Import;
+namespace SpinYaff.Core.Services.Import;
 
 using System;
 using System.Data;
@@ -38,8 +38,9 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The data importer service.
@@ -203,7 +204,7 @@ internal class DataImporter : IHaveServiceLocator, IDataImporter
                     Variables = row["Variables"].ToString(),
                     UseModule = row["UseModule"].ToType<bool>(),
                     UseToolbar = row["UseToolbar"].ToType<bool>(),
-                    ModuleClass = row["ModuleClass"].ToString(),
+                    ModuleClass = LegacyBBCodeModuleNames.Map(row["ModuleClass"].ToString()),
                     ExecOrder = row["ExecOrder"].ToType<int>()
                 };
 
@@ -256,7 +257,7 @@ internal class DataImporter : IHaveServiceLocator, IDataImporter
                         row["Variables"].ToString(),
                         row["UseModule"].ToType<bool>(),
                         row["UseToolbar"].ToType<bool>(),
-                        row["ModuleClass"].ToString(),
+                        LegacyBBCodeModuleNames.Map(row["ModuleClass"].ToString()),
                         row["ExecOrder"].ToType<int>(),
                         boardId);
 
@@ -308,7 +309,7 @@ internal class DataImporter : IHaveServiceLocator, IDataImporter
     /// </summary>
     /// <param name="name">The name of the extension.</param>
     /// <returns>The registry name.</returns>
-    private static string DefaultHashName(string name)
+    internal static string DefaultHashName(string name)
     {
         return $"bbcodedefault.{name}".ToLowerInvariant();
     }

@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Stores;
+namespace SpinYaff.Data.Legacy.Stores;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The OrmLite implementation of <see cref="IGroupStore"/> (the bodies of the former repository extensions, moved unchanged).

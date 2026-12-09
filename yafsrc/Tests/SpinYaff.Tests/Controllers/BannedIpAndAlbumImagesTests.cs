@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.IO;
 using System.Text;
@@ -37,20 +37,20 @@ using Microsoft.AspNetCore.Mvc.Routing;
 using NSubstitute;
 
 
-using YAF.Core.Controllers;
-using YAF.Core.Controllers.Modals;
-using YAF.Core.Extensions;
-using YAF.Core.Middleware;
-using YAF.Core.Services.Import;
-using YAF.Core.Tasks;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Controllers.Modals;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Middleware;
+using SpinYaff.Core.Services.Import;
+using SpinYaff.Core.Tasks;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Banned IPs (admin dialog, import and the request check), the album image list and the task clean up.
@@ -352,7 +352,7 @@ public class BannedIpAndAlbumImagesTests
     }
 
     private void Insert<T>(T entity)
-        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
+        where T : class, SpinYaff.Types.Interfaces.Data.IEntity, new()
     {
         using var connection = this.db.Open();
         connection.Insert(entity);
@@ -375,7 +375,7 @@ public class BannedIpAndAlbumImagesTests
     }
 
     private IRepository<T> Repository<T>()
-        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
+        where T : class, SpinYaff.Types.Interfaces.Data.IEntity, new()
     {
         return this.board.Current.GetRepository<T>();
     }

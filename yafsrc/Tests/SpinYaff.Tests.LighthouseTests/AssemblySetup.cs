@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.LighthouseTests;
+namespace SpinYaff.Tests.LighthouseTests;
 
 /// <summary>
 /// Runs once for the whole test assembly, after all fixtures are done.

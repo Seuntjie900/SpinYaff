@@ -22,16 +22,16 @@
  * under the License.
  */
 
-namespace YAF.Core.Controllers.Modals;
+namespace SpinYaff.Core.Controllers.Modals;
 
 using System.Threading.Tasks;
 
-using YAF.Core.BasePages;
-using YAF.Core.Extensions;
-using YAF.Core.Filters;
-using YAF.Types.Attributes;
-using YAF.Types.Modals;
-using YAF.Types.Objects;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Filters;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The Medal controller.

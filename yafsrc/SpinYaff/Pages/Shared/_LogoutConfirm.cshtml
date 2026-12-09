@@ -1,8 +1,8 @@
-﻿@using YAF.Core.Context
-@using YAF.Core.Helpers
-@using YAF.Core.Utilities
-@using YAF.Types.Constants
-@using YAF.Types.Interfaces
+﻿@using SpinYaff.Core.Context
+@using SpinYaff.Core.Helpers
+@using SpinYaff.Core.Utilities
+@using SpinYaff.Types.Constants
+@using SpinYaff.Types.Interfaces
 <script>
     @Html.Raw(JsAndCssHelper.CompressJavaScript(JavaScriptBlocks.LogOutJs(
         BoardContext.Current.Get<ILocalization>().GetText("TOOLBAR", "LOGOUT_TITLE"),

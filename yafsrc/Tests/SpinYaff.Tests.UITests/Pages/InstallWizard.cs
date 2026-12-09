@@ -24,9 +24,9 @@
 
 using AwesomeAssertions;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.Pages;
+namespace SpinYaff.Tests.UITests.Pages;
 
 public class InstallWizard(DatabaseFixture fixture, TestConfig testSettings)
 {

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Context;
+namespace SpinYaff.Core.Context;
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using System;
@@ -33,9 +33,9 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The load page from database.

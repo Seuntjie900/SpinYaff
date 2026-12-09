@@ -22,20 +22,20 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using Autofac;
 
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Read tracking of the current user: in the database for members, in the session for guests
@@ -208,7 +208,7 @@ public class ReadTrackingTests
     }
 
     private void Insert<T>(T entity)
-        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
+        where T : class, SpinYaff.Types.Interfaces.Data.IEntity, new()
     {
         using var connection = this.board.Database.Open();
         connection.Insert(entity);

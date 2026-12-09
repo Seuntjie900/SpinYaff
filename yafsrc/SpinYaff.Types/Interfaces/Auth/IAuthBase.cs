@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Auth;
+namespace SpinYaff.Types.Interfaces.Auth;
 
 using Microsoft.AspNetCore.Http;
 

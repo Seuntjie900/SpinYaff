@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Pages.Profile;
+namespace SpinYaff.Pages.Profile;
 
 using System.Collections.Generic;
 using System.Linq;
@@ -34,10 +34,10 @@ using Core.Helpers;
 
 using Types.Extensions;
 
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Profiles;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Profiles;
 
 /// <summary>
 /// The edit user Settings page

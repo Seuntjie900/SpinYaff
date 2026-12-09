@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Migrations;
+namespace SpinYaff.Data.EF.Migrations;
 
 using System;
 using System.Collections;

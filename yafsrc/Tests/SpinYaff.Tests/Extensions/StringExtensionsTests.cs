@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensions;
+namespace SpinYaff.Tests.Extensions;
 
 /// <summary>
-/// YAF.Types.Extensions StringExtensions Tests
+/// SpinYaff.Types.Extensions StringExtensions Tests
 /// </summary>
 [TestFixture]
 public class StringExtensionsTests

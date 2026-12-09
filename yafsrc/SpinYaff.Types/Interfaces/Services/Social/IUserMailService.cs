@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Threading.Tasks;
 
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Emails from one user to another (the email page of a user).

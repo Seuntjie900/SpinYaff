@@ -24,9 +24,9 @@
 
 using ServiceStack.DataAnnotations;
 
-namespace YAF.Data.Legacy.Migrations;
+namespace SpinYaff.Data.Legacy.Migrations;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Version 92 Migrations

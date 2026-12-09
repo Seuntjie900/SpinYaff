@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Core.Services;
+using SpinYaff.Core.Services;
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Globalization;
 using System.IO;
@@ -37,14 +37,14 @@ using Core.Model;
 using Types.Interfaces;
 using Types.Models;
 
-using YAF.Core.Context;
-using YAF.Types.Objects;
+using SpinYaff.Core.Context;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Class SiteMapModel.
-/// Implements the <see cref="YAF.Core.BasePages.ForumPage" />
+/// Implements the <see cref="SpinYaff.Core.BasePages.ForumPage" />
 /// </summary>
-/// <seealso cref="YAF.Core.BasePages.ForumPage" />
+/// <seealso cref="SpinYaff.Core.BasePages.ForumPage" />
 public class SiteMapModel : ForumPage
 {
     /// <summary>

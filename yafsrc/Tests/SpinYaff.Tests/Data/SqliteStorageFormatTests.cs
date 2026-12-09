@@ -23,14 +23,14 @@
  */
 
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using System.Data;
 
 using ServiceStack.DataAnnotations;
 using ServiceStack.OrmLite;
 
-using YAF.Tests.TestInfrastructure;
+using SpinYaff.Tests.TestInfrastructure;
 
 /// <summary>
 /// How SQLite stores dates and Guids. Both providers (System.Data.SQLite and Microsoft.Data.Sqlite, see

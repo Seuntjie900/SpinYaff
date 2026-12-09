@@ -24,7 +24,7 @@
 
 using System;
 
-namespace YAF.Core.Middleware;
+namespace SpinYaff.Core.Middleware;
 
 using System.IO;
 using System.Threading.Tasks;

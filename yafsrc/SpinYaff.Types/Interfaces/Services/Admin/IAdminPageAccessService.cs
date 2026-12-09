@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Models;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The admin pages that are granted to the admins of the board (the PageAccessList and PageAccessEdit pages of the

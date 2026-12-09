@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using System.IO;
 using System.Threading.Tasks;
 
-using YAF.Data.EF.Sqlite;
-using YAF.Data.Legacy.Sqlite;
-using YAF.Tests.TestInfrastructure;
+using SpinYaff.Data.EF.Sqlite;
+using SpinYaff.Data.Legacy.Sqlite;
+using SpinYaff.Tests.TestInfrastructure;
 
 /// <summary>
 /// The connection settings of SQLite for parallel requests (<see cref="SqliteDbInformation.WithConcurrencySettings"/>).
@@ -208,7 +208,7 @@ public class SqliteConnectionSettingsTests
     private static SqliteDbAccess CreateDbAccess()
     {
         // the OrmLite dialect, as at the start of the application
-        new SetSqliteDialectEvent().Handle(new YAF.Core.Events.InitDatabaseProviderEvent(SqliteDbAccess.ProviderTypeName, null));
+        new SetSqliteDialectEvent().Handle(new SpinYaff.Core.Events.InitDatabaseProviderEvent(SqliteDbAccess.ProviderTypeName, null));
 
         var dbAccess = new SqliteDbAccess(_ => SQLiteFactory.Instance);
 

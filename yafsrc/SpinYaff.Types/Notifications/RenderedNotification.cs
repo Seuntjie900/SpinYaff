@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Notifications;
+namespace SpinYaff.Types.Notifications;
 
 /// <summary>
 /// A notification as the notification list shows it.

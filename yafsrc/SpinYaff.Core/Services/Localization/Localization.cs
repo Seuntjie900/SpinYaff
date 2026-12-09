@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Localization;
+namespace SpinYaff.Core.Services.Localization;
 
 using System;
 using System.Collections.Generic;
@@ -33,8 +33,8 @@ using System.Web;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Objects;
-using YAF.Types.Objects.Language;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Language;
 
 /// <summary>
 /// The YAF localization.
@@ -74,7 +74,7 @@ internal class Localization : ILocalization
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Localization"/> class.
-    ///   Initializes a new instance of the <see cref="YAF.Core"/> class.
+    ///   Initializes a new instance of the <see cref="SpinYaff.Core"/> class.
     /// </summary>
     public Localization()
     {
@@ -82,7 +82,7 @@ internal class Localization : ILocalization
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Localization"/> class.
-    /// Initializes a new instance of the <see cref="YAF.Core"/> class.
+    /// Initializes a new instance of the <see cref="SpinYaff.Core"/> class.
     /// </summary>
     /// <param name="transPage">
     /// The trans page.

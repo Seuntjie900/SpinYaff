@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Collections.Generic;
 
@@ -34,7 +34,7 @@ using Types.Interfaces;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using YAF.Core.Helpers;
+using SpinYaff.Core.Helpers;
 
 /// <summary>
 /// The Cookies model.

@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The JSON resources of the forum (wwwroot/resources) are read into their types (System.Text.Json), as the help

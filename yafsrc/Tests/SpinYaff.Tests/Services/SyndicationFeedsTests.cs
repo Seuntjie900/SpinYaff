@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.ServiceModel.Syndication;
 using System.Threading.Tasks;
@@ -34,11 +34,11 @@ using Microsoft.AspNetCore.Mvc.Routing;
 
 using NSubstitute;
 
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// The Atom feeds: latest posts of the board, latest topics of a forum and the posts of a topic.
@@ -82,7 +82,7 @@ public class SyndicationFeedsTests
                 b.RegisterType<SyndicationFeeds>().AsSelf();
                 b.RegisterType<BoardInfo>().AsSelf();
                 b.RegisterType<BoardFolders>().AsSelf();
-                b.RegisterInstance(new YAF.Types.Objects.BoardConfiguration());
+                b.RegisterInstance(new SpinYaff.Types.Objects.BoardConfiguration());
                 b.RegisterInstance(format).As<IFormatMessage>();
                 b.RegisterInstance(badWords).As<IBadWordReplace>();
                 b.RegisterInstance(dateTime).As<IDateTimeService>();

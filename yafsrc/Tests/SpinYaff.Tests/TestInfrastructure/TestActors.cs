@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// The users every service test needs, seeded in a <see cref="TestDatabase"/> with access to one forum

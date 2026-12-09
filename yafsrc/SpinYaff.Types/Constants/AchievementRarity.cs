@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Constants;
+namespace SpinYaff.Types.Constants;
 
 /// <summary>
 /// How rare an achievement is (the color of the trophy).

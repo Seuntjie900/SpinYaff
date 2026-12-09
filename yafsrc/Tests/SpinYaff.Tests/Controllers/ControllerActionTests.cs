@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.Threading.Tasks;
 
@@ -33,22 +33,22 @@ using Microsoft.AspNetCore.Mvc;
 using NSubstitute;
 
 
-using YAF.Core.Controllers;
-using YAF.Core.Controllers.Modals;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Controllers.Modals;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The access checks and data changes inside the controller actions (quick reply, mark as answer,
@@ -393,7 +393,7 @@ public class ControllerActionTests
         (await this.Messages.CountAsync(m => m.UserID == this.bob)).Should().Be(0);
         await this.aspNetUsers.Received(1).DeleteAndBanUserAsync(
             Arg.Is<User>(u => u.ID == this.bob),
-            Arg.Any<YAF.Types.Models.Identity.AspNetUsers>(),
+            Arg.Any<SpinYaff.Types.Models.Identity.AspNetUsers>(),
             Arg.Any<string>());
     }
 

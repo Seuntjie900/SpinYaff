@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy;
+namespace SpinYaff.Data.Legacy;
 
 using Autofac.Core;
 
@@ -33,12 +33,12 @@ using global::MySql.Data.MySqlClient;
 
 using Npgsql;
 
-using YAF.Core.Data;
-using YAF.Data.Legacy.MySql;
-using YAF.Data.Legacy.PostgreSQL;
-using YAF.Data.Legacy.Sqlite;
-using YAF.Data.Legacy.SqlServer;
-using YAF.Types.Interfaces.Data.Stores;
+using SpinYaff.Core.Data;
+using SpinYaff.Data.Legacy.MySql;
+using SpinYaff.Data.Legacy.PostgreSQL;
+using SpinYaff.Data.Legacy.Sqlite;
+using SpinYaff.Data.Legacy.SqlServer;
+using SpinYaff.Types.Interfaces.Data.Stores;
 
 /// <summary>
 /// The legacy upgrade (50-14): the OrmLite database access of each database, the OrmLite stores (with the key
@@ -65,7 +65,7 @@ public class LegacyModule : Module
         // the OrmLite stores of the legacy upgrade steps
         builder.RegisterAssemblyTypes(this.ThisAssembly)
             .Where(
-                t => t.Namespace == "YAF.Data.Legacy.Stores" && t.Name.StartsWith("OrmLite", StringComparison.Ordinal) &&
+                t => t.Namespace == "SpinYaff.Data.Legacy.Stores" && t.Name.StartsWith("OrmLite", StringComparison.Ordinal) &&
                      t.Name.EndsWith("Store", StringComparison.Ordinal) && !t.IsAbstract && !t.IsGenericTypeDefinition)
             .As(t => Array.ConvertAll(t.GetInterfaces(), i => (Service)new KeyedService(DataEngines.OrmLite, i)))
             .InstancePerDependency();

@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces;
+namespace SpinYaff.Types.Interfaces;
 
 using System.Collections.Generic;
 using System.ComponentModel;
 
-using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// The read track current user extensions.

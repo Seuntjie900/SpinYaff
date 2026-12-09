@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Localization;
+namespace SpinYaff.Core.Services.Localization;
 
 using System;
 using System.Collections.Generic;
@@ -30,7 +30,7 @@ using System.IO;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Objects.Language;
+using SpinYaff.Types.Objects.Language;
 
 /// <summary>
 /// YAF Localizer

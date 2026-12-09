@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Modules;
+namespace SpinYaff.Core.Modules;
 
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// The dynamic services module.

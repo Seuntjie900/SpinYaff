@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Actors;
+namespace SpinYaff.Core.Services.Actors;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// An actor with fixed values (a user loaded from the database, or the system actor).

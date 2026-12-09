@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Types.Notifications;
+namespace SpinYaff.Types.Notifications;
 
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading.Tasks;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The channels each user gets each notification type through: the mandatory channels, the channels the user chose,

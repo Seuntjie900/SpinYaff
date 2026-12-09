@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Notifications;
+namespace SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The channels of a notification type for a user.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces;
+namespace SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// The i have service locator -- objects that have a reference to the service locator.

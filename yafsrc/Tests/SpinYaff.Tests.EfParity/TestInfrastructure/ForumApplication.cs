@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity.TestInfrastructure;
+namespace SpinYaff.Tests.EfParity.TestInfrastructure;
 
 using System.Collections.Generic;
 using System.IO;
@@ -38,13 +38,13 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-using YAF.Configuration;
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Identity;
-using YAF.Core.Services;
-using YAF.Types.Interfaces;
-using YAF.Types.Models.Identity;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Identity;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// The forum on a PostgreSQL database, in process (like the host-integration tests): installed through the installer
@@ -127,7 +127,7 @@ public sealed class ForumApplication : IAsyncDisposable
         var builder = WebApplication.CreateBuilder(
             new WebApplicationOptions
             {
-                ApplicationName = "YAF",
+                ApplicationName = "SpinYaff",
                 ContentRootPath = contentRoot,
                 WebRootPath = FindWebRoot(),
                 EnvironmentName = Environments.Development

@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Core.Context;
+namespace SpinYaff.Core.Context;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// The load page request information.

@@ -3,11 +3,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using YAF.Data.EF;
+using SpinYaff.Data.EF;
 
 #nullable disable
 
-namespace YAF.Data.EF.Sqlite.Migrations
+namespace SpinYaff.Data.EF.Sqlite.Migrations
 {
     [DbContext(typeof(YafDbContext))]
     [Migration("20261208092954_Baseline")]
@@ -19,7 +19,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
 #pragma warning disable 612, 618
             modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
-            modelBuilder.Entity("YAF.Types.Models.AccessMask", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.AccessMask", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -53,7 +53,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}AccessMask", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Achievement", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Achievement", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -125,7 +125,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Achievement", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Active", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Active", b =>
                 {
                     b.Property<string>("SessionID")
                         .HasMaxLength(50)
@@ -209,7 +209,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Active", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ActiveAccess", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ActiveAccess", b =>
                 {
                     b.Property<int>("UserID")
                         .HasColumnType("INTEGER")
@@ -286,7 +286,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}ActiveAccess", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Activity", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Activity", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -360,7 +360,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Activity", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.AdminPageUserAccess", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.AdminPageUserAccess", b =>
                 {
                     b.Property<int>("UserID")
                         .HasColumnType("INTEGER")
@@ -377,7 +377,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}AdminPageUserAccess", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Attachment", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Attachment", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -423,7 +423,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Attachment", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.BBCode", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.BBCode", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -504,7 +504,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}BBCode", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.BannedCountry", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.BannedCountry", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -527,7 +527,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}BannedCountry", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.BannedEmail", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.BannedEmail", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -563,7 +563,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}BannedEmail", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.BannedIP", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.BannedIP", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -603,7 +603,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}BannedIP", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.BannedName", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.BannedName", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -639,7 +639,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}BannedName", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.BannedUserAgent", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.BannedUserAgent", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -662,7 +662,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}BannedUserAgent", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Board", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Board", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -687,7 +687,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Board", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Buddy", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Buddy", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -724,7 +724,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Buddy", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Category", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Category", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -769,7 +769,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Category", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.CheckEmail", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.CheckEmail", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -808,7 +808,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}CheckEmail", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Choice", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Choice", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -842,7 +842,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Choice", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.DeviceSubscription", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.DeviceSubscription", b =>
                 {
                     b.Property<int>("UserID")
                         .HasColumnType("INTEGER")
@@ -891,7 +891,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}DeviceSubscription", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.EventLog", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.EventLog", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -934,7 +934,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}EventLog", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ExternalLink", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ExternalLink", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -988,7 +988,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}ExternalLink", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Forum", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Forum", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -1106,7 +1106,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Forum", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ForumAccess", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ForumAccess", b =>
                 {
                     b.Property<int>("GroupID")
                         .HasColumnType("INTEGER")
@@ -1128,7 +1128,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}ForumAccess", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ForumReadTracking", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ForumReadTracking", b =>
                 {
                     b.Property<int>("UserID")
                         .HasColumnType("INTEGER")
@@ -1149,7 +1149,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}ForumReadTracking", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Group", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Group", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -1220,7 +1220,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Group", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.GroupMedal", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.GroupMedal", b =>
                 {
                     b.Property<int>("MedalID")
                         .HasColumnType("INTEGER")
@@ -1251,7 +1251,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}GroupMedal", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.GroupPageAccess", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.GroupPageAccess", b =>
                 {
                     b.Property<int>("GroupID")
                         .HasColumnType("INTEGER")
@@ -1268,7 +1268,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}GroupPageAccess", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Identity.AspNetRoles", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Identity.AspNetRoles", b =>
                 {
                     b.Property<string>("Id")
                         .HasMaxLength(56)
@@ -1290,7 +1290,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}AspNetRoles", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Identity.AspNetUserClaims", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Identity.AspNetUserClaims", b =>
                 {
                     b.Property<string>("UserId")
                         .HasMaxLength(56)
@@ -1313,7 +1313,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}AspNetUserClaims", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Identity.AspNetUserLogins", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Identity.AspNetUserLogins", b =>
                 {
                     b.Property<string>("UserId")
                         .HasMaxLength(56)
@@ -1336,7 +1336,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}AspNetUserLogins", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Identity.AspNetUserRoles", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Identity.AspNetUserRoles", b =>
                 {
                     b.Property<string>("UserId")
                         .HasMaxLength(56)
@@ -1354,7 +1354,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}AspNetUserRoles", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Identity.AspNetUsers", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Identity.AspNetUsers", b =>
                 {
                     b.Property<string>("Id")
                         .HasMaxLength(56)
@@ -1552,7 +1552,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.IgnoreUser", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.IgnoreUser", b =>
                 {
                     b.Property<int>("UserID")
                         .HasColumnType("INTEGER")
@@ -1568,7 +1568,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}IgnoreUser", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Medal", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Medal", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -1619,7 +1619,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Medal", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Message", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Message", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -1720,7 +1720,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Message", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.MessageHistory", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.MessageHistory", b =>
                 {
                     b.Property<int>("MessageID")
                         .HasColumnType("INTEGER")
@@ -1766,7 +1766,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}MessageHistory", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.MessageReported", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.MessageReported", b =>
                 {
                     b.Property<int>("ID")
                         .HasColumnType("INTEGER")
@@ -1796,7 +1796,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}MessageReported", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.MessageReportedAudit", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.MessageReportedAudit", b =>
                 {
                     b.Property<int>("LogID")
                         .ValueGeneratedOnAdd()
@@ -1831,7 +1831,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}MessageReportedAudit", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Poll", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Poll", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -1870,7 +1870,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Poll", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.PollVote", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.PollVote", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -1900,7 +1900,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}PollVote", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.PrivateMessage", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.PrivateMessage", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -1937,7 +1937,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}PrivateMessage", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ProfileCustom", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ProfileCustom", b =>
                 {
                     b.Property<int>("ProfileDefinitionID")
                         .HasColumnType("INTEGER")
@@ -1958,7 +1958,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}ProfileCustom", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ProfileDefinition", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ProfileDefinition", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -2015,7 +2015,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}ProfileDefinition", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Rank", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Rank", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -2086,7 +2086,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Rank", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Registry", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Registry", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -2119,7 +2119,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Registry", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ReplaceWords", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ReplaceWords", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -2147,7 +2147,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Replace_Words", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ReputationVote", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ReputationVote", b =>
                 {
                     b.Property<int>("ReputationFromUserID")
                         .HasColumnType("INTEGER")
@@ -2168,7 +2168,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}ReputationVote", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.SpamWords", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.SpamWords", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -2190,7 +2190,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Spam_Words", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Tag", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Tag", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -2214,7 +2214,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Tag", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Thanks", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Thanks", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -2256,7 +2256,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Thanks", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Topic", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Topic", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -2384,7 +2384,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}Topic", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.TopicReadTracking", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.TopicReadTracking", b =>
                 {
                     b.Property<int>("UserID")
                         .HasColumnType("INTEGER")
@@ -2405,7 +2405,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}TopicReadTracking", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.TopicTag", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.TopicTag", b =>
                 {
                     b.Property<int>("TagID")
                         .HasColumnType("INTEGER")
@@ -2423,7 +2423,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}TopicTag", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.User", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.User", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -2598,7 +2598,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}User", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserAchievement", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserAchievement", b =>
                 {
                     b.Property<int>("AchievementID")
                         .HasColumnType("INTEGER")
@@ -2629,7 +2629,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}UserAchievement", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserAlbum", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserAlbum", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -2661,7 +2661,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}UserAlbum", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserAlbumImage", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserAlbumImage", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -2708,7 +2708,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}UserAlbumImage", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserForum", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserForum", b =>
                 {
                     b.Property<int>("UserID")
                         .HasColumnType("INTEGER")
@@ -2737,7 +2737,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}UserForum", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserGroup", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserGroup", b =>
                 {
                     b.Property<int>("UserID")
                         .HasColumnType("INTEGER")
@@ -2753,7 +2753,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}UserGroup", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserMedal", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserMedal", b =>
                 {
                     b.Property<int>("MedalID")
                         .HasColumnType("INTEGER")
@@ -2789,7 +2789,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}UserMedal", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserNotificationPreference", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserNotificationPreference", b =>
                 {
                     b.Property<int>("UserID")
                         .HasColumnType("INTEGER")
@@ -2810,7 +2810,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}UserNotificationPreference", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.VAccess", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.VAccess", b =>
                 {
                     b.Property<int?>("DeleteAccess")
                         .HasColumnType("INTEGER")
@@ -2873,7 +2873,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToView("{YafQ}vaccess", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.VAccessFull", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.VAccessFull", b =>
                 {
                     b.Property<int?>("AdminGroup")
                         .HasColumnType("INTEGER")
@@ -2928,7 +2928,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToView("{YafQ}vaccessfull", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.VaccessGroup", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.VaccessGroup", b =>
                 {
                     b.Property<int>("AccessMaskID")
                         .HasColumnType("INTEGER")
@@ -2995,7 +2995,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToView("{YafQ}vaccess_group", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.VaccessNull", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.VaccessNull", b =>
                 {
                     b.Property<int?>("AdminGroup")
                         .HasColumnType("INTEGER")
@@ -3050,7 +3050,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToView("{YafQ}vaccess_null", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.VaccessUser", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.VaccessUser", b =>
                 {
                     b.Property<int?>("AccessMaskID")
                         .HasColumnType("INTEGER")
@@ -3105,7 +3105,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToView("{YafQ}vaccess_user", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.WatchForum", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.WatchForum", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -3135,7 +3135,7 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}WatchForum", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.WatchTopic", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.WatchTopic", b =>
                 {
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
@@ -3165,9 +3165,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.ToTable("{YafQ}WatchTopic", (string)null);
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.AccessMask", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.AccessMask", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3175,28 +3175,28 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}AccessMask_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Active", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Active", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}Active_{YafQ}Board_BoardID");
 
-                    b.HasOne("YAF.Types.Models.Forum", null)
+                    b.HasOne("SpinYaff.Types.Models.Forum", null)
                         .WithMany()
                         .HasForeignKey("ForumID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("FK_{YafQ}Active_{YafQ}Forum_ForumID");
 
-                    b.HasOne("YAF.Types.Models.Topic", null)
+                    b.HasOne("SpinYaff.Types.Models.Topic", null)
                         .WithMany()
                         .HasForeignKey("TopicID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("FK_{YafQ}Active_{YafQ}Topic_TopicID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3204,9 +3204,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}Active_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.AdminPageUserAccess", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.AdminPageUserAccess", b =>
                 {
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3214,9 +3214,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}AdminPageUserAccess_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Attachment", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Attachment", b =>
                 {
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3224,9 +3224,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}Attachment_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.BBCode", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.BBCode", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3234,9 +3234,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}BBCode_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.BannedCountry", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.BannedCountry", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3244,9 +3244,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}BannedCountry_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.BannedEmail", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.BannedEmail", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3254,9 +3254,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}BannedEmail_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.BannedIP", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.BannedIP", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3264,9 +3264,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}BannedIP_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.BannedName", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.BannedName", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3274,9 +3274,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}BannedName_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.BannedUserAgent", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.BannedUserAgent", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3284,9 +3284,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}BannedUserAgent_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Buddy", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Buddy", b =>
                 {
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("FromUserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3294,9 +3294,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}Buddy_{YafQ}User_FromUserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Category", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Category", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3304,9 +3304,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}Category_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.CheckEmail", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.CheckEmail", b =>
                 {
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3314,9 +3314,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}CheckEmail_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Choice", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Choice", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Poll", null)
+                    b.HasOne("SpinYaff.Types.Models.Poll", null)
                         .WithMany()
                         .HasForeignKey("PollID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3324,16 +3324,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}Choice_{YafQ}Poll_PollID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.DeviceSubscription", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.DeviceSubscription", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}DeviceSubscription_{YafQ}Board_BoardID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3341,44 +3341,44 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}DeviceSubscription_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ExternalLink", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ExternalLink", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Attachment", null)
+                    b.HasOne("SpinYaff.Types.Models.Attachment", null)
                         .WithMany()
                         .HasForeignKey("AttachmentID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("FK_{YafQ}ExternalLink_{YafQ}Attachment_AttachmentID");
 
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}ExternalLink_{YafQ}Board_BoardID");
 
-                    b.HasOne("YAF.Types.Models.Topic", null)
+                    b.HasOne("SpinYaff.Types.Models.Topic", null)
                         .WithMany()
                         .HasForeignKey("TopicID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("FK_{YafQ}ExternalLink_{YafQ}Topic_TopicID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Forum", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Forum", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Category", "Category")
+                    b.HasOne("SpinYaff.Types.Models.Category", "Category")
                         .WithMany()
                         .HasForeignKey("CategoryID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}Forum_{YafQ}Category_CategoryID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("LastUserID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("FK_{YafQ}Forum_{YafQ}User_LastUserID");
 
-                    b.HasOne("YAF.Types.Models.Forum", null)
+                    b.HasOne("SpinYaff.Types.Models.Forum", null)
                         .WithMany()
                         .HasForeignKey("ParentID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3387,23 +3387,23 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.Navigation("Category");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ForumAccess", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ForumAccess", b =>
                 {
-                    b.HasOne("YAF.Types.Models.AccessMask", null)
+                    b.HasOne("SpinYaff.Types.Models.AccessMask", null)
                         .WithMany()
                         .HasForeignKey("AccessMaskID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}ForumAccess_{YafQ}AccessMask_AccessMaskID");
 
-                    b.HasOne("YAF.Types.Models.Forum", null)
+                    b.HasOne("SpinYaff.Types.Models.Forum", null)
                         .WithMany()
                         .HasForeignKey("ForumID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}ForumAccess_{YafQ}Forum_ForumID");
 
-                    b.HasOne("YAF.Types.Models.Group", null)
+                    b.HasOne("SpinYaff.Types.Models.Group", null)
                         .WithMany()
                         .HasForeignKey("GroupID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3411,16 +3411,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}ForumAccess_{YafQ}Group_GroupID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ForumReadTracking", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ForumReadTracking", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Forum", null)
+                    b.HasOne("SpinYaff.Types.Models.Forum", null)
                         .WithMany()
                         .HasForeignKey("ForumID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}ForumReadTracking_{YafQ}Forum_ForumID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3428,9 +3428,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}ForumReadTracking_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Group", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Group", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3438,16 +3438,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}Group_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.GroupMedal", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.GroupMedal", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Group", null)
+                    b.HasOne("SpinYaff.Types.Models.Group", null)
                         .WithMany()
                         .HasForeignKey("GroupID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}GroupMedal_{YafQ}Group_GroupID");
 
-                    b.HasOne("YAF.Types.Models.Medal", null)
+                    b.HasOne("SpinYaff.Types.Models.Medal", null)
                         .WithMany()
                         .HasForeignKey("MedalID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3455,9 +3455,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}GroupMedal_{YafQ}Medal_MedalID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.GroupPageAccess", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.GroupPageAccess", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Group", null)
+                    b.HasOne("SpinYaff.Types.Models.Group", null)
                         .WithMany()
                         .HasForeignKey("GroupID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3465,9 +3465,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}GroupPageAccess_{YafQ}Group_GroupID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Identity.AspNetUserClaims", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Identity.AspNetUserClaims", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Identity.AspNetUsers", null)
+                    b.HasOne("SpinYaff.Types.Models.Identity.AspNetUsers", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -3475,9 +3475,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}AspNetUserClaims_{YafQ}AspNetUsers_UserId");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Identity.AspNetUserLogins", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Identity.AspNetUserLogins", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Identity.AspNetUsers", null)
+                    b.HasOne("SpinYaff.Types.Models.Identity.AspNetUsers", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -3485,16 +3485,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}AspNetUserLogins_{YafQ}AspNetUsers_UserId");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Identity.AspNetUserRoles", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Identity.AspNetUserRoles", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Identity.AspNetRoles", null)
+                    b.HasOne("SpinYaff.Types.Models.Identity.AspNetRoles", null)
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}AspNetUserRoles_{YafQ}AspNetRoles_RoleId");
 
-                    b.HasOne("YAF.Types.Models.Identity.AspNetUsers", null)
+                    b.HasOne("SpinYaff.Types.Models.Identity.AspNetUsers", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -3502,16 +3502,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}AspNetUserRoles_{YafQ}AspNetUsers_UserId");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Message", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Message", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Topic", "Topic")
+                    b.HasOne("SpinYaff.Types.Models.Topic", "Topic")
                         .WithMany()
                         .HasForeignKey("TopicID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}Message_{YafQ}Topic_TopicID");
 
-                    b.HasOne("YAF.Types.Models.User", "User")
+                    b.HasOne("SpinYaff.Types.Models.User", "User")
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3523,9 +3523,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.Navigation("User");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.MessageHistory", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.MessageHistory", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Message", null)
+                    b.HasOne("SpinYaff.Types.Models.Message", null)
                         .WithMany()
                         .HasForeignKey("MessageID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3533,9 +3533,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}MessageHistory_{YafQ}Message_MessageID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.MessageReportedAudit", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.MessageReportedAudit", b =>
                 {
-                    b.HasOne("YAF.Types.Models.MessageReported", null)
+                    b.HasOne("SpinYaff.Types.Models.MessageReported", null)
                         .WithMany()
                         .HasForeignKey("MessageID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3543,9 +3543,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}MessageReportedAudit_{YafQ}MessageReported_MessageID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.PollVote", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.PollVote", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Poll", null)
+                    b.HasOne("SpinYaff.Types.Models.Poll", null)
                         .WithMany()
                         .HasForeignKey("PollID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3553,16 +3553,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}PollVote_{YafQ}Poll_PollID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.PrivateMessage", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.PrivateMessage", b =>
                 {
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("FromUserId")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}PrivateMessage_{YafQ}User_FromUserId");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("ToUserId")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3570,16 +3570,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}PrivateMessage_{YafQ}User_ToUserId");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ProfileCustom", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ProfileCustom", b =>
                 {
-                    b.HasOne("YAF.Types.Models.ProfileDefinition", null)
+                    b.HasOne("SpinYaff.Types.Models.ProfileDefinition", null)
                         .WithMany()
                         .HasForeignKey("ProfileDefinitionID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}ProfileCustom_{YafQ}ProfileDefinition_ProfileDefinitionID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3587,9 +3587,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}ProfileCustom_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ProfileDefinition", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ProfileDefinition", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3597,9 +3597,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}ProfileDefinition_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Rank", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Rank", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3607,25 +3607,25 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}Rank_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Registry", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Registry", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("FK_{YafQ}Registry_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.ReputationVote", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.ReputationVote", b =>
                 {
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("ReputationFromUserID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}ReputationVote_{YafQ}User_ReputationFromUserID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("ReputationToUserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3633,9 +3633,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}ReputationVote_{YafQ}User_ReputationToUserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Tag", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Tag", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3643,9 +3643,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}Tag_{YafQ}Board_BoardID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Thanks", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Thanks", b =>
                 {
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("ThanksFromUserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3653,28 +3653,28 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}Thanks_{YafQ}User_ThanksFromUserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.Topic", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.Topic", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Forum", "Forum")
+                    b.HasOne("SpinYaff.Types.Models.Forum", "Forum")
                         .WithMany()
                         .HasForeignKey("ForumID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}Topic_{YafQ}Forum_ForumID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("LastUserID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("FK_{YafQ}Topic_{YafQ}User_LastUserID");
 
-                    b.HasOne("YAF.Types.Models.Topic", null)
+                    b.HasOne("SpinYaff.Types.Models.Topic", null)
                         .WithMany()
                         .HasForeignKey("TopicMovedID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .HasConstraintName("FK_{YafQ}Topic_{YafQ}Topic_TopicMovedID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3684,16 +3684,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.Navigation("Forum");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.TopicReadTracking", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.TopicReadTracking", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Topic", null)
+                    b.HasOne("SpinYaff.Types.Models.Topic", null)
                         .WithMany()
                         .HasForeignKey("TopicID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}TopicReadTracking_{YafQ}Topic_TopicID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3701,16 +3701,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}TopicReadTracking_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.TopicTag", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.TopicTag", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Tag", null)
+                    b.HasOne("SpinYaff.Types.Models.Tag", null)
                         .WithMany()
                         .HasForeignKey("TagID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}TopicTag_{YafQ}Tag_TagID");
 
-                    b.HasOne("YAF.Types.Models.Topic", null)
+                    b.HasOne("SpinYaff.Types.Models.Topic", null)
                         .WithMany()
                         .HasForeignKey("TopicID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3718,16 +3718,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}TopicTag_{YafQ}Topic_TopicID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.User", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.User", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Board", null)
+                    b.HasOne("SpinYaff.Types.Models.Board", null)
                         .WithMany()
                         .HasForeignKey("BoardID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}User_{YafQ}Board_BoardID");
 
-                    b.HasOne("YAF.Types.Models.Rank", null)
+                    b.HasOne("SpinYaff.Types.Models.Rank", null)
                         .WithMany()
                         .HasForeignKey("RankID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3735,16 +3735,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}User_{YafQ}Rank_RankID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserAchievement", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserAchievement", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Achievement", null)
+                    b.HasOne("SpinYaff.Types.Models.Achievement", null)
                         .WithMany()
                         .HasForeignKey("AchievementID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}UserAchievement_{YafQ}Achievement_AchievementID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3752,9 +3752,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}UserAchievement_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserAlbumImage", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserAlbumImage", b =>
                 {
-                    b.HasOne("YAF.Types.Models.UserAlbum", "UserAlbum")
+                    b.HasOne("SpinYaff.Types.Models.UserAlbum", "UserAlbum")
                         .WithMany()
                         .HasForeignKey("AlbumID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3764,23 +3764,23 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.Navigation("UserAlbum");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserForum", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserForum", b =>
                 {
-                    b.HasOne("YAF.Types.Models.AccessMask", null)
+                    b.HasOne("SpinYaff.Types.Models.AccessMask", null)
                         .WithMany()
                         .HasForeignKey("AccessMaskID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}UserForum_{YafQ}AccessMask_AccessMaskID");
 
-                    b.HasOne("YAF.Types.Models.Forum", null)
+                    b.HasOne("SpinYaff.Types.Models.Forum", null)
                         .WithMany()
                         .HasForeignKey("ForumID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}UserForum_{YafQ}Forum_ForumID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3788,16 +3788,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}UserForum_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserGroup", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserGroup", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Group", null)
+                    b.HasOne("SpinYaff.Types.Models.Group", null)
                         .WithMany()
                         .HasForeignKey("GroupID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}UserGroup_{YafQ}Group_GroupID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3805,16 +3805,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}UserGroup_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserMedal", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserMedal", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Medal", null)
+                    b.HasOne("SpinYaff.Types.Models.Medal", null)
                         .WithMany()
                         .HasForeignKey("MedalID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}UserMedal_{YafQ}Medal_MedalID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3822,9 +3822,9 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}UserMedal_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.UserNotificationPreference", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.UserNotificationPreference", b =>
                 {
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3832,16 +3832,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                         .HasConstraintName("FK_{YafQ}UserNotificationPreference_{YafQ}User_UserID");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.WatchForum", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.WatchForum", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Forum", "Forum")
+                    b.HasOne("SpinYaff.Types.Models.Forum", "Forum")
                         .WithMany()
                         .HasForeignKey("ForumID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}WatchForum_{YafQ}Forum_ForumID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)
@@ -3851,16 +3851,16 @@ namespace YAF.Data.EF.Sqlite.Migrations
                     b.Navigation("Forum");
                 });
 
-            modelBuilder.Entity("YAF.Types.Models.WatchTopic", b =>
+            modelBuilder.Entity("SpinYaff.Types.Models.WatchTopic", b =>
                 {
-                    b.HasOne("YAF.Types.Models.Topic", "Topic")
+                    b.HasOne("SpinYaff.Types.Models.Topic", "Topic")
                         .WithMany()
                         .HasForeignKey("TopicID")
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}WatchTopic_{YafQ}Topic_TopicID");
 
-                    b.HasOne("YAF.Types.Models.User", null)
+                    b.HasOne("SpinYaff.Types.Models.User", null)
                         .WithMany()
                         .HasForeignKey("UserID")
                         .OnDelete(DeleteBehavior.NoAction)

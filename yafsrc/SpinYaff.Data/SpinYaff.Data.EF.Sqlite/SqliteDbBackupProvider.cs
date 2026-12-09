@@ -22,16 +22,16 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Sqlite;
+namespace SpinYaff.Data.EF.Sqlite;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Data.EF.Infrastructure;
-using YAF.Configuration;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Objects;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Configuration;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The SQLite database backup: a copy of the database file (VACUUM INTO, a consistent copy while the forum runs).

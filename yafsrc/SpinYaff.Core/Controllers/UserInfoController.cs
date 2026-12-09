@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System;
 using System.Threading.Tasks;
@@ -36,8 +36,8 @@ using Model;
 using Types.Models;
 using Types.Objects;
 
-using YAF.Core.BasePages;
-using YAF.Types.Attributes;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// The User Info controller.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Migrations;
+namespace SpinYaff.Data.Legacy.Migrations;
 
 using System;
 
@@ -31,10 +31,10 @@ using ServiceStack.OrmLite;
 using System.Data;
 using System.Threading.Tasks;
 
-using YAF.Core.Context;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Models;
+using SpinYaff.Core.Context;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Version 84 Migrations

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.UpgradeTests.Infrastructure;
+namespace SpinYaff.Tests.UpgradeTests.Infrastructure;
 
 /// <summary>
 /// The data the generator creates in each old release, and the upgrade tests expect after the upgrade.

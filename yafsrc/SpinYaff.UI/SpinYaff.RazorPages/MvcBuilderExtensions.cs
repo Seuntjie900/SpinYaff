@@ -28,9 +28,9 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-using YAF.Configuration;
+using SpinYaff.Configuration;
 
-namespace YAF.RazorPages;
+namespace SpinYaff.RazorPages;
 
 /// <summary>
 /// Provides extension methods for the Microsoft.Extensions.DependencyInjection.IMvcCoreBuilder and Microsoft.Extensions.DependencyInjection.IMvcBuilder interfaces.

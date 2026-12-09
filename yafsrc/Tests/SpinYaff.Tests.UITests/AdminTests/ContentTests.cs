@@ -24,9 +24,9 @@
 
 using System.Text.RegularExpressions;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.AdminTests;
+namespace SpinYaff.Tests.UITests.AdminTests;
 
 /// <summary>
 /// The tests of the content pages (board announcement, replace words, bb codes).

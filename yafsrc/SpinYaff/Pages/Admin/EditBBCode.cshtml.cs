@@ -25,15 +25,15 @@
 
 using System.Threading.Tasks;
 
-using YAF.Types.Extensions;
+using SpinYaff.Types.Extensions;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.Models;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The BBCode Admin Edit Page.

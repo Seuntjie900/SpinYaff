@@ -28,7 +28,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.SignalR;
 
-namespace YAF.Core.Hubs;
+namespace SpinYaff.Core.Hubs;
 
 /// <summary>
 /// Gives the hub methods the http context of their connection.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using Autofac;
 
@@ -31,14 +31,14 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.Rewrite;
 
 
-using YAF.Core.Helpers;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Medal ribbons of a user, the collapsible panel state and the category urls.

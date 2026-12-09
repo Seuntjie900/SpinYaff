@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 using System.IO;
 
@@ -32,13 +32,13 @@ using Microsoft.AspNetCore.Hosting;
 
 using NSubstitute;
 
-using YAF.Core.Helpers;
-using YAF.Core.Services;
-using YAF.Core.Services.Localization;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Localization;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The select lists and language information of <see cref="StaticDataHelper"/>.

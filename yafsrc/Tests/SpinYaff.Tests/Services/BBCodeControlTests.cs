@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Text;
 using System.Threading.Tasks;
 
-using YAF.Core.BBCode;
-using YAF.Tests.TestInfrastructure;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Tests.TestInfrastructure;
 
 /// <summary>
 /// The base class of the BBCode modules (custom BBCodes rendered by code).

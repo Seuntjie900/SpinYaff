@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Utils;
+namespace SpinYaff.Tests.Utils;
 
 using System.Net;
 using System.Net.Sockets;

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.SqlServer;
+namespace SpinYaff.Data.EF.SqlServer;
 
 using System;
 using System.Globalization;

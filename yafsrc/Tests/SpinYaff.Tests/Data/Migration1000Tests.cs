@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using ServiceStack.OrmLite;
 
-using YAF.Data.Legacy.Migrations;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Models;
+using SpinYaff.Data.Legacy.Migrations;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The upgrade that removes the columns of the old private message limits and notification setting.

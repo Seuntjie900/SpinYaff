@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-using YAF.Core.Services.Localization;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Language;
+using SpinYaff.Core.Services.Localization;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Language;
 
 /// <summary>
 /// The language files (System.Text.Json): every file of the forum loads with all its texts, and a saved file

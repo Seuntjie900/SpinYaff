@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensions;
+namespace SpinYaff.Tests.Extensions;
 
 using System.Collections.Specialized;
 using System.IO;
 using System.Text;
 
 /// <summary>
-/// Tests for the enumerable, list, dictionary, NameValueCollection, stream and bit extensions in YAF.Types.Extensions
+/// Tests for the enumerable, list, dictionary, NameValueCollection, stream and bit extensions in SpinYaff.Types.Extensions
 /// </summary>
 [TestFixture]
 public class CollectionExtensionsTests

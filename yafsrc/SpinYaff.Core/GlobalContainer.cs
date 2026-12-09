@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core;
+namespace SpinYaff.Core;
 
 /// <summary>
 /// Instance of the Global Container... yes, a God class. It's the best way to do it, though.

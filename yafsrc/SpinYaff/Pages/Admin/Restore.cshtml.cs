@@ -25,18 +25,18 @@
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Objects.Model;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The Admin Restore Topics Page

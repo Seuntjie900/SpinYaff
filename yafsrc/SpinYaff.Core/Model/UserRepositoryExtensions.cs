@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Model;
+namespace SpinYaff.Core.Model;
 
 using System;
 using System.Collections.Generic;
@@ -32,11 +32,11 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Hosting;
 
-using YAF.Core.Data;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Data;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The User Repository Extensions
@@ -604,7 +604,7 @@ public static class UserRepositoryExtensions
         /// Gets the registered users by month.
         /// </summary>
         /// <param name="boardId">The board identifier.</param>
-        /// <returns>System.Collections.Generic.List&lt;YAF.Types.Models.User&gt;.</returns>
+        /// <returns>System.Collections.Generic.List&lt;SpinYaff.Types.Models.User&gt;.</returns>
         public Task<List<User>> GetRegisteredUsersByMonthAsync(int boardId)
         {
             return repository.Stores.Get<IUserStore>().GetRegisteredUsersByMonthAsync(boardId);

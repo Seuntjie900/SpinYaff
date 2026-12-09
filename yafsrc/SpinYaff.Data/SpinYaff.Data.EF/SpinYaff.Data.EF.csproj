@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>YAF.Data.EF</RootNamespace>
-    <AssemblyName>YAF.Data.EF</AssemblyName>
+    <RootNamespace>SpinYaff.Data.EF</RootNamespace>
+    <AssemblyName>SpinYaff.Data.EF</AssemblyName>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -31,13 +31,13 @@ using Autofac;
 
 using NSubstitute;
 
-using YAF.Core.Helpers;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The rules for user names and display names (<see cref="UserHelper.IsAllowedNameAsync"/>),

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity.TestInfrastructure;
+namespace SpinYaff.Tests.EfParity.TestInfrastructure;
 
 using System.Collections.Concurrent;
 using System.Globalization;
@@ -37,7 +37,7 @@ using System.Text.RegularExpressions;
 /// <summary>
 /// The results the OrmLite stores gave in the parity tests, per provider (50-14): the expected values of the EF stores
 /// after OrmLite was removed. A run (result, error, rows of the tables, repository events) is stored per call of
-/// <see cref="ParityForum.RunAsync{TResult}(Func{YAF.Core.Context.BoardContext, Task{TResult}}, string[])"/>, under the
+/// <see cref="ParityForum.RunAsync{TResult}(Func{SpinYaff.Core.Context.BoardContext, Task{TResult}}, string[])"/>, under the
 /// name of the test and the number of the call in it.
 /// <para>
 /// The dates near the time the fixture seeded its forum (<see cref="RecentWindow"/>) depend on the day of the run: they

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity;
+namespace SpinYaff.Tests.EfParity;
 
 /// <summary>
 /// The process settings of the forum: the OrmLite PostgreSQL dialect switches Npgsql to its legacy timestamp behaviour

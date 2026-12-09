@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Collections;
 using System.Collections.Generic;
 
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// All references to session should go into this class

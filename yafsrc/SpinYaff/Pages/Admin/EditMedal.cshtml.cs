@@ -24,27 +24,27 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Flags;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
-using YAF.Core.Helpers;
-using YAF.Types.Extensions;
-using YAF.Types.Modals;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Modals;
 
 /// <summary>
 /// Administration Page to Add/Edit Medals

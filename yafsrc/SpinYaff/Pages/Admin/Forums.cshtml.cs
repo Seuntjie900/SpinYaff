@@ -27,14 +27,14 @@ using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
-using Forum = YAF.Types.Models.Forum;
+using Forum = SpinYaff.Types.Models.Forum;
 
 /// <summary>
 /// The Admin Manage Forums and Categories Page.

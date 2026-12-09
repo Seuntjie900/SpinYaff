@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Threading.Tasks;
 
@@ -30,16 +30,16 @@ using Autofac;
 
 using Microsoft.Extensions.Logging.Abstractions;
 
-using YAF.Core.Extensions;
-using YAF.Core.Handlers;
-using YAF.Core.Helpers;
-using YAF.Core.Services;
-using YAF.Core.Services.Cache;
-using YAF.Core.Tasks;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Handlers;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Cache;
+using SpinYaff.Core.Tasks;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The search index task, the message model built from a post row and the localization provider.

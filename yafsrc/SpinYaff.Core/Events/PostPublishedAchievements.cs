@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Core.Events;
+namespace SpinYaff.Core.Events;
 
 using System;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Attributes;
-using YAF.Types.Models;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Checks the achievements of the author of a published post (the posts and topics are counted).

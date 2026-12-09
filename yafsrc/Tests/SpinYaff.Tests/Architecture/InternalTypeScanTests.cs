@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.Architecture;
+namespace SpinYaff.Tests.Architecture;
 
 using Autofac;
 using Autofac.Core;
 
-using YAF.Core.Extensions;
-using YAF.Types.Attributes;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// The forum finds its services, modules and handlers by scanning assemblies. 20-13 step 4 makes classes that only

@@ -29,9 +29,9 @@ using System.Text.RegularExpressions;
 
 using Microsoft.Playwright;
 
-using YAF.Tests.Utils.Extensions;
+using SpinYaff.Tests.Utils.Extensions;
 
-namespace YAF.Tests.LighthouseTests;
+namespace SpinYaff.Tests.LighthouseTests;
 
 /// <summary>
 /// Runs a lighthouse audit on all forum pages that need a login, as the admin user

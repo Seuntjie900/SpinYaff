@@ -25,9 +25,9 @@
 using System.Linq;
 using System.Text.RegularExpressions;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.AdminTests;
+namespace SpinYaff.Tests.UITests.AdminTests;
 
 /// <summary>
 /// The parent forums of the forums.

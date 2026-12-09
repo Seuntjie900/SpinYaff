@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests;
+namespace SpinYaff.Tests.UITests;
 
 /// <summary>
 /// Runs once for the whole test assembly, after all fixtures are done.

@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensions;
+namespace SpinYaff.Tests.Extensions;
 
 using ServiceStack.OrmLite;
 
-using YAF.Core.Extensions;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Tests for SqlExpressionExtensions

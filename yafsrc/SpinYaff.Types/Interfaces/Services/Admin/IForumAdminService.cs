@@ -22,16 +22,16 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The forums of the board (the Forums, EditForum and DeleteForum admin pages).

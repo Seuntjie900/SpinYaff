@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.Pages;
+namespace SpinYaff.Types.Pages;
 
 using System.Collections.Generic;
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// All pages the forum knows: its own pages and the custom pages of extensions and websites.

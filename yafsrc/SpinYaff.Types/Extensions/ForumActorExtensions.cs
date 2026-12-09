@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Types.Extensions;
+namespace SpinYaff.Types.Extensions;
 
-using YAF.Types.Constants;
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// Board-wide permission checks for an <see cref="IForumActor"/>.

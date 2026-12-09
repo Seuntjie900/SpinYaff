@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core;
+namespace SpinYaff.Core;
 
 using System;
 using System.Collections.Concurrent;
@@ -33,8 +33,8 @@ using Autofac.Core;
 
 using Microsoft.Extensions.Logging;
 
-using NamedParameter = YAF.Types.Objects.NamedParameter;
-using TypedParameter = YAF.Types.Objects.TypedParameter;
+using NamedParameter = SpinYaff.Types.Objects.NamedParameter;
+using TypedParameter = SpinYaff.Types.Objects.TypedParameter;
 
 /// <summary>
 ///     The AutoFac service locator provider.

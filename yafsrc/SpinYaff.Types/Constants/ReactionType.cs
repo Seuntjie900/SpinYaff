@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Constants;
+namespace SpinYaff.Types.Constants;
 
 /// <summary>
 /// The reactions a user can give to a post (stored in the Thanks table).

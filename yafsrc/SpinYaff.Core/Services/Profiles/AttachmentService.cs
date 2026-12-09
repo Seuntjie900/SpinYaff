@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Profiles;
+namespace SpinYaff.Core.Services.Profiles;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The attachments (moved from the attachments page of the profile).

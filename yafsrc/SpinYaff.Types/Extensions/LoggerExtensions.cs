@@ -23,12 +23,12 @@
  */
 
 #pragma warning disable CA2254
-namespace YAF.Types.Extensions;
+namespace SpinYaff.Types.Extensions;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Constants;
-using YAF.Types.Models;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
 
 /// <summary>
 ///     The logger extensions.

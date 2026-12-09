@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.UpgradeTests.Infrastructure;
+namespace SpinYaff.Tests.UpgradeTests.Infrastructure;
 
 using System.Data.SQLite;
 using System.IO.Compression;
@@ -126,6 +126,6 @@ public static class SnapshotStore
             directory = directory.Parent;
         }
 
-        throw new DirectoryNotFoundException("The folder of YAFNET.Tests.UpgradeTests was not found.");
+        throw new DirectoryNotFoundException("The folder of SpinYaff.Tests.UpgradeTests was not found.");
     }
 }

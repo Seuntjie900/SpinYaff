@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Pages;
+namespace SpinYaff.Types.Pages;
 
 /// <summary>
 /// Who can open a page.

@@ -22,18 +22,18 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using System.Threading.Tasks;
 
-using YAF.Core.Data;
-using YAF.Data.Legacy.Stores;
-using YAF.Core.Data.Stores;
-using YAF.Data.EF.Stores;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
+using SpinYaff.Core.Data;
+using SpinYaff.Data.Legacy.Stores;
+using SpinYaff.Core.Data.Stores;
+using SpinYaff.Data.EF.Stores;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The data stores of the repositories (50-14): the EF stores, and the OrmLite stores of the legacy upgrade inside a

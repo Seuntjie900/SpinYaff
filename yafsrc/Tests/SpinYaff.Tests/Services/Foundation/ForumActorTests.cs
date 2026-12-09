@@ -22,16 +22,16 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Foundation;
+namespace SpinYaff.Tests.Services.Foundation;
 
 using Autofac;
 
 using Microsoft.AspNetCore.Http;
 
-using YAF.Core.Services;
-using YAF.Core.Services.Actors;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Actors;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// <see cref="ForumActorFactory"/>, <see cref="CurrentForumUser"/> and <see cref="RequestInfo"/>.

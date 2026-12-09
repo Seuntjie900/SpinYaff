@@ -25,9 +25,9 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Routing;
 
-using YAF.Core.Hubs;
+using SpinYaff.Core.Hubs;
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 /// <summary>
 /// Extensions for the <see cref="IEndpointRouteBuilder"/>.

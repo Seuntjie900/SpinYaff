@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.ViewComponents;
+namespace SpinYaff.ViewComponents;
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Class CultureSwitcherViewComponent.

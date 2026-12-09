@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using Autofac;
 
@@ -34,24 +34,24 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 using NSubstitute;
 
-using YAF.Configuration;
-using YAF.Core;
-using YAF.Core.Context;
-using YAF.Core.Data;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Core.Services;
-using YAF.Core.Security;
-using YAF.Types;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
-using YAF.Types.Pages;
+using SpinYaff.Configuration;
+using SpinYaff.Core;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Data;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Security;
+using SpinYaff.Types;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// Builds a minimal Autofac container and wires it into <see cref="BoardContext.Current"/>
@@ -128,14 +128,14 @@ public sealed class TestBoardContext : IDisposable
             this.Database = new TestDatabase();
 
             // the EF engine of the forum (50-14) on the test database
-            builder.RegisterModule(new global::YAF.Data.EF.Infrastructure.EfDataModule());
-            builder.RegisterInstance(this.Database.Factory).As<global::YAF.Data.EF.Infrastructure.IYafDbContextFactory>();
+            builder.RegisterModule(new global::SpinYaff.Data.EF.Infrastructure.EfDataModule());
+            builder.RegisterInstance(this.Database.Factory).As<global::SpinYaff.Data.EF.Infrastructure.IYafDbContextFactory>();
 
-            // the legacy upgrade steps run on OrmLite (YAFNET.Data.Legacy), on the same database
+            // the legacy upgrade steps run on OrmLite (SpinYaff.Data.Legacy), on the same database
             builder.RegisterInstance(LegacyTestDatabase.CreateDbAccess(this.Database.ConnectionString)).As<IDbAccess>();
             builder.RegisterGeneric(typeof(BasicRepository<>)).As(typeof(IRepository<>)).InstancePerDependency();
             DataStoreRegistration.RegisterStores(builder);
-            builder.RegisterModule(new global::YAF.Data.Legacy.LegacyModule());
+            builder.RegisterModule(new global::SpinYaff.Data.Legacy.LegacyModule());
 
             // the business services every page relies on (they read the database)
             // per dependency: the tests act like several requests in one container, the rights are cached per request
@@ -169,7 +169,7 @@ public sealed class TestBoardContext : IDisposable
 
             // the admin services (the admin pages and the modal controllers): each class as its interface
             builder.RegisterAssemblyTypes(typeof(Core.Services.Admin.BanAdminService).Assembly)
-                .Where(t => t.Namespace == "YAF.Core.Services.Admin" && t.IsClass && !t.IsAbstract)
+                .Where(t => t.Namespace == "SpinYaff.Core.Services.Admin" && t.IsClass && !t.IsAbstract)
                 .As(t => t.GetInterfaces().Where(i => i.Name == $"I{t.Name}"))
                 .InstancePerLifetimeScope();
         }

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System;
 using System.Collections.Generic;
@@ -33,8 +33,8 @@ using Microsoft.Extensions.Logging;
 
 using Types.Models;
 
-using YAF.Core.BasePages;
-using YAF.Types.Attributes;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// The CustomBBCodes controller.

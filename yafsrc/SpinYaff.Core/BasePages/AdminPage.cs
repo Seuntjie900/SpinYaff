@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.BasePages;
+namespace SpinYaff.Core.BasePages;
 
 /// <summary>
 /// Admin page with extra security. All admin pages need to be derived from this base class.

@@ -24,11 +24,11 @@
 
 using System;
 
-namespace YAF.Core.Events.Cache;
+namespace SpinYaff.Core.Events.Cache;
 
-using YAF.Types.Attributes;
-using YAF.Types.Constants;
-using YAF.Types.Models;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The clear cache on events.

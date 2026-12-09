@@ -26,7 +26,7 @@ using System.ComponentModel;
 
 using System.Threading;
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 using System.Text.RegularExpressions;
 

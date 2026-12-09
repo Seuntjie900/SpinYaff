@@ -12,4 +12,4 @@ global using Microsoft.AspNetCore.Identity;
 
 global using NUnit.Framework;
 
-global using YAF.Types.Models.Identity;
+global using SpinYaff.Types.Models.Identity;

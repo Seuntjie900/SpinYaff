@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Web.TagHelpers;
+namespace SpinYaff.Web.TagHelpers;
 
 /// <summary>
 /// Helper to inject inline styles in to the head tag

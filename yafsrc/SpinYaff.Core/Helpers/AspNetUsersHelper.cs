@@ -24,7 +24,7 @@
 
 using Microsoft.AspNetCore.Authentication;
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using System;
 using System.Collections.Generic;
@@ -37,10 +37,10 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Identity;
-using YAF.Core.Model;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Identity;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// This is a stop-gap class to help with syncing operations

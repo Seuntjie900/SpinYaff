@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Collections.Generic;
 using System.Linq;
@@ -31,7 +31,7 @@ using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
 using Types.Models;
 
-using YAF.Core.Extensions;
+using SpinYaff.Core.Extensions;
 
 /// <summary>
 /// The privacy model.

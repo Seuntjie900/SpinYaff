@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Configurations;
+namespace SpinYaff.Data.EF.Configurations;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The mapping of <see cref="Group"/> (table <c>Group</c>), generated from the OrmLite model definition (50-02).

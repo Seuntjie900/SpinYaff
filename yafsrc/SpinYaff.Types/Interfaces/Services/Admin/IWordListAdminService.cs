@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Models;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The spam words and the replace words of the board (the SpamWords and ReplaceWords admin pages).

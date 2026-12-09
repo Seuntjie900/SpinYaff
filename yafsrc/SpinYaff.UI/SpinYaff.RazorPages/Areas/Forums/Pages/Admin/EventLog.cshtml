@@ -1,11 +1,11 @@
 @page "{p:int=1}/{handler?}"
 
 @model EventLogModel
-@using YAF.Types.Interfaces
-@using YAF.Types.Extensions
-@using YAF.Types.Interfaces.Services
-@using YAF.Types.Objects
-@using YAF.Web.HtmlHelpers
+@using SpinYaff.Types.Interfaces
+@using SpinYaff.Types.Extensions
+@using SpinYaff.Types.Interfaces.Services
+@using SpinYaff.Types.Objects
+@using SpinYaff.Web.HtmlHelpers
 
 @{
     var total = Model.List.NullOrEmpty() ? 0 : Model.List.FirstOrDefault()!.TotalRows;

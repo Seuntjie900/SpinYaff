@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Constants;
+namespace SpinYaff.Types.Constants;
 
 /// <summary>
 /// A right of a user in a forum.

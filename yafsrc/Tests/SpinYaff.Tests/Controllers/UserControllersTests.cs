@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.Threading.Tasks;
 
@@ -36,17 +36,17 @@ using Microsoft.Extensions.Options;
 using NSubstitute;
 
 
-using YAF.Core.Controllers;
-using YAF.Core.Helpers;
-using YAF.Core.Identity;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Identity;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The user lookups: the profile hover card (UserInfo), the admin user picker and the @mention list.
@@ -137,7 +137,7 @@ public class UserControllersTests
         using (var connection = this.db.Open())
         {
             connection.UpdateOnly(
-                () => new YAF.Types.Models.User { Flags = (int)UserFlags.Flags.IsDeleted },
+                () => new SpinYaff.Types.Models.User { Flags = (int)UserFlags.Flags.IsDeleted },
                 u => u.ID == this.bob);
         }
 

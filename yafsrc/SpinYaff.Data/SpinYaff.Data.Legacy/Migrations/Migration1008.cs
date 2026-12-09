@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Migrations;
+namespace SpinYaff.Data.Legacy.Migrations;
 
 using System;
 using System.Collections.Generic;
@@ -31,8 +31,8 @@ using System.Text.RegularExpressions;
 
 using ServiceStack.DataAnnotations;
 
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// Version 1008 Migrations
@@ -104,7 +104,7 @@ internal class Migration1008 : MigrationBase
         var forums = this.Db.GetTableName<Forum>();
         var topics = this.Db.GetTableName<Topic>();
         var medals = this.Db.GetTableName<Medal>();
-        var groups = this.Db.GetTableName<YAF.Types.Models.Group>();
+        var groups = this.Db.GetTableName<SpinYaff.Types.Models.Group>();
 
         // 2.x: the role memberships had no keys (the memberships of a deleted user or role stayed)
         var userRoles = this.Db.GetTableName<AspNetUserRoles>();

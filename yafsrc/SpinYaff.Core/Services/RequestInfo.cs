@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// The data of the current HTTP request, read from <see cref="IHttpContextAccessor"/> when it is used.

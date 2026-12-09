@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.UserTests.Content;
+namespace SpinYaff.Tests.UITests.UserTests.Content;
 
 /// <summary>
 /// Texts of the users (names, posts) that the scripts of the pages show: they are shown as text, never as html.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensibility;
+namespace SpinYaff.Tests.Extensibility;
 
 using System.Threading.Tasks;
 
@@ -30,17 +30,17 @@ using Autofac;
 
 using NSubstitute;
 
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Posting;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Posting;
 
 /// <summary>
 /// The links of the entities of extensions to topics and attachments: posting, the backlink, deleting.

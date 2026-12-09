@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Tests.UpgradeTests.Generator;
+namespace SpinYaff.Tests.UpgradeTests.Generator;
 
 using Microsoft.Playwright;
 
-using YAF.Tests.UpgradeTests.Infrastructure;
+using SpinYaff.Tests.UpgradeTests.Infrastructure;
 
 /// <summary>
 /// Creates the database snapshots of the old releases: downloads the release, runs it in IIS Express,
 /// installs it with the wizard, creates the seed data in the browser and saves the database into the
 /// Snapshots folder. Only run on demand (Windows, IIS Express, Docker, Chromium for Playwright):
-/// <code>dotnet test Tests/YAFNET.Tests.UpgradeTests --filter "TestCategory=SnapshotGenerator"</code>
+/// <code>dotnet test Tests/SpinYaff.Tests.UpgradeTests --filter "TestCategory=SnapshotGenerator"</code>
 /// </summary>
 [TestFixture]
 [Explicit("Creates the snapshots of the old releases, only run on demand.")]

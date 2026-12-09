@@ -24,7 +24,7 @@
 
 using HtmlProperties;
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using Microsoft.AspNetCore.Html;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -32,11 +32,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.BasePages;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Attributes;
-using YAF.Types.Notifications;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The Notifications controller.

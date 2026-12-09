@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.BasePages;
+namespace SpinYaff.Core.BasePages;
 
 /// <summary>
 /// The moderate forum page: only moderators (of the forum of the page, or of any forum) and admins can open it, the

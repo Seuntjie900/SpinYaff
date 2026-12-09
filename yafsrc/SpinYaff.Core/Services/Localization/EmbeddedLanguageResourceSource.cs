@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Localization;
+namespace SpinYaff.Core.Services.Localization;
 
 using System;
 using System.Reflection;
 using System.Text.Json;
 
-using YAF.Types.Objects;
-using YAF.Types.Objects.Language;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Language;
 
 /// <summary>
 /// The language files of an extension as embedded resources of its assembly (preferred for a NuGet package or a

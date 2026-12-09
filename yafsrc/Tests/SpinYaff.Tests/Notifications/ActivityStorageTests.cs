@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Notifications;
+namespace SpinYaff.Tests.Notifications;
 
 using ServiceStack.OrmLite;
 
@@ -30,16 +30,16 @@ using System.Linq;
 using System.Threading.Tasks;
 
 
-using YAF.Core.Extensions;
-using YAF.Data.Legacy.Migrations;
-using YAF.Core.Model;
-using YAF.Core.Notifications;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Data.Legacy.Migrations;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Notifications;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The storage of the notifications of the notification types in the Activity table (40-02).

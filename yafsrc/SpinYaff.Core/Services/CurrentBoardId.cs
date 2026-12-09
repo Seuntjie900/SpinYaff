@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 /// <summary>
 /// The current board id.

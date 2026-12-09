@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Utilities;
+namespace SpinYaff.Core.Utilities;
 
 using System;
 

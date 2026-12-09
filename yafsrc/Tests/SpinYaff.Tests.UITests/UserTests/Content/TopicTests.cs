@@ -25,9 +25,9 @@
 using System.Collections.Generic;
 using System.Text.RegularExpressions;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.UserTests.Content;
+namespace SpinYaff.Tests.UITests.UserTests.Content;
 
 /// <summary>
 /// The topic tests.

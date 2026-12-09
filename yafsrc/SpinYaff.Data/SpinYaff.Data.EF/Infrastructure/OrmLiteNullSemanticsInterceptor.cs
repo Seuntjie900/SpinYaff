@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Infrastructure;
+namespace SpinYaff.Data.EF.Infrastructure;
 
 using System;
 using System.Collections.Generic;

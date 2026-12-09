@@ -25,9 +25,9 @@
 
 using NUnit.Framework.Interfaces;
 
-using YAF.Tests.UITests.Pages;
+using SpinYaff.Tests.UITests.Pages;
 
-namespace YAF.Tests.UITests.Infrastructure;
+namespace SpinYaff.Tests.UITests.Infrastructure;
 
 public abstract class DatabaseFixture : IAsyncDisposable
 {

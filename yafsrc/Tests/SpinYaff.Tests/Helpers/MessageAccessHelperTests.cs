@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
-using YAF.Types.Flags;
-using YAF.Types.Models;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Who can see the text of a single message (<see cref="MessageAccessHelper"/>).

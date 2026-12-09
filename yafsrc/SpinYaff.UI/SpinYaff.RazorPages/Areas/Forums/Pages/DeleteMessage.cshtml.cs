@@ -25,17 +25,17 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Collections.Generic;
 using System.Web;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.Extensions;
-using YAF.Types.Flags;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The Delete Message Page.

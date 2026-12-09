@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Social;
+namespace SpinYaff.Core.Services.Social;
 
 using System;
 using System.Threading.Tasks;
@@ -32,13 +32,13 @@ using Microsoft.Extensions.Logging;
 
 using MimeKit;
 
-using YAF.Configuration;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Emails from one user to another (moved from the email page).

@@ -24,14 +24,14 @@
 
 using System.Threading;
 
-namespace YAF.Core.Tasks;
+namespace SpinYaff.Core.Tasks;
 
 using System;
 using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// The base background task.

@@ -8,5 +8,5 @@ global using AwesomeAssertions;
 
 global using NUnit.Framework;
 
-global using YAF.Core.Helpers;
-global using YAF.Types.Extensions;
+global using SpinYaff.Core.Helpers;
+global using SpinYaff.Types.Extensions;

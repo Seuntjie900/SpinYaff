@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration.TestInfrastructure;
+namespace SpinYaff.Tests.HostIntegration.TestInfrastructure;
 
 using System.Linq.Expressions;
 

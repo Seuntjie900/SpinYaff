@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Core.Modules;
+namespace SpinYaff.Core.Modules;
 
-using YAF.Core.Extensibility;
+using SpinYaff.Core.Extensibility;
 
 /// <summary>
 /// Registers the services of the extensions with the container (<see cref="IForumExtension.ConfigureContainer"/>)

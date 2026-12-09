@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Actors;
+namespace SpinYaff.Core.Services.Actors;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The user of the current request: a thin adapter over <see cref="BoardContext.Current"/>,

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using System.IO;
 using System.Threading.Tasks;
@@ -30,13 +30,13 @@ using System.Threading.Tasks;
 using NSubstitute;
 
 
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// UserRepositoryExtensions tests: registration, approval, ranks, points, profile updates,
@@ -641,12 +641,12 @@ public class UserRepositoryTests
         await this.Repository<Rank>().SaveAsync(rank, TestDatabase.BoardId, "Styled", new RankFlags(), null, null, 1, null, 0, null, 0, 0);
         await this.Repository<Group>().SaveAsync(groupId, TestDatabase.BoardId, "Group", new GroupFlags(), 0, null, 1, null, 0, null, 0, 0);
 
-        this.board.Events.Events.OfType<YAF.Types.EventProxies.UpdateUserStylesEvent>().Should().HaveCount(2);
+        this.board.Events.Events.OfType<SpinYaff.Types.EventProxies.UpdateUserStylesEvent>().Should().HaveCount(2);
 
         // saved again without a style: no user has it
         await this.Repository<Rank>().SaveAsync(rank, TestDatabase.BoardId, "Styled", new RankFlags(), null, null, 1, null, 0, null, 0, 0);
 
-        this.board.Events.Events.OfType<YAF.Types.EventProxies.UpdateUserStylesEvent>().Should().HaveCount(2);
+        this.board.Events.Events.OfType<SpinYaff.Types.EventProxies.UpdateUserStylesEvent>().Should().HaveCount(2);
     }
 
     private IRepository<User> Users => this.board.Current.GetRepository<User>();

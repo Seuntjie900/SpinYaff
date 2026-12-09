@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Core.Data.Stores;
+namespace SpinYaff.Core.Data.Stores;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The implementation of <see cref="IUserAlbumStore"/> over the generic operations of the repository (the bodies of the former repository extensions).

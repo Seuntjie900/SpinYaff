@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.CheckForSpam;
+namespace SpinYaff.Types.Interfaces.CheckForSpam;
 
 using System.Threading.Tasks;
 

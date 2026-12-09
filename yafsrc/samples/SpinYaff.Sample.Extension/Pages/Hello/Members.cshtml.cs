@@ -27,12 +27,12 @@ namespace Sample.HelloExtension.Pages.Hello;
 
 using Microsoft.AspNetCore.Mvc;
 
-using YAF.Core.BasePages;
-using YAF.Core.Extensibility;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Notifications;
-using YAF.Types.Pages;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Extensibility;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Notifications;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The page for the members: a guest is sent to the login, a member who is not in the group gets access denied.

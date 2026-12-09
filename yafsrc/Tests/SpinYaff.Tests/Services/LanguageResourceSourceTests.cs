@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System;
 using System.Collections.Generic;
@@ -35,12 +35,12 @@ using Microsoft.AspNetCore.Hosting;
 
 using NSubstitute;
 
-using YAF.Core.Services;
-using YAF.Core.Services.Localization;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Objects.Language;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Localization;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Objects.Language;
 
 /// <summary>
 /// The texts of extensions: language files in a folder or embedded in an assembly, added to the pages of the forum

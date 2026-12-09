@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects.Commands.Posting;
+namespace SpinYaff.Types.Objects.Commands.Posting;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Create a new topic.

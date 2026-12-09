@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 using System;
 using System.Collections;
@@ -32,9 +32,9 @@ using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
 
-using YAF.Core.Data;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Data.Stores;
+using SpinYaff.Core.Data;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Data.Stores;
 
 /// <summary>
 ///     The repository extensions: the generic data operations, forwarded to the

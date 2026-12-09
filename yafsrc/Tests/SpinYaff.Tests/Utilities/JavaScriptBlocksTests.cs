@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.Utilities;
+namespace SpinYaff.Tests.Utilities;
 
 using Acornima;
 
-using YAF.Core.Helpers;
-using YAF.Core.Utilities;
-using YAF.Tests.TestInfrastructure;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Utilities;
+using SpinYaff.Tests.TestInfrastructure;
 
 /// <summary>
 /// The generated JavaScript blocks are valid scripts, also with texts that contain quotes, line breaks or markup

@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Core.Modules;
+namespace SpinYaff.Core.Modules;
 
 using System.Collections.Generic;
 using System.Reflection;
 
-using YAF.Core.Data;
-using YAF.Core.Events;
-using YAF.Core.Pages;
-using YAF.Core.Security;
-using YAF.Core.Services.Cache;
-using YAF.Types.Interfaces.Events;
+using SpinYaff.Core.Data;
+using SpinYaff.Core.Events;
+using SpinYaff.Core.Pages;
+using SpinYaff.Core.Security;
+using SpinYaff.Core.Services.Cache;
+using SpinYaff.Types.Interfaces.Events;
 
 /// <summary>
 /// The general module.
@@ -164,15 +164,15 @@ internal class GeneralModule : BaseModule
         builder.RegisterType<PageSecurityPipeline>().As<IPageSecurityPipeline>().InstancePerLifetimeScope();
 
         // the menus: the entries of the forum and of the extensions
-        builder.RegisterAssemblyTypes(assemblies).AssignableTo<YAF.Types.Navigation.INavigationContributor>()
-            .Where(t => !t.IsAbstract).As<YAF.Types.Navigation.INavigationContributor>().InstancePerLifetimeScope();
-        builder.RegisterType<YAF.Core.Navigation.NavigationService>().As<YAF.Types.Navigation.INavigationService>()
+        builder.RegisterAssemblyTypes(assemblies).AssignableTo<SpinYaff.Types.Navigation.INavigationContributor>()
+            .Where(t => !t.IsAbstract).As<SpinYaff.Types.Navigation.INavigationContributor>().InstancePerLifetimeScope();
+        builder.RegisterType<SpinYaff.Core.Navigation.NavigationService>().As<SpinYaff.Types.Navigation.INavigationService>()
             .InstancePerLifetimeScope();
 
         // the notification types: the types of the forum and of the extensions
-        builder.RegisterAssemblyTypes([.. assemblies.Distinct()]).AssignableTo<YAF.Types.Notifications.INotificationTypeProvider>()
-            .Where(t => !t.IsAbstract && t != typeof(YAF.Core.Notifications.NotificationTypeList)).As<YAF.Types.Notifications.INotificationTypeProvider>().SingleInstance();
-        builder.RegisterType<YAF.Core.Notifications.NotificationTypeRegistry>().As<YAF.Types.Notifications.INotificationTypeRegistry>()
+        builder.RegisterAssemblyTypes([.. assemblies.Distinct()]).AssignableTo<SpinYaff.Types.Notifications.INotificationTypeProvider>()
+            .Where(t => !t.IsAbstract && t != typeof(SpinYaff.Core.Notifications.NotificationTypeList)).As<SpinYaff.Types.Notifications.INotificationTypeProvider>().SingleInstance();
+        builder.RegisterType<SpinYaff.Core.Notifications.NotificationTypeRegistry>().As<SpinYaff.Types.Notifications.INotificationTypeRegistry>()
             .SingleInstance();
     }
 }

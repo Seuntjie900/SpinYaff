@@ -24,7 +24,7 @@
 
 using System.Collections.Generic;
 
-namespace YAF.Tests.LighthouseTests;
+namespace SpinYaff.Tests.LighthouseTests;
 
 /// <summary>
 /// Runs a lighthouse audit on all forum pages a guest can open.

@@ -2,8 +2,8 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
-    <RootNamespace>YAF.Types</RootNamespace>
-	<AssemblyName>YAF.Types</AssemblyName>
+    <RootNamespace>SpinYaff.Types</RootNamespace>
+	<AssemblyName>SpinYaff.Types</AssemblyName>
     <NuspecFile>SpinYaff.Types.nuspec</NuspecFile>
     <!-- the JSON encoder of the files (MinimalJsonEncoder) implements the pointer methods of JavaScriptEncoder -->
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

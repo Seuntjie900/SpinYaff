@@ -24,7 +24,7 @@
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace YAF.Pages.Profile;
+namespace SpinYaff.Pages.Profile;
 
 using System.Collections.Generic;
 using System.Linq;

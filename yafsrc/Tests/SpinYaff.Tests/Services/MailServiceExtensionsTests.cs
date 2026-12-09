@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Threading.Tasks;
 
 using MimeKit;
 
-using YAF.Core.Extensions;
-using YAF.Tests.TestInfrastructure;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Tests.TestInfrastructure;
 
 /// <summary>
 /// The <see cref="IMailServiceExtensions"/> overloads that build the mail message.

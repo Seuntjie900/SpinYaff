@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 /// <summary>
-/// YAF.Core.Helpers PasswordGenerator Tests
+/// SpinYaff.Core.Helpers PasswordGenerator Tests
 /// </summary>
 [TestFixture]
 public class PasswordGeneratorTests

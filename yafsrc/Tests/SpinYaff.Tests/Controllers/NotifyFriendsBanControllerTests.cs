@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.Threading.Tasks;
 
@@ -33,22 +33,22 @@ using Microsoft.AspNetCore.Mvc;
 using NSubstitute;
 
 
-using YAF.Core.Controllers;
-using YAF.Core.Controllers.Modals;
-using YAF.Core.Events;
-using YAF.Core.Events.Cache;
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Controllers.Modals;
+using SpinYaff.Core.Events;
+using SpinYaff.Core.Events.Cache;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Notification list, friend requests and IP bans.

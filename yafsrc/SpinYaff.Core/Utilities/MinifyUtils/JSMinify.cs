@@ -6,7 +6,7 @@
  * Haiyan Du, May 22nd, 2009
  * */
 
-namespace YAF.Core.Utilities.MinifyUtils;
+namespace SpinYaff.Core.Utilities.MinifyUtils;
 
 using System;
 using System.IO;

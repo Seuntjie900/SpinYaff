@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System.Threading.Tasks;
 
-using YAF.Core.BasePages;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The YAF Forum controller.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -34,14 +34,14 @@ using Microsoft.Extensions.Logging;
 
 using NSubstitute;
 
-using YAF.Core.BBCode;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Objects;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// 50-11: the <see cref="DatabaseSearch"/> service (the queries are the database's: an in-memory store here, the SQL of

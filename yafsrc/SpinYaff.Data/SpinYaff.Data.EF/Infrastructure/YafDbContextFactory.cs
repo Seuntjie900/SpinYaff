@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Infrastructure;
+namespace SpinYaff.Data.EF.Infrastructure;
 
 using System;
 using System.Collections.Generic;
@@ -36,7 +36,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 
-using ForumConfiguration = YAF.Types.Objects.BoardConfiguration;
+using ForumConfiguration = SpinYaff.Types.Objects.BoardConfiguration;
 
 /// <summary>
 /// Creates the contexts of the EF stores (50-05).

@@ -29,9 +29,9 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 
-using YAF.Types.Extensions;
+using SpinYaff.Types.Extensions;
 
-namespace YAF.Tests.Utils;
+namespace SpinYaff.Tests.Utils;
 
 public class CustomStartupFilter : IStartupFilter
 {

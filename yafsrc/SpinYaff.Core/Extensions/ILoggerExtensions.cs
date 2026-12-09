@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 using System;
 
@@ -30,11 +30,11 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Context;
-using YAF.Types.Constants;
-using YAF.Types.Extensions;
-using YAF.Types.Interfaces;
-using YAF.Types.Models;
+using SpinYaff.Core.Context;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models;
 
 /// <summary>
 ///     The Logger extensions.

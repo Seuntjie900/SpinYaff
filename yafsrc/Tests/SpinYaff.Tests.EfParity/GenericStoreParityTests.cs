@@ -23,13 +23,13 @@
  */
 
 
-namespace YAF.Tests.EfParity;
+namespace SpinYaff.Tests.EfParity;
 
-using YAF.Core.Extensions;
-using YAF.Data.EF.Infrastructure;
-using YAF.Tests.EfParity.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Tests.EfParity.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// 50-06: every generic operation (<c>IEntityStore</c>, <c>IKeyedEntityStore</c>) gives the same result, rows and

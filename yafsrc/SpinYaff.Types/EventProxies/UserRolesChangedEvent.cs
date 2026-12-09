@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.EventProxies;
+namespace SpinYaff.Types.EventProxies;
 
 using System.Collections.Generic;
 
-using YAF.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Events;
 
 /// <summary>
 /// The roles (groups) of a user were changed by an admin.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Web.TagHelpers;
+namespace SpinYaff.Web.TagHelpers;
 
 using System.Net;
 using System.Text.Json;

@@ -1,14 +1,14 @@
 @page "{handler?}"
 
-@using YAF.Core.Context
-@using YAF.Core.Extensions
-@using YAF.Core.Model
-@using YAF.Types.Constants
-@using YAF.Types.Extensions
-@using YAF.Types.Interfaces
-@using YAF.Types.Interfaces.Services
-@using YAF.Types.Models
-@using YAF.Web.HtmlHelpers
+@using SpinYaff.Core.Context
+@using SpinYaff.Core.Extensions
+@using SpinYaff.Core.Model
+@using SpinYaff.Types.Constants
+@using SpinYaff.Types.Extensions
+@using SpinYaff.Types.Interfaces
+@using SpinYaff.Types.Interfaces.Services
+@using SpinYaff.Types.Models
+@using SpinYaff.Web.HtmlHelpers
 @model MyMessagesModel
 
 @{
@@ -89,7 +89,7 @@
                             <li id="@(user.ID)" class="chat-list-user list-group-item list-group-item-action d-flex align-items-center@(user.Selected ? " active" : "")@(unread > 0 ? " unread" : "")"
                                 data-name="@user.DisplayOrUserName()"
                                 data-profile="@(Model.Get<ILinkBuilder>().GetUserProfileLink(user))"
-                                data-last-visit="@Model.GetTextFormatted("LAST_VISIT", System.Net.WebUtility.HtmlDecode(YAF.Core.Helpers.HtmlTagHelper.StripHtml(Model.Get<IDateTimeService>().FormatDateTimeTopic(user.LastVisit))))">
+                                data-last-visit="@Model.GetTextFormatted("LAST_VISIT", System.Net.WebUtility.HtmlDecode(SpinYaff.Core.Helpers.HtmlTagHelper.StripHtml(Model.Get<IDateTimeService>().FormatDateTimeTopic(user.LastVisit))))">
                                 <img class="rounded chat-avatar me-2 flex-shrink-0 object-fit-cover@(isOnline ? " chat-avatar-online" : "")" loading="lazy"
                                      src="@(Model.Get<IAvatars>().GetAvatarUrlForUser(user))"
                                      alt="@(user.DisplayOrUserName())"

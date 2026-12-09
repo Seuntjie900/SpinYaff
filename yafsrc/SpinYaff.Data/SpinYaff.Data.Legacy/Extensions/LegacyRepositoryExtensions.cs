@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy;
+namespace SpinYaff.Data.Legacy;
 
-using YAF.Core.Data;
+using SpinYaff.Core.Data;
 
 /// <summary>
 /// The OrmLite database access of a repository (50-14: <see cref="IRepository{T}"/> has no database access, the

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensibility;
+namespace SpinYaff.Core.Extensibility;
 
 using System;
 using System.ComponentModel;
@@ -32,11 +32,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc.ApplicationParts;
 using Microsoft.Extensions.DependencyInjection;
 
-using YAF.Core.Security;
-using YAF.Core.Security.Authorization;
-using YAF.Core.Services.Localization;
-using YAF.Types.Navigation;
-using YAF.Types.Notifications;
+using SpinYaff.Core.Security;
+using SpinYaff.Core.Security.Authorization;
+using SpinYaff.Core.Services.Localization;
+using SpinYaff.Types.Navigation;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// Adds the parts of an extension to the services and the registry of the extensions.
@@ -127,7 +127,7 @@ internal sealed class ForumExtensionBuilder(IForumExtension extension, IServiceC
     {
         ArgumentNullException.ThrowIfNull(types);
 
-        services.AddSingleton<INotificationTypeProvider>(new YAF.Core.Notifications.NotificationTypeList([.. types]));
+        services.AddSingleton<INotificationTypeProvider>(new SpinYaff.Core.Notifications.NotificationTypeList([.. types]));
         return this;
     }
 

@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 ///     The assembly extensions.

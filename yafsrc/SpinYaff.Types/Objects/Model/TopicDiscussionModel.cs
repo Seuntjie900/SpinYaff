@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects.Model;
+namespace SpinYaff.Types.Objects.Model;
 
 using System.Collections.Generic;
 using System.ComponentModel;
 
-using YAF.Types.Modals;
+using SpinYaff.Types.Modals;
 
 /// <summary>
 /// The model of the topic discussion (the posts of a topic page, the quick reply and the pager).

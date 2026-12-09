@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Notifications;
+namespace SpinYaff.Types.Notifications;
 
 using System.Collections.Generic;
 using System.Linq;

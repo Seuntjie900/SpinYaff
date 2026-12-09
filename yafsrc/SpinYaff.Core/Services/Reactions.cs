@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Collections.Generic;
 using System.Net;
 using System.Threading.Tasks;
 
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 ///  Reactions Class to handle the reactions (thanks) of the posts

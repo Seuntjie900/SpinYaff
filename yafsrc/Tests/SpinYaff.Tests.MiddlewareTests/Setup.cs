@@ -26,7 +26,7 @@ using System.IO;
 
 using Microsoft.Extensions.Configuration;
 
-namespace YAF.Tests.MiddlewareTests;
+namespace SpinYaff.Tests.MiddlewareTests;
 
 /// <summary>
 /// Unit TestBase.

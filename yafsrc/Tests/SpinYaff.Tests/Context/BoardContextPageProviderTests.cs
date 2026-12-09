@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Context;
+namespace SpinYaff.Tests.Context;
 
 using System.Threading.Tasks;
 
@@ -31,9 +31,9 @@ using Autofac;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Features;
 
-using YAF.Core;
-using YAF.Core.Context;
-using YAF.Types.Interfaces;
+using SpinYaff.Core;
+using SpinYaff.Core.Context;
+using SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// The lifetime of the <see cref="BoardContext"/> instances that <see cref="BoardContextPageProvider"/> creates.

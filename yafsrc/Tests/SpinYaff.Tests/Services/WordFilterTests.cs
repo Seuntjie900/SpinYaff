@@ -22,18 +22,18 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Text.RegularExpressions;
 
 using Microsoft.Extensions.Logging.Abstractions;
 
-using YAF.Core.Services;
-using YAF.Core.Utilities;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Objects;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Utilities;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Tests for BadWordReplace, SpamWordCheck and MimeTypes. The word lists are pre-filled in the

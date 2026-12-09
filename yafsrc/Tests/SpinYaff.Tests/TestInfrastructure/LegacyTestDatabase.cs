@@ -22,19 +22,19 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using System.Data;
 
 using ServiceStack.OrmLite;
 
-using YAF.Configuration;
-using YAF.Core.Events;
-using YAF.Data.Legacy.Migrations;
-using YAF.Data.Legacy.Sqlite;
-using YAF.Types.Extensions.Data;
-using YAF.Types.Flags;
-using YAF.Types.Models;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Events;
+using SpinYaff.Data.Legacy.Migrations;
+using SpinYaff.Data.Legacy.Sqlite;
+using SpinYaff.Types.Extensions.Data;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// A private in-memory SQLite database with the full YAF schema, built by the same

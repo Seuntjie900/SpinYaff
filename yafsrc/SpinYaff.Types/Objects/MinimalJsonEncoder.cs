@@ -24,7 +24,7 @@
 
 using System.Text.Encodings.Web;
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 /// <summary>
 /// The JSON encoder of the files (<see cref="JsonDefaults.Indented"/>): it only escapes what JSON requires

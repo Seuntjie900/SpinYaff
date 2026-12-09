@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Collections.Generic;
@@ -33,11 +33,13 @@ using System.Web;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Data;
-using YAF.Core.Identity;
-using YAF.Core.Model;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.Data;
+using SpinYaff.Core.Identity;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services.Import;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
 
 /// <summary>
 ///     The upgrade service.
@@ -102,6 +104,9 @@ internal class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseE
         // OrmLite
         this.SchemaStore.CompleteUpgrade();
 
+        // before the default BBCodes are compared with BBCodeExtensions.xml, which has the new names
+        await this.RenameLegacyBBCodeModulesAsync();
+
         await this.AddOrUpdateExtensionsAsync();
 
         this.Get<IDataCache>().Remove(Constants.Cache.Version);
@@ -113,6 +118,47 @@ internal class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseE
         errors.ForEach(error => this.Get<ILogger<UpgradeService>>().Log(null, this, error));
 
         return true;
+    }
+
+    /// <summary>
+    /// Renames the module classes of the custom BBCodes from the names before the SpinYaff rename
+    /// (<c>YAF.Web.BBCodes.*, YAF.Web</c>) to the new names (<c>SpinYaff.Web.BBCodes.*, SpinYaff.Web</c>). A BBCode
+    /// that is still the installed default keeps that state: the hash of the installed version is saved again, so
+    /// that later upgrades still update it.
+    /// </summary>
+    private async Task RenameLegacyBBCodeModulesAsync()
+    {
+        var bbCodes = this.GetRepository<BBCode>();
+        var registry = this.GetRepository<Registry>();
+
+        foreach (var boardId in await this.GetRepository<Board>().GetAllBoardIdsAsync())
+        {
+            foreach (var code in await bbCodes.GetByBoardIdAsync(boardId))
+            {
+                var moduleClass = LegacyBBCodeModuleNames.Map(code.ModuleClass);
+
+                if (moduleClass == code.ModuleClass)
+                {
+                    continue;
+                }
+
+                var hashName = DataImporter.DefaultHashName(code.Name);
+                var installedHash = (await registry.GetSingleAsync(r => r.Name == hashName && r.BoardID == boardId))?.Value;
+                var isInstalledDefault = installedHash == DataImporter.DefinitionHash(code);
+
+                code.ModuleClass = moduleClass;
+
+                await bbCodes.UpdateAsync(code);
+
+                if (isInstalledDefault)
+                {
+                    registry.Save(hashName, DataImporter.DefinitionHash(code), boardId);
+                }
+            }
+        }
+
+        this.Get<IDataCache>().Remove(Constants.Cache.CustomBBCode);
+        this.Get<IObjectStore>().Remove(Constants.Cache.CustomBBCodeRegExDictionary);
     }
 
     /// <summary>

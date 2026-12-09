@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Sqlite;
+namespace SpinYaff.Data.Legacy.Sqlite;
 
-using YAF.Types.Extensions.Data;
+using SpinYaff.Types.Extensions.Data;
 
 /// <summary>
 /// Set the MS SQL dialect event.

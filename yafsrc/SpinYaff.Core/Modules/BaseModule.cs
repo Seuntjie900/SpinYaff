@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Modules;
+namespace SpinYaff.Core.Modules;
 
 using System;
 using System.Collections.Generic;
@@ -33,7 +33,7 @@ using System.Reflection;
 
 using Autofac.Core;
 
-using YAF.Core.BaseModules;
+using SpinYaff.Core.BaseModules;
 
 /// <summary>
 /// The base module.
@@ -41,16 +41,16 @@ using YAF.Core.BaseModules;
 internal abstract class BaseModule : Autofac.Module, IHaveSortOrder
 {
     /// <summary>
-    /// The assemblies of the forum (YAF*.dll) and some libraries, loaded once.
+    /// The assemblies of the forum (SpinYaff*.dll) and some libraries, loaded once.
     /// </summary>
     private readonly static Assembly[] ScannedAssemblies = LoadExtensionAssemblies();
 
     /// <summary>
     /// Gets the assemblies whose types are registered: the assemblies of the forum and the assemblies of the
-    /// extensions (<see cref="YAF.Core.Extensibility.ForumExtensionRegistry"/>).
+    /// extensions (<see cref="SpinYaff.Core.Extensibility.ForumExtensionRegistry"/>).
     /// </summary>
     protected static Assembly[] ExtensionAssemblies =>
-        [.. ScannedAssemblies.Concat(YAF.Core.Extensibility.ForumExtensionRegistry.Default.Assemblies).Distinct()];
+        [.. ScannedAssemblies.Concat(SpinYaff.Core.Extensibility.ForumExtensionRegistry.Default.Assemblies).Distinct()];
 
     /// <summary>
     /// Loads the extension assemblies.
@@ -60,7 +60,7 @@ internal abstract class BaseModule : Autofac.Module, IHaveSortOrder
     {
         Assembly[] assemblies =
         [
-            .. ModuleScanner.GetModules("YAF*.dll")
+            .. ModuleScanner.GetModules("SpinYaff*.dll")
                         .Concat(
                             AppDomain.CurrentDomain.GetAssemblies().Where(
                                 a => a.FullName.StartsWith("Autofac") || a.FullName.StartsWith("FarsiLibrary")))

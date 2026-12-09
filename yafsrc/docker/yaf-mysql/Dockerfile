@@ -38,4 +38,4 @@ RUN dotnet publish "SpinYaff-MySql.csproj" -c Release -o /app/publish /p:UseAppH
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "YAF.dll"]
+ENTRYPOINT ["dotnet", "SpinYaff.dll"]

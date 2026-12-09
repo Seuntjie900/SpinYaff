@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Types.Models;
+namespace SpinYaff.Types.Models;
 
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// A class which represents the Message table.

@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using System;
 using System.Threading.Tasks;
 
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The user helper.

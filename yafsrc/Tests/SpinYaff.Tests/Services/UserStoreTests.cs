@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Security.Claims;
 using System.Threading;
@@ -33,10 +33,10 @@ using Microsoft.Extensions.Logging.Abstractions;
 using Microsoft.Extensions.Options;
 
 
-using YAF.Core.Identity;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Models.Identity;
+using SpinYaff.Core.Identity;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// The OrmLite backed ASP.NET Identity <see cref="UserStore"/>.

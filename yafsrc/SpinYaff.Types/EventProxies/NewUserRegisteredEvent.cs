@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Types.EventProxies;
+namespace SpinYaff.Types.EventProxies;
 
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Models.Identity;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// The new user registered event.

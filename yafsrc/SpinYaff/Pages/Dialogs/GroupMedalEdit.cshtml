@@ -1,14 +1,14 @@
-﻿@using YAF.Core.Context
-@using YAF.Core.Helpers
-@using YAF.Core.Model
-@using YAF.Core.Utilities
-@using YAF.Types.Interfaces
-@using YAF.Types.Models
-@using YAF.Web.HtmlHelpers
+﻿@using SpinYaff.Core.Context
+@using SpinYaff.Core.Helpers
+@using SpinYaff.Core.Model
+@using SpinYaff.Core.Utilities
+@using SpinYaff.Types.Interfaces
+@using SpinYaff.Types.Models
+@using SpinYaff.Web.HtmlHelpers
 
 @inject BoardContext Current
 
-@model YAF.Types.Modals.GroupMedalEditModal
+@model SpinYaff.Types.Modals.GroupMedalEditModal
 
 @{
     var groups = new SelectList(Current.GetRepository<Group>().List(boardId: Current.PageBoardID), nameof(Group.ID), nameof(Group.Name));

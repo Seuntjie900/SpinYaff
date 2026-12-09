@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Model;
+namespace SpinYaff.Core.Model;
 
 using System;
 using System.Collections.Generic;
@@ -31,11 +31,11 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Data;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Data;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 ///     The Topic repository extensions.

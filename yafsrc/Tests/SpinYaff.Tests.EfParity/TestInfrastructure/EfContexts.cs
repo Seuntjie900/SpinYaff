@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity.TestInfrastructure;
+namespace SpinYaff.Tests.EfParity.TestInfrastructure;
 
 using Microsoft.EntityFrameworkCore;
 
-using YAF.Data.EF;
+using SpinYaff.Data.EF;
 
 /// <summary>
 /// Creates EF contexts on a test database.

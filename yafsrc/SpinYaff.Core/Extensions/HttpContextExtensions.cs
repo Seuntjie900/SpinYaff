@@ -26,7 +26,7 @@ using Microsoft.AspNetCore.Mvc.Abstractions;
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.Routing;
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 /// <summary>
 ///     The HttpContextExtensions extensions.

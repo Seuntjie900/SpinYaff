@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.IO;
 using System.Reflection;
@@ -39,17 +39,17 @@ using NSubstitute;
 
 using SkiaSharp;
 
-using YAF.Core.Controllers;
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Core.Utilities;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Utilities;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// File upload, attachment download, album images and the moderator topic lookup.
@@ -86,7 +86,7 @@ public class FileAndAlbumControllerTests
                 b.RegisterType<Album>().As<IAlbum>();
 
                 var permissions = Substitute.For<IPermissions>();
-                permissions.Check(Arg.Any<YAF.Types.Constants.ViewPermissions>()).Returns(true);
+                permissions.Check(Arg.Any<SpinYaff.Types.Constants.ViewPermissions>()).Returns(true);
                 b.RegisterInstance(permissions).As<IPermissions>();
             },
             useDatabase: true);
@@ -421,7 +421,7 @@ public class FileAndAlbumControllerTests
         (await albums.GetImagePreview(image)).Should().BeOfType<NotFoundResult>();
         (await albums.GetAlbumCover(album, image)).Should().BeOfType<NotFoundResult>();
 
-        this.board.Resolve<IPermissions>().Check(Arg.Any<YAF.Types.Constants.ViewPermissions>()).Returns(false);
+        this.board.Resolve<IPermissions>().Check(Arg.Any<SpinYaff.Types.Constants.ViewPermissions>()).Returns(false);
 
         albums = this.board.CreateController<Albums>();
 

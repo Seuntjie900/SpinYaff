@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The push subscriptions of the devices (<see cref="DeviceSubscriptionRepositoryExtensions"/>).

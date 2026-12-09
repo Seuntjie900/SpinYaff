@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.MySql;
+namespace SpinYaff.Data.EF.MySql;
 
 using System;
 using System.Globalization;
@@ -31,7 +31,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The MySQL provider of the EF data layer (50-13), on Oracle's MySql.EntityFrameworkCore (Pomelo has no version for

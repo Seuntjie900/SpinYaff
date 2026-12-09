@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.UITests.Pages;
+namespace SpinYaff.Tests.UITests.Pages;
 
 /// <summary>
 /// Shared helpers for every wizard page.

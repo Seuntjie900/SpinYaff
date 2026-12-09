@@ -1,8 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-	  <RootNamespace>YAF.Core</RootNamespace>
-	  <AssemblyName>YAF.Core</AssemblyName>
+	  <RootNamespace>SpinYaff.Core</RootNamespace>
+	  <AssemblyName>SpinYaff.Core</AssemblyName>
 	  <NuspecFile>SpinYaff.Core.nuspec</NuspecFile>
 	  <!-- Lucene.Net 4.8 is only available as beta: the stable package depends on a pre-release (NU5104) -->
 	  <NoWarn>$(NoWarn);NU5104</NoWarn>

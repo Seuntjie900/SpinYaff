@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Controllers.Modals;
+namespace SpinYaff.Core.Controllers.Modals;
 
 using System;
 using System.Threading;
@@ -30,15 +30,15 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.BasePages;
-using YAF.Core.Filters;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Posting;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Filters;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Posting;
 
 /// <summary>
 /// Quick Reply Controller

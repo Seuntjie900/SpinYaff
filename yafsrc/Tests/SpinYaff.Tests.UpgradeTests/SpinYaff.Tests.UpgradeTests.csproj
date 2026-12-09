@@ -2,8 +2,8 @@
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <IsTestProject>true</IsTestProject>
-    <RootNamespace>YAF.Tests.UpgradeTests</RootNamespace>
-    <AssemblyName>YAF.Tests.UpgradeTests</AssemblyName>
+    <RootNamespace>SpinYaff.Tests.UpgradeTests</RootNamespace>
+    <AssemblyName>SpinYaff.Tests.UpgradeTests</AssemblyName>
     <!-- the coverage only instruments the forum assemblies -->
     <RunSettingsFilePath>$(MSBuildProjectDirectory)\coverage.runsettings</RunSettingsFilePath>
   </PropertyGroup>

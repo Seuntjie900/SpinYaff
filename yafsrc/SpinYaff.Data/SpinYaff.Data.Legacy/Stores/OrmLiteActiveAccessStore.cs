@@ -26,14 +26,14 @@
 // the expressions are translated to SQL by OrmLite, they are moved unchanged (50-01)
 #pragma warning disable S1125
 
-namespace YAF.Data.Legacy.Stores;
+namespace SpinYaff.Data.Legacy.Stores;
 
 using System;
 using System.Collections.Generic;
 
-using YAF.Core.Model;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The OrmLite implementation of <see cref="IActiveAccessStore"/> (the bodies of the former repository extensions, moved unchanged).

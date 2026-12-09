@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 /// <summary>
 /// ForumPages Extensions Tests

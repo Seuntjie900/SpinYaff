@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Types.Pages;
+namespace SpinYaff.Types.Pages;
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// Describes a page: its identity, security and place in the forum. Every page of the forum has one, and a custom page

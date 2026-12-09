@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
@@ -32,13 +32,13 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 using NSubstitute;
 
-using YAF.Data.EF;
-using YAF.Data.EF.Infrastructure;
-using YAF.Data.EF.Sqlite;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Data.EF;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Data.EF.Sqlite;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// A private in-memory SQLite database with the full YAF schema, created by the EF migrations of the forum (the
@@ -123,7 +123,7 @@ public sealed class TestDatabase : IDisposable
     /// <returns>The open connection.</returns>
     public System.Data.IDbConnection OpenLegacy()
     {
-        return YAF.Types.Extensions.Data.IDbAccessExtensions.CreateConnectionOpen(
+        return SpinYaff.Types.Extensions.Data.IDbAccessExtensions.CreateConnectionOpen(
             LegacyTestDatabase.CreateDbAccess(this.ConnectionString));
     }
 
@@ -359,7 +359,7 @@ public sealed class TestDatabase : IDisposable
 
         using (var context = factory.CreateDbContext())
         {
-            global::YAF.Data.EF.Migrations.YafMigrator.Migrate(context);
+            global::SpinYaff.Data.EF.Migrations.YafMigrator.Migrate(context);
         }
 
         var db = new TestDb(factory);

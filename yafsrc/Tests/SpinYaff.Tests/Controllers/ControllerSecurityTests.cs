@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.Reflection;
 
@@ -30,10 +30,10 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Routing;
 
-using YAF.Core.BasePages;
-using YAF.Core.Controllers.Modals;
-using YAF.Core.Filters;
-using YAF.Types.Constants;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Controllers.Modals;
+using SpinYaff.Core.Filters;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// The attribute based protection of all controller actions (the MVC pipeline applies these, so they
@@ -153,15 +153,15 @@ public class ControllerSecurityTests
         var moveTopic = typeof(PostsModalController).GetMethod(nameof(PostsModalController.MoveTopic));
         moveTopic.GetCustomAttribute<AuthorizationAttribute>().Should().NotBeNull();
 
-        typeof(YAF.Core.Controllers.AccessMaskController).GetCustomAttribute<AdminAuthorizationAttribute>().Should().NotBeNull();
-        typeof(YAF.Core.Controllers.Stats).GetCustomAttribute<AdminAuthorizationAttribute>().Should().NotBeNull();
+        typeof(SpinYaff.Core.Controllers.AccessMaskController).GetCustomAttribute<AdminAuthorizationAttribute>().Should().NotBeNull();
+        typeof(SpinYaff.Core.Controllers.Stats).GetCustomAttribute<AdminAuthorizationAttribute>().Should().NotBeNull();
     }
 
-    [TestCase(typeof(YAF.Core.Controllers.FriendsController))]
-    [TestCase(typeof(YAF.Core.Controllers.IgnoredUserController))]
-    [TestCase(typeof(YAF.Core.Controllers.PollController))]
-    [TestCase(typeof(YAF.Core.Controllers.PostsController))]
-    [TestCase(typeof(YAF.Core.Controllers.ReputationController))]
+    [TestCase(typeof(SpinYaff.Core.Controllers.FriendsController))]
+    [TestCase(typeof(SpinYaff.Core.Controllers.IgnoredUserController))]
+    [TestCase(typeof(SpinYaff.Core.Controllers.PollController))]
+    [TestCase(typeof(SpinYaff.Core.Controllers.PostsController))]
+    [TestCase(typeof(SpinYaff.Core.Controllers.ReputationController))]
     [Description("Controllers for logged-in users require authentication")]
     public void Authorize_Test(Type controller)
     {

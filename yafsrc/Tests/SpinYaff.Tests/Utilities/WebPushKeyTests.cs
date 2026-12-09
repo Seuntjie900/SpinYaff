@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Utilities;
+namespace SpinYaff.Tests.Utilities;
 
 using WebEssentials.AspNetCore.Pwa.WebPush;
 

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using System.IO;
 
@@ -30,9 +30,9 @@ using Microsoft.AspNetCore.Hosting;
 
 using NSubstitute;
 
-using YAF.Data.EF.SqlServer;
-using YAF.Types.Interfaces;
-using YAF.Types.Objects;
+using SpinYaff.Data.EF.SqlServer;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The backup folder of the SQL Server database backup: the path SQL Server gets for BACKUP DATABASE and xp_fileexist.

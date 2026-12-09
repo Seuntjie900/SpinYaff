@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Pages.Profile;
+namespace SpinYaff.Pages.Profile;
 
 using System.Collections.Generic;
 using System.Linq;
@@ -38,9 +38,9 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Types.Extensions;
 using Types.Models;
 
-using YAF.Core.Context;
-using YAF.Core.Notifications;
-using YAF.Types.Notifications;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Notifications;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// User Page To Manage Email Subscriptions

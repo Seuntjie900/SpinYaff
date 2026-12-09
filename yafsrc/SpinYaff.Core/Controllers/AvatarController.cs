@@ -24,7 +24,7 @@
 
 using Microsoft.AspNetCore.OutputCaching;
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System;
 using System.IO;
@@ -32,8 +32,8 @@ using System.Security;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.BasePages;
-using YAF.Types.Models;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The Avatar controller.

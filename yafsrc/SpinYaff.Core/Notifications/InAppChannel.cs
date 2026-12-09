@@ -22,16 +22,16 @@
  * under the License.
  */
 
-namespace YAF.Core.Notifications;
+namespace SpinYaff.Core.Notifications;
 
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The notification list of the forum: a row in the Activity table and the live badge (SignalR).

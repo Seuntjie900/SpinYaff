@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Collections.Generic;
@@ -36,7 +36,7 @@ using Microsoft.Extensions.Options;
 
 using MimeKit;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 ///     Functions to send email via SMTP

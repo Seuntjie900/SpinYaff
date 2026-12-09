@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Identity;
+namespace SpinYaff.Types.Interfaces.Identity;
 
 using System.Collections.Generic;
 using System.Linq;
@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Identity;
 
-using YAF.Types.Models.Identity;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// The AspNetRoleManager interface.

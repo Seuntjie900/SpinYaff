@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Collections.Generic;
@@ -37,11 +37,11 @@ using Autofac.Features.Indexed;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 
-using YAF.Configuration;
-using YAF.Core.Model;
-using YAF.Core.Tasks;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Tasks;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Creates, lists and deletes the zipped database backups, with the native backup of the database type

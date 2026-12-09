@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Core.Model;
+namespace SpinYaff.Core.Model;
 
 using System;
 using System.Threading.Tasks;
 
-using YAF.Core.Data;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
+using SpinYaff.Core.Data;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The reputation vote repository extensions.

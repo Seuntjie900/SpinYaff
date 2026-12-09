@@ -29,10 +29,10 @@ using Microsoft.Extensions.Logging;
 using WebEssentials.AspNetCore.Pwa.WebPush;
 using WebEssentials.AspNetCore.Pwa.WebPush.Model;
 
-using YAF.Core.Model;
-using YAF.Types.Objects;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Net;
@@ -40,9 +40,9 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.Web;
 
-using YAF.Core.Helpers;
+using SpinYaff.Core.Helpers;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The Send Push Notification Service.

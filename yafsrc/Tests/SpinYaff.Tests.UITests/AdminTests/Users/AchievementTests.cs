@@ -24,9 +24,9 @@
 
 using System.Text.RegularExpressions;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.AdminTests.Users;
+namespace SpinYaff.Tests.UITests.AdminTests.Users;
 
 /// <summary>
 /// The achievements: the admin pages, the dialog, the notification, my achievements and the profile.

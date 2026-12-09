@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.ComponentModel;
 
 using System.Threading.Tasks;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The SendPushNotification Interface
@@ -57,7 +57,7 @@ public interface ISendPushNotification
     /// <param name="user">The user.</param>
     /// <param name="notification">The notification.</param>
     /// <returns>The number of devices.</returns>
-    Task<int> SendAsync(User user, YAF.Types.Objects.PushNotification notification);
+    Task<int> SendAsync(User user, SpinYaff.Types.Objects.PushNotification notification);
 
     /// <summary>
     /// Gets the push notification of a new topic or post, in the language of the user (not of the poster).
@@ -68,7 +68,7 @@ public interface ISendPushNotification
     /// <param name="topicLink">The topic link.</param>
     /// <param name="languageFile">The language file of the user.</param>
     /// <returns>The notification.</returns>
-    YAF.Types.Objects.PushNotification GetTopicNotification(
+    SpinYaff.Types.Objects.PushNotification GetTopicNotification(
         Message message,
         bool newTopic,
         string subject,

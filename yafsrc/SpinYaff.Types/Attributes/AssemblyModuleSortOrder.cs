@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Attributes;
+namespace SpinYaff.Types.Attributes;
 
 using System.ComponentModel;
 

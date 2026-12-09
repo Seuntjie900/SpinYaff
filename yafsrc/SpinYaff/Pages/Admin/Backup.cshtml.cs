@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 using System.Globalization;
@@ -31,13 +31,13 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.Logging;
 
-using YAF.Configuration;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Core.Tasks;
-using YAF.Types.Extensions;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Tasks;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The Admin Database Backup Page: the nightly backup and the zipped backups to download.

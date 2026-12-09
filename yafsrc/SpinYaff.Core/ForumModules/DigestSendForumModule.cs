@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Core.ForumModules;
+namespace SpinYaff.Core.ForumModules;
 
 using System;
 
-using YAF.Core.BaseModules;
-using YAF.Core.Tasks;
-using YAF.Types.Attributes;
-using YAF.Types.Interfaces;
+using SpinYaff.Core.BaseModules;
+using SpinYaff.Core.Tasks;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// The mail sending module.

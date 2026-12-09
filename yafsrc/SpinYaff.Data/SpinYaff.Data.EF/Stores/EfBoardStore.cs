@@ -22,20 +22,20 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Stores;
+namespace SpinYaff.Data.EF.Stores;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.Helpers;
+using SpinYaff.Core.Helpers;
 using Microsoft.EntityFrameworkCore;
 
-using YAF.Core.Model;
-using YAF.Data.EF.Infrastructure;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Model;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The EF implementation of <see cref="IBoardStore"/> (50-08).

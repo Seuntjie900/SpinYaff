@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System.Threading.Tasks;
 
-using YAF.Core.Services.CheckForSpam;
+using SpinYaff.Core.Services.CheckForSpam;
 
 /// <summary>
 /// PageUser and Content Spam Checking

@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System.Collections.Generic;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Helper Class providing functions to Insert Inline CSS or Script Blocks.

@@ -1,7 +1,7 @@
 using System.Collections;
 using System.Linq;
 
-namespace YAF.Tests.UITests.Infrastructure;
+namespace SpinYaff.Tests.UITests.Infrastructure;
 
 /// <summary>
 /// Provides the scenarios every <see cref="DatabaseTestBase"/> class runs against.

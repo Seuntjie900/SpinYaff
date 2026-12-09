@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy;
+namespace SpinYaff.Data.Legacy;
 
 using System.IO;
 using System.Threading.Tasks;
@@ -32,13 +32,13 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 
 
-using YAF.Core.Identity;
-using YAF.Core.Model;
-using YAF.Data.Legacy.Migrations;
+using SpinYaff.Core.Identity;
+using SpinYaff.Core.Model;
+using SpinYaff.Data.Legacy.Migrations;
 
 /// <summary>
 /// The legacy upgrade steps (50-04, 50-14): the OrmLite steps that bring the database of an older version to the
-/// schema of the EF baseline. <see cref="UpgradeService"/> runs them inside a <see cref="YAF.Core.Data.DataEngineScope"/>
+/// schema of the EF baseline. <see cref="UpgradeService"/> runs them inside a <see cref="SpinYaff.Core.Data.DataEngineScope"/>
 /// of OrmLite.
 /// </summary>
 /// <param name="serviceLocator">The service locator.</param>

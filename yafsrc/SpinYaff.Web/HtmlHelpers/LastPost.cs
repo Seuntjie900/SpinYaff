@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Web.HtmlHelpers;
+namespace SpinYaff.Web.HtmlHelpers;
 
 /// <summary>
 /// The last post of a forum or topic (who wrote it and when), for the forum list, the topic list and the active discussions.

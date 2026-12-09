@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 using System.Text.Json;
@@ -124,7 +124,7 @@ public partial class LanguageKeysTests
 
         var (keys, _) = ReadLanguageFile(Path.Combine(root, "SpinYaff", "wwwroot", "languages", "english.json"));
 
-        Enum.GetNames<YAF.Types.Constants.EventLogTypes>()
+        Enum.GetNames<SpinYaff.Types.Constants.EventLogTypes>()
             .Select(name => $"ADMIN_EVENTLOG.TYPE_{name.ToUpperInvariant()}")
             .Where(key => !keys.Contains(key))
             .Should().BeEmpty();

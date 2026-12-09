@@ -22,21 +22,21 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Configuration;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Configuration;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Saves the settings of a board (the Settings admin page).
 /// </summary>
 /// <remarks>
-/// In YAFNET.Core, not YAFNET.Types: the settings are <see cref="BoardSettings"/> (YAFNET.Configuration).
+/// In SpinYaff.Core, not SpinYaff.Types: the settings are <see cref="BoardSettings"/> (SpinYaff.Configuration).
 /// </remarks>
 /// <param name="Name">The name of the board.</param>
 /// <param name="Description">The description of the board.</param>

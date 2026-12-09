@@ -26,7 +26,7 @@ using System.ComponentModel;
 
 using System.Threading.Tasks;
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// The LatestInformation interface.

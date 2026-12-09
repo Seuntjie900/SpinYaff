@@ -24,7 +24,7 @@
 
 using System.Diagnostics.CodeAnalysis;
 
-namespace YAF.Core.Membership;
+namespace SpinYaff.Core.Membership;
 
 using System;
 using System.Security.Cryptography;

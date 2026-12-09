@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensions;
+namespace SpinYaff.Tests.Extensions;
 
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Computed members of the <see cref="User"/> and <see cref="Message"/> models.

@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Configurations;
+namespace SpinYaff.Data.EF.Configurations;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-using YAF.Types.Models.Identity;
+using SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// The mapping of <see cref="AspNetUserLogins"/> (table <c>AspNetUserLogins</c>), generated from the OrmLite model definition (50-02).

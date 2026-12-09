@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Tasks;
+namespace SpinYaff.Core.Tasks;
 
 using System;
 using System.Collections.Generic;
@@ -32,7 +32,7 @@ using Microsoft.Extensions.Logging;
 
 using MimeKit;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The digest send task.

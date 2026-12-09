@@ -24,18 +24,18 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 using System.Text;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Extensions.Data;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Extensions.Data;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The Admin Database Maintenance Page

@@ -23,14 +23,14 @@
  */
 
 
-namespace YAF.Tests.EfParity;
+namespace SpinYaff.Tests.EfParity;
 
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Tests.EfParity.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Tests.EfParity.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// 50-07 group B: the per-user stores give the same results, rows and events with EF as with OrmLite.
@@ -187,16 +187,16 @@ public class UserStoreParityTests
                  var guest = users.GetSingle(u => u.BoardID == BoardId && (u.Flags & 4) == 4);
 
                  l.PageData = Tuple.Create(
-                     new YAF.Types.Objects.UserRequestData(),
+                     new SpinYaff.Types.Objects.UserRequestData(),
                      Tuple.Create(
-                         new YAF.Types.Objects.Model.PageLoad { GuestUserID = guest.ID },
+                         new SpinYaff.Types.Objects.Model.PageLoad { GuestUserID = guest.ID },
                          users.GetById(this.adminId),
                          new Category(),
                          new Forum(),
                          new Topic(),
                          new Message()),
-                     new YAF.Types.Objects.UserLazyData(),
-                     new YAF.Types.Objects.PageQueryData());
+                     new SpinYaff.Types.Objects.UserLazyData(),
+                     new SpinYaff.Types.Objects.PageQueryData());
 
                  try
                  {

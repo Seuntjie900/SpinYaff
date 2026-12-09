@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Notifications;
+namespace SpinYaff.Core.Notifications;
 
 using System;
 using System.Collections.Generic;
@@ -31,9 +31,9 @@ using System.Net;
 using System.Threading;
 using System.Threading.Tasks;
 
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// Shows the notifications of the registered types: with the renderer of the type, or the

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity.TestInfrastructure;
+namespace SpinYaff.Tests.EfParity.TestInfrastructure;
 
 using System.Data.Common;
 using System.Data.SQLite;
@@ -30,13 +30,13 @@ using System.IO;
 using System.IO.Compression;
 using System.Text.RegularExpressions;
 
-using YAF.Data.EF;
-using YAF.Data.EF.Sqlite;
+using SpinYaff.Data.EF;
+using SpinYaff.Data.EF.Sqlite;
 
 /// <summary>
 /// The SQLite "server" of the tests (50-13): each database is a file in the folder of the environment variable
 /// <c>YAF_TEST_SQLITE</c> (by default <c>yaf-ef-sqlite</c> in the temp folder). The OrmLite side is the forum of
-/// System.Data.SQLite (<c>YAF-Sqlite</c>), the EF side reads and writes the same files with Microsoft.Data.Sqlite.
+/// System.Data.SQLite (<c>SpinYaff-Sqlite</c>), the EF side reads and writes the same files with Microsoft.Data.Sqlite.
 /// </summary>
 public sealed partial class SqliteDatabaseServer : DatabaseServer
 {

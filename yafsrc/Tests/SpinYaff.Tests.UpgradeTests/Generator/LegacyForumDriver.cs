@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Tests.UpgradeTests.Generator;
+namespace SpinYaff.Tests.UpgradeTests.Generator;
 
 using Microsoft.Playwright;
 
-using YAF.Tests.UpgradeTests.Infrastructure;
+using SpinYaff.Tests.UpgradeTests.Infrastructure;
 
 /// <summary>
 /// Drives the pages of an old release (Web Forms) in a browser: the install wizard and the pages that create

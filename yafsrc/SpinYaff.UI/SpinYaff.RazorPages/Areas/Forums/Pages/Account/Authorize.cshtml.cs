@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Pages.Account;
+namespace SpinYaff.Pages.Account;
 
 using System;
 using System.ComponentModel.DataAnnotations;
@@ -30,10 +30,10 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Authorization;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The login model.

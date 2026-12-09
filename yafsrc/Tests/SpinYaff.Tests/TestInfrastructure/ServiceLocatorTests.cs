@@ -22,19 +22,19 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using Autofac;
 
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Logging.Abstractions;
 
-using YAF.Core;
-using YAF.Types.Attributes;
-using YAF.Types.Interfaces;
+using SpinYaff.Core;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Interfaces;
 
-using NamedParameter = YAF.Types.Objects.NamedParameter;
-using TypedParameter = YAF.Types.Objects.TypedParameter;
+using NamedParameter = SpinYaff.Types.Objects.NamedParameter;
+using TypedParameter = SpinYaff.Types.Objects.TypedParameter;
 
 /// <summary>
 /// The Autofac based <see cref="AutoFacServiceLocatorProvider"/> and the generic <see cref="IServiceLocatorExtensions"/>.

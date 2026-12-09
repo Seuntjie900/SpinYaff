@@ -22,19 +22,19 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
 
-using YAF.Types.InputModels;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
-using YAF.Types.Objects.Commands.Profiles;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.InputModels;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
+using SpinYaff.Types.Objects.Commands.Profiles;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The user management of the admins (the user editor and its tabs).

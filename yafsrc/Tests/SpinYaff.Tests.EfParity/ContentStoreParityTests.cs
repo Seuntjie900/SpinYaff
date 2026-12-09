@@ -23,13 +23,13 @@
  */
 
 
-namespace YAF.Tests.EfParity;
+namespace SpinYaff.Tests.EfParity;
 
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Tests.EfParity.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Models;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Tests.EfParity.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// 50-07 group E: the stores of the data next to the posts give the same results, rows and events with EF as with

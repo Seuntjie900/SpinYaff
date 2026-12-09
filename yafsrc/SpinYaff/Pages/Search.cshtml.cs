@@ -22,21 +22,21 @@
  * under the License.
  */
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Collections.Generic;
 using System.Web;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// Class SearchModel.
-/// Implements the <see cref="YAF.Core.BasePages.ForumPage" />
+/// Implements the <see cref="SpinYaff.Core.BasePages.ForumPage" />
 /// </summary>
-/// <seealso cref="YAF.Core.BasePages.ForumPage" />
+/// <seealso cref="SpinYaff.Core.BasePages.ForumPage" />
 public class SearchModel : ForumPage
 {
     /// <summary>

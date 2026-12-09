@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.IO;
 using System.Text;
@@ -31,13 +31,13 @@ using System.Threading.Tasks;
 using Autofac;
 
 
-using YAF.Core.Extensions;
-using YAF.Core.Services.Import;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services.Import;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The admin imports of banned e-mails / IPs / names / user agents, spam words and BBCode extensions.
@@ -259,14 +259,14 @@ public class DataImporterTests
     }
 
     private void Insert<T>(T entity)
-        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
+        where T : class, SpinYaff.Types.Interfaces.Data.IEntity, new()
     {
         using var connection = this.board.Database.Open();
         connection.Insert(entity);
     }
 
     private List<string> Masks<T>(Func<T, string> selector)
-        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
+        where T : class, SpinYaff.Types.Interfaces.Data.IEntity, new()
     {
         return [.. this.board.Current.GetRepository<T>().Get(_ => true).Select(selector)];
     }

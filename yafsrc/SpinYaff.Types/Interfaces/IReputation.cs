@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces;
+namespace SpinYaff.Types.Interfaces;
 
 using System.Threading.Tasks;
 
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Reputation Interface

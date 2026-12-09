@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Flags;
+namespace SpinYaff.Types.Flags;
 
 /// <summary>
 /// The group flags.

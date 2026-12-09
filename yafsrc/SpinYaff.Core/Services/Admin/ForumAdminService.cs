@@ -22,20 +22,20 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Core.Tasks;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Tasks;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The forums of the board (moved from the Forums, EditForum and DeleteForum pages).

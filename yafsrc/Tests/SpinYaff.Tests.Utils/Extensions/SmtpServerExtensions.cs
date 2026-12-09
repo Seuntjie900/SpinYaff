@@ -24,7 +24,7 @@
 
 using System;
 
-namespace YAF.Tests.Utils.Extensions;
+namespace SpinYaff.Tests.Utils.Extensions;
 
 using System.Linq;
 

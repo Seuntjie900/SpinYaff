@@ -24,11 +24,11 @@
 
 using Microsoft.Extensions.Configuration;
 
-using YAF.Core.Context;
-using YAF.Types.Interfaces;
-using YAF.Types.Objects;
+using SpinYaff.Core.Context;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Data.Legacy.SqlServer;
+namespace SpinYaff.Data.Legacy.SqlServer;
 
 /// <summary>
 /// MySQL DB Information

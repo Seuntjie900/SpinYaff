@@ -24,9 +24,9 @@
 
 using System.Linq;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.UserTests.UserSettings;
+namespace SpinYaff.Tests.UITests.UserTests.UserSettings;
 
 /// <summary>
 /// The Email Notification tests.

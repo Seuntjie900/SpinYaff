@@ -25,17 +25,17 @@
 using System.Collections.Generic;
 
 
-namespace YAF.Core.Context;
+namespace SpinYaff.Core.Context;
 
 using System;
 using System.ComponentModel;
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-using YAF.Configuration.Pattern;
-using YAF.Core.BasePages;
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Configuration.Pattern;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Context class that accessible with the same instance from all locations
@@ -291,7 +291,7 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// <returns>The number of unread notifications by category.</returns>
     private Dictionary<string, int> CountUnreadByCategory()
     {
-        var registry = this.Get<YAF.Types.Notifications.INotificationTypeRegistry>();
+        var registry = this.Get<SpinYaff.Types.Notifications.INotificationTypeRegistry>();
         var counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
         foreach (var (key, count) in this.GetRepository<Activity>().CountUnreadByType(this.PageUserID))

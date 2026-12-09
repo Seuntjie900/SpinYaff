@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.AdminTests.Settings;
+namespace SpinYaff.Tests.UITests.AdminTests.Settings;
 
 /// <summary>
 /// The Board Settings Tests

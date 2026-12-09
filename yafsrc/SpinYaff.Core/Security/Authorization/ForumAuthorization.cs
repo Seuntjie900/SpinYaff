@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Security.Authorization;
+namespace SpinYaff.Core.Security.Authorization;
 
 using System;
 using System.Security.Claims;
 using System.Threading.Tasks;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// Checks the requirements of the forum for a user of the forum.

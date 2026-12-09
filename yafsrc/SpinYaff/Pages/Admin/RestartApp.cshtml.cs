@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Threading;
 using System.Threading.Tasks;
 
 using Microsoft.Extensions.Hosting;
 
-using YAF.Core.Extensions;
+using SpinYaff.Core.Extensions;
 
 /// <summary>
 /// The Admin Restart App Page.

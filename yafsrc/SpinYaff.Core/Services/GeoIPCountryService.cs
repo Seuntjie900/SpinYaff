@@ -23,9 +23,9 @@ using System.IO;
 
 using Microsoft.AspNetCore.Hosting;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 /// <summary>
 /// This code is based on MaxMind's original C# code, which was ported from Java.

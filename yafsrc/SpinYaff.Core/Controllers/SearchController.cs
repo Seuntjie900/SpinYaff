@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System;
 using System.Linq;
@@ -32,11 +32,11 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.OutputCaching;
 
-using YAF.Core.BasePages;
-using YAF.Core.Model;
-using YAF.Types.Constants;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The YAF Search controller.

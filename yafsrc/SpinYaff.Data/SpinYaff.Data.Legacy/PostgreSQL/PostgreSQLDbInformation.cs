@@ -24,10 +24,10 @@
 
 using Microsoft.Extensions.Configuration;
 
-using YAF.Core.Context;
-using YAF.Types.Interfaces;
+using SpinYaff.Core.Context;
+using SpinYaff.Types.Interfaces;
 
-namespace YAF.Data.Legacy.PostgreSQL;
+namespace SpinYaff.Data.Legacy.PostgreSQL;
 
 #pragma warning disable S101
 /// <summary>

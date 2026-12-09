@@ -38,4 +38,4 @@ RUN dotnet publish "SpinYaff-SqlServer.csproj" -c Release -o /app/publish /p:Use
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "YAF.dll"]
+ENTRYPOINT ["dotnet", "SpinYaff.dll"]

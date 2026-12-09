@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Migrations;
+namespace SpinYaff.Data.Legacy.Migrations;
 
 using System;
 using System.Collections.Generic;
@@ -31,8 +31,8 @@ using System.Linq;
 
 using ServiceStack.OrmLite;
 
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Models;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The last legacy upgrade step (50-04): the drift of an old database that OrmLite reads, but the EF engine does not.

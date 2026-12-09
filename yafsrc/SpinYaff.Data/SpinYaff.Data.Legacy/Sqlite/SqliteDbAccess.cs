@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Sqlite;
+namespace SpinYaff.Data.Legacy.Sqlite;
 
 using Microsoft.Data.Sqlite;
 

@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Web.TagHelpers;
+namespace SpinYaff.Web.TagHelpers;
 
 using System.ComponentModel;
 
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// Class ButtonHelper.

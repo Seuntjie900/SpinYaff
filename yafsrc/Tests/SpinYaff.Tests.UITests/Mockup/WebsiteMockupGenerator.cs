@@ -29,9 +29,9 @@ using System.Text.RegularExpressions;
 
 using Microsoft.Extensions.Configuration;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.Mockup;
+namespace SpinYaff.Tests.UITests.Mockup;
 
 /// <summary>
 /// Creates the multi device mockup image of the website (monitor, laptop, tablet and phone).

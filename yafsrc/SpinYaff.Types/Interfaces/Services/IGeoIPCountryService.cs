@@ -26,9 +26,9 @@ using System.ComponentModel;
 
 using System.Net;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// Interface IGeoIPCountryService

@@ -22,20 +22,20 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity;
+namespace SpinYaff.Tests.EfParity;
 
 using Autofac;
 
-using YAF.Core.Context;
-using YAF.Core.Data;
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Data.EF.Infrastructure;
-using YAF.Data.EF.Stores;
-using YAF.Tests.EfParity.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Data;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Data.EF.Stores;
+using SpinYaff.Tests.EfParity.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// 50-11: the full-text search of PostgreSQL (the migration <c>FullTextSearch</c> and <see cref="EfFullTextSearchStore"/>)

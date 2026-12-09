@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Core.Events;
+namespace SpinYaff.Core.Events;
 
 using System;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Hubs;
-using YAF.Types.Attributes;
+using SpinYaff.Core.Hubs;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// Tells a user who is online about the new achievements (the page shows the dialog).

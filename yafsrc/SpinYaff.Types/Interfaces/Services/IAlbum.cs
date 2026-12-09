@@ -27,11 +27,11 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Http;
 
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// The Album interface.

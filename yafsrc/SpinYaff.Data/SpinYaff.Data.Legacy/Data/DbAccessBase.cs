@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy;
+namespace SpinYaff.Data.Legacy;
 
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Threading.Tasks;
 
-using YAF.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Data;
 
 /// <summary>
 ///     The DB access base.

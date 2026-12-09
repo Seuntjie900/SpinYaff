@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Tests.Pages;
+namespace SpinYaff.Tests.Pages;
 
 using Autofac;
 
-using YAF.Core.Handlers;
-using YAF.Core.Pages;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Pages;
+using SpinYaff.Core.Handlers;
+using SpinYaff.Core.Pages;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The page registry: the pages of the forum and the custom pages.

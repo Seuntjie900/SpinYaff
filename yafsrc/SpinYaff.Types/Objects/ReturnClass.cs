@@ -1,4 +1,4 @@
-﻿namespace YAF.Types.Objects;
+﻿namespace SpinYaff.Types.Objects;
 
 using System.ComponentModel;
 

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Profiles;
+namespace SpinYaff.Tests.Services.Profiles;
 
 using System.IO;
 using System.Threading.Tasks;
@@ -39,19 +39,19 @@ using Microsoft.Extensions.Options;
 using NSubstitute;
 
 
-using YAF.Core.Services;
-using YAF.Core.Services.Profiles;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.EventProxies;
-using YAF.Types.InputModels;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Profiles;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Profiles;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.InputModels;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Profiles;
 
 /// <summary>
 /// <see cref="IUserProfileService"/>: profile, settings, two factor authentication, signature, block options

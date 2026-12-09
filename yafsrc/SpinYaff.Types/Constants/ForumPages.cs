@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Constants;
+namespace SpinYaff.Types.Constants;
 
 /// <summary>
 /// List of all pages available in the YAF forum
@@ -615,7 +615,7 @@ public enum ForumPages
     Admin_EditAchievement,
 
     /// <summary>
-    /// A custom page (of an extension or a website), its identity is its <see cref="YAF.Types.Pages.PageKey"/>.
+    /// A custom page (of an extension or a website), its identity is its <see cref="SpinYaff.Types.Pages.PageKey"/>.
     /// Keep it the last value, the values of the forum pages must not change.
     /// </summary>
     Custom

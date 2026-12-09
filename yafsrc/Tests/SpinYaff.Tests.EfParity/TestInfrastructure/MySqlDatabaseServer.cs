@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity.TestInfrastructure;
+namespace SpinYaff.Tests.EfParity.TestInfrastructure;
 
 using System.Data.Common;
 using System.Text.RegularExpressions;
 
 using MySql.Data.MySqlClient;
 
-using YAF.Data.EF;
-using YAF.Data.EF.MySql;
+using SpinYaff.Data.EF;
+using SpinYaff.Data.EF.MySql;
 
 /// <summary>
 /// The MySQL server of the tests (50-13): the connection string is in the environment variable <c>YAF_TEST_MYSQL</c>

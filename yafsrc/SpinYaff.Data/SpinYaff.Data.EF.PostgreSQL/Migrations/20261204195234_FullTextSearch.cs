@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore.Migrations;
-using YAF.Data.EF.Migrations;
+using SpinYaff.Data.EF.Migrations;
 
 #nullable disable
 
-namespace YAF.Data.EF.PostgreSQL.Migrations
+namespace SpinYaff.Data.EF.PostgreSQL.Migrations
 {
     /// <summary>
     /// The full-text search of the database (50-11): the generated tsvector columns of the posts and the topics with

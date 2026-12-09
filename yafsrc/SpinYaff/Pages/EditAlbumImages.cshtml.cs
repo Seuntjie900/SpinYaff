@@ -23,9 +23,9 @@
  * under the License.
  */
 
-using YAF.Core.Helpers;
+using SpinYaff.Core.Helpers;
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Net;
 using System.Collections.Generic;
@@ -35,11 +35,11 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Types.Extensions;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The Edit User Album Images Page.

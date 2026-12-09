@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Web.TagHelpers;
+namespace SpinYaff.Web.TagHelpers;
 
 /// <summary>
 /// Helper to inject the inline scripts in to the body tag

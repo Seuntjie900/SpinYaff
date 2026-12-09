@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-using YAF.Core.BBCode;
-using YAF.Core.BBCode.ReplaceRules;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.BBCode.ReplaceRules;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// The rule engine of the BBCodes: order of the rules, copies of the engine and rules that time out.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Hubs;
+namespace SpinYaff.Core.Hubs;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.SignalR;
@@ -30,9 +30,9 @@ using Microsoft.AspNetCore.SignalR;
 using System.Security.Claims;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Core.Services.Actors;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services.Actors;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The Notification Hub: the activity notifications of a user and the real-time updates of the pages

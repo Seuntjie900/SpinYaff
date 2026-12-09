@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Web.HtmlHelpers;
+namespace SpinYaff.Web.HtmlHelpers;
 
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// The link of a topic back to the entity of an extension that the topic discusses.

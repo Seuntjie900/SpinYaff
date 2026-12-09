@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Tasks;
+namespace SpinYaff.Core.Tasks;
 
 using System;
 using System.Collections.Concurrent;

@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Core.Model;
+namespace SpinYaff.Core.Model;
 
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.Data;
-using YAF.Core.Helpers;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Data;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 ///     The board repository extensions.

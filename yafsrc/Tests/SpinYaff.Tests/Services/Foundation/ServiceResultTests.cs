@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Foundation;
+namespace SpinYaff.Tests.Services.Foundation;
 
-using YAF.Core.Services.Actors;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Objects;
+using SpinYaff.Core.Services.Actors;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// <see cref="ServiceResult"/>, its error texts and the board-wide permission check of an actor.

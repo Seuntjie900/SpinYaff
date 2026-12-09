@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Pages;
+namespace SpinYaff.Types.Pages;
 
 /// <summary>
 /// Registers a custom page (a page model) with the forum: its key, texts and security.

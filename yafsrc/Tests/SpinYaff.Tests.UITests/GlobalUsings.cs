@@ -7,5 +7,5 @@ global using Microsoft.Playwright;
 
 global using NUnit.Framework;
 
-global using YAF.Tests.Utils;
-global using YAF.Tests.Utils.Extensions;
+global using SpinYaff.Tests.Utils;
+global using SpinYaff.Tests.Utils.Extensions;

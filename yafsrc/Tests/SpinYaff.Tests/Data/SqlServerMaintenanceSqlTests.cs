@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using ServiceStack.OrmLite.SqlServer;
 

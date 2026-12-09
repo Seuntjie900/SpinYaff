@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Stores;
+namespace SpinYaff.Data.EF.Stores;
 
 using Microsoft.EntityFrameworkCore;
 
-using YAF.Data.EF.Infrastructure;
-using YAF.Data.EF.Migrations;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Data.EF.Migrations;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The EF schema (50-04): the migrations of the provider assembly (the baseline and the ones after it).

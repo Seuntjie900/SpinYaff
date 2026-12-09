@@ -1,7 +1,7 @@
-﻿@using YAF.Core.Context
-@using YAF.Web.HtmlHelpers
+﻿@using SpinYaff.Core.Context
+@using SpinYaff.Web.HtmlHelpers
 
-@model YAF.Types.Objects.Pagination
+@model SpinYaff.Types.Objects.Pagination
 
 @{
 	var showingFrom = Model.TotalRows == 0 ? 0 : BoardContext.Current.PageIndex * Model.Size + 1;

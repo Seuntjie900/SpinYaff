@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 using System.ComponentModel;
 
 using System.Collections;
 using System.Xml.Serialization;
 
-using YAF.Types.Constants;
-using YAF.Types.Extensions;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// The site Map. XML

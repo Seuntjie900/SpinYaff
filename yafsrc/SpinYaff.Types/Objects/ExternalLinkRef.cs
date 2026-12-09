@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 /// <summary>
 /// An entity of an extension that is linked to the forum (see <see cref="Models.ExternalLink"/>).

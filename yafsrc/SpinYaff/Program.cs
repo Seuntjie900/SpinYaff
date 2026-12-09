@@ -29,8 +29,8 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-using YAF.Core.Context;
-using YAF.Core.Extensions;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System.Collections.Generic;
 using System.IO;
@@ -30,7 +30,7 @@ using System.Web;
 
 using MimeKit;
 
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 ///     The digest template email.

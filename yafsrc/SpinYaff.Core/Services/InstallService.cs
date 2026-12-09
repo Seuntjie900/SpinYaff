@@ -25,7 +25,7 @@
 using System.Threading.Tasks;
 
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using Microsoft.AspNetCore.Hosting;
 
@@ -33,16 +33,16 @@ using System;
 using System.IO;
 using System.Linq;
 
-using YAF.Configuration;
-using YAF.Core.Context;
-using YAF.Core.Helpers;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
 
-using YAF.Core.Model;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
 
 /// <summary>
 ///     The install service.

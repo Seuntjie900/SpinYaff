@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Middleware;
+namespace SpinYaff.Core.Middleware;
 
 using System;
 using System.Collections.Generic;
@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Middleware to Check For Banned IP

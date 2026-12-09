@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
-using YAF.Core.BasePages;
-using YAF.Types.Attributes;
-using YAF.Types.Objects;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The MultiQuote Button controller.

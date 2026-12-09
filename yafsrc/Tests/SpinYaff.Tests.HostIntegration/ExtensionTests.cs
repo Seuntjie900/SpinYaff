@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration;
+namespace SpinYaff.Tests.HostIntegration;
 
 using Microsoft.Extensions.DependencyInjection;
 
 using Sample.HelloExtension;
 
-using YAF.Core.Extensibility;
-using YAF.Tests.HostIntegration.TestInfrastructure;
+using SpinYaff.Core.Extensibility;
+using SpinYaff.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
-/// The sample extension (<c>samples/YAFNET.Sample.Extension</c>) in the hosted forum: its pages with their security,
+/// The sample extension (<c>samples/SpinYaff.Sample.Extension</c>) in the hosted forum: its pages with their security,
 /// its menu entries, texts, settings, install and static files.
 /// </summary>
 [TestFixture]

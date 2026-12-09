@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Collections.Generic;
@@ -31,11 +31,11 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Objects.Commands.Admin;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The spam words and the replace words of the board (moved from the SpamWords and ReplaceWords pages).

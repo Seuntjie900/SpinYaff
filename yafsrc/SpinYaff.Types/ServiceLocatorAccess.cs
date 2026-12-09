@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types;
+namespace SpinYaff.Types;
 
 /// <summary>
 /// The service locator access -- kind of a hack. Will not be needed in the future.

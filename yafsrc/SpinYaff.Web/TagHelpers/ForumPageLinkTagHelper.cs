@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Web.TagHelpers;
+namespace SpinYaff.Web.TagHelpers;
 
 using Microsoft.AspNetCore.Routing;
 
-using YAF.Types.Pages;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The link to a page by key, also a custom page: <c>&lt;a yaf-page="Content/Submit" yaf-route-id="5"&gt;</c>. The

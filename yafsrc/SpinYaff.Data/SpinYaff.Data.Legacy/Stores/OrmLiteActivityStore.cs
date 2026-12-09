@@ -22,18 +22,18 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Stores;
+namespace SpinYaff.Data.Legacy.Stores;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Core.Notifications;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Notifications;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The OrmLite implementation of <see cref="IActivityStore"/> (the bodies of the former repository extensions, moved unchanged).

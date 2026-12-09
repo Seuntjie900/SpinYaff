@@ -25,19 +25,19 @@
 
 using System.Collections.Generic;
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System;
 using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.BasePages;
-using YAF.Core.Filters;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Filters;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The Stats controller.

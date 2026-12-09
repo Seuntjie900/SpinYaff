@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces;
+namespace SpinYaff.Types.Interfaces;
 
 using System.ComponentModel;
 
-using YAF.Types.EventProxies;
+using SpinYaff.Types.EventProxies;
 
 /// <summary>
 ///     The repository extensions.

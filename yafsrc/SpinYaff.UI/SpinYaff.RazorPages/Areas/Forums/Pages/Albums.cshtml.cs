@@ -24,7 +24,7 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Collections.Generic;
 

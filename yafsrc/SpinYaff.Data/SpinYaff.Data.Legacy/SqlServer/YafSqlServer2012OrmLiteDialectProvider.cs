@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.SqlServer;
+namespace SpinYaff.Data.Legacy.SqlServer;
 
 /// <summary>
 /// The YAF SQL Server 2012 ORM lite dialect provider.

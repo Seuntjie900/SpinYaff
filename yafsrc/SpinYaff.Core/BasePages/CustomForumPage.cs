@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.BasePages;
+namespace SpinYaff.Core.BasePages;
 
 /// <summary>
 /// The base class of a custom page (of an extension or a website) that uses the forum's accounts, security, texts and

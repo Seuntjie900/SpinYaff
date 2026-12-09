@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Data.EF;
+namespace SpinYaff.Data.EF;
 
 using Microsoft.EntityFrameworkCore;
 
-using YAF.Data.EF.Configurations;
+using SpinYaff.Data.EF.Configurations;
 
 /// <summary>
 /// The model of the forum tables and views: the generated configurations (50-02).

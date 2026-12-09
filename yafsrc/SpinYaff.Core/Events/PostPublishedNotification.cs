@@ -24,13 +24,13 @@
 
 using System;
 
-namespace YAF.Core.Events;
+namespace SpinYaff.Core.Events;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Hubs;
-using YAF.Types.Attributes;
-using YAF.Types.Objects;
+using SpinYaff.Core.Hubs;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Sends the real-time update of a published post to the clients that can read the forum.

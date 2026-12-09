@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using System.Data;
 using System.Dynamic;
@@ -30,13 +30,13 @@ using System.Threading.Tasks;
 
 using ServiceStack.OrmLite;
 
-using YAF.Core.Extensions;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Extensions.Data;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Extensions.Data;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The <see cref="IDbAccess"/> helpers (updates, existence checks, maintenance and script execution)

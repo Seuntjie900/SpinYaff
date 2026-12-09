@@ -30,11 +30,11 @@ using Microsoft.AspNetCore.Mvc.Testing;
 
 using Microsoft.Extensions.DependencyInjection;
 
-namespace YAF.Tests.Utils;
+namespace SpinYaff.Tests.Utils;
 
 using Microsoft.AspNetCore.Hosting;
 
-using YAF.ViewComponents;
+using SpinYaff.ViewComponents;
 
 /// <summary>
 /// 

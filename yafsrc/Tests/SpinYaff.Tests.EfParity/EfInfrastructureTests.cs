@@ -23,15 +23,15 @@
  */
 
 
-namespace YAF.Tests.EfParity;
+namespace SpinYaff.Tests.EfParity;
 
 using Microsoft.EntityFrameworkCore;
 
-using YAF.Core.Context;
-using YAF.Data.EF.Infrastructure;
-using YAF.Tests.EfParity.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Models;
+using SpinYaff.Core.Context;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Tests.EfParity.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// 50-05: the EF infrastructure in the forum: the context factory of the board configuration, the provider of the

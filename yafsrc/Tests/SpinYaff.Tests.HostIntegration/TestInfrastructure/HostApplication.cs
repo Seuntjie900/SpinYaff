@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration.TestInfrastructure;
+namespace SpinYaff.Tests.HostIntegration.TestInfrastructure;
 
 using System.Data.Common;
 using System.Data.SQLite;
@@ -41,14 +41,14 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
-using YAF.Configuration;
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Identity;
-using YAF.Core.Services;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Identity;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Identity;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Identity;
 
 /// <summary>
 /// What the forum knows about the current user.
@@ -169,7 +169,7 @@ public sealed class HostApplication : IAsyncDisposable
             new WebApplicationOptions
             {
                 // the forum pages, view components and controllers are application parts of the forum assembly
-                ApplicationName = "YAF",
+                ApplicationName = "SpinYaff",
                 ContentRootPath = contentRoot,
                 WebRootPath = FindWebRoot(),
                 EnvironmentName = Environments.Development

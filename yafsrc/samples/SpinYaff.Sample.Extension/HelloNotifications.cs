@@ -25,12 +25,12 @@
 
 namespace Sample.HelloExtension;
 
-using YAF.Types.Notifications;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The notification of the extension: a member waves at the admins (the notification list of the forum, and push
 /// notifications for the admins who switch them on). Registered with
-/// <see cref="YAF.Types.Interfaces.IForumExtensionBuilder.AddNotificationTypes(NotificationType[])"/>; the admins can
+/// <see cref="SpinYaff.Types.Interfaces.IForumExtensionBuilder.AddNotificationTypes(NotificationType[])"/>; the admins can
 /// change the channels in their notification settings.
 /// </summary>
 public static class HelloNotifications

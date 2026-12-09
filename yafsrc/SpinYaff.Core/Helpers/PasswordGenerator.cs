@@ -1,7 +1,7 @@
 // Written by Paul Seal. Licensed under MIT. Free for private and commercial uses.
 // https://codeshare.co.uk/blog/how-to-create-a-random-password-generator-in-c/#final-code
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using System.Security.Cryptography;
 using System.Text.RegularExpressions;

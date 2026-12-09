@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration.TestInfrastructure;
+namespace SpinYaff.Tests.HostIntegration.TestInfrastructure;
 
 using System.Data.SQLite;
 
@@ -30,7 +30,7 @@ using Autofac;
 
 using Microsoft.Extensions.DependencyInjection;
 
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// An installed forum (the forum manages the accounts) whose mails are recorded, with helpers to sign in, register

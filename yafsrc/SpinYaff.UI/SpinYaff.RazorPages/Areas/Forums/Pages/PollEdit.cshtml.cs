@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
 using System.Threading.Tasks;
 
-using YAF.Core.Extensions;
+using SpinYaff.Core.Extensions;
 
 /// <summary>
 /// The Poll Edit Page.

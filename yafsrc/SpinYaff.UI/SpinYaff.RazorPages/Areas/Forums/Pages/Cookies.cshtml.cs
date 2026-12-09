@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Pages;
+namespace SpinYaff.Pages;
 
-using YAF.Core.Extensions;
+using SpinYaff.Core.Extensions;
 
 /// <summary>
 /// The Cookies model.

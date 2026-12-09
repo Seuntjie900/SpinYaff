@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Web.TagHelpers;
+namespace SpinYaff.Web.TagHelpers;
 
 /// <summary>
 ///  PageUser Profile Menu in the PageUser Control Panel

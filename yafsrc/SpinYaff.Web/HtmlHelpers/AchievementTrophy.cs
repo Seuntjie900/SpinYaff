@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Web.HtmlHelpers;
+namespace SpinYaff.Web.HtmlHelpers;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The trophy of an achievement: the icon in a ring in the color of the rarity (see forum/achievements.scss).

@@ -24,7 +24,7 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using Microsoft.AspNetCore.Hosting;
 
@@ -37,8 +37,8 @@ using Model;
 
 using Types.Models;
 
-using YAF.Core.BasePages;
-using YAF.Core.Helpers;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Helpers;
 
 /// <summary>
 /// The Attachments controller.

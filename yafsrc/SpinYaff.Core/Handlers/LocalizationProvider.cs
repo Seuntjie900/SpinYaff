@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Handlers;
+namespace SpinYaff.Core.Handlers;
 
 using System;
 
-using YAF.Core.Services.Localization;
+using SpinYaff.Core.Services.Localization;
 
 /// <summary>
 /// The localization handler.

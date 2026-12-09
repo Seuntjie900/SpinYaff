@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <!-- not a YAF*.dll file name: the extension is registered with AddForumExtension, not found by the file name -->
+    <!-- not a SpinYaff*.dll file name: the extension is registered with AddForumExtension, not found by the file name -->
     <AssemblyName>Sample.HelloExtension</AssemblyName>
     <RootNamespace>Sample.HelloExtension</RootNamespace>
     <AddRazorSupportForMvc>true</AddRazorSupportForMvc>

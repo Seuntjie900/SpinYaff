@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Threading.Tasks;
 
 using NSubstitute;
 
-using YAF.Core.Services.Cache;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Events;
+using SpinYaff.Core.Services.Cache;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Events;
 
 /// <summary>
 /// The production <see cref="HttpRuntimeCache"/> (MemoryCache.Default, keys per board).

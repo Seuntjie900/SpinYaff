@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using System;
 
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The post data helper wrapper.

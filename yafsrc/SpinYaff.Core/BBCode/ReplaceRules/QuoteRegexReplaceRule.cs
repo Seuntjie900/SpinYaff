@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Core.BBCode.ReplaceRules;
+namespace SpinYaff.Core.BBCode.ReplaceRules;
 
 using System;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Quote Block regular express replace

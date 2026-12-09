@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Modules;
+namespace SpinYaff.Core.Modules;
 
 using System.Reflection;
 

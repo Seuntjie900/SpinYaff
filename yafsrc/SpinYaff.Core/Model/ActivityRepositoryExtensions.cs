@@ -22,18 +22,18 @@
  * under the License.
  */
 
-namespace YAF.Core.Model;
+namespace SpinYaff.Core.Model;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Core.Data;
-using YAF.Core.Notifications;
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
+using SpinYaff.Core.Data;
+using SpinYaff.Core.Notifications;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The Activity repository extensions.

@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Logger;
+namespace SpinYaff.Core.Logger;
 
 using System;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Interfaces;
+using SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// The YAF DB logger provider.

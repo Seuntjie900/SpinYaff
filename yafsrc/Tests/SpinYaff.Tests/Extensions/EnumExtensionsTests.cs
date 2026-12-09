@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensions;
+namespace SpinYaff.Tests.Extensions;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
-/// Tests for EnumExtensions (YAF.Types) and EnumHelper (YAF.Core)
+/// Tests for EnumExtensions (SpinYaff.Types) and EnumHelper (SpinYaff.Core)
 /// </summary>
 [TestFixture]
 public class EnumExtensionsTests

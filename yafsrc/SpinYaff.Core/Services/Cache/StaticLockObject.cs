@@ -25,7 +25,7 @@
 using System;
 using System.Threading;
 
-namespace YAF.Core.Services.Cache;
+namespace SpinYaff.Core.Services.Cache;
 
 /// <summary>
 /// The static lock object.

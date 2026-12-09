@@ -26,11 +26,11 @@ namespace Sample.HelloExtension.Pages.Hello;
 
 using Microsoft.AspNetCore.Mvc;
 
-using YAF.Core.BasePages;
-using YAF.Core.Extensibility;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Pages;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Extensibility;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The admin page of the extension: the settings. An admin who is not a host admin needs the page access (for the

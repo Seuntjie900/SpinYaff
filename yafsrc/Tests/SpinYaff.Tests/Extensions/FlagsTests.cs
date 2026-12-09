@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensions;
+namespace SpinYaff.Tests.Extensions;
 
-using YAF.Types.Flags;
+using SpinYaff.Types.Flags;
 
 /// <summary>
-/// Tests for the YAF.Types.Flags bit flag classes
+/// Tests for the SpinYaff.Types.Flags bit flag classes
 /// </summary>
 [TestFixture]
 public class FlagsTests

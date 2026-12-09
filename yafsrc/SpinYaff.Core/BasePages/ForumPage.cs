@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Core.Model;
+using SpinYaff.Core.Model;
 
-namespace YAF.Core.BasePages;
+namespace SpinYaff.Core.BasePages;
 
 using System;
 using System.Threading.Tasks;
@@ -33,12 +33,12 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Routing;
 
-using YAF.Core.Handlers;
-using YAF.Core.Helpers;
-using YAF.Core.Security;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Handlers;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Security;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The class that all YAF forum pages are derived from.

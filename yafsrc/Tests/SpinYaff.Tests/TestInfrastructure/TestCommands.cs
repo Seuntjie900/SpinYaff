@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using System.Data.Common;
 using System.Threading;
@@ -31,7 +31,7 @@ using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 
-using YAF.Data.EF;
+using SpinYaff.Data.EF;
 
 /// <summary>
 /// The commands the forum sends to the test database: a test can run code right before a command, e.g. the insert of

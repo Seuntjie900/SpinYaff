@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.MySql;
+namespace SpinYaff.Data.EF.MySql;
 
 using System;
 using System.Collections.Generic;
@@ -30,10 +30,10 @@ using System.Threading.Tasks;
 
 using global::MySql.Data.MySqlClient;
 
-using YAF.Data.EF.Infrastructure;
-using YAF.Configuration;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Objects;
+using SpinYaff.Data.EF.Infrastructure;
+using SpinYaff.Configuration;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The MySQL database backup: a SQL dump (MySqlBackup.NET) over the connection of the forum, no mysqldump needed.

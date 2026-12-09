@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Syndication;
+namespace SpinYaff.Core.Services.Syndication;
 
 using System;
 using System.ServiceModel.Syndication;
 
-using YAF.Core.Services;
-using YAF.Core.Utilities.StringUtils;
-using YAF.Types.Constants;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Utilities.StringUtils;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// Class that generates all feeds

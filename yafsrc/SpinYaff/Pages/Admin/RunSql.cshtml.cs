@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
-using YAF.Core.Data;
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Extensions.Data;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Objects;
+using SpinYaff.Core.Data;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Extensions.Data;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The run SQL Query Page.

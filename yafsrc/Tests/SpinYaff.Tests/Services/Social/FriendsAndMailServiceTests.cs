@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Social;
+namespace SpinYaff.Tests.Services.Social;
 
 using System.Threading.Tasks;
 
@@ -33,15 +33,15 @@ using Microsoft.Extensions.Caching.Memory;
 using NSubstitute;
 
 
-using YAF.Core.Services;
-using YAF.Core.Services.Social;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Social;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The actor based <see cref="IFriends"/> methods and <see cref="IUserMailService"/>.

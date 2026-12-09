@@ -24,10 +24,10 @@
 
 using Microsoft.Extensions.Options;
 
-using YAF.Core.Modules;
-using YAF.Types.Objects;
+using SpinYaff.Core.Modules;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 /// <summary>
 /// Extensions for the <see cref="ContainerBuilder"/>.

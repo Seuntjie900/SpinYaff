@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Pages;
+namespace SpinYaff.Core.Pages;
 
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-using YAF.Types.Pages;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// The custom pages of a set of assemblies: the classes with a <see cref="ForumPageDescriptorAttribute"/>.

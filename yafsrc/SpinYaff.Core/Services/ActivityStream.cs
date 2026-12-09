@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 
-using YAF.Types.Models;
-using YAF.Types.Notifications;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The YAF Activity Stream.
@@ -75,7 +75,7 @@ internal class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
-                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
+                               TypeKey = SpinYaff.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                TopicID = topicId,
                                MessageID = messageId,
                                UserID = user.ID,
@@ -113,7 +113,7 @@ internal class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
-                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
+                               TypeKey = SpinYaff.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                TopicID = topicId,
                                MessageID = messageId,
                                UserID = user.ID,
@@ -154,7 +154,7 @@ internal class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
-                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
+                               TypeKey = SpinYaff.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                FromUserID = fromUserId,
                                TopicID = topicId,
                                MessageID = messageId,
@@ -196,7 +196,7 @@ internal class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
-                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
+                               TypeKey = SpinYaff.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                FromUserID = fromUserId,
                                TopicID = topicId,
                                MessageID = messageId,
@@ -316,7 +316,7 @@ internal class ActivityStream : IActivityStream, IHaveServiceLocator
         var activity = new Activity
                            {
                                Flags = flags.BitValue,
-                               TypeKey = YAF.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
+                               TypeKey = SpinYaff.Core.Notifications.ActivityTypeResolver.MapFromFlags(flags.BitValue),
                                FromUserID = fromUserId,
                                TopicID = topicId,
                                MessageID = messageId,

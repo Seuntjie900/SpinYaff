@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using System;
 using System.Collections.Generic;
@@ -31,8 +31,8 @@ using System.Text.Json;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using YAF.Types.Objects;
-using YAF.Types.Objects.Language;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Language;
 
 /// <summary>
 /// The static data helper.

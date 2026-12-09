@@ -16,20 +16,20 @@
     projects (20-13-public-api.md). Not to the web project YAF: its views are also compiled at run time and by websites
     that override them, so what the views use stays public. Item conditions see the project's final AssemblyName.
   -->
-  <ItemGroup Condition="'$(AssemblyName)' == 'YAF.Types' Or '$(AssemblyName)' == 'YAF.Configuration' Or '$(AssemblyName)' == 'YAF.Core' Or '$(AssemblyName)' == 'YAF.Web' Or $(AssemblyName.StartsWith('YAF.Data'))">
-    <InternalsVisibleTo Include="YAF.Configuration" />
-    <InternalsVisibleTo Include="YAF.Core" />
-    <InternalsVisibleTo Include="YAF.Web" />
-    <InternalsVisibleTo Include="YAF.Data.EF" />
-    <InternalsVisibleTo Include="YAF.Data.EF.MySql" />
-    <InternalsVisibleTo Include="YAF.Data.EF.PostgreSQL" />
-    <InternalsVisibleTo Include="YAF.Data.EF.SqlServer" />
-    <InternalsVisibleTo Include="YAF.Data.EF.Sqlite" />
-    <InternalsVisibleTo Include="YAF.Data.Legacy" />
-    <InternalsVisibleTo Include="YAF.Tests" />
-    <InternalsVisibleTo Include="YAF.Tests.EfParity" />
-    <InternalsVisibleTo Include="YAF.Tests.HostIntegration" />
-    <InternalsVisibleTo Include="YAF.Tests.UpgradeTests" />
+  <ItemGroup Condition="'$(AssemblyName)' == 'SpinYaff.Types' Or '$(AssemblyName)' == 'SpinYaff.Configuration' Or '$(AssemblyName)' == 'SpinYaff.Core' Or '$(AssemblyName)' == 'SpinYaff.Web' Or $(AssemblyName.StartsWith('SpinYaff.Data'))">
+    <InternalsVisibleTo Include="SpinYaff.Configuration" />
+    <InternalsVisibleTo Include="SpinYaff.Core" />
+    <InternalsVisibleTo Include="SpinYaff.Web" />
+    <InternalsVisibleTo Include="SpinYaff.Data.EF" />
+    <InternalsVisibleTo Include="SpinYaff.Data.EF.MySql" />
+    <InternalsVisibleTo Include="SpinYaff.Data.EF.PostgreSQL" />
+    <InternalsVisibleTo Include="SpinYaff.Data.EF.SqlServer" />
+    <InternalsVisibleTo Include="SpinYaff.Data.EF.Sqlite" />
+    <InternalsVisibleTo Include="SpinYaff.Data.Legacy" />
+    <InternalsVisibleTo Include="SpinYaff.Tests" />
+    <InternalsVisibleTo Include="SpinYaff.Tests.EfParity" />
+    <InternalsVisibleTo Include="SpinYaff.Tests.HostIntegration" />
+    <InternalsVisibleTo Include="SpinYaff.Tests.UpgradeTests" />
     <!-- the mocking library (Castle DynamicProxy) creates proxies of internal interfaces in the tests -->
     <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
     <InternalsVisibleTo Remove="$(AssemblyName)" />

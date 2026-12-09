@@ -22,20 +22,20 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The admin dashboard (moved from the Admin page).
@@ -149,7 +149,7 @@ internal class AdminDashboardService : IAdminDashboardService, IHaveServiceLocat
     {
         try
         {
-            return await this.Get<YAF.Types.Interfaces.Data.Stores.IDatabaseMaintenanceStore>().GetSizeAsync();
+            return await this.Get<SpinYaff.Types.Interfaces.Data.Stores.IDatabaseMaintenanceStore>().GetSizeAsync();
         }
         catch (Exception)
         {

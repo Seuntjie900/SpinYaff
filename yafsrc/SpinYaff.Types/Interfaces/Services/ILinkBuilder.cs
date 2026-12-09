@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using Microsoft.AspNetCore.Mvc;
 
-using YAF.Types.Constants;
-using YAF.Types.Models;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Interface ILinkBuilder
@@ -188,7 +188,7 @@ public interface ILinkBuilder
     /// <param name="page">The key of the page.</param>
     /// <param name="values">The route values.</param>
     /// <returns>The url.</returns>
-    string GetLink(YAF.Types.Pages.PageKey page, object values = null);
+    string GetLink(SpinYaff.Types.Pages.PageKey page, object values = null);
 
     /// <summary>
     /// Gets link to the page with given parameters.
@@ -221,7 +221,7 @@ public interface ILinkBuilder
     /// <param name="page">The key of the page.</param>
     /// <param name="values">The route values.</param>
     /// <returns>The url.</returns>
-    string GetAbsoluteLink(YAF.Types.Pages.PageKey page, object values = null);
+    string GetAbsoluteLink(SpinYaff.Types.Pages.PageKey page, object values = null);
 
     /// <summary>
     /// Redirects response to the access denied page.
@@ -253,7 +253,7 @@ public interface ILinkBuilder
     /// <param name="page">The key of the page.</param>
     /// <param name="values">The route values.</param>
     /// <returns>The redirect.</returns>
-    IActionResult Redirect(YAF.Types.Pages.PageKey page, object values = null);
+    IActionResult Redirect(SpinYaff.Types.Pages.PageKey page, object values = null);
 
     /// <summary>
     /// Redirects response to the info page.

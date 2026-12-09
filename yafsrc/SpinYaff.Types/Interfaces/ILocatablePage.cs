@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces;
+namespace SpinYaff.Types.Interfaces;
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// The i locatable page.
@@ -39,10 +39,10 @@ public interface ILocatablePage
     /// <summary>
     /// Gets the descriptor of the page.
     /// </summary>
-    YAF.Types.Pages.PageDescriptor Descriptor { get; }
+    SpinYaff.Types.Pages.PageDescriptor Descriptor { get; }
 
     /// <summary>
     /// Gets the key of the page.
     /// </summary>
-    YAF.Types.Pages.PageKey PageKey { get; }
+    SpinYaff.Types.Pages.PageKey PageKey { get; }
 }

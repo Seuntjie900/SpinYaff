@@ -3,8 +3,8 @@
     <ProductVersion />
     <TargetFramework>net10.0</TargetFramework>
     <ProjectTypeGuids>{3AC096D0-A1C2-E12C-1390-A8335801FDAB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
-    <RootNamespace>YAF.Tests.MiddlewareTests</RootNamespace>
-    <AssemblyName>YAF.Tests.MiddlewareTests</AssemblyName>
+    <RootNamespace>SpinYaff.Tests.MiddlewareTests</RootNamespace>
+    <AssemblyName>SpinYaff.Tests.MiddlewareTests</AssemblyName>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Deploy|AnyCPU'">
     <DefineConstants>TRACE</DefineConstants>

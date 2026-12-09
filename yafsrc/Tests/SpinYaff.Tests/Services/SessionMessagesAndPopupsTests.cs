@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Net;
 
@@ -35,18 +35,18 @@ using Microsoft.AspNetCore.Session;
 
 using NSubstitute;
 
-using YAF.Core.BaseModules;
-using YAF.Core.BasePages;
-using YAF.Core.Handlers;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Core.BaseModules;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Handlers;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// The messages shown on the next page of a user (<see cref="SessionMessageService"/>), the page
-/// notifications of the <see cref="YAF.Core.Context.BoardContext"/> and the unread messages / pending friends popups.
+/// notifications of the <see cref="SpinYaff.Core.Context.BoardContext"/> and the unread messages / pending friends popups.
 /// </summary>
 [TestFixture]
 [NonParallelizable]

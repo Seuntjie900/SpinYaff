@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Globalization;
 using System.IO;
@@ -33,10 +33,10 @@ using Microsoft.AspNetCore.Hosting;
 
 using NSubstitute;
 
-using YAF.Core.Services;
-using YAF.Core.Services.Localization;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Localization;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// The real <see cref="Localization"/> service, reading language files from a temporary web root

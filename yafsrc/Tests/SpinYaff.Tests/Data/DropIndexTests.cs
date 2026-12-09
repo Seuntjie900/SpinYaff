@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Tests.Data;
+namespace SpinYaff.Tests.Data;
 
 using System.Linq;
 
 using ServiceStack.OrmLite;
 
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Models;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Dropping an index by its name (Db.DropIndex), which only worked on SQL Server.

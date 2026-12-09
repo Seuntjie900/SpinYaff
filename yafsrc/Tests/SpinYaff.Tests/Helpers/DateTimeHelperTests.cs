@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 /// <summary>
-/// YAF.Core.Helpers DateTimeHelper Tests (the parts that don't need a BoardContext)
+/// SpinYaff.Core.Helpers DateTimeHelper Tests (the parts that don't need a BoardContext)
 /// </summary>
 [TestFixture]
 public class DateTimeHelperTests

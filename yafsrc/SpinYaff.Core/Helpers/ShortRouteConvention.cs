@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using System;
 using System.Collections.Generic;
 
 using Microsoft.AspNetCore.Mvc.ApplicationModels;
 
-using YAF.Types.Extensions;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// Replaces the page name in the routes of the public pages with its short url segment,

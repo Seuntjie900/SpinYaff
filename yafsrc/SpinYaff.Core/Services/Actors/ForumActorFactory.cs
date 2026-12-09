@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Actors;
+namespace SpinYaff.Core.Services.Actors;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Creates actors for users other than the current request user.

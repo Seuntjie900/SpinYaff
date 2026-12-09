@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.UpgradeTests;
+namespace SpinYaff.Tests.UpgradeTests;
 
 using System.Text.RegularExpressions;
 
-using YAF.Tests.HostIntegration.TestInfrastructure;
-using YAF.Tests.UpgradeTests.Infrastructure;
+using SpinYaff.Tests.HostIntegration.TestInfrastructure;
+using SpinYaff.Tests.UpgradeTests.Infrastructure;
 
 /// <summary>
 /// Upgrades the database of an old release (a snapshot made by the <see cref="Generator.SnapshotGenerator"/>)

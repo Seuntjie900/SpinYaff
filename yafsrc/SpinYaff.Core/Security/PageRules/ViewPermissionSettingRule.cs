@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Security.PageRules;
+namespace SpinYaff.Core.Security.PageRules;
 
 using System.Collections.Concurrent;
 using System.Reflection;
 using System.Threading.Tasks;
 
-using YAF.Configuration;
+using SpinYaff.Configuration;
 
 /// <summary>
 /// A board setting says who can see the page (<see cref="PageSecurity.ViewPermissionSetting"/>, e.g. the members list).

@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Identity;
+namespace SpinYaff.Types.Interfaces.Identity;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The AspNetRolesHelper interface.

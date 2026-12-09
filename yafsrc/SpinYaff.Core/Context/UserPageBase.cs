@@ -22,16 +22,16 @@
  * under the License.
  */
 
-namespace YAF.Core.Context;
+namespace SpinYaff.Core.Context;
 
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading;
 
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// PageUser Page Class.

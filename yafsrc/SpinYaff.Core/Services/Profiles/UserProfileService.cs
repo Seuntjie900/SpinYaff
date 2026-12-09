@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Profiles;
+namespace SpinYaff.Core.Services.Profiles;
 
 using System;
 using System.Collections.Generic;
@@ -40,20 +40,20 @@ using Microsoft.Extensions.Logging;
 
 using MimeKit;
 
-using YAF.Configuration;
-using YAF.Core.Helpers;
-using YAF.Core.Identity;
-using YAF.Core.Model;
-using YAF.Core.Utilities.StringUtils;
-using YAF.Types.Attributes;
-using YAF.Types.EventProxies;
-using YAF.Types.InputModels;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Profiles;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Identity;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Utilities.StringUtils;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.InputModels;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Profiles;
 
 /// <summary>
 /// The profile and the settings of a user (moved from the profile pages).

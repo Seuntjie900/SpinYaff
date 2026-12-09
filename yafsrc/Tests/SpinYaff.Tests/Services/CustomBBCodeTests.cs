@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Text;
 using System.Threading.Tasks;
@@ -30,13 +30,13 @@ using System.Threading.Tasks;
 using Autofac;
 
 
-using YAF.Core.BBCode;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
 
-using BBCodeModel = YAF.Types.Models.BBCode;
+using BBCodeModel = SpinYaff.Types.Models.BBCode;
 
 /// <summary>
 /// Custom BBCodes with a module class (rendered by a <see cref="BBCodeControl"/>) and their inline scripts and styles.
@@ -142,7 +142,7 @@ public class CustomBBCodeTests
         this.Service.GetCustomBBCodes().Select(b => b.Name).Should().Equal("FIRST", "SECOND", "THIRD");
 #pragma warning restore S6966
 
-        this.board.Current.Get<YAF.Types.Interfaces.IDataCache>().Remove(YAF.Types.Constants.Constants.Cache.CustomBBCode);
+        this.board.Current.Get<SpinYaff.Types.Interfaces.IDataCache>().Remove(SpinYaff.Types.Constants.Constants.Cache.CustomBBCode);
 
         (await this.Service.GetCustomBBCodesAsync()).Select(b => b.Name).Should().Equal("FIRST", "SECOND", "THIRD");
     }

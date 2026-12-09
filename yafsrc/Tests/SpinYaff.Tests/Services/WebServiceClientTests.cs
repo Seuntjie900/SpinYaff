@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Net;
 using System.Net.Http;
@@ -34,12 +34,12 @@ using Autofac;
 
 using NSubstitute;
 
-using YAF.Core.Services;
-using YAF.Core.Services.CheckForSpam;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.CheckForSpam;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// The web service clients (bot checks, ip info, latest version) use the http client factory,

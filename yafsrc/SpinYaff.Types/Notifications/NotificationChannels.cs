@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Notifications;
+namespace SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The ways a notification reaches a user. The bits 16 and higher are for the channels of extensions

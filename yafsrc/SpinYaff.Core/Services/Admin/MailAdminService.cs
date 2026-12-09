@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Admin;
+namespace SpinYaff.Core.Services.Admin;
 
 using System;
 using System.Collections.Generic;
@@ -33,12 +33,12 @@ using Microsoft.Extensions.Logging;
 
 using MimeKit;
 
-using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Constants;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The mails of the admins to the members of a role (moved from the Mail page).

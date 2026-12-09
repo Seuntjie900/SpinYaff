@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Admin;
+namespace SpinYaff.Tests.Services.Admin;
 
 using System;
 using System.IO;
@@ -36,17 +36,17 @@ using Microsoft.AspNetCore.Hosting;
 using NSubstitute;
 
 
-using YAF.Configuration;
-using YAF.Core.Helpers;
-using YAF.Core.Services;
-using YAF.Core.Services.Admin;
-using YAF.Core.Services.Cache;
-using YAF.Core.Tasks;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Admin;
+using SpinYaff.Core.Services.Cache;
+using SpinYaff.Core.Tasks;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// <see cref="ISettingsAdminService"/>, the backup settings of <see cref="IDatabaseBackupService"/> and the

@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Core.Notifications;
+namespace SpinYaff.Core.Notifications;
 
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Notifications;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The members of a group (<see cref="RecipientSpec.Role"/>).

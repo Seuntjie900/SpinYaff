@@ -25,7 +25,7 @@
 
 using YAF.UI.Chat;
 
-namespace YAF.Tests.Chat;
+namespace SpinYaff.Tests.Chat;
 
 /// <summary>
 /// Tests of the rules of the chat (YAFNET.UI.Chat, the file is linked into this project).

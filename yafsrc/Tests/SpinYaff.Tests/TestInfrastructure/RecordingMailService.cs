@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using System.Collections.Concurrent;
 using System.Threading.Tasks;
 
 using MimeKit;
 
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// An <see cref="IMailService"/> that records the mails instead of sending them.

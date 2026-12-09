@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using System.IO;
 using System.Text.Json;
@@ -36,8 +36,8 @@ using NSubstitute;
 
 using WebEssentials.AspNetCore.Pwa;
 
-using YAF.Core.Controllers;
-using YAF.Tests.TestInfrastructure;
+using SpinYaff.Core.Controllers;
+using SpinYaff.Tests.TestInfrastructure;
 
 /// <summary>
 /// The service worker, the offline page and the web manifest of the progressive web app.

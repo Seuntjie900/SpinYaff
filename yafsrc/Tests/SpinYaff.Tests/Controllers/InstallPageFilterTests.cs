@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Controllers;
+namespace SpinYaff.Tests.Controllers;
 
 using Autofac;
 
@@ -34,10 +34,10 @@ using Microsoft.AspNetCore.Routing;
 
 using NSubstitute;
 
-using YAF.Core.BasePages;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// The install steps can only be used while the forum is not installed (<see cref="InstallPage.OnPageHandlerExecuting"/>).

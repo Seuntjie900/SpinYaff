@@ -24,7 +24,7 @@
 
 using System.Web;
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Collections.Generic;

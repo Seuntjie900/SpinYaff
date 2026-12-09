@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.ViewComponents;
+namespace SpinYaff.ViewComponents;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Types.Extensions;
-using YAF.Types.Modals;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Modals;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The discussion of a topic: the posts of a page, the quick reply and (optional) the pager.

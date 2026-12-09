@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.UserTests.Content;
+namespace SpinYaff.Tests.UITests.UserTests.Content;
 
 /// <summary>
 /// The page "my topics" (the active, unanswered, watched topics and the topics of the user).

@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Core.Context;
+namespace SpinYaff.Core.Context;
 
-using YAF.Configuration.Pattern;
+using SpinYaff.Configuration.Pattern;
 
 /// <summary>
 /// Place to put helper properties for context variables inside.

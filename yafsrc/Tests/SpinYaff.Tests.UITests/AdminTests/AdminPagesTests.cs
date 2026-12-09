@@ -26,10 +26,10 @@ using System.Linq;
 
 using AwesomeAssertions;
 
-using YAF.Tests.UITests.Infrastructure;
-using YAF.Types.Constants;
+using SpinYaff.Tests.UITests.Infrastructure;
+using SpinYaff.Types.Constants;
 
-namespace YAF.Tests.UITests.AdminTests;
+namespace SpinYaff.Tests.UITests.AdminTests;
 
 /// <summary>
 /// The admin pages tests

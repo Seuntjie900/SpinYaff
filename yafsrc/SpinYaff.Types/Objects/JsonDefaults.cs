@@ -27,7 +27,7 @@ using System.ComponentModel;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 /// <summary>
 /// The shared <see cref="JsonSerializerOptions"/> of the forum (System.Text.Json), which replace the settings

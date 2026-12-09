@@ -22,20 +22,20 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Access;
+namespace SpinYaff.Tests.Services.Access;
 
 using System.Threading.Tasks;
 
 using Autofac;
 
 
-using YAF.Core.Services;
-using YAF.Core.Services.Actors;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
+using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Actors;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// <see cref="IForumAccessService"/>: the rights of any user in any forum.
@@ -289,6 +289,6 @@ public class ForumAccessServiceTests : ServiceTestBase
     /// <inheritdoc />
     protected override void RegisterServices(ContainerBuilder builder)
     {
-        builder.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
+        builder.Register(c => new SpinYaff.Core.Services.DataBroker(c.Resolve<SpinYaff.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
     }
 }

@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration;
+namespace SpinYaff.Tests.HostIntegration;
 
 using AngleSharp.Html.Parser;
 
 using Google.Authenticator;
 
-using YAF.Tests.HostIntegration.TestInfrastructure;
+using SpinYaff.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
 /// The settings of a member: e-mail address, theme and language, and the two-factor authentication.

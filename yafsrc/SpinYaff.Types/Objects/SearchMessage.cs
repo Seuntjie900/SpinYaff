@@ -26,12 +26,12 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 using System.Globalization;
 
-using YAF.Types.Extensions;
-using YAF.Types.Models;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The Search Message

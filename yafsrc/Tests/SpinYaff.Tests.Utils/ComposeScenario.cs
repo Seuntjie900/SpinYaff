@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Utils;
+namespace SpinYaff.Tests.Utils;
 
 /// <summary>
 /// Describes one database-backend scenario passed into a parameterized test.
@@ -49,7 +49,7 @@ public class ComposeScenario
         connectionProviderName: "System.Data.SQLite");
 
     /// <summary>
-    /// SQLite with Microsoft.Data.Sqlite (YAF-SqliteData.csproj), only run when YAF_TEST_SCENARIOS names it.
+    /// SQLite with Microsoft.Data.Sqlite (SpinYaff-SqliteData.csproj), only run when YAF_TEST_SCENARIOS names it.
     /// </summary>
     public static ComposeScenario SqliteData => new(
         name: nameof(SqliteData),

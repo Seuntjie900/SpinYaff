@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Tests.Utilities;
+namespace SpinYaff.Tests.Utilities;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The description of an event log entry (JSON of the logger), as the logger writes it and the event log and spam log pages read it.
@@ -45,7 +45,7 @@ public class EventLogDescriptionTests
     [Description("The JSON written by Newtonsoft.Json (entries in the database) is read with all values")]
     public void Entries_Of_Newtonsoft_Are_Read()
     {
-        const string saved = """{"Message":"Error","UserIP":"::1","Url":"localhost/Posts/5","UserAgent":"Agent/1.0","ExceptionMessage":"boom","ExceptionStackTrace":"   at X.Y()\r\n   at Z()","ExceptionSource":"YAF.Core"}""";
+        const string saved = """{"Message":"Error","UserIP":"::1","Url":"localhost/Posts/5","UserAgent":"Agent/1.0","ExceptionMessage":"boom","ExceptionStackTrace":"   at X.Y()\r\n   at Z()","ExceptionSource":"SpinYaff.Core"}""";
 
         EventLogDescription.TryParse(saved, out var description).Should().BeTrue();
 
@@ -58,7 +58,7 @@ public class EventLogDescriptionTests
                     UserAgent = "Agent/1.0",
                     ExceptionMessage = "boom",
                     ExceptionStackTrace = "   at X.Y()\r\n   at Z()",
-                    ExceptionSource = "YAF.Core"
+                    ExceptionSource = "SpinYaff.Core"
                 });
     }
 

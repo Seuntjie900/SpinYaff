@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Configuration.Pattern;
+namespace SpinYaff.Configuration.Pattern;
 
 /// <summary>
 /// Allows basic type conversion of Dictionary objects.

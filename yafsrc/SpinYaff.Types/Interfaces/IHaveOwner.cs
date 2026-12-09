@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces;
+namespace SpinYaff.Types.Interfaces;
 
 /// <summary>
 /// An item that belongs to a user (its author), e.g. for the owner requirement of the authorization of the forum.

@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
-using YAF.Core.Extensions;
-using YAF.Core.Tasks;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Tasks;
 
 /// <summary>
 /// The Admin Prune Topics Page

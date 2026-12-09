@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Navigation;
+namespace SpinYaff.Tests.Navigation;
 
 using System;
 using System.IO;
@@ -37,18 +37,18 @@ using Microsoft.AspNetCore.Html;
 
 using NSubstitute;
 
-using YAF.Core.BasePages;
-using YAF.Core.Handlers;
-using YAF.Core.Model;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Pages;
-using YAF.Web.HtmlHelpers;
+using SpinYaff.Core.BasePages;
+using SpinYaff.Core.Handlers;
+using SpinYaff.Core.Model;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Flags;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Pages;
+using SpinYaff.Web.HtmlHelpers;
 
 /// <summary>
 /// The admin menu and the host menu stay as they were (the snapshots were written with the hand-written menus,

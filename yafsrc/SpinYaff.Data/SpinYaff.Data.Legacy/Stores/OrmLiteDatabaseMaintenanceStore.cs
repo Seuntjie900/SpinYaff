@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Stores;
+namespace SpinYaff.Data.Legacy.Stores;
 
 using System;
 using System.Threading.Tasks;
 
 using ServiceStack.OrmLite;
 
-using YAF.Types.Interfaces.Data.Stores;
-using YAF.Types.Objects;
+using SpinYaff.Types.Interfaces.Data.Stores;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The database tools on the OrmLite engine: the statements of its dialect provider, run through

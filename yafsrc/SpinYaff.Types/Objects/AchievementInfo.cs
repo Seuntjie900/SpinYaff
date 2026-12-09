@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 /// <summary>
 /// An achievement as it is shown to a user (localized texts, the share of the members that have it and the

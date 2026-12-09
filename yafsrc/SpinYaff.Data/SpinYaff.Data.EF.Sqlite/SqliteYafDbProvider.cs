@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Sqlite;
+namespace SpinYaff.Data.EF.Sqlite;
 
 using System;
 using System.Data.Common;
@@ -44,12 +44,12 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 internal class SqliteYafDbProvider(string providerName) : IYafDbProvider
 {
     /// <summary>
-    /// The provider name of the System.Data.SQLite forum (<c>YAF-Sqlite</c>).
+    /// The provider name of the System.Data.SQLite forum (<c>SpinYaff-Sqlite</c>).
     /// </summary>
     public const string SystemDataSqlite = "System.Data.SQLite";
 
     /// <summary>
-    /// The provider name of the Microsoft.Data.Sqlite forum (<c>YAF-SqliteData</c>).
+    /// The provider name of the Microsoft.Data.Sqlite forum (<c>SpinYaff-SqliteData</c>).
     /// </summary>
     public const string MicrosoftDataSqlite = "Microsoft.Data.Sqlite";
 

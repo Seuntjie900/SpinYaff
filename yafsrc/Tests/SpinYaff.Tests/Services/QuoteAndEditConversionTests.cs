@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -31,12 +31,12 @@ using Autofac;
 
 using NSubstitute;
 
-using YAF.Core.BBCode;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// Quote rendering and the HTML to BBCode conversion used when editing / quoting HTML posts.
@@ -239,7 +239,7 @@ public class QuoteAndEditConversionTests
     [Description("The quote rule loads the quoted post asynchronously and has no blocking synchronous path")]
     public async Task Quote_Rule_Is_Async_Only_Test()
     {
-        var rule = new YAF.Core.BBCode.ReplaceRules.QuoteRegexReplaceRule(
+        var rule = new SpinYaff.Core.BBCode.ReplaceRules.QuoteRegexReplaceRule(
             @"\[quote(?:=(?<quote>[^\]]*))?\](?<inner>(?:(?!\[quote[=\]]).)*?)\[/quote\]",
             "<q>${quoteText}</q>${quote}",
             System.Text.RegularExpressions.RegexOptions.IgnoreCase);

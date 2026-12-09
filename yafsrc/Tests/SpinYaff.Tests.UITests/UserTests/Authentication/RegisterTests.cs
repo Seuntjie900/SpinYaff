@@ -26,9 +26,9 @@ using System.Collections.Generic;
 
 using AwesomeAssertions;
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.UserTests.Authentication;
+namespace SpinYaff.Tests.UITests.UserTests.Authentication;
 
 /// <summary>
 /// The Register a test user Test.

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects.Commands.Admin;
+namespace SpinYaff.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// Saves a bb code extension of the board.

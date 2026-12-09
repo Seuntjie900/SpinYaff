@@ -24,7 +24,7 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Core.Events;
+namespace SpinYaff.Core.Events;
 
 using System;
 using System.Collections.Generic;

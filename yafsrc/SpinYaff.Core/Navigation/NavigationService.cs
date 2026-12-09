@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Navigation;
+namespace SpinYaff.Core.Navigation;
 
 using System.Collections.Generic;
 using System.Security.Claims;
@@ -30,10 +30,10 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Authorization;
 
-using YAF.Core.Model;
-using YAF.Core.Security.PageRules;
-using YAF.Types.Models;
-using YAF.Types.Navigation;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Security.PageRules;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Navigation;
 
 /// <summary>
 /// The menus of the forum from the entries of all <see cref="INavigationContributor"/>s.

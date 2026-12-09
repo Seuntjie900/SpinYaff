@@ -28,9 +28,9 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.Formatters;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Types.Attributes;
+namespace SpinYaff.Types.Attributes;
 
 /// <summary>
 /// Writes the object results of an api controller (or action) as camel case JSON (System.Text.Json,

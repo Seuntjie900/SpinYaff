@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Utilities;
+namespace SpinYaff.Core.Utilities;
 
 using System.Text.Json;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Imported from System.Web.CrossSiteScriptingValidation Class

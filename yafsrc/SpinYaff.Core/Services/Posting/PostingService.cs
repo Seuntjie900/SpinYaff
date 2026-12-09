@@ -22,20 +22,20 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Posting;
+namespace SpinYaff.Core.Services.Posting;
 
 using System;
 using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Core.Model;
-using YAF.Core.Utilities.StringUtils;
-using YAF.Types.Attributes;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Posting;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Utilities.StringUtils;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Posting;
 
 /// <summary>
 /// Creating topics, replying and editing messages (moved from the PostTopic, PostMessage and

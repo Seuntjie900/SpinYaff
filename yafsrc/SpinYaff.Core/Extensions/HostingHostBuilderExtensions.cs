@@ -26,7 +26,7 @@ using Autofac.Extensions.DependencyInjection;
 
 using Microsoft.Extensions.Hosting;
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 /// <summary>
 ///     The IHostBuilder extensions.

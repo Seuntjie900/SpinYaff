@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Architecture;
+namespace SpinYaff.Tests.Architecture;
 
 using System.IO;
 

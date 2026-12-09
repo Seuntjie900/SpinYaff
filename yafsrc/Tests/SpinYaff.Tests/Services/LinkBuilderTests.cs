@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using Autofac;
 
@@ -33,15 +33,15 @@ using Microsoft.Extensions.Options;
 
 using NSubstitute;
 
-using YAF.Core.Extensions;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Pages;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// <see cref="LinkBuilder"/> (page links with cleaned names and the area) and the breadcrumb
@@ -248,7 +248,7 @@ public class LinkBuilderTests
     [Description("Redirects from a controller go to the page with the route values")]
     public void Redirect_From_Controller_Test()
     {
-        this.board.Current.CurrentForumController = this.board.CreateController<YAF.Core.Controllers.TagsController>();
+        this.board.Current.CurrentForumController = this.board.CreateController<SpinYaff.Core.Controllers.TagsController>();
 
         var result = this.links.AccessDenied().Should().BeOfType<RedirectToPageResult>().Subject;
 

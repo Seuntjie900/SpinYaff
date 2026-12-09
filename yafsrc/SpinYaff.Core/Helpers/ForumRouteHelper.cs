@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Core.Helpers;
+namespace SpinYaff.Core.Helpers;
 
 using System;
 using System.Collections.Generic;
 
-using YAF.Types.Extensions;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// Centralizes the short urls of the public pages, used by the route convention

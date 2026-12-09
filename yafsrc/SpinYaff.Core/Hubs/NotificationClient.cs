@@ -26,9 +26,9 @@ using Microsoft.AspNetCore.SignalR;
 
 using System.Threading.Tasks;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Core.Hubs;
+namespace SpinYaff.Core.Hubs;
 
 /// <summary>
 /// Class NotificationClient.

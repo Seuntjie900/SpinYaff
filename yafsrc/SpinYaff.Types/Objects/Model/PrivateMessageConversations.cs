@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects.Model;
+namespace SpinYaff.Types.Objects.Model;
 
 using System.Collections.Generic;
 
-using YAF.Types.Models;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The private message conversations of a user.

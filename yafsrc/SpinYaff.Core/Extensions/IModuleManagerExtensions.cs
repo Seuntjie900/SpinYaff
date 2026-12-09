@@ -24,7 +24,7 @@
 
 using System;
 
-namespace YAF.Core.Extensions;
+namespace SpinYaff.Core.Extensions;
 
 using System.Collections.Generic;
 

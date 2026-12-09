@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Utilities.StringUtils;
+namespace SpinYaff.Core.Utilities.StringUtils;
 
 using System.Collections.Generic;
 

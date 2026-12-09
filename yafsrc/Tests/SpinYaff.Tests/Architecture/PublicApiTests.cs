@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Architecture;
+namespace SpinYaff.Tests.Architecture;
 
 using System.ComponentModel;
 using System.IO;
@@ -31,8 +31,8 @@ using System.Text;
 
 /// <summary>
 /// The public API of the forum for custom pages and extensions (20-13 step 4,
-/// <c>docs/refactor-plan/20-13-public-api.md</c>): the supported types of <c>YAF.Types</c>, <c>YAF.Configuration</c>,
-/// <c>YAF.Core</c> and <c>YAF.Web</c>, their public and protected members written as text and compared with
+/// <c>docs/refactor-plan/20-13-public-api.md</c>): the supported types of <c>SpinYaff.Types</c>, <c>SpinYaff.Configuration</c>,
+/// <c>SpinYaff.Core</c> and <c>SpinYaff.Web</c>, their public and protected members written as text and compared with
 /// <c>docs/api/public-api.txt</c>. A change of the public API is a change of that file, so it shows in the review.
 /// </summary>
 /// <remarks>Set the environment variable <c>YAF_RECORD_SNAPSHOTS</c> to write the file again.</remarks>
@@ -126,7 +126,7 @@ public class PublicApiTests
         var usings = Directory.GetFiles(sample, "*.cs", SearchOption.AllDirectories)
             .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}", StringComparison.Ordinal))
             .SelectMany(File.ReadAllLines).Select(l => l.Trim())
-            .Where(l => l.StartsWith("using YAF.", StringComparison.Ordinal))
+            .Where(l => l.StartsWith("using SpinYaff.", StringComparison.Ordinal))
             .Select(l => l["using ".Length..].TrimEnd(';')).Distinct().ToList();
 
         usings.Should().OnlyContain(
@@ -176,25 +176,25 @@ public static class PublicApi
     /// </summary>
     public static readonly HashSet<string> SupportedNamespaces =
     [
-        "YAF.Types.Attributes",
-        "YAF.Types.Constants",
-        "YAF.Types.Flags",
-        "YAF.Types.Interfaces",
-        "YAF.Types.Interfaces.Events",
-        "YAF.Types.Interfaces.Services",
-        "YAF.Types.Models",
-        "YAF.Types.Navigation",
-        "YAF.Types.Notifications",
-        "YAF.Types.Objects",
-        "YAF.Types.Objects.Commands.Accounts",
-        "YAF.Types.Objects.Commands.Admin",
-        "YAF.Types.Objects.Commands.Posting",
-        "YAF.Types.Objects.Commands.Profiles",
-        "YAF.Types.Objects.Language",
-        "YAF.Types.Objects.Model",
-        "YAF.Types.Pages",
-        "YAF.Core.Extensibility",
-        "YAF.Core.Security.Authorization"
+        "SpinYaff.Types.Attributes",
+        "SpinYaff.Types.Constants",
+        "SpinYaff.Types.Flags",
+        "SpinYaff.Types.Interfaces",
+        "SpinYaff.Types.Interfaces.Events",
+        "SpinYaff.Types.Interfaces.Services",
+        "SpinYaff.Types.Models",
+        "SpinYaff.Types.Navigation",
+        "SpinYaff.Types.Notifications",
+        "SpinYaff.Types.Objects",
+        "SpinYaff.Types.Objects.Commands.Accounts",
+        "SpinYaff.Types.Objects.Commands.Admin",
+        "SpinYaff.Types.Objects.Commands.Posting",
+        "SpinYaff.Types.Objects.Commands.Profiles",
+        "SpinYaff.Types.Objects.Language",
+        "SpinYaff.Types.Objects.Model",
+        "SpinYaff.Types.Pages",
+        "SpinYaff.Core.Extensibility",
+        "SpinYaff.Core.Security.Authorization"
     ];
 
     /// <summary>
@@ -203,43 +203,43 @@ public static class PublicApi
     /// </summary>
     public static readonly HashSet<string> UnsupportedNamespaces =
     [
-        "YAF.Configuration",
-        "YAF.Configuration.Pattern",
-        "YAF.Core.BBCode",
-        "YAF.Core.BasePages",
-        "YAF.Core.Context",
-        "YAF.Core.Controllers",
-        "YAF.Core.Controllers.Modals",
-        "YAF.Core.Extensions",
-        "YAF.Core.Filters",
-        "YAF.Core.Helpers",
-        "YAF.Core.Hubs",
-        "YAF.Core.Model",
-        "YAF.Core.Notifications",
-        "YAF.Core.Pages",
-        "YAF.Core.Security",
-        "YAF.Core.Services",
-        "YAF.Core.Services.Admin",
-        "YAF.Core.Services.Localization",
-        "YAF.Core.Tasks",
-        "YAF.Core.Utilities",
-        "YAF.Core.Utilities.StringUtils",
-        "YAF.Types",
-        "YAF.Types.EventProxies",
-        "YAF.Types.Exceptions",
-        "YAF.Types.Extensions",
-        "YAF.Types.Extensions.Data",
-        "YAF.Types.InputModels",
-        "YAF.Types.Interfaces.CheckForSpam",
-        "YAF.Types.Interfaces.Data",
-        "YAF.Types.Interfaces.Identity",
-        "YAF.Types.Interfaces.Tasks",
-        "YAF.Types.Modals",
-        "YAF.Types.Models.Identity",
-        "YAF.Web.BBCodes",
-        "YAF.Web.Extensions",
-        "YAF.Web.HtmlHelpers",
-        "YAF.Web.TagHelpers",
+        "SpinYaff.Configuration",
+        "SpinYaff.Configuration.Pattern",
+        "SpinYaff.Core.BBCode",
+        "SpinYaff.Core.BasePages",
+        "SpinYaff.Core.Context",
+        "SpinYaff.Core.Controllers",
+        "SpinYaff.Core.Controllers.Modals",
+        "SpinYaff.Core.Extensions",
+        "SpinYaff.Core.Filters",
+        "SpinYaff.Core.Helpers",
+        "SpinYaff.Core.Hubs",
+        "SpinYaff.Core.Model",
+        "SpinYaff.Core.Notifications",
+        "SpinYaff.Core.Pages",
+        "SpinYaff.Core.Security",
+        "SpinYaff.Core.Services",
+        "SpinYaff.Core.Services.Admin",
+        "SpinYaff.Core.Services.Localization",
+        "SpinYaff.Core.Tasks",
+        "SpinYaff.Core.Utilities",
+        "SpinYaff.Core.Utilities.StringUtils",
+        "SpinYaff.Types",
+        "SpinYaff.Types.EventProxies",
+        "SpinYaff.Types.Exceptions",
+        "SpinYaff.Types.Extensions",
+        "SpinYaff.Types.Extensions.Data",
+        "SpinYaff.Types.InputModels",
+        "SpinYaff.Types.Interfaces.CheckForSpam",
+        "SpinYaff.Types.Interfaces.Data",
+        "SpinYaff.Types.Interfaces.Identity",
+        "SpinYaff.Types.Interfaces.Tasks",
+        "SpinYaff.Types.Modals",
+        "SpinYaff.Types.Models.Identity",
+        "SpinYaff.Web.BBCodes",
+        "SpinYaff.Web.Extensions",
+        "SpinYaff.Web.HtmlHelpers",
+        "SpinYaff.Web.TagHelpers",
     ];
 
     /// <summary>
@@ -247,48 +247,48 @@ public static class PublicApi
     /// </summary>
     public static readonly HashSet<string> SupportedTypeNames =
     [
-        "YAF.Configuration.BoardSettings",
-        "YAF.Core.BasePages.CustomForumPage",
-        "YAF.Core.BasePages.ForumPage",
-        "YAF.Core.Context.BoardContext",
-        "YAF.Core.Context.UserPageBase",
-        "YAF.Core.Extensions.HostingHostBuilderExtensions",
-        "YAF.Core.Extensions.IApplicationBuilderExtensions",
-        "YAF.Core.Extensions.IEndpointRouteBuilderExtensions",
-        "YAF.Core.Extensions.ServiceCollectionExtensionsExtensions",
-        "YAF.Core.Extensions.ServiceResultPageExtensions",
-        "YAF.Core.Security.ForumSecurityAttribute",
-        "YAF.Core.Security.IPageSecurityRule",
-        "YAF.Core.Security.PageSecurityContext",
-        "YAF.Core.Services.Admin.ISettingsAdminService",
-        "YAF.Core.Services.Admin.SaveBoardSettingsCommand",
-        "YAF.Core.Services.Localization.EmbeddedLanguageResourceSource",
-        "YAF.Core.Services.Localization.FileLanguageResourceSource",
-        "YAF.Types.EventProxies.MessageApprovedEvent",
-        "YAF.Types.EventProxies.PostPublishedEvent",
-        "YAF.Types.EventProxies.TopicDeletedEvent",
-        "YAF.Types.EventProxies.UserApprovedEvent",
-        "YAF.Types.EventProxies.UserDeletedEvent",
-        "YAF.Types.EventProxies.UserRegisteredEvent",
-        "YAF.Types.EventProxies.UserRolesChangedEvent",
-        "YAF.Types.Extensions.ForumActorExtensions",
-        "YAF.Types.Extensions.ServiceResultExtensions",
-        "YAF.Types.InputModels.EditProfileInputModel",
-        "YAF.Types.InputModels.PollEditInputModel",
-        "YAF.Types.Interfaces.Data.IEntity",
-        "YAF.Types.Interfaces.Data.IHaveID",
-        "YAF.Types.Modals.EditProfileDefinitionModal",
-        "YAF.Types.Modals.GroupMedalEditModal",
-        "YAF.Types.Modals.UserMedalEditModal",
-        "YAF.Types.Models.Identity.AspNetUsers",
-        "YAF.Types.Models.Identity.AspNetUsers`1",
-        "YAF.Web.HtmlHelpers.DisplayDateTimeHtmlHelper",
-        "YAF.Web.HtmlHelpers.IconHtmlHelper",
-        "YAF.Web.HtmlHelpers.LocalizedTextHtmlHelper",
-        "YAF.Web.HtmlHelpers.UserLinkHtmlHelper",
-        "YAF.Web.TagHelpers.AlertTagHelper",
-        "YAF.Web.TagHelpers.ButtonHelper",
-        "YAF.Web.TagHelpers.ForumPageLinkTagHelper"
+        "SpinYaff.Configuration.BoardSettings",
+        "SpinYaff.Core.BasePages.CustomForumPage",
+        "SpinYaff.Core.BasePages.ForumPage",
+        "SpinYaff.Core.Context.BoardContext",
+        "SpinYaff.Core.Context.UserPageBase",
+        "SpinYaff.Core.Extensions.HostingHostBuilderExtensions",
+        "SpinYaff.Core.Extensions.IApplicationBuilderExtensions",
+        "SpinYaff.Core.Extensions.IEndpointRouteBuilderExtensions",
+        "SpinYaff.Core.Extensions.ServiceCollectionExtensionsExtensions",
+        "SpinYaff.Core.Extensions.ServiceResultPageExtensions",
+        "SpinYaff.Core.Security.ForumSecurityAttribute",
+        "SpinYaff.Core.Security.IPageSecurityRule",
+        "SpinYaff.Core.Security.PageSecurityContext",
+        "SpinYaff.Core.Services.Admin.ISettingsAdminService",
+        "SpinYaff.Core.Services.Admin.SaveBoardSettingsCommand",
+        "SpinYaff.Core.Services.Localization.EmbeddedLanguageResourceSource",
+        "SpinYaff.Core.Services.Localization.FileLanguageResourceSource",
+        "SpinYaff.Types.EventProxies.MessageApprovedEvent",
+        "SpinYaff.Types.EventProxies.PostPublishedEvent",
+        "SpinYaff.Types.EventProxies.TopicDeletedEvent",
+        "SpinYaff.Types.EventProxies.UserApprovedEvent",
+        "SpinYaff.Types.EventProxies.UserDeletedEvent",
+        "SpinYaff.Types.EventProxies.UserRegisteredEvent",
+        "SpinYaff.Types.EventProxies.UserRolesChangedEvent",
+        "SpinYaff.Types.Extensions.ForumActorExtensions",
+        "SpinYaff.Types.Extensions.ServiceResultExtensions",
+        "SpinYaff.Types.InputModels.EditProfileInputModel",
+        "SpinYaff.Types.InputModels.PollEditInputModel",
+        "SpinYaff.Types.Interfaces.Data.IEntity",
+        "SpinYaff.Types.Interfaces.Data.IHaveID",
+        "SpinYaff.Types.Modals.EditProfileDefinitionModal",
+        "SpinYaff.Types.Modals.GroupMedalEditModal",
+        "SpinYaff.Types.Modals.UserMedalEditModal",
+        "SpinYaff.Types.Models.Identity.AspNetUsers",
+        "SpinYaff.Types.Models.Identity.AspNetUsers`1",
+        "SpinYaff.Web.HtmlHelpers.DisplayDateTimeHtmlHelper",
+        "SpinYaff.Web.HtmlHelpers.IconHtmlHelper",
+        "SpinYaff.Web.HtmlHelpers.LocalizedTextHtmlHelper",
+        "SpinYaff.Web.HtmlHelpers.UserLinkHtmlHelper",
+        "SpinYaff.Web.TagHelpers.AlertTagHelper",
+        "SpinYaff.Web.TagHelpers.ButtonHelper",
+        "SpinYaff.Web.TagHelpers.ForumPageLinkTagHelper"
     ];
 
     private const BindingFlags Declared =
@@ -299,10 +299,10 @@ public static class PublicApi
     /// </summary>
     public static Assembly[] Assemblies { get; } =
     [
-        typeof(YAF.Types.Interfaces.IServiceLocator).Assembly,
-        typeof(YAF.Configuration.BoardSettings).Assembly,
-        typeof(YAF.Core.BasePages.ForumPage).Assembly,
-        typeof(YAF.Web.TagHelpers.ButtonHelper).Assembly
+        typeof(SpinYaff.Types.Interfaces.IServiceLocator).Assembly,
+        typeof(SpinYaff.Configuration.BoardSettings).Assembly,
+        typeof(SpinYaff.Core.BasePages.ForumPage).Assembly,
+        typeof(SpinYaff.Web.TagHelpers.ButtonHelper).Assembly
     ];
 
     /// <summary>

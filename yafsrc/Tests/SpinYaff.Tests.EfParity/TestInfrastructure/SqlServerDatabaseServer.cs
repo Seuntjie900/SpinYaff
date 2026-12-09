@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Tests.EfParity.TestInfrastructure;
+namespace SpinYaff.Tests.EfParity.TestInfrastructure;
 
 using System.Data.Common;
 using System.Text.RegularExpressions;
 
 using Microsoft.Data.SqlClient;
 
-using YAF.Data.EF;
-using YAF.Data.EF.SqlServer;
+using SpinYaff.Data.EF;
+using SpinYaff.Data.EF.SqlServer;
 
 /// <summary>
 /// The SQL Server server of the tests (50-13): the connection string is in the environment variable

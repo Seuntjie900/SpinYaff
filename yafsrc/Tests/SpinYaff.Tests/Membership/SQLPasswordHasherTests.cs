@@ -22,19 +22,19 @@
  * under the License.
  */
 
-namespace YAF.Tests.Membership;
+namespace SpinYaff.Tests.Membership;
 
 using System.Security.Cryptography;
 using System.Text;
 
 using Microsoft.AspNetCore.Identity;
 
-using YAF.Configuration;
-using YAF.Core.Helpers;
-using YAF.Core.Membership;
-using YAF.Types.Constants;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Membership;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// <see cref="SQLPasswordHasher"/>: current identity hashes and the passwords migrated from the

@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Web.HtmlHelpers;
+namespace SpinYaff.Web.HtmlHelpers;
 
-using YAF.Types.Navigation;
+using SpinYaff.Types.Navigation;
 
 /// <summary>
 /// The host menu html helper.

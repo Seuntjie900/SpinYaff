@@ -24,7 +24,7 @@
 
 using Microsoft.AspNetCore.Mvc;
 
-namespace YAF.Web.HtmlHelpers;
+namespace SpinYaff.Web.HtmlHelpers;
 
 /// <summary>
 /// The RSS Feed link html helper.

@@ -24,7 +24,7 @@
 
 using System.Web;
 
-namespace YAF.Core.Utilities;
+namespace SpinYaff.Core.Utilities;
 
 /// <summary>
 /// Contains the JavaScript Blocks

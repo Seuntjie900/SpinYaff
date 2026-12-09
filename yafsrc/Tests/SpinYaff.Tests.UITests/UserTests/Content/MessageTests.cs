@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.UserTests.Content;
+namespace SpinYaff.Tests.UITests.UserTests.Content;
 
 /// <summary>
 /// The Message tests.

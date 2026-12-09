@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensions;
+namespace SpinYaff.Tests.Extensions;
 
 using System.Reflection;
 
-using YAF.Configuration;
-using YAF.Configuration.Pattern;
+using SpinYaff.Configuration;
+using SpinYaff.Configuration.Pattern;
 
 /// <summary>
 /// Every board setting is stored in the registry under its own key: a changed value can be read back,

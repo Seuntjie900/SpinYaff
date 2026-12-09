@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Queries;
+namespace SpinYaff.Core.Services.Queries;
 
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-using YAF.Core.Model;
-using YAF.Types.Attributes;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Reading the forums of a board and watching forums (moved from the Index and Topics pages).

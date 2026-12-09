@@ -22,21 +22,21 @@
  * under the License.
  */
 
-namespace YAF.Pages.Admin.EditUser;
+namespace SpinYaff.Pages.Admin.EditUser;
 
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc;
 
-using YAF.Core.Context;
-using YAF.Types.Extensions;
-using YAF.Types.Objects;
+using SpinYaff.Core.Context;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Class UsersSignatureModel.
-/// Implements the <see cref="YAF.Core.BasePages.AdminPage" />
+/// Implements the <see cref="SpinYaff.Core.BasePages.AdminPage" />
 /// </summary>
-/// <seealso cref="YAF.Core.BasePages.AdminPage" />
+/// <seealso cref="SpinYaff.Core.BasePages.AdminPage" />
 public class UsersSignatureModel : AdminPage
 {
     /// <summary>

@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Core.Pages;
+namespace SpinYaff.Core.Pages;
 
 using System;
 using System.Collections.Generic;
 using System.Reflection;
 
-using YAF.Types.Pages;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// All pages the forum knows, from the <see cref="IPageDescriptorProvider"/>s: the pages of the forum and the custom

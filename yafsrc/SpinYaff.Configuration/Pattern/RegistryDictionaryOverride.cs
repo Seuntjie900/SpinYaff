@@ -1,4 +1,4 @@
-namespace YAF.Configuration.Pattern;
+namespace SpinYaff.Configuration.Pattern;
 
 /// <summary>
 ///     Provides a method for automatic overriding of a base hash...

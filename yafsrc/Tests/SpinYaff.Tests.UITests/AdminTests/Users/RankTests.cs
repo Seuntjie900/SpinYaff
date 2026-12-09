@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using YAF.Tests.UITests.Infrastructure;
+using SpinYaff.Tests.UITests.Infrastructure;
 
-namespace YAF.Tests.UITests.AdminTests.Users;
+namespace SpinYaff.Tests.UITests.AdminTests.Users;
 
 /// <summary>
 /// The Rank Tests

@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.Extensions;
+namespace SpinYaff.Tests.Extensions;
 
 using System.ComponentModel;
 
 /// <summary>
-/// YAF.Types.Extensions ObjectExtensions Tests
+/// SpinYaff.Types.Extensions ObjectExtensions Tests
 /// </summary>
 [TestFixture]
 public class ObjectExtensionsTests

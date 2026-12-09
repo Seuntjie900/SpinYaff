@@ -24,7 +24,7 @@
 
 using System.Text.Json.Serialization;
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
 /// <summary>
 /// Browser Push Notification Object

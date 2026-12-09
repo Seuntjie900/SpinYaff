@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.Sqlite;
+namespace SpinYaff.Data.Legacy.Sqlite;
 
 /// <summary>
 /// The YAF naming strategy base override.

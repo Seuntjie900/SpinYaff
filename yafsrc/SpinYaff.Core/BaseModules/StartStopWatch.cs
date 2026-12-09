@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Core.BaseModules;
+namespace SpinYaff.Core.BaseModules;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 /// Stop watch start/stop

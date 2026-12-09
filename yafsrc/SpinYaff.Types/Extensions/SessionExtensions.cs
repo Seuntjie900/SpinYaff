@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Types.Extensions;
+namespace SpinYaff.Types.Extensions;
 
 using System.Text.Json;
 
 using Microsoft.AspNetCore.Http;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The session extensions.

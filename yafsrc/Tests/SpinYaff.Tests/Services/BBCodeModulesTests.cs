@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services;
+namespace SpinYaff.Tests.Services;
 
 using System.Threading.Tasks;
 
@@ -31,17 +31,17 @@ using Autofac;
 using NSubstitute;
 
 
-using YAF.Core.BBCode;
-using YAF.Core.Model;
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models.Identity;
-using YAF.Web.BBCodes;
+using SpinYaff.Core.BBCode;
+using SpinYaff.Core.Model;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Web.BBCodes;
 
-using BBCodeModel = YAF.Types.Models.BBCode;
+using BBCodeModel = SpinYaff.Types.Models.BBCode;
 
 /// <summary>
 /// The BBCode modules of the forum (hidden content and attachments) with the search expressions of the
@@ -147,12 +147,12 @@ public class BBCodeModulesTests
         var readersPost = this.db.AddMessage(topic, this.reader);
 
         // the reader gave a thanks
-        this.board.Current.GetRepository<YAF.Types.Models.Thanks>().AddMessageThanks(this.reader, this.author, authorsPost);
+        this.board.Current.GetRepository<SpinYaff.Types.Models.Thanks>().AddMessageThanks(this.reader, this.author, authorsPost);
 
         (await this.FormatAsync("[hide-thanks=1]secret[/hide-thanks]")).Should().NotContain("secret", "the reader received no thanks");
 
         // the reader received a thanks
-        this.board.Current.GetRepository<YAF.Types.Models.Thanks>().AddMessageThanks(this.author, this.reader, readersPost);
+        this.board.Current.GetRepository<SpinYaff.Types.Models.Thanks>().AddMessageThanks(this.author, this.reader, readersPost);
 
         (await this.FormatAsync("[hide-thanks=1]secret[/hide-thanks]")).Should().Contain("secret");
     }

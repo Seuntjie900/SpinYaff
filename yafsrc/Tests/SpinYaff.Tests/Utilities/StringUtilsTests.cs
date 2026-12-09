@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.Utilities;
+namespace SpinYaff.Tests.Utilities;
 
 using Microsoft.AspNetCore.Http;
 
-using YAF.Core.Utilities;
-using YAF.Core.Utilities.MinifyUtils;
-using YAF.Core.Utilities.StringUtils;
+using SpinYaff.Core.Utilities;
+using SpinYaff.Core.Utilities.MinifyUtils;
+using SpinYaff.Core.Utilities.StringUtils;
 
 /// <summary>
 /// Tests for CrossSiteScriptingValidation, UnicodeEncoder, Unidecoder and JsMinify

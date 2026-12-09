@@ -22,14 +22,14 @@
  * under the License.
  */
 
-namespace YAF.Pages.Moderate;
+namespace SpinYaff.Pages.Moderate;
 
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-using YAF.Core.Extensions;
-using YAF.Types.Models;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Base root control for moderating, linking to other moderating controls/pages.

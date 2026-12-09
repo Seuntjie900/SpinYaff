@@ -22,27 +22,27 @@
  * under the License.
  */
 
-namespace YAF.Pages.Install;
+namespace SpinYaff.Pages.Install;
 
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
-using YAF.Configuration;
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Modals;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Identity;
+using SpinYaff.Types.Modals;
 
 /// <summary>
 /// Class InstallModel.
-/// Implements the <see cref="YAF.Core.BasePages.InstallPage" />
+/// Implements the <see cref="SpinYaff.Core.BasePages.InstallPage" />
 /// </summary>
-/// <seealso cref="YAF.Core.BasePages.InstallPage" />
+/// <seealso cref="SpinYaff.Core.BasePages.InstallPage" />
 public class InstallModel : InstallPage
 {
     /// <summary>

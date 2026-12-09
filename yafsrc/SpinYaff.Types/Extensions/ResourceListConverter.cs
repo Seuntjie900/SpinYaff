@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Types.Extensions;
+namespace SpinYaff.Types.Extensions;
 
 using System.Collections.Generic;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-using YAF.Types.Objects.Language;
+using SpinYaff.Types.Objects.Language;
 
 /// <summary>
 /// Reads the texts of a page of a language file: a list (an array), or a single text (an object), as the

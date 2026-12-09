@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Core.Events.Cache;
+namespace SpinYaff.Core.Events.Cache;
 
-using YAF.Types.Attributes;
+using SpinYaff.Types.Attributes;
 
 /// <summary>
 ///     The attachment event handle file delete.

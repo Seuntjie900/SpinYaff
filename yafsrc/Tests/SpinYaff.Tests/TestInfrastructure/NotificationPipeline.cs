@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using Autofac;
 
-using YAF.Core.Notifications;
-using YAF.Types.Notifications;
+using SpinYaff.Core.Notifications;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// Registers the notification pipeline (40-x) in a test container: the registry with the types of the forum, the
@@ -38,7 +38,7 @@ internal static class NotificationPipeline
     /// <summary>
     /// The key of the builder property that marks the pipeline as registered.
     /// </summary>
-    private const string RegisteredKey = "YAF.Tests.NotificationPipeline";
+    private const string RegisteredKey = "SpinYaff.Tests.NotificationPipeline";
 
     /// <summary>
     /// Registers the pipeline. The board of the tests registers it for every test with a database; a test that
@@ -71,7 +71,7 @@ internal static class NotificationPipeline
         builder.RegisterType<ForumWatchersRecipientResolver>().As<IRecipientResolver>();
 
         // the board without push notifications (a test registers its own configuration after this one)
-        builder.RegisterInstance(new YAF.Types.Objects.VapidConfiguration());
+        builder.RegisterInstance(new SpinYaff.Types.Objects.VapidConfiguration());
 
         return registry;
     }

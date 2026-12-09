@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Models.Identity;
+namespace SpinYaff.Types.Models.Identity;
 
 /// <summary>
 /// The asp net user claims.

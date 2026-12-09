@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Identity;
+namespace SpinYaff.Types.Interfaces.Identity;
 
 using System.Collections.Generic;
 using System.Linq;
@@ -31,10 +31,10 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 
-using YAF.Types.Exceptions;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.Exceptions;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Models.Identity;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The AspNetUsersHelper interface.

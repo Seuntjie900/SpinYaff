@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Types.Notifications;
+namespace SpinYaff.Types.Notifications;
 
 /// <summary>
 /// A kind of notification (e.g. <c>Forum.Mention</c> or the <c>Content.SubmissionApproved</c> of an extension): its

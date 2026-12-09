@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy;
+namespace SpinYaff.Data.Legacy;
 
 using Autofac.Features.Indexed;
 
-using YAF.Core.Events;
-using YAF.Types.Objects;
+using SpinYaff.Core.Events;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 ///     The Database connection provider base.

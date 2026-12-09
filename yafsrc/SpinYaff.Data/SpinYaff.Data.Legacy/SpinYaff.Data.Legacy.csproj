@@ -3,8 +3,8 @@
        the schema of the EF baseline, on every database. The only project of the forum that uses OrmLite. -->
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <RootNamespace>YAF.Data.Legacy</RootNamespace>
-    <AssemblyName>YAF.Data.Legacy</AssemblyName>
+    <RootNamespace>SpinYaff.Data.Legacy</RootNamespace>
+    <AssemblyName>SpinYaff.Data.Legacy</AssemblyName>
     <LangVersion>latest</LangVersion>
   </PropertyGroup>
   <ItemGroup>

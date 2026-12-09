@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Data.Legacy.MySql;
+namespace SpinYaff.Data.Legacy.MySql;
 
 /// <summary>
 /// The YAF naming strategy base override.

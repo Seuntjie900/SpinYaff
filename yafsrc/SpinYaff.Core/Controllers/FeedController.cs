@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 using System;
 using System.IO;
@@ -30,7 +30,7 @@ using System.ServiceModel.Syndication;
 using System.Threading.Tasks;
 using System.Xml;
 
-using YAF.Core.BasePages;
+using SpinYaff.Core.BasePages;
 
 /// <summary>
 /// The Feed controller.

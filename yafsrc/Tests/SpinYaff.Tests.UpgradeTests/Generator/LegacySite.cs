@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.UpgradeTests.Generator;
+namespace SpinYaff.Tests.UpgradeTests.Generator;
 
 using System.Diagnostics;
 using System.IO.Compression;
 using System.Text.RegularExpressions;
 
-using YAF.Tests.UpgradeTests.Infrastructure;
+using SpinYaff.Tests.UpgradeTests.Infrastructure;
 
 /// <summary>
 /// An old release of the forum (.NET Framework, Web Forms) installed into a folder and run by IIS Express.

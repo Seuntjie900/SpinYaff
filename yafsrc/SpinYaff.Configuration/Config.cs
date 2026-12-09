@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Configuration;
+namespace SpinYaff.Configuration;
 
 /// <summary>
 /// Static class that access the app settings in the web.config file

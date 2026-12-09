@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Events;
+namespace SpinYaff.Core.Events;
 
 /// <summary>
 /// The init database provider event.

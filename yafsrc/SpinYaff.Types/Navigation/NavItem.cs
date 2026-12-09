@@ -22,10 +22,10 @@
  * under the License.
  */
 
-namespace YAF.Types.Navigation;
+namespace SpinYaff.Types.Navigation;
 
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Pages;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Pages;
 
 /// <summary>
 /// An entry of a menu of the forum: a link to a page (also a custom page).

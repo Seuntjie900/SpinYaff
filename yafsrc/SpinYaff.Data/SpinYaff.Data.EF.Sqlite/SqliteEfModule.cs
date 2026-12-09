@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Data.EF.Sqlite;
+namespace SpinYaff.Data.EF.Sqlite;
 
 using Autofac;
 
-using YAF.Types.Interfaces.Data;
+using SpinYaff.Types.Interfaces.Data;
 
 /// <summary>
 /// Registers the SQLite provider of the EF data layer (50-13), once for each provider name of the SQLite forums.

@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects.Language;
+namespace SpinYaff.Types.Objects.Language;
 
 using System.Text.Json.Serialization;
 
 using System.Collections.Generic;
 
-using YAF.Types.Extensions;
+using SpinYaff.Types.Extensions;
 
 /// <summary>
 /// Class Page.

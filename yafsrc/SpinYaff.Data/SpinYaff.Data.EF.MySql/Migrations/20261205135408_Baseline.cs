@@ -1,11 +1,11 @@
 ﻿using System;
 using Microsoft.EntityFrameworkCore.Migrations;
-using YAF.Data.EF.Migrations;
+using SpinYaff.Data.EF.Migrations;
 using MySql.EntityFrameworkCore.Metadata;
 
 #nullable disable
 
-namespace YAF.Data.EF.MySql.Migrations
+namespace SpinYaff.Data.EF.MySql.Migrations
 {
     /// <inheritdoc />
     internal partial class Baseline : YafMigration

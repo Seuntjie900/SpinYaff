@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore.Migrations;
-using YAF.Data.EF.Migrations;
+using SpinYaff.Data.EF.Migrations;
 
 #nullable disable
 
-namespace YAF.Data.EF.Sqlite.Migrations
+namespace SpinYaff.Data.EF.Sqlite.Migrations
 {
     /// <inheritdoc />
     internal partial class Baseline : YafMigration

@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.Posting;
+namespace SpinYaff.Core.Services.Posting;
 
 using System;
 using System.Globalization;
@@ -30,9 +30,9 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
 
-using YAF.Core.Model;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// Deleting, restoring and moving messages (moved from the DeleteMessage, MoveMessage and MessageHistory pages).

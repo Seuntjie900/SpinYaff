@@ -22,11 +22,11 @@
  * under the License.
  */
 
-namespace YAF.Core.Notifications;
+namespace SpinYaff.Core.Notifications;
 
 using System.Collections.Generic;
 
-using YAF.Types.Notifications;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The notification types an extension added with <c>IForumExtensionBuilder.AddNotificationTypes</c> (registered as

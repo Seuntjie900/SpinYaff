@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Types.Objects;
+namespace SpinYaff.Types.Objects;
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// The rights of a user in a forum. <see cref="Upload"/> and <see cref="Download"/> are board-wide

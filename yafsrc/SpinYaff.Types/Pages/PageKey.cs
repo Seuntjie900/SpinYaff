@@ -22,9 +22,9 @@
  * under the License.
  */
 
-namespace YAF.Types.Pages;
+namespace SpinYaff.Types.Pages;
 
-using YAF.Types.Constants;
+using SpinYaff.Types.Constants;
 
 /// <summary>
 /// The identity of a page: its path without the leading slash, e.g. <c>Admin/Users</c> for a page of the forum or

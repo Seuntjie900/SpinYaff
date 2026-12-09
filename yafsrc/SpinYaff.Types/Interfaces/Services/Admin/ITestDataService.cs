@@ -22,17 +22,17 @@
  * under the License.
  */
 
-namespace YAF.Types.Interfaces.Services;
+namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading.Tasks;
 
-using YAF.Types.InputModels;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Commands.Admin;
-using YAF.Types.Objects.Model;
+using SpinYaff.Types.InputModels;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Commands.Admin;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The test data generator (the TestData admin page, host admins only).

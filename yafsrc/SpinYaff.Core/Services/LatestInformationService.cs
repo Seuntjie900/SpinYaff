@@ -24,9 +24,9 @@
 
 using System.Collections.Generic;
 
-using YAF.Types.Objects;
+using SpinYaff.Types.Objects;
 
-namespace YAF.Core.Services;
+namespace SpinYaff.Core.Services;
 
 using System;
 using System.Dynamic;

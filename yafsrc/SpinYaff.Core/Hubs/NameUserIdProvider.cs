@@ -24,7 +24,7 @@
 
 using Microsoft.AspNetCore.SignalR;
 
-namespace YAF.Core.Hubs;
+namespace SpinYaff.Core.Hubs;
 
 /// <summary>
 /// Class NameUserIdProvider.

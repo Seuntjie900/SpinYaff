@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Web.ViewFeatures;
+namespace SpinYaff.Web.ViewFeatures;
 
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
 

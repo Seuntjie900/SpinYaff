@@ -7,7 +7,7 @@
     <UserSecretsId>YetAnotherForum.NET</UserSecretsId>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 	<CopyRefAssembliesToPublishDirectory>true</CopyRefAssembliesToPublishDirectory>
-    <RootNamespace>YAF</RootNamespace>
+    <RootNamespace>SpinYaff</RootNamespace>
 	<CompressionEnabled>false</CompressionEnabled>
 	<TypeScriptCompileBlocked>True</TypeScriptCompileBlocked>
 	<TypeScriptToolsVersion>Latest</TypeScriptToolsVersion>
@@ -82,7 +82,7 @@
 	
 	<PropertyGroup>
 		<ActiveDebugProfile>Debug</ActiveDebugProfile>
-		<AssemblyName>YAF</AssemblyName>
+		<AssemblyName>SpinYaff</AssemblyName>
 	</PropertyGroup>
 
 	<ProjectExtensions><VisualStudio><UserProperties wwwroot_4languages_4english_1json__JsonSchema="https://gitlab.com/appsemble/appsemble/-/raw/HEAD/packages/cli/assets/appsemblerc.schema.json" /></VisualStudio></ProjectExtensions>

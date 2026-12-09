@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration;
+namespace SpinYaff.Tests.HostIntegration;
 
 using System.IO;
 
@@ -30,7 +30,7 @@ using AngleSharp.Html.Parser;
 
 using SkiaSharp;
 
-using YAF.Tests.HostIntegration.TestInfrastructure;
+using SpinYaff.Tests.HostIntegration.TestInfrastructure;
 
 /// <summary>
 /// The avatar of a user: uploaded by the user and by an admin (into the uploads folder or the database, resized when

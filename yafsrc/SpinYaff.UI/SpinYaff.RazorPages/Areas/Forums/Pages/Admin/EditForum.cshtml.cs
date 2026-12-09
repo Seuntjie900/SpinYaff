@@ -25,20 +25,20 @@
 
 using System.Threading.Tasks;
 
-namespace YAF.Pages.Admin;
+namespace SpinYaff.Pages.Admin;
 
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Services;
-using YAF.Types.Extensions;
-using YAF.Types.Objects;
-using YAF.Types.Models;
-using YAF.Types.Objects.Commands.Admin;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Services;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Commands.Admin;
+using SpinYaff.Types.Objects.Model;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 

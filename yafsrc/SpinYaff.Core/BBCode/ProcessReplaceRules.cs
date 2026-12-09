@@ -24,7 +24,7 @@
 
 using System.Threading;
 
-namespace YAF.Core.BBCode;
+namespace SpinYaff.Core.BBCode;
 
 using System;
 using System.Collections.Generic;

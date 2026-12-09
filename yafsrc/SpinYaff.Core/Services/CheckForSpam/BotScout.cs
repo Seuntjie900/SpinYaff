@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Services.CheckForSpam;
+namespace SpinYaff.Core.Services.CheckForSpam;
 
 using System;
 using System.Net.Http;
@@ -30,7 +30,7 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
-using YAF.Types.Interfaces.CheckForSpam;
+using SpinYaff.Types.Interfaces.CheckForSpam;
 
 /// <summary>
 /// Spam Checking Class for the BotScout.com API

@@ -10,7 +10,7 @@ using WebEssentials.AspNetCore.Pwa;
 
 using Constants = WebEssentials.AspNetCore.Pwa.Constants;
 
-namespace YAF.Core.Controllers;
+namespace SpinYaff.Core.Controllers;
 
 /// <summary>
 /// A controller for manifest.webmanifest, serviceworker.js and offline.html

@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Tests.TestInfrastructure;
+namespace SpinYaff.Tests.TestInfrastructure;
 
 using System.Globalization;
 
-using YAF.Types.Interfaces;
-using YAF.Types.Objects.Language;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Objects.Language;
 
 /// <summary>
 /// A deterministic <see cref="ILocalization"/> for unit tests.
@@ -148,7 +148,7 @@ public class FakeLocalization : ILocalization
     public LanguageResource LoadLanguageFile(string fileName)
     {
         // real parsing: code that loads a language file directly (e.g. mail templates) needs real content
-        return new YAF.Core.Services.Localization.Localization().LoadLanguageFile(fileName);
+        return new SpinYaff.Core.Services.Localization.Localization().LoadLanguageFile(fileName);
     }
 
     private static string Key(string page, string tag)

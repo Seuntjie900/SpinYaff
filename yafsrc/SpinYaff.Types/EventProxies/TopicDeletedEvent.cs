@@ -22,12 +22,12 @@
  * under the License.
  */
 
-namespace YAF.Types.EventProxies;
+namespace SpinYaff.Types.EventProxies;
 
 using System.Collections.Generic;
 
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Models;
+using SpinYaff.Types.Interfaces.Events;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// A topic was deleted: marked as deleted, or erased with its posts. An extension can react to it, e.g. clear the

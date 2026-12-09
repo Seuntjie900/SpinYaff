@@ -22,15 +22,15 @@
  * under the License.
  */
 
-namespace YAF.Tests.HostIntegration;
+namespace SpinYaff.Tests.HostIntegration;
 
 using System.Text;
 using System.Text.RegularExpressions;
 
 using Microsoft.Extensions.DependencyInjection;
 
-using YAF.Tests.HostIntegration.TestInfrastructure;
-using YAF.Types.Objects;
+using SpinYaff.Tests.HostIntegration.TestInfrastructure;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The push subscription of a browser (subscriptions.ts) through the MVC pipeline, with the model validation of

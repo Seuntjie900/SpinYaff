@@ -26,15 +26,15 @@ using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging;
 
-namespace YAF.Core.Middleware;
+namespace SpinYaff.Core.Middleware;
 
 using System.Threading;
 using System.Threading.Tasks;
 
-using YAF.Core.Extensibility;
-using YAF.Core.Model;
-using YAF.Types.Models;
-using YAF.Types.Objects;
+using SpinYaff.Core.Extensibility;
+using SpinYaff.Core.Model;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The startup initialize Database.
@@ -95,8 +95,8 @@ internal class InitializeDb : IHaveServiceLocator
     /// <summary>
     /// Gets the schema store (its connection test, 50-12).
     /// </summary>
-    private YAF.Types.Interfaces.Data.Stores.IDatabaseSchemaStore SchemaStore =>
-        this.Get<YAF.Types.Interfaces.Data.Stores.IDatabaseSchemaStore>();
+    private SpinYaff.Types.Interfaces.Data.Stores.IDatabaseSchemaStore SchemaStore =>
+        this.Get<SpinYaff.Types.Interfaces.Data.Stores.IDatabaseSchemaStore>();
 
     /// <summary>
     /// The invoke.

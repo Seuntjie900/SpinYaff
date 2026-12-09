@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Core.Notifications;
+namespace SpinYaff.Core.Notifications;
 
 using System.Collections.Generic;
 using System.Threading;
@@ -30,8 +30,8 @@ using System.Threading.Tasks;
 
 using MimeKit;
 
-using YAF.Types.Attributes;
-using YAF.Types.Notifications;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The e-mails: the template of the type in the language of each recipient, sent together (one connection).

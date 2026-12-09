@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Helpers;
+namespace SpinYaff.Tests.Helpers;
 
 using System.IO;
 using System.Threading.Tasks;
@@ -38,11 +38,11 @@ using Microsoft.AspNetCore.Routing;
 
 using NSubstitute;
 
-using YAF.Core.Helpers;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.Attributes;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Services;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Attributes;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// Small helpers: file names and the image lists of the admin pages, the read tracking of forums and topics and the

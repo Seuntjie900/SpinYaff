@@ -22,7 +22,7 @@
  * under the License.
  */
 
-namespace YAF.Tests.Services.Social;
+namespace SpinYaff.Tests.Services.Social;
 
 using System.Collections.Generic;
 using System.IO;
@@ -37,13 +37,13 @@ using Microsoft.AspNetCore.Http;
 using NSubstitute;
 
 
-using YAF.Core.Services;
-using YAF.Tests.TestInfrastructure;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-using YAF.Types.Objects;
-using YAF.Types.Objects.Model;
+using SpinYaff.Core.Services;
+using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.EventProxies;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The album methods of <see cref="IAlbum"/> (the Album, Albums and EditAlbumImages pages).
@@ -225,7 +225,7 @@ public class AlbumServiceTests : ServiceTestBase
     }
 
     private long CountRows<T>(Expression<Func<T, bool>> where)
-        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
+        where T : class, SpinYaff.Types.Interfaces.Data.IEntity, new()
     {
         using var db = this.Database.Open();
 

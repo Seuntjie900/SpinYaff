@@ -22,13 +22,13 @@
  * under the License.
  */
 
-namespace YAF.Tests.UpgradeTests;
+namespace SpinYaff.Tests.UpgradeTests;
 
 using System.Net;
 using System.Security.Cryptography;
 using System.Text;
 
-using YAF.Tests.UpgradeTests.Infrastructure;
+using SpinYaff.Tests.UpgradeTests.Infrastructure;
 
 /// <summary>
 /// The upgrade of a forum that used the ASP.NET membership provider (the aspnet_ tables) instead of the one of
