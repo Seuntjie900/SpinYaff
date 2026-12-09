@@ -2202,12 +2202,12 @@ class YAF.Types.Models.GroupPageAccess : YAF.Types.Interfaces.Data.IEntity
     System.String PageName { get; set; }
     ctor()
 
-class YAF.Types.Models.Identity.AspNetUsers : YAF.Types.Models.Identity.AspNetUsers<System.String>, ServiceStack.Model.IHasId<System.String>, YAF.Types.Interfaces.Data.IEntity
+class YAF.Types.Models.Identity.AspNetUsers : YAF.Types.Models.Identity.AspNetUsers<System.String>, YAF.Types.Interfaces.Data.IEntity
     ctor()
     ctor(System.String id, System.String name)
     ctor(System.String name)
 
-class YAF.Types.Models.Identity.AspNetUsers<TKey> : ServiceStack.Model.IHasId<TKey>, YAF.Types.Interfaces.Data.IEntity
+class YAF.Types.Models.Identity.AspNetUsers<TKey> : YAF.Types.Interfaces.Data.IEntity
     System.Boolean IsAnonymous { get; set; }
     System.Boolean IsApproved { get; set; }
     System.Boolean IsLockedOut { get; set; }
