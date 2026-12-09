@@ -268,45 +268,50 @@ public class WebServiceClientTests
     }
 
     [Test]
-    [Description("The latest v4 release is read from GitHub, an error gives no version")]
+    [Description("The latest SpinYaff release is read from GitHub, no release or an error gives no version")]
     public async Task Latest_Version_Test()
     {
         var service = this.board.Resolve<ILatestInformationService>();
 
         this.handler.Respond(
-            """[{"tag_name":"v5.0.0","published_at":"2026-10-01T00:00:00Z"},{"tag_name":"v4.0.10","published_at":"2026-09-01T00:00:00Z"}]""");
+            """{"tag_name":"v5.0.0","published_at":"2026-10-01T00:00:00Z"}""");
 
         var version = await service.GetLatestVersionAsync();
 
-        ((string)version.Version).Should().Be("4.0.10");
-        ((string)version.UpgradeUrl).Should().Be("https://yetanotherforum.net/downloads");
-        this.handler.Requests.Single().Headers.UserAgent.ToString().Should().Be("YAF.NET");
+        ((string)version.Version).Should().Be("5.0.0");
+        ((string)version.UpgradeUrl).Should().Be("https://github.com/Seuntjie900/YAFNET/releases");
+        this.handler.Requests.Single().RequestUri!.ToString().Should().Be("https://api.github.com/repos/Seuntjie900/YAFNET/releases/latest");
+        this.handler.Requests.Single().Headers.UserAgent.ToString().Should().Be("SpinYaff");
 
         // the test board runs on SQLite, so the SQLite package is linked
 #if MICROSOFT_DATA_SQLITE
-        const string sqlitePackage = "YAF.SqliteData";
+        const string sqlitePackage = "SpinYaff.SqliteData";
 #else
-        const string sqlitePackage = "YAF.Sqlite";
+        const string sqlitePackage = "SpinYaff.Sqlite";
 #endif
         this.handler.Respond(
             $$"""
-            [{"tag_name":"v4.0.11","published_at":"2026-10-01T00:00:00Z","html_url":"https://github.com/YAFNET/YAFNET/releases/tag/v4.0.11",
-              "assets":[{"name":"YAF.SqlServer-v4.0.11.zip","browser_download_url":"https://github.com/YAFNET/YAFNET/releases/download/v4.0.11/YAF.SqlServer-v4.0.11.zip"},
-                        {"name":"{{sqlitePackage}}-v4.0.11.zip","browser_download_url":"https://github.com/YAFNET/YAFNET/releases/download/v4.0.11/{{sqlitePackage}}-v4.0.11.zip"}]}]
+            {"tag_name":"v5.0.1","published_at":"2026-10-01T00:00:00Z","html_url":"https://github.com/Seuntjie900/YAFNET/releases/tag/v5.0.1",
+              "assets":[{"name":"SpinYaff.SqlServer-v5.0.1.zip","browser_download_url":"https://github.com/Seuntjie900/YAFNET/releases/download/v5.0.1/SpinYaff.SqlServer-v5.0.1.zip"},
+                        {"name":"{{sqlitePackage}}-v5.0.1.zip","browser_download_url":"https://github.com/Seuntjie900/YAFNET/releases/download/v5.0.1/{{sqlitePackage}}-v5.0.1.zip"}]}
             """);
 
         ((string)(await service.GetLatestVersionAsync()).UpgradeUrl).Should()
-            .Be($"https://github.com/YAFNET/YAFNET/releases/download/v4.0.11/{sqlitePackage}-v4.0.11.zip");
+            .Be($"https://github.com/Seuntjie900/YAFNET/releases/download/v5.0.1/{sqlitePackage}-v5.0.1.zip");
 
         // no package for this database, the release page is linked
         this.handler.Respond(
             """
-            [{"tag_name":"v4.0.11","published_at":"2026-10-01T00:00:00Z","html_url":"https://github.com/YAFNET/YAFNET/releases/tag/v4.0.11",
-              "assets":[{"name":"YAF.SqlServer-v4.0.11.zip","browser_download_url":"https://github.com/YAFNET/YAFNET/releases/download/v4.0.11/YAF.SqlServer-v4.0.11.zip"}]}]
+            {"tag_name":"v5.0.1","published_at":"2026-10-01T00:00:00Z","html_url":"https://github.com/Seuntjie900/YAFNET/releases/tag/v5.0.1",
+              "assets":[{"name":"SpinYaff.SqlServer-v5.0.1.zip","browser_download_url":"https://github.com/Seuntjie900/YAFNET/releases/download/v5.0.1/SpinYaff.SqlServer-v5.0.1.zip"}]}
             """);
 
         ((string)(await service.GetLatestVersionAsync()).UpgradeUrl).Should()
-            .Be("https://github.com/YAFNET/YAFNET/releases/tag/v4.0.11");
+            .Be("https://github.com/Seuntjie900/YAFNET/releases/tag/v5.0.1");
+
+        // no release yet
+        this.handler.Respond(HttpStatusCode.NotFound, """{"message":"Not Found"}""");
+        ((IDictionary<string, object>)await service.GetLatestVersionAsync()).Should().NotContainKey("Version");
 
         this.handler.Fail();
         ((IDictionary<string, object>)await service.GetLatestVersionAsync()).Should().NotContainKey("Version");
