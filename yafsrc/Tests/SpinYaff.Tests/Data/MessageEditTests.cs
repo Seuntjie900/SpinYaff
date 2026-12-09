@@ -157,6 +157,38 @@ public class MessageEditTests
     }
 
     [Test]
+    [Description("The only post of a topic edited to spam: the topic waits for the approval and is not listed (it was listed without a visible post)")]
+    public async Task UpdateAsync_Spam_Hides_Topic_Of_Only_Post_Test()
+    {
+        var message = this.AddPost(this.alice, "text", 0);
+
+        await this.EditAsync(message, "spam", "reason", isPossibleSpam: true);
+
+        (await this.Messages.GetByIdAsync(message)).MessageFlags.IsApproved.Should().BeFalse();
+
+        var savedTopic = await this.Repository<Topic>().GetByIdAsync(this.topic);
+        savedTopic.LastPosted.Should().BeNull();
+        savedTopic.LastMessageID.Should().BeNull();
+        savedTopic.NumPosts.Should().Be(0);
+        this.board.Events.OfType<UpdateForumStatsEvent>().Should().ContainSingle(e => e.ForumId == this.forum);
+    }
+
+    [Test]
+    [Description("The last post of a topic edited to spam: the post before it is the last post of the topic again")]
+    public async Task UpdateAsync_Spam_Last_Post_Test()
+    {
+        var first = this.AddPost(this.alice, "first", 0);
+        var last = this.AddPost(this.bob, "last", 10);
+
+        await this.EditAsync(last, "spam", "reason", isPossibleSpam: true);
+
+        var savedTopic = await this.Repository<Topic>().GetByIdAsync(this.topic);
+        savedTopic.LastMessageID.Should().Be(first);
+        savedTopic.LastUserID.Should().Be(this.alice);
+        savedTopic.LastPosted.Should().NotBeNull();
+    }
+
+    [Test]
     [Description("In a moderated forum an edit only approves the post with override approval")]
     public async Task UpdateAsync_Moderated_Forum_Test()
     {
@@ -489,7 +521,8 @@ public class MessageEditTests
         string reason,
         string subject = null,
         short? priority = null,
-        bool overrideApproval = false)
+        bool overrideApproval = false,
+        bool isPossibleSpam = false)
     {
         var message = this.Messages.GetById(messageId);
         var topicEntity = this.Repository<Topic>().GetById(message.TopicID);
@@ -508,6 +541,7 @@ public class MessageEditTests
             message,
             this.Repository<Forum>().GetById(topicEntity.ForumID),
             this.Repository<User>().GetById(message.UserID),
-            this.bob);
+            this.bob,
+            isPossibleSpam);
     }
 }
