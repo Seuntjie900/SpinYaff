@@ -210,6 +210,27 @@ public class RequestPipelineTests
     }
 
     [Test]
+    [Description("A request of a page in the background (real-time updates) does not change the location of the user")]
+    public void Background_Request_Is_Not_Tracked_Test()
+    {
+        const string UserAgent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
+
+        this.board.HttpContext.Request.Headers.UserAgent = UserAgent;
+        this.board.HttpContext.Request.Headers.XRequestedWith = "XMLHttpRequest";
+
+        var parser = Substitute.For<IUserAgentParser>();
+        parser.ClientInfo.Returns(Parser.GetDefault().Parse(UserAgent));
+
+        var accessor = new HttpContextAccessor { HttpContext = this.board.HttpContext };
+        var @event = new InitPageLoadEvent();
+
+        new LoadPageRequestInformation(this.board.Current.ServiceLocator, accessor, parser).Handle(@event);
+
+        @event.UserRequestData.IsSearchEngine.Should().BeFalse();
+        @event.UserRequestData.DontTrack.Should().BeTrue();
+    }
+
+    [Test]
     [Description("Without parsed client info the request data stays empty")]
     public void Request_Information_Without_Parser_Output_Test()
     {
