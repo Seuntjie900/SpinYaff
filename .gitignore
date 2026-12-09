@@ -170,3 +170,6 @@ yafsrc/YetAnotherForum.NET/wwwroot/js/admin-users.min.js
 yafsrc/YetAnotherForum.NET/wwwroot/js/admin-forums.min.js
 yafsrc/YetAnotherForum.NET/wwwroot/js/admin-edit-form.min.js
 yafsrc/YetAnotherForum.NET/wwwroot/js/admin-boards.min.js
+
+# Refactor plan notes (local only)
+/docs/refactor-plan/
