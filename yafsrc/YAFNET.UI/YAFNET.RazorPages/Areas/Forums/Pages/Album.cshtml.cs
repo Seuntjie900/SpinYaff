@@ -26,8 +26,9 @@ namespace YAF.Pages;
 
 using System.Collections.Generic;
 
+using System.Threading.Tasks;
+
 using Core.Extensions;
-using Core.Model;
 
 using Types.Extensions;
 using Types.Models;
@@ -72,9 +73,9 @@ public class AlbumModel : ForumPage
     /// <param name="a">
     /// The a.
     /// </param>
-    public IActionResult OnGet(int u, int a)
+    public async Task<IActionResult> OnGetAsync(int u, int a)
     {
-        return !this.PageBoardContext.BoardSettings.EnableAlbum ? this.Get<ILinkBuilder>().AccessDenied() : this.BindData(u, a);
+        return !this.PageBoardContext.BoardSettings.EnableAlbum ? this.Get<ILinkBuilder>().AccessDenied() : await this.BindDataAsync(u, a);
     }
 
     /// <summary>
@@ -86,16 +87,16 @@ public class AlbumModel : ForumPage
     /// <param name="a">
     /// The a.
     /// </param>
-    public IActionResult OnPostRemoveCover(int u, int a)
+    public async Task<IActionResult> OnPostRemoveCoverAsync(int u, int a)
     {
-        if (!this.IsOwnAlbum(a))
+        var result = this.Get<IAlbum>().SetCover(this.Get<ICurrentForumUser>(), a, null);
+
+        if (!result.Succeeded)
         {
-            return this.Get<ILinkBuilder>().AccessDenied();
+            return this.FailureResult(result);
         }
 
-        this.GetRepository<UserAlbum>().UpdateCover(a, null);
-
-        return this.BindData(u, a);
+        return await this.BindDataAsync(u, a);
     }
 
     /// <summary>
@@ -110,28 +111,17 @@ public class AlbumModel : ForumPage
     /// <param name="a">
     /// The a.
     /// </param>
-    public IActionResult OnPostSetCover(int id, int u, int a)
+    public async Task<IActionResult> OnPostSetCoverAsync(int id, int u, int a)
     {
         // only an image of the album can be the cover
-        if (!this.IsOwnAlbum(a) || !this.GetRepository<UserAlbumImage>().Exists(i => i.ID == id && i.AlbumID == a))
+        var result = this.Get<IAlbum>().SetCover(this.Get<ICurrentForumUser>(), a, id);
+
+        if (!result.Succeeded)
         {
-            return this.Get<ILinkBuilder>().AccessDenied();
+            return this.FailureResult(result);
         }
 
-        this.GetRepository<UserAlbum>().UpdateCover(a, id);
-
-        return this.BindData(u, a);
-    }
-
-    /// <summary>
-    /// Checks if the album belongs to the current user (the cover can only be changed by the owner).
-    /// </summary>
-    /// <param name="albumId">The album identifier.</param>
-    /// <returns>Returns if the album belongs to the current user.</returns>
-    private bool IsOwnAlbum(int albumId)
-    {
-        return this.PageBoardContext.BoardSettings.EnableAlbum && !this.PageBoardContext.IsGuest
-               && this.GetRepository<UserAlbum>().Exists(x => x.ID == albumId && x.UserID == this.PageBoardContext.PageUserID);
+        return await this.BindDataAsync(u, a);
     }
 
     /// <summary>
@@ -143,30 +133,25 @@ public class AlbumModel : ForumPage
     /// <param name="albumId">
     /// The album Id.
     /// </param>
-    private IActionResult BindData(int userId, int albumId)
+    private async Task<IActionResult> BindDataAsync(int userId, int albumId)
     {
-        this.AlbumUser = this.GetRepository<User>().GetById(userId);
+        // an unknown or not approved user
+        this.AlbumUser = await this.Get<IAlbum>().GetAlbumOwnerAsync(userId);
 
         if (this.AlbumUser is null)
         {
-            // No such user exists
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
 
-        if (!this.AlbumUser.UserFlags.IsApproved)
-        {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
-        }
-
-        // set the Data table
-        var album = this.GetRepository<UserAlbum>().GetById(albumId);
+        // an album of the user
+        var album = this.Get<IAlbum>().GetUserAlbum(this.AlbumUser.ID, albumId);
 
         // Generate the page links.
         this.PageBoardContext.PageLinks.AddUser(this.AlbumUser.ID, this.AlbumUser.DisplayOrUserName());
         this.PageBoardContext.PageLinks.AddLink(this.GetText("ALBUMS"), this.Get<ILinkBuilder>().GetLink(ForumPages.Albums, new { u = this.AlbumUser.ID }));
         this.PageBoardContext.PageLinks.AddLink(this.GetText("TITLE"), string.Empty);
 
-        if (album != null && album.UserID == this.AlbumUser.ID)
+        if (album != null)
         {
             this.Album = album;
         }
@@ -176,7 +161,7 @@ public class AlbumModel : ForumPage
         }
 
         // set the Data table
-        var albumImageList = this.GetRepository<UserAlbumImage>().ListPaged(
+        var albumImageList = this.Get<IAlbum>().GetImagesPaged(
             albumId,
             this.PageBoardContext.PageIndex,
             this.PageBoardContext.BoardSettings.AlbumImagesPerPage);

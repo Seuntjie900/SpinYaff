@@ -34,7 +34,7 @@ using System.Web;
 /// <summary>
 /// The high lighter.
 /// </summary>
-public partial class HighLighter
+internal partial class HighLighter
 {
     /// <summary>
     ///   Initializes a new instance of the <see cref = "HighLighter" /> class.

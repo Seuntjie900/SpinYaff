@@ -37,7 +37,9 @@ using Autofac.Features.Indexed;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Logging;
 
+using YAF.Configuration;
 using YAF.Core.Model;
+using YAF.Core.Tasks;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 
@@ -45,7 +47,7 @@ using YAF.Types.Objects;
 /// Creates, lists and deletes the zipped database backups, with the native backup of the database type
 /// (the <see cref="IDbBackupProvider"/> named with the provider name of the database access).
 /// </summary>
-public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServiceLocator
+internal partial class DatabaseBackupService : IDatabaseBackupService, IHaveServiceLocator
 {
     /// <summary>
     /// How long the result of the support check is cached.
@@ -82,6 +84,11 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
     /// Gets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; }
+
+    /// <summary>
+    /// Gets the provider name of the database (the name of its backup provider).
+    /// </summary>
+    private string ProviderName => this.Get<BoardConfiguration>().ConnectionProviderName;
 
     /// <summary>
     /// Gets the full path of the backup folder of the application.
@@ -164,8 +171,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
 
         try
         {
-            var dbAccess = this.Get<IDbAccess>();
-            var provider = this.backupProviders[dbAccess.Information.ProviderName];
+            var provider = this.backupProviders[this.ProviderName];
             var folder = this.BackupFolder;
 
             Directory.CreateDirectory(folder);
@@ -178,7 +184,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
 
             try
             {
-                await provider.CreateBackupAsync(dbAccess, backupPath);
+                await provider.CreateBackupAsync(backupPath);
 
                 if (!File.Exists(backupPath))
                 {
@@ -309,11 +315,9 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
     {
         try
         {
-            var dbAccess = this.Get<IDbAccess>();
-
-            if (!this.backupProviders.TryGetValue(dbAccess.Information.ProviderName, out var provider))
+            if (!this.backupProviders.TryGetValue(this.ProviderName, out var provider))
             {
-                return DbBackupSupport.NotSupported($"There is no database backup for {dbAccess.Information.ProviderName}.");
+                return DbBackupSupport.NotSupported($"There is no database backup for {this.ProviderName}.");
             }
 
             var folder = this.BackupFolder;
@@ -340,7 +344,7 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
                 return DbBackupSupport.NotSupported($"The application can't write to the backup folder ({folder}): {ex.Message}");
             }
 
-            return await provider.CheckSupportAsync(dbAccess, folder);
+            return await provider.CheckSupportAsync(folder);
         }
         catch (Exception ex)
         {
@@ -469,5 +473,38 @@ public partial class DatabaseBackupService : IDatabaseBackupService, IHaveServic
         {
             this.Get<ILogger<DatabaseBackupService>>().Warn("Could not delete {0}: {1}", path, ex.Message);
         }
+    }
+
+    /// <inheritdoc />
+    public int SaveSettings(IForumActor host, bool enabled, int? keep)
+    {
+        if (!host.IsHostAdmin)
+        {
+            throw new UnauthorizedAccessException("Only host admins change the database backup.");
+        }
+
+        var boardSettings = this.Get<BoardSettings>();
+
+        boardSettings.DatabaseBackupEnabled = enabled;
+
+        if (keep.HasValue)
+        {
+            boardSettings.DatabaseBackupKeep = Math.Max(0, keep.Value);
+        }
+
+        // host settings (for all boards)
+        this.GetRepository<Registry>().Save(
+            nameof(BoardSettings.DatabaseBackupEnabled),
+            boardSettings.Registry[nameof(BoardSettings.DatabaseBackupEnabled)]);
+        this.GetRepository<Registry>().Save(
+            nameof(BoardSettings.DatabaseBackupKeep),
+            boardSettings.Registry[nameof(BoardSettings.DatabaseBackupKeep)]);
+
+        if (enabled)
+        {
+            this.Get<ITaskModuleManager>().StartTask(nameof(DatabaseBackupTask), () => new DatabaseBackupTask());
+        }
+
+        return boardSettings.DatabaseBackupKeep;
     }
 }

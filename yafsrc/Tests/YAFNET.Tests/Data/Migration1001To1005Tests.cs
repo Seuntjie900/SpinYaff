@@ -26,7 +26,7 @@ namespace YAF.Tests.Data;
 
 using ServiceStack.OrmLite;
 
-using YAF.Core.Migrations;
+using YAF.Data.Legacy.Migrations;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Flags;
 using YAF.Types.Models;
@@ -39,12 +39,12 @@ using YAF.Types.Models;
 [NonParallelizable]
 public class Migration1001To1005Tests
 {
-    private TestDatabase db;
+    private LegacyTestDatabase db;
 
     [SetUp]
     public void SetUp()
     {
-        this.db = new TestDatabase();
+        this.db = new LegacyTestDatabase();
     }
 
     [TearDown]
@@ -149,7 +149,7 @@ public class Migration1001To1005Tests
 
         foreach (var name in new[] { "versionname", "lastiplistimport", "showmoderatorlist", "cdvversion", "keepme" })
         {
-            connection.Insert(new Registry { Name = name, Value = "x", BoardID = TestDatabase.BoardId });
+            connection.Insert(new Registry { Name = name, Value = "x", BoardID = LegacyTestDatabase.BoardId });
         }
 
         new Migration1004 { Db = connection }.Up();

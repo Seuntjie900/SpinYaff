@@ -24,12 +24,15 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 using System.Text.Json.Serialization;
 
 /// <summary>
 /// AbuseIpDB.com Check
 /// https://docs.abuseipdb.com/#check-endpoint
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class AbuseIpDbReport
 {
     /// <summary>
@@ -43,6 +46,7 @@ public class AbuseIpDbReport
 /// <summary>
 /// Class CheckEntry.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class CheckEntry
 {
     /// <summary>

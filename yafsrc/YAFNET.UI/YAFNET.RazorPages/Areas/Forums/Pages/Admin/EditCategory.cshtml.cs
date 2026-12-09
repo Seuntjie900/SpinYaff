@@ -34,10 +34,8 @@ using System.Linq;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
-using YAF.Core.Model;
 using YAF.Core.Services;
-using YAF.Types.Flags;
-using YAF.Types.Models;
+using YAF.Types.Objects.Commands.Admin;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
@@ -125,30 +123,23 @@ public class EditCategoryModel : AdminPage
            categoryImage = this.Input.CategoryImage[(this.Input.CategoryImage.LastIndexOf('/') + 1)..];
         }
 
-        // the name must be unique in the board (also when an existing category is renamed)
-        var category = await this.GetRepository<Category>().GetSingleAsync(
-            check => check.BoardID == this.PageBoardContext.PageBoardID && check.Name == this.Input.Name
-                     && check.ID != this.PageBoardContext.PageCategoryID);
+        // save category (the name must be unique in the board, also when an existing category is renamed)
+        var result = await this.Get<ICategoryAdminService>().SaveAsync(
+            this.Get<ICurrentForumUser>(),
+            new SaveCategoryCommand(
+                this.PageBoardContext.PageCategoryID,
+                this.Input.Name,
+                categoryImage,
+                (short)this.Input.SortOrder,
+                this.Input.Active));
 
-        if (category != null)
+        if (!result.Succeeded)
         {
             // the page is shown again with the entered values (and the list of the images)
             this.CreateImagesList();
 
-            return this.PageBoardContext.Notify(
-                this.GetText("ADMIN_EDITCATEGORY", "MSG_CATEGORY_EXISTS"),
-                MessageTypes.warning);
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
-
-        var categoryFlags = new CategoryFlags {IsActive = this.Input.Active};
-
-        // save category
-        await this.GetRepository<Category>().SaveAsync(
-            this.PageBoardContext.PageCategoryID,
-            this.Input.Name,
-            categoryImage,
-            (short)this.Input.SortOrder,
-            categoryFlags);
 
         // redirect
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Forums);
@@ -170,18 +161,7 @@ public class EditCategoryModel : AdminPage
     private PageResult BindNew()
     {
         // Currently creating a New Category, and autofill the Category Sort Order + 1
-        var sortOrder = 1;
-
-        try
-        {
-            sortOrder = this.GetRepository<Category>().GetHighestSortOrder() + sortOrder;
-        }
-        catch
-        {
-            sortOrder = 1;
-        }
-
-        this.Input.SortOrder = sortOrder;
+        this.Input.SortOrder = this.Get<ICategoryAdminService>().GetNextSortOrder(this.Get<ICurrentForumUser>());
         this.Input.Active = true;
 
         return this.Page();
@@ -220,7 +200,7 @@ public class EditCategoryModel : AdminPage
         var id = context.HandlerArguments.TryGetValue("c", out var argument) && argument is int argumentId ? argumentId : this.Input?.Id;
 
         // a negative id is no new item either (it was not checked and the page failed)
-        if (id is not (null or 0) && !this.GetRepository<Category>().Exists(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID))
+        if (id is not (null or 0) && !this.Get<ICategoryAdminService>().IsBoardCategory(this.Get<ICurrentForumUser>(), id.Value))
         {
             context.Result = this.Get<ILinkBuilder>().AccessDenied();
         }

@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Class MimeType.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class MimeType
 {
     /// <summary>

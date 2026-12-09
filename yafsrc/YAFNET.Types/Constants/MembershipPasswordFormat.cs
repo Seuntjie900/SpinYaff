@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Enum MembershipPasswordFormat
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public enum MembershipPasswordFormat
 {
     /// <summary>

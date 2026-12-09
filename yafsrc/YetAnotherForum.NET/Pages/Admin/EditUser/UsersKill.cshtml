@@ -83,7 +83,7 @@
     <div class="mb-3">
 	    @Html.LocalizedText("ADMIN_EDITUSER", "DELETE_POSTS_USER")
         <strong>
-            @Model.AllPostsByUser.Count()
+            @Model.PostCount
         </strong> (<a target="_blank"text-localized-tag="VIEW_ALL" text-localized-page="ADMIN_EDITUSER" button-style="None" 
                       asp-page="@ForumPages.Search.GetPageName()"
                       asp-route-postedby="@(!Model.EditUser.UserFlags.IsGuest

@@ -22,36 +22,26 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 ///     A class which represents the ForumAccess table.
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(GroupID), nameof(ForumID))]
 public class ForumAccess : IEntity
 {
     /// <summary>
     /// Gets or sets the group id.
     /// </summary>
-    [References(typeof(Group))]
-    [Required]
     public int GroupID { get; set; }
 
     /// <summary>
     /// Gets or sets the forum id.
     /// </summary>
-    [References(typeof(Forum))]
-    [Required]
-    [Index]
     public int ForumID { get; set; }
 
     /// <summary>
     /// Gets or sets the access mask id.
     /// </summary>
-    [References(typeof(AccessMask))]
-    [Required]
     public int AccessMaskID { get; set; }
 }

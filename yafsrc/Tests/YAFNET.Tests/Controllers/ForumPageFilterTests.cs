@@ -39,6 +39,7 @@ using NSubstitute;
 using YAF.Core.BasePages;
 using YAF.Core.Extensions;
 using YAF.Core.Handlers;
+using YAF.Core.Pages;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Constants;
 using YAF.Types.EventProxies;
@@ -119,13 +120,13 @@ public class ForumPageFilterTests
         this.board.BoardSettings.RequireLogin = true;
         this.board.User.IsGuest = true;
 
-        var context = await this.RunAsync(new TestPage(ForumPages.Account_Login, account: true));
+        var context = await this.RunAsync(new TestPage(ForumPages.Account_Login));
 
         this.handlerCalls.Should().Be(1, "the handler (e.g. a login attempt) must not run twice");
         context.Result.Should().BeNull();
 
         this.board.BoardSettings.RequireLogin = false;
-        await this.RunAsync(new TestPage(ForumPages.Account_Register, account: true));
+        await this.RunAsync(new TestPage(ForumPages.Account_Register));
         this.handlerCalls.Should().Be(1, "also without the login requirement");
     }
 
@@ -148,7 +149,7 @@ public class ForumPageFilterTests
         (await this.RunAsync(new TestPage(ForumPages.Index))).Result.Should().BeSameAs(this.loginRedirect);
         this.handlerCalls.Should().Be(0);
 
-        (await this.RunAsync(new TestPage(ForumPages.Info, isProtected: false))).Result.Should().BeNull();
+        (await this.RunAsync(new TestPage(ForumPages.Privacy))).Result.Should().BeNull();
         this.handlerCalls.Should().Be(1);
     }
 
@@ -158,36 +159,36 @@ public class ForumPageFilterTests
     {
         this.board.Current.MembershipUser = null;
 
-        (await this.RunAsync(new TestPage(ForumPages.MyTopics, registered: true))).Result.Should().BeSameAs(this.loginRedirect);
+        (await this.RunAsync(new TestPage(ForumPages.MyTopics))).Result.Should().BeSameAs(this.loginRedirect);
 
         this.board.Current.MembershipUser = new AspNetUsers { Id = "alice" };
-        (await this.RunAsync(new TestPage(ForumPages.MyTopics, registered: true))).Result.Should().BeNull();
+        (await this.RunAsync(new TestPage(ForumPages.MyTopics))).Result.Should().BeNull();
     }
 
     [Test]
     [Description("Admin pages need an admin, and an admin who is no host admin needs access to the page")]
     public async Task Admin_Page_Test()
     {
-        (await this.RunAsync(new TestPage(ForumPages.Admin_Users, admin: true))).Result.Should().BeSameAs(this.accessDenied);
+        (await this.RunAsync(new TestPage(ForumPages.Admin_Users))).Result.Should().BeSameAs(this.accessDenied);
 
         this.board.PageLoad.IsAdmin = true;
-        (await this.RunAsync(new TestPage(ForumPages.Admin_Users, admin: true))).Result.Should().BeSameAs(this.infoRedirect);
+        (await this.RunAsync(new TestPage(ForumPages.Admin_Users))).Result.Should().BeSameAs(this.infoRedirect);
 
         await this.board.Current.GetRepository<AdminPageUserAccess>().InsertAsync(
             new AdminPageUserAccess { UserID = this.board.PageLoad.UserID, PageName = nameof(ForumPages.Admin_Users) });
 
-        (await this.RunAsync(new TestPage(ForumPages.Admin_Users, admin: true))).Result.Should().BeNull();
+        (await this.RunAsync(new TestPage(ForumPages.Admin_Users))).Result.Should().BeNull();
     }
 
     [Test]
     [Description("Every admin can open the admin index (dashboard), also without a saved page access (a new admin got \"Host Admin permissions required\" even there)")]
     public async Task Admin_Index_Without_Page_Access_Test()
     {
-        (await this.RunAsync(new TestPage(ForumPages.Admin_Admin, admin: true))).Result.Should().BeSameAs(this.accessDenied, "only admins");
+        (await this.RunAsync(new TestPage(ForumPages.Admin_Admin))).Result.Should().BeSameAs(this.accessDenied, "only admins");
 
         this.board.PageLoad.IsAdmin = true;
 
-        (await this.RunAsync(new TestPage(ForumPages.Admin_Admin, admin: true))).Result.Should().BeNull();
+        (await this.RunAsync(new TestPage(ForumPages.Admin_Admin))).Result.Should().BeNull();
     }
 
     [Test]
@@ -203,20 +204,28 @@ public class ForumPageFilterTests
         await this.board.Current.GetRepository<AdminPageUserAccess>().InsertAsync(
             new AdminPageUserAccess { UserID = this.board.PageLoad.UserID, PageName = hostPage.ToString() });
 
-        (await this.RunAsync(new TestPage(hostPage, admin: true))).Result.Should().BeSameAs(this.infoRedirect);
+        (await this.RunAsync(new TestPage(hostPage))).Result.Should().BeSameAs(this.infoRedirect);
 
         this.board.PageUser.Flags |= (int)UserFlags.Flags.IsHostAdmin;
 
-        (await this.RunAsync(new TestPage(hostPage, admin: true))).Result.Should().BeNull();
+        (await this.RunAsync(new TestPage(hostPage))).Result.Should().BeNull();
     }
 
     [Test]
-    [Description("The register page is closed when registrations are disabled")]
+    [Description("The register page is closed when registrations are disabled, also its post (the register page is an account page)")]
     public async Task Registrations_Disabled_Test()
     {
+        (await this.RunAsync(new TestPage(ForumPages.Account_Register))).Result.Should().BeNull();
+        this.handlerCalls.Should().Be(1);
+
         this.board.BoardSettings.DisableRegistrations = true;
 
+        (await this.RunAsync(new TestPage(ForumPages.Account_Register))).Result.Should()
+            .BeSameAs(this.accessDenied);
+        this.handlerCalls.Should().Be(0, "the registration must not be created");
+
         (await this.RunAsync(new TestPage(ForumPages.Account_Register))).Result.Should().BeSameAs(this.accessDenied);
+        (await this.RunAsync(new TestPage(ForumPages.Account_Login))).Result.Should().BeNull();
     }
 
     [Test]
@@ -230,12 +239,19 @@ public class ForumPageFilterTests
     [TestCase(ForumPages.Admin_RegisterUser, false)]
     public async Task Host_Manages_Accounts_Denied_Pages_Test(ForumPages page, bool account)
     {
-        (await this.RunAsync(new TestPage(page, account: account))).Result.Should().BeNull("the flag is off");
+        BuiltInPageDescriptorProvider.Get(page).Security.IsAccountPage.Should().Be(account);
+
+        // a host admin, so the admin and profile pages are open when the flag is off
+        this.board.Current.MembershipUser = new AspNetUsers { Id = "alice" };
+        this.board.PageLoad.IsAdmin = true;
+        this.board.PageUser.Flags |= (int)UserFlags.Flags.IsHostAdmin;
+
+        (await this.RunAsync(new TestPage(page))).Result.Should().BeNull("the flag is off");
         this.handlerCalls.Should().Be(1);
 
         this.board.Configuration.HostManagesAccounts = true;
 
-        (await this.RunAsync(new TestPage(page, account: account))).Result.Should().BeSameAs(this.accessDenied);
+        (await this.RunAsync(new TestPage(page))).Result.Should().BeSameAs(this.accessDenied);
         this.handlerCalls.Should().Be(0);
     }
 
@@ -247,7 +263,7 @@ public class ForumPageFilterTests
     {
         this.board.Configuration.HostManagesAccounts = true;
 
-        (await this.RunAsync(new TestPage(page, account: true))).Result.Should().BeNull();
+        (await this.RunAsync(new TestPage(page))).Result.Should().BeNull();
         this.handlerCalls.Should().Be(1);
     }
 
@@ -448,19 +464,9 @@ public class ForumPageFilterTests
 
     private sealed class TestPage : ForumPage
     {
-        public TestPage(
-            ForumPages page,
-            bool account = false,
-            bool admin = false,
-            bool registered = false,
-            bool isProtected = true,
-            bool withoutDatabase = false)
+        public TestPage(ForumPages page, bool withoutDatabase = false)
             : base("DEFAULT", page)
         {
-            this.IsAccountPage = account;
-            this.IsAdminPage = admin;
-            this.IsRegisteredPage = registered;
-            this.IsProtected = isProtected;
             this.NoDataBase = withoutDatabase;
         }
 

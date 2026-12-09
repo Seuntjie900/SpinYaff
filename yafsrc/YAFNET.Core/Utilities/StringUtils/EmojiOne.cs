@@ -27,7 +27,7 @@ using System.Text.RegularExpressions;
 /// <summary>
 /// Helper class for converting Emoji to different formats.
 /// </summary>
-public static partial class EmojiOne
+internal static partial class EmojiOne
 {
     /// <summary>
     /// Converts short name emojis to unicode, useful for sending emojis back to mobile devices.

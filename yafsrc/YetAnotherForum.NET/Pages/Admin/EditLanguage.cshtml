@@ -53,6 +53,28 @@
                     }
                 </div>
             </div>
+
+            @if (Model.ExtensionPages.Count > 0)
+            {
+                <div class="card mt-3 language-extension-pages">
+                    <div class="card-header">
+                        @Html.Icon("puzzle-piece")@Html.LocalizedText("ADMIN_EDITLANGUAGE", "EXTENSION_PAGES")
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        @foreach (var source in Model.ExtensionPages)
+                        {
+                            <li class="list-group-item">
+                                <strong>@source.Source</strong>
+                                @if (source.Fallback)
+                                {
+                                    <span class="small text-body-secondary ms-1">(@Html.LocalizedText("ADMIN_EDITLANGUAGE", "EXTENSION_FALLBACK"))</span>
+                                }
+                                <div class="small text-break">@string.Join(", ", source.Pages)</div>
+                            </li>
+                        }
+                    </ul>
+                </div>
+            }
         </div>
 
         <div class="col-lg-8 col-xl-9">

@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// <summary>
 /// Quote Block regular express replace
 /// </summary>
-public partial class QuoteRegexReplaceRule : VariableRegexReplaceRule
+internal partial class QuoteRegexReplaceRule : VariableRegexReplaceRule
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="QuoteRegexReplaceRule" /> class.

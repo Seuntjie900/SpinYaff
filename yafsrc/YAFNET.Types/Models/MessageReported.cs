@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,14 +33,11 @@ public class MessageReported : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("MessageID")]
-    [Required]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the message.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Message { get; set; }
 
     /// <summary>

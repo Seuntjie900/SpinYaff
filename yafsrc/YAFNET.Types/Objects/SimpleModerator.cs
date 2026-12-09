@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Objects;
 
 /// <summary>
@@ -129,6 +127,5 @@ public class SimpleModerator
     /// <summary>
     /// Gets or sets the selected forum id.
     /// </summary>
-    [Ignore]
     public string SelectedForumId { get; set; }
 }

@@ -22,10 +22,12 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
+using System.Threading.Tasks;
+
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -42,36 +44,8 @@ public static class ReplaceWordsRepositoryExtensions
     /// <param name="goodWord">The good word.</param>
     /// <param name="boardId">The board identifier.</param>
     /// <returns>False if the bad word is already a replace word of the board.</returns>
-    public async static Task<bool> SaveAsync(
-        this IRepository<ReplaceWords> repository,
-        int? replaceWordId,
-        string badWord,
-        string goodWord,
-        int? boardId = null)
+    public static Task<bool> SaveAsync(this IRepository<ReplaceWords> repository, int? replaceWordId, string badWord, string goodWord, int? boardId = null)
     {
-        // an id of another board is not changed
-        var saveBoardId = boardId ?? repository.BoardID;
-
-        if (replaceWordId is > 0 && !await repository.ExistsAsync(x => x.ID == replaceWordId && x.BoardID == saveBoardId))
-        {
-            return true;
-        }
-
-        // the bad word of another entry (also when an entry is changed to it)
-        if (await repository.ExistsAsync(x => x.BoardID == saveBoardId && x.BadWord == badWord && x.ID != (replaceWordId ?? 0)))
-        {
-            return false;
-        }
-
-        await repository.UpsertAsync(
-            new ReplaceWords
-            {
-                BoardID = saveBoardId,
-                ID = replaceWordId ?? 0,
-                BadWord = badWord,
-                GoodWord = goodWord
-            });
-
-        return true;
+        return repository.Stores.Get<IReplaceWordsStore>().SaveAsync(replaceWordId, badWord, goodWord, boardId);
     }
 }

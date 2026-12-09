@@ -27,7 +27,7 @@ namespace YAF.Core.Data;
 /// <summary>
 /// Command Text Helpers
 /// </summary>
-public static class CommandTextHelpers
+internal static class CommandTextHelpers
 {
     /// <summary>
     /// Gets command text replaced with {databaseOwner} and {objectQualifier}.

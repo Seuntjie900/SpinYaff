@@ -32,16 +32,15 @@ using System.Threading.Tasks;
 
 using Core.Extensions;
 using Core.Helpers;
-using Core.Model;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using Types.EventProxies;
 using Types.Extensions;
-using Types.Interfaces.Events;
 using Types.Models;
 
 using YAF.Core.Context;
+using YAF.Core.Notifications;
+using YAF.Types.Notifications;
 
 /// <summary>
 /// User Page To Manage Email Subscriptions
@@ -103,6 +102,52 @@ public class SubscriptionsModel : ProfilePage
     /// Gets or sets the number of the watched topics.
     /// </summary>
     public int TopicCount { get; set; }
+
+    /// <summary>
+    /// Gets or sets the notification settings of the user (the types the user can choose a channel of), by category.
+    /// </summary>
+    public List<IGrouping<string, NotificationPreference>> Preferences { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the channels of the notification settings (the columns).
+    /// </summary>
+    public List<NotificationChannels> PreferenceChannels { get; set; } = [];
+
+    /// <summary>
+    /// The name of the checkboxes of the channels of a notification type.
+    /// </summary>
+    /// <param name="type">The type.</param>
+    /// <returns>The name.</returns>
+    public static string ChannelsName(NotificationType type)
+    {
+        return $"Channels[{type.Key}]";
+    }
+
+    /// <summary>
+    /// Gets the name of a channel.
+    /// </summary>
+    /// <param name="channel">The channel.</param>
+    /// <returns>The name.</returns>
+    public string GetChannelName(NotificationChannels channel)
+    {
+        var name = Enum.IsDefined(channel) ? channel.ToString().ToUpperInvariant() : ((int)channel).ToString();
+
+        return this.Get<ILocalization>().GetTextExists("NOTIFICATION", $"CHANNEL_{name}")
+                   ? this.GetText("NOTIFICATION", $"CHANNEL_{name}")
+                   : name;
+    }
+
+    /// <summary>
+    /// Gets the name of a category of notification types.
+    /// </summary>
+    /// <param name="category">The category.</param>
+    /// <returns>The name.</returns>
+    public string GetCategoryName(string category)
+    {
+        var tag = $"CATEGORY_{category.ToUpperInvariant()}";
+
+        return this.Get<ILocalization>().GetTextExists("NOTIFICATION", tag) ? this.GetText("NOTIFICATION", tag) : category;
+    }
 
     /// <summary>
     /// Create the Page links.
@@ -181,21 +226,82 @@ public class SubscriptionsModel : ProfilePage
 
         this.UpdateSubscribeUi(selectedValue);
 
-        var autoWatchTopicsEnabled = selectedValue == UserNotificationSetting.TopicsIPostToOrSubscribeTo;
+        // save the settings (the digest keeps its value when the digest is turned off)...
+        var result = await this.Get<ISubscriptionService>().UpdateNotificationSettingsAsync(
+            this.Get<ICurrentForumUser>(),
+            selectedValue,
+            this.Input.DailyDigestEnabled);
 
-        // the digest option is not shown (and not sent) when the digest is turned off, the user keeps the value
-        var dailyDigest = this.PageBoardContext.BoardSettings.AllowDigestEmail
-                              ? this.Input.DailyDigestEnabled
-                              : this.PageBoardContext.PageUser.DailyDigest;
+        if (this.NotifyIfFailed(result))
+        {
+            return;
+        }
 
-        // save the settings...
-        await this.GetRepository<User>().SaveNotificationAsync(
-            this.PageBoardContext.PageUserID,
-            autoWatchTopicsEnabled,
-            selectedValue.ToInt(),
-            dailyDigest);
+        this.PageBoardContext.Notify(this.GetText("SAVED_NOTIFICATION_SETTING"), MessageTypes.success);
+    }
 
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.PageBoardContext.PageUserID));
+    /// <summary>
+    /// Saves the notification settings: the channels of each notification type.
+    /// </summary>
+    /// <param name="forums">
+    /// The forums.
+    /// </param>
+    /// <param name="topics">
+    /// The topics.
+    /// </param>
+    public async Task OnPostSaveNotificationsAsync(int forums = 0, int topics = 0)
+    {
+        await this.BindDataAsync();
+
+        await this.BindDataForumsAsync(forums);
+        await this.BindDataTopicsAsync(topics);
+
+        this.UpdateSubscribeUi(this.GetSelectedNotificationType());
+
+        var actor = this.Get<ICurrentForumUser>();
+        var preferences = (await this.Get<ISubscriptionService>().GetPreferencesAsync(actor))
+            .ToDictionary(p => p.Type.Key, StringComparer.OrdinalIgnoreCase);
+
+        // the types of the page (the values are sent by the client: only the types the user can change)
+        foreach (var key in this.Request.Form["NotificationTypeKeys"].Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            if (key is null || !preferences.TryGetValue(key, out var preference) || preference.Available == NotificationChannels.None)
+            {
+                continue;
+            }
+
+            var posted = NotificationChannels.None;
+
+            foreach (var value in this.Request.Form[ChannelsName(preference.Type)])
+            {
+                if (int.TryParse(value, out var channel))
+                {
+                    posted |= (NotificationChannels)channel;
+                }
+            }
+
+            // the channels the user can't change keep their value: the mandatory channels are on, the channels the
+            // board does not offer (now) keep the stored or default value
+            var type = preference.Type;
+            var kept = (preference.Effective & type.Mandatory)
+                       | ((preference.Stored ?? type.DefaultEnabled) & type.Supported & ~preference.Available & ~type.Mandatory);
+
+            var channels = (posted & preference.Available) | kept;
+            var current = (preference.Effective & preference.Available) | kept;
+
+            // unchanged settings are not stored: they keep following the defaults (e.g. the settings for the forum notifications)
+            if (channels != current)
+            {
+                var result = await this.Get<ISubscriptionService>().SetPreferenceAsync(actor, key, channels);
+
+                if (this.NotifyIfFailed(result))
+                {
+                    return;
+                }
+            }
+        }
+
+        await this.BindPreferencesAsync();
 
         this.PageBoardContext.Notify(this.GetText("SAVED_NOTIFICATION_SETTING"), MessageTypes.success);
     }
@@ -216,8 +322,7 @@ public class SubscriptionsModel : ProfilePage
         if (items.Count != 0)
         {
             // only own subscriptions (the ids are sent by the client)
-            var deleted = await this.GetRepository<WatchForum>().DeleteAsync(
-                w => items.Contains(w.ID) && w.UserID == this.PageBoardContext.PageUserID);
+            var deleted = (await this.Get<ISubscriptionService>().UnwatchForumsAsync(this.Get<ICurrentForumUser>(), items)).Value;
 
             // the forums were removed without a message
             this.PageBoardContext.SessionNotify(this.GetTextFormatted("UNSUBSCRIBED", deleted), MessageTypes.success);
@@ -246,8 +351,7 @@ public class SubscriptionsModel : ProfilePage
         if (items.Count != 0)
         {
             // only own subscriptions (the ids are sent by the client)
-            var deleted = await this.GetRepository<WatchTopic>().DeleteAsync(
-                w => items.Contains(w.ID) && w.UserID == this.PageBoardContext.PageUserID);
+            var deleted = (await this.Get<ISubscriptionService>().UnwatchTopicsAsync(this.Get<ICurrentForumUser>(), items)).Value;
 
             // the topics were removed without a message
             this.PageBoardContext.SessionNotify(this.GetTextFormatted("UNSUBSCRIBED", deleted), MessageTypes.success);
@@ -303,8 +407,38 @@ public class SubscriptionsModel : ProfilePage
 
         if (this.Get<VapidConfiguration>().IsPwaEnabled())
         {
-            this.DeviceSubscriptions = await this.GetRepository<DeviceSubscription>().GetSubscriptionsByUserAsync(this.PageBoardContext.PageUserID);
+            this.DeviceSubscriptions = await this.Get<ISubscriptionService>().GetDeviceSubscriptionsAsync(this.Get<ICurrentForumUser>());
         }
+
+        await this.BindPreferencesAsync();
+    }
+
+    /// <summary>
+    /// Binds the notification settings: the types the user can choose a channel of, the types of the moderators only
+    /// for moderators.
+    /// </summary>
+    private async Task BindPreferencesAsync()
+    {
+        var preferences = await this.Get<ISubscriptionService>().GetPreferencesAsync(this.Get<ICurrentForumUser>());
+
+        var moderator = this.PageBoardContext.IsAdmin || this.PageBoardContext.IsModeratorInAnyForum;
+
+        var shown = preferences.Where(
+            p => p.Available != NotificationChannels.None
+                 && (moderator || p.Type.Category != CoreNotificationTypes.ModerationCategory)
+                 && (p.Type.Key != NotificationTypeKeys.AchievementUnlocked
+                     || this.PageBoardContext.BoardSettings.EnableAchievements)).ToList();
+
+        // the channels of the forum and of the extensions
+        var columns = shown.Aggregate(NotificationChannels.None, (all, p) => all | p.Available | p.Type.Mandatory);
+
+        this.PreferenceChannels =
+        [
+            .. this.Get<IEnumerable<INotificationChannel>>().Select(c => c.Channel).Where(c => columns.HasFlag(c))
+                .Distinct().OrderBy(c => (int)c)
+        ];
+
+        this.Preferences = [.. shown.GroupBy(p => p.Type.Category ?? string.Empty)];
     }
 
     /// <summary>
@@ -333,14 +467,14 @@ public class SubscriptionsModel : ProfilePage
             pageIndex--;
         }
 
-        var list = await this.GetRepository<WatchForum>().ListAsync(
-            this.PageBoardContext.PageUserID,
+        var (list, count) = await this.Get<ISubscriptionService>().GetWatchedForumsAsync(
+            this.Get<ICurrentForumUser>(),
             pageIndex,
             this.SizeForums);
 
         this.ClearPostedList("Input.Forums");
 
-        this.ForumCount = (int)await this.GetRepository<WatchForum>().CountAsync(w => w.UserID == this.PageBoardContext.PageUserID);
+        this.ForumCount = count;
 
         if (list is null)
         {
@@ -363,14 +497,14 @@ public class SubscriptionsModel : ProfilePage
             pageIndex--;
         }
 
-        var list = await this.GetRepository<WatchTopic>().ListAsync(
-            this.PageBoardContext.PageUserID,
+        var (list, count) = await this.Get<ISubscriptionService>().GetWatchedTopicsAsync(
+            this.Get<ICurrentForumUser>(),
             pageIndex,
             this.SizeTopics);
 
         this.ClearPostedList("Input.Topics");
 
-        this.TopicCount = (int)await this.GetRepository<WatchTopic>().CountAsync(w => w.UserID == this.PageBoardContext.PageUserID);
+        this.TopicCount = count;
 
         if (list is null)
         {

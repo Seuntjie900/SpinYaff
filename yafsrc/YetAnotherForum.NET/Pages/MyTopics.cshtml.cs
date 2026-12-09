@@ -32,7 +32,6 @@ using Microsoft.AspNetCore.Mvc.ViewFeatures;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
-using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
@@ -223,24 +222,13 @@ public class MyTopicsModel : ForumPageRegistered
     /// </param>
     private List<PagedTopic> GetTopicsList(int modeValue, DateTime sinceDate, int pageIndex, int size)
     {
-        return modeValue.ToEnum<TopicListMode>() switch
-        {
-            TopicListMode.Active => this.GetRepository<Topic>()
-                .ListActivePaged(this.PageBoardContext.PageUserID, sinceDate, DateTime.UtcNow, pageIndex,
-                    size, this.PageBoardContext.BoardSettings.UseReadTrackingByDatabase),
-            TopicListMode.Unanswered => this.GetRepository<Topic>()
-                .ListUnansweredPaged(this.PageBoardContext.PageUserID, sinceDate, DateTime.UtcNow,
-                    pageIndex, size, this.PageBoardContext.BoardSettings.UseReadTrackingByDatabase),
-            TopicListMode.Watch => this.GetRepository<Topic>()
-                .ListWatchedPaged(this.PageBoardContext.PageUserID, sinceDate, DateTime.UtcNow, pageIndex,
-                    size, this.PageBoardContext.BoardSettings.UseReadTrackingByDatabase),
-            TopicListMode.User => this.GetRepository<Topic>()
-                .ListByUserPaged(this.PageBoardContext.PageUserID, sinceDate, DateTime.UtcNow, pageIndex,
-                    size, this.PageBoardContext.BoardSettings.UseReadTrackingByDatabase),
-
-            // the mode comes from the client
-            _ => []
-        };
+        // the mode comes from the client (an unknown mode is an empty list)
+        return this.Get<ITopicQueryService>().GetTopicList(
+            this.Get<ICurrentForumUser>(),
+            modeValue.ToEnum<TopicListMode>(),
+            sinceDate,
+            pageIndex,
+            size);
     }
 
     /// <summary>

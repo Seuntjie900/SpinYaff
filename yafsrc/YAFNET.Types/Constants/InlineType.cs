@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The inline type.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public enum InlineType
 {
     /// <summary>

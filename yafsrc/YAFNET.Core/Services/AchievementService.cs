@@ -243,11 +243,7 @@ public class AchievementService(IServiceLocator serviceLocator) : IAchievementSe
     /// <inheritdoc />
     public async Task<int> CheckBoardAsync(int boardId)
     {
-        var userIds = await this.GetRepository<User>().DbAccess.ExecuteAsync(
-                          db => db.ColumnAsync<int>(
-                              db.From<User>().Where(
-                                      u => u.BoardID == boardId && (u.Flags & 4) != 4 && (u.Flags & 2) == 2)
-                                  .Select(u => u.ID)));
+        var userIds = await this.GetRepository<User>().GetApprovedUserIdsAsync(boardId);
 
         var count = 0;
 

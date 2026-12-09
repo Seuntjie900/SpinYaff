@@ -27,12 +27,8 @@ using System.Threading.Tasks;
 namespace YAF.Pages;
 
 using System.Collections.Generic;
-using System.Linq;
-
-using ServiceStack.OrmLite;
 
 using Core.Extensions;
-using Core.Model;
 
 using Types.Extensions;
 using Types.Models;
@@ -102,15 +98,10 @@ public class AlbumsModel : ForumPage
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
 
-        this.AlbumUser = await this.GetRepository<User>().GetByIdAsync(u);
+        // an unknown or not approved user
+        this.AlbumUser = await this.Get<IAlbum>().GetAlbumOwnerAsync(u);
 
         if (this.AlbumUser is null)
-        {
-            // No such user exists
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
-        }
-
-        if (!this.AlbumUser.UserFlags.IsApproved)
         {
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
@@ -131,8 +122,8 @@ public class AlbumsModel : ForumPage
     /// </param>
     private async Task<IActionResult> BindDataAsync(int userId)
     {
-        // set the Data table
-        var albums = this.GetRepository<UserAlbum>().ListByUserPaged(
+        // with the number of the images of each album
+        var (albums, imageCounts) = this.Get<IAlbum>().GetAlbumsPaged(
             userId,
             this.PageBoardContext.PageIndex,
             this.PageBoardContext.BoardSettings.AlbumsPerPage);
@@ -140,21 +131,7 @@ public class AlbumsModel : ForumPage
         if (!albums.NullOrEmpty())
         {
             this.Albums = albums;
-
-            // the number of the images of each album (one query)
-            var ids = albums.Select(x => x.ID).ToList();
-
-            this.ImageCounts = this.GetRepository<UserAlbumImage>().DbAccess.Execute(
-                db =>
-                {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserAlbumImage>();
-
-                    expression.Where(x => Sql.In(x.AlbumID, ids))
-                        .GroupBy(x => x.AlbumID)
-                        .Select(x => new { x.AlbumID, Count = Sql.Count(x.ID) });
-
-                    return db.Connection.Dictionary<int, int>(expression);
-                });
+            this.ImageCounts = imageCounts;
         }
         else
         {
@@ -166,9 +143,7 @@ public class AlbumsModel : ForumPage
             this.Albums = [];
         }
 
-        var userAlbum = (int)(await this.GetRepository<User>().MaxAlbumDataAsync(
-            this.PageBoardContext.PageUserID,
-            this.PageBoardContext.PageBoardID)).UserAlbum;
+        var userAlbum = (await this.Get<IAlbum>().GetLimitsAsync(this.Get<ICurrentForumUser>())).Albums;
 
         // Show Albums Max Info
         if (this.AlbumUser.ID != this.PageBoardContext.PageUserID)

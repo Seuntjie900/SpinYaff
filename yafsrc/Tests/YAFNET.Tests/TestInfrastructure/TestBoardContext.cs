@@ -41,6 +41,7 @@ using YAF.Core.Data;
 using YAF.Core.Extensions;
 using YAF.Core.Model;
 using YAF.Core.Services;
+using YAF.Core.Security;
 using YAF.Types;
 using YAF.Types.Flags;
 using YAF.Types.Interfaces;
@@ -50,6 +51,7 @@ using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
+using YAF.Types.Pages;
 
 /// <summary>
 /// Builds a minimal Autofac container and wires it into <see cref="BoardContext.Current"/>
@@ -109,15 +111,71 @@ public sealed class TestBoardContext : IDisposable
         builder.RegisterType<CurrentBoardId>().As<IHaveBoardID>().SingleInstance();
         builder.RegisterInstance(this.Search).As<ISearch>();
         builder.RegisterInstance(this.LinkBuilder).As<ILinkBuilder>();
+        builder.RegisterInstance(TestPageRegistry.Instance).As<IPageRegistry>();
+        builder.RegisterAssemblyTypes(typeof(PageSecurityPipeline).Assembly).AssignableTo<IPageSecurityRule>()
+            .Where(t => !t.IsAbstract).As<IPageSecurityRule>().InstancePerLifetimeScope();
+        builder.RegisterType<PageSecurityPipeline>().As<IPageSecurityPipeline>().InstancePerLifetimeScope();
+        builder.RegisterType<Core.Navigation.CoreNavigationContributor>().As<Types.Navigation.INavigationContributor>()
+            .InstancePerLifetimeScope();
+        builder.RegisterType<Core.Navigation.NavigationService>().As<Types.Navigation.INavigationService>()
+            .InstancePerLifetimeScope();
+        builder.RegisterType<Core.Security.Authorization.ForumAuthorization>().As<Core.Security.Authorization.IForumAuthorization>()
+            .InstancePerLifetimeScope();
         builder.RegisterInstance(this.Notifications).As<ISendNotification>();
 
         if (useDatabase)
         {
             this.Database = new TestDatabase();
 
-            builder.RegisterInstance(this.Database.DbAccess).As<IDbAccess>();
+            // the EF engine of the forum (50-14) on the test database
+            builder.RegisterModule(new global::YAF.Data.EF.Infrastructure.EfDataModule());
+            builder.RegisterInstance(this.Database.Factory).As<global::YAF.Data.EF.Infrastructure.IYafDbContextFactory>();
+
+            // the legacy upgrade steps run on OrmLite (YAFNET.Data.Legacy), on the same database
+            builder.RegisterInstance(LegacyTestDatabase.CreateDbAccess(this.Database.ConnectionString)).As<IDbAccess>();
             builder.RegisterGeneric(typeof(BasicRepository<>)).As(typeof(IRepository<>)).InstancePerDependency();
+            DataStoreRegistration.RegisterStores(builder);
+            builder.RegisterModule(new global::YAF.Data.Legacy.LegacyModule());
+
+            // the business services every page relies on (they read the database)
+            // per dependency: the tests act like several requests in one container, the rights are cached per request
+            builder.RegisterType<Core.Services.Access.ForumAccessService>().As<IForumAccessService>()
+                .InstancePerDependency();
+            builder.RegisterType<Core.Services.Posting.PostingService>().As<IPostingService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Posting.TopicService>().As<ITopicService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Queries.TopicQueryService>().As<ITopicQueryService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Queries.ForumQueryService>().As<IForumQueryService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Moderation.ModerationService>().As<IModerationService>()
+                .InstancePerLifetimeScope();
+
+            // the services of the user controllers (polls, albums, attachments, members)
+            builder.RegisterType<Core.Services.PollService>().AsSelf().As<IPollService>().InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Album>().As<IAlbum>().InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Profiles.AttachmentService>().As<IAttachmentService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Profiles.MemberQueryService>().As<IMemberQueryService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Profiles.SubscriptionService>().As<ISubscriptionService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Social.UserNotificationService>().As<IUserNotificationService>()
+                .InstancePerLifetimeScope();
+
+            // the notification pipeline (40-x): the notifications of the forum are sent through it
+            NotificationPipeline.Register(builder);
+
+            // the admin services (the admin pages and the modal controllers): each class as its interface
+            builder.RegisterAssemblyTypes(typeof(Core.Services.Admin.BanAdminService).Assembly)
+                .Where(t => t.Namespace == "YAF.Core.Services.Admin" && t.IsClass && !t.IsAbstract)
+                .As(t => t.GetInterfaces().Where(i => i.Name == $"I{t.Name}"))
+                .InstancePerLifetimeScope();
         }
+
+        builder.RegisterType<Core.Services.Actors.CurrentForumUser>().As<ICurrentForumUser>()
+            .InstancePerLifetimeScope();
 
         configure?.Invoke(builder);
 
@@ -143,9 +201,10 @@ public sealed class TestBoardContext : IDisposable
     public DefaultHttpContext HttpContext { get; } = CreateHttpContext();
 
     /// <summary>
-    /// Gets the board configuration (the appsettings <c>BoardConfiguration</c> section, always registered in production).
+    /// Gets the board configuration (the appsettings <c>BoardConfiguration</c> section, always registered in production),
+    /// with the provider name of the test database.
     /// </summary>
-    public BoardConfiguration Configuration { get; } = new();
+    public BoardConfiguration Configuration { get; } = new() { ConnectionProviderName = "Microsoft.Data.Sqlite" };
 
     /// <summary>
     /// Gets the fake localization (returns <c>[PAGE.TAG]</c> for unknown texts).

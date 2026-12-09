@@ -24,9 +24,9 @@
 
 namespace YAF.Tests.Services;
 
-using Microsoft.Extensions.Logging;
+using System.Text.Json.Nodes;
 
-using Newtonsoft.Json.Linq;
+using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
 using YAF.Core.Logger;
@@ -242,8 +242,8 @@ public class DbLoggerTests
         return [.. this.board.Current.GetRepository<EventLog>().Get(_ => true).OrderBy(e => e.ID)];
     }
 
-    private static JObject Description(EventLog entry)
+    private static JsonNode Description(EventLog entry)
     {
-        return JObject.Parse(entry.Description);
+        return JsonNode.Parse(entry.Description);
     }
 }

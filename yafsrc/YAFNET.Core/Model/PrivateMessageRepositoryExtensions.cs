@@ -28,6 +28,8 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -36,7 +38,7 @@ using YAF.Types.Models;
 public static class PrivateMessageRepositoryExtensions
 {
     /// <param name="repository">The repository.</param>
-    extension(IRepository<PrivateMessage> repository)
+        extension(IRepository<PrivateMessage> repository)
     {
         /// <summary>
         /// Get conversation with user A (userId) and user B (toUserId)
@@ -44,38 +46,9 @@ public static class PrivateMessageRepositoryExtensions
         /// <param name="userId">The from user identifier.</param>
         /// <param name="toUserId">The to user identifier.</param>
         /// <returns>Returns the Conversation as List</returns>
-        public async Task<List<PrivateMessage>> GetConversationAsync(int userId,
-            int toUserId)
+        public Task<List<PrivateMessage>> GetConversationAsync(int userId, int toUserId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
-
-            // Get conversations from From user to To User
-            expression.Where(p => p.FromUserId == userId && p.ToUserId == toUserId && (p.Flags & 2) != 2)
-                .Select<PrivateMessage>(p => p);
-
-            var expression2 = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
-
-            // Get conversations from To user to From User
-            expression2.Where(p => p.ToUserId == userId && p.FromUserId == toUserId && (p.Flags & 4) != 4)
-                .Select<PrivateMessage>(p => p);
-
-            // clear lazy data.
-            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
-
-            // Mark all to messages as read
-            await repository.DbAccess.ExecuteAsync(
-                db =>
-                {
-                    var updateExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
-
-                    return db.ExecuteSqlAsync(
-                        $" update {updateExpression.Table<PrivateMessage>()} set {updateExpression.Column<PrivateMessage>(x => x.Flags)} = {updateExpression.Column<PrivateMessage>(x => x.Flags)} | 1 where {updateExpression.Column<PrivateMessage>(x => x.FromUserId)} = {toUserId} and {updateExpression.Column<PrivateMessage>(x => x.ToUserId)} = {userId}");
-                });
-
-            var list = await repository.DbAccess.ExecuteAsync(
-                db => db.SelectAsync(expression.UnionAll(expression2)));
-
-            return [.. list.OrderBy(x => x.ID)];
+            return repository.Stores.Get<IPrivateMessageStore>().GetConversationAsync(userId, toUserId);
         }
 
         /// <summary>
@@ -83,34 +56,9 @@ public static class PrivateMessageRepositoryExtensions
         /// </summary>
         /// <param name="userId">The from user identifier.</param>
         /// <param name="toUserId">The to user identifier.</param>
-        public async Task DeleteConversationAsync(int userId,
-            int toUserId)
+        public Task DeleteConversationAsync(int userId, int toUserId)
         {
-            // Delete From UserId
-            await repository.DbAccess.ExecuteAsync(
-                db =>
-                {
-                    var updateExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
-
-                    return db.ExecuteSqlAsync(
-                        $" update {updateExpression.Table<PrivateMessage>()} set {updateExpression.Column<PrivateMessage>(x => x.Flags)} = {updateExpression.Column<PrivateMessage>(x => x.Flags)} | 2 where {updateExpression.Column<PrivateMessage>(x => x.FromUserId)} = {userId} and {updateExpression.Column<PrivateMessage>(x => x.ToUserId)} = {toUserId}");
-                });
-
-            await repository.DeleteAsync(
-                x => x.FromUserId == userId && x.ToUserId == toUserId && (x.Flags & 4) == 4 && (x.Flags & 2) == 2);
-
-            // Delete to UserId
-            await repository.DbAccess.ExecuteAsync(
-                db =>
-                {
-                    var updateExpression = OrmLiteConfig.DialectProvider.SqlExpression<PrivateMessage>();
-
-                    return db.ExecuteSqlAsync(
-                        $" update {updateExpression.Table<PrivateMessage>()} set {updateExpression.Column<PrivateMessage>(x => x.Flags)} = {updateExpression.Column<PrivateMessage>(x => x.Flags)} | 4 where {updateExpression.Column<PrivateMessage>(x => x.ToUserId)} = {userId} and {updateExpression.Column<PrivateMessage>(x => x.FromUserId)} = {toUserId}");
-                });
-
-            await repository.DeleteAsync(
-                x => x.ToUserId == userId && x.FromUserId == toUserId && (x.Flags & 4) == 4 && (x.Flags & 2) == 2);
+            return repository.Stores.Get<IPrivateMessageStore>().DeleteConversationAsync(userId, toUserId);
         }
 
         /// <summary>
@@ -118,37 +66,9 @@ public static class PrivateMessageRepositoryExtensions
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <returns>Returns the User List</returns>
-        public async Task<List<User>> GetUserListAsync(int userId)
+        public Task<List<User>> GetUserListAsync(int userId)
         {
-            var list = await repository.DbAccess.ExecuteAsync(
-                db =>
-                {
-                    var expression = db.From<PrivateMessage>(db.TableAlias("from"));
-
-                    expression.Where(
-                        from => Sql.TableAlias(from.FromUserId, "from") == userId
-                                && (Sql.TableAlias(from.Flags, "from") & 2) != 2);
-
-                    // Get from user friends
-                    expression.Join<User>(
-                            (from, u) => u.ID == Sql.TableAlias(from.ToUserId, "from") && u.ID != userId)
-                        .Select<User>(u => u);
-
-                    var expression2 = db.From<PrivateMessage>(db.TableAlias("to"));
-
-                    expression2.Where(
-                        to => Sql.TableAlias(to.ToUserId, "to") == userId
-                              && (Sql.TableAlias(to.Flags, "to") & 4) != 4);
-
-                    // Get from user friends
-                    expression2.Join<User>(
-                            (to, u) => u.ID == Sql.TableAlias(to.FromUserId, "to") && u.ID != userId)
-                        .Select<User>(u => u);
-
-                    return db.SelectAsync<User, PrivateMessage>(expression.UnionAll(expression2));
-                });
-
-            return [.. list.DistinctBy(x => x.ID).OrderBy(x => x.Name)];
+            return repository.Stores.Get<IPrivateMessageStore>().GetUserListAsync(userId);
         }
 
         /// <summary>
@@ -156,24 +76,9 @@ public static class PrivateMessageRepositoryExtensions
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <returns>A Task&lt;User&gt; representing the asynchronous operation.</returns>
-        public async Task<User> GetLatestConversationUserAsync(int userId)
+        public Task<User> GetLatestConversationUserAsync(int userId)
         {
-            var list = await repository.DbAccess.ExecuteAsync(db =>
-            {
-                var expression = db.From<PrivateMessage>(db.TableAlias("from"));
-
-                expression.Where(from =>
-                    Sql.TableAlias(from.ToUserId, "from") == userId && (Sql.TableAlias(from.Flags, "from") & 4) != 4 &&
-                    (Sql.TableAlias(from.Flags, "from") & 1) != 1);
-
-                expression.Join<User>((from, u) => u.ID == Sql.TableAlias(from.FromUserId, "from"));
-
-                expression.Select<User>(u => u);
-
-                return db.SelectAsync<User>(expression);
-            });
-
-            return list.LastOrDefault();
+            return repository.Stores.Get<IPrivateMessageStore>().GetLatestConversationUserAsync(userId);
         }
 
         /// <summary>
@@ -185,21 +90,7 @@ public static class PrivateMessageRepositoryExtensions
         /// </param>
         public Task<int> PruneAllAsync(int boardId, int days)
         {
-            days = Math.Max(days, 1);
-
-            return repository.DbAccess.ExecuteAsync(
-                db =>
-                {
-                    var q = db.From<PrivateMessage>();
-
-                    q.Where(
-                        $"{OrmLiteConfig.DialectProvider.DateDiffFunction("dd", q.Column<PrivateMessage>(b1 => b1.Created, true), OrmLiteConfig.DialectProvider.GetUtcDateFunction())} > {days}");
-
-                    // only the messages of this board
-                    q.And(m => Sql.In(m.FromUserId, db.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID)));
-
-                    return db.DeleteAsync(q);
-                });
+            return repository.Stores.Get<IPrivateMessageStore>().PruneAllAsync(boardId, days);
         }
 
         /// <summary>
@@ -209,15 +100,27 @@ public static class PrivateMessageRepositoryExtensions
         /// <returns>The number of messages.</returns>
         public long CountBoardMessages(int boardId)
         {
-            return repository.DbAccess.Execute(
-                db =>
-                {
-                    var q = db.Connection.From<PrivateMessage>()
-                        .Where(m => (m.Flags & 2) != 2 || (m.Flags & 4) != 4)
-                        .And(m => Sql.In(m.FromUserId, db.Connection.From<User>().Where(u => u.BoardID == boardId).Select(u => u.ID)));
+            return repository.Stores.Get<IPrivateMessageStore>().CountBoardMessages(boardId);
+        }
 
-                    return db.Connection.Count(q);
-                });
+        /// <summary>
+        /// The id of the last message of each conversation of the user, by the id of the other user.
+        /// </summary>
+        /// <param name="userId">The user id.</param>
+        /// <returns>The last message id by the id of the other user.</returns>
+        public Task<Dictionary<int, int>> GetLastConversationIdsAsync(int userId)
+        {
+            return repository.Stores.Get<IPrivateMessageStore>().GetLastConversationIdsAsync(userId);
+        }
+
+        /// <summary>
+        /// Marks all private messages to the user as read.
+        /// </summary>
+        /// <param name="toUserId">The id of the receiving user.</param>
+        /// <returns>A <see cref="Task"/> representing the asynchronous operation.</returns>
+        public Task MarkAllReadAsync(int toUserId)
+        {
+            return repository.Stores.Get<IPrivateMessageStore>().MarkAllReadAsync(toUserId);
         }
     }
 }

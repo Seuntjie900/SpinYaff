@@ -22,14 +22,15 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System;
 using System.Security.Cryptography;
 using System.Text;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -37,10 +38,21 @@ using YAF.Types.Models;
 /// </summary>
 public static class CheckEmailRepositoryExtensions
 {
+
+    /// <summary>
+    /// The stored hash of a verification key (hex SHA-256, 64 characters).
+    /// </summary>
+    /// <param name="key">The key.</param>
+    /// <returns>The hash.</returns>
+    public static string HashKey(string key)
+    {
+        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(key)));
+    }
+
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<CheckEmail> repository)
+        extension(IRepository<CheckEmail> repository)
     {
         /// <summary>
         /// Saves the key of a verification link. Only a hash of the key is stored: the keys (identity tokens)
@@ -55,15 +67,9 @@ public static class CheckEmailRepositoryExtensions
         /// <param name="email">
         /// The email.
         /// </param>
-        public Task SaveAsync(int userId,
-            string key,
-            string email)
+        public Task SaveAsync(int userId, string key, string email)
         {
-            return repository.InsertAsync(
-                new CheckEmail
-                {
-                    UserID = userId, Email = email.ToLower(), Created = DateTime.UtcNow, Hash = HashKey(key)
-                });
+            return repository.Stores.Get<ICheckEmailStore>().SaveAsync(userId, key, email);
         }
 
         /// <summary>
@@ -75,29 +81,9 @@ public static class CheckEmailRepositoryExtensions
         /// <returns>
         /// The <see cref="CheckEmail"/>.
         /// </returns>
-        public async Task<CheckEmail> UpdateAsync(string key)
+        public Task<CheckEmail> UpdateAsync(string key)
         {
-            if (key.IsNotSet())
-            {
-                return null;
-            }
-
-            var hash = HashKey(key);
-
-            // links sent before the update contain the stored key itself
-            var mail = await repository.GetSingleAsync(c => c.Hash == hash || c.Hash == key);
-
-            return mail;
+            return repository.Stores.Get<ICheckEmailStore>().UpdateAsync(key);
         }
-    }
-
-    /// <summary>
-    /// The stored hash of a verification key (hex SHA-256, 64 characters).
-    /// </summary>
-    /// <param name="key">The key.</param>
-    /// <returns>The hash.</returns>
-    public static string HashKey(string key)
-    {
-        return Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(key)));
     }
 }

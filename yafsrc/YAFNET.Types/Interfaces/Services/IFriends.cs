@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Interfaces.Services;
 
+using System.Collections.Generic;
+
 using YAF.Types.Objects.Model;
 
 /// <summary>
@@ -32,33 +34,34 @@ using YAF.Types.Objects.Model;
 public interface IFriends
 {
     /// <summary>
-    /// Adds a buddy request.
+    /// Adds a friend request of the actor (approved right away when the other user asked too).
     /// </summary>
-    /// <param name="toUserId">
-    /// The to User Id.
-    /// </param>
-    /// <returns>
-    /// The name of the second user + whether this request is approved or not. (This request
-    /// is approved without the target user's approval if the target user has sent a buddy request
-    /// to current user too or if the current user is already in the target user's buddy list.
-    /// </returns>
-    bool AddRequest(int toUserId);
+    /// <param name="actor">The actor.</param>
+    /// <param name="toUserId">The other user.</param>
+    /// <returns>True when the request is approved.</returns>
+    bool AddRequest(IForumActor actor, int toUserId);
 
     /// <summary>
-    /// Approves all buddy requests for the current user.
+    /// Approves all friend requests the actor received.
     /// </summary>
-    void ApproveAllRequests();
+    /// <param name="actor">The actor.</param>
+    void ApproveAllRequests(IForumActor actor);
 
     /// <summary>
-    /// Approves a buddy request.
+    /// Approves a friend request the actor received (the friendship is mutual).
     /// </summary>
-    /// <param name="toUser">
-    /// the to user.
-    /// </param>
-    /// <returns>
-    /// The <see cref="bool"/>.
-    /// </returns>
-    bool ApproveRequest(BuddyUser toUser);
+    /// <param name="actor">The actor.</param>
+    /// <param name="fromUser">The user of the request.</param>
+    /// <returns>True when there was a request of that user.</returns>
+    bool ApproveRequest(IForumActor actor, BuddyUser fromUser);
+
+    /// <summary>
+    /// Approves the friend request of a user the actor received.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="fromUserId">The user of the request.</param>
+    /// <returns>The name of the user, null when there was no request of that user.</returns>
+    string ApproveRequest(IForumActor actor, int fromUserId);
 
     /// <summary>
     /// Clears the buddies cache for the current user.
@@ -69,37 +72,59 @@ public interface IFriends
     void ClearCache(int userId);
 
     /// <summary>
-    /// Denies all buddy requests for the current user.
+    /// Denies the friend requests the actor received that are older than 14 days.
     /// </summary>
-    void DenyAllRequests();
+    /// <param name="actor">The actor.</param>
+    void DenyAllRequests(IForumActor actor);
 
     /// <summary>
-    /// Denies a friend request.
+    /// Denies a friend request the actor received.
     /// </summary>
-    /// <param name="fromUserId">
-    /// The from User Id.
-    /// </param>
-    void DenyRequest(int fromUserId);
+    /// <param name="actor">The actor.</param>
+    /// <param name="fromUserId">The user of the request.</param>
+    void DenyRequest(IForumActor actor, int fromUserId);
 
     /// <summary>
-    /// determines if the "<paramref name="buddyUserId"/>" and current user are buddies.
+    /// Gets a value indicating whether a user is in the actor's friend list (the actor counts too).
     /// </summary>
-    /// <param name="buddyUserId">
-    /// The Buddy User Id.
-    /// </param>
-    /// <returns>
-    /// true if they are buddies, <see langword="false"/> if not.
-    /// </returns>
-    bool IsBuddy(int buddyUserId);
+    /// <param name="actor">The actor.</param>
+    /// <param name="buddyUserId">The user.</param>
+    /// <returns>True for a friend.</returns>
+    bool IsBuddy(IForumActor actor, int buddyUserId);
 
     /// <summary>
-    /// Removes the "<paramref name="toUserId"/>" from current user's buddy list.
+    /// Removes a user from the actor's friend list.
     /// </summary>
-    /// <param name="toUserId">
-    /// The to user id.
-    /// </param>
-    /// <returns>
-    /// The name of the second user.
-    /// </returns>
-    string Remove(int toUserId);
+    /// <param name="actor">The actor.</param>
+    /// <param name="toUserId">The user.</param>
+    /// <returns>The name of the user.</returns>
+    string Remove(IForumActor actor, int toUserId);
+
+    /// <summary>
+    /// Removes a friend request the actor sent.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="toUserId">The user of the request.</param>
+    void RemoveRequest(IForumActor actor, int toUserId);
+
+    /// <summary>
+    /// Gets the friends of the actor.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <returns>The friends.</returns>
+    List<BuddyUser> GetFriends(IForumActor actor);
+
+    /// <summary>
+    /// Gets the friend requests the actor received.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <returns>The users of the requests.</returns>
+    List<BuddyUser> GetReceivedRequests(IForumActor actor);
+
+    /// <summary>
+    /// Gets the friend requests the actor sent.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <returns>The users of the requests.</returns>
+    List<BuddyUser> GetSentRequests(IForumActor actor);
 }

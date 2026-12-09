@@ -40,7 +40,7 @@ using Microsoft.AspNetCore.SignalR;
 /// use root routes (<c>/api/...</c>, <c>/Posts</c>, <c>/NotificationHub</c>, ...). Instead of a list of paths the
 /// endpoint of the request is checked: a controller, page or hub of the forum is a forum request.
 /// </remarks>
-public static class YafRequestMatcher
+internal static class YafRequestMatcher
 {
     /// <summary>
     /// The endpoints that are checked already.

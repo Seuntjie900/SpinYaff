@@ -1,0 +1,34 @@
+# Only in the upgraded database (differences to the models)
+AlterColumn: Column yaf_Active.UserAgent is NVARCHAR(500) NULL in the database, NVARCHAR(300) NULL in Active
+DropColumn: Column yaf_AspNetUsers.Profile_Facebook isn't in AspNetUsers: NVARCHAR(400) NULL
+DropColumn: Column yaf_AspNetUsers.Profile_XMPP isn't in AspNetUsers: NVARCHAR(255) NULL
+DropColumn: Column yaf_Message.ReferenceMessageId isn't in Message: NVARCHAR(255) NULL
+# Only in a new install (differences to the models)
+AddConstraint: Constraint UC_ExternalLink_Entity of yaf_ExternalLink isn't in the database: UNIQUE (ExtensionName, EntityType, EntityKey, TopicID, AttachmentID)
+AddConstraint: Constraint UC_yaf_BannedEmail_BoardID_Mask of yaf_BannedEmail isn't in the database: UNIQUE (BoardID, Mask)
+AddConstraint: Constraint UC_yaf_BannedIP_BoardID_Mask of yaf_BannedIP isn't in the database: UNIQUE (BoardID, Mask)
+AddConstraint: Constraint UC_yaf_BannedName_BoardID_Mask of yaf_BannedName isn't in the database: UNIQUE (BoardID, Mask)
+AddConstraint: Constraint UC_yaf_Buddy_FromUserID_ToUserID of yaf_Buddy isn't in the database: UNIQUE (FromUserID, ToUserID)
+AddConstraint: Constraint UC_yaf_Category_BoardID_Name of yaf_Category isn't in the database: UNIQUE (BoardID, Name)
+AddConstraint: Constraint UC_yaf_CheckEmail_Hash of yaf_CheckEmail isn't in the database: UNIQUE (Hash)
+AddConstraint: Constraint UC_yaf_Forum_CategoryID_Name of yaf_Forum isn't in the database: UNIQUE (CategoryID, Name)
+AddConstraint: Constraint UC_yaf_Group_BoardID_Name of yaf_Group isn't in the database: UNIQUE (BoardID, Name)
+AddConstraint: Constraint UC_yaf_ProfileDefinition_ID of yaf_ProfileDefinition isn't in the database: UNIQUE (ProfileDefinitionID)
+AddConstraint: Constraint UC_yaf_Rank_BoardID_Name of yaf_Rank isn't in the database: UNIQUE (BoardID, Name)
+AddConstraint: Constraint UC_yaf_User_BoardID_Name of yaf_User isn't in the database: UNIQUE (BoardID, Name)
+AddConstraint: Constraint UC_yaf_WatchForum_ForumID_UserID of yaf_WatchForum isn't in the database: UNIQUE (ForumID, UserID)
+AddConstraint: Constraint UC_yaf_WatchTopic_TopicID_UserID of yaf_WatchTopic isn't in the database: UNIQUE (TopicID, UserID)
+IndexNotInModel: Index UC_ExternalLink_Entity of yaf_ExternalLink isn't in ExternalLink: UNIQUE (ExtensionName, EntityType, EntityKey, TopicID, AttachmentID). It's kept, add [CompositeIndex("ExtensionName", "EntityType", "EntityKey", "TopicID", "AttachmentID", Name = "UC_ExternalLink_Entity", Unique = true)] to ExternalLink so the model has it
+IndexNotInModel: Index UC_yaf_BannedEmail_BoardID_Mask of yaf_BannedEmail isn't in BannedEmail: UNIQUE (BoardID, Mask). It's kept, add [CompositeIndex("BoardID", "Mask", Name = "UC_yaf_BannedEmail_BoardID_Mask", Unique = true)] to BannedEmail so the model has it
+IndexNotInModel: Index UC_yaf_BannedIP_BoardID_Mask of yaf_BannedIP isn't in BannedIP: UNIQUE (BoardID, Mask). It's kept, add [CompositeIndex("BoardID", "Mask", Name = "UC_yaf_BannedIP_BoardID_Mask", Unique = true)] to BannedIP so the model has it
+IndexNotInModel: Index UC_yaf_BannedName_BoardID_Mask of yaf_BannedName isn't in BannedName: UNIQUE (BoardID, Mask). It's kept, add [CompositeIndex("BoardID", "Mask", Name = "UC_yaf_BannedName_BoardID_Mask", Unique = true)] to BannedName so the model has it
+IndexNotInModel: Index UC_yaf_Buddy_FromUserID_ToUserID of yaf_Buddy isn't in Buddy: UNIQUE (FromUserID, ToUserID). It's kept, add [CompositeIndex("FromUserID", "ToUserID", Name = "UC_yaf_Buddy_FromUserID_ToUserID", Unique = true)] to Buddy so the model has it
+IndexNotInModel: Index UC_yaf_Category_BoardID_Name of yaf_Category isn't in Category: UNIQUE (BoardID, Name). It's kept, add [CompositeIndex("BoardID", "Name", Name = "UC_yaf_Category_BoardID_Name", Unique = true)] to Category so the model has it
+IndexNotInModel: Index UC_yaf_CheckEmail_Hash of yaf_CheckEmail isn't in CheckEmail: UNIQUE (Hash). It's kept, add [Index(Name = "UC_yaf_CheckEmail_Hash", Unique = true)] to CheckEmail.Hash so the model has it
+IndexNotInModel: Index UC_yaf_Forum_CategoryID_Name of yaf_Forum isn't in Forum: UNIQUE (CategoryID, Name). It's kept, add [CompositeIndex("CategoryID", "Name", Name = "UC_yaf_Forum_CategoryID_Name", Unique = true)] to Forum so the model has it
+IndexNotInModel: Index UC_yaf_Group_BoardID_Name of yaf_Group isn't in Group: UNIQUE (BoardID, Name). It's kept, add [CompositeIndex("BoardID", "Name", Name = "UC_yaf_Group_BoardID_Name", Unique = true)] to Group so the model has it
+IndexNotInModel: Index UC_yaf_ProfileDefinition_ID of yaf_ProfileDefinition isn't in ProfileDefinition: UNIQUE (ProfileDefinitionID). It's kept, add [Index(Name = "UC_yaf_ProfileDefinition_ID", Unique = true)] to ProfileDefinition.ID so the model has it
+IndexNotInModel: Index UC_yaf_Rank_BoardID_Name of yaf_Rank isn't in Rank: UNIQUE (BoardID, Name). It's kept, add [CompositeIndex("BoardID", "Name", Name = "UC_yaf_Rank_BoardID_Name", Unique = true)] to Rank so the model has it
+IndexNotInModel: Index UC_yaf_User_BoardID_Name of yaf_User isn't in User: UNIQUE (BoardID, Name). It's kept, add [CompositeIndex("BoardID", "Name", Name = "UC_yaf_User_BoardID_Name", Unique = true)] to User so the model has it
+IndexNotInModel: Index UC_yaf_WatchForum_ForumID_UserID of yaf_WatchForum isn't in WatchForum: UNIQUE (ForumID, UserID). It's kept, add [CompositeIndex("ForumID", "UserID", Name = "UC_yaf_WatchForum_ForumID_UserID", Unique = true)] to WatchForum so the model has it
+IndexNotInModel: Index UC_yaf_WatchTopic_TopicID_UserID of yaf_WatchTopic isn't in WatchTopic: UNIQUE (TopicID, UserID). It's kept, add [CompositeIndex("TopicID", "UserID", Name = "UC_yaf_WatchTopic_TopicID_UserID", Unique = true)] to WatchTopic so the model has it

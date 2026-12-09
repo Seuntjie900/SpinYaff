@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The values of the install wizard from the configuration (the section <c>BoardConfiguration:Install</c>):
 /// with them the forum is installed when it is opened the first time, without the wizard.
@@ -33,6 +35,7 @@ namespace YAF.Types.Objects;
 /// e.g. <c>BoardConfiguration__Install__AdminPassword</c>. They are only used while no forum is installed,
 /// remove the password after the first start.
 /// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class InstallConfiguration
 {
     /// <summary>

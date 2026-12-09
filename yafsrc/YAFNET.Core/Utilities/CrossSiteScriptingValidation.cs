@@ -24,12 +24,14 @@
 
 namespace YAF.Core.Utilities;
 
-using Newtonsoft.Json;
+using System.Text.Json;
+
+using YAF.Types.Objects;
 
 /// <summary>
 /// Imported from System.Web.CrossSiteScriptingValidation Class
 /// </summary>
-public static class CrossSiteScriptingValidation
+internal static class CrossSiteScriptingValidation
 {
     /// <summary>
     /// The starting chars
@@ -119,6 +121,6 @@ public static class CrossSiteScriptingValidation
     /// <returns>System.String.</returns>
     public static string ToJson(this object value)
     {
-        return JsonConvert.SerializeObject(value);
+        return JsonSerializer.Serialize(value, JsonDefaults.Default);
     }
 }

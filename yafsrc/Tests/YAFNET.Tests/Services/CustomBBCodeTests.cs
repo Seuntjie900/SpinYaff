@@ -29,7 +29,6 @@ using System.Threading.Tasks;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.BBCode;
 using YAF.Core.Services;

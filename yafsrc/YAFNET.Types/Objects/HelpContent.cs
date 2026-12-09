@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Class that Can store the Help Content
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class HelpContent
 {
     /// <summary>

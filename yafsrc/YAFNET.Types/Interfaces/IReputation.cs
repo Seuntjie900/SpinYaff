@@ -24,6 +24,11 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.Threading.Tasks;
+
+using YAF.Types.Interfaces.Services;
+using YAF.Types.Objects.Model;
+
 /// <summary>
 /// Reputation Interface
 /// </summary>
@@ -72,4 +77,31 @@ public interface IReputation
     /// <param name="points">The points.</param>
     /// <returns>Returns the Percentage Value</returns>
     float ConvertPointsToPercentage(int points);
+
+    /// <summary>
+    /// Checks if a user can vote for the reputation of the author of a message (the reputation is enabled, not for
+    /// guests and the own messages, the time since the last vote; a down vote needs negative reputation, an author
+    /// with points and the minimum points of the voter).
+    /// </summary>
+    /// <param name="actor">The voter.</param>
+    /// <param name="source">The message.</param>
+    /// <param name="voteDown">A down vote.</param>
+    /// <returns>If the user can vote.</returns>
+    Task<bool> CanVoteAsync(IForumActor actor, PagedMessage source, bool voteDown);
+
+    /// <summary>
+    /// Adds a reputation point to a user (and checks the achievements of the user).
+    /// </summary>
+    /// <param name="actor">The voter.</param>
+    /// <param name="userId">The user.</param>
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task VoteUpAsync(IForumActor actor, int userId);
+
+    /// <summary>
+    /// Removes a reputation point from a user.
+    /// </summary>
+    /// <param name="actor">The voter.</param>
+    /// <param name="userId">The user.</param>
+    /// <returns>The <see cref="Task"/>.</returns>
+    Task VoteDownAsync(IForumActor actor, int userId);
 }

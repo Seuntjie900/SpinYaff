@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// Does some user clean up tasks such as un-suspending users...
 /// </summary>
-public class UserCleanUpTask : IntermittentBackgroundTask
+internal class UserCleanUpTask : IntermittentBackgroundTask
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="UserCleanUpTask"/> class.

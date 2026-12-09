@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 BjÃ¸rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,8 +33,6 @@ public class Attachment : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("AttachmentID")]
     public int ID { get; set; }
 
     /// <summary>
@@ -47,34 +43,26 @@ public class Attachment : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the file name.
     /// </summary>
-    [Required]
-    [StringLength(255)]
     public string FileName { get; set; }
 
     /// <summary>
     /// Gets or sets the bytes.
     /// </summary>
-    [Required]
     public int Bytes { get; set; }
 
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
-    [Default(0)]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the content type.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string ContentType { get; set; }
 
     /// <summary>
     /// Gets or sets the downloads.
     /// </summary>
-    [Required]
     public int Downloads { get; set; }
 
     /// <summary>
@@ -86,6 +74,5 @@ public class Attachment : IEntity, IHaveID
     /// Gets or sets a value indicating whether
     /// selected for editing.
     /// </summary>
-    [Ignore]
     public bool Selected { get; set; }
 }

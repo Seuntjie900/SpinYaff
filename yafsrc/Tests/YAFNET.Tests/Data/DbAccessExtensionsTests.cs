@@ -54,7 +54,7 @@ public class DbAccessExtensionsTests
     public void SetUp()
     {
         this.board = new TestBoardContext(useDatabase: true);
-        this.db = this.board.Database.DbAccess;
+        this.db = this.board.Resolve<IDbAccess>();
     }
 
     [TearDown]
@@ -281,7 +281,7 @@ public class DbAccessExtensionsTests
     [Description("Command parameters: null, strings, guids and expando values")]
     public void Add_Param_Test()
     {
-        using var connection = this.board.Database.Open();
+        using var connection = this.board.Database.OpenLegacy();
         using var cmd = connection.CreateCommand();
 
         cmd.AddParam("empty", null);

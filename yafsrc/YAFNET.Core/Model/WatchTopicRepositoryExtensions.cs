@@ -22,13 +22,14 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -37,18 +38,16 @@ using YAF.Types.Models;
 public static class WatchTopicRepositoryExtensions
 {
     /// <param name="repository">The repository.</param>
-    extension(IRepository<WatchTopic> repository)
+        extension(IRepository<WatchTopic> repository)
     {
         /// <summary>
         /// Add a new WatchTopic
         /// </summary>
         /// <param name="userId">The user identifier.</param>
         /// <param name="topicId">The topic identifier.</param>
-        public async Task AddAsync(int userId, int topicId)
+        public Task AddAsync(int userId, int topicId)
         {
-            var watchTopic = new WatchTopic { TopicID = topicId, UserID = userId, Created = DateTime.UtcNow };
-
-            await repository.InsertAsync(watchTopic);
+            return repository.Stores.Get<IWatchTopicStore>().AddAsync(userId, topicId);
         }
 
         /// <summary>
@@ -63,11 +62,9 @@ public static class WatchTopicRepositoryExtensions
         /// <returns>
         /// The <see cref="int"/>.
         /// </returns>
-        public async Task<int?> CheckAsync(int userId, int topicId)
+        public Task<int?> CheckAsync(int userId, int topicId)
         {
-            var topic = await repository.GetSingleAsync(w => w.UserID == userId && w.TopicID == topicId);
-
-            return topic?.ID;
+            return repository.Stores.Get<IWatchTopicStore>().CheckAsync(userId, topicId);
         }
 
         /// <summary>
@@ -82,16 +79,9 @@ public static class WatchTopicRepositoryExtensions
         /// <param name="pageSize">
         /// The page Size.
         /// </param>
-        public Task<List<WatchTopic>> ListAsync(int userId,
-            int pageIndex = 0,
-            int pageSize = 10000000)
+        public Task<List<WatchTopic>> ListAsync(int userId, int pageIndex = 0, int pageSize = 10000000)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<WatchTopic>();
-
-            expression.Where<WatchTopic>(b => b.UserID == userId)
-                .OrderByDescending(item => item.ID).Page(pageIndex + 1, pageSize);
-
-            return repository.DbAccess.ExecuteAsync(db => db.LoadSelectAsync(expression));
+            return repository.Stores.Get<IWatchTopicStore>().ListAsync(userId, pageIndex, pageSize);
         }
     }
 }

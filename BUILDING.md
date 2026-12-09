@@ -18,6 +18,8 @@ cd ..
 dotnet build YAF.NET-SqlServer.slnx     # or YAF.NET-MySql / -PostgreSQL / -Sqlite / -SqliteData
 ```
 
-There are two SQLite versions: `YAF.NET-Sqlite.slnx` uses System.Data.SQLite, `YAF.NET-SqliteData.slnx` uses Microsoft.Data.Sqlite, which also runs on ARM64 (e.g. Windows on ARM, Apple silicon, Raspberry Pi). Both use the same database file, a forum can switch between them (`ConnectionProviderName` `System.Data.SQLite` or `Microsoft.Data.Sqlite`, see `appsettings-Sqlite.json` and `appsettings-SqliteData.json`).
+The data layer is EF Core: `yafsrc/YAFNET.Data/YAFNET.Data.EF` and one provider project per database (`YAFNET.Data.EF.SqlServer`, `.MySql`, `.PostgreSQL`, `.Sqlite`). `YAFNET.Data.Legacy` holds the upgrade from versions before the EF baseline (it still uses the OrmLite code in `yafsrc/ServiceStack`).
+
+The two SQLite solutions build the same application: `YAF.NET-Sqlite.slnx` and `YAF.NET-SqliteData.slnx` both run on Microsoft.Data.Sqlite (also on ARM64, e.g. Windows on ARM, Apple silicon, Raspberry Pi) and only differ in their `appsettings.json`: `ConnectionProviderName` `System.Data.SQLite` or `Microsoft.Data.Sqlite` (see `appsettings-Sqlite.json` and `appsettings-SqliteData.json`), both names work with the same database file.
 
 How to run the unit and UI tests is described in the [tests README](yafsrc/Tests/README.md).

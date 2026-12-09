@@ -34,7 +34,7 @@ using YAF.Types.Attributes;
 /// </summary>
 /// <seealso cref="BaseForumModule" />
 [Module("Update Search Index Task Forum Module", "Tiny Gecko", 1)]
-public class UpdateSearchIndexTaskForumModule : BaseForumModule
+internal class UpdateSearchIndexTaskForumModule : BaseForumModule
 {
     /// <summary>
     /// The init.

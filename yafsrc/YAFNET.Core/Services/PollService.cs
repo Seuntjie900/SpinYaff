@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// Implements the <see cref="YAF.Types.Interfaces.IHaveServiceLocator" />
 /// </summary>
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
-public class PollService : IHaveServiceLocator
+public partial class PollService : IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="PollService"/> class.

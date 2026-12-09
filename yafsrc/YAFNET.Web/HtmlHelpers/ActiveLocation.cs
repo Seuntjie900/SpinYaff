@@ -26,70 +26,14 @@ namespace YAF.Web.HtmlHelpers;
 
 using System.Net;
 
+using YAF.Core.Pages;
+using YAF.Types.Pages;
+
 /// <summary>
 /// The active location html helper.
 /// </summary>
 public static class ActiveLocationHtmlHelper
 {
-    /// <summary>
-    /// The texts of the pages whose name is not the tag of the text (the missing text was shown as
-    /// [ACTIVELOCATION.PAGE] and logged).
-    /// </summary>
-    private readonly static Dictionary<ForumPages, string> PageTags = new()
-    {
-        { ForumPages.Post, "POSTS" },
-        { ForumPages.PostTopic, "POSTTOPIC" },
-        { ForumPages.PostMessage, "POSTMESSAGE_FULL" },
-        { ForumPages.EditMessage, "POSTS" },
-        { ForumPages.PollEdit, "POSTS" },
-        { ForumPages.MyMessages, "PM" },
-        { ForumPages.MyFriends, "FRIENDS" },
-        { ForumPages.Notification, "NOTIFICATION" },
-        { ForumPages.EditAlbumImages, "EDIT_ALBUMIMAGES" },
-        { ForumPages.Privacy, "RULES" },
-        { ForumPages.Moderate_Moderate, "MODERATE" },
-        { ForumPages.Moderate_Forums, "MODERATE" },
-        { ForumPages.Email, "IM_EMAIL" },
-        { ForumPages.Help, "HELP_INDEX" },
-        { ForumPages.Digest, "ADMINTASK" },
-        { ForumPages.SiteMap, "NODATA" },
-        { ForumPages.Account_Approve, "APPROVE" },
-        { ForumPages.Account_ForgotPassword, "RECOVERPASSWORD" },
-        { ForumPages.Account_ResetPassword, "RECOVERPASSWORD" },
-        { ForumPages.Account_Logout, "LOGOUT" },
-        { ForumPages.Account_Register, "REGISTER" },
-        { ForumPages.Account_Login, "LOGIN" },
-        { ForumPages.Account_Authorize, "LOGIN" },
-        { ForumPages.MyAccount, "ACCOUNT" },
-        { ForumPages.Admin_HostSettings, "ADMIN_HOSTSETTING" },
-        { ForumPages.Admin_Settings, "ADMIN_BOARDSETTINGS" },
-        { ForumPages.Admin_BannedCountries, "ADMIN_BANNED_COUNTRIES" },
-        { ForumPages.Admin_BannedEmails, "ADMIN_BANNEDEMAIL" },
-        { ForumPages.Admin_BannedIps, "ADMIN_BANNEDIP" },
-        { ForumPages.Admin_BannedNames, "ADMIN_BANNEDNAME" },
-        { ForumPages.Admin_BannedUserAgents, "ADMIN_BANNED_USERAGENTS" },
-        { ForumPages.Admin_RegisterUser, "ADMIN_REGUSER" },
-        { ForumPages.Admin_BBCodes, "ADMIN_BBCODE" },
-        { ForumPages.Admin_EditBBCode, "ADMIN_BBCODE_EDIT" },
-        { ForumPages.Admin_BoardAnnouncement, "ADMINTASK" },
-        { ForumPages.Admin_PageAccessList, "ADMINTASK" },
-        { ForumPages.Admin_PageAccessEdit, "ADMINTASK" },
-        { ForumPages.Admin_Restore, "ADMINTASK" },
-        { ForumPages.Admin_TestData, "ADMINTASK" },
-        { ForumPages.Admin_Digest, "ADMINTASK" },
-        { ForumPages.Admin_Attachments, "ADMINTASK" },
-        { ForumPages.Admin_Tags, "ADMINTASK" },
-        { ForumPages.Profile_Attachments, "ATTACHMENTS" },
-        { ForumPages.Profile_BlockOptions, "BLOCK_OPTIONS" },
-        { ForumPages.Profile_ChangePassword, "CHANGE_PASSWORD" },
-        { ForumPages.Profile_DeleteAccount, "DELETE_ACCOUNT" },
-        { ForumPages.Profile_EditAvatar, "EDIT_AVATAR" },
-        { ForumPages.Profile_EditProfile, "EDIT_PROFILE" },
-        { ForumPages.Profile_EditSettings, "EDIT_SETTINGS" },
-        { ForumPages.Profile_EditSignature, "EDIT_SIGNATURE" },
-        { ForumPages.Profile_Subscriptions, "SUBSCRIPTIONS" }
-    };
-
     /// <summary>
     /// Gets the tag of the text (of the page ACTIVELOCATION) of a page.
     /// </summary>
@@ -97,8 +41,11 @@ public static class ActiveLocationHtmlHelper
     /// <returns>Returns the tag.</returns>
     public static string LocationTag(string forumPage)
     {
-        return Enum.TryParse<ForumPages>(forumPage, true, out var page) && PageTags.TryGetValue(page, out var tag)
-                   ? tag
+        // the page is stored as its key (Admin/Users), before as the name of the enum value (Admin_Users)
+        forumPage = forumPage?.Replace('/', '_');
+
+        return Enum.TryParse<ForumPages>(forumPage, true, out var page) && page != ForumPages.Custom
+                   ? BuiltInPageDescriptorProvider.Get(page).LocationTextTag
                    : forumPage.ToUpper();
     }
 
@@ -153,6 +100,15 @@ public static class ActiveLocationHtmlHelper
         var content = new HtmlContentBuilder();
 
         var context = BoardContext.Current;
+
+        // a custom page (of an extension or a website)
+        if (forumPage.IsSet() && context.Get<IPageRegistry>().TryGet(forumPage, out var descriptor) && !descriptor.IsBuiltIn)
+        {
+            return RenderCustomLocation(descriptor, hasForumAccess, lastLinkOnly, topicId, topicName, forumId, forumName);
+        }
+
+        // the page is stored as its key (Admin/Users), before as the name of the enum value (Admin_Users)
+        forumPage = forumPage?.Replace('/', '_');
 
         // a page that no longer exists (e.g. the removed task manager page) is shown as the board index
         if (forumPage.IsNotSet() || !Enum.TryParse<ForumPages>(forumPage, out var forumPageName))
@@ -241,6 +197,67 @@ public static class ActiveLocationHtmlHelper
                 }
 
                 break;
+        }
+
+        return content;
+    }
+
+    /// <summary>
+    /// The location of a custom page: like an admin or moderator page of the forum for the other users, the topic when
+    /// the page shows one (the topic and forum ids of the request), else the location text of the page (its tag in its
+    /// translation page) or its title.
+    /// </summary>
+    /// <param name="descriptor">The page.</param>
+    /// <param name="hasForumAccess">The user can see the forum.</param>
+    /// <param name="lastLinkOnly">Show only the link to the topic.</param>
+    /// <param name="topicId">The topic id.</param>
+    /// <param name="topicName">The topic name.</param>
+    /// <param name="forumId">The forum id.</param>
+    /// <param name="forumName">The forum name.</param>
+    /// <returns>The location.</returns>
+    private static HtmlContentBuilder RenderCustomLocation(
+        PageDescriptor descriptor,
+        bool hasForumAccess,
+        bool lastLinkOnly,
+        int topicId,
+        string topicName,
+        int forumId,
+        string forumName)
+    {
+        var context = BoardContext.Current;
+        var localization = context.Get<ILocalization>();
+
+        var content = new HtmlContentBuilder();
+
+        if (descriptor.Kind is PageKind.Admin or PageKind.HostAdmin && !context.PageUser.UserFlags.IsHostAdmin)
+        {
+            // We shouldn't show admin activity to all users
+            content.Append(localization.GetText("ACTIVELOCATION", "ADMINTASK"));
+            return content;
+        }
+
+        if (descriptor.Kind == PageKind.Moderate && !context.IsAdmin)
+        {
+            // We shouldn't show moderators activity to all users but admins
+            content.Append(localization.GetText("ACTIVELOCATION", "MODERATE"));
+            return content;
+        }
+
+        if (topicId > 0 && forumId > 0)
+        {
+            return RenderTopicsOrForumLocations(ForumPages.Custom, hasForumAccess, lastLinkOnly, topicId, topicName, forumId, forumName);
+        }
+
+        if (descriptor.TranslationPage.IsNotSet())
+        {
+            content.Append(descriptor.Key.Value);
+        }
+        else
+        {
+            content.Append(
+                localization.GetText(
+                    descriptor.TranslationPage,
+                    descriptor.LocationTextTag.IsSet() ? descriptor.LocationTextTag : "TITLE"));
         }
 
         return content;

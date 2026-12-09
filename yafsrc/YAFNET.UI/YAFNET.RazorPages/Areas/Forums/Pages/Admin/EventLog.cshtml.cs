@@ -35,14 +35,13 @@ using FarsiLibrary.Core.Utils;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 
-using Newtonsoft.Json;
-
 using YAF.Core.Context;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
+using YAF.Types.Objects;
 using YAF.Types.Objects.Model;
 
 /// <summary>
@@ -102,45 +101,43 @@ public class EventLogModel : AdminPage
     /// <returns>System.String.</returns>
     public string FormatStackTrace(string input)
     {
+        // a description that is no JSON (an older entry) is shown as it is, and also an entry without a
+        // stack trace (as before, the formatting failed without it)
+        if (!EventLogDescription.TryParse(input, out var json) || json.ExceptionStackTrace is null)
+        {
+            return this.beautify.Beautify(this.HtmlEncode(input));
+        }
+
         try
         {
-            dynamic json = JsonConvert.DeserializeObject(input);
+            var addressLink = this.HtmlEncode(
+                string.Format(this.PageBoardContext.BoardSettings.IPInfoPageURL, json.UserIP));
 
-            try
-            {
-                var addressLink = this.HtmlEncode(
-                    string.Format(this.PageBoardContext.BoardSettings.IPInfoPageURL, (string)json.UserIP));
+            var textBgColor = this.PageBoardContext.PageUser.DarkMode ? "text-bg-dark" : "text-bg-light";
 
-                var textBgColor = this.PageBoardContext.PageUser.DarkMode ? "text-bg-dark" : "text-bg-light";
+            var exceptionSource = json.ExceptionSource.IsSet() ?
+                                      $"""<span class="badge {textBgColor} m-1"><i class="fa-solid fa-code me-1"></i>{this.HtmlEncode(json.ExceptionSource)}</span>"""
+                                      : "";
 
-                var exceptionSource = ((string)json.ExceptionSource).IsSet() ?
-                                          $"""<span class="badge {textBgColor} m-1"><i class="fa-solid fa-code me-1"></i>{this.HtmlEncode((string)json.ExceptionSource)}</span>"""
-                                          : "";
+            // the url of the request (path, query string) can contain any text
+            var url = json.Url.IsSet()
+                          ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-globe me-1"></i>{this.HtmlEncode(json.Url)}</span>"""
+                          : "";
 
-                // the url of the request (path, query string) can contain any text
-                var url = ((string)json.Url).IsSet()
-                              ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-globe me-1"></i>{this.HtmlEncode((string)json.Url)}</span>"""
-                              : "";
+            var userIp = json.UserIP.IsSet()
+                             ? $"""<span class="badge text-bg-info m-1"><i class="fa-solid fa-desktop me-1"></i><a href="{addressLink}" target="_blank">{this.HtmlEncode(json.UserIP)}</a></span>"""
+                             : "";
 
-                var userIp = ((string)json.UserIP).IsSet()
-                                 ? $"""<span class="badge text-bg-info m-1"><i class="fa-solid fa-desktop me-1"></i><a href="{addressLink}" target="_blank">{this.HtmlEncode((string)json.UserIP)}</a></span>"""
-                                 : "";
+            var userAgent = json.UserAgent.IsSet()
+                                ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-computer me-1"></i>{this.HtmlEncode(json.UserAgent)}</span>"""
+                                : "";
 
-                var userAgent = ((string)json.UserAgent).IsSet()
-                                    ? $"""<span class="badge text-bg-secondary m-1"><i class="fa-solid fa-computer me-1"></i>{this.HtmlEncode((string)json.UserAgent)}</span>"""
-                                    : "";
-
-                return $"""
-                        <h6 class="card-subtitle">{this.HtmlEncode((string)json.Message)}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}</h5><div>{this.HtmlEncode((string)json.ExceptionMessage)}</div>
-                                                 <div>{this.beautify.Beautify(this.HtmlEncode(json.ExceptionStackTrace.ToString()))}</div>
-                        """;
-            }
-            catch (Exception)
-            {
-                return this.beautify.Beautify(this.HtmlEncode(input));
-            }
+            return $"""
+                    <h6 class="card-subtitle">{this.HtmlEncode(json.Message)}</h6><h5>{userIp}{url}{exceptionSource}{userAgent}</h5><div>{this.HtmlEncode(json.ExceptionMessage)}</div>
+                                             <div>{this.beautify.Beautify(this.HtmlEncode(json.ExceptionStackTrace))}</div>
+                    """;
         }
-        catch (JsonReaderException)
+        catch (Exception)
         {
             return this.beautify.Beautify(this.HtmlEncode(input));
         }
@@ -152,9 +149,7 @@ public class EventLogModel : AdminPage
     public async Task OnPostDeleteAllAsync()
     {
         // only the entries of this board (like they are listed)
-        await this.GetRepository<EventLog>().DeleteBoardEntriesAsync(
-            this.PageBoardContext.PageBoardID,
-            includeGlobal: this.PageBoardContext.PageUser.UserFlags.IsHostAdmin);
+        await this.Get<IEventLogService>().DeleteAsync(this.Get<ICurrentForumUser>(), null);
 
         // re-bind controls
         this.BindData();
@@ -227,18 +222,10 @@ public class EventLogModel : AdminPage
     {
         var text = item.Description ?? string.Empty;
 
-        try
+        // no json, the text is shown
+        if (EventLogDescription.TryParse(text, out var json))
         {
-            dynamic json = JsonConvert.DeserializeObject(text);
-
-            string message = json?.Message;
-            string exceptionMessage = json?.ExceptionMessage;
-
-            text = message.IsSet() ? message : exceptionMessage ?? text;
-        }
-        catch (Exception)
-        {
-            // no json, the text is shown
+            text = json.Message.IsSet() ? json.Message : json.ExceptionMessage ?? text;
         }
 
         text = text.Trim();
@@ -282,10 +269,7 @@ public class EventLogModel : AdminPage
     public async Task OnPostDeleteAsync(int id)
     {
         // delete just this particular log entry (of this board, the id is sent by the client)
-        await this.GetRepository<EventLog>().DeleteBoardEntriesAsync(
-            this.PageBoardContext.PageBoardID,
-            id,
-            includeGlobal: this.PageBoardContext.PageUser.UserFlags.IsHostAdmin);
+        await this.Get<IEventLogService>().DeleteAsync(this.Get<ICurrentForumUser>(), id);
 
         // re-bind controls
         this.BindData();
@@ -367,22 +351,19 @@ public class EventLogModel : AdminPage
                                                   || this.Input.ToDate != defaultToDate;
 
         // the chips of the types count the entries of the period
-        this.TypeCounts = this.GetRepository<EventLog>().CountByType(
-            this.PageBoardContext.PageBoardID,
+        this.TypeCounts = this.Get<IEventLogService>().CountByType(
+            this.Get<ICurrentForumUser>(),
             sinceDate,
             toDate.AddDays(1).AddMinutes(-1));
 
         // list event for this board
-        this.List = this.GetRepository<EventLog>()
-            .ListPaged(
-                this.PageBoardContext.PageBoardID,
-                this.PageBoardContext.BoardSettings.EventLogMaxMessages,
-                this.PageBoardContext.BoardSettings.EventLogMaxDays,
-                currentPageIndex,
-                this.Size,
-                sinceDate,
-                toDate.AddDays(1).AddMinutes(-1),
-                this.Input.Type.Equals(-1) ? null : this.Input.Type);
+        this.List = this.Get<IEventLogService>().ListPaged(
+            this.Get<ICurrentForumUser>(),
+            currentPageIndex,
+            this.Size,
+            sinceDate,
+            toDate.AddDays(1).AddMinutes(-1),
+            this.Input.Type.Equals(-1) ? null : this.Input.Type);
     }
 
     /// <summary>

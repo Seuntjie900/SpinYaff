@@ -35,7 +35,7 @@ using YAF.Types.Attributes;
 /// Initializes the Application task manager.
 /// </summary>
 [ExportService(ServiceLifetimeScope.Singleton)]
-public class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpContextInitEvent>, IHaveServiceLocator
+internal class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpContextInitEvent>, IHaveServiceLocator
 {
     /// <summary>
     ///   The app instance.

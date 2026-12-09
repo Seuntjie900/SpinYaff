@@ -30,11 +30,8 @@ using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-using ServiceStack.OrmLite;
-
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
-using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
 
@@ -125,45 +122,29 @@ public class MyMessagesModel : ForumPageRegistered
 
         this.Users = [];
 
-        this.Users = await this.GetRepository<PrivateMessage>().GetUserListAsync(this.PageBoardContext.PageUserID);
-
-        // the unread messages to the user (that the user not deleted) by the sender
-        var unreadMessages = await this.GetRepository<PrivateMessage>().GetAsync(
-            p => p.ToUserId == this.PageBoardContext.PageUserID && (p.Flags & 1) != 1 && (p.Flags & 4) != 4);
-
-        this.UnreadCounts = unreadMessages.GroupBy(p => p.FromUserId).ToDictionary(g => g.Key, g => g.Count());
-
-        await this.LoadLastMessagesAsync();
-
         // the conversations with unread messages first, then the latest conversation first
-        this.Users =
-        [
-            .. this.Users.OrderByDescending(x => this.UnreadCounts.ContainsKey(x.ID))
-                .ThenByDescending(x => this.LastMessages.TryGetValue(x.ID, out var message) ? message.ID : 0)
-        ];
+        var conversations = await this.Get<IPrivateMessageService>().GetConversationsAsync(this.Get<ICurrentForumUser>());
+
+        this.Users = conversations.Users;
+        this.UnreadCounts = conversations.UnreadCounts;
+        this.LastMessages = conversations.LastMessages;
 
         User conversationUser;
 
         if (u.HasValue)
         {
-            conversationUser = await this.GetRepository<User>().GetByIdAsync(u.Value);
+            conversationUser = await this.Get<IPrivateMessageService>().GetConversationPartnerAsync(this.Get<ICurrentForumUser>(), u.Value);
 
-            // only a member of the board (no guest, not deleted or unapproved) can be selected, the page shows
-            // the name, avatar and last visit of the user,
-            // admins and users in the friend list of the user are excluded from the blocking
-            if (conversationUser != null && conversationUser.ID != this.PageBoardContext.PageUserID &&
-                conversationUser.BoardID == this.PageBoardContext.PageBoardID && !conversationUser.UserFlags.IsGuest &&
-                conversationUser.UserFlags.IsApproved && !conversationUser.UserFlags.IsDeleted &&
-                (!conversationUser.Block.BlockPMs || this.PageBoardContext.IsAdmin || await this.GetRepository<Buddy>().ExistsAsync(
-                     b => b.FromUserID == conversationUser.ID && b.ToUserID == this.PageBoardContext.PageUserID && b.Approved)))
+            // only a member of the board who does not block the actor can be selected (the page shows the name,
+            // avatar and last visit of the user)
+            if (conversationUser != null)
             {
                 return this.OpenUserChat(conversationUser);
             }
         }
 
         // Get last conversation ?!
-        conversationUser = await this.GetRepository<PrivateMessage>()
-            .GetLatestConversationUserAsync(this.PageBoardContext.PageUserID);
+        conversationUser = await this.Get<IPrivateMessageService>().GetLatestConversationUserAsync(this.Get<ICurrentForumUser>());
 
         if (conversationUser != null && conversationUser.ID != this.PageBoardContext.PageUserID)
         {
@@ -177,50 +158,6 @@ public class MyMessagesModel : ForumPageRegistered
             :
             // If no user is selected open the latest conversation
             this.OpenUserChat(this.Users[0]);
-    }
-
-    /// <summary>
-    /// Loads the last message of each conversation (that the user not deleted).
-    /// </summary>
-    private async Task LoadLastMessagesAsync()
-    {
-        var userId = this.PageBoardContext.PageUserID;
-
-        var repository = this.GetRepository<PrivateMessage>();
-
-        // the id of the last message by the user id of the other user
-        var lastIds = await repository.DbAccess.ExecuteAsync(
-            async db =>
-            {
-                var sent = await db.DictionaryAsync<int, int>(
-                    db.From<PrivateMessage>().Where(p => p.FromUserId == userId && (p.Flags & 2) != 2)
-                        .GroupBy(p => p.ToUserId).Select(p => new { p.ToUserId, Id = Sql.Max(p.ID) }));
-
-                var received = await db.DictionaryAsync<int, int>(
-                    db.From<PrivateMessage>().Where(p => p.ToUserId == userId && (p.Flags & 4) != 4)
-                        .GroupBy(p => p.FromUserId).Select(p => new { p.FromUserId, Id = Sql.Max(p.ID) }));
-
-                foreach (var (otherUserId, id) in received)
-                {
-                    if (!sent.TryGetValue(otherUserId, out var sentId) || sentId < id)
-                    {
-                        sent[otherUserId] = id;
-                    }
-                }
-
-                return sent;
-            });
-
-        if (lastIds.Count == 0)
-        {
-            return;
-        }
-
-        var ids = lastIds.Values.ToList();
-
-        var messages = await repository.GetAsync(p => Sql.In(p.ID, ids));
-
-        this.LastMessages = messages.ToDictionary(p => p.FromUserId == userId ? p.ToUserId : p.FromUserId);
     }
 
     /// <summary>

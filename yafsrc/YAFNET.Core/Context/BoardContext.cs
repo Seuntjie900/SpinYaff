@@ -28,11 +28,13 @@ using System.Collections.Generic;
 namespace YAF.Core.Context;
 
 using System;
+using System.ComponentModel;
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
 using YAF.Configuration.Pattern;
 using YAF.Core.BasePages;
+using YAF.Core.Model;
 using YAF.Types.Models;
 
 /// <summary>
@@ -44,6 +46,11 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// The context lifetime container.
     /// </summary>
     private readonly ILifetimeScope contextLifetimeContainer;
+
+    /// <summary>
+    /// The unread notifications by category.
+    /// </summary>
+    private Dictionary<string, int> unreadByCategory;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="BoardContext"/> class. BoardContext Constructor
@@ -98,22 +105,26 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// Gets or sets the current forum controller.
     /// </summary>
     /// <value>The current forum controller.</value>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public ForumBaseController CurrentForumController { get; set; }
 
     /// <summary>
     /// Gets the Access to the Context Global Variable Repository Class which is a helper class that accesses BoardContext.Vars with strongly typed properties for primary variables.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public ContextVariableRepository Globals { get; }
 
     /// <summary>
     /// Gets the current Page Load Message
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public SessionMessageService SessionMessageService => field ??= new SessionMessageService();
 
     /// <summary>
     /// Gets the inline elements.
     /// </summary>
     /// <value>The inline elements.</value>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public InlineElements InlineElements => field ??= new InlineElements();
 
     /// <summary>
@@ -124,6 +135,7 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// <summary>
     /// Gets the Current Page Control Settings from Forum Control
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public ControlSettings Settings => this.Get<ControlSettings>();
 
     /// <summary>
@@ -144,6 +156,7 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// <summary>
     /// Gets the YAF Context Global Instance Variables Use for plugins or other situations where a value is needed per instance.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public TypeDictionary Vars { get; } = [];
 
     /// <summary>
@@ -218,6 +231,13 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     }
 
     /// <summary>
+    /// Gets the unread notifications that count for the badge (the types with <c>CountsAsAlert</c>) by the category
+    /// of their type (queried once per request).
+    /// </summary>
+    public IReadOnlyDictionary<string, int> UnreadByCategory =>
+        this.unreadByCategory ??= this.IsGuest ? new Dictionary<string, int>() : this.CountUnreadByCategory();
+
+    /// <summary>
     /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
     /// </summary>
     public void Dispose()
@@ -263,5 +283,27 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
         this.PageData = pageLoadEvent.PageData;
 
         this.AfterInit?.Invoke(this, EventArgs.Empty);
+    }
+
+    /// <summary>
+    /// Counts the unread alerts of the user by the category of their type.
+    /// </summary>
+    /// <returns>The number of unread notifications by category.</returns>
+    private Dictionary<string, int> CountUnreadByCategory()
+    {
+        var registry = this.Get<YAF.Types.Notifications.INotificationTypeRegistry>();
+        var counts = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var (key, count) in this.GetRepository<Activity>().CountUnreadByType(this.PageUserID))
+        {
+            var type = registry.Get(key);
+
+            if (type is { CountsAsAlert: true } && type.Category.IsSet())
+            {
+                counts[type.Category] = counts.GetValueOrDefault(type.Category) + count;
+            }
+        }
+
+        return counts;
     }
 }

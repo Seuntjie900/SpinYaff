@@ -3779,6 +3779,14 @@
                     "#text": "Copy English text"
                 },
                 {
+                    "@tag": "EXTENSION_FALLBACK",
+                    "#text": "in English, the extension has no texts in this language"
+                },
+                {
+                    "@tag": "EXTENSION_PAGES",
+                    "#text": "Pages of extensions (read only)"
+                },
+                {
                     "@tag": "HEADER",
                     "#text": "Language Translation - <em>Current Resource Page : "
                 },
@@ -13961,6 +13969,10 @@
                     "#text": "Ads"
                 },
                 {
+                    "@tag": "EXTERNAL_BACKLINK",
+                    "#text": "This topic discusses:"
+                },
+                {
                     "@tag": "AD_USERNAME",
                     "#text": "Sponsor"
                 },
@@ -15642,6 +15654,18 @@
                 {
                     "@tag": "PERMISSIONDISMISSED",
                     "#text": "⚠️ Permission dismissed. Click the button again to retry."
+                },
+                {
+                    "@tag": "FORUM_NOTIFICATION_DEFAULTS",
+                    "#text": "Defaults for forum notifications"
+                },
+                {
+                    "@tag": "NOTIFICATION_TYPES",
+                    "#text": "Notifications"
+                },
+                {
+                    "@tag": "NOTIFICATION_TYPES_HELP",
+                    "#text": "Choose how you are notified of each kind of notification. Settings you leave unchanged follow the defaults above."
                 }
             ]
         },
@@ -15671,6 +15695,98 @@
                 {
                     "@tag": "UNREAD",
                     "#text": "Unread notifications"
+                },
+                {
+                    "@tag": "TYPE_MEDAL_AWARDED",
+                    "#text": "A medal was awarded to you"
+                },
+                {
+                    "@tag": "TYPE_MESSAGE_NEEDS_APPROVAL",
+                    "#text": "A message needs approval"
+                },
+                {
+                    "@tag": "TYPE_MESSAGE_REPORTED",
+                    "#text": "A message was reported"
+                },
+                {
+                    "@tag": "TYPE_ROLE_ASSIGNED",
+                    "#text": "You were added to a role"
+                },
+                {
+                    "@tag": "TYPE_ROLE_UNASSIGNED",
+                    "#text": "You were removed from a role"
+                },
+                {
+                    "@tag": "TYPE_SUSPENDED",
+                    "#text": "Your account was suspended"
+                },
+                {
+                    "@tag": "TYPE_SUSPENSION_ENDED",
+                    "#text": "The suspension of your account ended"
+                },
+                {
+                    "@tag": "TYPE_WELCOME",
+                    "#text": "Welcome"
+                },
+                {
+                    "@tag": "TYPE_VERIFY",
+                    "#text": "Verification of your e-mail address"
+                },
+                {
+                    "@tag": "TYPE_PASSWORD_RESET",
+                    "#text": "Password reset"
+                },
+                {
+                    "@tag": "TYPE_ACCOUNT_CREATED",
+                    "#text": "Your account was created"
+                },
+                {
+                    "@tag": "TYPE_REGISTERED_ADMIN",
+                    "#text": "A new user registered"
+                },
+                {
+                    "@tag": "TYPE_SPAMBOT_ADMIN",
+                    "#text": "A spam bot registered"
+                },
+                {
+                    "@tag": "CATEGORY_FORUM",
+                    "#text": "Forum"
+                },
+                {
+                    "@tag": "CATEGORY_SOCIAL",
+                    "#text": "Social"
+                },
+                {
+                    "@tag": "CATEGORY_MODERATION",
+                    "#text": "Moderation"
+                },
+                {
+                    "@tag": "CATEGORY_ACCOUNT",
+                    "#text": "Account"
+                },
+                {
+                    "@tag": "CHANNEL_INAPP",
+                    "#text": "In the forum"
+                },
+                {
+                    "@tag": "CHANNEL_EMAIL",
+                    "#text": "E-mail"
+                },
+                {
+                    "@tag": "CHANNEL_PUSH",
+                    "#text": "Push"
+                },
+                {
+                    "@tag": "CHANNEL_DIGEST",
+                    "#text": "Digest"
+                },
+                {
+                    "@tag": "MESSAGE_NEEDS_APPROVAL_MSG",
+                    "#text": "A message in the forum {1} needs approval"
+                },
+                {
+                    "@tag": "MESSAGE_REPORTED_MSG",
+                    "#text": "{0} reported a message in the forum {1}"
                 }
             ]
         },

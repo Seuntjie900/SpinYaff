@@ -69,15 +69,12 @@ public class ReputationController : ForumBaseController
                 return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
             }
 
-            if (!await this.CanVoteAsync(source, false))
+            if (!await this.Get<IReputation>().CanVoteAsync(this.Get<ICurrentForumUser>(), source, false))
             {
                 return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = source.Topic });
             }
 
-            await this.GetRepository<User>().AddPointsAsync(source.UserID, this.PageBoardContext.PageUserID, 1);
-
-            // the reputation achievements of the author
-            await this.Get<IAchievementService>().CheckUserAsync(source.UserID);
+            await this.Get<IReputation>().VoteUpAsync(this.Get<ICurrentForumUser>(), source.UserID);
 
             this.PageBoardContext.SessionNotify(
                 this.GetTextFormatted(
@@ -118,12 +115,12 @@ public class ReputationController : ForumBaseController
                 return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
             }
 
-            if (!await this.CanVoteAsync(source, true))
+            if (!await this.Get<IReputation>().CanVoteAsync(this.Get<ICurrentForumUser>(), source, true))
             {
                 return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = source.Topic });
             }
 
-            await this.GetRepository<User>().RemovePointsAsync(source.UserID, BoardContext.Current.PageUserID, 1);
+            await this.Get<IReputation>().VoteDownAsync(this.Get<ICurrentForumUser>(), source.UserID);
 
             this.PageBoardContext.SessionNotify(
                 this.GetTextFormatted(
@@ -140,38 +137,4 @@ public class ReputationController : ForumBaseController
         }
     }
 
-    /// <summary>
-    /// The same rules the post page uses to show the vote buttons, checked again because the request can be sent directly.
-    /// </summary>
-    /// <param name="source">The voted post.</param>
-    /// <param name="voteDown">Down vote.</param>
-    /// <returns>Returns if the current user can vote for the author of the post.</returns>
-    private async Task<bool> CanVoteAsync(PagedMessage source, bool voteDown)
-    {
-        var settings = this.PageBoardContext.BoardSettings;
-
-        if (!settings.EnableUserReputation || source.IsGuest || source.UserID == this.PageBoardContext.PageUserID)
-        {
-            return false;
-        }
-
-        // the last vote from the database, the session copy of the page is not updated after a vote
-        var lastVote = await this.GetRepository<ReputationVote>().GetSingleAsync(
-            v => v.ReputationFromUserID == this.PageBoardContext.PageUserID && v.ReputationToUserID == source.UserID);
-
-        if (lastVote != null && !this.Get<IReputation>().CheckIfAllowReputationVoting(lastVote.VoteDate))
-        {
-            return false;
-        }
-
-        if (!voteDown)
-        {
-            return true;
-        }
-
-        var author = await this.GetRepository<User>().GetByIdAsync(source.UserID);
-
-        return settings.ReputationAllowNegative && author is { Points: > 0 }
-                                               && this.PageBoardContext.PageUser.Points >= settings.ReputationMinDownVoting;
-    }
 }

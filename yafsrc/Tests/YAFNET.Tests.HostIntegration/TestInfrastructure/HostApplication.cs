@@ -156,10 +156,12 @@ public sealed class HostApplication : IAsyncDisposable
     /// middlewares only run for the forum requests (<c>UseYafCoreForArea</c>), false for <c>UseYafCore</c>.
     /// </param>
     /// <param name="configureContainer">Registrations of the test that replace forum services.</param>
+    /// <param name="configureServices">Services of the test, after the forum (e.g. an extension of the forum).</param>
     public async static Task<HostApplication> StartAsync(
         HostIdentityMode mode,
         bool areaScoped = false,
-        Action<ContainerBuilder> configureContainer = null)
+        Action<ContainerBuilder> configureContainer = null,
+        Action<IServiceCollection> configureServices = null)
     {
         var contentRoot = Directory.CreateTempSubdirectory("yaf-host-").FullName;
 
@@ -242,6 +244,8 @@ public sealed class HostApplication : IAsyncDisposable
         builder.Services.AddRazorPages(options => options.Conventions.AddPageRoute("/SiteMap", "Sitemap.xml"));
 
         builder.Services.AddYafCore(builder.Configuration, "/", useHostIdentity: mode != HostIdentityMode.Forum);
+
+        configureServices?.Invoke(builder.Services);
 
         var app = builder.Build();
 

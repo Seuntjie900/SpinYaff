@@ -22,9 +22,9 @@
  * under the License.
  */
 
-using Microsoft.Extensions.Logging;
+using System.Text.Json;
 
-using Newtonsoft.Json;
+using Microsoft.Extensions.Logging;
 
 using WebEssentials.AspNetCore.Pwa.WebPush;
 using WebEssentials.AspNetCore.Pwa.WebPush.Model;
@@ -47,7 +47,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The Send Push Notification Service.
 /// </summary>
-public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
+internal class SendPushNotification : IHaveServiceLocator, ISendPushNotification
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SendPushNotification"/> class.
@@ -95,6 +95,23 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
         {
             await this.SendPushNotificationAsync(deviceSubscription, notification);
         }
+    }
+
+    /// <inheritdoc />
+    public async Task<int> SendAsync(User user, PushNotification notification)
+    {
+        ArgumentNullException.ThrowIfNull(user);
+        ArgumentNullException.ThrowIfNull(notification);
+
+        var subscriptions = await this.GetRepository<DeviceSubscription>()
+            .GetAsync(d => d.BoardID == BoardContext.Current.PageBoardID && d.UserID == user.ID);
+
+        foreach (var deviceSubscription in subscriptions)
+        {
+            await this.SendPushNotificationAsync(deviceSubscription, notification);
+        }
+
+        return subscriptions.Count;
     }
 
     /// <summary>
@@ -176,7 +193,7 @@ public class SendPushNotification : IHaveServiceLocator, ISendPushNotification
             deviceSubscription.P256dh,
             deviceSubscription.Auth);
 
-        var payload = JsonConvert.SerializeObject(notification, Formatting.Indented);
+        var payload = JsonSerializer.Serialize(notification, JsonDefaults.Indented);
 
         try
         {

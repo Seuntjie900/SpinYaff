@@ -31,11 +31,10 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Types.Extensions;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models;
+using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// Interface for creating or editing user roles/groups.
@@ -109,8 +108,8 @@ public class EditGroupModel : AdminPage
 
         this.Input.Id = i.Value;
 
-        // get data about edited role
-        this.Group = this.GetRepository<Group>().GetById(i.Value);
+        // get data about edited role (only roles of the board)
+        this.Group = this.Get<IGroupAdminService>().Get(this.Get<ICurrentForumUser>(), i.Value);
 
         if (this.Group is null)
         {
@@ -157,161 +156,94 @@ public class EditGroupModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        // Role
-        int? roleId = null;
-
-        // get role ID from page's parameter
-        if (this.Input.Id > 0)
-        {
-            roleId = this.Input.Id;
-        }
-
-        // get new and old name
-        var roleName = this.Input.Name;
-        var oldRoleName = string.Empty;
-
-        // the guest flag is not changed (without it the board has no guest group), it was saved from the form
-        var isGuest = false;
-
-        // if we are editing existing role, get it's original name
-        if (roleId.HasValue)
-        {
-            // get the current role name in the DB
-            var group = await this.GetRepository<Group>().GetByIdAsync(roleId.Value);
-
-            oldRoleName = group.Name;
-            isGuest = group.GroupFlags.IsGuest;
-        }
-
-        this.Input.IsGuestX = isGuest;
-
-        // the admin flag of the last admin group is kept (without it the board has no admins, the group can't be
-        // deleted for the same reason)
-        if (roleId.HasValue && !this.Input.IsAdminX
-            && await this.GetRepository<Group>().ExistsAsync(g => g.ID == roleId.Value && (g.Flags & 1) == 1)
-            && !await this.GetRepository<Group>().ExistsAsync(
-                g => g.BoardID == this.PageBoardContext.PageBoardID && g.ID != roleId.Value && (g.Flags & 1) == 1))
-        {
-            this.Input.IsAdminX = true;
-            this.BindData(roleId);
-
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITGROUP", "MSG_LAST_ADMIN"), MessageTypes.warning);
-        }
-
-        // the name must be unique in the board (also when a group is renamed), the database refuses a second one
-        if (await this.GetRepository<Group>().ExistsAsync(
-                g => g.BoardID == this.PageBoardContext.PageBoardID && g.Name == roleName && g.ID != (roleId ?? 0)))
-        {
-            // the page is shown again with the entered values
-            this.BindData(roleId);
-
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITGROUP", "MSG_GROUP_EXISTS"), MessageTypes.warning);
-        }
-
-        var groupFlags = new GroupFlags {
-                                                IsGuest = this.Input.IsGuestX,
-                                                IsAdmin = this.Input.IsAdminX,
-                                                IsModerator = this.Input.IsModeratorX,
-                                                IsStart = this.Input.IsStartX,
-                                                AllowUpload = this.Input.UploadAccess,
-                                                AllowDownload = this.Input.DownloadAccess
-                                            };
-
-        // save role and get its ID if it's new (if it's old role, we get it anyway)
-        await this.GetRepository<Group>().SaveAsync(
-            roleId,
-            this.PageBoardContext.PageBoardID,
-            roleName,
-            groupFlags,
-            this.Input.NewAccessMaskID,
-            this.Input.Style,
-            this.Input.Priority,
-            this.Input.Description,
-            this.Input.UsrSigChars,
-            this.Input.UsrSigBBCodes,
-            this.Input.UsrAlbums,
-            this.Input.UsrAlbumImages);
+        int? roleId = this.Input.Id > 0 ? this.Input.Id : null;
 
         // the access masks of the forums are sent with the form (they were saved with requests of a script,
         // which were often not done yet when the next page was loaded)
-        if (roleId.HasValue && !this.Input.IsGuestX)
+        var result = await this.Get<IGroupAdminService>().SaveAsync(
+            this.Get<ICurrentForumUser>(),
+            new SaveGroupCommand(
+                roleId,
+                this.Input.Name,
+                this.Input.IsAdminX,
+                this.Input.IsModeratorX,
+                this.Input.IsStartX,
+                this.Input.UploadAccess,
+                this.Input.DownloadAccess,
+                this.Input.NewAccessMaskID,
+                this.Input.Style,
+                this.Input.Priority,
+                this.Input.Description,
+                this.Input.UsrSigChars,
+                this.Input.UsrSigBBCodes,
+                this.Input.UsrAlbums,
+                this.Input.UsrAlbumImages,
+                this.GetPostedAccessMasks()));
+
+        if (result.Failure == ServiceFailure.AccessDenied)
         {
-            await this.SaveAccessMasksAsync(roleId.Value);
+            return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        // see if need to rename an existing role...
-        if (oldRoleName.IsSet() && roleName != oldRoleName &&
-            await this.Get<IAspNetRolesHelper>().RoleNameExistsAsync(oldRoleName) &&
-            !await this.Get<IAspNetRolesHelper>().RoleNameExistsAsync(roleName) && !this.Input.IsGuestX)
+        if (!result.Succeeded)
         {
-            // rename the role, the users stay in it
-            var role = await this.Get<IAspNetRoleManager>().FindByRoleNameAsync(oldRoleName);
+            // the admin flag of the last admin group is kept, a name of another role is refused: the page is shown
+            // again with the entered values
+            if (result.Error.Tag == "MSG_LAST_ADMIN")
+            {
+                this.Input.IsAdminX = true;
+            }
 
-            await this.Get<IAspNetRoleManager>().RenameRoleAsync(role, roleName);
-        }
-        else if (!await this.Get<IAspNetRolesHelper>().RoleNameExistsAsync(roleName) && !this.Input.IsGuestX)
-        {
-            // if role doesn't exist in provider's data source, create it
+            this.BindData(roleId);
 
-            // simply create it
-            await this.Get<IAspNetRolesHelper>().CreateRoleAsync(roleName);
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Groups);
     }
 
     /// <summary>
-    /// Bind data for this control.
+    /// Gets the posted access masks of the forums.
     /// </summary>
-    /// <param name="i"></param>
-    /// <summary>
-    /// Saves the changed access masks of the forums.
-    /// </summary>
-    /// <param name="groupId">The group id.</param>
-    private async Task SaveAccessMasksAsync(int groupId)
+    /// <returns>The forums with the access masks.</returns>
+    private List<(int ForumId, int AccessMaskId)> GetPostedAccessMasks()
     {
         // the list is posted as AccessMasks[i].ForumID / .AccessMaskID (a list of tuples can't be bound)
         var form = this.Request.Form;
 
-        // only forums and access masks of the board, the ids are sent by the client
-        var boardForums = this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID)
-            .Where(x => x.Item2 != null).Select(x => x.Item2.ID).ToHashSet();
-        var boardMasks = (await this.GetRepository<AccessMask>().GetByBoardIdAsync()).Select(x => x.ID).ToHashSet();
-
-        var currentMasks = this.GetRepository<ForumAccess>().ListByGroups(groupId)
-            .DistinctBy(x => x.ForumID).ToDictionary(x => x.ForumID, x => x.AccessMaskID);
+        var accessMasks = new List<(int ForumId, int AccessMaskId)>();
 
         for (var index = 0; form.ContainsKey($"AccessMasks[{index}].ForumID"); index++)
         {
-            if (!int.TryParse(form[$"AccessMasks[{index}].ForumID"].ToString(), out var forumId)
-                || !int.TryParse(form[$"AccessMasks[{index}].AccessMaskID"].ToString(), out var accessMaskId))
+            if (int.TryParse(form[$"AccessMasks[{index}].ForumID"].ToString(), out var forumId)
+                && int.TryParse(form[$"AccessMasks[{index}].AccessMaskID"].ToString(), out var accessMaskId))
             {
-                continue;
+                accessMasks.Add((forumId, accessMaskId));
             }
-
-            if (!boardForums.Contains(forumId) || !boardMasks.Contains(accessMaskId)
-                || !currentMasks.TryGetValue(forumId, out var currentMask) || currentMask == accessMaskId)
-            {
-                continue;
-            }
-
-            await this.GetRepository<ForumAccess>().SaveAsync(forumId, groupId, accessMaskId);
         }
+
+        return accessMasks;
     }
 
+    /// <summary>
+    /// Bind data for this control.
+    /// </summary>
+    /// <param name="i">The role.</param>
     private void BindData(int? i)
     {
+        var admin = this.Get<ICurrentForumUser>();
+
         // set data source of access list (list of forums and role's access masks) if we are editing existing mask
         if (i.HasValue)
         {
-            this.AccessMasksList = this.GetRepository<ForumAccess>()
-                .ListByGroups(i.Value);
+            this.AccessMasksList = this.Get<IGroupAdminService>().GetForumAccess(admin, i.Value);
 
-            this.BindForumAccessTree();
+            // the categories and forums of the board in their order
+            this.ForumAccessTree = this.Get<IGroupAdminService>().GetForumAccessTree(admin, this.AccessMasksList);
         }
 
         this.NewAccessMasks = new SelectList(
-            this.GetRepository<AccessMask>().GetByBoardId(),
+            this.Get<IGroupAdminService>().GetAccessMasks(admin),
             nameof(AccessMask.ID),
             nameof(AccessMask.Name));
     }
@@ -320,52 +252,12 @@ public class EditGroupModel : AdminPage
     /// Only groups of the current board can be edited (all handlers, the id is sent by the client).
     /// </summary>
     /// <param name="context">The context.</param>
-    /// <summary>
-    /// The access masks of the forums as the forum tree of each category (the sub forums below their parent).
-    /// </summary>
-    private void BindForumAccessTree()
-    {
-        var masks = this.AccessMasksList.DistinctBy(x => x.ForumID).ToDictionary(x => x.ForumID, x => x.AccessMaskID);
-
-        // the categories and forums of the board in their order (the access masks only of the active categories)
-        var forums = this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID)
-            .Where(x => x.Item2 is { ID: > 0 } && masks.ContainsKey(x.Item2.ID)).ToList();
-
-        this.ForumAccessTree = [];
-
-        foreach (var category in forums.GroupBy(x => x.Item1.ID))
-        {
-            var categoryForums = category.Select(x => x.Item2).ToList();
-            var ids = categoryForums.Select(f => f.ID).ToHashSet();
-            var rows = new List<(int ForumID, string ForumName, int Depth, int AccessMaskID)>();
-
-            void AddForums(IEnumerable<Forum> children, int depth)
-            {
-                foreach (var forum in children)
-                {
-                    rows.Add((forum.ID, forum.Name, depth, masks[forum.ID]));
-
-                    // a forum can't be its own parent (no endless loop with broken data)
-                    if (depth < 20)
-                    {
-                        AddForums(categoryForums.Where(f => f.ParentID == forum.ID && f.ID != forum.ID), depth + 1);
-                    }
-                }
-            }
-
-            // the forums without a parent in the category are the roots
-            AddForums(categoryForums.Where(f => f.ParentID is null || !ids.Contains(f.ParentID.Value)), 0);
-
-            this.ForumAccessTree.Add((category.First().Item1.Name, rows));
-        }
-    }
-
     public override void OnPageHandlerExecuting(Microsoft.AspNetCore.Mvc.Filters.PageHandlerExecutingContext context)
     {
         var id = context.HandlerArguments.TryGetValue("i", out var argument) && argument is int argumentId ? argumentId : this.Input?.Id;
 
         // a negative id is no new item either (it was not checked and the page failed)
-        if (id is not (null or 0) && !this.GetRepository<Group>().Exists(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID))
+        if (id is not (null or 0) && !this.Get<IGroupAdminService>().IsBoardGroup(this.Get<ICurrentForumUser>(), id.Value))
         {
             context.Result = this.Get<ILinkBuilder>().AccessDenied();
         }

@@ -26,7 +26,6 @@ namespace YAF.Tests.Services;
 
 using Autofac;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
@@ -209,6 +208,7 @@ public class ReadTrackingTests
     }
 
     private void Insert<T>(T entity)
+        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
     {
         using var connection = this.board.Database.Open();
         connection.Insert(entity);

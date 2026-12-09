@@ -24,11 +24,14 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The read and wite provider.
 /// </summary>
 /// <typeparam name="T">
 /// </typeparam>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IReadWriteProvider<T>
 {
     /// <summary>

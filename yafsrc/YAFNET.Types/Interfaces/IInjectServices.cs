@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The interface that marks a container with support for injection into an object.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IInjectServices
 {
     /// <summary>

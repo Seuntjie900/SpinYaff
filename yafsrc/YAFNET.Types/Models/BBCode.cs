@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,70 +33,56 @@ public class BBCode : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("BBCodeID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [References(typeof(Board))]
-    [Required]
     public int BoardID { get; set; }
 
     /// <summary>
     /// Gets or sets the name.
     /// </summary>
-    [Required]
-    [StringLength(255)]
     public string Name { get; set; }
 
     /// <summary>
     /// Gets or sets the description.
     /// </summary>
-    [StringLength(4000)]
     public string Description { get; set; }
 
     /// <summary>
     /// Gets or sets the on click JS.
     /// </summary>
-    [StringLength(1000)]
     public string OnClickJS { get; set; }
 
     /// <summary>
     /// Gets or sets the display JS.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string DisplayJS { get; set; }
 
     /// <summary>
     /// Gets or sets the edit JS.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string EditJS { get; set; }
 
     /// <summary>
     /// Gets or sets the display CSS.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string DisplayCSS { get; set; }
 
     /// <summary>
     /// Gets or sets the search regex.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string SearchRegex { get; set; }
 
     /// <summary>
     /// Gets or sets the replace regex.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string ReplaceRegex { get; set; }
 
     /// <summary>
     /// Gets or sets the variables.
     /// </summary>
-    [StringLength(1000)]
     public string Variables { get; set; }
 
     /// <summary>
@@ -114,20 +98,17 @@ public class BBCode : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the module class.
     /// </summary>
-    [StringLength(255)]
     public string ModuleClass { get; set; }
 
     /// <summary>
     /// Gets or sets the exec order.
     /// </summary>
-    [Required]
     public int ExecOrder { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether this <see cref="BBCode"/> is selected.
     /// </summary>
     /// <value><c>true</c> if selected; otherwise, <c>false</c>.</value>
-    [Ignore]
     public bool Selected { get; set; }
 
     /// <summary>

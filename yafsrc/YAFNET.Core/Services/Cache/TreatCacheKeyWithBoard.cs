@@ -27,7 +27,7 @@ namespace YAF.Core.Services.Cache;
 /// <summary>
 /// The treat cache key with board.
 /// </summary>
-public class TreatCacheKeyWithBoard : ITreatCacheKey
+internal class TreatCacheKeyWithBoard : ITreatCacheKey
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="TreatCacheKeyWithBoard"/> class.

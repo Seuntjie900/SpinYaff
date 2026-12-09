@@ -26,7 +26,10 @@ namespace YAF.Core.Model;
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -43,17 +46,19 @@ public static class ProfileCustomRepositoryExtensions
     /// <param name="userId">
     /// The user id.
     /// </param>
-    public static List<Tuple<ProfileCustom, ProfileDefinition>> ListByUser(
-        this IRepository<ProfileCustom> repository,
-        int userId)
+    public static List<Tuple<ProfileCustom, ProfileDefinition>> ListByUser(this IRepository<ProfileCustom> repository, int userId)
     {
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<ProfileCustom>();
+        return repository.Stores.Get<IProfileCustomStore>().ListByUser(userId);
+    }
 
-        expression.Join<ProfileDefinition>((c, d) => d.ID == c.ProfileDefinitionID)
-            .Where<ProfileCustom>(
-                c => c.UserID == userId);
-
-        return repository.DbAccess.Execute(
-            db => db.Connection.SelectMulti<ProfileCustom, ProfileDefinition>(expression));
+    /// <summary>
+    /// The number of the users with a value of each profile definition of the board.
+    /// </summary>
+    /// <param name="repository">The repository.</param>
+    /// <param name="boardId">The board id.</param>
+    /// <returns>The user count by profile definition id.</returns>
+    public static Task<Dictionary<int, int>> UsageCountsAsync(this IRepository<ProfileCustom> repository, int boardId)
+    {
+        return repository.Stores.Get<IProfileCustomStore>().UsageCountsAsync(boardId);
     }
 }

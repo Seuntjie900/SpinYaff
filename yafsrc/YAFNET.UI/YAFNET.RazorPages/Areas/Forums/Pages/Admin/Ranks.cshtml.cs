@@ -33,6 +33,8 @@ using YAF.Core.Extensions;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
+using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// Admin Ranks Page
@@ -112,26 +114,13 @@ public class RanksModel : AdminPage
     /// <param name="id">The identifier.</param>
     public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
-        // a rank that users have can't be deleted (the users reference it)
-        if (await this.GetRepository<User>().ExistsAsync(u => u.RankID == id))
-        {
-            await this.BindDataAsync();
+        var result = await this.Get<IRankAdminService>().DeleteAsync(this.Get<ICurrentForumUser>(), id);
 
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_RANKS", "MSG_NOT_DELETE"), MessageTypes.warning);
-        }
-
-        // the start rank of the new users (without it nobody can register)
-        if (await this.GetRepository<Rank>().ExistsAsync(r => r.ID == id && (r.Flags & 1) == 1))
-        {
-            await this.BindDataAsync();
-
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_RANKS", "MSG_START_RANK"), MessageTypes.warning);
-        }
-
-        await this.GetRepository<Rank>().DeleteAsync(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID);
         await this.BindDataAsync();
 
-        return this.Page();
+        return result.Succeeded
+                   ? this.Page()
+                   : this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
     }
 
     /// <summary>
@@ -139,16 +128,12 @@ public class RanksModel : AdminPage
     /// </summary>
     private async Task BindDataAsync()
     {
-        this.List = await this.GetRepository<Rank>().GetByBoardIdAsync();
+        var ranks = await this.Get<IRankAdminService>().ListAsync(this.Get<ICurrentForumUser>());
+
+        this.List = ranks.Ranks;
+        this.UserCounts = ranks.UserCounts;
 
         this.LadderRanks = [.. this.List.Where(r => r.RankFlags.IsLadder).OrderBy(r => r.MinPosts ?? 0).ThenBy(r => r.SortOrder)];
         this.OtherRanks = [.. this.List.Where(r => !r.RankFlags.IsLadder).OrderBy(r => r.SortOrder).ThenBy(r => r.Name)];
-
-        var users = this.GetRepository<User>();
-
-        foreach (var rankId in this.List.Select(rank => rank.ID))
-        {
-            this.UserCounts[rankId] = (int)await users.CountAsync(u => u.RankID == rankId);
-        }
     }
 }

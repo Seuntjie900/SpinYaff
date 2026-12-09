@@ -33,7 +33,7 @@ using YAF.Types.Extensions;
 /// Centralizes the /category/{id}/{name} route definition
 /// used by both URL generation (LinkBuilder) and URL rewriting (middleware).
 /// </summary>
-public static class CategoryRouteHelper
+internal static class CategoryRouteHelper
 {
     /// <summary>
     /// The route segment.

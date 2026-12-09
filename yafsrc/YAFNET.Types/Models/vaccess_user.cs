@@ -22,7 +22,7 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using System.ComponentModel;
 
 namespace YAF.Types.Models;
 
@@ -32,14 +32,13 @@ namespace YAF.Types.Models;
 /// </summary>
 /// <seealso cref="YAF.Types.Interfaces.Data.IEntity" />
 [Serializable]
-[Alias("vaccess_user")]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class VaccessUser : IEntity
 {
     /// <summary>
     /// Gets or sets the user identifier.
     /// </summary>
     /// <value>The user identifier.</value>
-    [AutoIncrement]
     public int UserID { get; set; }
 
     /// <summary>

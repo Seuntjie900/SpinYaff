@@ -29,23 +29,17 @@ namespace YAF.Pages;
 
 using System.Net;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Web;
 
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Core.Services;
-using YAF.Types.EventProxies;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Events;
 using YAF.Types.Models;
+using YAF.Types.Objects;
 
 /// <summary>
 /// The Edit User Album Images Page.
@@ -176,12 +170,8 @@ public class EditAlbumImagesModel : ForumPageRegistered
     /// <returns>A Task representing the asynchronous operation.</returns>
     public async Task<IActionResult> OnPostDeleteImageAsync(int? albumId, int imageId)
     {
-        var path = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, this.Get<BoardFolders>().Uploads);
-
-        await this.Get<IAlbum>().AlbumImageDeleteAsync(
-            path,
-            imageId,
-            this.PageBoardContext.PageUserID);
+        // only images of own albums
+        await this.Get<IAlbum>().DeleteImageAsync(this.Get<ICurrentForumUser>(), imageId);
 
         return await this.BindDataAsync(albumId);
     }
@@ -193,29 +183,27 @@ public class EditAlbumImagesModel : ForumPageRegistered
     /// <returns>A Task representing the asynchronous operation.</returns>
     public async Task<IActionResult> OnPostUploadAsync(int? albumId)
     {
-        // images can only be added to own albums
-        if (albumId.HasValue && !this.IsOwnAlbum(albumId.Value))
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
         try
         {
-            // without a file nothing happened
-            if (this.ImageFiles is not { Count: > 0 })
+            // images can only be added to own albums, every file has to be an image
+            var (newAlbumId, result) = await this.Get<IAlbum>().UploadImagesAsync(
+                this.Get<ICurrentForumUser>(),
+                albumId,
+                this.AlbumTitle,
+                this.ImageFiles);
+
+            if (result.Failure == ServiceFailure.AccessDenied)
             {
-                this.PageBoardContext.Notify(this.GetText("EDIT_ALBUMIMAGES", "NO_FILE"), MessageTypes.warning);
+                return this.FailureResult(result);
             }
 
-            if (this.CheckValidFiles(this.ImageFiles))
+            // an empty file or a text file fails without a message
+            if (result.Error?.Tag is not null)
             {
-                albumId = await this.SaveAttachmentsAsync(this.ImageFiles, albumId);
-
-                // the numbers of the albums and images of the user are cached (a new album was not counted)
-                this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.PageBoardContext.PageUserID));
+                this.NotifyIfFailed(result);
             }
 
-            return await this.BindDataAsync(albumId);
+            return await this.BindDataAsync(newAlbumId);
         }
         catch (Exception x)
         {
@@ -238,17 +226,13 @@ public class EditAlbumImagesModel : ForumPageRegistered
     /// <param name="albumId">The album identifier.</param>
     public async Task<IActionResult> OnPostUpdateTitleAsync(int albumId)
     {
-        if (!this.IsOwnAlbum(albumId))
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
         // stored html encoded, it has to fit into the column
-        this.AlbumTitle = this.AlbumTitle.EncodeToLength(HttpUtility.HtmlEncode, 255);
+        var result = this.Get<IAlbum>().UpdateTitle(this.Get<ICurrentForumUser>(), albumId, this.AlbumTitle);
 
-        this.GetRepository<UserAlbum>().UpdateTitle(
-            albumId,
-            this.AlbumTitle);
+        if (!result.Succeeded)
+        {
+            return this.FailureResult(result);
+        }
 
         return await this.BindDataAsync(albumId);
     }
@@ -271,35 +255,20 @@ public class EditAlbumImagesModel : ForumPageRegistered
     }
 
     /// <summary>
-    /// Checks if the album belongs to the current user.
-    /// </summary>
-    /// <param name="albumId">The album identifier.</param>
-    /// <returns>Returns if it is an own album</returns>
-    private bool IsOwnAlbum(int albumId)
-    {
-        return this.GetRepository<UserAlbum>().Exists(
-            x => x.ID == albumId && x.UserID == this.PageBoardContext.PageUserID);
-    }
-
-    /// <summary>
     /// Binds the data.
     /// </summary>
     /// <param name="albumId">The album identifier.</param>
     /// <returns>IActionResult.</returns>
     private async Task<IActionResult> BindDataAsync(int? albumId)
     {
-        var data = await this.GetRepository<User>().MaxAlbumDataAsync(
-            this.PageBoardContext.PageUserID,
-            this.PageBoardContext.PageBoardID);
+        var limits = await this.Get<IAlbum>().GetLimitsAsync(this.Get<ICurrentForumUser>());
 
-        this.AllowedImages = (int)data.UserAlbumImages;
-
-        var albumSize = this.GetRepository<UserAlbum>().CountUserAlbum(this.PageBoardContext.PageUserID);
+        this.AllowedImages = limits.ImagesPerAlbum;
 
         if (!albumId.HasValue)
         {
             // Has the user created maximum number of albums?
-            if (data.UserAlbum > 0 && albumSize >= data.UserAlbum)
+            if (limits.Albums > 0 && limits.AlbumsUsed >= limits.Albums)
             {
                 // Albums count. If we reached limit then we go to info page.
                 return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.AccessDenied);
@@ -310,7 +279,9 @@ public class EditAlbumImagesModel : ForumPageRegistered
         else
         {
             // only the own albums can be edited
-            if (!this.IsOwnAlbum(albumId.Value))
+            var album = this.Get<IAlbum>().GetOwnAlbum(this.Get<ICurrentForumUser>(), albumId.Value);
+
+            if (album is null)
             {
                 return this.Get<ILinkBuilder>().AccessDenied();
             }
@@ -318,9 +289,9 @@ public class EditAlbumImagesModel : ForumPageRegistered
             this.AlbumId = albumId;
 
             // the title is stored html encoded, the input field encodes it itself (otherwise every save encodes it again)
-            this.AlbumTitle = WebUtility.HtmlDecode(this.GetRepository<UserAlbum>().GetTitle(this.AlbumId.Value));
+            this.AlbumTitle = WebUtility.HtmlDecode(album.Value.Album.Title);
 
-            this.Images = this.GetRepository<UserAlbumImage>().List(this.AlbumId.Value);
+            this.Images = album.Value.Images;
 
             // Check if user album is empty
             if (this.Images.NullOrEmpty())
@@ -347,198 +318,9 @@ public class EditAlbumImagesModel : ForumPageRegistered
     /// </summary>
     private async Task<IActionResult> DeleteAlbumAsync(int albumId)
     {
-        var path = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, this.Get<BoardFolders>().Uploads);
-
-        await this.Get<IAlbum>().AlbumDeleteAsync(
-            path,
-            albumId,
-            this.PageBoardContext.PageUserID);
-
-        // clear the cache for this user to update albums|images stats...
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.PageBoardContext.PageUserID));
+        // only an own album, the cached numbers of the albums and images of the user are cleared
+        await this.Get<IAlbum>().DeleteAlbumAsync(this.Get<ICurrentForumUser>(), albumId);
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Albums, new { u = this.PageBoardContext.PageUserID });
-    }
-
-    /// <summary>
-    /// Check to see if the user is trying to upload  valid file(s).
-    /// </summary>
-    /// <param name="files">
-    /// the uploaded file(s).
-    /// </param>
-    /// <returns>
-    /// true if file is valid for uploading. otherwise false.
-    /// </returns>
-    private bool CheckValidFiles(List<IFormFile> files)
-    {
-        if (files is not {Count: > 0})
-        {
-            return false;
-        }
-
-        foreach (var item in files)
-        {
-            var filePath = item.FileName.Trim();
-
-            if (filePath.IsNotSet() || item.Length == 0)
-            {
-                return false;
-            }
-
-            if (item.ContentType.Contains("text", StringComparison.CurrentCultureIgnoreCase))
-            {
-                return false;
-            }
-
-            var extension = Path.GetExtension(filePath).ToLower();
-
-            // remove the "period"
-            extension = extension.Replace(".", string.Empty);
-            var imageExtensions = StaticDataHelper.ImageFormats;
-
-            // every file has to be an image (with several files, also the files after the first image)
-            if (Array.IndexOf(imageExtensions, extension) == -1)
-            {
-                this.PageBoardContext.Notify(this.GetTextFormatted("FILEERROR", this.HtmlEncode(extension)), MessageTypes.warning);
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    /// <summary>
-    /// Save the attached file(s) both physically and in the Database
-    /// </summary>
-    /// <param name="files">the file(s).</param>
-    /// <param name="albumId"></param>
-    /// <exception cref="Exception">Album Image File is too big</exception>
-    private async Task<int?> SaveAttachmentsAsync(List<IFormFile> files, int? albumId)
-    {
-        var data = await this.GetRepository<User>().MaxAlbumDataAsync(
-            this.PageBoardContext.PageUserID,
-            this.PageBoardContext.PageBoardID);
-
-        var usrAlbumImagesAllowed = (int)data.UserAlbumImages;
-
-        if (!albumId.HasValue)
-        {
-            var usrAlbumsAllowed = (int)data.UserAlbum;
-
-            var allStats = this.GetRepository<UserAlbum>().CountUserAlbum(this.PageBoardContext.PageUserID);
-
-            // Albums count. If we reached limit then we exit.
-            if (allStats >= usrAlbumsAllowed)
-            {
-                this.PageBoardContext.Notify(this.GetTextFormatted("ALBUMS_COUNT_LIMIT", usrAlbumsAllowed), MessageTypes.warning);
-                return null;
-            }
-
-            // the title is stored html encoded (like a changed title)
-            albumId = this.GetRepository<UserAlbum>().Save(
-                this.PageBoardContext.PageUserID,
-                this.AlbumTitle.EncodeToLength(HttpUtility.HtmlEncode, 255),
-            null);
-        }
-
-        foreach (var file in files.Where(x => x != null && x.FileName.Trim().Length > 0 && x.Length > 0))
-        {
-            var path = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, this.Get<BoardFolders>().Uploads);
-
-            // check if Uploads folder exists
-            if (!Directory.Exists(path))
-            {
-                Directory.CreateDirectory(path);
-            }
-
-            var filename = file.FileName;
-
-            var pos = filename.LastIndexOfAny(['/', '\\']);
-            if (pos >= 0)
-            {
-                filename = filename[(pos + 1)..];
-            }
-
-            // filename can be only 255 characters long (due to table column)
-            if (filename.Length > 255)
-            {
-                filename = filename[^255..];
-            }
-
-            // the file of an image with the same name (a phone names every photo "image.jpg") would be overwritten
-            filename = this.UniqueFileName(albumId.Value, filename);
-
-            // verify the size of the attachment
-            if (this.PageBoardContext.BoardSettings.AlbumImagesSizeMax > 0
-                && file.Length > this.PageBoardContext.BoardSettings.AlbumImagesSizeMax)
-            {
-                this.PageBoardContext.Notify(this.GetText("ERROR_TOOBIG"), MessageTypes.danger);
-                return albumId;
-            }
-
-            long allStats;
-
-            try
-            {
-                allStats = this.GetRepository<UserAlbumImage>().CountAlbumImages(
-                    albumId.Value);
-            }
-            catch (Exception )
-            {
-                allStats = 0;
-            }
-
-            // Images count. If we reached limit then we exit.
-            if (allStats >= usrAlbumImagesAllowed)
-            {
-                this.PageBoardContext.Notify(this.GetTextFormatted("IMAGES_COUNT_LIMIT", usrAlbumImagesAllowed), MessageTypes.warning);
-                return albumId;
-            }
-
-            var filePath = $"{path}/{this.PageBoardContext.PageUserID}.{albumId.Value}.{filename}.yafalbum";
-
-            await using var fileStream = new FileStream(filePath, FileMode.Create);
-            await file.CopyToAsync(fileStream);
-
-            this.GetRepository<UserAlbumImage>().Save(
-                null,
-                albumId.Value,
-                null,
-                filename,
-                file.Length.ToType<int>(),
-                file.ContentType);
-        }
-
-        return albumId;
-    }
-
-    /// <summary>
-    /// Gets a file name that no other image of the album has, e.g. "image (2).jpg" for a second "image.jpg".
-    /// </summary>
-    /// <param name="albumId">The album identifier.</param>
-    /// <param name="filename">The file name.</param>
-    /// <returns>Returns the unique file name</returns>
-    private string UniqueFileName(int albumId, string filename)
-    {
-        var taken = this.GetRepository<UserAlbumImage>().Get(i => i.AlbumID == albumId)
-            .Select(i => i.FileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
-
-        var name = Path.GetFileNameWithoutExtension(filename);
-        var extension = Path.GetExtension(filename);
-
-        var unique = filename;
-
-        var number = 2;
-
-        while (taken.Contains(unique))
-        {
-            var suffix = $" ({number}){extension}";
-
-            unique = $"{name[..Math.Max(0, Math.Min(name.Length, 255 - suffix.Length))]}{suffix}";
-
-            number++;
-        }
-
-        return unique;
     }
 }

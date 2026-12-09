@@ -22,63 +22,47 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the Category table.
 /// </summary>
 [Serializable]
-[UniqueConstraint(nameof(BoardID), nameof(Name))]
 public class Category : IEntity, IHaveID, IHaveBoardID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("CategoryID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [References(typeof(Board))]
-    [Required]
-    [Index]
     public int BoardID { get; set; }
 
     /// <summary>
     /// Gets or sets the name.
     /// </summary>
-    [Required]
-    [Index]
-    [StringLength(128)]
     public string Name { get; set; }
 
     /// <summary>
     /// Gets or sets the sort order.
     /// </summary>
-    [Required]
     public short SortOrder { get; set; }
 
     /// <summary>
     /// Gets or sets the category image.
     /// </summary>
-    [StringLength(255)]
     public string CategoryImage { get; set; }
 
     /// <summary>
     ///     Gets or sets the flags.
     /// </summary>
-    [Required]
-    [Default(1)]
     public int Flags { get; set; }
 
     /// <summary>
     /// Gets or sets the category flags.
     /// </summary>
-    [Ignore]
     public CategoryFlags CategoryFlags
     {
         get => new(this.Flags);

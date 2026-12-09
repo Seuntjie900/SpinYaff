@@ -8,7 +8,7 @@ using System.Threading;
 /// </summary>
 /// <typeparam name="T">
 /// </typeparam>
-public class SafeReadWriteProvider<T> : IReadWriteProvider<T>
+internal class SafeReadWriteProvider<T> : IReadWriteProvider<T>
     where T : class
 {
     private readonly Func<T> _create;

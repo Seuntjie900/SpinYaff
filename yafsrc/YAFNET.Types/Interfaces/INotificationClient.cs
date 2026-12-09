@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 using System.Threading.Tasks;
 
 using YAF.Types.Objects;
@@ -31,6 +33,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// Interface INotificationClient
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface INotificationClient
 {
     /// <summary>

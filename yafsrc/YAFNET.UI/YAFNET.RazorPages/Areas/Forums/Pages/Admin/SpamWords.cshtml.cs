@@ -117,21 +117,9 @@ public class SpamWordsModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostExportAsync()
     {
-        var spamWordList =
-            await this.GetRepository<SpamWords>().GetByBoardIdAsync();
+        var file = await this.Get<IWordListAdminService>().ExportSpamWordsAsync(this.Get<ICurrentForumUser>());
 
-        const string fileName = "SpamWordsExport.xml";
-
-        var element = new XElement(
-            "YafSpamWordsList",
-            from spamWord in spamWordList
-            select new XElement("YafSpamWords", new XElement("SpamWord", spamWord.SpamWord)));
-
-        var writer = new System.Xml.Serialization.XmlSerializer(element.GetType());
-        var stream = new MemoryStream();
-        writer.Serialize(stream, element);
-
-        return this.File(stream.ToArray(), "application/xml", fileName);
+        return this.File(file, "application/xml", "SpamWordsExport.xml");
     }
 
     /// <summary>
@@ -170,7 +158,7 @@ public class SpamWordsModel : AdminPage
     public PartialViewResult OnGetEdit(int id)
     {
         // Edit
-        var spamWord = this.GetRepository<SpamWords>().GetSingle(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID) ?? new SpamWords();
+        var spamWord = this.Get<IWordListAdminService>().GetSpamWord(this.Get<ICurrentForumUser>(), id) ?? new SpamWords();
 
         return new PartialViewResult {
             ViewName = "Dialogs/SpamWordsEdit",
@@ -191,32 +179,15 @@ public class SpamWordsModel : AdminPage
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value),
             nameof(SelectListItem.Text));
 
-        var searchText = this.SearchInput;
-
-        List<SpamWords> bannedList;
-
-        if (searchText.IsSet())
-        {
-            bannedList = this.GetRepository<SpamWords>().GetPaged(
-                x => x.BoardID == this.PageBoardContext.PageBoardID && x.SpamWord.Contains(searchText),
-                this.PageBoardContext.PageIndex,
-                this.Size);
-        }
-        else
-        {
-            bannedList = this.GetRepository<SpamWords>().GetPaged(
-                x => x.BoardID == this.PageBoardContext.PageBoardID,
-                this.PageBoardContext.PageIndex,
-                this.Size);
-        }
-
-        this.List = bannedList;
+        var words = this.Get<IWordListAdminService>().GetSpamWordsPaged(
+            this.Get<ICurrentForumUser>(),
+            this.SearchInput,
+            this.PageBoardContext.PageIndex,
+            this.Size);
 
         // the search finds the entries that contain the text, the pager counts them
-        this.TotalRows = searchText.IsSet()
-            ? this.GetRepository<SpamWords>()
-                .Count(x => x.BoardID == this.PageBoardContext.PageBoardID && x.SpamWord.Contains(searchText)).ToType<int>()
-            : this.GetRepository<SpamWords>().Count(x => x.BoardID == this.PageBoardContext.PageBoardID).ToType<int>();
+        this.List = words.Items;
+        this.TotalRows = words.TotalRows;
     }
 
     /// <summary>
@@ -225,9 +196,7 @@ public class SpamWordsModel : AdminPage
     /// <param name="id">The identifier.</param>
     public async Task OnPostDeleteAsync(int id)
     {
-        await this.GetRepository<SpamWords>().DeleteAsync(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID);
-
-        this.Get<IObjectStore>().Remove(Constants.Cache.SpamWords);
+        await this.Get<IWordListAdminService>().DeleteSpamWordAsync(this.Get<ICurrentForumUser>(), id);
 
         this.BindData();
     }

@@ -30,9 +30,9 @@ using System.Net;
 using System.Threading.Tasks;
 
 using YAF.Core.Extensions;
-using YAF.Core.Tasks;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
+using YAF.Types.Objects;
 
 /// <summary>
 /// Administrative Page for the deleting of forum properties.
@@ -112,54 +112,34 @@ public class DeleteForumModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostAsync(int fa)
     {
-        string errorMessage;
-
         // the page is shown again with the forum (it is not sent with the form)
         if (!this.LoadForum(fa))
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Forums);
         }
 
-        var newForumId = this.ForumListSelected;
-        var moveTopics = this.MoveTopics && newForumId != fa;
+        // the topics are moved to a forum of the board, or deleted when the name of the forum is typed in
+        // (a scheduled task, the service waits for it)
+        var result = await this.Get<IForumAdminService>().DeleteAsync(
+            this.Get<ICurrentForumUser>(),
+            fa,
+            this.MoveTopics,
+            this.ForumListSelected,
+            this.ConfirmName);
 
-        // the topics are only moved to a forum of the board (without a selected forum they were moved to the
-        // forum 0 and lost)
-        if (moveTopics && !this.IsBoardForum(newForumId))
+        if (result.Failure == ServiceFailure.NotFound)
         {
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_DELETEFORUM", "NEW_FORUM_HELP"), MessageTypes.warning);
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Forums);
         }
 
-        // the topics are deleted only when the name of the forum is typed in (the same check as on the page)
-        if (!moveTopics && !string.Equals(this.ConfirmName?.Trim(), this.Forum.Name.Trim(), StringComparison.Ordinal))
+        if (!result.Succeeded)
         {
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_DELETEFORUM", "NAME_MISMATCH"), MessageTypes.danger);
-        }
-
-        if (moveTopics)
-        {
-            // schedule...
-            ForumDeleteTask.Start(this.PageBoardContext.PageBoardID, fa, newForumId, out errorMessage);
-        }
-        else
-        {
-            // schedule...
-            ForumDeleteTask.Start(this.PageBoardContext.PageBoardID, fa, out errorMessage);
-        }
-
-        if (errorMessage.IsSet())
-        {
-            return this.PageBoardContext.Notify(errorMessage, MessageTypes.danger);
-        }
-
-        while (this.Get<ITaskModuleManager>().IsTaskRunning(nameof(ForumDeleteTask)))
-        {
-            await Task.Delay(4000);
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
 
         // the notification shows the message as html
         return this.PageBoardContext.SessionNotify(
-            this.GetTextFormatted("FORUM_DELETED", WebUtility.HtmlEncode(this.Forum.Name)),
+            this.GetTextFormatted("FORUM_DELETED", WebUtility.HtmlEncode(result.Value)),
             MessageTypes.success,
             ForumPages.Admin_Forums);
     }
@@ -171,14 +151,16 @@ public class DeleteForumModel : AdminPage
     /// <returns><c>true</c> if the forum exists.</returns>
     private bool LoadForum(int forumId)
     {
-        this.Forum = this.GetRepository<Forum>().GetById(forumId);
+        var admin = this.Get<ICurrentForumUser>();
+
+        this.Forum = this.Get<IForumAdminService>().Get(admin, forumId);
 
         if (this.Forum is null)
         {
             return false;
         }
 
-        this.SubForumCount = (int)this.GetRepository<Forum>().Count(f => f.ParentID == forumId);
+        this.SubForumCount = this.Get<IForumAdminService>().GetSubForumCount(admin, forumId);
 
         return true;
     }
@@ -204,9 +186,6 @@ public class DeleteForumModel : AdminPage
     /// <returns>Returns if the forum belongs to the current board.</returns>
     private bool IsBoardForum(int forumId)
     {
-        var forum = this.GetRepository<Forum>().GetById(forumId);
-
-        return forum != null && this.GetRepository<Category>().Exists(
-                   c => c.ID == forum.CategoryID && c.BoardID == this.PageBoardContext.PageBoardID);
+        return this.Get<IForumAdminService>().IsBoardForum(this.Get<ICurrentForumUser>(), forumId);
     }
 }

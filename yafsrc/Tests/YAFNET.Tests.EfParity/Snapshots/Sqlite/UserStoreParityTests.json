@@ -1,0 +1,1056 @@
+{
+  "AchievementsAndProfiles#0": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 4,
+    "result": {
+      "1": 2
+    },
+    "rows": {},
+    "events": []
+  },
+  "AchievementsAndProfiles#1": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 4,
+    "result": {},
+    "rows": {},
+    "events": []
+  },
+  "AchievementsAndProfiles#2": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 5,
+    "result": [
+      {
+        "Item1": {
+          "ProfileDefinitionID": 1,
+          "UserID": 2,
+          "Value": "Chess"
+        },
+        "Item2": {
+          "ID": 1,
+          "BoardID": 1,
+          "Name": "Hobby",
+          "DataType": "Text",
+          "DefaultValue": "",
+          "Required": false,
+          "Length": 50,
+          "ShowInUserInfo": true,
+          "ShowOnRegisterPage": false,
+          "Value": null
+        }
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "AchievementsAndProfiles#3": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 5,
+    "result": [],
+    "rows": {},
+    "events": []
+  },
+  "AlbumImages#0": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 5,
+    "result": {
+      "Item1": {
+        "ID": 1,
+        "UserAlbum": null,
+        "AlbumID": 1,
+        "Caption": "One",
+        "FileName": "one.png",
+        "Bytes": 10,
+        "ContentType": "image/png",
+        "Uploaded": "2026-05-06T07:08:09.0000000Z",
+        "Downloads": 0
+      },
+      "Item2": {
+        "ID": 1,
+        "UserID": 2,
+        "Title": "Album",
+        "CoverImageID": null,
+        "Updated": "2026-05-06T07:08:09.0000000Z"
+      }
+    },
+    "rows": {},
+    "events": []
+  },
+  "AlbumImages#1": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 5,
+    "result": null,
+    "rows": {},
+    "events": []
+  },
+  "AlbumImages#2": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 6,
+    "result": [
+      {
+        "ID": 2,
+        "UserAlbum": null,
+        "AlbumID": 1,
+        "Caption": "Two",
+        "FileName": "two.png",
+        "Bytes": 20,
+        "ContentType": "image/png",
+        "Uploaded": "2026-05-06T07:08:09.0000000Z",
+        "Downloads": 0
+      },
+      {
+        "ID": 1,
+        "UserAlbum": null,
+        "AlbumID": 1,
+        "Caption": "One",
+        "FileName": "one.png",
+        "Bytes": 10,
+        "ContentType": "image/png",
+        "Uploaded": "2026-05-06T07:08:09.0000000Z",
+        "Downloads": 0
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "AlbumImages#3": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 6,
+    "result": [
+      {
+        "ID": 1,
+        "UserAlbum": null,
+        "AlbumID": 1,
+        "Caption": "One",
+        "FileName": "one.png",
+        "Bytes": 10,
+        "ContentType": "image/png",
+        "Uploaded": "2026-05-06T07:08:09.0000000Z",
+        "Downloads": 0
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "AlbumImages#4": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 6,
+    "result": 2,
+    "rows": {},
+    "events": []
+  },
+  "AlbumImages#5": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 6,
+    "result": [
+      {
+        "ID": 2,
+        "UserAlbum": null,
+        "AlbumID": 1,
+        "Caption": "Two",
+        "FileName": "two.png",
+        "Bytes": 20,
+        "ContentType": "image/png",
+        "Uploaded": "2026-05-06T07:08:09.0000000Z",
+        "Downloads": 0
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "AlbumImages#6": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 7,
+    "result": 2,
+    "rows": {},
+    "events": []
+  },
+  "AlbumImages#7": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 7,
+    "result": [
+      {
+        "ID": 1,
+        "UserID": 2,
+        "Title": "Album",
+        "CoverImageID": null,
+        "Updated": "2026-05-06T07:08:09.0000000Z"
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "AlbumImages#8": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 7,
+    "result": true,
+    "rows": {
+      "UserAlbumImage": [
+        "ImageID=1\u001fAlbumID=1\u001fCaption=One\u001fFileName=one.png\u001fBytes=10\u001fContentType=image/png\u001fUploaded=2026-05-06 07:08:09Z\u001fDownloads=1\u001f",
+        "ImageID=2\u001fAlbumID=1\u001fCaption=Two\u001fFileName=two.png\u001fBytes=20\u001fContentType=image/png\u001fUploaded=2026-05-06 07:08:09Z\u001fDownloads=0\u001f",
+        "ImageID=3\u001fAlbumID=1\u001fCaption=Changed\u001fFileName=one.png\u001fBytes=11\u001fContentType=image/png\u001fUploaded=<recent>\u001fDownloads=0\u001f"
+      ],
+      "UserAlbum": [
+        "AlbumID=1\u001fUserID=2\u001fTitle=Album\u001fCoverImageID=1\u001fUpdated=2026-05-06 07:08:09Z\u001f"
+      ]
+    },
+    "events": [
+      "UserAlbumImage.New"
+    ]
+  },
+  "Buddies#0": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 8,
+    "result": [
+      {
+        "UserID": 3,
+        "BoardID": 0,
+        "Name": "friend",
+        "DisplayName": "FRIEND",
+        "Joined": "R:361380",
+        "NumPosts": 0,
+        "Approved": true,
+        "Requested": "2026-05-06T07:08:09.0000000Z",
+        "UserStyle": "color: red",
+        "Suspended": null,
+        "Avatar": null,
+        "AvatarImage": null,
+        "Activity": false
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "Buddies#1": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 8,
+    "result": [
+      {
+        "UserID": 4,
+        "BoardID": 0,
+        "Name": "other",
+        "DisplayName": "OTHER",
+        "Joined": "R:301380",
+        "NumPosts": 0,
+        "Approved": false,
+        "Requested": "2026-05-07T07:08:09.0000000Z",
+        "UserStyle": "color: red",
+        "Suspended": null,
+        "Avatar": null,
+        "AvatarImage": null,
+        "Activity": true
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "Buddies#2": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 8,
+    "result": [],
+    "rows": {},
+    "events": []
+  },
+  "Buddies#3": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 8,
+    "result": [
+      {
+        "UserID": 4,
+        "BoardID": 0,
+        "Name": "other",
+        "DisplayName": "OTHER",
+        "Joined": "R:301380",
+        "NumPosts": 0,
+        "Approved": false,
+        "Requested": "2026-05-09T07:08:09.0000000Z",
+        "UserStyle": "color: red",
+        "Suspended": null,
+        "Avatar": null,
+        "AvatarImage": null,
+        "Activity": false
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "Buddies#4": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 8,
+    "result": {
+      "Item1": true,
+      "Item2": true
+    },
+    "rows": {
+      "Buddy": [
+        "ID=1\u001fFromUserID=2\u001fToUserID=3\u001fApproved=1\u001fRequested=2026-05-06 07:08:09Z\u001f",
+        "ID=2\u001fFromUserID=3\u001fToUserID=2\u001fApproved=1\u001fRequested=2026-05-06 07:08:09Z\u001f",
+        "ID=3\u001fFromUserID=4\u001fToUserID=2\u001fApproved=1\u001fRequested=2026-05-07 07:08:09Z\u001f",
+        "ID=4\u001fFromUserID=2\u001fToUserID=5\u001fApproved=0\u001fRequested=2026-05-08 07:08:09Z\u001f",
+        "ID=5\u001fFromUserID=3\u001fToUserID=4\u001fApproved=1\u001fRequested=2026-05-09 07:08:09Z\u001f",
+        "ID=6\u001fFromUserID=2\u001fToUserID=4\u001fApproved=1\u001fRequested=<recent>\u001f",
+        "ID=7\u001fFromUserID=4\u001fToUserID=3\u001fApproved=1\u001fRequested=<recent>\u001f"
+      ]
+    },
+    "events": [
+      "Activity.New",
+      "Buddy.New",
+      "Activity.New",
+      "Buddy.New"
+    ]
+  },
+  "Buddies#5": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 9,
+    "result": true,
+    "rows": {
+      "Buddy": [
+        "ID=2\u001fFromUserID=3\u001fToUserID=2\u001fApproved=1\u001fRequested=2026-05-06 07:08:09Z\u001f",
+        "ID=4\u001fFromUserID=2\u001fToUserID=5\u001fApproved=0\u001fRequested=2026-05-08 07:08:09Z\u001f",
+        "ID=5\u001fFromUserID=3\u001fToUserID=4\u001fApproved=0\u001fRequested=2026-05-09 07:08:09Z\u001f"
+      ]
+    },
+    "events": [
+      "Buddy.Delete",
+      "Buddy.Delete"
+    ]
+  },
+  "CheckEmailsAndVotes#0": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 10,
+    "result": "new@parity.test",
+    "rows": {
+      "CheckEmail": [
+        "CheckEmailID=1\u001fUserID=3\u001fEmail=new@parity.test\u001fCreated=<recent>\u001fHash=BE2974546978E3739E6D6DA85C4BE9F334CE32DF2B9FD4B6FF1B55C0D57E9D44\u001f"
+      ],
+      "ReputationVote": [
+        "ReputationFromUserID=2\u001fReputationToUserID=3\u001fVoteDate=<recent>\u001f"
+      ]
+    },
+    "events": [
+      "CheckEmail.New",
+      "ReputationVote.New"
+    ]
+  },
+  "Delete_User#0": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 10,
+    "result": true,
+    "rows": {
+      "User": [
+        "UserID=1\u001fBoardID=1\u001fProviderUserKey=null\u001fName=Guest\u001fDisplayName=Guest\u001fEmail=forum@example.com\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=2\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=0\u001fDailyDigest=0\u001fActivity=1\u001fNotificationType=10\u001fFlags=6\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=font-style: italic; font-weight: bold; color: #0c7333\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
+        "UserID=2\u001fBoardID=1\u001fProviderUserKey=4c63f980-db5d-4035-9f49-e18c03d69b97\u001fName=ParityAdmin\u001fDisplayName=ParityAdmin\u001fEmail=parityadmin@example.com\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=0\u001fDailyDigest=0\u001fActivity=1\u001fNotificationType=10\u001fFlags=3\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
+        "UserID=3\u001fBoardID=1\u001fProviderUserKey=null\u001fName=friend\u001fDisplayName=FRIEND\u001fEmail=friend@parity.test\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=0\u001fDailyDigest=0\u001fActivity=1\u001fNotificationType=10\u001fFlags=2\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
+        "UserID=5\u001fBoardID=1\u001fProviderUserKey=null\u001fName=deleted\u001fDisplayName=DELETED\u001fEmail=deleted@parity.test\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=0\u001fDailyDigest=0\u001fActivity=1\u001fNotificationType=10\u001fFlags=34\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f"
+      ],
+      "Buddy": [
+        "ID=1\u001fFromUserID=2\u001fToUserID=3\u001fApproved=1\u001fRequested=2026-05-06 07:08:09Z\u001f",
+        "ID=2\u001fFromUserID=3\u001fToUserID=2\u001fApproved=1\u001fRequested=2026-05-06 07:08:09Z\u001f",
+        "ID=4\u001fFromUserID=2\u001fToUserID=5\u001fApproved=0\u001fRequested=2026-05-08 07:08:09Z\u001f"
+      ],
+      "IgnoreUser": [
+        "UserID=2\u001fIgnoredUserID=5\u001f"
+      ],
+      "Thanks": [
+        "ThanksID=1\u001fThanksFromUserID=3\u001fThanksToUserID=2\u001fMessageID=1\u001fThanksDate=2026-05-06 07:08:09Z\u001fReaction=2\u001f"
+      ]
+    },
+    "events": [
+      "Thanks.Delete",
+      "Buddy.Delete",
+      "Buddy.Delete",
+      "IgnoreUser.Delete",
+      "User.Delete"
+    ]
+  },
+  "IgnoredUsers#0": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 11,
+    "result": [
+      {
+        "ID": 4,
+        "BoardID": 1,
+        "ProviderUserKey": null,
+        "Name": "other",
+        "DisplayName": "OTHER",
+        "Email": "other@parity.test",
+        "Joined": "R:301380",
+        "LastVisit": "R:1380",
+        "IP": null,
+        "NumPosts": 0,
+        "TimeZone": "South Africa Standard Time",
+        "TimeZoneInfo": {
+          "Id": "South Africa Standard Time",
+          "HasIanaId": false,
+          "DisplayName": "(UTC+02:00) Harare, Pretoria",
+          "StandardName": "South Africa Standard Time",
+          "DaylightName": "South Africa Daylight Time",
+          "BaseUtcOffset": "02:00:00",
+          "SupportsDaylightSavingTime": false
+        },
+        "Avatar": null,
+        "Signature": null,
+        "AvatarImage": null,
+        "AvatarImageType": null,
+        "RankID": 1,
+        "Suspended": null,
+        "LanguageFile": null,
+        "ThemeFile": null,
+        "AutoWatchTopics": false,
+        "DailyDigest": false,
+        "Activity": true,
+        "NotificationType": 10,
+        "NotificationSetting": 10,
+        "Flags": 2,
+        "UserFlags": {
+          "IsHostAdmin": false,
+          "IsApproved": true,
+          "IsGuest": false,
+          "IsActiveExcluded": false,
+          "IsDeleted": false,
+          "IsDirty": false,
+          "Moderated": false,
+          "IsAchievementPopupDisabled": false,
+          "BitValue": 2
+        },
+        "BlockFlags": 0,
+        "Block": {
+          "BlockPMs": false,
+          "BlockFriendRequests": false,
+          "BlockEmails": false,
+          "BitValue": 0
+        },
+        "Points": 1,
+        "Culture": null,
+        "UserStyle": "color: red",
+        "SuspendedReason": null,
+        "SuspendedBy": 0,
+        "PageSize": 5,
+        "DarkMode": false,
+        "Selected": false
+      },
+      {
+        "ID": 5,
+        "BoardID": 1,
+        "ProviderUserKey": null,
+        "Name": "deleted",
+        "DisplayName": "DELETED",
+        "Email": "deleted@parity.test",
+        "Joined": "R:421380",
+        "LastVisit": "R:1380",
+        "IP": null,
+        "NumPosts": 0,
+        "TimeZone": "South Africa Standard Time",
+        "TimeZoneInfo": {
+          "Id": "South Africa Standard Time",
+          "HasIanaId": false,
+          "DisplayName": "(UTC+02:00) Harare, Pretoria",
+          "StandardName": "South Africa Standard Time",
+          "DaylightName": "South Africa Daylight Time",
+          "BaseUtcOffset": "02:00:00",
+          "SupportsDaylightSavingTime": false
+        },
+        "Avatar": null,
+        "Signature": null,
+        "AvatarImage": null,
+        "AvatarImageType": null,
+        "RankID": 1,
+        "Suspended": null,
+        "LanguageFile": null,
+        "ThemeFile": null,
+        "AutoWatchTopics": false,
+        "DailyDigest": false,
+        "Activity": true,
+        "NotificationType": 10,
+        "NotificationSetting": 10,
+        "Flags": 34,
+        "UserFlags": {
+          "IsHostAdmin": false,
+          "IsApproved": true,
+          "IsGuest": false,
+          "IsActiveExcluded": false,
+          "IsDeleted": true,
+          "IsDirty": false,
+          "Moderated": false,
+          "IsAchievementPopupDisabled": false,
+          "BitValue": 34
+        },
+        "BlockFlags": 0,
+        "Block": {
+          "BlockPMs": false,
+          "BlockFriendRequests": false,
+          "BlockEmails": false,
+          "BitValue": 0
+        },
+        "Points": 1,
+        "Culture": null,
+        "UserStyle": "color: red",
+        "SuspendedReason": null,
+        "SuspendedBy": 0,
+        "PageSize": 5,
+        "DarkMode": false,
+        "Selected": false
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "IgnoredUsers#1": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 11,
+    "result": {
+      "Item1": true,
+      "Item2": false
+    },
+    "rows": {
+      "IgnoreUser": [
+        "UserID=2\u001fIgnoredUserID=5\u001f"
+      ]
+    },
+    "events": [
+      "IgnoreUser.Delete",
+      "IgnoreUser.Delete"
+    ]
+  },
+  "Medals#0": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 11,
+    "result": [
+      {
+        "Item1": {
+          "BoardID": 1,
+          "ID": 1,
+          "Name": "Gold",
+          "Description": "First",
+          "Message": "Well done",
+          "Category": "A",
+          "MedalURL": "gold.png",
+          "Flags": 4,
+          "MedalFlags": {
+            "ShowMessage": false,
+            "AllowHiding": true,
+            "BitValue": 4
+          }
+        },
+        "Item2": {
+          "UserID": 2,
+          "MedalID": 1,
+          "Message": "Mine",
+          "Hide": false,
+          "SortOrder": 2,
+          "DateAwarded": "2026-05-06T07:08:09.0000000Z"
+        },
+        "Item3": {
+          "ID": 2,
+          "BoardID": 1,
+          "ProviderUserKey": "4c63f980-db5d-4035-9f49-e18c03d69b97",
+          "Name": "ParityAdmin",
+          "DisplayName": "ParityAdmin",
+          "Email": "parityadmin@example.com",
+          "Joined": "R:1380",
+          "LastVisit": "R:1380",
+          "IP": null,
+          "NumPosts": 0,
+          "TimeZone": "South Africa Standard Time",
+          "TimeZoneInfo": {
+            "Id": "South Africa Standard Time",
+            "HasIanaId": false,
+            "DisplayName": "(UTC+02:00) Harare, Pretoria",
+            "StandardName": "South Africa Standard Time",
+            "DaylightName": "South Africa Daylight Time",
+            "BaseUtcOffset": "02:00:00",
+            "SupportsDaylightSavingTime": false
+          },
+          "Avatar": null,
+          "Signature": null,
+          "AvatarImage": null,
+          "AvatarImageType": null,
+          "RankID": 1,
+          "Suspended": null,
+          "LanguageFile": null,
+          "ThemeFile": null,
+          "AutoWatchTopics": false,
+          "DailyDigest": false,
+          "Activity": true,
+          "NotificationType": 10,
+          "NotificationSetting": 10,
+          "Flags": 3,
+          "UserFlags": {
+            "IsHostAdmin": true,
+            "IsApproved": true,
+            "IsGuest": false,
+            "IsActiveExcluded": false,
+            "IsDeleted": false,
+            "IsDirty": false,
+            "Moderated": false,
+            "IsAchievementPopupDisabled": false,
+            "BitValue": 3
+          },
+          "BlockFlags": 0,
+          "Block": {
+            "BlockPMs": false,
+            "BlockFriendRequests": false,
+            "BlockEmails": false,
+            "BitValue": 0
+          },
+          "Points": 1,
+          "Culture": null,
+          "UserStyle": "color: red",
+          "SuspendedReason": null,
+          "SuspendedBy": 0,
+          "PageSize": 5,
+          "DarkMode": false,
+          "Selected": false
+        }
+      },
+      {
+        "Item1": {
+          "BoardID": 1,
+          "ID": 1,
+          "Name": "Gold",
+          "Description": "First",
+          "Message": "Well done",
+          "Category": "A",
+          "MedalURL": "gold.png",
+          "Flags": 4,
+          "MedalFlags": {
+            "ShowMessage": false,
+            "AllowHiding": true,
+            "BitValue": 4
+          }
+        },
+        "Item2": {
+          "UserID": 3,
+          "MedalID": 1,
+          "Message": null,
+          "Hide": true,
+          "SortOrder": 1,
+          "DateAwarded": "2026-05-06T07:08:09.0000000Z"
+        },
+        "Item3": {
+          "ID": 3,
+          "BoardID": 1,
+          "ProviderUserKey": null,
+          "Name": "friend",
+          "DisplayName": "FRIEND",
+          "Email": "friend@parity.test",
+          "Joined": "R:361380",
+          "LastVisit": "R:1380",
+          "IP": null,
+          "NumPosts": 0,
+          "TimeZone": "South Africa Standard Time",
+          "TimeZoneInfo": {
+            "Id": "South Africa Standard Time",
+            "HasIanaId": false,
+            "DisplayName": "(UTC+02:00) Harare, Pretoria",
+            "StandardName": "South Africa Standard Time",
+            "DaylightName": "South Africa Daylight Time",
+            "BaseUtcOffset": "02:00:00",
+            "SupportsDaylightSavingTime": false
+          },
+          "Avatar": null,
+          "Signature": null,
+          "AvatarImage": null,
+          "AvatarImageType": null,
+          "RankID": 1,
+          "Suspended": null,
+          "LanguageFile": null,
+          "ThemeFile": null,
+          "AutoWatchTopics": false,
+          "DailyDigest": false,
+          "Activity": true,
+          "NotificationType": 10,
+          "NotificationSetting": 10,
+          "Flags": 2,
+          "UserFlags": {
+            "IsHostAdmin": false,
+            "IsApproved": true,
+            "IsGuest": false,
+            "IsActiveExcluded": false,
+            "IsDeleted": false,
+            "IsDirty": false,
+            "Moderated": false,
+            "IsAchievementPopupDisabled": false,
+            "BitValue": 2
+          },
+          "BlockFlags": 0,
+          "Block": {
+            "BlockPMs": false,
+            "BlockFriendRequests": false,
+            "BlockEmails": false,
+            "BitValue": 0
+          },
+          "Points": 1,
+          "Culture": null,
+          "UserStyle": "color: red",
+          "SuspendedReason": null,
+          "SuspendedBy": 0,
+          "PageSize": 5,
+          "DarkMode": false,
+          "Selected": false
+        }
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "Medals#1": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 12,
+    "result": [
+      {
+        "Item1": {
+          "BoardID": 1,
+          "ID": 1,
+          "Name": "Gold",
+          "Description": "First",
+          "Message": "Well done",
+          "Category": "A",
+          "MedalURL": "gold.png",
+          "Flags": 4,
+          "MedalFlags": {
+            "ShowMessage": false,
+            "AllowHiding": true,
+            "BitValue": 4
+          }
+        },
+        "Item2": {
+          "UserID": 3,
+          "MedalID": 1,
+          "Message": null,
+          "Hide": true,
+          "SortOrder": 1,
+          "DateAwarded": "2026-05-06T07:08:09.0000000Z"
+        },
+        "Item3": {
+          "ID": 3,
+          "BoardID": 1,
+          "ProviderUserKey": null,
+          "Name": "friend",
+          "DisplayName": "FRIEND",
+          "Email": "friend@parity.test",
+          "Joined": "R:361380",
+          "LastVisit": "R:1380",
+          "IP": null,
+          "NumPosts": 0,
+          "TimeZone": "South Africa Standard Time",
+          "TimeZoneInfo": {
+            "Id": "South Africa Standard Time",
+            "HasIanaId": false,
+            "DisplayName": "(UTC+02:00) Harare, Pretoria",
+            "StandardName": "South Africa Standard Time",
+            "DaylightName": "South Africa Daylight Time",
+            "BaseUtcOffset": "02:00:00",
+            "SupportsDaylightSavingTime": false
+          },
+          "Avatar": null,
+          "Signature": null,
+          "AvatarImage": null,
+          "AvatarImageType": null,
+          "RankID": 1,
+          "Suspended": null,
+          "LanguageFile": null,
+          "ThemeFile": null,
+          "AutoWatchTopics": false,
+          "DailyDigest": false,
+          "Activity": true,
+          "NotificationType": 10,
+          "NotificationSetting": 10,
+          "Flags": 2,
+          "UserFlags": {
+            "IsHostAdmin": false,
+            "IsApproved": true,
+            "IsGuest": false,
+            "IsActiveExcluded": false,
+            "IsDeleted": false,
+            "IsDirty": false,
+            "Moderated": false,
+            "IsAchievementPopupDisabled": false,
+            "BitValue": 2
+          },
+          "BlockFlags": 0,
+          "Block": {
+            "BlockPMs": false,
+            "BlockFriendRequests": false,
+            "BlockEmails": false,
+            "BitValue": 0
+          },
+          "Points": 1,
+          "Culture": null,
+          "UserStyle": "color: red",
+          "SuspendedReason": null,
+          "SuspendedBy": 0,
+          "PageSize": 5,
+          "DarkMode": false,
+          "Selected": false
+        }
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "Medals#2": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 12,
+    "result": true,
+    "rows": {
+      "UserMedal": [
+        "UserID=2\u001fMedalID=1\u001fMessage=Changed\u001fHide=1\u001fSortOrder=3\u001fDateAwarded=2026-05-06 07:08:09Z\u001f",
+        "UserID=3\u001fMedalID=1\u001fMessage=null\u001fHide=1\u001fSortOrder=1\u001fDateAwarded=2026-05-06 07:08:09Z\u001f",
+        "UserID=4\u001fMedalID=1\u001fMessage=null\u001fHide=0\u001fSortOrder=4\u001fDateAwarded=<recent>\u001f"
+      ]
+    },
+    "events": [
+      "UserMedal.New"
+    ]
+  },
+  "Save_Notification#0": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 12,
+    "result": 0,
+    "rows": {
+      "User": [
+        "UserID=1\u001fBoardID=1\u001fProviderUserKey=null\u001fName=Guest\u001fDisplayName=Guest\u001fEmail=forum@example.com\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=2\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=0\u001fDailyDigest=0\u001fActivity=1\u001fNotificationType=10\u001fFlags=6\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=font-style: italic; font-weight: bold; color: #0c7333\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
+        "UserID=2\u001fBoardID=1\u001fProviderUserKey=4c63f980-db5d-4035-9f49-e18c03d69b97\u001fName=ParityAdmin\u001fDisplayName=ParityAdmin\u001fEmail=parityadmin@example.com\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=0\u001fDailyDigest=0\u001fActivity=1\u001fNotificationType=10\u001fFlags=3\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
+        "UserID=3\u001fBoardID=1\u001fProviderUserKey=null\u001fName=friend\u001fDisplayName=FRIEND\u001fEmail=friend@parity.test\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=0\u001fDailyDigest=1\u001fActivity=1\u001fNotificationType=0\u001fFlags=2\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
+        "UserID=4\u001fBoardID=1\u001fProviderUserKey=null\u001fName=other\u001fDisplayName=OTHER\u001fEmail=other@parity.test\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=0\u001fDailyDigest=0\u001fActivity=1\u001fNotificationType=10\u001fFlags=2\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
+        "UserID=5\u001fBoardID=1\u001fProviderUserKey=null\u001fName=deleted\u001fDisplayName=DELETED\u001fEmail=deleted@parity.test\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=0\u001fDailyDigest=0\u001fActivity=1\u001fNotificationType=10\u001fFlags=34\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f"
+      ]
+    },
+    "events": []
+  },
+  "Thanks#0": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 13,
+    "result": {
+      "Item1": 2,
+      "Item2": "3"
+    },
+    "rows": {},
+    "events": []
+  },
+  "Thanks#1": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 13,
+    "result": {
+      "Item1": 0,
+      "Item2": "0"
+    },
+    "rows": {},
+    "events": []
+  },
+  "Thanks#2": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 13,
+    "result": 2,
+    "rows": {},
+    "events": []
+  },
+  "Thanks#3": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 13,
+    "result": [
+      {
+        "Item1": {
+          "ID": 1,
+          "ThanksFromUserID": 3,
+          "ThanksToUserID": 2,
+          "MessageID": 1,
+          "ThanksDate": "2026-05-06T07:08:09.0000000Z",
+          "Reaction": 2
+        },
+        "Item2": {
+          "ID": 3,
+          "BoardID": 1,
+          "ProviderUserKey": null,
+          "Name": "friend",
+          "DisplayName": "FRIEND",
+          "Email": "friend@parity.test",
+          "Joined": "R:361380",
+          "LastVisit": "R:1380",
+          "IP": null,
+          "NumPosts": 0,
+          "TimeZone": "South Africa Standard Time",
+          "TimeZoneInfo": {
+            "Id": "South Africa Standard Time",
+            "HasIanaId": false,
+            "DisplayName": "(UTC+02:00) Harare, Pretoria",
+            "StandardName": "South Africa Standard Time",
+            "DaylightName": "South Africa Daylight Time",
+            "BaseUtcOffset": "02:00:00",
+            "SupportsDaylightSavingTime": false
+          },
+          "Avatar": null,
+          "Signature": null,
+          "AvatarImage": null,
+          "AvatarImageType": null,
+          "RankID": 1,
+          "Suspended": null,
+          "LanguageFile": null,
+          "ThemeFile": null,
+          "AutoWatchTopics": false,
+          "DailyDigest": false,
+          "Activity": true,
+          "NotificationType": 10,
+          "NotificationSetting": 10,
+          "Flags": 2,
+          "UserFlags": {
+            "IsHostAdmin": false,
+            "IsApproved": true,
+            "IsGuest": false,
+            "IsActiveExcluded": false,
+            "IsDeleted": false,
+            "IsDirty": false,
+            "Moderated": false,
+            "IsAchievementPopupDisabled": false,
+            "BitValue": 2
+          },
+          "BlockFlags": 0,
+          "Block": {
+            "BlockPMs": false,
+            "BlockFriendRequests": false,
+            "BlockEmails": false,
+            "BitValue": 0
+          },
+          "Points": 1,
+          "Culture": null,
+          "UserStyle": "color: red",
+          "SuspendedReason": null,
+          "SuspendedBy": 0,
+          "PageSize": 5,
+          "DarkMode": false,
+          "Selected": false
+        }
+      },
+      {
+        "Item1": {
+          "ID": 2,
+          "ThanksFromUserID": 4,
+          "ThanksToUserID": 2,
+          "MessageID": 1,
+          "ThanksDate": "2026-05-06T07:08:09.0000000Z",
+          "Reaction": 2
+        },
+        "Item2": {
+          "ID": 4,
+          "BoardID": 1,
+          "ProviderUserKey": null,
+          "Name": "other",
+          "DisplayName": "OTHER",
+          "Email": "other@parity.test",
+          "Joined": "R:301380",
+          "LastVisit": "R:1380",
+          "IP": null,
+          "NumPosts": 0,
+          "TimeZone": "South Africa Standard Time",
+          "TimeZoneInfo": {
+            "Id": "South Africa Standard Time",
+            "HasIanaId": false,
+            "DisplayName": "(UTC+02:00) Harare, Pretoria",
+            "StandardName": "South Africa Standard Time",
+            "DaylightName": "South Africa Daylight Time",
+            "BaseUtcOffset": "02:00:00",
+            "SupportsDaylightSavingTime": false
+          },
+          "Avatar": null,
+          "Signature": null,
+          "AvatarImage": null,
+          "AvatarImageType": null,
+          "RankID": 1,
+          "Suspended": null,
+          "LanguageFile": null,
+          "ThemeFile": null,
+          "AutoWatchTopics": false,
+          "DailyDigest": false,
+          "Activity": true,
+          "NotificationType": 10,
+          "NotificationSetting": 10,
+          "Flags": 2,
+          "UserFlags": {
+            "IsHostAdmin": false,
+            "IsApproved": true,
+            "IsGuest": false,
+            "IsActiveExcluded": false,
+            "IsDeleted": false,
+            "IsDirty": false,
+            "Moderated": false,
+            "IsAchievementPopupDisabled": false,
+            "BitValue": 2
+          },
+          "BlockFlags": 0,
+          "Block": {
+            "BlockPMs": false,
+            "BlockFriendRequests": false,
+            "BlockEmails": false,
+            "BitValue": 0
+          },
+          "Points": 1,
+          "Culture": null,
+          "UserStyle": "color: red",
+          "SuspendedReason": null,
+          "SuspendedBy": 0,
+          "PageSize": 5,
+          "DarkMode": false,
+          "Selected": false
+        }
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "Thanks#4": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 14,
+    "result": true,
+    "rows": {},
+    "events": []
+  },
+  "Thanks#5": {
+    "reference": "2026-12-08T14:31:59.5100000Z",
+    "error": null,
+    "elapsed": 14,
+    "result": true,
+    "rows": {
+      "Thanks": [
+        "ThanksID=2\u001fThanksFromUserID=4\u001fThanksToUserID=2\u001fMessageID=1\u001fThanksDate=2026-05-06 07:08:09Z\u001fReaction=2\u001f",
+        "ThanksID=3\u001fThanksFromUserID=4\u001fThanksToUserID=2\u001fMessageID=2\u001fThanksDate=2026-05-06 07:08:09Z\u001fReaction=2\u001f",
+        "ThanksID=4\u001fThanksFromUserID=2\u001fThanksToUserID=3\u001fMessageID=3\u001fThanksDate=<recent>\u001fReaction=2\u001f"
+      ]
+    },
+    "events": [
+      "Thanks.New",
+      "Thanks.Delete"
+    ]
+  }
+}

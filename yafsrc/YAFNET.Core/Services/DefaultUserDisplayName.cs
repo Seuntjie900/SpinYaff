@@ -31,7 +31,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The default user display name.
 /// </summary>
-public class DefaultUserDisplayName : IUserDisplayName, IHaveServiceLocator
+internal class DefaultUserDisplayName : IUserDisplayName, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="DefaultUserDisplayName"/> class.

@@ -43,7 +43,7 @@ public class SqliteStorageFormatTests
     [Description("A UTC date is stored as text with a Z (as System.Data.SQLite stores it) and read back as the same UTC date")]
     public void Date_Is_Stored_As_Text_With_Z_Test()
     {
-        using var database = new TestDatabase();
+        using var database = new LegacyTestDatabase();
         using var db = database.Open();
 
         db.CreateTable<StorageFormatRow>();
@@ -66,7 +66,7 @@ public class SqliteStorageFormatTests
     [Description("A Guid is stored as a 16 byte blob (as System.Data.SQLite stores it), and a Guid parameter matches it")]
     public void Guid_Is_Stored_As_Blob_Test()
     {
-        using var database = new TestDatabase();
+        using var database = new LegacyTestDatabase();
         using var db = database.Open();
 
         db.CreateTable<StorageFormatRow>();

@@ -23,6 +23,7 @@
  */
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 using YAF.Types.Objects;
 
@@ -34,6 +35,7 @@ using System.Threading.Tasks;
 /// <summary>
 /// Interface DataImporter
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IDataImporter
 {
     /// <summary>

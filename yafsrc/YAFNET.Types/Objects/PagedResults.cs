@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The paged results.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class PagedResults
 {
     /// <summary>

@@ -26,6 +26,8 @@ namespace YAF.Core.Model;
 
 using System;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -57,42 +59,8 @@ public static class BannedIpRepositoryExtensions
     /// <returns>
     /// The <see cref="bool"/>.
     /// </returns>
-    public static bool Save(
-        this IRepository<BannedIP> repository,
-        int? id,
-        string mask,
-        string reason,
-        int userId,
-        int? boardId = null)
+    public static bool Save(this IRepository<BannedIP> repository, int? id, string mask, string reason, int userId, int? boardId = null)
     {
-        // the mask of another entry (also when an entry is changed to it)
-        if (repository.Exists(b => b.BoardID == repository.BoardID && b.Mask == mask && b.ID != (id ?? 0)))
-        {
-            return false;
-        }
-
-        if (id.HasValue)
-        {
-            repository.UpdateOnly(
-                () => new BannedIP {Mask = mask, Reason = reason, UserID = userId },
-                b => b.ID == id.Value && b.BoardID == repository.BoardID);
-
-            // UpdateOnly raises no event, the cached ban list must be refreshed
-            repository.FireUpdated();
-
-            return true;
-        }
-
-        repository.Insert(
-            new BannedIP
-                {
-                    BoardID = boardId ?? repository.BoardID,
-                    Mask = mask,
-                    Reason = reason,
-                    UserID = userId,
-                    Since = DateTime.UtcNow
-                });
-
-        return true;
+        return repository.Stores.Get<IBannedIpStore>().Save(id, mask, reason, userId, boardId);
     }
 }

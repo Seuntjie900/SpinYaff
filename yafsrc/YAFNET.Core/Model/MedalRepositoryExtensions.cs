@@ -27,6 +27,8 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 #pragma warning disable IDE0075
@@ -40,7 +42,7 @@ public static class MedalRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<Medal> repository)
+        extension(IRepository<Medal> repository)
     {
         /// <summary>
         /// Lists users assigned to the medal
@@ -48,67 +50,9 @@ public static class MedalRepositoryExtensions
         /// <param name="userId">
         /// The user Id.
         /// </param>
-        public List<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int Flags, DateTime DateAwarded)>
-            ListUserMedals(int userId)
+        public List<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int Flags, DateTime DateAwarded)> ListUserMedals(int userId)
         {
-            var expressionUser = OrmLiteConfig.DialectProvider.SqlExpression<Medal>();
-
-
-            expressionUser.Join<UserMedal>((a, b) => b.MedalID == a.ID).Where<UserMedal>(b => b.UserID == userId)
-                .Select<Medal, UserMedal>(
-                    (a, b) => new
-                    {
-                        MedalID = a.ID,
-                        a.Name,
-                        Message = b.Message ?? a.Message,
-                        a.MedalURL,
-                        b.SortOrder,
-                        // ReSharper disable once SimplifyConditionalTernaryExpression
-                        Hide = (a.Flags & 4) == 0 ? false : b.Hide,
-                        a.Flags,
-                        b.DateAwarded
-                    });
-
-            var userMedals = repository.DbAccess.Execute(
-                db => db.Connection
-                    .Select<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int
-                        Flags, DateTime DateAwarded)>(expressionUser));
-
-            var expressionUserGroup = OrmLiteConfig.DialectProvider.SqlExpression<Medal>();
-
-            expressionUserGroup.Join<GroupMedal>((a, b) => b.MedalID == a.ID)
-                .Join<GroupMedal, UserGroup>((b, c) => c.GroupID == b.GroupID).Where<UserGroup>(c => c.UserID == userId)
-                .Select<Medal, GroupMedal>(
-                    (a, b) => new
-                    {
-                        MedalID = a.ID,
-                        a.Name,
-                        Message = b.Message ?? a.Message,
-                        a.MedalURL,
-                        b.SortOrder,
-                        // ReSharper disable once SimplifyConditionalTernaryExpression
-                        Hide = (a.Flags & 4) == 0 ? false : b.Hide,
-                        a.Flags,
-                        DateAwarded = default(DateTime)
-                    });
-
-            var userGroupMedals = repository.DbAccess.Execute(
-                db => db.Connection
-                    .Select<(int MedalID, string Name, string Message, string MedalURL, byte SortOrder, bool Hide, int
-                        Flags, DateTime DateAwarded)>(expressionUserGroup));
-
-            // one entry per medal: a medal can be awarded to the user and to one or more of the user's groups,
-            // the personal award comes first (message, date), the medal is hidden if any of its awards is hidden
-            return
-            [
-                .. userMedals.Concat(userGroupMedals).GroupBy(m => m.MedalID).Select(
-                    g =>
-                    {
-                        var medal = g.First();
-                        medal.Hide = g.Any(m => m.Hide);
-                        return medal;
-                    })
-            ];
+            return repository.Stores.Get<IMedalStore>().ListUserMedals(userId);
         }
 
         /// <summary>
@@ -138,52 +82,9 @@ public static class MedalRepositoryExtensions
         /// <param name="boardId">
         /// The board Id.
         /// </param>
-        public void Save(int? medalId,
-            string name,
-            string description,
-            string message,
-            string category,
-            string medalUrl,
-            int flags,
-            int? boardId = null)
+        public void Save(int? medalId, string name, string description, string message, string category, string medalUrl, int flags, int? boardId = null)
         {
-            if (medalId is 0)
-            {
-                medalId = null;
-            }
-
-            // the message is optional, the column is not nullable
-            message ??= string.Empty;
-
-            if (medalId.HasValue)
-            {
-                repository.UpdateOnly(
-                    () => new Medal
-                    {
-                        BoardID = boardId ?? repository.BoardID,
-                        Name = name,
-                        Description = description,
-                        Message = message,
-                        Category = category,
-                        MedalURL = medalUrl,
-                        Flags = flags
-                    },
-                    medal => medal.ID == medalId.Value && medal.BoardID == (boardId ?? repository.BoardID));
-            }
-            else
-            {
-                repository.Insert(
-                    new Medal
-                    {
-                        BoardID = boardId ?? repository.BoardID,
-                        Name = name,
-                        Description = description,
-                        Message = message,
-                        Category = category,
-                        MedalURL = medalUrl,
-                        Flags = flags
-                    });
-            }
+            repository.Stores.Get<IMedalStore>().Save(medalId, name, description, message, category, medalUrl, flags, boardId);
         }
     }
 }

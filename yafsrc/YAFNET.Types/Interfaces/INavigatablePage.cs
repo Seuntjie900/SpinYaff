@@ -27,7 +27,7 @@ namespace YAF.Types.Interfaces;
 /// <summary>
 /// The i navigatable page.
 /// </summary>
-public interface INavigatablePage
+internal interface INavigatablePage
 {
     /// <summary>
     /// Gets a value indicating whether IsDebugOnly.

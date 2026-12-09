@@ -22,34 +22,26 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the TopicReadTracking table.
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(UserID), nameof(TopicID))]
 public class TopicReadTracking : IEntity
 {
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the topic id.
     /// </summary>
-    [References(typeof(Topic))]
-    [Required]
     public int TopicID { get; set; }
 
     /// <summary>
     /// Gets or sets the last access date.
     /// </summary>
-    [Required]
     public DateTime LastAccessDate { get; set; }
 }

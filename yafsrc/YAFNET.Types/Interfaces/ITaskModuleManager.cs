@@ -25,10 +25,12 @@
 namespace YAF.Types.Interfaces;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 /// <summary>
 /// The task module manager Interface.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface ITaskModuleManager
 {
     /// <summary>

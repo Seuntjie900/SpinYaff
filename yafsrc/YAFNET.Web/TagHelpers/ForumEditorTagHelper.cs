@@ -415,7 +415,7 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         RenderButton(content, "setStyle('img','')", this.GetText("COMMON", "TT_IMAGE"), "image");
 
         if (this.Get<BoardSettings>().EnableAlbum && BoardContext.Current.NumAlbums > 0
-                                                  && !BoardContext.Current.CurrentForumPage.IsAdminPage)
+                                                  && !BoardContext.Current.CurrentForumPage.Descriptor.IsAdminPage)
         {
             // add drop down for optional "extra" codes...
             var toggleButton2 = new TagBuilder(HtmlTag.Button)

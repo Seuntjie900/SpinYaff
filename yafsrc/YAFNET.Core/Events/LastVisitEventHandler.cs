@@ -32,7 +32,7 @@ using YAF.Types.Attributes;
 /// The last visit handler.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class LastVisitEventHandler : IHandleEvent<ForumPagePreLoadEvent>
+internal class LastVisitEventHandler : IHandleEvent<ForumPagePreLoadEvent>
 {
     /// <summary>
     /// The context.

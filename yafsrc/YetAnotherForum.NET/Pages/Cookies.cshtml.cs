@@ -46,9 +46,4 @@ public class CookiesModel : ForumPage
     {
         this.PageBoardContext.PageLinks.AddLink(this.GetText("COOKIES", "TITLE"), string.Empty);
     }
-
-    /// <summary>
-    ///   Gets a value indicating whether IsProtected.
-    /// </summary>
-    public override bool IsProtected => false;
 }

@@ -22,12 +22,13 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -47,28 +48,8 @@ public static class ReputationVoteRepositoryExtensions
     /// <param name="toUserId">
     /// The to user id.
     /// </param>
-    public async static Task UpdateOrAddAsync(
-        this IRepository<ReputationVote> repository,
-        int fromUserId,
-        int toUserId)
+    public static Task UpdateOrAddAsync(this IRepository<ReputationVote> repository, int fromUserId, int toUserId)
     {
-        var voteDate = await repository.GetSingleAsync(
-            r => r.ReputationFromUserID == fromUserId && r.ReputationToUserID == toUserId);
-
-        if (voteDate != null)
-        {
-           await repository.UpdateOnlyAsync(
-                    () => new ReputationVote { VoteDate = DateTime.UtcNow },
-                    r => r.ReputationFromUserID == fromUserId && r.ReputationToUserID == toUserId);
-        }
-        else
-        {
-            await repository.InsertAsync(new ReputationVote
-                                                     {
-                                                         ReputationFromUserID = fromUserId,
-                                                         ReputationToUserID = toUserId,
-                                                         VoteDate = DateTime.UtcNow
-                                                     });
-        }
+        return repository.Stores.Get<IReputationVoteStore>().UpdateOrAddAsync(fromUserId, toUserId);
     }
 }

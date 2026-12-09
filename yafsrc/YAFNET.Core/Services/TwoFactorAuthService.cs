@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// Implements the <see cref="YAF.Types.Interfaces.IHaveServiceLocator" />
 /// </summary>
 /// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
-public class TwoFactorAuthService : IHaveServiceLocator, ITwoFactorAuthService
+internal class TwoFactorAuthService : IHaveServiceLocator, ITwoFactorAuthService
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="TwoFactorAuthService"/> class.

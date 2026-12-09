@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,7 +33,6 @@ public class Activity : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
@@ -56,7 +53,6 @@ public class Activity : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the message flags.
     /// </summary>
-    [Ignore]
     public ActivityFlags ActivityFlags
     {
         get => new(this.Flags);
@@ -87,6 +83,31 @@ public class Activity : IEntity, IHaveID
     /// <summary>
     /// Gets or sets a value indicating whether notification.
     /// </summary>
-    [Default(typeof(bool), "0")]
     public bool Notification { get; set; }
+
+    /// <summary>
+    /// Gets or sets the key of the notification type (e.g. <c>Forum.Mention</c>); null for the rows written before the
+    /// notification types, their type comes from the <see cref="Flags"/>.
+    /// </summary>
+    public string TypeKey { get; set; }
+
+    /// <summary>
+    /// Gets or sets the type of the entity the notification is about (e.g. <c>Content.Submission</c>).
+    /// </summary>
+    public string EntityType { get; set; }
+
+    /// <summary>
+    /// Gets or sets the key of the entity the notification is about (e.g. <c>42</c>).
+    /// </summary>
+    public string EntityKey { get; set; }
+
+    /// <summary>
+    /// Gets or sets the link of the notification.
+    /// </summary>
+    public string Url { get; set; }
+
+    /// <summary>
+    /// Gets or sets the payload of the notification (JSON).
+    /// </summary>
+    public string Data { get; set; }
 }

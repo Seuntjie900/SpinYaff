@@ -34,7 +34,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 /// All references to session should go into this class
 /// </summary>
-public class SessionService : ISessionService
+internal class SessionService : ISessionService
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SessionService"/> class.
@@ -87,9 +87,9 @@ public class SessionService : ISessionService
     /// </summary>
     public Hashtable ForumRead
     {
-        get => ReadTimes(this.SessionState.GetData<Hashtable>("forumread"));
+        get => ReadTimes(this.SessionState.GetData<Dictionary<int, DateTime>>("forumread"));
 
-        set => this.SessionState.SetData("forumread", value);
+        set => this.SessionState.SetData("forumread", StoredReadTimes(value));
     }
 
     /// <summary>
@@ -185,9 +185,9 @@ public class SessionService : ISessionService
     /// </summary>
     public Hashtable TopicRead
     {
-        get => ReadTimes(this.SessionState.GetData<Hashtable>("topicread"));
+        get => ReadTimes(this.SessionState.GetData<Dictionary<int, DateTime>>("topicread"));
 
-        set => this.SessionState.SetData("topicread", value);
+        set => this.SessionState.SetData("topicread", StoredReadTimes(value));
     }
 
     /// <summary>
@@ -266,25 +266,28 @@ public class SessionService : ISessionService
     }
 
     /// <summary>
-    /// The session stores the read times as json, which turns the forum / topic ids into strings,
-    /// this restores the int keys and DateTime values.
+    /// The read times of the session (JSON, an object with the forum / topic ids as names) as the hashtable of
+    /// the callers (int keys, DateTime values).
     /// </summary>
-    /// <param name="stored">The deserialized hashtable.</param>
+    /// <param name="stored">The read times of the session.</param>
     /// <returns>The read times by id.</returns>
-    private static Hashtable ReadTimes(Hashtable stored)
+    private static Hashtable ReadTimes(Dictionary<int, DateTime> stored)
     {
-        if (stored is null)
-        {
-            return [];
-        }
-
         var readTimes = new Hashtable();
 
-        foreach (DictionaryEntry entry in stored)
-        {
-            readTimes[entry.Key.ToType<int>()] = entry.Value.ToType<DateTime>();
-        }
+        stored?.ForEach(entry => readTimes[entry.Key] = entry.Value);
 
         return readTimes;
+    }
+
+    /// <summary>
+    /// The read times as they are stored in the session: typed, so that they are read back as ids and dates
+    /// (a hashtable of System.Text.Json is read back with JSON elements as values).
+    /// </summary>
+    /// <param name="readTimes">The read times by id.</param>
+    /// <returns>The read times of the session.</returns>
+    private static Dictionary<int, DateTime> StoredReadTimes(Hashtable readTimes)
+    {
+        return readTimes?.Cast<DictionaryEntry>().ToDictionary(e => e.Key.ToType<int>(), e => e.Value.ToType<DateTime>());
     }
 }

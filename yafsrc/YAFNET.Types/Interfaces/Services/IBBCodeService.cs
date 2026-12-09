@@ -25,6 +25,7 @@
 namespace YAF.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
 
 using YAF.Types.Models;
@@ -32,6 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The BBCode Interface.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IBBCodeService
 {
     /// <summary>

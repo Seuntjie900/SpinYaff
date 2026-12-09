@@ -30,7 +30,7 @@ using System.Collections.Concurrent;
 /// <summary>
 /// Class Unidecoder.
 /// </summary>
-public static partial class Unidecoder
+internal static partial class Unidecoder
 {
     private readonly static ConcurrentDictionary<int, string[]> characters = new(3, 256);
 

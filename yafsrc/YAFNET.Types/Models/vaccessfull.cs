@@ -22,7 +22,7 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using System.ComponentModel;
 
 namespace YAF.Types.Models;
 
@@ -30,14 +30,13 @@ namespace YAF.Types.Models;
 ///     A class which represents the yaf_vaccessfull views.
 /// </summary>
 [Serializable]
-[Alias("vaccessfull")]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class VAccessFull : IEntity
 {
     /// <summary>
     /// Gets or sets the user identifier.
     /// </summary>
     /// <value>The user identifier.</value>
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>

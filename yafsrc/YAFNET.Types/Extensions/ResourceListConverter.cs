@@ -24,67 +24,47 @@
 
 namespace YAF.Types.Extensions;
 
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-
 using System.Collections.Generic;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 using YAF.Types.Objects.Language;
 
-internal class ResourceListConverter : JsonConverter
+/// <summary>
+/// Reads the texts of a page of a language file: a list (an array), or a single text (an object), as the
+/// conversion of the old XML language files wrote a page with one text. Writes a list (an array).
+/// </summary>
+internal class ResourceListConverter : JsonConverter<List<Resource>>
 {
     /// <summary>
-    /// Reads the JSON representation of the object.
+    /// Reads the texts of a page.
     /// </summary>
-    /// <param name="reader">The <see cref="T:Newtonsoft.Json.JsonReader" /> to read from.</param>
-    /// <param name="objectType">Type of the object.</param>
-    /// <param name="existingValue">The existing value of object being read.</param>
-    /// <param name="serializer">The calling serializer.</param>
-    /// <returns>The object value.</returns>
-    public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
+    /// <param name="reader">The reader.</param>
+    /// <param name="typeToConvert">The type to convert.</param>
+    /// <param name="options">The options of the serializer.</param>
+    /// <returns>The texts.</returns>
+    public override List<Resource> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
-        var token = JToken.Load(reader);
-        var list = new List<Resource>();
-
-        if (token.Type == JTokenType.Array)
+        return reader.TokenType switch
         {
-            var array = (JArray)token;
-
-            return array.ToObject<List<Resource>>();
-        }
-
-        var item = (JObject)token;
-
-        list.Add(item.ToObject<Resource>());
-
-        return list;
+            JsonTokenType.StartArray => JsonSerializer.Deserialize<List<Resource>>(ref reader, options),
+            JsonTokenType.StartObject => [JsonSerializer.Deserialize<Resource>(ref reader, options)],
+            _ => throw new JsonException($"The texts of a page must be an array or an object, not {reader.TokenType}.")
+        };
     }
 
     /// <summary>
-    /// Writes the JSON representation of the object.
+    /// Writes the texts of a page as an array.
     /// </summary>
-    /// <param name="writer">The <see cref="T:Newtonsoft.Json.JsonWriter" /> to write to.</param>
-    /// <param name="value">The value.</param>
-    /// <param name="serializer">The calling serializer.</param>
-    /// <exception cref="System.NotImplementedException"></exception>
-    public override void WriteJson(JsonWriter writer, object value, JsonSerializer serializer)
+    /// <param name="writer">The writer.</param>
+    /// <param name="value">The texts.</param>
+    /// <param name="options">The options of the serializer.</param>
+    public override void Write(Utf8JsonWriter writer, List<Resource> value, JsonSerializerOptions options)
     {
-        throw new NotImplementedException();
-    }
+        writer.WriteStartArray();
 
-    /// <summary>
-    /// Gets a value indicating whether this <see cref="T:Newtonsoft.Json.JsonConverter" /> can write JSON.
-    /// </summary>
-    /// <value><c>true</c> if this <see cref="T:Newtonsoft.Json.JsonConverter" /> can write JSON; otherwise, <c>false</c>.</value>
-    public override bool CanWrite => false;
+        value.ForEach(resource => JsonSerializer.Serialize(writer, resource, options));
 
-    /// <summary>
-    /// Determines whether this instance can convert the specified object type.
-    /// </summary>
-    /// <param name="objectType">Type of the object.</param>
-    /// <returns><c>true</c> if this instance can convert the specified object type; otherwise, <c>false</c>.</returns>
-    public override bool CanConvert(Type objectType)
-    {
-        return objectType.IsGenericType && objectType.GetGenericTypeDefinition() == typeof(List<>);
+        writer.WriteEndArray();
     }
 }

@@ -58,8 +58,6 @@ public class AttachmentController : ForumBaseController
     [HttpPost("GetAttachments")]
     public IActionResult GetAttachments([FromBody] PagedResults pagedResults)
     {
-        var userId = this.PageBoardContext.PageUserID;
-
         // all guests are the same user: the list would show the uploads of the other guests
         if (this.PageBoardContext.IsGuest)
         {
@@ -70,10 +68,7 @@ public class AttachmentController : ForumBaseController
         var pageSize = System.Math.Clamp(pagedResults.PageSize, 1, 100);
         var pageNumber = System.Math.Max(pagedResults.PageNumber, 0);
 
-        var attachments = this.GetRepository<Attachment>().GetPaged(
-            a => a.UserID == userId,
-            pageNumber,
-            pageSize);
+        var attachments = this.Get<IAttachmentService>().GetOwnPaged(this.Get<ICurrentForumUser>(), pageNumber, pageSize);
 
         var attachmentItems = new List<AttachmentItem>();
 
@@ -110,8 +105,7 @@ public class AttachmentController : ForumBaseController
                     PageNumber = pageNumber,
                     TotalRecords =
                         attachments.Count != 0
-                            ? this.GetRepository<Attachment>().Count(a => a.UserID == userId)
-                                .ToType<int>()
+                            ? this.Get<IAttachmentService>().CountOwn(this.Get<ICurrentForumUser>())
                             : 0,
                     PageSize = pageSize,
                     AttachmentList = attachmentItems
@@ -150,11 +144,9 @@ public class AttachmentController : ForumBaseController
             return this.Ok(new List<AttachmentPreview>());
         }
 
-        var userId = this.PageBoardContext.PageUserID;
-        var imageLimit = this.PageBoardContext.BoardSettings.PictureAttachmentDisplayTreshold;
+                var imageLimit = this.PageBoardContext.BoardSettings.PictureAttachmentDisplayTreshold;
 
-        var previews = this.GetRepository<Attachment>()
-            .Get(a => attachmentIds.Contains(a.ID) && a.UserID == userId)
+        var previews = this.Get<IAttachmentService>().GetOwn(this.Get<ICurrentForumUser>(), attachmentIds)
             .Select(
                 a => new AttachmentPreview
                          {

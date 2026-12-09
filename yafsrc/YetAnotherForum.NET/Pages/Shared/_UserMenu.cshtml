@@ -12,7 +12,7 @@
 @{
     var unreadCount = Current.UnreadPrivate + Current.PendingBuddies;
 
-    var unreadNotify = Current.Mention + Current.Quoted + Current.ReceivedThanks + Current.WatchTopic + Current.UnlockedAchievements;
+    var unreadNotify = Current.UnreadNotifications;
 }
 
 @if (!Current.IsGuest)
@@ -296,6 +296,8 @@
 						   icon="trophy">
 						</a>
 					}
+
+					@await Html.PartialAsync("_NavItems", YAF.Types.Navigation.NavMenu.User)
 
 					<div class="dropdown-divider"></div>
 

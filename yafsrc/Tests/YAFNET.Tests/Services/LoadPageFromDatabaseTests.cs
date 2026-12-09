@@ -80,7 +80,7 @@ public class LoadPageFromDatabaseTests
         this.board = new TestBoardContext(
             b =>
             {
-                b.RegisterType<DataBroker>().AsSelf();
+                b.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
                 b.RegisterInstance(aspNetUsers).As<IAspNetUsersHelper>();
                 b.RegisterInstance(this.roles).As<IAspNetRolesHelper>();
                 b.RegisterInstance(this.geoIp).As<IGeoIpCountryService>();
@@ -207,6 +207,25 @@ public class LoadPageFromDatabaseTests
 
         this.board.Current.GetRepository<Active>().GetSingle(a => a.SessionID == this.board.HttpContext.Session.Id)
             .ForumPage.Should().Be("Posts");
+    }
+
+    [TestCase("/Admin/Users", "Admin/Users")]
+    [TestCase("/Test/Custom", "Test/Custom")]
+    [TestCase("/Admin/EditUser/UsersInfo", "")]
+    [Description("The page is stored as its key from the page registry (also a custom page), an unregistered page as empty")]
+    public void Page_Key_Of_Routed_Page_Test(string viewEnginePath, string expected)
+    {
+        this.board.HttpContext.Request.Path = viewEnginePath;
+        this.board.HttpContext.SetEndpoint(
+            new Endpoint(
+                _ => System.Threading.Tasks.Task.CompletedTask,
+                new EndpointMetadataCollection(new PageActionDescriptor { ViewEnginePath = viewEnginePath }),
+                $"Page: {viewEnginePath}"));
+
+        this.Handler().Handle(this.NewEvent());
+
+        (this.board.Current.GetRepository<Active>().GetSingle(a => a.SessionID == this.board.HttpContext.Session.Id)
+             .ForumPage ?? string.Empty).Should().Be(expected);
     }
 
     [Test]

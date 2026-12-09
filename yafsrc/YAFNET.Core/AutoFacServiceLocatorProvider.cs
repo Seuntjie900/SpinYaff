@@ -45,7 +45,7 @@ using TypedParameter = YAF.Types.Objects.TypedParameter;
 /// <param name="container">
 /// The container.
 /// </param>
-public class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeServiceLocator, IInjectServices
+internal class AutoFacServiceLocatorProvider(ILifetimeScope container) : IScopeServiceLocator, IInjectServices
 {
     /// <summary>
     ///     The default flags.

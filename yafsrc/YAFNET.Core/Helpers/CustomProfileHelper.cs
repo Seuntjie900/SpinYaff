@@ -31,7 +31,7 @@ using YAF.Types.Models;
 /// <summary>
 /// Validates the values of the custom profile fields.
 /// </summary>
-public static class CustomProfileHelper
+internal static class CustomProfileHelper
 {
     /// <summary>
     /// Finds the first custom profile field with a missing or invalid value.

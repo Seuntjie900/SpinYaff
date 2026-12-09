@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The culture.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class Culture
 {
     /// <summary>

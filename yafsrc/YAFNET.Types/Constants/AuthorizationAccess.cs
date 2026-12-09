@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Access Authorization Types
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public enum AuthorizationAccess
 {
     /// <summary>

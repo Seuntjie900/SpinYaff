@@ -59,9 +59,11 @@ public class BannedCountryController : ForumBaseController
             model.Id = null;
         }
 
-        if (!this.GetRepository<BannedCountry>().Save(
+        if (!this.Get<IBanAdminService>().Save<BannedCountry>(
+                this.Get<ICurrentForumUser>(),
                 model.Id,
-                model.Country.Trim()))
+                model.Country.Trim(),
+                null))
         {
             return this.Ok(
                 new MessageModalNotification(

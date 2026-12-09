@@ -131,7 +131,12 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
                     {
                         var pageSource = endpointPath.Count != 0 ? endpointPath[0] : path;
 
-                        forumPage = (routedPage.IsSet() ? routedPage : pageSource).ToPageName().ToString();
+                        // the key of the page (Admin/Users), also of a custom page; an unknown page is stored empty
+                        var pagePath = routedPage.IsSet() ? routedPage : pageSource;
+
+                        forumPage = this.Get<IPageRegistry>().TryGetByPath(pagePath, out var descriptor)
+                                        ? descriptor.Key.Value
+                                        : string.Empty;
                     }
                     catch (Exception)
                     {

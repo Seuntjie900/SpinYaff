@@ -30,7 +30,7 @@ namespace YAF.Core.Services.Cache;
 /// <summary>
 /// The static lock object.
 /// </summary>
-public class StaticLockObject : IHaveLockObject
+internal class StaticLockObject : IHaveLockObject
 {
     /// <summary>
     /// The lock cache items.

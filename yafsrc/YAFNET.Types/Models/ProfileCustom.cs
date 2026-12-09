@@ -22,34 +22,26 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the ProfileCustom table.
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(ProfileDefinitionID), nameof(UserID))]
 public class ProfileCustom : IEntity
 {
     /// <summary>
     /// Gets or sets the profile definition id.
     /// </summary>
-    [References(typeof(ProfileDefinition))]
-    [Required]
     public int ProfileDefinitionID { get; set; }
 
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the value.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Value { get; set; }
 }

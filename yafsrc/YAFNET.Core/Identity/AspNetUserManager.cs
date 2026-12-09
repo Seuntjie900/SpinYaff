@@ -37,7 +37,7 @@ using YAF.Core.Membership;
 /// <summary>
 /// The asp net users manager.
 /// </summary>
-public class AspNetUsersManager : UserManager<AspNetUsers>
+internal class AspNetUsersManager : UserManager<AspNetUsers>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AspNetUsersManager"/> class.

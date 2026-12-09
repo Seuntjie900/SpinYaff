@@ -27,10 +27,10 @@ using System.Threading.Tasks;
 namespace YAF.Pages.Admin;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
+
 using YAF.Types.Extensions;
 using YAF.Types.Flags;
-using YAF.Types.Models;
+using YAF.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// Admin Page for Editing or Creating an Forum Access Mask
@@ -98,7 +98,9 @@ public class EditAccessMaskModel : AdminPage
         int? id = this.Input.Id == 0 ? null : this.Input.Id;
 
         // save it
-        await this.GetRepository<AccessMask>().SaveAsync(id, this.Input.Name, flags, this.Input.SortOrder);
+        await this.Get<IAccessMaskAdminService>().SaveAsync(
+            this.Get<ICurrentForumUser>(),
+            new SaveAccessMaskCommand(id, this.Input.Name, flags, this.Input.SortOrder));
 
         // get back to access masks administration
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_AccessMasks);
@@ -111,14 +113,12 @@ public class EditAccessMaskModel : AdminPage
     {
         if (i is null or 0)
         {
-            this.Input.SortOrder =
-                (await this.GetRepository<AccessMask>().CountAsync(x => x.BoardID == this.PageBoardContext.PageBoardID) + 1)
-                .ToType<short>();
+            this.Input.SortOrder = await this.Get<IAccessMaskAdminService>().GetNextSortOrderAsync(this.Get<ICurrentForumUser>());
         }
         else
         {
-            var accessMask = await this.GetRepository<AccessMask>()
-                .GetByIdAsync(i.Value);
+            // only access masks of the board (the handler checks it before)
+            var accessMask = await this.Get<IAccessMaskAdminService>().GetAsync(this.Get<ICurrentForumUser>(), i.Value);
 
             if (accessMask != null)
             {
@@ -157,7 +157,7 @@ public class EditAccessMaskModel : AdminPage
         var id = context.HandlerArguments.TryGetValue("i", out var argument) && argument is int argumentId ? argumentId : this.Input?.Id;
 
         // a negative id is no new item either (it was not checked and the page failed)
-        if (id is not (null or 0) && !this.GetRepository<AccessMask>().Exists(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID))
+        if (id is not (null or 0) && !this.Get<IAccessMaskAdminService>().IsBoardAccessMask(this.Get<ICurrentForumUser>(), id.Value))
         {
             context.Result = this.Get<ILinkBuilder>().AccessDenied();
         }

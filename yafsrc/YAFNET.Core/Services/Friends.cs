@@ -25,15 +25,16 @@
 namespace YAF.Core.Services;
 
 using System;
+using System.Collections.Generic;
 
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
 /// <summary>
-/// YAF Friends service
+/// YAF Friends service. The methods without an actor work for the current user.
 /// </summary>
-public class Friends : IFriends, IHaveServiceLocator
+internal class Friends : IFriends, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Friends"/> class.
@@ -51,127 +52,149 @@ public class Friends : IFriends, IHaveServiceLocator
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
 
+    private IForumActor CurrentUser => this.Get<ICurrentForumUser>();
+
+    /// <inheritdoc />
+    public bool AddRequest(IForumActor actor, int toUserId)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        this.ClearCache(actor, toUserId);
+
+        return this.GetRepository<Buddy>().AddRequest(actor.UserId, toUserId);
+    }
+
+    /// <inheritdoc />
+    public void ApproveAllRequests(IForumActor actor)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        var users = this.GetRepository<Buddy>().GetReceivedRequests(actor.UserId);
+
+        users.ForEach(user => this.ApproveRequest(actor, user));
+    }
+
+    /// <inheritdoc />
+    public bool ApproveRequest(IForumActor actor, BuddyUser fromUser)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+        ArgumentNullException.ThrowIfNull(fromUser);
+
+        this.ClearCache(actor, fromUser.UserID);
+
+        return this.GetRepository<Buddy>().ApproveRequest(fromUser, actor.User);
+    }
+
+    /// <inheritdoc />
+    public string ApproveRequest(IForumActor actor, int fromUserId)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        var user = this.GetRepository<User>().GetById(fromUserId);
+
+        // only an existing request of that user can be approved
+        return user is not null && this.ApproveRequest(actor, new BuddyUser { UserID = user.ID, Activity = user.Activity })
+                   ? user.DisplayOrUserName()
+                   : null;
+    }
+
     /// <summary>
-    /// Adds a buddy request.
+    /// Clears the cache of the current user and the other user.
     /// </summary>
-    /// <param name="toUserId">
-    /// the to user id.
+    /// <param name="userId">
+    /// The other user.
     /// </param>
-    /// <returns>
-    /// The name of the second user + whether this request is approved or not. (This request
-    ///   is approved without the target user's approval if the target user has sent a buddy request
-    ///   to current user too or if the current user is already in the target user's buddy list.
-    /// </returns>
-    public bool AddRequest(int toUserId)
-    {
-        this.ClearCache(toUserId);
-
-        return this.GetRepository<Buddy>().AddRequest(
-            BoardContext.Current.PageUserID,
-            toUserId);
-    }
-
-    /// <summary>
-    /// Approves all buddy requests for the current user.
-    /// </summary>
-    public void ApproveAllRequests()
-    {
-        var users = this.GetRepository<Buddy>().GetReceivedRequests(BoardContext.Current.PageUserID);
-
-        users.ForEach(user => this.ApproveRequest(user));
-    }
-
-    /// <summary>
-    /// Approves a buddy request.
-    /// </summary>
-    /// <param name="toUser">
-    /// the to user.
-    /// </param>
-    /// <returns>
-    /// The <see cref="bool"/>.
-    /// </returns>
-    public bool ApproveRequest(BuddyUser toUser)
-    {
-        this.ClearCache(toUser.UserID);
-
-        return this.GetRepository<Buddy>().ApproveRequest(
-            toUser,
-            BoardContext.Current.PageUser);
-    }
-
-    /// <summary>
-    /// Clears the buddies cache for the current user.
-    /// </summary>
-    /// <param name="userId">The user identifier.</param>
     public void ClearCache(int userId)
     {
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(BoardContext.Current.PageUserID));
+        this.ClearCache(this.CurrentUser, userId);
+    }
+
+    /// <summary>
+    /// Clears the cache of the actor and the other user.
+    /// </summary>
+    private void ClearCache(IForumActor actor, int userId)
+    {
+        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(actor.UserId));
         this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
     }
 
-    /// <summary>
-    /// Denies all buddy requests for the current user.
-    /// </summary>
-    public void DenyAllRequests()
+    /// <inheritdoc />
+    public void DenyAllRequests(IForumActor actor)
     {
-        var users = this.GetRepository<Buddy>().GetReceivedRequests(BoardContext.Current.PageUserID)
+        ArgumentNullException.ThrowIfNull(actor);
+
+        var users = this.GetRepository<Buddy>().GetReceivedRequests(actor.UserId)
             .Where(x => Convert.ToDateTime(x.Requested).AddDays(14) < DateTime.UtcNow);
 
-        users.ForEach(user => this.DenyRequest(user.UserID));
+        users.ForEach(user => this.DenyRequest(actor, user.UserID));
     }
 
-    /// <summary>
-    /// Denies a buddy request.
-    /// </summary>
-    /// <param name="fromUserId">
-    /// The from PageUser Id.
-    /// </param>
-    public void DenyRequest(int fromUserId)
+    /// <inheritdoc />
+    public void DenyRequest(IForumActor actor, int fromUserId)
     {
-        this.ClearCache(fromUserId);
+        ArgumentNullException.ThrowIfNull(actor);
 
-        this.GetRepository<Buddy>().DenyRequest(
-            fromUserId,
-            BoardContext.Current.PageUserID);
+        this.ClearCache(actor, fromUserId);
+
+        this.GetRepository<Buddy>().DenyRequest(fromUserId, actor.UserId);
     }
 
-    /// <summary>
-    /// determines if the "<paramref name="buddyUserId"/>" and current user are buddies.
-    /// </summary>
-    /// <param name="buddyUserId">
-    /// The Buddy PageUser ID.
-    /// </param>
-    /// <returns>
-    /// true if they are buddies, <see langword="false"/> if not.
-    /// </returns>
-    public bool IsBuddy(int buddyUserId)
+    /// <inheritdoc />
+    public bool IsBuddy(IForumActor actor, int buddyUserId)
     {
-        if (buddyUserId == BoardContext.Current.PageUserID)
+        ArgumentNullException.ThrowIfNull(actor);
+
+        if (buddyUserId == actor.UserId)
         {
             return true;
         }
 
-        var userBuddyList = this.GetRepository<Buddy>().Get(
-            x => x.ToUserID == buddyUserId && x.FromUserID == BoardContext.Current.PageUserID);
+        var userBuddyList = this.GetRepository<Buddy>().Get(x => x.ToUserID == buddyUserId && x.FromUserID == actor.UserId);
 
         return !userBuddyList.NullOrEmpty();
     }
 
-    /// <summary>
-    /// Removes the "<paramref name="toUserId"/>" from current user's buddy list.
-    /// </summary>
-    /// <param name="toUserId">
-    /// The to user id.
-    /// </param>
-    /// <returns>
-    /// The name of the second user.
-    /// </returns>
-    public string Remove(int toUserId)
+    /// <inheritdoc />
+    public string Remove(IForumActor actor, int toUserId)
     {
-        this.ClearCache(toUserId);
+        ArgumentNullException.ThrowIfNull(actor);
 
-        this.GetRepository<Buddy>().Remove(BoardContext.Current.PageUserID, toUserId);
+        this.ClearCache(actor, toUserId);
+
+        this.GetRepository<Buddy>().Remove(actor.UserId, toUserId);
 
         return this.Get<IUserDisplayName>().GetNameById(toUserId);
+    }
+
+    /// <inheritdoc />
+    public void RemoveRequest(IForumActor actor, int toUserId)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        this.GetRepository<Buddy>().Delete(b => b.FromUserID == actor.UserId && b.ToUserID == toUserId);
+    }
+
+    /// <inheritdoc />
+    public List<BuddyUser> GetFriends(IForumActor actor)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        return this.GetRepository<Buddy>().GetAllFriends(actor.UserId);
+    }
+
+    /// <inheritdoc />
+    public List<BuddyUser> GetReceivedRequests(IForumActor actor)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        return this.GetRepository<Buddy>().GetReceivedRequests(actor.UserId);
+    }
+
+    /// <inheritdoc />
+    public List<BuddyUser> GetSentRequests(IForumActor actor)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        return this.GetRepository<Buddy>().GetSendRequests(actor.UserId);
     }
 }

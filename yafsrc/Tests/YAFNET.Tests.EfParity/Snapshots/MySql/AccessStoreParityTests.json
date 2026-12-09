@@ -1,0 +1,774 @@
+{
+  "ActiveAccess#0": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 173,
+    "result": true,
+    "rows": {
+      "ActiveAccess": [
+        "BoardID=1\u001fDeleteAccess=False\u001fEditAccess=False\u001fForumID=1\u001fIsAdmin=False\u001fIsForumModerator=False\u001fIsGuestX=False\u001fIsModerator=False\u001fLastActive=<recent>\u001fModeratorAccess=False\u001fPollAccess=False\u001fPostAccess=False\u001fPriorityAccess=False\u001fReadAccess=True\u001fReplyAccess=False\u001fUserID=3\u001fVoteAccess=False\u001f",
+        "BoardID=1\u001fDeleteAccess=False\u001fEditAccess=False\u001fForumID=1\u001fIsAdmin=False\u001fIsForumModerator=False\u001fIsGuestX=True\u001fIsModerator=False\u001fLastActive=<recent>\u001fModeratorAccess=False\u001fPollAccess=False\u001fPostAccess=False\u001fPriorityAccess=False\u001fReadAccess=False\u001fReplyAccess=False\u001fUserID=4\u001fVoteAccess=False\u001f"
+      ]
+    },
+    "events": []
+  },
+  "ForumAccess#0": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 231,
+    "result": [
+      {
+        "Item1": 1,
+        "Item2": "Test Forum",
+        "Item3": null,
+        "Item4": 1
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "ForumAccess#1": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 292,
+    "result": [
+      {
+        "Item1": {
+          "GroupID": 1,
+          "ForumID": 1,
+          "AccessMaskID": 1
+        },
+        "Item2": {
+          "ID": 1,
+          "BoardID": 1,
+          "Name": "Administrators",
+          "GroupFlags": {
+            "IsAdmin": true,
+            "IsGuest": false,
+            "IsStart": false,
+            "IsModerator": false,
+            "IsHidden": false,
+            "IsUserGroup": false,
+            "AllowUpload": true,
+            "AllowDownload": true,
+            "BitValue": 193
+          },
+          "Flags": 193,
+          "Style": "font-weight: bold",
+          "SortOrder": 0,
+          "Description": null,
+          "UsrSigChars": 256,
+          "UsrSigBBCodes": "URL,IMG,SPOILER,QUOTE",
+          "UsrAlbums": 10,
+          "UsrAlbumImages": 120
+        }
+      },
+      {
+        "Item1": {
+          "GroupID": 2,
+          "ForumID": 1,
+          "AccessMaskID": 4
+        },
+        "Item2": {
+          "ID": 2,
+          "BoardID": 1,
+          "Name": "Guests",
+          "GroupFlags": {
+            "IsAdmin": false,
+            "IsGuest": true,
+            "IsStart": false,
+            "IsModerator": false,
+            "IsHidden": false,
+            "IsUserGroup": false,
+            "AllowUpload": false,
+            "AllowDownload": false,
+            "BitValue": 2
+          },
+          "Flags": 2,
+          "Style": "font-style: italic; font-weight: bold; color: #0c7333",
+          "SortOrder": 1,
+          "Description": null,
+          "UsrSigChars": 0,
+          "UsrSigBBCodes": null,
+          "UsrAlbums": 0,
+          "UsrAlbumImages": 0
+        }
+      },
+      {
+        "Item1": {
+          "GroupID": 3,
+          "ForumID": 1,
+          "AccessMaskID": 3
+        },
+        "Item2": {
+          "ID": 3,
+          "BoardID": 1,
+          "Name": "Registered Users",
+          "GroupFlags": {
+            "IsAdmin": false,
+            "IsGuest": false,
+            "IsStart": true,
+            "IsModerator": false,
+            "IsHidden": false,
+            "IsUserGroup": false,
+            "AllowUpload": false,
+            "AllowDownload": true,
+            "BitValue": 132
+          },
+          "Flags": 132,
+          "Style": null,
+          "SortOrder": 2,
+          "Description": null,
+          "UsrSigChars": 128,
+          "UsrSigBBCodes": "URL,IMG,SPOILER,QUOTE",
+          "UsrAlbums": 5,
+          "UsrAlbumImages": 30
+        }
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "ForumAccess#2": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 431,
+    "result": 4,
+    "rows": {
+      "ForumAccess": [
+        "GroupID=1\u001fForumID=1\u001fAccessMaskID=1\u001f",
+        "GroupID=2\u001fForumID=1\u001fAccessMaskID=4\u001f",
+        "GroupID=3\u001fForumID=1\u001fAccessMaskID=3\u001f",
+        "GroupID=4\u001fForumID=1\u001fAccessMaskID=1\u001f"
+      ],
+      "Group": [
+        "GroupID=1\u001fBoardID=1\u001fName=Administrators\u001fFlags=193\u001fStyle=font-weight: bold\u001fSortOrder=0\u001fDescription=null\u001fUsrSigChars=256\u001fUsrSigBBCodes=URL,IMG,SPOILER,QUOTE\u001fUsrAlbums=10\u001fUsrAlbumImages=120\u001f",
+        "GroupID=2\u001fBoardID=1\u001fName=Guests\u001fFlags=2\u001fStyle=font-style: italic; font-weight: bold; color: #0c7333\u001fSortOrder=1\u001fDescription=null\u001fUsrSigChars=0\u001fUsrSigBBCodes=null\u001fUsrAlbums=0\u001fUsrAlbumImages=0\u001f",
+        "GroupID=3\u001fBoardID=1\u001fName=Registered Users\u001fFlags=132\u001fStyle=null\u001fSortOrder=2\u001fDescription=null\u001fUsrSigChars=128\u001fUsrSigBBCodes=URL,IMG,SPOILER,QUOTE\u001fUsrAlbums=5\u001fUsrAlbumImages=30\u001f",
+        "GroupID=4\u001fBoardID=1\u001fName=Fresh\u001fFlags=0\u001fStyle=null\u001fSortOrder=0\u001fDescription=null\u001fUsrSigChars=0\u001fUsrSigBBCodes=null\u001fUsrAlbums=0\u001fUsrAlbumImages=0\u001f"
+      ]
+    },
+    "events": [
+      "Group.New",
+      "ActiveAccess.Delete"
+    ]
+  },
+  "Groups#0": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 483,
+    "result": [
+      {
+        "GroupID": 1,
+        "Name": "Administrators",
+        "UserID": 2,
+        "IsMember": true,
+        "Selected": false
+      },
+      {
+        "GroupID": 2,
+        "Name": "Guests",
+        "UserID": null,
+        "IsMember": false,
+        "Selected": false
+      },
+      {
+        "GroupID": 3,
+        "Name": "Registered Users",
+        "UserID": null,
+        "IsMember": false,
+        "Selected": false
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "Groups#1": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 534,
+    "result": [
+      {
+        "GroupID": 1,
+        "Name": "Administrators",
+        "UserID": null,
+        "IsMember": false,
+        "Selected": false
+      },
+      {
+        "GroupID": 2,
+        "Name": "Guests",
+        "UserID": null,
+        "IsMember": false,
+        "Selected": false
+      },
+      {
+        "GroupID": 3,
+        "Name": "Registered Users",
+        "UserID": null,
+        "IsMember": false,
+        "Selected": false
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "Groups#2": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 584,
+    "result": [
+      {
+        "Item1": {
+          "BoardID": 1,
+          "ID": 1,
+          "Name": "Team",
+          "Description": "Team medal",
+          "Message": "Go team",
+          "Category": "B",
+          "MedalURL": "team.png",
+          "Flags": 0,
+          "MedalFlags": {
+            "ShowMessage": false,
+            "AllowHiding": false,
+            "BitValue": 0
+          }
+        },
+        "Item2": {
+          "GroupID": 1,
+          "MedalID": 1,
+          "Message": "Administrators",
+          "Hide": false,
+          "SortOrder": 1
+        },
+        "Item3": {
+          "ID": 1,
+          "BoardID": 1,
+          "Name": "Administrators",
+          "GroupFlags": {
+            "IsAdmin": true,
+            "IsGuest": false,
+            "IsStart": false,
+            "IsModerator": false,
+            "IsHidden": false,
+            "IsUserGroup": false,
+            "AllowUpload": true,
+            "AllowDownload": true,
+            "BitValue": 193
+          },
+          "Flags": 193,
+          "Style": "font-weight: bold",
+          "SortOrder": 0,
+          "Description": null,
+          "UsrSigChars": 256,
+          "UsrSigBBCodes": "URL,IMG,SPOILER,QUOTE",
+          "UsrAlbums": 10,
+          "UsrAlbumImages": 120
+        }
+      },
+      {
+        "Item1": {
+          "BoardID": 1,
+          "ID": 1,
+          "Name": "Team",
+          "Description": "Team medal",
+          "Message": "Go team",
+          "Category": "B",
+          "MedalURL": "team.png",
+          "Flags": 0,
+          "MedalFlags": {
+            "ShowMessage": false,
+            "AllowHiding": false,
+            "BitValue": 0
+          }
+        },
+        "Item2": {
+          "GroupID": 2,
+          "MedalID": 1,
+          "Message": "Guests",
+          "Hide": false,
+          "SortOrder": 2
+        },
+        "Item3": {
+          "ID": 2,
+          "BoardID": 1,
+          "Name": "Guests",
+          "GroupFlags": {
+            "IsAdmin": false,
+            "IsGuest": true,
+            "IsStart": false,
+            "IsModerator": false,
+            "IsHidden": false,
+            "IsUserGroup": false,
+            "AllowUpload": false,
+            "AllowDownload": false,
+            "BitValue": 2
+          },
+          "Flags": 2,
+          "Style": "font-style: italic; font-weight: bold; color: #0c7333",
+          "SortOrder": 1,
+          "Description": null,
+          "UsrSigChars": 0,
+          "UsrSigBBCodes": null,
+          "UsrAlbums": 0,
+          "UsrAlbumImages": 0
+        }
+      },
+      {
+        "Item1": {
+          "BoardID": 1,
+          "ID": 1,
+          "Name": "Team",
+          "Description": "Team medal",
+          "Message": "Go team",
+          "Category": "B",
+          "MedalURL": "team.png",
+          "Flags": 0,
+          "MedalFlags": {
+            "ShowMessage": false,
+            "AllowHiding": false,
+            "BitValue": 0
+          }
+        },
+        "Item2": {
+          "GroupID": 3,
+          "MedalID": 1,
+          "Message": "Registered Users",
+          "Hide": false,
+          "SortOrder": 0
+        },
+        "Item3": {
+          "ID": 3,
+          "BoardID": 1,
+          "Name": "Registered Users",
+          "GroupFlags": {
+            "IsAdmin": false,
+            "IsGuest": false,
+            "IsStart": true,
+            "IsModerator": false,
+            "IsHidden": false,
+            "IsUserGroup": false,
+            "AllowUpload": false,
+            "AllowDownload": true,
+            "BitValue": 132
+          },
+          "Flags": 132,
+          "Style": null,
+          "SortOrder": 2,
+          "Description": null,
+          "UsrSigChars": 128,
+          "UsrSigBBCodes": "URL,IMG,SPOILER,QUOTE",
+          "UsrAlbums": 5,
+          "UsrAlbumImages": 30
+        }
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "Groups#3": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 631,
+    "result": [
+      {
+        "Item1": {
+          "BoardID": 1,
+          "ID": 1,
+          "Name": "Team",
+          "Description": "Team medal",
+          "Message": "Go team",
+          "Category": "B",
+          "MedalURL": "team.png",
+          "Flags": 0,
+          "MedalFlags": {
+            "ShowMessage": false,
+            "AllowHiding": false,
+            "BitValue": 0
+          }
+        },
+        "Item2": {
+          "GroupID": 1,
+          "MedalID": 1,
+          "Message": "Administrators",
+          "Hide": false,
+          "SortOrder": 1
+        },
+        "Item3": {
+          "ID": 1,
+          "BoardID": 1,
+          "Name": "Administrators",
+          "GroupFlags": {
+            "IsAdmin": true,
+            "IsGuest": false,
+            "IsStart": false,
+            "IsModerator": false,
+            "IsHidden": false,
+            "IsUserGroup": false,
+            "AllowUpload": true,
+            "AllowDownload": true,
+            "BitValue": 193
+          },
+          "Flags": 193,
+          "Style": "font-weight: bold",
+          "SortOrder": 0,
+          "Description": null,
+          "UsrSigChars": 256,
+          "UsrSigBBCodes": "URL,IMG,SPOILER,QUOTE",
+          "UsrAlbums": 10,
+          "UsrAlbumImages": 120
+        }
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "Groups#4": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 679,
+    "result": 4,
+    "rows": {
+      "Group": [
+        "GroupID=1\u001fBoardID=1\u001fName=Administrators\u001fFlags=193\u001fStyle=font-weight: bold\u001fSortOrder=0\u001fDescription=null\u001fUsrSigChars=256\u001fUsrSigBBCodes=URL,IMG,SPOILER,QUOTE\u001fUsrAlbums=10\u001fUsrAlbumImages=120\u001f",
+        "GroupID=2\u001fBoardID=1\u001fName=Guests\u001fFlags=2\u001fStyle=font-style: italic; font-weight: bold; color: #0c7333\u001fSortOrder=1\u001fDescription=null\u001fUsrSigChars=0\u001fUsrSigBBCodes=null\u001fUsrAlbums=0\u001fUsrAlbumImages=0\u001f",
+        "GroupID=3\u001fBoardID=1\u001fName=Registered Users\u001fFlags=132\u001fStyle=null\u001fSortOrder=2\u001fDescription=null\u001fUsrSigChars=128\u001fUsrSigBBCodes=URL,IMG,SPOILER,QUOTE\u001fUsrAlbums=5\u001fUsrAlbumImages=30\u001f",
+        "GroupID=4\u001fBoardID=1\u001fName=Saved\u001fFlags=0\u001fStyle=null\u001fSortOrder=4\u001fDescription=a group\u001fUsrSigChars=0\u001fUsrSigBBCodes=null\u001fUsrAlbums=0\u001fUsrAlbumImages=0\u001f"
+      ],
+      "ForumAccess": [
+        "GroupID=1\u001fForumID=1\u001fAccessMaskID=1\u001f",
+        "GroupID=2\u001fForumID=1\u001fAccessMaskID=4\u001f",
+        "GroupID=3\u001fForumID=1\u001fAccessMaskID=3\u001f",
+        "GroupID=4\u001fForumID=1\u001fAccessMaskID=1\u001f"
+      ]
+    },
+    "events": [
+      "Group.New",
+      "ActiveAccess.Delete"
+    ]
+  },
+  "PageAccess#0": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 733,
+    "result": {
+      "Item1": [
+        "admin_boards"
+      ],
+      "Item2": true,
+      "Item3": 1
+    },
+    "rows": {
+      "GroupPageAccess": [
+        "GroupID=1\u001fPageName=admin_boards\u001f"
+      ],
+      "AdminPageUserAccess": [
+        "UserID=3\u001fPageName=admin_users\u001f"
+      ]
+    },
+    "events": [
+      "GroupPageAccess.New",
+      "AdminPageUserAccess.New"
+    ]
+  },
+  "UserForums#0": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 784,
+    "result": [
+      {
+        "Item1": {
+          "ID": 3,
+          "BoardID": 1,
+          "ProviderUserKey": null,
+          "Name": "member",
+          "DisplayName": "MEMBER",
+          "Email": "member@parity.test",
+          "Joined": "R:444563",
+          "LastVisit": "R:84563",
+          "IP": null,
+          "NumPosts": 0,
+          "TimeZone": "South Africa Standard Time",
+          "TimeZoneInfo": {
+            "Id": "South Africa Standard Time",
+            "HasIanaId": false,
+            "DisplayName": "(UTC+02:00) Harare, Pretoria",
+            "StandardName": "South Africa Standard Time",
+            "DaylightName": "South Africa Daylight Time",
+            "BaseUtcOffset": "02:00:00",
+            "SupportsDaylightSavingTime": false
+          },
+          "Avatar": null,
+          "Signature": null,
+          "AvatarImage": null,
+          "AvatarImageType": null,
+          "RankID": 1,
+          "Suspended": null,
+          "LanguageFile": null,
+          "ThemeFile": null,
+          "AutoWatchTopics": false,
+          "DailyDigest": false,
+          "Activity": true,
+          "NotificationType": 10,
+          "NotificationSetting": 10,
+          "Flags": 2,
+          "UserFlags": {
+            "IsHostAdmin": false,
+            "IsApproved": true,
+            "IsGuest": false,
+            "IsActiveExcluded": false,
+            "IsDeleted": false,
+            "IsDirty": false,
+            "Moderated": false,
+            "IsAchievementPopupDisabled": false,
+            "BitValue": 2
+          },
+          "BlockFlags": 0,
+          "Block": {
+            "BlockPMs": false,
+            "BlockFriendRequests": false,
+            "BlockEmails": false,
+            "BitValue": 0
+          },
+          "Points": 1,
+          "Culture": null,
+          "UserStyle": "color: red",
+          "SuspendedReason": null,
+          "SuspendedBy": 0,
+          "PageSize": 5,
+          "DarkMode": false,
+          "Selected": false
+        },
+        "Item2": {
+          "UserID": 3,
+          "ForumID": 1,
+          "AccessMaskID": 1,
+          "Invited": "2026-06-07T08:09:10.0000000Z",
+          "Accepted": true
+        },
+        "Item3": {
+          "ID": 1,
+          "BoardID": 1,
+          "Flags": 511,
+          "AccessFlags": {
+            "ReadAccess": true,
+            "PostAccess": true,
+            "ReplyAccess": true,
+            "PriorityAccess": true,
+            "PollAccess": true,
+            "VoteAccess": true,
+            "ModeratorAccess": true,
+            "EditAccess": true,
+            "DeleteAccess": true,
+            "BitValue": 511
+          },
+          "Name": "Admin Access",
+          "SortOrder": 4
+        }
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "UserForums#1": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 846,
+    "result": [
+      {
+        "Item1": {
+          "ID": 3,
+          "BoardID": 1,
+          "ProviderUserKey": null,
+          "Name": "member",
+          "DisplayName": "MEMBER",
+          "Email": "member@parity.test",
+          "Joined": "R:444563",
+          "LastVisit": "R:84563",
+          "IP": null,
+          "NumPosts": 0,
+          "TimeZone": "South Africa Standard Time",
+          "TimeZoneInfo": {
+            "Id": "South Africa Standard Time",
+            "HasIanaId": false,
+            "DisplayName": "(UTC+02:00) Harare, Pretoria",
+            "StandardName": "South Africa Standard Time",
+            "DaylightName": "South Africa Daylight Time",
+            "BaseUtcOffset": "02:00:00",
+            "SupportsDaylightSavingTime": false
+          },
+          "Avatar": null,
+          "Signature": null,
+          "AvatarImage": null,
+          "AvatarImageType": null,
+          "RankID": 1,
+          "Suspended": null,
+          "LanguageFile": null,
+          "ThemeFile": null,
+          "AutoWatchTopics": false,
+          "DailyDigest": false,
+          "Activity": true,
+          "NotificationType": 10,
+          "NotificationSetting": 10,
+          "Flags": 2,
+          "UserFlags": {
+            "IsHostAdmin": false,
+            "IsApproved": true,
+            "IsGuest": false,
+            "IsActiveExcluded": false,
+            "IsDeleted": false,
+            "IsDirty": false,
+            "Moderated": false,
+            "IsAchievementPopupDisabled": false,
+            "BitValue": 2
+          },
+          "BlockFlags": 0,
+          "Block": {
+            "BlockPMs": false,
+            "BlockFriendRequests": false,
+            "BlockEmails": false,
+            "BitValue": 0
+          },
+          "Points": 1,
+          "Culture": null,
+          "UserStyle": "color: red",
+          "SuspendedReason": null,
+          "SuspendedBy": 0,
+          "PageSize": 5,
+          "DarkMode": false,
+          "Selected": false
+        },
+        "Item2": {
+          "UserID": 3,
+          "ForumID": 1,
+          "AccessMaskID": 1,
+          "Invited": "2026-06-07T08:09:10.0000000Z",
+          "Accepted": true
+        },
+        "Item3": {
+          "ID": 1,
+          "BoardID": 1,
+          "Flags": 511,
+          "AccessFlags": {
+            "ReadAccess": true,
+            "PostAccess": true,
+            "ReplyAccess": true,
+            "PriorityAccess": true,
+            "PollAccess": true,
+            "VoteAccess": true,
+            "ModeratorAccess": true,
+            "EditAccess": true,
+            "DeleteAccess": true,
+            "BitValue": 511
+          },
+          "Name": "Admin Access",
+          "SortOrder": 4
+        }
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "UserForums#2": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 894,
+    "result": [],
+    "rows": {},
+    "events": []
+  },
+  "UserForums#3": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 944,
+    "result": {
+      "Item1": true,
+      "Item2": false
+    },
+    "rows": {
+      "UserForum": []
+    },
+    "events": []
+  },
+  "UserGroups#0": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 996,
+    "result": [
+      {
+        "ID": 1,
+        "BoardID": 1,
+        "Name": "Administrators",
+        "GroupFlags": {
+          "IsAdmin": true,
+          "IsGuest": false,
+          "IsStart": false,
+          "IsModerator": false,
+          "IsHidden": false,
+          "IsUserGroup": false,
+          "AllowUpload": true,
+          "AllowDownload": true,
+          "BitValue": 193
+        },
+        "Flags": 193,
+        "Style": "font-weight: bold",
+        "SortOrder": 0,
+        "Description": null,
+        "UsrSigChars": 256,
+        "UsrSigBBCodes": "URL,IMG,SPOILER,QUOTE",
+        "UsrAlbums": 10,
+        "UsrAlbumImages": 120
+      }
+    ],
+    "rows": {},
+    "events": []
+  },
+  "UserGroups#1": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 1042,
+    "result": "font-weight: bold",
+    "rows": {},
+    "events": []
+  },
+  "UserGroups#2": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 1169,
+    "result": null,
+    "rows": {},
+    "events": []
+  },
+  "UserGroups#3": {
+    "reference": "2026-12-08T14:34:30.4950000Z",
+    "error": null,
+    "elapsed": 1252,
+    "result": true,
+    "rows": {
+      "UserGroup": [
+        "UserID=1\u001fGroupID=2\u001f",
+        "UserID=2\u001fGroupID=1\u001f",
+        "UserID=2\u001fGroupID=4\u001f",
+        "UserID=3\u001fGroupID=4\u001f"
+      ],
+      "Group": [
+        "GroupID=1\u001fBoardID=1\u001fName=Administrators\u001fFlags=193\u001fStyle=font-weight: bold\u001fSortOrder=0\u001fDescription=null\u001fUsrSigChars=256\u001fUsrSigBBCodes=URL,IMG,SPOILER,QUOTE\u001fUsrAlbums=10\u001fUsrAlbumImages=120\u001f",
+        "GroupID=2\u001fBoardID=1\u001fName=Guests\u001fFlags=2\u001fStyle=font-style: italic; font-weight: bold; color: #0c7333\u001fSortOrder=1\u001fDescription=null\u001fUsrSigChars=0\u001fUsrSigBBCodes=null\u001fUsrAlbums=0\u001fUsrAlbumImages=0\u001f",
+        "GroupID=3\u001fBoardID=1\u001fName=Registered Users\u001fFlags=132\u001fStyle=null\u001fSortOrder=2\u001fDescription=null\u001fUsrSigChars=128\u001fUsrSigBBCodes=URL,IMG,SPOILER,QUOTE\u001fUsrAlbums=5\u001fUsrAlbumImages=30\u001f",
+        "GroupID=4\u001fBoardID=1\u001fName=New Role\u001fFlags=0\u001fStyle=null\u001fSortOrder=0\u001fDescription=null\u001fUsrSigChars=0\u001fUsrSigBBCodes=null\u001fUsrAlbums=0\u001fUsrAlbumImages=0\u001f"
+      ],
+      "ForumAccess": [
+        "GroupID=1\u001fForumID=1\u001fAccessMaskID=1\u001f",
+        "GroupID=2\u001fForumID=1\u001fAccessMaskID=4\u001f",
+        "GroupID=3\u001fForumID=1\u001fAccessMaskID=3\u001f",
+        "GroupID=4\u001fForumID=1\u001fAccessMaskID=3\u001f"
+      ]
+    },
+    "events": [
+      "Group.New",
+      "ActiveAccess.Delete",
+      "UserGroup.New",
+      "UserGroup.New"
+    ]
+  }
+}

@@ -24,28 +24,41 @@
 
 namespace YAF.Core.Data;
 
+using System;
+using System.Collections.Generic;
+
 /// <summary>
 /// The basic repository.
 /// </summary>
 /// <typeparam name="T">
 /// </typeparam>
-public class BasicRepository<T> : IRepository<T>
+internal class BasicRepository<T> : IRepository<T>, IDataStoreHost, IScopedRepository
     where T : IEntity
 {
     /// <summary>
+    /// The scope the data stores of this repository are resolved from.
+    /// </summary>
+    private readonly ILifetimeScope scope;
+
+    /// <summary>
+    /// The data stores of this repository (one per store type and DataEngineScope engine, bound to this repository).
+    /// </summary>
+    private readonly Dictionary<(Type Store, string Engine), object> stores = [];
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="BasicRepository{T}"/> class.
     /// </summary>
-    /// <param name="dbAccess">The database access.</param>
     /// <param name="raiseEvent">The raise event.</param>
     /// <param name="raiseAsyncEvent">The raise asynchronous event.</param>
     /// <param name="haveBoardId">The have board identifier.</param>
+    /// <param name="scope">The scope the data stores are resolved from.</param>
     public BasicRepository(
-        IDbAccess dbAccess,
         IRaiseEvent raiseEvent,
         IRaiseEventAsync raiseAsyncEvent,
-        IHaveBoardID haveBoardId)
+        IHaveBoardID haveBoardId,
+        ILifetimeScope scope)
     {
-        this.DbAccess = dbAccess;
+        this.scope = scope;
         this.DbEvent = raiseEvent;
         this.DbAsyncEvent = raiseAsyncEvent;
         this.BoardID = haveBoardId.BoardID;
@@ -57,9 +70,9 @@ public class BasicRepository<T> : IRepository<T>
     public int BoardID { get; set; }
 
     /// <summary>
-    /// Gets the database access.
+    /// Gets the scope the data stores of this repository are resolved from.
     /// </summary>
-    public IDbAccess DbAccess { get; }
+    public ILifetimeScope Scope => this.scope;
 
     /// <summary>
     ///     Gets the database event.
@@ -71,4 +84,30 @@ public class BasicRepository<T> : IRepository<T>
     /// </summary>
     /// <value>The database asynchronous event.</value>
     public IRaiseEventAsync DbAsyncEvent { get; }
+
+    /// <summary>
+    /// Gets the data store <typeparamref name="TStore"/> bound to this repository (50-01): it is resolved once per
+    /// repository, with this repository as its <see cref="IRepository{T}"/>.
+    /// </summary>
+    /// <typeparam name="TStore">The store interface.</typeparam>
+    /// <returns>The store.</returns>
+    public TStore Get<TStore>()
+        where TStore : class
+    {
+        lock (this.stores)
+        {
+            // a store per DataEngineScope engine (the legacy upgrade, 50-04); null: the EF stores
+            var key = (typeof(TStore), DataEngineScope.Engine);
+
+            if (!this.stores.TryGetValue(key, out var store))
+            {
+                var repository = new TypedParameter(typeof(IRepository<T>), this);
+                // the OrmLite store inside a legacy upgrade scope, otherwise the EF store (50-14)
+                store = DataEngineStores.Resolve<TStore>(this.scope, repository);
+                this.stores[key] = store;
+            }
+
+            return (TStore)store;
+        }
+    }
 }

@@ -32,7 +32,7 @@ using YAF.Core.Logger;
 /// <summary>
 /// Class DbLoggerExtensions.
 /// </summary>
-public static class DbLoggerExtensions
+internal static class DbLoggerExtensions
 {
     /// <summary>
     /// Adds the database logger.

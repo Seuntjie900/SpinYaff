@@ -28,6 +28,8 @@ using System.Data.SQLite;
 
 using Autofac;
 
+using Microsoft.Extensions.DependencyInjection;
+
 using YAF.Types.Interfaces.Services;
 
 /// <summary>
@@ -51,7 +53,8 @@ public abstract class ForumHostTests
     {
         this.Host = await HostApplication.StartAsync(
             HostIdentityMode.Forum,
-            configureContainer: builder => builder.RegisterInstance(this.Mails).As<IMailService>());
+            configureContainer: builder => builder.RegisterInstance(this.Mails).As<IMailService>(),
+            configureServices: this.ConfigureServices);
 
         using var browser = this.Host.CreateBrowser();
 
@@ -67,6 +70,14 @@ public abstract class ForumHostTests
         {
             await this.Host.DisposeAsync();
         }
+    }
+
+    /// <summary>
+    /// Adds services of the test to the application, after the forum.
+    /// </summary>
+    /// <param name="services">The services.</param>
+    protected virtual void ConfigureServices(IServiceCollection services)
+    {
     }
 
     /// <summary>

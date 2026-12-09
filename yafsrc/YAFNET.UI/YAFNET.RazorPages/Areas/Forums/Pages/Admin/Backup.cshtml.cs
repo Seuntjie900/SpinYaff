@@ -123,29 +123,12 @@ public class BackupModel : AdminPage
     /// <returns>The <see cref="IActionResult"/>.</returns>
     public IActionResult OnPostSave()
     {
-        var boardSettings = this.PageBoardContext.BoardSettings;
-
-        boardSettings.DatabaseBackupEnabled = this.Enabled;
         // a number that is too large (no int) keeps the setting, it was saved as 0 (all backups are kept)
-        if (!this.ModelState.TryGetValue(nameof(this.Keep), out var keep) || keep.Errors.Count == 0)
-        {
-            boardSettings.DatabaseBackupKeep = Math.Max(0, this.Keep);
-        }
+        int? keep = !this.ModelState.TryGetValue(nameof(this.Keep), out var keepState) || keepState.Errors.Count == 0
+                        ? this.Keep
+                        : null;
 
-        // host settings (for all boards)
-        this.GetRepository<Registry>().Save(
-            nameof(BoardSettings.DatabaseBackupEnabled),
-            boardSettings.Registry[nameof(BoardSettings.DatabaseBackupEnabled)]);
-        this.GetRepository<Registry>().Save(
-            nameof(BoardSettings.DatabaseBackupKeep),
-            boardSettings.Registry[nameof(BoardSettings.DatabaseBackupKeep)]);
-
-        if (this.Enabled)
-        {
-            this.Get<ITaskModuleManager>().StartTask(nameof(DatabaseBackupTask), () => new DatabaseBackupTask());
-        }
-
-        this.Keep = boardSettings.DatabaseBackupKeep;
+        this.Keep = this.Get<IDatabaseBackupService>().SaveSettings(this.Get<ICurrentForumUser>(), this.Enabled, keep);
 
         this.BindData();
 

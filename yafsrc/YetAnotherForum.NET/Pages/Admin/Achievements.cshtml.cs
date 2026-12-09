@@ -29,9 +29,11 @@ using System.Linq;
 using System.Threading.Tasks;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
+using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
+using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The Admin Achievements page: the achievements (trophies) the users unlock automatically.
@@ -89,23 +91,12 @@ public class AchievementsModel : AdminPage
     public async Task<IActionResult> OnPostDeleteAsync(int achievementId)
     {
         // only achievements of the board
-        var achievement = await this.GetRepository<Achievement>().GetSingleAsync(
-                              a => a.ID == achievementId && a.BoardID == this.PageBoardContext.PageBoardID);
+        var result = await this.Get<IAchievementAdminService>().DeleteAsync(this.Get<ICurrentForumUser>(), achievementId);
 
-        if (achievement != null)
+        if (result.Succeeded)
         {
-            var users = (await this.GetRepository<UserAchievement>().GetAsync(u => u.AchievementID == achievementId))
-                .Select(u => u.UserID).ToList();
-
-            await this.GetRepository<UserAchievement>().DeleteAsync(u => u.AchievementID == achievementId);
-            await this.GetRepository<Activity>().DeleteAsync(a => a.AchievementID == achievementId);
-            await this.GetRepository<Achievement>().DeleteAsync(a => a.ID == achievementId);
-
-            this.Get<IAchievementService>().ClearBoardCache(this.PageBoardContext.PageBoardID);
-            users.ForEach(this.Get<IAchievementService>().ClearUserCache);
-
             this.PageBoardContext.SessionNotify(
-                this.GetTextFormatted("MSG_DELETED", this.HtmlEncode(this.Get<IAchievementService>().GetName(achievement))),
+                this.GetTextFormatted("MSG_DELETED", this.HtmlEncode(result.Value)),
                 MessageTypes.success);
         }
 
@@ -118,16 +109,16 @@ public class AchievementsModel : AdminPage
     /// <returns>The page.</returns>
     public async Task<IActionResult> OnPostCheckAllAsync()
     {
-        if (!this.PageBoardContext.BoardSettings.EnableAchievements)
+        var result = await this.Get<IAchievementAdminService>().CheckAllAsync(this.Get<ICurrentForumUser>());
+
+        if (result.Succeeded)
         {
-            this.PageBoardContext.SessionNotify(this.GetText("MSG_DISABLED"), MessageTypes.warning);
-
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Achievements);
+            this.PageBoardContext.SessionNotify(this.GetTextFormatted("MSG_CHECKED", result.Value), MessageTypes.success);
         }
-
-        var count = await this.Get<IAchievementService>().CheckBoardAsync(this.PageBoardContext.PageBoardID);
-
-        this.PageBoardContext.SessionNotify(this.GetTextFormatted("MSG_CHECKED", count), MessageTypes.success);
+        else
+        {
+            this.PageBoardContext.SessionNotify(this.Localization.GetErrorText(result.Error), result.Severity);
+        }
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Achievements);
     }
@@ -150,15 +141,11 @@ public class AchievementsModel : AdminPage
     /// </summary>
     private void BindData()
     {
-        var boardId = this.PageBoardContext.PageBoardID;
-
         // not the cached list, the page shows the current state
-        this.Get<IAchievementService>().ClearBoardCache(boardId);
+        var achievements = this.Get<IAchievementAdminService>().List(this.Get<ICurrentForumUser>());
 
-        var achievements = this.Get<IAchievementService>().GetBoardAchievements(boardId);
+        this.AchievementGroups = [.. achievements.Achievements.GroupBy(a => a.AchievementType).OrderBy(g => g.Key)];
 
-        this.AchievementGroups = [.. achievements.GroupBy(a => a.AchievementType).OrderBy(g => g.Key)];
-
-        this.UserCounts = this.GetRepository<UserAchievement>().CountUsers([.. achievements.Select(a => a.ID)]);
+        this.UserCounts = achievements.UserCounts;
     }
 }

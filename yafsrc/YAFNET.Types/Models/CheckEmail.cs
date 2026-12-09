@@ -22,48 +22,36 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the CheckEmail table.
 /// </summary>
 [Serializable]
-[UniqueConstraint(nameof(Hash))]
 public class CheckEmail : IEntity, IHaveID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("CheckEmailID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the email.
     /// </summary>
-    [StringLength(255)]
     public string Email { get; set; }
 
     /// <summary>
     /// Gets or sets the created.
     /// </summary>
-    [Required]
     public DateTime Created { get; set; }
 
     /// <summary>
     /// Gets or sets the hash.
     /// </summary>
-    [Required]
-    [Index]
-    [StringLength(255)]
     public string Hash { get; set; }
 }

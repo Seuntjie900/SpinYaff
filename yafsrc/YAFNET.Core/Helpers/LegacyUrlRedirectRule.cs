@@ -31,7 +31,7 @@ using Microsoft.AspNetCore.Rewrite;
 /// Redirects the old urls of the public pages (e.g. /Posts/1/name) permanently to their
 /// short url (/topic/1/name), so existing links and search engine results keep working.
 /// </summary>
-public class LegacyUrlRedirectRule : IRule
+internal class LegacyUrlRedirectRule : IRule
 {
     /// <summary>
     /// The area of the forum.

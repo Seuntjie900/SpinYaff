@@ -31,7 +31,7 @@ using System.Collections.Generic;
 /// <summary>
 ///     The base task module manager.
 /// </summary>
-public abstract class BaseTaskModuleManager : ITaskModuleManager
+internal abstract class BaseTaskModuleManager : ITaskModuleManager
 {
     /// <summary>
     /// The task manager.

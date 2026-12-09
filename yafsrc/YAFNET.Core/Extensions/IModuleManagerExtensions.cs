@@ -31,7 +31,7 @@ using System.Collections.Generic;
 /// <summary>
 ///     The module manager extensions.
 /// </summary>
-public static class IModuleManagerExtensions
+internal static class IModuleManagerExtensions
 {
     /// <summary>
     /// Get all active modules.

@@ -43,7 +43,7 @@ using YAF.Core.Helpers;
 /// without a session cookie gets a session that only lives for the request, nothing is stored and no session
 /// cookie is sent (like the abandoned sessions of YAF.NET v3). A crawler that keeps the cookie has its session.
 /// </summary>
-public class CrawlerSession : IHaveServiceLocator
+internal class CrawlerSession : IHaveServiceLocator
 {
     /// <summary>
     /// The request delegate.

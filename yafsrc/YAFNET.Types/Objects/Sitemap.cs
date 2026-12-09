@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 using System.Collections;
 using System.Xml.Serialization;
 
@@ -34,6 +36,7 @@ using YAF.Types.Extensions;
 /// The site Map. XML
 /// </summary>
 [XmlRoot("urlset", Namespace = "http://www.sitemaps.org/schemas/sitemap/0.9")]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class SiteMap
 {
     /// <summary>

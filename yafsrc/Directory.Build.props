@@ -10,4 +10,28 @@
 	 <GenerateAssemblyVersionAttribute>true</GenerateAssemblyVersionAttribute>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
   </PropertyGroup>
+
+  <!--
+    The forum's own assemblies ship together, so their internal types are visible to each other and to the test
+    projects (20-13-public-api.md). Not to the web project YAF: its views are also compiled at run time and by websites
+    that override them, so what the views use stays public. Item conditions see the project's final AssemblyName.
+  -->
+  <ItemGroup Condition="'$(AssemblyName)' == 'YAF.Types' Or '$(AssemblyName)' == 'YAF.Configuration' Or '$(AssemblyName)' == 'YAF.Core' Or '$(AssemblyName)' == 'YAF.Web' Or $(AssemblyName.StartsWith('YAF.Data'))">
+    <InternalsVisibleTo Include="YAF.Configuration" />
+    <InternalsVisibleTo Include="YAF.Core" />
+    <InternalsVisibleTo Include="YAF.Web" />
+    <InternalsVisibleTo Include="YAF.Data.EF" />
+    <InternalsVisibleTo Include="YAF.Data.EF.MySql" />
+    <InternalsVisibleTo Include="YAF.Data.EF.PostgreSQL" />
+    <InternalsVisibleTo Include="YAF.Data.EF.SqlServer" />
+    <InternalsVisibleTo Include="YAF.Data.EF.Sqlite" />
+    <InternalsVisibleTo Include="YAF.Data.Legacy" />
+    <InternalsVisibleTo Include="YAF.Tests" />
+    <InternalsVisibleTo Include="YAF.Tests.EfParity" />
+    <InternalsVisibleTo Include="YAF.Tests.HostIntegration" />
+    <InternalsVisibleTo Include="YAF.Tests.UpgradeTests" />
+    <!-- the mocking library (Castle DynamicProxy) creates proxies of internal interfaces in the tests -->
+    <InternalsVisibleTo Include="DynamicProxyGenAssembly2" />
+    <InternalsVisibleTo Remove="$(AssemblyName)" />
+  </ItemGroup>
 </Project>

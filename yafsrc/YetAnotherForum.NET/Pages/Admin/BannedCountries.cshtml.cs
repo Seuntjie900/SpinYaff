@@ -104,7 +104,7 @@ public class BannedCountriesModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
-        await this.GetRepository<BannedCountry>().DeleteAsync(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID);
+        await this.Get<IBanAdminService>().DeleteAsync<BannedCountry>(this.Get<ICurrentForumUser>(), id);
 
         this.BindData();
 
@@ -138,12 +138,14 @@ public class BannedCountriesModel : AdminPage
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value),
             nameof(SelectListItem.Text));
 
-        this.List = this.GetRepository<BannedCountry>().GetPaged(
-            x => x.BoardID == this.PageBoardContext.PageBoardID,
+        var bans = this.Get<IBanAdminService>().GetPaged<BannedCountry>(
+            this.Get<ICurrentForumUser>(),
+            null,
             this.PageBoardContext.PageIndex,
             this.Size);
 
-        this.TotalRows = this.GetRepository<BannedCountry>()
-            .Count(x => x.BoardID == this.PageBoardContext.PageBoardID).ToType<int>();
+        // the search finds the entries that contain the text, the pager counts them
+        this.List = bans.Items;
+        this.TotalRows = bans.TotalRows;
     }
 }

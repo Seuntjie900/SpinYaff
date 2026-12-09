@@ -32,7 +32,6 @@ using Microsoft.AspNetCore.Mvc;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Controllers;
 using YAF.Core.Controllers.Modals;
@@ -154,6 +153,36 @@ public class ControllerActionTests
     }
 
     [Test]
+    [Description("A page that embeds the discussion gets its local return url back, other urls are ignored")]
+    public async Task QuickReply_Return_Url_Test()
+    {
+        this.board.BoardSettings.PostFloodDelay = 0;
+
+        Task<IActionResult> ReplyAsync(string text, string returnUrl)
+        {
+            var controller = this.CreateController<PostsModalController>();
+
+            controller.Url = new Microsoft.AspNetCore.Mvc.Routing.UrlHelper(
+                new ActionContext(
+                    controller.HttpContext,
+                    new Microsoft.AspNetCore.Routing.RouteData(),
+                    new Microsoft.AspNetCore.Mvc.Abstractions.ActionDescriptor()));
+
+            return controller.Reply(new QuickReplyModal { QuickReplyEditor = text }, returnUrl);
+        }
+
+        ((OkObjectResult)await ReplyAsync("local", "/custom/discussion?x=1")).Value.Should()
+            .Be("/custom/discussion?x=1");
+
+        var external = (string)((OkObjectResult)await ReplyAsync("external", "https://evil.example/")).Value;
+        var replies = await this.Messages.GetAsync(m => m.TopicID == this.topic && m.UserID == this.bob);
+
+        external.Should().Be($"/post/{replies.Single(m => m.MessageText == "external").ID}");
+        ((string)((OkObjectResult)await ReplyAsync("protocol relative", "//evil.example/")).Value).Should()
+            .StartWith("/post/");
+    }
+
+    [Test]
     [Description("Quick reply is denied without reply access, also when the user can read the forum")]
     public async Task QuickReply_No_Reply_Access_Test()
     {
@@ -260,16 +289,17 @@ public class ControllerActionTests
 
         this.board.BoardSettings.MaxPostSize = 0;
         this.board.BoardSettings.PostFloodDelay = 60;
-        this.board.PageLoad.LastPosted = DateTime.UtcNow.AddSeconds(-10);
+        // the last post of the user (the flood delay reads it from the database)
+        var earlier = this.db.AddMessage(this.topic, this.bob, "earlier", DateTime.UtcNow.AddSeconds(-10));
         Notification(await this.QuickReplyAsync("again")).MessageType.Should().Be(nameof(MessageTypes.warning));
 
         // the whole remaining time (not only the seconds part of it: 90 seconds were 30)
         this.board.Localization.Add("DEFAULT", "WAIT", "wait {0} seconds");
         this.board.BoardSettings.PostFloodDelay = 120;
-        this.board.PageLoad.LastPosted = DateTime.UtcNow.AddSeconds(-30);
+        await this.Messages.UpdateOnlyAsync(() => new Message { Posted = DateTime.UtcNow.AddSeconds(-30) }, m => m.ID == earlier);
         Notification(await this.QuickReplyAsync("again")).Message.Should().Be("wait 90 seconds");
 
-        (await this.Messages.CountAsync(m => m.UserID == this.bob)).Should().Be(0);
+        (await this.Messages.CountAsync(m => m.UserID == this.bob)).Should().Be(1);
     }
 
     [Test]
@@ -392,6 +422,9 @@ public class ControllerActionTests
     [Description("Moving a topic to another forum")]
     public async Task MoveTopic_Test()
     {
+        // the action needs the moderator access of the current forum (Authorization filter, checked by the service too)
+        this.board.PageLoad.ModeratorAccess = true;
+
         var target = this.db.AddForum("Target");
         this.board.Localization.Add("MODERATE", "MOVE_TO_DIFFERENT", "pick another forum");
 

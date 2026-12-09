@@ -32,7 +32,7 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// The service locator event raiser.
 /// </summary>
-public class ServiceLocatorEventRaiser : IRaiseEvent
+internal class ServiceLocatorEventRaiser : IRaiseEvent
 {
     /// <summary>
     ///     The _service locator.

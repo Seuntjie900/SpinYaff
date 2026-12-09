@@ -29,7 +29,7 @@ using System.Text.RegularExpressions;
 /// <summary>
 /// Simple code block regular express replace
 /// </summary>
-public class CodeRegexReplaceRule : SimpleRegexReplaceRule
+internal class CodeRegexReplaceRule : SimpleRegexReplaceRule
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="CodeRegexReplaceRule"/> class.

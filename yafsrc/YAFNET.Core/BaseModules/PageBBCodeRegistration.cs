@@ -30,7 +30,7 @@ using YAF.Types.Attributes;
 /// The page bb code registration.
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class PageBBCodeRegistration : BaseForumModule, IHandleEvent<ForumPagePostLoadEvent>
+internal class PageBBCodeRegistration : BaseForumModule, IHandleEvent<ForumPagePostLoadEvent>
 {
     /// <summary>
     /// Gets Order.

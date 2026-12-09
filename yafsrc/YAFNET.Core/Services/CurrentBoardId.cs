@@ -27,7 +27,7 @@ namespace YAF.Core.Services;
 /// <summary>
 /// The current board id.
 /// </summary>
-public class CurrentBoardId : IHaveBoardID
+internal class CurrentBoardId : IHaveBoardID
 {
     /// <summary>
     ///   Gets BoardId.

@@ -35,6 +35,7 @@ using Microsoft.AspNetCore.Routing;
 
 using YAF.Core.Handlers;
 using YAF.Core.Helpers;
+using YAF.Core.Security;
 using YAF.Types.Attributes;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -70,132 +71,28 @@ public abstract class ForumPage : PageModel,
         // fire preload event...
         this.Get<IRaiseEvent>().Raise(new ForumPagePreLoadEvent());
 
-        // the host application manages the accounts, the forum pages of the account management are not available
-        if (this.Get<BoardConfiguration>().HostManagesAccounts &&
-            BoardContext.Current.CurrentForumPage.PageName is ForumPages.Account_ForgotPassword
-                or ForumPages.Account_ResetPassword or ForumPages.Account_Approve or ForumPages.Account_Authorize
-                or ForumPages.Profile_ChangePassword or ForumPages.Profile_DeleteAccount or ForumPages.Admin_RegisterUser)
+        // the security of the page (its descriptor) is checked by the page security rules
+        var security = new PageSecurityContext
+                           {
+                               Page = this.Descriptor, Board = BoardContext.Current, Http = context.HttpContext
+                           };
+
+        var result = await this.Get<IPageSecurityPipeline>().EvaluateAsync(security);
+
+        if (result != null)
         {
-            context.Result = this.Get<ILinkBuilder>().AccessDenied();
+            context.Result = result;
             return;
         }
 
-        // no security features for login/logout pages
-        if (BoardContext.Current.CurrentForumPage.IsAccountPage)
+        // no further checks for the account pages (login/logout...)
+        if (security.SkipPageChecks)
         {
             await next.Invoke();
             return;
         }
 
-        // check if login is required
-        if (BoardContext.Current.BoardSettings.RequireLogin && BoardContext.Current.IsGuest &&
-            BoardContext.Current.CurrentForumPage.IsProtected)
-        {
-            // redirect to login page if login is required
-            var result = this.Get<IPermissions>().HandleRequest(ViewPermissions.RegisteredUsers);
-
-            if (result != null)
-            {
-                context.Result = result;
-                return;
-            }
-        }
-
-        // check for suspension if enabled...
-        if (BoardContext.Current.Globals.IsSuspendCheckEnabled && BoardContext.Current.IsSuspended)
-        {
-            if (this.Get<IDateTimeService>().GetUserDateTime(BoardContext.Current.SuspendedUntil)
-                <= this.Get<IDateTimeService>().GetUserDateTime(DateTime.UtcNow))
-            {
-                await this.GetRepository<User>().SuspendAsync(BoardContext.Current.PageUserID);
-
-                await this.Get<ISendNotification>().SendUserSuspensionEndedNotificationAsync(BoardContext.Current.PageUser);
-
-                this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(BoardContext.Current.PageUserID));
-            }
-            else
-            {
-                context.Result = this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Suspended);
-                return;
-            }
-        }
-
-        // check if it's a "registered user only page" and check permissions.
-        if (BoardContext.Current.CurrentForumPage.IsRegisteredPage &&
-            BoardContext.Current.CurrentForumPage.AspNetUser == null)
-        {
-            var result = this.Get<IPermissions>().HandleRequest(ViewPermissions.RegisteredUsers);
-
-            if (result != null)
-            {
-                context.Result = result;
-
-                return;
-            }
-        }
-
-        // Handle admin pages
-        if (BoardContext.Current.CurrentForumPage.IsAdminPage)
-        {
-            if (!BoardContext.Current.IsAdmin)
-            {
-                context.Result = this.Get<ILinkBuilder>().AccessDenied();
-                return;
-            }
-
-            // Load the page access list.
-            var hasAccess = this.GetRepository<AdminPageUserAccess>().HasAccess(
-                BoardContext.Current.PageUserID,
-                BoardContext.Current.CurrentForumPage.PageName.ToString());
-
-            // every admin can open the admin index (the page access editor shows it as always allowed,
-            // a new admin got "Host Admin permissions required" until the host admin saved the access once),
-            // its actions check the access to the users and banned IPs pages
-            hasAccess = hasAccess || BoardContext.Current.CurrentForumPage.PageName == ForumPages.Admin_Admin;
-
-            // Check access rights to the page (the host pages can't be granted, also not by an access stored before).
-            if (!BoardContext.Current.PageUser.UserFlags.IsHostAdmin &&
-                (!BoardContext.Current.CurrentForumPage.PageName.ToString().IsSet() || !hasAccess
-                 || BoardContext.Current.CurrentForumPage.PageName.IsHostAdminPage()))
-            {
-                context.Result = this.Get<ILinkBuilder>()
-                    .RedirectInfoPage(InfoMessage.HostAdminPermissionsAreRequired);
-
-                return;
-            }
-        }
-
-        // handle security features...
-        if (BoardContext.Current.CurrentForumPage.PageName == ForumPages.Account_Register &&
-            BoardContext.Current.BoardSettings.DisableRegistrations)
-        {
-            context.Result = this.Get<ILinkBuilder>().AccessDenied();
-
-            return;
-        }
-
-        // check access permissions for specific pages...
-        var resultPermission = BoardContext.Current.CurrentForumPage.PageName switch
-        {
-            ForumPages.ActiveUsers => this.Get<IPermissions>()
-                .HandleRequest((ViewPermissions)BoardContext.Current.BoardSettings.ActiveUsersViewPermissions),
-            ForumPages.Members => this.Get<IPermissions>()
-                .HandleRequest((ViewPermissions)BoardContext.Current.BoardSettings.MembersListViewPermissions),
-            ForumPages.UserProfile or ForumPages.Albums or ForumPages.Album => this.Get<IPermissions>()
-                .HandleRequest((ViewPermissions)BoardContext.Current.BoardSettings.ProfileViewPermissions),
-            ForumPages.Search => this.Get<IPermissions>()
-                .HandleRequest((ViewPermissions)BoardContext.Current.BoardSettings.SearchPermissions),
-            _ => null
-        };
-
-        if (resultPermission != null)
-        {
-            context.Result = resultPermission;
-
-            return;
-        }
-
-        // the checks of the page itself (e.g. moderator pages); the base class of PageModel calls it
+        // the checks of the page itself (e.g. the access to its forum); the base class of PageModel calls it
         // from OnPageHandlerExecutionAsync, which is replaced here
         this.OnPageHandlerExecuting(context);
 
@@ -225,6 +122,42 @@ public abstract class ForumPage : PageModel,
 
         this.Get<IInjectServices>().Inject(this);
 
+        this.Descriptor = this.Get<IPageRegistry>().Get(page);
+
+        this.unicodeEncoder = new UnicodeEncoder();
+
+        this.Initialize(transPage);
+    }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="ForumPage"/> class for a custom page: its descriptor comes from the
+    /// <see cref="IPageRegistry"/> (it is registered with a <see cref="ForumPageDescriptorAttribute"/> or an
+    /// <see cref="IPageDescriptorProvider"/>), the texts from its translation page.
+    /// </summary>
+    /// <param name="key">
+    /// The key of the page.
+    /// </param>
+    protected ForumPage(PageKey key)
+    {
+        this.Get<IInjectServices>().Inject(this);
+
+        this.Descriptor = this.Get<IPageRegistry>().Get(key);
+
+        this.PageName = this.Descriptor.BuiltIn;
+
+        this.unicodeEncoder = new UnicodeEncoder();
+
+        this.Initialize(this.Descriptor.TranslationPage);
+    }
+
+    /// <summary>
+    /// Sets up the page: the current page of the board context, the translation page, the title and the page links.
+    /// </summary>
+    /// <param name="transPage">
+    /// The translation page.
+    /// </param>
+    private void Initialize(string transPage)
+    {
         // set the BoardContext ForumPage...
         BoardContext.Current.CurrentForumPage = this;
 
@@ -234,8 +167,6 @@ public abstract class ForumPage : PageModel,
         this.Size = BoardContext.Current.PageUser.PageSize;
 
         this.PageTitle = this.Localization.GetText(transPage, "TITLE");
-
-        this.unicodeEncoder = new UnicodeEncoder();
 
         this.PageBoardContext.PageLinks.AddRoot();
 
@@ -258,31 +189,6 @@ public abstract class ForumPage : PageModel,
     {
         // Page link creation goes to this method (overloads in descendant classes)
     }
-
-    /// <summary>
-    /// Gets or sets a value indicating whether is account page.
-    /// </summary>
-    public virtual bool IsAccountPage { get; protected set; }
-
-    /// <summary>
-    ///   Gets or sets a value indicating whether Is Admin Page.
-    /// </summary>
-    public virtual bool IsAdminPage { get; protected set; }
-
-    /// <summary>
-    ///   Gets a value indicating whether Is Host Admin Only.
-    /// </summary>
-    public virtual bool IsHostAdminOnly { get; protected set; }
-
-    /// <summary>
-    ///   Gets or sets a value indicating whether Is Protected.
-    /// </summary>
-    public virtual bool IsProtected { get; protected set; } = true;
-
-    /// <summary>
-    ///   Gets or sets a value indicating whether IsRegisteredPage.
-    /// </summary>
-    public bool IsRegisteredPage { get; protected set; }
 
     /// <summary>
     /// Redirects permanently to the current url if the slug of the url is outdated or wrong (e.g. the
@@ -319,9 +225,19 @@ public abstract class ForumPage : PageModel,
     }
 
     /// <summary>
-    ///   Gets or sets the PageName.
+    ///   Gets or sets the PageName, <see cref="ForumPages.Custom"/> for a custom page.
     /// </summary>
     public ForumPages PageName { get; set; }
+
+    /// <summary>
+    /// Gets the descriptor of the page (its identity, texts and security).
+    /// </summary>
+    public PageDescriptor Descriptor { get; }
+
+    /// <summary>
+    /// Gets the key of the page.
+    /// </summary>
+    public PageKey PageKey => this.Descriptor.Key;
 
     /// <summary>
     /// Gets or sets the Page Size. The value is sent by the client (the lists offer at most 50 entries),

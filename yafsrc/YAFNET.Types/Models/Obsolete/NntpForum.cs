@@ -22,7 +22,7 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using System.ComponentModel;
 
 namespace YAF.Types.Models;
 
@@ -30,53 +30,42 @@ namespace YAF.Types.Models;
 /// A class which represents the NntpForum table.
 /// </summary>
 [Serializable]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class NntpForum : IEntity, IHaveID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("NntpForumID")]
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the nntp server id.
     /// </summary>
-    [References(typeof(NntpServer))]
-    [Required]
     public int NntpServerID { get; set; }
 
     /// <summary>
     /// Gets or sets the group name.
     /// </summary>
-    [Required]
-    [StringLength(100)]
     public string GroupName { get; set; }
 
     /// <summary>
     /// Gets or sets the forum id.
     /// </summary>
-    [References(typeof(Forum))]
-    [Required]
     public int ForumID { get; set; }
 
     /// <summary>
     /// Gets or sets the last message no.
     /// </summary>
-    [Required]
     public int LastMessageNo { get; set; }
 
     /// <summary>
     /// Gets or sets the last update.
     /// </summary>
-    [Required]
     public DateTime LastUpdate { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether active.
     /// </summary>
-    [Required]
-    [Default(typeof(bool), "1")]
     public bool Active { get; set; }
 
     /// <summary>

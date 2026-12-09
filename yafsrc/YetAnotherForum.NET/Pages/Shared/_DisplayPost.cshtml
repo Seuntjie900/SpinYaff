@@ -300,7 +300,7 @@
 
             if (buddyVisible)
             {
-                if (Current.Get<IFriends>().IsBuddy(postData.UserId))
+                if (Current.Get<IFriends>().IsBuddy(Current.Get<ICurrentForumUser>(), postData.UserId))
                 {
                     <button button-style="None" icon="user-times"
                             text-localized-page="BUDDY" text-localized-tag="REMOVEBUDDY"

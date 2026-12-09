@@ -141,11 +141,8 @@ public class SearchController : ForumBaseController
     private SearchGridDataSet SearchForums(SearchTopic searchTopic)
     {
         var forums = searchTopic.SearchTerm.IsSet()
-                         ? this.GetRepository<Forum>()
-                             .ListAllSorted(
-                                 this.PageBoardContext.PageBoardID,
-                                 this.PageBoardContext.PageUserID,
-                                 searchTopic.SearchTerm.Trim())
+                         ? this.Get<IForumQueryService>()
+                             .SearchForums(this.Get<ICurrentForumUser>(), searchTopic.SearchTerm)
                              .SelectMany(
                                  category => category.children.Select(
                                      forum => new SearchMessage

@@ -26,11 +26,10 @@ namespace YAF.Tests.Data;
 
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Events;
 using YAF.Core.Extensions;
-using YAF.Core.Migrations;
+using YAF.Data.Legacy.Migrations;
 using YAF.Core.Model;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.EventProxies;
@@ -276,6 +275,28 @@ public class ForumRepositoryTests
     }
 
     [Test]
+    [Description("The pages of the forum index neither overlap nor skip forums when forums share a sort order")]
+    public async Task ListReadAsync_Pages_With_Equal_Sort_Order_Test()
+    {
+        var forumIds = Enumerable.Range(1, 25)
+            .Select(i => this.db.AddForum($"Forum {i}", this.category, f => f.SortOrder = 0))
+            .ToList();
+
+        forumIds.ForEach(id => this.board.GrantAccess(this.alice, id));
+
+        var listed = new List<int>();
+
+        for (var page = 0; page < 3; page++)
+        {
+            var forums = await this.Forums.ListReadAsync(TestDatabase.BoardId, this.alice, null, null, false, page, 10);
+
+            listed.AddRange(forums.Select(f => f.ForumID));
+        }
+
+        listed.Should().Equal(forumIds.Order(), "the forum ID breaks the tie of the sort order");
+    }
+
+    [Test]
     [Description("A forum without read access is listed (no access) unless it is hidden, a hidden forum with read access is listed")]
     public async Task ListReadAsync_No_Access_And_Hidden_Test()
     {
@@ -302,7 +323,7 @@ public class ForumRepositoryTests
         var locked = this.db.AddForum("Locked", this.category, f => f.Flags = 1);
         var hidden = this.db.AddForum("Hidden", this.category, f => f.Flags = 2);
 
-        using (var connection = this.db.Open())
+        using (var connection = this.db.OpenLegacy())
         {
             new Migration1005 { Db = connection }.Up();
         }

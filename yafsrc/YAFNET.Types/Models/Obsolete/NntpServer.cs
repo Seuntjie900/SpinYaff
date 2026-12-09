@@ -22,7 +22,7 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using System.ComponentModel;
 
 namespace YAF.Types.Models;
 
@@ -30,34 +30,27 @@ namespace YAF.Types.Models;
 /// A class which represents the NntpServer table.
 /// </summary>
 [Serializable]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class NntpServer : IEntity, IHaveID, IHaveBoardID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("NntpServerID")]
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [References(typeof(Board))]
-    [Required]
     public int BoardID { get; set; }
 
     /// <summary>
     /// Gets or sets the name.
     /// </summary>
-    [Required]
-    [StringLength(50)]
     public string Name { get; set; }
 
     /// <summary>
     /// Gets or sets the address.
     /// </summary>
-    [Required]
-    [StringLength(100)]
     public string Address { get; set; }
 
     /// <summary>
@@ -68,12 +61,10 @@ public class NntpServer : IEntity, IHaveID, IHaveBoardID
     /// <summary>
     /// Gets or sets the user name.
     /// </summary>
-    [StringLength(255)]
     public string UserName { get; set; }
 
     /// <summary>
     /// Gets or sets the user pass.
     /// </summary>
-    [StringLength(50)]
     public string UserPass { get; set; }
 }

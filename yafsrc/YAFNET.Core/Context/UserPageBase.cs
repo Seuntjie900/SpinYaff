@@ -26,6 +26,7 @@ namespace YAF.Core.Context;
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading;
 
 using YAF.Types.Models;
@@ -154,6 +155,7 @@ public abstract class UserPageBase
     /// <summary>
     ///   Gets or sets Page.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public virtual Tuple<UserRequestData, Tuple<PageLoad, User, Category, Forum, Topic, Message>, UserLazyData, PageQueryData> PageData
     {
         get
@@ -299,6 +301,18 @@ public abstract class UserPageBase
     public int UnlockedAchievements => this.PageData.Item3.UnlockedAchievements;
 
     /// <summary>
+    /// The unread notifications of the notification types without activity flags (e.g. of extensions).
+    /// </summary>
+    public int CustomNotifications => this.PageData.Item3.CustomNotifications;
+
+    /// <summary>
+    /// All unread notifications that count for the badge (the types with <c>CountsAsAlert</c>).
+    /// </summary>
+    public int UnreadNotifications =>
+        this.Mention + this.Quoted + this.ReceivedThanks + this.WatchTopic + this.UnlockedAchievements
+        + this.CustomNotifications;
+
+    /// <summary>
     ///   Gets the number of private messages that are unread
     /// </summary>
     public int UnreadPrivate => this.PageData.Item3.UnreadPrivate;
@@ -329,6 +343,7 @@ public abstract class UserPageBase
     /// Gets or sets the page links (breadcrumb).
     /// </summary>
     /// <value>The page links.</value>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public List<PageLink> PageLinks { get; set; }
 
     /// <summary>

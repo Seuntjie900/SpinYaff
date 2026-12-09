@@ -24,6 +24,8 @@
 
 namespace YAF.Configuration;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The YAF board settings.
 /// </summary>
@@ -52,6 +54,7 @@ public class BoardSettings
     /// <param name="boardDescription">The description of the board.</param>
     /// <param name="registry">The registry.</param>
     /// <param name="registryBoard">The registry board.</param>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public BoardSettings(
         int boardId,
         string boardName,
@@ -2127,11 +2130,13 @@ public class BoardSettings
     /// <summary>
     /// Gets or sets the RegistryDictionaryOverride.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public RegistryDictionaryOverride Registry { get; set; }
 
     /// <summary>
     /// Gets or sets the RegistryDictionary.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public RegistryDictionary RegistryBoard { get; set; }
 
     /// <summary>

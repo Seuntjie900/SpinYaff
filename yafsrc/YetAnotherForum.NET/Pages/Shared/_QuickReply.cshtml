@@ -17,7 +17,7 @@
         <span>@Html.LocalizedText("QUICKREPLY")</span>
     </div>
     <div class="card-body" id="quickReply">
-        <form asp-controller="PostsModal" asp-action="Reply" asp-route-t="@Current.PageTopicID" asp-route-f="@Current.PageForumID">
+        <form asp-controller="PostsModal" asp-action="Reply" asp-route-t="@(Model.TopicId ?? Current.PageTopicID)" asp-route-f="@(Model.ForumId ?? Current.PageForumID)" asp-route-returnUrl="@Model.ReturnUrl">
             <input name="IsValid" type="hidden" value="@ViewData.ModelState.IsValid.ToString()" />
             <div class="quick-reply-body">
                 @if (avatarUrl.IsSet())

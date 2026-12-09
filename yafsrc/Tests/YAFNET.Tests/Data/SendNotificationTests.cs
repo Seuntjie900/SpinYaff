@@ -34,7 +34,6 @@ using Microsoft.AspNetCore.Routing;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.BBCode;
 using YAF.Core.Extensions;
@@ -69,6 +68,10 @@ public class SendNotificationTests
     private IAspNetUsersHelper aspNetUsers;
 
     private IUserDisplayName displayName;
+
+    private ISendPushNotification push;
+
+    private VapidConfiguration vapid;
 
     private int alice;
 
@@ -106,6 +109,8 @@ public class SendNotificationTests
 
         this.mail = new RecordingMailService();
         this.aspNetUsers = Substitute.For<IAspNetUsersHelper>();
+        this.push = Substitute.For<ISendPushNotification>();
+        this.vapid = new VapidConfiguration();
 
         this.board = new TestBoardContext(
             b =>
@@ -116,11 +121,12 @@ public class SendNotificationTests
                 b.RegisterType<FormatMessage>().As<IFormatMessage>();
                 b.RegisterType<BBCodeService>().As<IBBCodeService>();
                 b.Register<Func<IEnumerable<bool>, IProcessReplaceRules>>(_ => _ => new ProcessReplaceRules());
-                b.RegisterType<DataBroker>().AsSelf();
+                b.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
                 b.RegisterType<BoardInfo>().AsSelf();
                 b.RegisterType<BoardFolders>().AsSelf();
                 b.RegisterInstance(new BoardConfiguration());
-                b.RegisterInstance(new VapidConfiguration());
+                b.RegisterInstance(this.vapid);
+                b.RegisterInstance(this.push).As<ISendPushNotification>();
                 b.RegisterInstance(theme).As<ITheme>();
                 b.RegisterInstance(environment).As<IWebHostEnvironment>();
                 b.RegisterInstance(this.displayName).As<IUserDisplayName>();
@@ -209,6 +215,131 @@ public class SendNotificationTests
         (await this.Repository<Activity>().GetAsync(a => a.UserID == this.carol)).Should().ContainSingle()
             .Which.Flags.Should().Be(new ActivityFlags { WatchTopicReply = true }.BitValue);
         (await this.Repository<Activity>().CountAsync(a => a.UserID == this.bob)).Should().Be(0);
+    }
+
+    [Test]
+    [Description("With the VAPID keys the watchers get the push notification of the topic: the subject in their language, the unread watched topics (with this one)")]
+    public async Task ToWatchingUsers_Push_Test()
+    {
+        this.vapid.PublicKey = "public";
+        this.vapid.PrivateKey = "private";
+
+        var message = this.db.AddMessage(this.topic, this.alice, "Hello");
+        this.GrantReadAccess(this.alice, this.bob, this.carol);
+
+        using (var connection = this.db.Open())
+        {
+            connection.Insert(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
+            connection.Insert(new WatchTopic { UserID = this.carol, TopicID = this.topic, Created = DateTime.UtcNow });
+        }
+
+        this.push.GetTopicNotification(Arg.Any<Message>(), Arg.Any<bool>(), Arg.Any<string>(), Arg.Any<string>(), Arg.Any<string>())
+            .Returns(c => new PushNotification { Title = c.ArgAt<string>(2), Body = c.ArgAt<string>(3) });
+
+        var pushed = new List<(int UserId, PushNotification Notification)>();
+
+        this.push.SendAsync(Arg.Any<User>(), Arg.Any<PushNotification>()).Returns(
+            c =>
+            {
+                pushed.Add((c.Arg<User>().ID, c.Arg<PushNotification>()));
+                return 1;
+            });
+
+        await this.Notifications.ToWatchingUsersAsync(message);
+
+        pushed.Select(p => p.UserId).Should().BeEquivalentTo([this.bob, this.carol]);
+        pushed.Should().OnlyContain(p => p.Notification.Title == "New post on Test Forum");
+
+        // only Carol has the activity stream: one unread watched topic
+        pushed.Single(p => p.UserId == this.carol).Notification.UnreadCount.Should().Be(1);
+        pushed.Single(p => p.UserId == this.bob).Notification.UnreadCount.Should().Be(0);
+        this.mail.Recipients.Should().BeEquivalentTo("bob@example.com", "carol@example.com");
+    }
+
+    [Test]
+    [Description("Without the VAPID keys there are no push notifications (as before)")]
+    public async Task ToWatchingUsers_No_Push_Without_Keys_Test()
+    {
+        var message = this.db.AddMessage(this.topic, this.alice, "Hello");
+        this.GrantReadAccess(this.alice, this.bob);
+
+        using (var connection = this.db.Open())
+        {
+            connection.Insert(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
+        }
+
+        await this.Notifications.ToWatchingUsersAsync(message);
+
+        await this.push.DidNotReceiveWithAnyArgs().SendAsync(default, default);
+        this.mail.Recipients.Should().BeEquivalentTo("bob@example.com");
+    }
+
+    [Test]
+    [Description("A watcher who switched the mail of the watched topics off keeps the notification list")]
+    public async Task ToWatchingUsers_Mail_Switched_Off_Test()
+    {
+        var message = this.db.AddMessage(this.topic, this.alice, "Hello");
+        this.GrantReadAccess(this.alice, this.bob, this.carol);
+
+        using (var connection = this.db.Open())
+        {
+            connection.Insert(new WatchTopic { UserID = this.bob, TopicID = this.topic, Created = DateTime.UtcNow });
+            connection.Insert(new WatchTopic { UserID = this.carol, TopicID = this.topic, Created = DateTime.UtcNow });
+        }
+
+        await this.board.Resolve<YAF.Types.Notifications.INotificationPreferenceService>().SetChannelsAsync(
+            await this.Repository<User>().GetByIdAsync(this.carol),
+            this.board.Resolve<YAF.Types.Notifications.INotificationTypeRegistry>().Get(YAF.Types.Notifications.NotificationTypeKeys.WatchTopicReply),
+            YAF.Types.Notifications.NotificationChannels.InApp);
+
+        await this.Notifications.ToWatchingUsersAsync(message);
+
+        this.mail.Recipients.Should().BeEquivalentTo("bob@example.com");
+        (await this.Repository<Activity>().CountAsync(a => a.UserID == this.carol && a.Notification)).Should().Be(1);
+    }
+
+    [Test]
+    [Description("The moderators get the mail; a moderator who switches the notification list on also gets a row with the reporter and the forum")]
+    public async Task ToModerators_Reported_Notification_List_Test()
+    {
+        this.board.Database.AddForumAccess(this.bob, this.forum, TestDatabase.MemberAccess | AccessFlags.Flags.ModeratorAccess);
+        this.board.Database.AddForumAccess(this.carol, this.forum, TestDatabase.MemberAccess | AccessFlags.Flags.ModeratorAccess);
+
+        var registry = this.board.Resolve<YAF.Types.Notifications.INotificationTypeRegistry>();
+
+        await this.board.Resolve<YAF.Types.Notifications.INotificationPreferenceService>().SetChannelsAsync(
+            await this.Repository<User>().GetByIdAsync(this.carol),
+            registry.Get(YAF.Types.Notifications.NotificationTypeKeys.MessageReported),
+            YAF.Types.Notifications.NotificationChannels.Email | YAF.Types.Notifications.NotificationChannels.InApp);
+
+        await this.Notifications.ToModeratorsThatMessageWasReportedAsync(this.forum, 1, this.alice, "spam");
+
+        this.mail.Recipients.Should().BeEquivalentTo("bob@example.com", "carol@example.com");
+
+        var rows = await this.Repository<Activity>().GetAsync(a => a.Notification);
+
+        var row = rows.Should().ContainSingle().Which;
+
+        (row.UserID, row.TypeKey, row.FromUserID, row.Flags).Should()
+            .Be((this.carol, YAF.Types.Notifications.NotificationTypeKeys.MessageReported, (int?)this.alice, 0));
+        row.Data.Should().Be("{\"Title\":\"Forum\"}");
+    }
+
+    [Test]
+    [Description("A user can switch the mail of a medal off, not the mail of the suspension (mandatory)")]
+    public async Task User_Notifications_Settings_Test()
+    {
+        var user = await this.Repository<User>().GetByIdAsync(this.bob);
+        var preferences = this.board.Resolve<YAF.Types.Notifications.INotificationPreferenceService>();
+        var registry = this.board.Resolve<YAF.Types.Notifications.INotificationTypeRegistry>();
+
+        await preferences.SetChannelsAsync(user, registry.Get(YAF.Types.Notifications.NotificationTypeKeys.MedalAwarded), YAF.Types.Notifications.NotificationChannels.None);
+        await preferences.SetChannelsAsync(user, registry.Get(YAF.Types.Notifications.NotificationTypeKeys.Suspended), YAF.Types.Notifications.NotificationChannels.None);
+
+        await this.Notifications.ToUserWithNewMedalAsync(this.bob, "Gold");
+        await this.Notifications.SendUserSuspensionNotificationAsync(DateTime.UtcNow.AddDays(1), "spam", user);
+
+        this.mail.Sent.Should().ContainSingle().Which.TextBody.Should().Contain("temporarily suspended");
     }
 
     [Test]

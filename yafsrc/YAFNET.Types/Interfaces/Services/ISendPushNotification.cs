@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Interfaces.Services;
 
+using System.ComponentModel;
+
 using System.Threading.Tasks;
 
 using YAF.Types.Models;
@@ -31,11 +33,16 @@ using YAF.Types.Models;
 /// <summary>
 /// The SendPushNotification Interface
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface ISendPushNotification
 {
     /// <summary>
     /// Sends the new topic or reply browser push notification.
     /// </summary>
+    /// <remarks>
+    /// The forum sends the push notification of the watched topics through the notification service (see
+    /// <see cref="GetTopicNotification"/>); this method is kept for the extensions.
+    /// </remarks>
     /// <param name="user">The user.</param>
     /// <param name="message">The message.</param>
     /// <param name="newTopic">if set to <c>true</c> [new topic].</param>
@@ -43,4 +50,28 @@ public interface ISendPushNotification
     /// <param name="topicLink">The topic link.</param>
     /// <param name="languageFile">The language file of the user.</param>
     Task SendTopicPushNotificationAsync(User user, Message message, bool newTopic, string subject, string topicLink, string languageFile);
+
+    /// <summary>
+    /// Sends a push notification to the devices of a user (on the current board).
+    /// </summary>
+    /// <param name="user">The user.</param>
+    /// <param name="notification">The notification.</param>
+    /// <returns>The number of devices.</returns>
+    Task<int> SendAsync(User user, YAF.Types.Objects.PushNotification notification);
+
+    /// <summary>
+    /// Gets the push notification of a new topic or post, in the language of the user (not of the poster).
+    /// </summary>
+    /// <param name="message">The message (with its topic).</param>
+    /// <param name="newTopic">If it is a new topic.</param>
+    /// <param name="subject">The subject.</param>
+    /// <param name="topicLink">The topic link.</param>
+    /// <param name="languageFile">The language file of the user.</param>
+    /// <returns>The notification.</returns>
+    YAF.Types.Objects.PushNotification GetTopicNotification(
+        Message message,
+        bool newTopic,
+        string subject,
+        string topicLink,
+        string languageFile);
 }

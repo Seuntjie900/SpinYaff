@@ -36,7 +36,7 @@ using YAF.Types.Models;
 /// Ban user (Adds IP/Email/Name to internal Spam Check List)
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class BanUser : IHaveServiceLocator, IHandleEvent<BanUserEvent>
+internal class BanUser : IHaveServiceLocator, IHandleEvent<BanUserEvent>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="BanUser"/> class.

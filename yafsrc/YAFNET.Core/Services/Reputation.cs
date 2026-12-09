@@ -25,11 +25,18 @@
 namespace YAF.Core.Services;
 
 using System.Collections.Generic;
+using System.Threading.Tasks;
+
+using YAF.Configuration;
+using YAF.Core.Extensions;
+using YAF.Core.Model;
+using YAF.Types.Models;
+using YAF.Types.Objects.Model;
 
 /// <summary>
 /// Class to Generate The Reputation Bar
 /// </summary>
-public class Reputation : IReputation, IHaveServiceLocator
+internal class Reputation : IReputation, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Reputation"/> class.
@@ -197,5 +204,50 @@ public class Reputation : IReputation, IHaveServiceLocator
         var returnValue = 100 / (float)testValue * percentage + 50;
 
         return returnValue > 100 ? 100 : returnValue;
+    }
+
+    /// <inheritdoc />
+    public async Task<bool> CanVoteAsync(IForumActor actor, PagedMessage source, bool voteDown)
+    {
+        var settings = this.Get<BoardSettings>();
+
+        if (!settings.EnableUserReputation || source.IsGuest || source.UserID == actor.UserId)
+        {
+            return false;
+        }
+
+        // the last vote from the database, the session copy of the page is not updated after a vote
+        var lastVote = await this.GetRepository<ReputationVote>().GetSingleAsync(
+            v => v.ReputationFromUserID == actor.UserId && v.ReputationToUserID == source.UserID);
+
+        if (lastVote != null && !this.CheckIfAllowReputationVoting(lastVote.VoteDate))
+        {
+            return false;
+        }
+
+        if (!voteDown)
+        {
+            return true;
+        }
+
+        var author = await this.GetRepository<User>().GetByIdAsync(source.UserID);
+
+        return settings.ReputationAllowNegative && author is { Points: > 0 }
+                                               && actor.User.Points >= settings.ReputationMinDownVoting;
+    }
+
+    /// <inheritdoc />
+    public async Task VoteUpAsync(IForumActor actor, int userId)
+    {
+        await this.GetRepository<User>().AddPointsAsync(userId, actor.UserId, 1);
+
+        // the reputation achievements of the author
+        await this.Get<IAchievementService>().CheckUserAsync(userId);
+    }
+
+    /// <inheritdoc />
+    public Task VoteDownAsync(IForumActor actor, int userId)
+    {
+        return this.GetRepository<User>().RemovePointsAsync(userId, actor.UserId, 1);
     }
 }

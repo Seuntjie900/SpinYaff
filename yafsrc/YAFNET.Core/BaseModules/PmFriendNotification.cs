@@ -30,7 +30,7 @@ using YAF.Types.Attributes;
 /// The Page PM & Friend Popup Module
 /// </summary>
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
-public class PmFriendNotification : BaseForumModule, IHandleEvent<ForumPagePostLoadEvent>
+internal class PmFriendNotification : BaseForumModule, IHandleEvent<ForumPagePostLoadEvent>
 {
     /// <summary>
     /// Gets Order.

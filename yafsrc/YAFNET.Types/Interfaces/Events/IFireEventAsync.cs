@@ -24,11 +24,14 @@
 
 namespace YAF.Types.Interfaces.Events;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Fires an event globally hookable.
 /// </summary>
 /// <typeparam name="T">
 /// </typeparam>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IFireEventAsync<T> : IHandleEventAsync<T>
     where T : IAmEventAsync
 {

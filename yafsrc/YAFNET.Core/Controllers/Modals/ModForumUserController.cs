@@ -24,11 +24,11 @@
 
 namespace YAF.Core.Controllers.Modals;
 
+using System.Threading.Tasks;
+
 using YAF.Core.BasePages;
 using YAF.Core.Filters;
-using YAF.Core.Model;
 using YAF.Types.Modals;
-using YAF.Types.Models;
 using YAF.Types.Objects;
 
 /// <summary>
@@ -48,7 +48,7 @@ public class ModForumUserController : ForumBaseController
     /// <returns>IActionResult.</returns>
     [ValidateAntiForgeryToken]
     [HttpPost("EditModForumUser")]
-    public IActionResult EditModForumUser([FromBody] ModForumUserModal model)
+    public async Task<IActionResult> EditModForumUser([FromBody] ModForumUserModal model)
     {
         if (model.UserID == 0)
         {
@@ -58,23 +58,12 @@ public class ModForumUserController : ForumBaseController
         }
 
         // the ids are sent by the client, user, forum and access mask must belong to the board
-        var boardId = this.PageBoardContext.PageBoardID;
-        var forum = this.GetRepository<Forum>().GetById(model.ForumId);
+        var result = await this.Get<IModerationService>().SetUserForumAccessAsync(
+                         this.Get<ICurrentForumUser>(),
+                         model.ForumId,
+                         model.UserID,
+                         model.AccessMaskID);
 
-        if (forum is null
-            || !this.GetRepository<Category>().Exists(c => c.ID == forum.CategoryID && c.BoardID == boardId)
-            || !this.GetRepository<User>().Exists(u => u.ID == model.UserID && u.BoardID == boardId)
-            || !this.GetRepository<AccessMask>().Exists(a => a.ID == model.AccessMaskID && a.BoardID == boardId))
-        {
-            return this.BadRequest();
-        }
-
-        // save permission
-        this.GetRepository<UserForum>().Save(
-            model.UserID,
-            model.ForumId,
-            model.AccessMaskID);
-
-        return this.Ok();
+        return result.Succeeded ? this.Ok() : this.BadRequest();
     }
 }

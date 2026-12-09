@@ -27,13 +27,9 @@ namespace YAF.Pages.Admin;
 using System.Linq;
 using System.Threading.Tasks;
 
-using Microsoft.Extensions.Logging;
-
 using YAF.Core.Extensions;
-using YAF.Core.Helpers;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models.Identity;
+using YAF.Types.Objects.Commands.Accounts;
 
 /// <summary>
 /// The Admin Page for manually user registration
@@ -106,91 +102,29 @@ public class RegisterUserModel : AdminPage
             return this.PageBoardContext.Notify(this.GetText("REGISTER", "PASSWORD_NOTMATCH"), MessageTypes.danger);
         }
 
-        var newEmail = this.Input.Email.Trim();
-        var newUsername = this.Input.UserName.Trim();
-
-        // the rules of the register page: the name of the guest (it was linked to the guest user, the guest got
-        // the roles of the new user), a semicolon or a bad word, the length of the name
-        if (!await UserHelper.IsAllowedNameAsync(newUsername, this.PageBoardContext.PageBoardID))
-        {
-            return this.PageBoardContext.Notify(this.GetText("COMMON", "BAD_USERNAME"), MessageTypes.danger);
-        }
-
-        if (newUsername.Length < this.PageBoardContext.BoardSettings.DisplayNameMinLength)
-        {
-            return this.PageBoardContext.Notify(
-                this.GetTextFormatted("USERNAME_TOOSMALL", this.PageBoardContext.BoardSettings.DisplayNameMinLength),
-                MessageTypes.danger);
-        }
-
-        if (newUsername.Length > this.PageBoardContext.BoardSettings.UserNameMaxLength)
-        {
-            return this.PageBoardContext.Notify(
-                this.GetTextFormatted("USERNAME_TOOLONG", this.PageBoardContext.BoardSettings.UserNameMaxLength),
-                MessageTypes.danger);
-        }
-
-        if (!ValidationHelper.IsValidEmail(newEmail))
-        {
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_REGUSER", "MSG_INVALID_MAIL"), MessageTypes.danger);
-        }
-
-        if (this.Get<IAspNetUsersHelper>().UserExists(this.Input.UserName.Trim(), newEmail))
-        {
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_REGUSER", "MSG_NAME_EXISTS"), MessageTypes.danger);
-        }
-
-        var user = new AspNetUsers {
-            Id = Guid.NewGuid().ToString(),
-            ApplicationId = this.PageBoardContext.BoardSettings.ApplicationId,
-            UserName = newUsername,
-            LoweredUserName = newUsername.ToLower(),
-            Email = newEmail,
-            LoweredEmail = newEmail.ToLower(),
-            // approved right away the address is not verified by the user
-            IsApproved = this.Input.Approve,
-            EmailConfirmed = this.Input.Approve
-        };
-
-        var result = await this.Get<IAspNetUsersHelper>().CreateUserAsync(user, this.Input.Password);
+        var result = await this.Get<IAccountService>().RegisterAsync(
+                         this.Get<ICurrentForumUser>(),
+                         new RegisterCommand(this.Input.UserName, this.Input.Email, this.Input.Password),
+                         new RegistrationOptions { CreatedByAdmin = true, Approve = this.Input.Approve });
 
         if (!result.Succeeded)
         {
-            // error of some kind
-            return this.PageBoardContext.Notify(result.Errors.FirstOrDefault()?.Description, MessageTypes.danger);
+            return result.Error.Tag == AccountErrors.CreateFailedTag
+                       ? this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Failure)
+                       : this.FailureResult(result);
         }
 
-        // setup initial roles (if any) for this user
-        await this.Get<IAspNetRolesHelper>().SetupUserRolesAsync(this.PageBoardContext.PageBoardID, user);
-
-        // create the user in the YAF DB as well as sync roles...
-        var userId = await this.Get<IAspNetRolesHelper>().CreateForumUserAsync(user, this.PageBoardContext.PageBoardID);
-
-        if (userId is null)
-        {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Failure);
-        }
-
-        var created = this.GetTextFormatted("MSG_CREATED", this.HtmlEncode(newUsername));
+        var created = this.GetTextFormatted("MSG_CREATED", this.HtmlEncode(result.Value.User.UserName));
 
         // the new user is opened in the user editor
-        var editUser = new { u = userId.Value };
+        var editUser = new { u = result.Value.UserId };
 
-        if (!this.Input.Approve)
+        if (result.Value.State == RegistrationState.MailFailed)
         {
-            try
-            {
-                await this.Get<ISendNotification>().SendVerificationEmailAsync(user, newEmail, userId.Value, newUsername);
-            }
-            catch (Exception x)
-            {
-                // the user is created, the verification mail can be sent again on the admin index
-                this.Get<ILogger<RegisterUserModel>>().Error(x, $"Verification mail to {newEmail} failed");
+            // the user is created, the verification mail can be sent again on the admin index
+            this.PageBoardContext.SessionNotify($"{created} {this.HtmlEncode(result.Value.MailError)}", MessageTypes.warning);
 
-                this.PageBoardContext.SessionNotify($"{created} {this.HtmlEncode(x.Message)}", MessageTypes.warning);
-
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, editUser);
-            }
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, editUser);
         }
 
         // success

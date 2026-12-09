@@ -26,16 +26,10 @@ using System.Threading.Tasks;
 
 namespace YAF.Pages.Profile;
 
-using Microsoft.Extensions.Logging;
-
 using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.EventProxies;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
+using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Profiles;
 
 /// <summary>
 /// The edit user signature page
@@ -107,7 +101,17 @@ public class EditSignatureModel : ProfilePage
     /// </summary>
     public async Task OnPostPreviewAsync()
     {
-        await this.ValidateSignatureAsync();
+        await this.BindDataAsync(false);
+
+        var result = await this.Get<IUserProfileService>().ValidateSignatureAsync(
+            this.Get<ICurrentForumUser>(),
+            this.PageBoardContext.PageUserID,
+            this.Signature);
+
+        if (!this.NotifyIfFailed(result))
+        {
+            this.Signature = result.Value;
+        }
     }
 
     /// <summary>
@@ -115,64 +119,31 @@ public class EditSignatureModel : ProfilePage
     /// </summary>
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        if (this.Signature.IsSet())
+        var result = await this.Get<IUserProfileService>().UpdateSignatureAsync(
+            this.Get<ICurrentForumUser>(),
+            this.PageBoardContext.PageUserID,
+            this.Signature);
+
+        if (!result.Succeeded)
         {
+            if (result.Failure != ServiceFailure.Validation)
+            {
+                return this.FailureResult(result);
+            }
+
             // forbidden bb codes or a too long signature are not saved
-            if (!await this.ValidateSignatureAsync())
-            {
-                return this.Page();
-            }
+            await this.BindDataAsync(false);
 
-            if (this.PageBoardContext.PageUser.NumPosts <
-                this.PageBoardContext.BoardSettings.IgnoreSpamWordCheckPostCount && this.Get<ISpamWordCheck>().CheckForSpamWord(this.Signature, out var result))
-            {
-                // Check for spam
-                switch (this.PageBoardContext.BoardSettings.BotHandlingOnRegister)
-                {
-                    // Log and Send Message to Admins
-                    case 1:
-                        this.Get<ILogger<EditSignatureModel>>().SpamBotDetected(
-                            this.PageBoardContext.PageUserID,
-                            $"""
-                             Internal Spam Word Check detected a SPAM BOT: (
-                                                                                   user name : '{this.PageBoardContext.PageUser.Name}',
-                                                                                   user id : '{this.PageBoardContext.PageUserID}')
-                                                                              after the user included a spam word in his/her signature: {result}
-                             """);
-                        break;
-                    case 2:
-                    {
-                        this.Get<ILogger<EditSignatureModel>>().SpamBotDetected(
-                            this.PageBoardContext.PageUserID,
-                            $"""
-                             Internal Spam Word Check detected a SPAM BOT: (
-                                                                                    user name : '{this.PageBoardContext.PageUser.Name}',
-                                                                                    user id : '{this.PageBoardContext.PageUserID}')
-                                                                              after the user included a spam word in his/her signature: {result}, user was deleted and the name, email and IP Address are banned.
-                             """);
+            this.NotifyIfFailed(result);
 
-                        await this.Get<IAspNetUsersHelper>().DeleteAndBanUserAsync(
-                            this.PageBoardContext.PageUser,
-                            this.PageBoardContext.MembershipUser,
-                            this.PageBoardContext.PageUser.IP);
-
-                        // the user is deleted and logged out, nothing is saved
-                        return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
-                    }
-                }
-            }
-
-            await this.GetRepository<User>().SaveSignatureAsync(
-                this.PageBoardContext.PageUserID,
-                this.Signature);
+            return this.Page();
         }
-        else
+
+        if (result.Value == ProfileSaveState.UserBanned)
         {
-            await this.GetRepository<User>().SaveSignatureAsync(this.PageBoardContext.PageUserID, null);
+            // the user is deleted and logged out, nothing is saved
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
         }
-
-        // clear the cache for this user...
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.PageBoardContext.PageUserID));
 
         // the page stays open (it went to the account without a message)
         return this.PageBoardContext.SessionNotify(
@@ -194,62 +165,16 @@ public class EditSignatureModel : ProfilePage
             this.Signature = this.PageBoardContext.PageUser.Signature;
         }
 
-        var data = await this.GetRepository<User>().SignatureDataAsync(
+        var rules = await this.Get<IUserProfileService>().GetSignatureRulesAsync(
             this.PageBoardContext.PageUserID,
             this.PageBoardContext.PageBoardID);
 
-        if (data is null)
+        if (rules is null)
         {
             return;
         }
 
-        this.AllowedBbcodes = (string)data.UsrSigBBCodes.Trim().Trim(',').Trim();
-
-        this.AllowedNumberOfCharacters = (int)data.UsrSigChars;
-    }
-
-    /// <summary>
-    /// The validate signature.
-    /// </summary>
-    /// <returns>Returns if the signature can be saved.</returns>
-    private async Task<bool> ValidateSignatureAsync()
-    {
-        await this.BindDataAsync(false);
-
-        this.Signature ??= string.Empty;
-
-        var body = HtmlTagHelper.StripHtml(BBCodeHelper.EncodeCodeBlocks(this.Signature));
-
-        // find forbidden BBCodes in signature
-        var detectedBbCode = this.Get<IFormatMessage>().BBCodeForbiddenDetector(body, this.AllowedBbcodes, ',');
-
-        if (this.AllowedBbcodes.IndexOf("ALL", StringComparison.Ordinal) < 0)
-        {
-            if (detectedBbCode.IsSet() && detectedBbCode != "ALL")
-            {
-                this.PageBoardContext.Notify(
-                    this.GetTextFormatted("SIGNATURE_BBCODE_WRONG", detectedBbCode),
-                    MessageTypes.warning);
-                return false;
-            }
-
-            if (detectedBbCode.IsSet() && detectedBbCode == "ALL")
-            {
-                this.PageBoardContext.Notify(this.GetText("BBCODE_FORBIDDEN"), MessageTypes.warning);
-                return false;
-            }
-        }
-
-        if (this.Signature.Length <= this.AllowedNumberOfCharacters)
-        {
-            this.Signature = this.Get<IBadWordReplace>().Replace(body);
-            return true;
-        }
-
-        this.PageBoardContext.Notify(
-            this.GetTextFormatted("SIGNATURE_MAX", this.AllowedNumberOfCharacters),
-            MessageTypes.warning);
-
-        return false;
+        this.AllowedBbcodes = rules.AllowedBbCodes;
+        this.AllowedNumberOfCharacters = rules.AllowedCharacters;
     }
 }

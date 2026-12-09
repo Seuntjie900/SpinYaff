@@ -6,6 +6,10 @@ dotnet_diagnostic.S3904.severity = none
 dotnet_diagnostic.S6967.severity = none
 dotnet_diagnostic.S8970.severity = none
 
+# S1133: deprecated code should be removed. Off, so that the public API can be deprecated with [Obsolete] before
+# it is removed in the next major version (20-13 step 4, docs/refactor-plan/20-13-public-api.md)
+dotnet_diagnostic.S1133.severity = none
+
 dotnet_diagnostic.IDE0079.severity = none
 
 # CA1711: Identifiers should not have incorrect suffix

@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models.Identity;
 
 /// <summary>
@@ -41,9 +39,6 @@ public class AspNetUserClaims<TKey> : IEntity
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [StringLength(56)]
-    [ForeignKey(typeof(AspNetUsers), OnDelete = "CASCADE")]
-    [Required]
     public TKey UserId { get; set; }
 
     /// <summary>

@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,62 +33,47 @@ public class Topic : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("TopicID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the forum.
     /// </summary>
     /// <value>The forum.</value>
-    [Reference]
     public Forum Forum { get; set; }
 
     /// <summary>
     /// Gets or sets the forum id.
     /// </summary>
-    [References(typeof(Forum))]
-    [Required]
     public int ForumID { get; set; }
 
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
-    [Index]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the user name.
     /// </summary>
-    [StringLength(255)]
     public string UserName { get; set; }
 
     /// <summary>
     /// Gets or sets the posted.
     /// </summary>
-    [Required]
     public DateTime Posted { get; set; }
 
     /// <summary>
     /// Gets or sets the topic name.
     /// </summary>
-    [Required]
-    [Alias("Topic")]
-    [StringLength(100)]
     public string TopicName { get; set; }
 
     /// <summary>
     /// Gets or sets the views.
     /// </summary>
-    [Required]
     public int Views { get; set; }
 
     /// <summary>
     /// Gets or sets the priority.
     /// </summary>
-    [Required]
     public short Priority { get; set; }
 
     /// <summary>
@@ -101,13 +84,11 @@ public class Topic : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the topic moved id.
     /// </summary>
-    [References(typeof(Topic))]
     public int? TopicMovedID { get; set; }
 
     /// <summary>
     /// Gets or sets the last posted.
     /// </summary>
-    [Index]
     public DateTime? LastPosted { get; set; }
 
     /// <summary>
@@ -118,25 +99,21 @@ public class Topic : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the last user id.
     /// </summary>
-    [References(typeof(User))]
     public int? LastUserID { get; set; }
 
     /// <summary>
     /// Gets or sets the last user name.
     /// </summary>
-    [StringLength(255)]
     public string LastUserName { get; set; }
 
     /// <summary>
     /// Gets or sets the number of posts.
     /// </summary>
-    [Required]
     public int NumPosts { get; set; }
 
     /// <summary>
     /// Gets or sets the topic flags.
     /// </summary>
-    [Ignore]
     public TopicFlags TopicFlags
     {
         get => new(this.Flags);
@@ -147,8 +124,6 @@ public class Topic : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the flags.
     /// </summary>
-    [Required]
-    [Index]
     public int Flags { get; set; }
 
     /// <summary>
@@ -164,25 +139,21 @@ public class Topic : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the topic image.
     /// </summary>
-    [StringLength(255)]
     public string TopicImage { get; set; }
 
     /// <summary>
     /// Gets or sets the description.
     /// </summary>
-    [StringLength(255)]
     public string Description { get; set; }
 
     /// <summary>
     /// Gets or sets the status.
     /// </summary>
-    [StringLength(255)]
     public string Status { get; set; }
 
     /// <summary>
     /// Gets or sets the styles.
     /// </summary>
-    [StringLength(255)]
     public string Styles { get; set; }
 
     /// <summary>
@@ -193,12 +164,10 @@ public class Topic : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the user display name.
     /// </summary>
-    [StringLength(255)]
     public string UserDisplayName { get; set; }
 
     /// <summary>
     /// Gets or sets the last user display name.
     /// </summary>
-    [StringLength(255)]
     public string LastUserDisplayName { get; set; }
 }

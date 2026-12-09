@@ -30,6 +30,7 @@ using Microsoft.AspNetCore.Rewrite;
 
 using YAF.Configuration;
 using YAF.Core.Helpers;
+using YAF.Tests.TestInfrastructure;
 
 /// <summary>
 /// The short urls of the public pages: the routes, the redirects of the old urls and the slugs.
@@ -68,6 +69,29 @@ public class ShortUrlTests
         model.Selectors.Add(new SelectorModel { AttributeRouteModel = new AttributeRouteModel { Template = template } });
 
         new ShortRouteConvention().Apply(model);
+
+        model.Selectors[0].AttributeRouteModel!.Template.Should().Be(expected);
+
+        // the same with the segments of the page registry
+        var registryModel = new PageRouteModel($"/Pages{page}.cshtml", page, area);
+
+        registryModel.Selectors.Add(new SelectorModel { AttributeRouteModel = new AttributeRouteModel { Template = template } });
+
+        new ShortRouteConvention(TestPageRegistry.Instance).Apply(registryModel);
+
+        registryModel.Selectors[0].AttributeRouteModel!.Template.Should().Be(expected);
+    }
+
+    [TestCase(null, "Test/Root/{id:int}", "root/{id:int}")]
+    [TestCase("Site", "Site/Test/Root", "Site/root")]
+    [Description("A custom page gets the short route segment of its descriptor")]
+    public void Convention_Custom_Page_Test(string area, string template, string expected)
+    {
+        var model = new PageRouteModel("/Pages/Test/Root.cshtml", "/Test/Root", area);
+
+        model.Selectors.Add(new SelectorModel { AttributeRouteModel = new AttributeRouteModel { Template = template } });
+
+        new ShortRouteConvention(TestPageRegistry.Instance).Apply(model);
 
         model.Selectors[0].AttributeRouteModel!.Template.Should().Be(expected);
     }

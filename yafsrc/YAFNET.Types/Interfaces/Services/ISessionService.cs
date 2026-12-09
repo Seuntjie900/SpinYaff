@@ -26,6 +26,7 @@ namespace YAF.Types.Interfaces.Services;
 
 using System.Collections;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 using Objects;
 using Objects.Model;
@@ -33,6 +34,7 @@ using Objects.Model;
 /// <summary>
 /// The YAF Session Interface
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface ISessionService
 {
     /// <summary>

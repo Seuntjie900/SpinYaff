@@ -37,7 +37,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The YAF bad word replace.
 /// </summary>
-public class BadWordReplace : IBadWordReplace, IHaveServiceLocator
+internal class BadWordReplace : IBadWordReplace, IHaveServiceLocator
 {
     /// <summary>
     ///   The _options.

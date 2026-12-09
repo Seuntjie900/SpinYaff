@@ -24,12 +24,15 @@
 
 namespace YAF.Types.Interfaces.Events;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The event converter args.
 /// </summary>
 /// <typeparam name="T">
 /// The type parameter
 /// </typeparam>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class ConverterEventArgs<T> : EventArgs
 {
     /// <summary>

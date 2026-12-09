@@ -37,6 +37,7 @@ using Microsoft.AspNetCore.Mvc.ViewFeatures;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
+using YAF.Types.Extensions;
 using YAF.Types.Modals;
 using YAF.Types.Models;
 
@@ -91,45 +92,17 @@ public class BBCodesModel : AdminPage
     {
         var codeIDs = this.List.Where(x => x.Selected).Select(x => x.ID).ToList();
 
-        if (codeIDs.Count > 0)
+        // export this list as XML...
+        var result = await this.Get<IBBCodeAdminService>().ExportAsync(this.Get<ICurrentForumUser>(), codeIDs);
+
+        if (result.Succeeded)
         {
-            // export this list as XML...
-            var list = await this.GetRepository<BBCode>().GetByBoardIdAsync();
-
-            // only bb codes of the board (unknown ids are skipped)
-            var selectedList = list.Where(e => codeIDs.Contains(e.ID)).ToList();
-
-            var element = new XElement(
-                "YafBBCodeList",
-                from bbCode in selectedList
-                select new XElement(
-                    "YafBBCode",
-                    new XElement("Name", bbCode.Name),
-                    new XElement("Description", bbCode.Description),
-                    new XElement("OnClickJS", bbCode.OnClickJS),
-                    new XElement("DisplayJS", bbCode.DisplayJS),
-                    new XElement("EditJS", bbCode.EditJS),
-                    new XElement("DisplayCSS", bbCode.DisplayCSS),
-                    new XElement("SearchRegex", bbCode.SearchRegex),
-                    new XElement("ReplaceRegex", bbCode.ReplaceRegex),
-                    new XElement("Variables", bbCode.Variables),
-                    new XElement("UseModule", bbCode.UseModule),
-                    new XElement("UseToolbar", bbCode.UseToolbar),
-                    new XElement("ModuleClass", bbCode.ModuleClass),
-                    new XElement("ExecOrder", bbCode.ExecOrder)));
-
-            const string fileName = "BBCodeExport.xml";
-
-            var writer = new System.Xml.Serialization.XmlSerializer(element.GetType());
-            var stream = new MemoryStream();
-            writer.Serialize(stream, element);
-
-            return this.File(stream.ToArray(), "application/xml", fileName);
+            return this.File(result.Value, "application/xml", "BBCodeExport.xml");
         }
 
         this.BindData();
 
-        return this.PageBoardContext.Notify(this.GetText("ADMIN_BBCODE", "MSG_NOTHING_SELECTED"), MessageTypes.warning);
+        return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
     }
 
     /// <summary>
@@ -138,23 +111,13 @@ public class BBCodesModel : AdminPage
     /// <param name="b">The b.</param>
     public async Task<IActionResult> OnPostDeleteAsync(int b)
     {
-        var code = await this.GetRepository<BBCode>().GetSingleAsync(x => x.ID == b && x.BoardID == this.PageBoardContext.PageBoardID);
-
-        // the forum needs the attachments, the member links and the album images (posts would show the bb code)
-        if (code != null && BBCodeHelper.IsRequiredExtension(code.Name))
-        {
-            this.BindData();
-
-            return this.PageBoardContext.Notify(
-                this.GetTextFormatted("MSG_REQUIRED", code.Name),
-                MessageTypes.warning);
-        }
-
-        await this.GetRepository<BBCode>().DeleteAsync(x => x.ID == b && x.BoardID == this.PageBoardContext.PageBoardID);
+        var result = await this.Get<IBBCodeAdminService>().DeleteAsync(this.Get<ICurrentForumUser>(), b);
 
         this.BindData();
 
-        return this.Page();
+        return result.Succeeded
+                   ? this.Page()
+                   : this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
     }
 
     /// <summary>
@@ -163,16 +126,13 @@ public class BBCodesModel : AdminPage
     /// <param name="b">The id of the extension.</param>
     public async Task<IActionResult> OnPostRestoreAsync(int b)
     {
-        var code = await this.GetRepository<BBCode>().GetSingleAsync(x => x.ID == b && x.BoardID == this.PageBoardContext.PageBoardID);
-
-        var restored = code != null &&
-                       await this.Get<IDataImporter>().BBCodeExtensionRestoreAsync(this.PageBoardContext.PageBoardID, code.Name);
+        var result = await this.Get<IBBCodeAdminService>().RestoreAsync(this.Get<ICurrentForumUser>(), b);
 
         this.BindData();
 
-        return restored
-                   ? this.PageBoardContext.Notify(this.GetTextFormatted("MSG_RESTORED", code.Name), MessageTypes.success)
-                   : this.PageBoardContext.Notify(this.GetText("ADMIN_BBCODE", "MSG_NO_DEFAULT"), MessageTypes.warning);
+        return result.Succeeded
+                   ? this.PageBoardContext.Notify(this.GetTextFormatted("MSG_RESTORED", result.Value), MessageTypes.success)
+                   : this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
     }
 
     /// <summary>
@@ -205,14 +165,14 @@ public class BBCodesModel : AdminPage
     {
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value), nameof(SelectListItem.Text));
 
-        var list = this.GetRepository<BBCode>().ListPaged(
-            this.PageBoardContext.PageBoardID,
+        var list = this.Get<IBBCodeAdminService>().ListPaged(
+            this.Get<ICurrentForumUser>(),
             this.PageBoardContext.PageIndex,
             this.Size);
 
         this.List = list;
 
-        this.DefaultNames = this.Get<IDataImporter>().DefaultBBCodeExtensionNames();
+        this.DefaultNames = this.Get<IBBCodeAdminService>().GetDefaultNames();
 
         this.ClearPostedList(nameof(this.List));
     }

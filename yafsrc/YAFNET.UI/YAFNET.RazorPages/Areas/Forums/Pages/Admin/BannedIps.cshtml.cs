@@ -133,23 +133,9 @@ public class BannedIpsModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostExportAsync()
     {
-        var bannedIps = await this.GetRepository<BannedIP>().GetByBoardIdAsync();
+        var file = await this.Get<IBanAdminService>().ExportAsync<BannedIP>(this.Get<ICurrentForumUser>());
 
-        const string fileName = "BannedIpsExport.txt";
-
-        var stream = new MemoryStream();
-        var streamWriter = new StreamWriter(stream);
-
-        bannedIps.ForEach(
-            ip =>
-            {
-                streamWriter.Write(ip.Mask);
-                streamWriter.Write(streamWriter.NewLine);
-            });
-
-        streamWriter.Close();
-
-        return this.File(stream.ToArray(), "application/vnd.text", fileName);
+        return this.File(file, "application/vnd.text", "BannedIpsExport.txt");
     }
 
     /// <summary>
@@ -159,28 +145,17 @@ public class BannedIpsModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
-        // only bans of the board
-        if (!await this.GetRepository<BannedIP>().ExistsAsync(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID))
+        // only bans of the board (a lifted ban is logged by the service)
+        var ipAddress = await this.Get<IBanAdminService>().DeleteAsync<BannedIP>(this.Get<ICurrentForumUser>(), id);
+
+        if (ipAddress is null)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        var ipAddress = this.GetIpFromId(id);
-
-        await this.GetRepository<BannedIP>().DeleteByIdAsync(id);
-
         this.SearchInput = string.Empty;
 
         this.BindData();
-
-        if (this.PageBoardContext.BoardSettings.LogBannedIP)
-        {
-            this.Get<ILogger<BannedIpsModel>>().Log(
-                this.PageBoardContext.PageUserID,
-                " YAF.Pages.Admin.bannedip",
-                $"IP or mask {ipAddress} was deleted by {this.PageBoardContext.PageUser.DisplayOrUserName()}.",
-                EventLogTypes.IpBanLifted);
-        }
 
         return this.PageBoardContext.Notify(this.GetTextFormatted("MSG_REMOVEBAN_IP", ipAddress), MessageTypes.success);
     }
@@ -222,7 +197,7 @@ public class BannedIpsModel : AdminPage
     public PartialViewResult OnGetEdit(int id)
     {
         // Edit
-        var banned = this.GetRepository<BannedIP>().GetSingle(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID) ?? new BannedIP();
+        var banned = this.Get<IBanAdminService>().Get<BannedIP>(this.Get<ICurrentForumUser>(), id) ?? new BannedIP();
 
         return new PartialViewResult
                {
@@ -250,46 +225,20 @@ public class BannedIpsModel : AdminPage
             return this.Page();
         }
 
-        AbuseIpDbBlackList blackList;
-
-        try
-        {
-            blackList = await this.Get<IIpInfoService>()
-                .GetAbuseIpDbBlackListAsync(this.PageBoardContext.BoardSettings.AbuseIpDbApiKey, 55, 10000);
-        }
-        catch (Exception x)
-        {
-            // e.g. an invalid api key or no connection (the page stopped with an error)
-            this.Get<ILogger<BannedIpsModel>>().Error(x, "The blacklist of AbuseIPDB could not be loaded");
-
-            this.BindData();
-
-            return this.PageBoardContext.Notify(
-                this.GetTextFormatted("MSG_BLACKLIST_FAILED", x.Message),
-                MessageTypes.danger);
-        }
-
-        var importedCount = await this.Get<IDataImporter>()
-            .BannedIpAddressesImportAsync(this.PageBoardContext.PageBoardID, this.PageBoardContext.PageUserID,
-                blackList.Data);
+        var result = await this.Get<IBanAdminService>().ImportAbuseIpDbBlackListAsync(this.Get<ICurrentForumUser>());
 
         this.BindData();
+
+        if (!result.Succeeded)
+        {
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
+        }
+
+        var importedCount = result.Value;
 
         return this.PageBoardContext.Notify(importedCount > 0
             ? string.Format(this.GetText("ADMIN_BANNEDIP_IMPORT", "IMPORT_SUCESS"), importedCount)
             : this.GetText("ADMIN_BANNEDIP_IMPORT", "IMPORT_NOTHING"), MessageTypes.success);
-    }
-
-    /// <summary>
-    /// Helper to get mask from ID.
-    /// </summary>
-    /// <param name="id">The ID.</param>
-    /// <returns>
-    /// Returns the IP
-    /// </returns>
-    private string GetIpFromId(int id)
-    {
-        return this.GetRepository<BannedIP>().GetById(id).Mask;
     }
 
     /// <summary>
@@ -304,8 +253,7 @@ public class BannedIpsModel : AdminPage
         if (value.IsSet())
         {
             this.TestBox.Value = value;
-            this.TestBox.Matches = [.. this.GetRepository<BannedIP>().Get(x => x.BoardID == this.PageBoardContext.PageBoardID)
-                .Select(x => x.Mask).Where(mask => mask.IsSet() && IPHelper.IsBanned(mask, value))];
+            this.TestBox.Matches = this.Get<IBanAdminService>().Test<BannedIP>(this.Get<ICurrentForumUser>(), value);
         }
 
         return this.Page();
@@ -318,32 +266,15 @@ public class BannedIpsModel : AdminPage
     {
         this.PageSizeList = new SelectList(StaticDataHelper.PageEntries(), nameof(SelectListItem.Value), nameof(SelectListItem.Text));
 
-        var searchText = this.SearchInput;
-
-        List<BannedIP> bannedList;
-
-        if (searchText.IsSet())
-        {
-            bannedList = this.GetRepository<BannedIP>().GetPaged(
-                x => x.BoardID == this.PageBoardContext.PageBoardID && x.Mask.Contains(searchText),
-                this.PageBoardContext.PageIndex,
-                this.Size);
-        }
-        else
-        {
-            bannedList = this.GetRepository<BannedIP>().GetPaged(
-                x => x.BoardID == this.PageBoardContext.PageBoardID,
-                this.PageBoardContext.PageIndex,
-                this.Size);
-        }
-
-        this.List = bannedList;
+        var bans = this.Get<IBanAdminService>().GetPaged<BannedIP>(
+            this.Get<ICurrentForumUser>(),
+            this.SearchInput,
+            this.PageBoardContext.PageIndex,
+            this.Size);
 
         // the search finds the entries that contain the text, the pager counts them
-        this.TotalRows = searchText.IsSet()
-            ? this.GetRepository<BannedIP>()
-                .Count(x => x.BoardID == this.PageBoardContext.PageBoardID && x.Mask.Contains(searchText)).ToType<int>()
-            : this.GetRepository<BannedIP>().Count(x => x.BoardID == this.PageBoardContext.PageBoardID).ToType<int>();
+        this.List = bans.Items;
+        this.TotalRows = bans.TotalRows;
 
         this.TestBox = new BanTestBox { Placeholder = this.GetText("ADMINMENU", "SPAM_TEST_IP") };
     }

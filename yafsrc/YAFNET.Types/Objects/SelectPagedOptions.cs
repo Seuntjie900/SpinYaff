@@ -25,10 +25,12 @@
 namespace YAF.Types.Objects;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 /// <summary>
 /// The Select Paged Options Class
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class SelectPagedOptions
 {
     /// <summary>

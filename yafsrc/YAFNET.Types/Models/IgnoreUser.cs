@@ -22,26 +22,21 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the IgnoreUser table.
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(UserID), nameof(IgnoredUserID))]
 public class IgnoreUser : IEntity
 {
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the ignored user id.
     /// </summary>
-    [Required]
     public int IgnoredUserID { get; set; }
 }

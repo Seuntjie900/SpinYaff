@@ -35,7 +35,7 @@ using YAF.Types.Models;
 /// <summary>
 /// Middleware to Check For Banned IP
 /// </summary>
-public class CheckBannedIps : IHaveServiceLocator
+internal class CheckBannedIps : IHaveServiceLocator
 {
     /// <summary>
     /// The request delegate.

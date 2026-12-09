@@ -55,7 +55,7 @@ public class TagsController : ForumBaseController
     {
         // the value of a tag is its name: the topic saves the names (the id of a chosen tag was saved as its name)
         // not cached: a new tag was not found and a deleted one was still listed for 5 minutes
-        var tags = await this.GetRepository<Tag>().GetByBoardIdAsync();
+        var tags = await this.Get<ITopicQueryService>().GetBoardTagsAsync(this.Get<ICurrentForumUser>());
 
         if (searchTopic.SearchTerm.IsSet())
         {

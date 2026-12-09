@@ -36,7 +36,7 @@ using YAF.Types.Objects;
 /// Sends the real-time update of a published post to the clients that can read the forum.
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class PostPublishedNotification : IHaveServiceLocator, IHandleEvent<PostPublishedEvent>
+internal class PostPublishedNotification : IHaveServiceLocator, IHandleEvent<PostPublishedEvent>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="PostPublishedNotification"/> class.

@@ -27,13 +27,14 @@ using System.Collections.Generic;
 
 namespace YAF.Core.Services;
 
+using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
 /// <summary>
 /// The avatars.
 /// </summary>
-public class Avatars : IAvatars, IHaveServiceLocator
+internal class Avatars : IAvatars, IHaveServiceLocator
 {
     /// <summary>
     /// The YAF board settings.
@@ -150,19 +151,7 @@ public class Avatars : IAvatars, IHaveServiceLocator
         }
 
         // only the columns of the avatar, not the uploaded images
-        var avatars = this.GetRepository<User>().DbAccess.Execute(
-            db =>
-            {
-                var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
-
-                // the conditional becomes a CASE, a bare comparison is no column for every database (like the message list)
-#pragma warning disable S1125
-                expression.Where(u => Sql.In(u.ID, ids)).Select(
-                    u => new { u.ID, u.Avatar, HasAvatarImage = u.AvatarImage != null ? true : false });
-#pragma warning restore S1125
-
-                return db.Connection.Select<UserAvatar>(expression);
-            });
+        var avatars = this.GetRepository<User>().GetAvatars(ids);
 
         return avatars.ToDictionary(
             avatar => avatar.ID,

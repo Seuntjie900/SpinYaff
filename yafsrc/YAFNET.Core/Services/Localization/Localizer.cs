@@ -28,12 +28,14 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
+using Microsoft.Extensions.Logging;
+
 using YAF.Types.Objects.Language;
 
 /// <summary>
 /// YAF Localizer
 /// </summary>
-public class Localizer
+internal class Localizer
 {
     /// <summary>
     ///   The current page.
@@ -234,9 +236,17 @@ public class Localizer
 
         // the file is read once (not for every request), a changed file (e.g. by the language editor) again,
         // the texts are only read
+        // the pages of the extensions (ILanguageResourceSource) are added, the sources are a part of the key
+        var sources = BoardContext.Current.Get<IEnumerable<ILanguageResourceSource>>()?.ToList() ?? [];
+        var languageFile = Path.GetFileName(this.fileName);
+
         var json = BoardContext.Current.Get<IDataCache>().GetOrSet(
-            $"LanguageFile.{this.fileName}.{File.GetLastWriteTimeUtc(this.fileName).Ticks}",
-            () => BoardContext.Current.Get<ILocalization>().LoadLanguageFile(this.fileName),
+            $"LanguageFile.{this.fileName}.{File.GetLastWriteTimeUtc(this.fileName).Ticks}{LanguageResourceMerger.GetCacheKey(sources, languageFile)}",
+            () => LanguageResourceMerger.Merge(
+                BoardContext.Current.Get<ILocalization>().LoadLanguageFile(this.fileName),
+                languageFile,
+                sources,
+                warning => BoardContext.Current.Get<ILogger<Localizer>>().LogWarning("{Warning}", warning)),
             TimeSpan.FromHours(1));
 
         this.localizationLanguageResources = json;

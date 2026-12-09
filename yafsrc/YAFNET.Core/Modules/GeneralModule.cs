@@ -29,13 +29,15 @@ using System.Reflection;
 
 using YAF.Core.Data;
 using YAF.Core.Events;
+using YAF.Core.Pages;
+using YAF.Core.Security;
 using YAF.Core.Services.Cache;
 using YAF.Types.Interfaces.Events;
 
 /// <summary>
 /// The general module.
 /// </summary>
-public class GeneralModule : BaseModule
+internal class GeneralModule : BaseModule
 {
     /// <summary>
     /// The load.
@@ -60,13 +62,11 @@ public class GeneralModule : BaseModule
     /// </param>
     private static void RegisterDataBindings(ContainerBuilder builder)
     {
-        // data
-        builder.RegisterType<DbAccessProvider>().As<IDbAccessProvider>().SingleInstance();
-        builder.Register(c => c.Resolve<IComponentContext>().Resolve<IDbAccessProvider>().Instance).As<IDbAccess>()
-            .InstancePerDependency().PreserveExistingDefaults();
-
         // register generic IRepository handler, which can be easily overriden by more advanced repository handler
         builder.RegisterGeneric(typeof(BasicRepository<>)).As(typeof(IRepository<>)).InstancePerDependency();
+
+        // the data stores behind the repository extensions (50-01)
+        DataStoreRegistration.RegisterStores(builder);
 
 #pragma warning disable S125
         // register filters -- even if they require BoardContext, they MUST BE REGISTERED UNDER GENERAL SCOPE
@@ -150,6 +150,29 @@ public class GeneralModule : BaseModule
         var assemblies = ExtensionAssemblies.Concat([Assembly.GetExecutingAssembly()]).ToArray();
 
         builder.RegisterAssemblyTypes(assemblies).AssignableTo<ILocatablePage>().AsImplementedInterfaces()
+            .SingleInstance();
+
+        // the page registry: the pages of the forum and the custom pages (with a ForumPageDescriptor attribute, or from
+        // an IPageDescriptorProvider service)
+        builder.RegisterType<BuiltInPageDescriptorProvider>().As<IPageDescriptorProvider>().SingleInstance();
+        builder.Register(_ => new AttributePageDescriptorProvider(assemblies)).As<IPageDescriptorProvider>().SingleInstance();
+        builder.RegisterType<PageRegistry>().AsSelf().As<IPageRegistry>().SingleInstance();
+
+        // the page security: the rules of the forum and of the extensions, run by the pipeline in their order
+        builder.RegisterAssemblyTypes(assemblies).AssignableTo<IPageSecurityRule>().Where(t => !t.IsAbstract)
+            .As<IPageSecurityRule>().InstancePerLifetimeScope();
+        builder.RegisterType<PageSecurityPipeline>().As<IPageSecurityPipeline>().InstancePerLifetimeScope();
+
+        // the menus: the entries of the forum and of the extensions
+        builder.RegisterAssemblyTypes(assemblies).AssignableTo<YAF.Types.Navigation.INavigationContributor>()
+            .Where(t => !t.IsAbstract).As<YAF.Types.Navigation.INavigationContributor>().InstancePerLifetimeScope();
+        builder.RegisterType<YAF.Core.Navigation.NavigationService>().As<YAF.Types.Navigation.INavigationService>()
+            .InstancePerLifetimeScope();
+
+        // the notification types: the types of the forum and of the extensions
+        builder.RegisterAssemblyTypes([.. assemblies.Distinct()]).AssignableTo<YAF.Types.Notifications.INotificationTypeProvider>()
+            .Where(t => !t.IsAbstract && t != typeof(YAF.Core.Notifications.NotificationTypeList)).As<YAF.Types.Notifications.INotificationTypeProvider>().SingleInstance();
+        builder.RegisterType<YAF.Core.Notifications.NotificationTypeRegistry>().As<YAF.Types.Notifications.INotificationTypeRegistry>()
             .SingleInstance();
     }
 }

@@ -29,7 +29,7 @@ using System.Diagnostics;
 /// <summary>
 /// The stop watch.
 /// </summary>
-public class StopWatch : IStopWatch
+internal class StopWatch : IStopWatch
 {
     /// <summary>
     /// Gets Watch.

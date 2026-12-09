@@ -41,6 +41,7 @@ using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 using YAF.Types.Objects;
+using YAF.Types.Pages;
 
 /// <summary>
 /// <see cref="LinkBuilder"/> (page links with cleaned names and the area) and the breadcrumb
@@ -133,6 +134,51 @@ public class LinkBuilderTests
 
         this.links.GetLink(ForumPages.Index).Should().Be("/Index?area=Forums");
         this.links.GetCategoryLink(2, "News").Should().Be("/Forums/category/2/news");
+    }
+
+    [TestCase(null)]
+    [TestCase("Forums")]
+    [Description("The links of all forum pages are the same as before the page keys: the page path, the cleaned name and the area")]
+    public void Links_Of_All_Forum_Pages_Test(string area)
+    {
+        this.configuration.Area = area;
+
+        foreach (var page in Enum.GetValues<ForumPages>().Where(p => p != ForumPages.Custom))
+        {
+            // the link as it was built from the enum value before
+            var expected = $"{page.GetPageName()}?t=1&name=a-b{(area is null ? string.Empty : $"&area={area}")}";
+
+            this.links.GetLink(page, new { t = 1, name = "A B" }).Should().Be(expected, page.ToString());
+            this.links.GetLink(PageKey.From(page), new { t = 1, name = "A B" }).Should().Be(expected, page.ToString());
+        }
+    }
+
+    [Test]
+    [Description("A custom page in the area of the forum gets the area, a custom page at the root an empty area")]
+    public void Custom_Page_Link_Test()
+    {
+        this.links.GetLink(new PageKey(TestCustomPage.Key)).Should().Be("/Test/Custom");
+        this.links.GetLink(new PageKey(TestCustomRootPage.Key)).Should().Be("/Test/Root?area=");
+        this.links.GetAbsoluteLink(new PageKey(TestCustomPage.Key), new { id = 5 })
+            .Should().Be("https://forum.example.com/Test/Custom?id=5");
+
+        this.configuration.Area = "Forums";
+
+        this.links.GetLink(new PageKey(TestCustomPage.Key), new { name = "Hello World" })
+            .Should().Be("/Test/Custom?name=hello-world&area=Forums");
+        this.links.GetLink(new PageKey(TestCustomRootPage.Key)).Should().Be("/Test/Root?area=");
+        this.links.GetLink(new PageKey(TestCustomPage.Key), new { area = "Other" }).Should().Be("/Test/Custom?area=Other");
+    }
+
+    [Test]
+    [Description("Outside a page or controller a redirect to a custom page goes to its link")]
+    public void Custom_Page_Redirect_Test()
+    {
+        this.configuration.Area = "Forums";
+
+        this.links.Redirect(new PageKey(TestCustomPage.Key), new { id = 5 }).Should().BeOfType<EmptyResult>();
+
+        this.board.HttpContext.Response.Headers.Location.ToString().Should().Be("/Test/Custom?id=5&area=Forums");
     }
 
     [Test]

@@ -102,46 +102,20 @@ public class MessageHistoryModel : ForumPageRegistered
     public async Task<IActionResult> OnPostRestoreAsync(string edited)
     {
         // only admins and moderators of the post's forum can restore an old version
-        if (this.PageBoardContext.PageMessage is null
-            || !(this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess))
+        if (this.PageBoardContext.PageMessage is null)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        // the time is sent with milliseconds in the invariant format (see the view), the database stores it
-        // more exact (ticks): the version is the one with the same formatted time (a time range in the query
-        // depends on how the database compares the stored times and missed versions)
-        if (edited.IsNotSet())
+        var result = await this.Get<IPostingService>().RestoreHistoryAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageMessage.ID,
+                         edited);
+
+        if (!result.Succeeded)
         {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+            return this.FailureResult(result);
         }
-
-        var messageToRestore = (await this.GetRepository<MessageHistory>().GetAsync(
-                m => m.MessageID == this.PageBoardContext.PageMessage.ID))
-            .FirstOrDefault(m => m.Edited.ToString("yyyy-MM-dd HH:mm:ss.fff", CultureInfo.InvariantCulture) == edited);
-
-        if (messageToRestore is null)
-        {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
-        }
-
-        var messageUser = await this.GetRepository<User>().GetByIdAsync(this.PageBoardContext.PageMessage.UserID);
-
-        await this.GetRepository<Message>().UpdateAsync(
-            null,
-            messageToRestore.Message,
-            null,
-            null,
-            null,
-            null,
-            messageToRestore.EditReason,
-            this.PageBoardContext.PageUserID != this.PageBoardContext.PageMessage.UserID,
-            this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess,
-            this.PageBoardContext.PageTopic,
-            this.PageBoardContext.PageMessage,
-            this.PageBoardContext.PageForum,
-            messageUser,
-            this.PageBoardContext.PageUserID);
 
         this.BindData();
 
@@ -286,7 +260,7 @@ public class MessageHistoryModel : ForumPageRegistered
     private IActionResult BindData()
     {
         // Fill revisions list repeater.
-        this.RevisionsList = this.GetRepository<MessageHistory>().List(
+        this.RevisionsList = this.Get<ITopicQueryService>().GetMessageRevisions(
             this.PageBoardContext.PageMessage.ID,
             this.PageBoardContext.BoardSettings.MessageHistoryDaysToLog);
 
@@ -295,10 +269,10 @@ public class MessageHistoryModel : ForumPageRegistered
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
 
-        var originalMessage = this.GetRepository<Message>().GetMessageWithAccess(
-            this.PageBoardContext.PageMessage.ID,
-            this.PageBoardContext.PageUserID);
+        var canRead = this.Get<ITopicQueryService>().CanReadMessage(
+            this.Get<ICurrentForumUser>(),
+            this.PageBoardContext.PageMessage.ID);
 
-        return originalMessage is null ? this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid) : this.Page();
+        return !canRead ? this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid) : this.Page();
     }
 }

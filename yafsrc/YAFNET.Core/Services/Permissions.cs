@@ -29,7 +29,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The permissions.
 /// </summary>
-public class Permissions : IPermissions, IHaveServiceLocator
+internal class Permissions : IPermissions, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Permissions"/> class.
@@ -58,12 +58,11 @@ public class Permissions : IPermissions, IHaveServiceLocator
     /// </returns>
     public bool Check(ViewPermissions permission)
     {
-        return permission switch
-            {
-                ViewPermissions.Everyone => true,
-                ViewPermissions.RegisteredUsers => !BoardContext.Current.IsGuest,
-                _ => BoardContext.Current.IsAdmin
-            };
+        // the check of the board permission setting requirement
+        return Security.Authorization.BoardPermissionSettingRequirement.IsAllowed(
+            permission,
+            BoardContext.Current.IsGuest,
+            BoardContext.Current.IsAdmin);
     }
 
     /// <summary>

@@ -1,0 +1,105 @@
+{
+  "Delete#0": {
+    "reference": "2026-12-08T17:10:24.2800000Z",
+    "error": null,
+    "elapsed": 76,
+    "result": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "rows": {
+      "AspNetUsers": [
+        "Id=7f943099-b30d-43f3-b947-692e2e29003e\u001fUserName=ParityAdmin\u001fEmail=parityadmin@example.com\u001fEmailConfirmed=True\u001fPasswordHash=AQAAAAIAAYagAAAAEHdrmr3Lr6n/7mZaflIv+ZnUuRufQZskEVkF07IU10roqHzMCU3Dwhd2zj3AAGrRkA==\u001fSecurityStamp=3EVGZIVMHZMUPH7LQ6YHNGHX6SU5MLSN\u001fPhoneNumber=null\u001fPhoneNumberConfirmed=False\u001fTwoFactorEnabled=False\u001fLockoutEndDateUtc=null\u001fLockoutEnabled=False\u001fAccessFailedCount=0\u001fApplicationId=00000000-0000-0000-0000-000000000000\u001fMobileAlias=null\u001fIsAnonymous=False\u001fLastActivityDate=<recent>\u001fMobilePIN=null\u001fLoweredEmail=null\u001fLoweredUserName=null\u001fIsApproved=True\u001fIsLockedOut=False\u001fCreateDate=<recent>\u001fLastLoginDate=<recent>\u001fLastPasswordChangedDate=<recent>\u001fLastLockoutDate=01/01/1903 00:00:00\u001fFailedPasswordAttemptCount=0\u001fFailedPasswordAttemptWindowStart=01/01/1903 00:00:00\u001fFailedPasswordAnswerAttemptCount=0\u001fFailedPasswordAnswerAttemptWindowStart=01/01/1903 00:00:00\u001fComment=null\u001fProfile_Birthday=01/01/1903 00:00:00\u001fProfile_Blog=null\u001fProfile_Gender=0\u001fProfile_Homepage=null\u001fProfile_Interests=null\u001fProfile_Location=null\u001fProfile_Country=null\u001fProfile_Region=null\u001fProfile_City=null\u001fProfile_Occupation=null\u001fProfile_RealName=null\u001f"
+      ],
+      "AspNetRoles": [
+        "Id=644921a5-f49e-4769-bab1-ca1828feb451\u001fName=Registered Users\u001f",
+        "Id=b5a214ff-e515-4c73-9079-d0c6f55b7cbf\u001fName=Administrators\u001f"
+      ],
+      "AspNetUserRoles": [
+        "UserId=7f943099-b30d-43f3-b947-692e2e29003e\u001fRoleId=b5a214ff-e515-4c73-9079-d0c6f55b7cbf\u001f"
+      ],
+      "AspNetUserClaims": [],
+      "AspNetUserLogins": []
+    },
+    "events": [
+      "AspNetUsers.New",
+      "AspNetRoles.New",
+      "AspNetRoles.Update",
+      "AspNetUsers.Delete",
+      "AspNetRoles.Delete"
+    ]
+  },
+  "User_Lifecycle#0": {
+    "reference": "2026-12-08T17:10:24.2800000Z",
+    "error": null,
+    "elapsed": 120,
+    "result": [
+      true,
+      true,
+      "Parity.User",
+      "parity-user",
+      "parity-user",
+      null,
+      "parity-role",
+      "Parity Role",
+      true,
+      [
+        "Parity Role"
+      ],
+      [
+        "parity-user"
+      ],
+      [
+        "parity=two"
+      ],
+      [
+        "Parity:key-1"
+      ],
+      "parity-user",
+      true,
+      1,
+      1,
+      false
+    ],
+    "rows": {
+      "AspNetUsers": [
+        "Id=7f943099-b30d-43f3-b947-692e2e29003e\u001fUserName=ParityAdmin\u001fEmail=parityadmin@example.com\u001fEmailConfirmed=True\u001fPasswordHash=AQAAAAIAAYagAAAAEHdrmr3Lr6n/7mZaflIv+ZnUuRufQZskEVkF07IU10roqHzMCU3Dwhd2zj3AAGrRkA==\u001fSecurityStamp=3EVGZIVMHZMUPH7LQ6YHNGHX6SU5MLSN\u001fPhoneNumber=null\u001fPhoneNumberConfirmed=False\u001fTwoFactorEnabled=False\u001fLockoutEndDateUtc=null\u001fLockoutEnabled=False\u001fAccessFailedCount=0\u001fApplicationId=00000000-0000-0000-0000-000000000000\u001fMobileAlias=null\u001fIsAnonymous=False\u001fLastActivityDate=<recent>\u001fMobilePIN=null\u001fLoweredEmail=null\u001fLoweredUserName=null\u001fIsApproved=True\u001fIsLockedOut=False\u001fCreateDate=<recent>\u001fLastLoginDate=<recent>\u001fLastPasswordChangedDate=<recent>\u001fLastLockoutDate=01/01/1903 00:00:00\u001fFailedPasswordAttemptCount=0\u001fFailedPasswordAttemptWindowStart=01/01/1903 00:00:00\u001fFailedPasswordAnswerAttemptCount=0\u001fFailedPasswordAnswerAttemptWindowStart=01/01/1903 00:00:00\u001fComment=null\u001fProfile_Birthday=01/01/1903 00:00:00\u001fProfile_Blog=null\u001fProfile_Gender=0\u001fProfile_Homepage=null\u001fProfile_Interests=null\u001fProfile_Location=null\u001fProfile_Country=null\u001fProfile_Region=null\u001fProfile_City=null\u001fProfile_Occupation=null\u001fProfile_RealName=null\u001f",
+        "Id=parity-user\u001fUserName=Parity.User\u001fEmail=Parity.User@parity.test\u001fEmailConfirmed=False\u001fPasswordHash=null\u001fSecurityStamp=stamp\u001fPhoneNumber=123\u001fPhoneNumberConfirmed=False\u001fTwoFactorEnabled=False\u001fLockoutEndDateUtc=null\u001fLockoutEnabled=False\u001fAccessFailedCount=2\u001fApplicationId=00000000-0000-0000-0000-000000000000\u001fMobileAlias=null\u001fIsAnonymous=False\u001fLastActivityDate=<recent>\u001fMobilePIN=null\u001fLoweredEmail=null\u001fLoweredUserName=null\u001fIsApproved=True\u001fIsLockedOut=False\u001fCreateDate=01/02/2026 03:04:05\u001fLastLoginDate=<recent>\u001fLastPasswordChangedDate=<recent>\u001fLastLockoutDate=01/01/1903 00:00:00\u001fFailedPasswordAttemptCount=0\u001fFailedPasswordAttemptWindowStart=01/01/1903 00:00:00\u001fFailedPasswordAnswerAttemptCount=0\u001fFailedPasswordAnswerAttemptWindowStart=01/01/1903 00:00:00\u001fComment=null\u001fProfile_Birthday=01/01/1903 00:00:00\u001fProfile_Blog=null\u001fProfile_Gender=0\u001fProfile_Homepage=null\u001fProfile_Interests=null\u001fProfile_Location=null\u001fProfile_Country=null\u001fProfile_Region=null\u001fProfile_City=null\u001fProfile_Occupation=null\u001fProfile_RealName=null\u001f"
+      ],
+      "AspNetRoles": [
+        "Id=644921a5-f49e-4769-bab1-ca1828feb451\u001fName=Registered Users\u001f",
+        "Id=b5a214ff-e515-4c73-9079-d0c6f55b7cbf\u001fName=Administrators\u001f",
+        "Id=parity-role\u001fName=Parity Role\u001f"
+      ],
+      "AspNetUserRoles": [
+        "UserId=7f943099-b30d-43f3-b947-692e2e29003e\u001fRoleId=b5a214ff-e515-4c73-9079-d0c6f55b7cbf\u001f"
+      ],
+      "AspNetUserClaims": [
+        "UserId=parity-user\u001fClaimValue=two\u001fClaimType=parity\u001f"
+      ],
+      "AspNetUserLogins": [
+        "UserId=parity-user\u001fLoginProvider=Parity\u001fProviderKey=key-1\u001f"
+      ]
+    },
+    "events": [
+      "AspNetUsers.New",
+      "AspNetRoles.New",
+      "AspNetUserRoles.New",
+      "AspNetUsers.Update",
+      "AspNetUsers.Update",
+      "AspNetUserClaims.New",
+      "AspNetUserClaims.Delete",
+      "AspNetUsers.Update",
+      "AspNetUsers.Update",
+      "AspNetUserClaims.New",
+      "AspNetUserLogins.New",
+      "AspNetUserLogins.New",
+      "AspNetUserLogins.Delete",
+      "AspNetUsers.Update",
+      "AspNetUserRoles.Delete",
+      "AspNetUsers.Update"
+    ]
+  }
+}

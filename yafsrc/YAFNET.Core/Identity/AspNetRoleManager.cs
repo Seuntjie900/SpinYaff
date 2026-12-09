@@ -33,7 +33,7 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// The asp net role manager.
 /// </summary>
-public class AspNetRoleManager : RoleManager<AspNetRoles>, IAspNetRoleManager
+internal class AspNetRoleManager : RoleManager<AspNetRoles>, IAspNetRoleManager
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AspNetRoleManager"/> class.

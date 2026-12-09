@@ -22,13 +22,14 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -39,7 +40,7 @@ public static class UserGroupRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<UserGroup> repository)
+        extension(IRepository<UserGroup> repository)
     {
         /// <summary>
         /// Gets the User Groups by User Id
@@ -49,12 +50,7 @@ public static class UserGroupRepositoryExtensions
         /// </param>
         public List<Group> List(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserGroup>();
-
-            expression.Join<Group>((a, b) => b.ID == a.GroupID).Where<UserGroup>((a) => a.UserID == userId)
-                .Select<Group>(b => b);
-
-            return repository.DbAccess.Execute(db => db.Connection.Select<Group>(expression));
+            return repository.Stores.Get<IUserGroupStore>().List(userId);
         }
 
         /// <summary>
@@ -68,7 +64,7 @@ public static class UserGroupRepositoryExtensions
         /// </param>
         public void Remove(int userId, int groupId)
         {
-            repository.Delete(x => x.GroupID == groupId && x.UserID == userId);
+            repository.Stores.Get<IUserGroupStore>().Remove(userId, groupId);
         }
 
         /// <summary>
@@ -83,20 +79,9 @@ public static class UserGroupRepositoryExtensions
         /// <param name="isMember">
         /// The is Member.
         /// </param>
-        public void AddOrRemove(int userId,
-            int groupId,
-            bool isMember)
+        public void AddOrRemove(int userId, int groupId, bool isMember)
         {
-            if (!isMember)
-            {
-                repository.Remove(userId, groupId);
-                return;
-            }
-
-            if (!repository.Exists(x => x.UserID == userId && x.GroupID == groupId))
-            {
-                repository.Insert(new UserGroup { UserID = userId, GroupID = groupId });
-            }
+            repository.Stores.Get<IUserGroupStore>().AddOrRemove(userId, groupId, isMember);
         }
 
         /// <summary>
@@ -111,78 +96,9 @@ public static class UserGroupRepositoryExtensions
         /// <param name="role">
         /// The role.
         /// </param>
-        public void SetRole(int boardId,
-            int userId,
-            string role)
+        public void SetRole(int boardId, int userId, string role)
         {
-            if (role.IsNotSet())
-            {
-                repository.Delete(x => x.UserID == userId);
-            }
-            else
-            {
-                var group = BoardContext.Current.GetRepository<Group>()
-                    .GetSingle(x => x.BoardID == boardId && x.Name == role);
-
-                int? groupId;
-
-                if (group == null)
-                {
-                    groupId = BoardContext.Current.GetRepository<Group>()
-                        .Insert(new Group { Name = role, BoardID = boardId, Flags = 0 });
-
-                    try
-                    {
-                        var expression = OrmLiteConfig.DialectProvider.SqlExpression<ForumAccess>();
-
-                        expression.Join<Group>((a, b) => b.ID == a.GroupID)
-                            .Where<ForumAccess, Group>((a, b) => b.BoardID == boardId && (b.Flags & 4) == 4)
-                            .GroupBy(a => a.ForumID).Select<ForumAccess>(
-                                a => new { a.ForumID, AccessMaskID = Sql.Min(a.AccessMaskID) });
-
-                        var list = repository.DbAccess.Execute(
-                            db => db.Connection.Select(expression));
-
-                        // -- the new group gets the access of the start group(s)
-                        var forumAccessList = list.Select(
-                            access => new ForumAccess
-                            {
-                                GroupID = groupId.Value, ForumID = access.ForumID, AccessMaskID = access.AccessMaskID
-                            }).ToList();
-
-                        BoardContext.Current.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
-                    }
-                    catch (Exception)
-                    {
-                        var guestAccessMask = BoardContext.Current.GetRepository<AccessMask>()
-                            .GetSingle(a => a.BoardID == boardId && (a.Flags & 4) == 4);
-
-                        var forums = BoardContext.Current.GetRepository<Forum>().ListAll(boardId);
-
-                        var forumAccessList = new List<ForumAccess>();
-
-                        forums.ForEach(
-                            forum => forumAccessList.Add(
-                                new ForumAccess {
-                                    AccessMaskID = guestAccessMask.ID,
-                                    ForumID = forum.Item1.ID,
-                                    GroupID = groupId.Value
-                                }));
-
-                        BoardContext.Current.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
-                    }
-                }
-                else
-                {
-                    groupId = group.ID;
-                }
-
-                // -- user already can be in the group even if Role isn't null, an extra check is required
-                if (!repository.Exists(x => x.UserID == userId && x.GroupID == groupId.Value))
-                {
-                    repository.Insert(new UserGroup { UserID = userId, GroupID = groupId.Value });
-                }
-            }
+            repository.Stores.Get<IUserGroupStore>().SetRole(boardId, userId, role);
         }
 
         /// <summary>
@@ -194,17 +110,9 @@ public static class UserGroupRepositoryExtensions
         /// <returns>
         /// The <see cref="string"/>.
         /// </returns>
-        public async Task<string> GetGroupStyleForUserAsync(int userId)
+        public Task<string> GetGroupStyleForUserAsync(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserGroup>();
-
-            expression.Join<Group>((userGroup, group) => group.ID == userGroup.GroupID)
-                .Where<UserGroup, Group>((userGroup, group) => group.Style != null && userGroup.UserID == userId)
-                .OrderBy<Group>(group => group.SortOrder).Take(1);
-
-            var groups = await repository.DbAccess.ExecuteAsync(db => db.SingleAsync<Group>(expression));
-
-            return groups?.Style;
+            return repository.Stores.Get<IUserGroupStore>().GetGroupStyleForUserAsync(userId);
         }
     }
 }

@@ -36,7 +36,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The Update Search Index task.
 /// </summary>
-public class UpdateSearchIndexTask : LongBackgroundTask
+internal class UpdateSearchIndexTask : LongBackgroundTask
 {
     /// <summary>
     ///   Initializes a new instance of the <see cref = "UpdateSearchIndexTask" /> class.
@@ -74,6 +74,12 @@ public class UpdateSearchIndexTask : LongBackgroundTask
 
             // during the installation (the first page starts the task) the board settings are of no board
             if (BoardContext.Current == null || BoardContext.Current.BoardSettings.BoardId == 0)
+            {
+                return;
+            }
+
+            // the database search keeps its index up to date itself (50-11)
+            if (!this.Get<ISearch>().HasOwnIndex)
             {
                 return;
             }

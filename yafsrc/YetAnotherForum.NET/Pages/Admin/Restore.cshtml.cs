@@ -144,31 +144,10 @@ public class RestoreModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostRestoreTopicAsync(int p, int p2, int topicId, int forumId)
     {
-        var topic = await this.GetBoardTopicAsync(topicId);
-
-        if (topic is null)
+        if (!await this.Get<IRecycleBinService>().RestoreTopicAsync(this.Get<ICurrentForumUser>(), topicId))
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        var getFirstMessage = await this.GetRepository<Message>()
-            .GetSingleAsync(m => m.TopicID == topicId && m.Position == 0);
-
-        if (getFirstMessage != null)
-        {
-            await this.GetRepository<Message>().RestoreAsync(
-                topic.ForumID,
-                topicId,
-                getFirstMessage);
-        }
-
-        var flags = topic.TopicFlags;
-
-        flags.IsDeleted = false;
-
-        await this.GetRepository<Topic>().UpdateOnlyAsync(
-            () => new Topic { Flags = flags.BitValue },
-            t => t.ID == topicId);
 
         this.BindData(p, p2);
 
@@ -185,14 +164,10 @@ public class RestoreModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeleteTopicAsync(int p, int p2, int topicId, int forumId)
     {
-        var topic = await this.GetBoardTopicAsync(topicId);
-
-        if (topic is null)
+        if (!await this.Get<IRecycleBinService>().DeleteTopicAsync(this.Get<ICurrentForumUser>(), topicId))
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        await this.GetRepository<Topic>().DeleteAsync(topic.ForumID, topicId, true);
 
         this.BindData(p, p2);
 
@@ -207,13 +182,7 @@ public class RestoreModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeleteAllTopicsAsync(int p, int p2)
     {
-        var deletedTopics = await this.GetRepository<Topic>()
-            .GetDeletedTopicsAsync(this.PageBoardContext.PageBoardID, this.Filter);
-
-        foreach (var x in deletedTopics.Select(x => x.Item2))
-        {
-            await this.GetRepository<Topic>().DeleteAsync(x.ForumID, x.ID, true);
-        }
+        await this.Get<IRecycleBinService>().DeleteAllTopicsAsync(this.Get<ICurrentForumUser>(), this.Filter);
 
         this.BindData(0, p2);
 
@@ -229,15 +198,7 @@ public class RestoreModel : AdminPage
     public async Task<IActionResult> OnPostDeleteZeroTopicsAsync(int p, int p2)
     {
         // only the topics of the board
-        var boardForums = this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID)
-            .Where(f => f.Item2 != null).Select(f => f.Item2.ID).ToHashSet();
-
-        var deletedTopics = await this.GetRepository<Topic>().GetAsync(t => (t.Flags & 8) == 8 && t.NumPosts.Equals(0));
-
-        foreach (var topic in deletedTopics.Where(t => boardForums.Contains(t.ForumID)))
-        {
-            await this.GetRepository<Topic>().DeleteAsync(topic.ForumID, topic.ID, true);
-        }
+        await this.Get<IRecycleBinService>().DeleteEmptyTopicsAsync(this.Get<ICurrentForumUser>());
 
         this.BindData(p, p2);
 
@@ -255,18 +216,10 @@ public class RestoreModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostRestorePostAsync(int p, int p2, int topicId, int forumId, int messageId)
     {
-        var message = await this.GetRepository<Message>().GetByIdAsync(messageId);
-        var topic = message is null ? null : await this.GetBoardTopicAsync(message.TopicID);
-
-        if (topic is null)
+        if (!await this.Get<IRecycleBinService>().RestorePostAsync(this.Get<ICurrentForumUser>(), messageId))
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        await this.GetRepository<Message>().RestoreAsync(
-            topic.ForumID,
-            topic.ID,
-            message);
 
         this.BindData(p, p2);
 
@@ -284,23 +237,10 @@ public class RestoreModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeletePostAsync(int p, int p2, int topicId, int forumId, int messageId)
     {
-        var message = await this.GetRepository<Message>().GetByIdAsync(messageId);
-        var topic = message is null ? null : await this.GetBoardTopicAsync(message.TopicID);
-
-        if (topic is null)
+        if (!await this.Get<IRecycleBinService>().DeletePostAsync(this.Get<ICurrentForumUser>(), messageId))
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        // delete message
-        await this.GetRepository<Message>().DeleteAsync(
-            topic.ForumID,
-            topic.ID,
-            message,
-            true,
-            string.Empty,
-            true,
-            true);
 
         this.BindData(p, p2);
 
@@ -315,20 +255,7 @@ public class RestoreModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeleteAllPostsAsync(int p, int p2)
     {
-        var messages = this.GetRepository<Message>()
-            .GetDeletedMessages(this.PageBoardContext.PageBoardID);
-
-        foreach (var x in messages)
-        {
-            await this.GetRepository<Message>().DeleteAsync(
-                x.Item1.ID,
-                x.Item3.TopicID,
-                x.Item3,
-                true,
-                string.Empty,
-                true,
-                true);
-        }
+        await this.Get<IRecycleBinService>().DeleteAllPostsAsync(this.Get<ICurrentForumUser>());
 
         this.BindData(p, 0);
 
@@ -371,8 +298,11 @@ public class RestoreModel : AdminPage
     /// </param>
     private void BindDeletedTopics(int p)
     {
-        var deletedTopics =
-            this.GetRepository<Topic>().GetDeletedTopicsPaged(this.PageBoardContext.PageBoardID, this.Filter, p - 1, this.Size);
+        var deletedTopics = this.Get<IRecycleBinService>().GetDeletedTopicsPaged(
+            this.Get<ICurrentForumUser>(),
+            this.Filter,
+            p - 1,
+            this.Size);
 
         this.DeletedTopics = deletedTopics;
     }
@@ -385,32 +315,12 @@ public class RestoreModel : AdminPage
     /// </param>
     private void BindDeletedMessages(int p2)
     {
-        var deletedMessages = this.GetRepository<Message>()
-            .GetDeletedMessagesPaged(this.PageBoardContext.PageBoardID, p2 - 1, this.MessagesPageSize);
+        var deletedMessages = this.Get<IRecycleBinService>().GetDeletedMessagesPaged(
+            this.Get<ICurrentForumUser>(),
+            p2 - 1,
+            this.MessagesPageSize);
 
         this.DeletedMessages = deletedMessages;
-    }
-
-    /// <summary>
-    /// Gets the topic if it belongs to the current board (the ids are sent by the client).
-    /// </summary>
-    /// <param name="topicId">The topic identifier.</param>
-    /// <returns>The topic or null.</returns>
-    private async Task<Topic> GetBoardTopicAsync(int topicId)
-    {
-        var topic = await this.GetRepository<Topic>().GetByIdAsync(topicId);
-
-        if (topic is null)
-        {
-            return null;
-        }
-
-        var forum = await this.GetRepository<Forum>().GetByIdAsync(topic.ForumID);
-
-        return forum != null && await this.GetRepository<Category>().ExistsAsync(
-                   c => c.ID == forum.CategoryID && c.BoardID == this.PageBoardContext.PageBoardID)
-                   ? topic
-                   : null;
     }
 
     /// <summary>

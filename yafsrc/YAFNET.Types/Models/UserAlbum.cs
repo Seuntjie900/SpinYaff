@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,21 +33,16 @@ public class UserAlbum : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("AlbumID")]
-    [AutoIncrement]
-    [Index]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the title.
     /// </summary>
-    [StringLength(255)]
     public string Title { get; set; }
 
     /// <summary>
@@ -60,6 +53,5 @@ public class UserAlbum : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the updated.
     /// </summary>
-    [Required]
     public DateTime Updated { get; set; }
 }

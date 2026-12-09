@@ -22,13 +22,14 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -39,7 +40,7 @@ public static class WatchForumRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<WatchForum> repository)
+        extension(IRepository<WatchForum> repository)
     {
         /// <summary>
         /// Add a new WatchForum
@@ -50,11 +51,9 @@ public static class WatchForumRepositoryExtensions
         /// <param name="forumId">
         /// The forum id.
         /// </param>
-        public async Task AddAsync(int userId, int forumId)
+        public Task AddAsync(int userId, int forumId)
         {
-            var watchForum = new WatchForum { ForumID = forumId, UserID = userId, Created = DateTime.UtcNow };
-
-            await repository.InsertAsync(watchForum);
+            return repository.Stores.Get<IWatchForumStore>().AddAsync(userId, forumId);
         }
 
         /// <summary>
@@ -69,11 +68,9 @@ public static class WatchForumRepositoryExtensions
         /// <returns>
         /// The <see cref="int"/>.
         /// </returns>
-        public async Task<int?> CheckAsync(int userId, int forumId)
+        public Task<int?> CheckAsync(int userId, int forumId)
         {
-            var forum = await repository.GetSingleAsync(w => w.UserID == userId && w.ForumID == forumId);
-
-            return forum?.ID;
+            return repository.Stores.Get<IWatchForumStore>().CheckAsync(userId, forumId);
         }
 
         /// <summary>
@@ -88,16 +85,9 @@ public static class WatchForumRepositoryExtensions
         /// <param name="pageSize">
         /// The page Size.
         /// </param>
-        public Task<List<WatchForum>> ListAsync(int userId,
-            int pageIndex = 0,
-            int pageSize = 10000000)
+        public Task<List<WatchForum>> ListAsync(int userId, int pageIndex = 0, int pageSize = 10000000)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<WatchForum>();
-
-            expression.Join<Forum>((a, b) => b.ID == a.ForumID).Where<WatchForum>(b => b.UserID == userId)
-                .OrderByDescending(item => item.ID).Page(pageIndex + 1, pageSize);
-
-            return repository.DbAccess.ExecuteAsync(db => db.LoadSelectAsync(expression));
+            return repository.Stores.Get<IWatchForumStore>().ListAsync(userId, pageIndex, pageSize);
         }
     }
 }

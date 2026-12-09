@@ -22,15 +22,14 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
+
+using System.ComponentModel.DataAnnotations;
 
 /// <summary>
 /// A class which represents the DeviceSubscription table.
 /// </summary>
 [Serializable]
-[CompositePrimaryKey(nameof(UserID), nameof(Device))]
 public class DeviceSubscription : IEntity, IHaveBoardID
 {
     /// <summary>
@@ -39,7 +38,6 @@ public class DeviceSubscription : IEntity, IHaveBoardID
     /// <value>
     /// The device.
     /// </value>
-    [Required]
     public string Device { get; set; }
 
     /// <summary>
@@ -48,23 +46,16 @@ public class DeviceSubscription : IEntity, IHaveBoardID
     /// <value>
     /// The user agent.
     /// </value>
-    [Required]
     public string UserAgent { get; set; }
 
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
-    [Index]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [References(typeof(Board))]
-    [Required]
-    [Index]
     public int BoardID { get; set; }
 
     /// <summary>
@@ -74,7 +65,6 @@ public class DeviceSubscription : IEntity, IHaveBoardID
     /// The end point.
     /// </value>
     [Required]
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string EndPoint { get; set; }
 
     /// <summary>

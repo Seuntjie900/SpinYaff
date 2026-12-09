@@ -22,7 +22,7 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using System.ComponentModel;
 
 namespace YAF.Types.Models;
 
@@ -30,12 +30,12 @@ namespace YAF.Types.Models;
 /// A class which represents the MessageReportedAudit table.
 /// </summary>
 [Serializable]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class MessageReportedAudit : IEntity
 {
     /// <summary>
     /// Gets or sets the log id.
     /// </summary>
-    [AutoIncrement]
     public int LogID { get; set; }
 
     /// <summary>
@@ -46,8 +46,6 @@ public class MessageReportedAudit : IEntity
     /// <summary>
     /// Gets or sets the message id.
     /// </summary>
-    [References(typeof(MessageReported))]
-    [Required]
     public int MessageID { get; set; }
 
     /// <summary>
@@ -58,13 +56,10 @@ public class MessageReportedAudit : IEntity
     /// <summary>
     /// Gets or sets the reported number.
     /// </summary>
-    [Required]
-    [Default(1)]
     public int ReportedNumber { get; set; }
 
     /// <summary>
     /// Gets or sets the report text (the texts of all reports of the user, every report is added).
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string ReportText { get; set; }
 }

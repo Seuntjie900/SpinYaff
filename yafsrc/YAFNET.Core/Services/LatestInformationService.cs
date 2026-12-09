@@ -39,7 +39,7 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// Latest Information service class
 /// </summary>
-public class LatestInformationService : IHaveServiceLocator, ILatestInformationService
+internal class LatestInformationService : IHaveServiceLocator, ILatestInformationService
 {
     /// <summary>
     /// The release package name for each database provider.
@@ -115,7 +115,7 @@ public class LatestInformationService : IHaveServiceLocator, ILatestInformationS
 
         try
         {
-            providerName = this.Get<IDbAccess>().Information.ProviderName;
+            providerName = this.Get<BoardConfiguration>().ConnectionProviderName;
         }
         catch (Exception x)
         {

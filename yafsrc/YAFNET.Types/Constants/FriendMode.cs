@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Indicates the mode of Friend list.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public enum FriendMode
 {
     /// <summary>

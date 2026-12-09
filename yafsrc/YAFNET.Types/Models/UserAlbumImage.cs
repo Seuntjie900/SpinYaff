@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
@@ -35,58 +33,46 @@ public class UserAlbumImage : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("ImageID")]
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the reference user album.
     /// </summary>
     /// <value>The user album.</value>
-    [Reference]
     public UserAlbum UserAlbum { get; set; }
 
     /// <summary>
     /// Gets or sets the album id.
     /// </summary>
-    [References(typeof(UserAlbum))]
-    [Required]
     public int AlbumID { get; set; }
 
     /// <summary>
     /// Gets or sets the caption.
     /// </summary>
-    [StringLength(255)]
     public string Caption { get; set; }
 
     /// <summary>
     /// Gets or sets the file name.
     /// </summary>
-    [Required]
-    [StringLength(255)]
     public string FileName { get; set; }
 
     /// <summary>
     /// Gets or sets the bytes.
     /// </summary>
-    [Required]
     public int Bytes { get; set; }
 
     /// <summary>
     /// Gets or sets the content type.
     /// </summary>
-    [StringLength(50)]
     public string ContentType { get; set; }
 
     /// <summary>
     /// Gets or sets the uploaded.
     /// </summary>
-    [Required]
     public DateTime Uploaded { get; set; }
 
     /// <summary>
     /// Gets or sets the downloads.
     /// </summary>
-    [Required]
     public int Downloads { get; set; }
 }

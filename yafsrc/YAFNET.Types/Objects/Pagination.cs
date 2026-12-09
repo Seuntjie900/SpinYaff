@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The Pagination Object
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class Pagination
 {
     public int TotalRows { get; set; }

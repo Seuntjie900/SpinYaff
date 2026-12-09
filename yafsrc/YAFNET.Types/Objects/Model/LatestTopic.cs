@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects.Model;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The latest topic.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class LatestTopic
 {
     /// <summary>

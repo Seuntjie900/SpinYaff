@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -32,6 +34,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The IP Info Service interface.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IIpInfoService
 {
     /// <summary>

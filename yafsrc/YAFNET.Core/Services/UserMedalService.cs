@@ -34,7 +34,7 @@ using YAF.Types.Models;
 /// <summary>
 /// Class to get the User Medals
 /// </summary>
-public class UserMedalService : IUserMedalService, IHaveServiceLocator
+internal class UserMedalService : IUserMedalService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="UserMedalService"/> class.

@@ -31,7 +31,7 @@ using YAF.Types.Attributes;
 /// <summary>
 /// The base forum module.
 /// </summary>
-public abstract class BaseForumModule : IBaseForumModule, IHaveServiceLocator, IHaveLocalization
+internal abstract class BaseForumModule : IBaseForumModule, IHaveServiceLocator, IHaveLocalization
 {
     /// <summary>
     ///   Gets a value indicating whether Active.

@@ -27,7 +27,8 @@ namespace YAF.Tests.Data;
 using System.IO;
 using System.Threading.Tasks;
 
-using YAF.Data.Sqlite;
+using YAF.Data.EF.Sqlite;
+using YAF.Data.Legacy.Sqlite;
 using YAF.Tests.TestInfrastructure;
 
 /// <summary>
@@ -92,40 +93,29 @@ public class SqliteConnectionSettingsTests
 #endif
 
     [Test]
-    [Description("The database file is switched to the WAL journal mode, unless the connection string sets a journal mode")]
-    public void Wal_Journal_Mode_Is_Set_Once()
+    [Description("The EF provider init (first use of the database) switches the database file to WAL, the mode is stored in the file; a journal mode of the connection string is kept")]
+    public void Provider_Init_Sets_Wal_Test()
     {
-        var file = Path.Combine(Path.GetTempPath(), $"yaf-wal-{Guid.NewGuid():N}.db");
+        var file = Path.Combine(Path.GetTempPath(), $"yaf-wal-init-{Guid.NewGuid():N}.db");
+        var other = Path.Combine(Path.GetTempPath(), $"yaf-wal-own-{Guid.NewGuid():N}.db");
 
         try
         {
-            var connectionString = $"Data Source={file};Pooling=False";
+            var provider = new SqliteYafDbProvider(SqliteYafDbProvider.MicrosoftDataSqlite);
 
-            using (var connection = new SQLiteConnection(connectionString))
-            {
-                connection.Open();
+            provider.Initialize($"Data Source={file};Version=3;");
 
-                SqliteDbInformation.EnableWalJournalMode(connection, connectionString).Should().BeTrue();
-            }
+            JournalMode(file).Should().Be("wal");
 
-            // the mode is stored in the file, a new connection has it without any setting
-            using (var connection = new SQLiteConnection(connectionString))
-            {
-                connection.Open();
+            provider.Initialize($"Data Source={other};Journal Mode=Delete");
 
-                using var command = connection.CreateCommand();
-                command.CommandText = "PRAGMA journal_mode;";
-                command.ExecuteScalar().Should().Be("wal");
-
-                SqliteDbInformation.EnableWalJournalMode(connection, $"{connectionString};Journal Mode=Delete")
-                    .Should().BeFalse("the admin set an own journal mode");
-            }
+            JournalMode(other).Should().Be("delete", "the admin set an own journal mode");
         }
         finally
         {
             SQLiteConnection.ClearAllPools();
 
-            foreach (var name in new[] { file, $"{file}-wal", $"{file}-shm" })
+            foreach (var name in new[] { file, $"{file}-wal", $"{file}-shm", other, $"{other}-wal", $"{other}-shm" })
             {
                 if (File.Exists(name))
                 {
@@ -135,41 +125,20 @@ public class SqliteConnectionSettingsTests
         }
     }
 
-    [Test]
-    [Description("The provider init (first use of the database) switches the database file to WAL")]
-    public void Provider_Init_Sets_Wal_Test()
+    /// <summary>
+    /// Reads the journal mode of a database file with a new connection.
+    /// </summary>
+    /// <param name="file">The database file.</param>
+    /// <returns>The journal mode.</returns>
+    private static object JournalMode(string file)
     {
-        var file = Path.Combine(Path.GetTempPath(), $"yaf-wal-init-{Guid.NewGuid():N}.db");
+        using var connection = new SQLiteConnection($"Data Source={file};Pooling=False");
+        connection.Open();
 
-        try
-        {
-            var connectionString = $"Data Source={file};Version=3;";
+        using var command = connection.CreateCommand();
+        command.CommandText = "PRAGMA journal_mode;";
 
-            var dbAccess = new SqliteDbAccess(_ => SQLiteFactory.Instance);
-            dbAccess.Information.ConnectionString = () => SqliteDbInformation.WithConcurrencySettings(connectionString);
-
-            new SetSqliteDialectEvent().Handle(
-                new YAF.Core.Events.InitDatabaseProviderEvent(SqliteDbAccess.ProviderTypeName, dbAccess));
-
-            using var connection = new SQLiteConnection(SqliteDbInformation.WithConcurrencySettings(connectionString));
-            connection.Open();
-
-            using var command = connection.CreateCommand();
-            command.CommandText = "PRAGMA journal_mode;";
-            command.ExecuteScalar().Should().Be("wal");
-        }
-        finally
-        {
-            SQLiteConnection.ClearAllPools();
-
-            foreach (var name in new[] { file, $"{file}-wal", $"{file}-shm" })
-            {
-                if (File.Exists(name))
-                {
-                    File.Delete(name);
-                }
-            }
-        }
+        return command.ExecuteScalar();
     }
 
     [Test]

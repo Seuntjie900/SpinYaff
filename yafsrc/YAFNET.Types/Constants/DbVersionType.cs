@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The Database version type.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public enum DbVersionType
 {
     /// <summary>

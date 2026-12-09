@@ -32,7 +32,7 @@ using YAF.Types.Models;
 /// <summary>
 ///     YAF Read Tracking Methods
 /// </summary>
-public class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
+internal class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="ReadTrackCurrentUser" /> class.

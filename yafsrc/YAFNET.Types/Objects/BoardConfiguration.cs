@@ -24,11 +24,14 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 using YAF.Types.Constants;
 
 /// <summary>
 ///    Board Configuration from the AppSettings
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class BoardConfiguration
 {
     /// <summary>
@@ -281,4 +284,12 @@ public class BoardConfiguration
     /// </summary>
     /// <value>The pg_dump path.</value>
     public string PgDumpPath { get; set; } = "pg_dump";
+
+    /// <summary>
+    /// The provider of the search: Lucene (an index on disk) or Database (the full-text search of the database, only
+    /// PostgreSQL; 50-11).
+    ///
+    /// ** Defaults to: Lucene  **
+    /// </summary>
+    public SearchProvider SearchProvider { get; set; } = SearchProvider.Lucene;
 }

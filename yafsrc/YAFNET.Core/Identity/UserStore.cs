@@ -35,7 +35,7 @@ using Microsoft.AspNetCore.Identity;
 /// <summary>
 /// The user store.
 /// </summary>
-public class UserStore : IUserEmailStore<AspNetUsers>,
+internal class UserStore : IUserEmailStore<AspNetUsers>,
                          IUserPhoneNumberStore<AspNetUsers>,
                          IUserTwoFactorStore<AspNetUsers>,
                          IUserPasswordStore<AspNetUsers>,

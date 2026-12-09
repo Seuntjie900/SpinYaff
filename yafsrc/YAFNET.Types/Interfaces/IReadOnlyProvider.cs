@@ -25,11 +25,14 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The read only provider interface.
 /// </summary>
 /// <typeparam name="T">
 /// </typeparam>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IReadOnlyProvider<out T>
 {
     /// <summary>

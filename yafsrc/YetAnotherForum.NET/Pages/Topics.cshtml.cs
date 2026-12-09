@@ -155,7 +155,7 @@ public class TopicsModel : ForumPage
     /// <param name="size">
     /// The page size to load.
     /// </param>
-    public IActionResult OnGetLoadMoreTopics(int pageIndex, int show, int size)
+    public async Task<IActionResult> OnGetLoadMoreTopicsAsync(int pageIndex, int show, int size)
     {
         if (!this.PageBoardContext.ForumReadAccess)
         {
@@ -170,13 +170,12 @@ public class TopicsModel : ForumPage
         // option 0 shows all topics, option n the topics of the last days[n - 1] days
         int[] days = [1, 2, 7, 14, 31, 2 * 31, 6 * 31, 365];
 
-        var topics = this.GetRepository<Topic>().ListPaged(
+        var topics = await this.Get<ITopicQueryService>().GetTopicsAsync(
+            this.Get<ICurrentForumUser>(),
             this.PageBoardContext.PageForumID,
-            this.PageBoardContext.PageUserID,
             show <= 0 || show > days.Length ? DateTimeHelper.SqlDbMinTime() : DateTime.UtcNow.AddDays(-days[show - 1]),
             page,
-            size,
-            this.PageBoardContext.BoardSettings.UseReadTrackingByDatabase);
+            size);
 
         return new PartialViewResult
         {
@@ -193,21 +192,20 @@ public class TopicsModel : ForumPage
     /// <param name="size">
     /// The page size.
     /// </param>
-    public IActionResult OnGetLiveTopics(int show, int size)
+    public async Task<IActionResult> OnGetLiveTopicsAsync(int show, int size)
     {
         if (!this.PageBoardContext.ForumReadAccess)
         {
             return this.NotFound();
         }
 
-        var announcements = this.GetRepository<Topic>().ListAnnouncementsPaged(
+        var announcements = await this.Get<ITopicQueryService>().GetAnnouncementsAsync(
+            this.Get<ICurrentForumUser>(),
             this.PageBoardContext.PageForumID,
-            this.PageBoardContext.PageUserID,
             0,
-            10,
-            this.PageBoardContext.BoardSettings.UseReadTrackingByDatabase);
+            10);
 
-        var result = this.OnGetLoadMoreTopics(0, show, size);
+        var result = await this.OnGetLoadMoreTopicsAsync(0, show, size);
 
         if (result is not PartialViewResult { ViewData.Model: List<PagedTopic> topics } partial)
         {
@@ -288,22 +286,15 @@ public class TopicsModel : ForumPage
             return;
         }
 
-        var watchForumId = await this.GetRepository<WatchForum>().CheckAsync(this.PageBoardContext.PageUserID, this.PageBoardContext.PageForumID);
+        // toggles the watch of the forum
+        var forumQuery = this.Get<IForumQueryService>();
+        var actor = this.Get<ICurrentForumUser>();
 
-        if (watchForumId.HasValue)
-        {
-            await this.GetRepository<WatchForum>().DeleteAsync(
-                w => w.ForumID == this.PageBoardContext.PageForumID
-                     && w.UserID == this.PageBoardContext.PageUserID);
+        var watching = await forumQuery.IsWatchingForumAsync(actor, this.PageBoardContext.PageForumID);
 
-            this.PageBoardContext.Notify(this.GetText("INFO_UNWATCH_FORUM"), MessageTypes.success);
-        }
-        else
-        {
-            await this.GetRepository<WatchForum>().AddAsync(this.PageBoardContext.PageUserID, this.PageBoardContext.PageForumID);
+        await forumQuery.SetForumWatchAsync(actor, this.PageBoardContext.PageForumID, !watching);
 
-            this.PageBoardContext.Notify(this.GetText("INFO_WATCH_FORUM"), MessageTypes.success);
-        }
+        this.PageBoardContext.Notify(this.GetText(watching ? "INFO_UNWATCH_FORUM" : "INFO_WATCH_FORUM"), MessageTypes.success);
 
         await this.BindDataAsync();
     }
@@ -344,22 +335,20 @@ public class TopicsModel : ForumPage
             this.SubForums = forums;
         }
 
-        this.Announcements = this.GetRepository<Topic>().ListAnnouncementsPaged(
+        this.Announcements = await this.Get<ITopicQueryService>().GetAnnouncementsAsync(
+            this.Get<ICurrentForumUser>(),
             this.PageBoardContext.PageForumID,
-            this.PageBoardContext.PageUserID,
             0,
-            10,
-            this.PageBoardContext.BoardSettings.UseReadTrackingByDatabase);
+            10);
 
         // option 0 shows all topics, option n the topics of the last days[n - 1] days
         int[] days = [1, 2, 7, 14, 31, 2 * 31, 6 * 31, 365];
 
-        this.Topics = this.GetRepository<Topic>().ListPaged(
+        this.Topics = await this.Get<ITopicQueryService>().GetTopicsAsync(
+            this.Get<ICurrentForumUser>(),
             this.PageBoardContext.PageForumID,
-            this.PageBoardContext.PageUserID,
             this.ShowTopicListSelected <= 0 || this.ShowTopicListSelected > days.Length ? DateTimeHelper.SqlDbMinTime() : DateTime.UtcNow.AddDays(-days[this.ShowTopicListSelected - 1]),
             this.PageBoardContext.PageIndex,
-            this.Size,
-            this.PageBoardContext.BoardSettings.UseReadTrackingByDatabase);
+            this.Size);
     }
 }

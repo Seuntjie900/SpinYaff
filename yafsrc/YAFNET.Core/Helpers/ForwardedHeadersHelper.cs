@@ -36,7 +36,7 @@ using Microsoft.AspNetCore.HttpOverrides;
 /// X-Forwarded-Proto, X-Real-IP) are only used when the request comes from a trusted proxy, otherwise every
 /// client could send any address (and bypass IP bans, the IP checks of guest posts, ...).
 /// </summary>
-public static class ForwardedHeadersHelper
+internal static class ForwardedHeadersHelper
 {
     /// <summary>
     /// Loopback and private networks are always trusted (a proxy on the same host, in the LAN or in docker).

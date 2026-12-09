@@ -41,6 +41,7 @@ using YAF.Types.Extensions;
 using YAF.Types.Modals;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
+using YAF.ViewComponents;
 
 /// <summary>
 /// The Posts list page
@@ -115,7 +116,7 @@ public class PostsModel : ForumPage
     /// <summary>
     /// The on get.
     /// </summary>
-    public IActionResult OnGet(string name, int t, int? p = null, int? m = null)
+    public async Task<IActionResult> OnGetAsync(string name, int t, int? p = null, int? m = null)
     {
         // in case topic is deleted or not existent
         if (this.PageBoardContext.PageTopic is null)
@@ -125,12 +126,8 @@ public class PostsModel : ForumPage
 
         this.Get<ISessionService>().SetPageData(new List<PagedMessage>());
 
-        if (!this.PageBoardContext.IsGuest && this.PageBoardContext.PageUser.Activity)
-        {
-            this.GetRepository<Activity>().UpdateTopicNotification(
-                this.PageBoardContext.PageUserID,
-                this.PageBoardContext.PageTopicID);
-        }
+        // the notifications of the topic are seen (members with the activity stream)
+        this.Get<ITopicQueryService>().MarkTopicNotificationsSeen(this.Get<ICurrentForumUser>(), this.PageBoardContext.PageTopicID);
 
         if (this.PageBoardContext.IsGuest && !this.PageBoardContext.ForumReadAccess)
         {
@@ -169,7 +166,7 @@ public class PostsModel : ForumPage
                                 ? $"{topicSubject} - <em>{this.Get<IBadWordReplace>().ReplaceHtml(this.HtmlEncode(this.PageBoardContext.PageTopic.Description))}</em>"
                                 : topicSubject;
 
-        return this.BindData(p, m);
+        return await this.BindDataAsync(p, m);
     }
 
     /// <summary>
@@ -178,7 +175,7 @@ public class PostsModel : ForumPage
     /// </summary>
     /// <param name="pageIndex">The zero-based page index shown by the client ("page" is the route value of the razor page).</param>
     /// <param name="after">The id of the last post shown by the client.</param>
-    public IActionResult OnGetNewPosts(int pageIndex, int after)
+    public async Task<IActionResult> OnGetNewPostsAsync(int pageIndex, int after)
     {
         if (this.PageBoardContext.PageTopic is null || !this.PageBoardContext.ForumReadAccess)
         {
@@ -192,16 +189,14 @@ public class PostsModel : ForumPage
 
         this.Size = this.PageBoardContext.BoardSettings.PostsPerPage;
 
-        var postList = this.GetRepository<Message>().PostListPaged(
+        var postList = await this.Get<ITopicQueryService>().GetPostsAsync(
+            this.Get<ICurrentForumUser>(),
             this.PageBoardContext.PageTopicID,
-            this.PageBoardContext.PageUserID,
-            false,
-            showDeleted,
-            DateTimeHelper.SqlDbMinTime(),
-            DateTime.UtcNow,
             page,
             this.Size,
-            0);
+            0,
+            false,
+            showDeleted);
 
         if (postList.Count > 0 && postList[0].TotalRows > (page + 1) * this.Size)
         {
@@ -246,16 +241,9 @@ public class PostsModel : ForumPage
     /// (the option of the dialog decides, an unchecked option removed the watch of the topic).
     /// </summary>
     /// <returns>Returns the quick reply dialog.</returns>
-    public async Task<QuickReplyModal> CreateQuickReplyAsync()
+    public Task<QuickReplyModal> CreateQuickReplyAsync()
     {
-        return new QuickReplyModal
-        {
-            TopicWatch = !this.PageBoardContext.IsGuest
-                         && (this.PageBoardContext.PageUser.AutoWatchTopics
-                             || (await this.GetRepository<WatchTopic>().CheckAsync(
-                                     this.PageBoardContext.PageUserID,
-                                     this.PageBoardContext.PageTopicID)).HasValue)
-        };
+        return TopicDiscussionViewComponent.CreateQuickReplyAsync(this.PageBoardContext, this.PageBoardContext.PageTopicID);
     }
 
     /// <summary>
@@ -285,9 +273,12 @@ public class PostsModel : ForumPage
     /// <summary>
     /// The Previous topic click.
     /// </summary>
-    public IActionResult OnPostPrevTopic()
+    public async Task<IActionResult> OnPostPrevTopicAsync()
     {
-        var previousTopic = this.GetRepository<Topic>().FindPrevious(this.PageBoardContext.PageTopic);
+        var previousTopic = await this.Get<ITopicQueryService>().GetAdjacentTopicAsync(
+                                this.Get<ICurrentForumUser>(),
+                                this.PageBoardContext.PageTopicID,
+                                false);
 
         if (previousTopic is null)
         {
@@ -304,16 +295,15 @@ public class PostsModel : ForumPage
     /// </summary>
     public async Task<IActionResult> OnPostTrackTopicAsync()
     {
-        // guests can't watch topics (the button is not shown to them)
-        if (this.PageBoardContext.IsGuest)
+        // guests can't watch topics (the button is not shown to them), a topic is watched once
+        var result = await this.Get<ITopicService>().SetWatchAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageTopicID,
+                         true);
+
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
-        // a topic is watched once (the page can be outdated, e.g. a second tab)
-        if (!await this.HandleWatchTopicAsync())
-        {
-            await this.GetRepository<WatchTopic>().AddAsync(this.PageBoardContext.PageUserID, this.PageBoardContext.PageTopicID);
         }
 
         this.PageBoardContext.SessionNotify(this.GetText("INFO_WATCH_TOPIC"), MessageTypes.warning);
@@ -326,10 +316,12 @@ public class PostsModel : ForumPage
     /// <summary>
     /// Un-Watch Topic
     /// </summary>
-    public IActionResult OnPostUnTrackTopic()
+    public async Task<IActionResult> OnPostUnTrackTopicAsync()
     {
-        this.GetRepository<WatchTopic>().Delete(
-            w => w.TopicID == this.PageBoardContext.PageTopicID && w.UserID == this.PageBoardContext.PageUserID);
+        await this.Get<ITopicService>().SetWatchAsync(
+            this.Get<ICurrentForumUser>(),
+            this.PageBoardContext.PageTopicID,
+            false);
 
         this.PageBoardContext.SessionNotify(this.GetText("INFO_UNWATCH_TOPIC"), MessageTypes.info);
 
@@ -341,18 +333,23 @@ public class PostsModel : ForumPage
     /// <summary>
     /// The unlock topic click.
     /// </summary>
-    public IActionResult OnPostUnlockTopic()
+    public async Task<IActionResult> OnPostUnlockTopicAsync()
     {
+        // only moderators of the forum (the service also lets board admins)
         if (!this.PageBoardContext.ForumModeratorAccess)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        var flags = this.PageBoardContext.PageTopic.TopicFlags;
+        var result = await this.Get<ITopicService>().SetLockedAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageTopicID,
+                         false);
 
-        flags.IsLocked = false;
-
-        this.GetRepository<Topic>().Lock(this.PageBoardContext.PageTopicID, flags.BitValue);
+        if (!result.Succeeded)
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
 
         this.PageBoardContext.SessionNotify(this.GetText("INFO_TOPIC_UNLOCKED"), MessageTypes.info);
 
@@ -364,12 +361,12 @@ public class PostsModel : ForumPage
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private IActionResult BindData(int? p = null, int? m = null)
+    private async Task<IActionResult> BindDataAsync(int? p = null, int? m = null)
     {
         var showDeleted = this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess ||
                           this.PageBoardContext.BoardSettings.ShowDeletedMessagesToAll;
 
-        var findMessageId = this.GetFindMessageId(showDeleted, out var messagePosition, p, m);
+        var (findMessageId, messagePosition) = await this.GetFindMessageIdAsync(p, m);
 
         // the first message is on the first page, whatever page the url contains
         if (findMessageId > 0 && messagePosition == 0)
@@ -381,16 +378,14 @@ public class PostsModel : ForumPage
         this.Get<IReadTrackCurrentUser>().SetTopicRead(this.PageBoardContext.PageTopicID);
         this.Size = this.PageBoardContext.BoardSettings.PostsPerPage;
 
-        var postList = this.GetRepository<Message>().PostListPaged(
+        var postList = await this.Get<ITopicQueryService>().GetPostsAsync(
+            this.Get<ICurrentForumUser>(),
             this.PageBoardContext.PageTopicID,
-            this.PageBoardContext.PageUserID,
-            !this.PageBoardContext.IsCrawler,
-            showDeleted,
-            DateTimeHelper.SqlDbMinTime(),
-            DateTime.UtcNow,
             this.PageBoardContext.PageIndex,
             this.Size,
-            messagePosition);
+            messagePosition,
+            !this.PageBoardContext.IsCrawler,
+            showDeleted);
 
         if (postList.Count == 0)
         {
@@ -445,12 +440,22 @@ public class PostsModel : ForumPage
     /// </summary>
     public async Task<IActionResult> OnPostDeleteTopicAsync()
     {
+        // only moderators of the forum (the service also lets board admins)
         if (!this.PageBoardContext.ForumModeratorAccess)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        await this.GetRepository<Topic>().DeleteAsync(this.PageBoardContext.PageForumID, this.PageBoardContext.PageTopicID, true);
+        // the delete button of the topic erases the topic
+        var result = await this.Get<ITopicService>().DeleteTopicAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageTopicID,
+                         true);
+
+        if (!result.Succeeded)
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
 
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Topics,
@@ -488,19 +493,24 @@ public class PostsModel : ForumPage
     /// <summary>
     /// The lock topic click.
     /// </summary>
-    public IActionResult OnPostLockTopic()
+    public async Task<IActionResult> OnPostLockTopicAsync()
     {
+        // only moderators of the forum (the service also lets board admins)
         if (!this.PageBoardContext.ForumModeratorAccess)
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        var result = await this.Get<ITopicService>().SetLockedAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageTopicID,
+                         true);
+
+        if (!result.Succeeded)
         {
             // "You are not a forum moderator.
             return this.Get<ILinkBuilder>().AccessDenied();
         }
-
-        var flags = this.PageBoardContext.PageTopic.TopicFlags;
-
-        flags.IsLocked = true;
-
-        this.GetRepository<Topic>().Lock(this.PageBoardContext.PageTopicID, flags.BitValue);
 
         this.PageBoardContext.SessionNotify(this.GetText("INFO_TOPIC_LOCKED"), MessageTypes.info);
 
@@ -511,9 +521,12 @@ public class PostsModel : ForumPage
     /// <summary>
     /// The next topic click.
     /// </summary>
-    public IActionResult OnPostNextTopic()
+    public async Task<IActionResult> OnPostNextTopicAsync()
     {
-        var nextTopic = this.GetRepository<Topic>().FindNext(this.PageBoardContext.PageTopic);
+        var nextTopic = await this.Get<ITopicQueryService>().GetAdjacentTopicAsync(
+                            this.Get<ICurrentForumUser>(),
+                            this.PageBoardContext.PageTopicID,
+                            true);
 
         if (nextTopic is null)
         {
@@ -555,29 +568,28 @@ public class PostsModel : ForumPage
     /// <returns>
     /// The get find message id.
     /// </returns>
-    private int GetFindMessageId(
-        bool showDeleted,
-        out int messagePosition,
-        int? p = null,
-        int? m = null)
+    private async Task<(int FindMessageId, int MessagePosition)> GetFindMessageIdAsync(int? p = null, int? m = null)
     {
         var findMessageId = 0;
-        messagePosition = -1;
+        var messagePosition = -1;
+
+        var topicQuery = this.Get<ITopicQueryService>();
+        var actor = this.Get<ICurrentForumUser>();
 
         try
         {
             if (p.HasValue && !m.HasValue)
             {
-                return findMessageId;
+                return (findMessageId, messagePosition);
             }
 
             if (m.HasValue)
             {
-                var unreadFirst = this.GetRepository<Message>().FindUnread(
+                var unreadFirst = await topicQuery.FindMessageAsync(
+                    actor,
                     this.PageBoardContext.PageTopicID,
                     m.Value,
-                    DateTimeHelper.SqlDbMinTime(),
-                    showDeleted);
+                    DateTimeHelper.SqlDbMinTime());
 
                 findMessageId = unreadFirst.MessageID;
                 messagePosition = unreadFirst.MessagePosition;
@@ -593,19 +605,16 @@ public class PostsModel : ForumPage
                         null,
                         null);
 
-                    var unreadFirst = this.GetRepository<Message>().FindUnread(
+                    var unreadFirst = await topicQuery.FindMessageAsync(
+                        actor,
                         this.PageBoardContext.PageTopicID,
                         null,
-                        lastRead,
-                        showDeleted);
+                        lastRead);
 
                     findMessageId = unreadFirst.MessageID;
                     messagePosition = unreadFirst.MessagePosition;
 
-                    if (this.PageBoardContext.PageUser.Activity)
-                    {
-                        this.GetRepository<Activity>().UpdateNotification(this.PageBoardContext.PageUserID, findMessageId);
-                    }
+                    topicQuery.MarkMessageNotificationSeen(actor, findMessageId);
                 }
             }
         }
@@ -614,7 +623,7 @@ public class PostsModel : ForumPage
             this.Get<ILogger<PostsModel>>().Log(this.PageBoardContext.PageUserID, this, x);
         }
 
-        return findMessageId;
+        return (findMessageId, messagePosition);
     }
 
     /// <summary>
@@ -623,19 +632,10 @@ public class PostsModel : ForumPage
     /// <returns>
     /// Returns The handle watch topic.
     /// </returns>
-    public async Task<bool> HandleWatchTopicAsync()
+    public Task<bool> HandleWatchTopicAsync()
     {
-        if (this.PageBoardContext.IsGuest)
-        {
-            return false;
-        }
-
-        var watchTopicId = await this.GetRepository<WatchTopic>().CheckAsync(
-            this.PageBoardContext.PageUserID,
-            this.PageBoardContext.PageTopicID);
-
-        // check if this forum is being watched by this user
-        return watchTopicId.HasValue;
+        // check if this topic is being watched by this user
+        return this.Get<ITopicService>().IsWatchingAsync(this.Get<ICurrentForumUser>(), this.PageBoardContext.PageTopicID);
     }
 
     /// <summary>

@@ -35,7 +35,7 @@ using YAF.Types.Attributes;
 /// Tells a user who is online about the new achievements (the page shows the dialog).
 /// </summary>
 [ExportService(ServiceLifetimeScope.OwnedByContainer)]
-public class AchievementUnlockedNotification : IHaveServiceLocator, IHandleEvent<AchievementUnlockedEvent>
+internal class AchievementUnlockedNotification : IHaveServiceLocator, IHandleEvent<AchievementUnlockedEvent>
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="AchievementUnlockedNotification"/> class.

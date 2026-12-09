@@ -33,6 +33,7 @@ using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Types.Models;
+using YAF.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// The BBCode Admin Edit Page.
@@ -69,55 +70,27 @@ public class EditBBCodeModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostAddAsync()
     {
-        int? id = this.Input.BBCodeId == 0 ? null : this.Input.BBCodeId;
+        var result = await this.Get<IBBCodeAdminService>().SaveAsync(
+            this.Get<ICurrentForumUser>(),
+            new SaveBBCodeCommand(
+                this.Input.BBCodeId == 0 ? null : this.Input.BBCodeId,
+                this.Input.Name,
+                this.Input.Description,
+                this.Input.OnClickJS,
+                this.Input.DisplayJS,
+                this.Input.EditJS,
+                this.Input.DisplayCSS,
+                this.Input.SearchRegEx,
+                this.Input.ReplaceRegEx,
+                this.Input.Variables,
+                this.Input.UseModule,
+                this.Input.UseToolbar,
+                this.Input.ModuleClass,
+                this.Input.ExecOrder));
 
-        // the name is required (an empty name stopped the save with an error)
-        if (this.Input.Name.IsNotSet())
-        {
-            return this.PageBoardContext.Notify(
-                this.GetText("ADMIN_BBCODE_EDIT", "MSG_NAME"),
-                MessageTypes.warning);
-        }
-
-        // an invalid search expression would break the rendering of the posts
-        if (this.Input.SearchRegEx.IsSet() && !ValidationHelper.IsValidRegex(this.Input.SearchRegEx))
-        {
-            return this.PageBoardContext.Notify(
-                this.GetText("ADMIN_REPLACEWORDS_EDIT", "MSG_REGEX_BAD"),
-                MessageTypes.warning);
-        }
-
-        var name = this.Input.Name.Trim();
-
-        // an extension the forum needs keeps its name (a new name would remove it, like a delete)
-        if (id.HasValue)
-        {
-            var code = await this.GetRepository<BBCode>().GetSingleAsync(
-                           x => x.ID == id.Value && x.BoardID == this.PageBoardContext.PageBoardID);
-
-            if (code != null && BBCodeHelper.IsRequiredExtension(code.Name))
-            {
-                name = code.Name;
-            }
-        }
-
-        await this.GetRepository<BBCode>().SaveAsync(
-            id,
-            name,
-            this.Input.Description,
-            this.Input.OnClickJS,
-            this.Input.DisplayJS,
-            this.Input.EditJS,
-            this.Input.DisplayCSS,
-            this.Input.SearchRegEx,
-            this.Input.ReplaceRegEx,
-            this.Input.Variables,
-            this.Input.UseModule,
-            this.Input.UseToolbar,
-            this.Input.ModuleClass,
-            this.Input.ExecOrder);
-
-       return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_BBCodes);
+        return result.Succeeded
+                   ? this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_BBCodes)
+                   : this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
     }
 
     /// <summary>
@@ -134,7 +107,7 @@ public class EditBBCodeModel : AdminPage
             return;
         }
 
-        var code = this.GetRepository<BBCode>().GetById(b.Value);
+        var code = this.Get<IBBCodeAdminService>().Get(this.Get<ICurrentForumUser>(), b.Value);
 
         // fill the control values...
         this.Input.BBCodeId = code.ID;
@@ -180,7 +153,7 @@ public class EditBBCodeModel : AdminPage
         var id = context.HandlerArguments.TryGetValue("b", out var argument) && argument is int argumentId ? argumentId : this.Input?.BBCodeId;
 
         // a negative id is no new item either (it was not checked and the page failed)
-        if (id is not (null or 0) && !this.GetRepository<BBCode>().Exists(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID))
+        if (id is not (null or 0) && !this.Get<IBBCodeAdminService>().IsBoardBBCode(this.Get<ICurrentForumUser>(), id.Value))
         {
             context.Result = this.Get<ILinkBuilder>().AccessDenied();
         }

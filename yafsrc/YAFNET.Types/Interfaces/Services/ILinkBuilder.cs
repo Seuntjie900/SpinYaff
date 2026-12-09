@@ -182,6 +182,15 @@ public interface ILinkBuilder
     string GetLink(ForumPages page, object values);
 
     /// <summary>
+    /// Gets the link to a page by key (a page of the forum or a custom page): the page is in its area (the area of the
+    /// forum, unless the page has its own or the empty area of the root), a name in the values is cleaned for the url.
+    /// </summary>
+    /// <param name="page">The key of the page.</param>
+    /// <param name="values">The route values.</param>
+    /// <returns>The url.</returns>
+    string GetLink(YAF.Types.Pages.PageKey page, object values = null);
+
+    /// <summary>
     /// Gets link to the page with given parameters.
     /// </summary>
     /// <param name="page">
@@ -207,6 +216,14 @@ public interface ILinkBuilder
     string GetAbsoluteLink(ForumPages page, object values);
 
     /// <summary>
+    /// Gets the absolute link to a page by key.
+    /// </summary>
+    /// <param name="page">The key of the page.</param>
+    /// <param name="values">The route values.</param>
+    /// <returns>The url.</returns>
+    string GetAbsoluteLink(YAF.Types.Pages.PageKey page, object values = null);
+
+    /// <summary>
     /// Redirects response to the access denied page.
     /// </summary>
     IActionResult AccessDenied();
@@ -229,6 +246,14 @@ public interface ILinkBuilder
     /// The values.
     /// </param>
     IActionResult Redirect(ForumPages page, object values);
+
+    /// <summary>
+    /// Redirects to a page by key.
+    /// </summary>
+    /// <param name="page">The key of the page.</param>
+    /// <param name="values">The route values.</param>
+    /// <returns>The redirect.</returns>
+    IActionResult Redirect(YAF.Types.Pages.PageKey page, object values = null);
 
     /// <summary>
     /// Redirects response to the info page.

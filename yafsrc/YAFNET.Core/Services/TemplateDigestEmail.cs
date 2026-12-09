@@ -35,7 +35,7 @@ using YAF.Types.Objects.Model;
 /// <summary>
 ///     The digest template email.
 /// </summary>
-public class TemplateDigestEmail : IHaveServiceLocator
+internal class TemplateDigestEmail : IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="TemplateDigestEmail"/> class.

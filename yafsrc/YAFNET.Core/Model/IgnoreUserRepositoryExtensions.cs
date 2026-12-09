@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 Bjï¿½rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -22,12 +22,13 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -36,7 +37,7 @@ using YAF.Types.Models;
 public static class IgnoreUserRepositoryExtensions
 {
     /// <param name="repository">The repository.</param>
-    extension(IRepository<IgnoreUser> repository)
+        extension(IRepository<IgnoreUser> repository)
     {
         /// <summary>
         /// Deletes the specified user identifier.
@@ -44,17 +45,9 @@ public static class IgnoreUserRepositoryExtensions
         /// <param name="userId">The user identifier.</param>
         /// <param name="ignoreUserId">The ignore user identifier.</param>
         /// <returns>Returns if deleting was successfully or not</returns>
-        public async Task<bool> DeleteAsync(int userId,
-            int ignoreUserId)
+        public Task<bool> DeleteAsync(int userId, int ignoreUserId)
         {
-            var success = await repository.DbAccess.ExecuteAsync(
-                              db => db.DeleteAsync<IgnoreUser>(
-                                  x => x.UserID == userId && x.IgnoredUserID == ignoreUserId)) ==
-                          1;
-
-            repository.FireDeleted();
-
-            return success;
+            return repository.Stores.Get<IIgnoreUserStore>().DeleteAsync(userId, ignoreUserId);
         }
 
         /// <summary>
@@ -66,15 +59,9 @@ public static class IgnoreUserRepositoryExtensions
         /// <param name="ignoredUserId">
         /// The ignored user id.
         /// </param>
-        public async Task AddIgnoredUserAsync(int userId,
-            int ignoredUserId)
+        public Task AddIgnoredUserAsync(int userId, int ignoredUserId)
         {
-            var ignoreUser = await repository.GetSingleAsync(i => i.UserID == userId && i.IgnoredUserID == ignoredUserId);
-
-            if (ignoreUser == null)
-            {
-                await repository.InsertAsync(new IgnoreUser { UserID = userId, IgnoredUserID = ignoredUserId });
-            }
+            return repository.Stores.Get<IIgnoreUserStore>().AddIgnoredUserAsync(userId, ignoredUserId);
         }
 
         /// <summary>
@@ -85,11 +72,7 @@ public static class IgnoreUserRepositoryExtensions
         /// </param>
         public Task<List<User>> IgnoredUsersAsync(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<IgnoreUser>();
-
-            expression.Join<User>((i, u) => u.ID == i.IgnoredUserID).Where<IgnoreUser>(u => u.UserID == userId);
-
-            return repository.DbAccess.ExecuteAsync(db => db.SelectAsync<User>(expression));
+            return repository.Stores.Get<IIgnoreUserStore>().IgnoredUsersAsync(userId);
         }
     }
 }

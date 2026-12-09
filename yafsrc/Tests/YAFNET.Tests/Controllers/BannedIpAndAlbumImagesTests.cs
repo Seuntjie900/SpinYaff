@@ -36,7 +36,6 @@ using Microsoft.AspNetCore.Mvc.Routing;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Controllers;
 using YAF.Core.Controllers.Modals;
@@ -353,6 +352,7 @@ public class BannedIpAndAlbumImagesTests
     }
 
     private void Insert<T>(T entity)
+        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
     {
         using var connection = this.db.Open();
         connection.Insert(entity);

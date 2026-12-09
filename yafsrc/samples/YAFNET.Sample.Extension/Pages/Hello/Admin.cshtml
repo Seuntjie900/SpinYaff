@@ -1,0 +1,18 @@
+@page
+@using YAF.Web.HtmlHelpers
+@model Sample.HelloExtension.Pages.Hello.AdminModel
+
+<div class="hello-page">
+    <h2 class="h4">@Html.LocalizedText("HELLO", "ADMIN_TITLE")</h2>
+    <form method="post">
+        <div class="mb-3">
+            <label class="form-label" asp-for="Greeting">@Html.LocalizedText("HELLO", "GREETING")</label>
+            <input class="form-control" asp-for="Greeting" />
+        </div>
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" asp-for="MembersOnly" />
+            <label class="form-check-label" asp-for="MembersOnly">@Html.LocalizedText("HELLO", "MEMBERS_ONLY")</label>
+        </div>
+        <button class="btn btn-primary" type="submit">@Html.LocalizedText("COMMON", "SAVE")</button>
+    </form>
+</div>

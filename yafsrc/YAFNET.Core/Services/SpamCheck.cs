@@ -31,7 +31,7 @@ using YAF.Core.Services.CheckForSpam;
 /// <summary>
 /// PageUser and Content Spam Checking
 /// </summary>
-public class SpamCheck : ISpamCheck, IHaveServiceLocator
+internal class SpamCheck : ISpamCheck, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SpamCheck"/> class.

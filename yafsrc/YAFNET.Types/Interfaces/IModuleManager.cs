@@ -25,6 +25,7 @@
 namespace YAF.Types.Interfaces;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 /// <summary>
 /// The i module manager.
@@ -32,6 +33,7 @@ using System.Collections.Generic;
 /// <typeparam name="TModule">
 /// The module type of this module manager.
 /// </typeparam>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IModuleManager<out TModule>
     where TModule : IModuleDefinition
 {

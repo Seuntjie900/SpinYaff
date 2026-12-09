@@ -22,39 +22,31 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the Replace_Words table.
 /// </summary>
 [Serializable]
-[Alias("Replace_Words")]
 public class ReplaceWords : IEntity, IHaveBoardID, IHaveID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [Required]
-    [Default(1)]
     public int BoardID { get; set; }
 
     /// <summary>
     /// Gets or sets the bad word.
     /// </summary>
-    [StringLength(255)]
     public string BadWord { get; set; }
 
     /// <summary>
     /// Gets or sets the good word.
     /// </summary>
-    [StringLength(255)]
     public string GoodWord { get; set; }
 }

@@ -31,6 +31,7 @@ namespace YAF.Core.Middleware;
 using System.Threading;
 using System.Threading.Tasks;
 
+using YAF.Core.Extensibility;
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -38,7 +39,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The startup initialize Database.
 /// </summary>
-public class InitializeDb : IHaveServiceLocator
+internal class InitializeDb : IHaveServiceLocator
 {
     /// <summary>
     /// The request delegate.
@@ -62,6 +63,16 @@ public class InitializeDb : IHaveServiceLocator
     private readonly static SemaphoreSlim ConfigurationInstallLock = new(1, 1);
 
     /// <summary>
+    /// The extensions were installed or upgraded for the boards (once for the app).
+    /// </summary>
+    private volatile bool extensionsInstalled;
+
+    /// <summary>
+    /// Only one request installs the extensions.
+    /// </summary>
+    private readonly static SemaphoreSlim ExtensionsInstallLock = new(1, 1);
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="InitializeDb"/> class.
     /// </summary>
     /// <param name="next">
@@ -80,6 +91,12 @@ public class InitializeDb : IHaveServiceLocator
     /// Gets or sets ServiceLocator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
+
+    /// <summary>
+    /// Gets the schema store (its connection test, 50-12).
+    /// </summary>
+    private YAF.Types.Interfaces.Data.Stores.IDatabaseSchemaStore SchemaStore =>
+        this.Get<YAF.Types.Interfaces.Data.Stores.IDatabaseSchemaStore>();
 
     /// <summary>
     /// The invoke.
@@ -130,7 +147,7 @@ public class InitializeDb : IHaveServiceLocator
             }
 
             // attempt to init the db...
-            if (!this.Get<IDbAccess>().TestConnection(out var errorString))
+            if (!this.SchemaStore.TestConnection(out var errorString))
             {
                 // unable to connect to the DB...
                 context.Session.SetString("StartupException", errorString);
@@ -174,9 +191,41 @@ public class InitializeDb : IHaveServiceLocator
 
                 this.boardExists = true;
             }
+
+            if (!this.extensionsInstalled)
+            {
+                await this.InstallExtensionsAsync();
+            }
         }
 
         await this.requestDelegate(context);
+    }
+
+    /// <summary>
+    /// Installs or upgrades the extensions (<see cref="ForumExtensionInstaller"/>) once, before the first page.
+    /// </summary>
+    private async Task InstallExtensionsAsync()
+    {
+        if (ForumExtensionRegistry.Default.Extensions.Count == 0)
+        {
+            this.extensionsInstalled = true;
+            return;
+        }
+
+        await ExtensionsInstallLock.WaitAsync();
+
+        try
+        {
+            if (!this.extensionsInstalled)
+            {
+                await BoardContext.Current.ServiceLocator.Get<ForumExtensionInstaller>().RunAsync();
+                this.extensionsInstalled = true;
+            }
+        }
+        finally
+        {
+            ExtensionsInstallLock.Release();
+        }
     }
 
     /// <summary>
@@ -199,7 +248,7 @@ public class InitializeDb : IHaveServiceLocator
 
         // without a database the request shows the error (the next request tries again)
         if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection") == null
-            || !this.Get<IDbAccess>().TestConnection(out _))
+            || !this.SchemaStore.TestConnection(out _))
         {
             return false;
         }

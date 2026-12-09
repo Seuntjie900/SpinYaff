@@ -22,54 +22,42 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// A class which represents the WatchForum table.
 /// </summary>
 [Serializable]
-[UniqueConstraint(nameof(ForumID), nameof(UserID))]
 public class WatchForum : IEntity, IHaveID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("WatchForumID")]
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the forum id.
     /// </summary>
-    [References(typeof(Forum))]
-    [Required]
     public int ForumID { get; set; }
 
     /// <summary>
     /// The Referenced Forum
     /// </summary>
-    [Reference]
     public Forum Forum { get; set; }
 
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the created.
     /// </summary>
-    [Required]
     public DateTime Created { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether
     /// selected for editing.
     /// </summary>
-    [Ignore]
     public bool Selected { get; set; }
 }

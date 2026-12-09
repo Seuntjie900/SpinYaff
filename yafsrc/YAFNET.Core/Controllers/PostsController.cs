@@ -64,52 +64,10 @@ public class PostsController : ForumBaseController
                 return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
             }
 
-            // the flags of the page data can be outdated (e.g. the post was deleted by a moderator in the meantime),
-            // writing them back would undo such changes
-            var current = await this.GetRepository<Message>().GetByIdAsync(source.MessageID);
-
-            if (current is null || current.MessageFlags.IsDeleted || this.PageBoardContext.IsGuest
-                || this.PageBoardContext.MembershipUser == null
-                || !this.PageBoardContext.PageUserID.Equals(source.TopicOwnerID)
-                || source.UserID.Equals(this.PageBoardContext.PageUserID))
+            // only the owner of the topic marks a post of another user (not a deleted post)
+            if (this.PageBoardContext.MembershipUser != null)
             {
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Post,
-                    new { m, name = source.Topic });
-            }
-
-            var messageFlags = new MessageFlags(current.Flags);
-
-            if (messageFlags.IsAnswer)
-            {
-                // Remove Current Message
-                messageFlags.IsAnswer = false;
-
-                await this.GetRepository<Message>().UpdateFlagsAsync(source.MessageID, messageFlags.BitValue);
-
-                await this.GetRepository<Topic>().RemoveAnswerMessageAsync(source.TopicID);
-            }
-            else
-            {
-                // Check for duplicates
-                var answerMessageId = this.GetRepository<Topic>().GetAnswerMessage(source.TopicID);
-
-                // the previous answer can be erased (then the topic got no new answer)
-                var message = answerMessageId is null
-                                  ? null
-                                  : await this.GetRepository<Message>().GetByIdAsync(answerMessageId.Value);
-
-                if (message != null)
-                {
-                    var oldMessageFlags = new MessageFlags(message.Flags) { IsAnswer = false };
-
-                    await this.GetRepository<Message>().UpdateFlagsAsync(message.ID, oldMessageFlags.BitValue);
-                }
-
-                messageFlags.IsAnswer = true;
-
-                await this.GetRepository<Topic>().SetAnswerMessageAsync(source.TopicID, source.MessageID);
-
-                await this.GetRepository<Message>().UpdateFlagsAsync(source.MessageID, messageFlags.BitValue);
+                await this.Get<ITopicService>().ToggleAnswerAsync(this.Get<ICurrentForumUser>(), source);
             }
 
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Post,

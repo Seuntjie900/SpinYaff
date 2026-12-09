@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 using YAF.Types.Objects.Model;
@@ -131,29 +129,22 @@ public class Message : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("MessageID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the topic.
     /// </summary>
-    [Ignore]
     public string TopicName { get; set; }
 
     /// <summary>
     /// Gets or sets the topic.
     /// </summary>
     /// <value>The topic.</value>
-    [Reference]
     public Topic Topic { get; set; }
 
     /// <summary>
     /// Gets or sets the topic id.
     /// </summary>
-    [References(typeof(Topic))]
-    [Required]
-    [Index]
 
     public int TopicID { get; set; }
 
@@ -165,55 +156,43 @@ public class Message : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the position.
     /// </summary>
-    [Required]
     public int Position { get; set; }
 
     /// <summary>
     /// Gets or sets the indent.
     /// </summary>
-    [Required]
     public int Indent { get; set; }
 
     /// <summary>
     /// Gets or sets the user.
     /// </summary>
     /// <value>The user.</value>
-    [Reference]
     public User User { get; set; }
 
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
-    [Index]
 
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the user name.
     /// </summary>
-    [StringLength(255)]
     public string UserName { get; set; }
 
     /// <summary>
     /// Gets or sets the posted.
     /// </summary>
-    [Required]
     public DateTime Posted { get; set; }
 
     /// <summary>
     /// Gets or sets the message text.
     /// </summary>
-    [Alias("Message")]
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string MessageText { get; set; }
 
     /// <summary>
     /// Gets or sets the IP.
     /// </summary>
-    [Required]
-    [StringLength(39)]
     public string IP { get; set; }
 
     /// <summary>
@@ -224,15 +203,11 @@ public class Message : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the flags.
     /// </summary>
-    [Required]
-    [Default(23)]
-    [Index]
     public int Flags { get; set; }
 
     /// <summary>
     /// Gets or sets the message flags.
     /// </summary>
-    [Ignore]
     public MessageFlags MessageFlags
     {
         get => new(this.Flags);
@@ -243,26 +218,21 @@ public class Message : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the edit reason.
     /// </summary>
-    [StringLength(100)]
     public string EditReason { get; set; }
 
     /// <summary>
     /// Gets or sets the signature.
     /// </summary>
-    [Ignore]
     public string Signature { get; set; }
 
     /// <summary>
     /// Gets or sets the is moderator changed.
     /// </summary>
-    [Required]
-    [Default(typeof(bool), "0")]
     public bool? IsModeratorChanged { get; set; }
 
     /// <summary>
     /// Gets or sets the delete reason.
     /// </summary>
-    [StringLength(100)]
     public string DeleteReason { get; set; }
 
     /// <summary>
@@ -273,18 +243,15 @@ public class Message : IEntity, IHaveID
     /// <summary>
     /// Gets or sets the external message id.
     /// </summary>
-    [StringLength(255)]
     public string ExternalMessageId { get; set; }
 
     /// <summary>
     /// Gets or sets the user display name.
     /// </summary>
-    [StringLength(255)]
     public string UserDisplayName { get; set; }
 
     /// <summary>
     /// Gets or sets the answer message id.
     /// </summary>
-    [Ignore]
     public int? AnswerMessageId { get; set; }
 }

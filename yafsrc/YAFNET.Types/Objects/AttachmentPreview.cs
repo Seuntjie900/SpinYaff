@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The preview of an attachment in the editor (the [attach] BBCode).
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class AttachmentPreview
 {
     /// <summary>

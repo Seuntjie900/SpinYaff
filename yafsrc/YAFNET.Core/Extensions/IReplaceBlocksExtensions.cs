@@ -29,7 +29,7 @@ using System.Text.RegularExpressions;
 /// <summary>
 /// The i replace blocks extensions.
 /// </summary>
-public static class IReplaceBlocksExtensions
+internal static class IReplaceBlocksExtensions
 {
     /// <summary>
     /// The _options.

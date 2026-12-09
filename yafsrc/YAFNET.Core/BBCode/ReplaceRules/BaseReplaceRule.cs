@@ -34,7 +34,7 @@ using System.Threading.Tasks;
 /// </summary>
 // the rank only defines the order of the rules, two rules with the same rank are not equal
 #pragma warning disable S1210
-public abstract class BaseReplaceRule : IComparable, IReplaceRule
+internal abstract class BaseReplaceRule : IComparable, IReplaceRule
 #pragma warning restore S1210
 {
     /// <summary>

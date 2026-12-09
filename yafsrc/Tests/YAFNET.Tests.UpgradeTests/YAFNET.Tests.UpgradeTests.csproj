@@ -13,9 +13,12 @@
   <ItemGroup>
     <!-- the forum pages of the application, the tests switch the data provider -->
     <ProjectReference Include="..\..\YetAnotherForum.NET\YAF-SqlServer.csproj" />
-    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" />
-    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.MySql\YAFNET.Data.MySql.csproj" />
-    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.PostgreSQL\YAFNET.Data.PostgreSQL.csproj" />
+    <!-- System.Data.SQLite: the databases of the old releases are read and written as they wrote them -->
+    <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
+    <!-- the EF providers of the other databases (the SQL Server one comes with YAF-SqlServer, the upgrade path of all four with YAFNET.Data.Legacy) -->
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.MySql\YAFNET.Data.EF.MySql.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.PostgreSQL\YAFNET.Data.EF.PostgreSQL.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.Sqlite\YAFNET.Data.EF.Sqlite.csproj" />
   </ItemGroup>
   <ItemGroup>
     <!-- the helpers of the host integration tests: sending the forms of the pages, the sent mails -->

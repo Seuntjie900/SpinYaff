@@ -24,13 +24,16 @@
 
 namespace YAF.Core.Helpers;
 
+using System.Threading.Tasks;
+
+using YAF.Core.Services.Actors;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
 
 /// <summary>
 /// The notifications of the users mentioned and quoted in a post.
 /// </summary>
-public static class MentionHelper
+internal static class MentionHelper
 {
     /// <summary>
     /// Adds the notifications of the users mentioned (@[userlink]name[/userlink]) and quoted
@@ -42,7 +45,7 @@ public static class MentionHelper
     /// <param name="topicId">The topic identifier.</param>
     /// <param name="messageId">The message identifier.</param>
     /// <param name="authorId">The user identifier of the author.</param>
-    public static void NotifyMentionedAndQuotedUsers(
+    public static async Task NotifyMentionedAndQuotedUsersAsync(
         string messageText,
         int forumId,
         int topicId,
@@ -58,7 +61,7 @@ public static class MentionHelper
 
         foreach (var name in BBCodeHelper.FindMentions(messageText))
         {
-            var userId = FindUserToNotify(name, forumId, authorId);
+            var userId = await FindUserToNotifyAsync(name, forumId, authorId);
 
             if (userId.HasValue)
             {
@@ -68,7 +71,7 @@ public static class MentionHelper
 
         foreach (var name in BBCodeHelper.FindUserQuoting(messageText))
         {
-            var userId = FindUserToNotify(name, forumId, authorId);
+            var userId = await FindUserToNotifyAsync(name, forumId, authorId);
 
             if (userId.HasValue)
             {
@@ -84,7 +87,7 @@ public static class MentionHelper
     /// <param name="forumId">The forum identifier.</param>
     /// <param name="authorId">The user identifier of the author.</param>
     /// <returns>The user identifier or null.</returns>
-    private static int? FindUserToNotify(string name, int forumId, int authorId)
+    private static async Task<int?> FindUserToNotifyAsync(string name, int forumId, int authorId)
     {
         var user = BoardContext.Current.Get<IUserDisplayName>().FindUserByName(name);
 
@@ -93,8 +96,10 @@ public static class MentionHelper
             return null;
         }
 
-        return BoardContext.Current.GetRepository<VAccess>().Exists(
-                   v => v.UserID == user.ID && v.ForumID == forumId && v.ReadAccess > 0)
+        return await BoardContext.Current.Get<IForumAccessService>().HasRightAsync(
+                   new ForumActor { UserId = user.ID, BoardId = user.BoardID, User = user },
+                   forumId,
+                   ForumRight.Read)
                    ? user.ID
                    : null;
     }

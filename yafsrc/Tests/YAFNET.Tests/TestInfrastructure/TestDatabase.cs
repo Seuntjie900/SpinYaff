@@ -24,28 +24,30 @@
 
 namespace YAF.Tests.TestInfrastructure;
 
-using System.Data;
+using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging.Abstractions;
 
-using ServiceStack.OrmLite;
+using NSubstitute;
 
-using YAF.Configuration;
-using YAF.Core.Events;
-using YAF.Core.Migrations;
-using YAF.Data.Sqlite;
-using YAF.Types.Extensions.Data;
+using YAF.Data.EF;
+using YAF.Data.EF.Infrastructure;
+using YAF.Data.EF.Sqlite;
 using YAF.Types.Flags;
+using YAF.Types.Interfaces.Data;
 using YAF.Types.Models;
+using YAF.Types.Objects;
 
 /// <summary>
-/// A private in-memory SQLite database with the full YAF schema, built by the same
-/// migration and view scripts the installer uses.
+/// A private in-memory SQLite database with the full YAF schema, created by the EF migrations of the forum (the
+/// installer's schema) on the EF engine (50-14).
 /// </summary>
 /// <remarks>
-/// The schema is created once per test run in a template database. Every instance gets
-/// its own copy through the SQLite backup API, so tests are isolated and cheap.
-/// <see cref="DbAccessBase"/> opens and closes a connection per operation, and an in-memory
-/// database disappears with its last connection, so each instance keeps one connection open
-/// until it is disposed.
+/// The schema is created once per test run in a template database. Every instance gets its own copy through the
+/// SQLite backup API, so tests are isolated and cheap. An in-memory database disappears with its last connection, so
+/// each instance keeps one connection open until it is disposed.
 /// </remarks>
 public sealed class TestDatabase : IDisposable
 {
@@ -59,9 +61,21 @@ public sealed class TestDatabase : IDisposable
     /// </summary>
     public const int RankId = 1;
 
-    private readonly static Lazy<SQLiteConnection> Template = new(CreateTemplate);
+    /// <summary>
+    /// The qualifier of the table names (the one of appsettings-Sqlite.json).
+    /// </summary>
+    public const string Qualifier = "yaf_";
 
-    private readonly SQLiteConnection keepAlive;
+    /// <summary>
+    /// The access a normal member gets: read, post, reply, poll and vote.
+    /// </summary>
+    public const AccessFlags.Flags MemberAccess = AccessFlags.Flags.ReadAccess | AccessFlags.Flags.PostAccess
+                                                  | AccessFlags.Flags.ReplyAccess | AccessFlags.Flags.PollAccess
+                                                  | AccessFlags.Flags.VoteAccess;
+
+    private readonly static Lazy<SqliteConnection> Template = new(CreateTemplate);
+
+    private readonly SqliteConnection keepAlive;
 
     private int nameCounter;
 
@@ -72,13 +86,18 @@ public sealed class TestDatabase : IDisposable
     {
         this.ConnectionString = CreateConnectionString();
 
-        this.keepAlive = new SQLiteConnection(this.ConnectionString);
+        this.keepAlive = new SqliteConnection(this.ConnectionString);
         this.keepAlive.Open();
 
-        SqliteTestProvider.CopyDatabase(Template.Value, this.keepAlive);
+        Template.Value.BackupDatabase(this.keepAlive);
 
-        this.DbAccess = CreateDbAccess(this.ConnectionString);
+        this.Factory = CreateFactory(this.ConnectionString, this.Commands);
     }
+
+    /// <summary>
+    /// Gets the commands the forum sends to this database (a test can run code before them).
+    /// </summary>
+    public TestCommands Commands { get; } = new();
 
     /// <summary>
     /// Gets the connection string of this database.
@@ -86,16 +105,26 @@ public sealed class TestDatabase : IDisposable
     public string ConnectionString { get; }
 
     /// <summary>
-    /// Gets the <see cref="SqliteDbAccess"/> used by the repositories.
+    /// Gets the EF context factory the stores of the forum use.
     /// </summary>
-    public SqliteDbAccess DbAccess { get; }
+    internal IYafDbContextFactory Factory { get; }
 
     /// <summary>
-    /// Opens a new connection, e.g. to seed or inspect data with OrmLite.
+    /// Opens the database to seed or inspect rows (see <see cref="TestDb"/>).
     /// </summary>
-    public IDbConnection Open()
+    public TestDb Open()
     {
-        return this.DbAccess.CreateConnectionOpen();
+        return new TestDb(this.Factory);
+    }
+
+    /// <summary>
+    /// Opens an OrmLite connection to the database: the access of the legacy upgrade steps (50-04).
+    /// </summary>
+    /// <returns>The open connection.</returns>
+    public System.Data.IDbConnection OpenLegacy()
+    {
+        return YAF.Types.Extensions.Data.IDbAccessExtensions.CreateConnectionOpen(
+            LegacyTestDatabase.CreateDbAccess(this.ConnectionString));
     }
 
     /// <summary>
@@ -214,9 +243,9 @@ public sealed class TestDatabase : IDisposable
         int? replyTo = null,
         Action<Message> configure = null)
     {
-        using var db = this.Open();
+        var db = this.Open();
 
-        var position = db.Scalar<Message, int?>(m => Sql.Max(m.Position), m => m.TopicID == topicId);
+        var position = db.Scalar<Message, int?>(q => q.Where(m => m.TopicID == topicId).Max(m => (int?)m.Position));
 
         var message = new Message
         {
@@ -254,13 +283,6 @@ public sealed class TestDatabase : IDisposable
     }
 
     /// <summary>
-    /// The access a normal member gets: read, post, reply, poll and vote.
-    /// </summary>
-    public const AccessFlags.Flags MemberAccess = AccessFlags.Flags.ReadAccess | AccessFlags.Flags.PostAccess
-                                                  | AccessFlags.Flags.ReplyAccess | AccessFlags.Flags.PollAccess
-                                                  | AccessFlags.Flags.VoteAccess;
-
-    /// <summary>
     /// Sets up the permission chain the access views are built from: a new group (with the given
     /// group flags) the user is a member of, and an access mask granting <paramref name="access"/>
     /// to the forum for that group. This only writes the permission tables; the per-user
@@ -278,7 +300,7 @@ public sealed class TestDatabase : IDisposable
         var groupId = this.Insert(new Group { BoardID = BoardId, Name = $"Group {number}", Flags = (int)groupFlags, SortOrder = 1 });
         var maskId = this.Insert(new AccessMask { BoardID = BoardId, Name = $"Mask {number}", Flags = (int)access, SortOrder = 1 });
 
-        using var db = this.Open();
+        var db = this.Open();
 
         db.Insert(new ForumAccess { GroupID = groupId, ForumID = forumId, AccessMaskID = maskId });
         db.Insert(new UserGroup { UserID = userId, GroupID = groupId });
@@ -292,56 +314,67 @@ public sealed class TestDatabase : IDisposable
         this.keepAlive.Dispose();
     }
 
-    private int Insert<T>(T entity)
+    /// <summary>
+    /// The EF context factory of the forum on a database: the provider of <c>YAF-SqliteData</c>, the qualifier of the
+    /// tests.
+    /// </summary>
+    /// <param name="connectionString">The connection string.</param>
+    /// <param name="commands">The commands of the forum a test can run code before (optional).</param>
+    /// <returns>The factory.</returns>
+    internal static YafDbContextFactory CreateFactory(string connectionString, TestCommands commands = null)
     {
-        using var db = this.Open();
+        IYafDbProvider provider = new SqliteYafDbProvider(SqliteYafDbProvider.MicrosoftDataSqlite);
 
-        return (int)db.Insert(entity, selectIdentity: true);
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(new Dictionary<string, string> { ["ConnectionStrings:DefaultConnection"] = connectionString })
+            .Build();
+
+        return new YafDbContextFactory(
+            new BoardConfiguration
+                {
+                    ConnectionProviderName = SqliteYafDbProvider.MicrosoftDataSqlite,
+                    DatabaseObjectQualifier = Qualifier
+                },
+            configuration,
+            [commands == null ? provider : new TestCommands.Provider(provider, commands)],
+            NullLoggerFactory.Instance,
+            Substitute.For<IHostEnvironment>());
     }
 
-    private static SQLiteConnection CreateTemplate()
+    private int Insert<T>(T entity)
+        where T : class, IEntity, new()
     {
-        // the values from appsettings-Sqlite.json, the naming strategy reads them for every table name
-        Config.DatabaseObjectQualifier = "yaf_";
-        Config.DatabaseOwner = "dbo";
+        return (int)this.Open().Insert(entity, selectIdentity: true);
+    }
 
-        // what SetSqliteDialectEvent does at startup
-        new SetSqliteDialectEvent().Handle(new InitDatabaseProviderEvent(SqliteDbAccess.ProviderTypeName, null));
-
+    private static SqliteConnection CreateTemplate()
+    {
         var connectionString = CreateConnectionString();
 
         // kept open for the whole test run
-        var template = new SQLiteConnection(connectionString);
+        var template = new SqliteConnection(connectionString);
         template.Open();
 
-        var dbAccess = CreateDbAccess(connectionString);
+        var factory = CreateFactory(connectionString);
 
-        new Migrator(dbAccess.ResolveDbFactory(), typeof(Migration01)).Run(throwIfError: true);
+        using (var context = factory.CreateDbContext())
+        {
+            global::YAF.Data.EF.Migrations.YafMigrator.Migrate(context);
+        }
 
-        dbAccess.Execute(dbCommand => dbAccess.Information.CreateViews(dbAccess, dbCommand));
-        dbAccess.Execute(dbCommand => dbAccess.Information.CreateIndexViews(dbAccess, dbCommand));
+        var db = new TestDb(factory);
 
-        using var db = dbAccess.CreateConnectionOpen();
+        db.Insert(new Board { Name = "Test Board", Description = "Unit test board" });
 
-        db.Insert(new Board { ID = BoardId, Name = "Test Board", Description = "Unit test board" });
         // the start rank new users get (like the installer creates)
-        db.Insert(new Rank { ID = RankId, BoardID = BoardId, Name = "Member", SortOrder = 1, Flags = (int)RankFlags.Flags.IsStart });
+        db.Insert(new Rank { BoardID = BoardId, Name = "Member", SortOrder = 1, Flags = (int)RankFlags.Flags.IsStart });
 
         return template;
     }
 
-    private static string CreateConnectionString()
+    internal static string CreateConnectionString()
     {
-        return SqliteTestProvider.InMemoryConnectionString($"yaf_test_{Guid.NewGuid():N}");
-    }
-
-    private static SqliteDbAccess CreateDbAccess(string connectionString)
-    {
-        var dbAccess = new SqliteDbAccess(_ => SQLiteFactory.Instance);
-
-        // the default reads IConfiguration through BoardContext
-        dbAccess.Information.ConnectionString = () => connectionString;
-
-        return dbAccess;
+        // the foreign keys are off, as the forum connects (SqliteYafDbProvider)
+        return $"Data Source=file:yaf_test_{Guid.NewGuid():N}?mode=memory&cache=shared;Foreign Keys=False";
     }
 }

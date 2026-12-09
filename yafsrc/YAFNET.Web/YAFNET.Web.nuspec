@@ -17,6 +17,9 @@
     <repository type="git" url="https://github.com/YAFNET/YAFNET" />
     <dependencies>
 		<group targetFramework="net10.0">
+			<dependency id="YAFNET.Configuration" version="[4.1.1]" exclude="Build,Analyzers" />
+			<dependency id="YAFNET.Core" version="[4.1.1]" exclude="Build,Analyzers" />
+			<dependency id="YAFNET.Types" version="[4.1.1]" exclude="Build,Analyzers" />
 			<dependency id="GoogleAuthenticator" version="3.2.0" exclude="Build,Analyzers" />
 			<dependency id="HtmlProperties" version="1.0.2" exclude="Build,Analyzers" />
 			<dependency id="Microsoft.CSharp" version="4.7.0" exclude="Build,Analyzers" />

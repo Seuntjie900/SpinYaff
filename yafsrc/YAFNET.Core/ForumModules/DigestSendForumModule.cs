@@ -35,7 +35,7 @@ using YAF.Types.Interfaces;
 /// The mail sending module.
 /// </summary>
 [Module("Digest Send Starting Module", "Tiny Gecko", 1)]
-public class DigestSendForumModule : BaseForumModule
+internal class DigestSendForumModule : BaseForumModule
 {
     /// <summary>
     /// The init.

@@ -31,7 +31,6 @@ using Microsoft.AspNetCore.Mvc.Routing;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Events;
 using YAF.Core.Extensions;

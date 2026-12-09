@@ -27,7 +27,7 @@ namespace YAF.Core.BBCode.ReplaceRules;
 /// <summary>
 /// Not regular expression, just a simple replace
 /// </summary>
-public class SimpleReplaceRule : BaseReplaceRule
+internal class SimpleReplaceRule : BaseReplaceRule
 {
     /// <summary>
     ///   The find.

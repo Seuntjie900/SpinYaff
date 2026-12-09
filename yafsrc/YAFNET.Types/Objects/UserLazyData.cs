@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The user lazy data.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class UserLazyData
 {
     /// <summary>
@@ -83,6 +86,11 @@ public class UserLazyData
     /// Gets or sets the unread notifications of unlocked achievements.
     /// </summary>
     public int UnlockedAchievements { get; set; }
+
+    /// <summary>
+    /// Gets or sets the unread notifications of the notification types without activity flags (e.g. of extensions).
+    /// </summary>
+    public int CustomNotifications { get; set; }
 
     /// <summary>
     /// Gets or sets the unread private.

@@ -24,10 +24,13 @@
 
 namespace YAF.Types.Attributes;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The YAF module.
 /// </summary>
 [AttributeUsage(AttributeTargets.Class)]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class ModuleAttribute : Attribute
 {
     /// <summary>

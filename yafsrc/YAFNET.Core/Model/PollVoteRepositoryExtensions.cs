@@ -27,6 +27,8 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -37,7 +39,7 @@ public static class PollVoteRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<PollVote> repository)
+        extension(IRepository<PollVote> repository)
     {
         /// <summary>
         /// Checks for a vote in the database
@@ -48,10 +50,9 @@ public static class PollVoteRepositoryExtensions
         /// <param name="userId">
         /// The user id.
         /// </param>
-        public List<PollVote> VoteCheck(int pollId,
-            int userId)
+        public List<PollVote> VoteCheck(int pollId, int userId)
         {
-            return repository.Get(p => p.UserID == userId && p.PollID == pollId);
+            return repository.Stores.Get<IPollVoteStore>().VoteCheck(pollId, userId);
         }
 
         /// <summary>
@@ -62,11 +63,7 @@ public static class PollVoteRepositoryExtensions
         /// </param>
         public List<Tuple<PollVote, User>> Voters(int pollId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<PollVote>();
-
-            expression.Join<User>((p, u) => u.ID == p.UserID).Where<PollVote>(p => p.PollID == pollId);
-
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<PollVote, User>(expression));
+            return repository.Stores.Get<IPollVoteStore>().Voters(pollId);
         }
 
         /// <summary>
@@ -87,23 +84,9 @@ public static class PollVoteRepositoryExtensions
         /// <returns>
         /// <c>true</c> if the vote was recorded, <c>false</c> if the user already voted.
         /// </returns>
-        public bool Vote(int choiceId,
-            int userId,
-            int pollId,
-            bool allowMultipleChoice = false)
+        public bool Vote(int choiceId, int userId, int pollId, bool allowMultipleChoice = false)
         {
-            // re-check immediately before inserting to narrow the double-vote race window
-            if (repository.Exists(
-                    p => p.UserID == userId && p.PollID == pollId && (!allowMultipleChoice || p.ChoiceID == choiceId)))
-            {
-                return false;
-            }
-
-            var entity = new PollVote { PollID = pollId, UserID = userId, ChoiceID = choiceId };
-
-            repository.Insert(entity);
-
-            return true;
+            return repository.Stores.Get<IPollVoteStore>().Vote(choiceId, userId, pollId, allowMultipleChoice);
         }
     }
 }

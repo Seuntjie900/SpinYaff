@@ -25,12 +25,14 @@
 namespace YAF.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 using YAF.Types.Objects;
 
 /// <summary>
 /// Interface IBadWordReplace
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IBadWordReplace
 {
     /// <summary>

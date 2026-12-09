@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The background task interface
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IBackgroundTask : IDisposable
 {
     /// <summary>

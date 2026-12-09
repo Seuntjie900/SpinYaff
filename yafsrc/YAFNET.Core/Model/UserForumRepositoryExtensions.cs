@@ -27,6 +27,8 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -35,7 +37,7 @@ using YAF.Types.Models;
 public static class UserForumRepositoryExtensions
 {
     /// <param name="repository">The repository.</param>
-    extension(IRepository<UserForum> repository)
+        extension(IRepository<UserForum> repository)
     {
         /// <summary>
         /// Deletes the specified user identifier.
@@ -45,10 +47,7 @@ public static class UserForumRepositoryExtensions
         /// <returns>Returns if deleting was successful or not</returns>
         public bool Delete(int userId, int forumId)
         {
-            var success = repository.DbAccess.Execute(
-                db => db.Connection.Delete<UserForum>(x => x.UserID == userId && x.ForumID == forumId)) == 1;
-
-            return success;
+            return repository.Stores.Get<IUserForumStore>().Delete(userId, forumId);
         }
 
         /// <summary>
@@ -60,27 +59,9 @@ public static class UserForumRepositoryExtensions
         /// <param name="forumId">
         /// The forum Id.
         /// </param>
-        public List<Tuple<User, UserForum, AccessMask>> List(int? userId,
-            int forumId)
+        public List<Tuple<User, UserForum, AccessMask>> List(int? userId, int forumId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<User>();
-
-            if (userId.HasValue)
-            {
-                expression.Join<UserForum>((a, b) => b.UserID == a.ID)
-                    .Join<UserForum, AccessMask>((b, c) => c.ID == b.AccessMaskID)
-                    .Where<UserForum, User>((b, a) => b.ForumID == forumId && a.ID == userId)
-                    .Select<User, UserForum, AccessMask>((user, b, c) => new { user, b, c });
-            }
-            else
-            {
-                expression.Join<UserForum>((a, b) => b.UserID == a.ID).Join<UserForum, AccessMask>((b, c) => c.ID == b.AccessMaskID)
-                    .Where<UserForum>((b) => b.ForumID == forumId)
-                    .Select<User, UserForum, AccessMask>((user, b, c) => new { user, b, c });
-            }
-
-            return repository.DbAccess.Execute(
-                db => db.Connection.SelectMulti<User, UserForum, AccessMask>(expression));
+            return repository.Stores.Get<IUserForumStore>().List(userId, forumId);
         }
 
         /// <summary>
@@ -95,35 +76,9 @@ public static class UserForumRepositoryExtensions
         /// <param name="accessMaskId">
         /// The access mask id.
         /// </param>
-        public void Save(int userId,
-            int forumId,
-            int accessMaskId)
+        public void Save(int userId, int forumId, int accessMaskId)
         {
-            var userForum = repository.GetSingle(x => x.UserID == userId && x.ForumID == forumId);
-
-            if (userForum != null)
-            {
-                // update
-                repository.UpdateOnly(
-                    () => new UserForum { AccessMaskID = accessMaskId },
-                    x => x.UserID == userId && x.ForumID == forumId);
-
-                // UpdateOnly raises no event, the cached access rights must be refreshed
-                repository.FireUpdated();
-            }
-            else
-            {
-                // add
-                repository.Insert(
-                    new UserForum
-                    {
-                        AccessMaskID = accessMaskId,
-                        UserID = userId,
-                        ForumID = forumId,
-                        Invited = DateTime.UtcNow,
-                        Accepted = true
-                    });
-            }
+            repository.Stores.Get<IUserForumStore>().Save(userId, forumId, accessMaskId);
         }
     }
 }

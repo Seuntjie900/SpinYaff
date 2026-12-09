@@ -22,13 +22,14 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -39,7 +40,7 @@ public static class UserAlbumRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<UserAlbum> repository)
+        extension(IRepository<UserAlbum> repository)
     {
         /// <summary>
         /// Lists all the albums associated with the UserID or gets all the
@@ -50,7 +51,7 @@ public static class UserAlbumRepositoryExtensions
         /// </param>
         public List<UserAlbum> ListByUser(int userId)
         {
-            return [.. repository.Get(userAlbum => userAlbum.UserID == userId).OrderByDescending(u => u.Updated)];
+            return repository.Stores.Get<IUserAlbumStore>().ListByUser(userId);
         }
 
         /// <summary>
@@ -68,7 +69,7 @@ public static class UserAlbumRepositoryExtensions
         /// </param>
         public List<UserAlbum> ListByUserPaged(int userId, int pageIndex, int pageSize)
         {
-            return [.. repository.GetPaged(userAlbum => userAlbum.UserID == userId, pageIndex, pageSize).OrderByDescending(u => u.Updated)];
+            return repository.Stores.Get<IUserAlbumStore>().ListByUserPaged(userId, pageIndex, pageSize);
         }
 
         /// <summary>
@@ -82,7 +83,7 @@ public static class UserAlbumRepositoryExtensions
         /// </returns>
         public string GetTitle(int albumId)
         {
-            return repository.GetById(albumId).Title;
+            return repository.Stores.Get<IUserAlbumStore>().GetTitle(albumId);
         }
 
         /// <summary>
@@ -93,7 +94,7 @@ public static class UserAlbumRepositoryExtensions
         /// </param>
         public Task DeleteCoverAsync(int imageId)
         {
-            return repository.UpdateOnlyAsync(() => new UserAlbum { CoverImageID = null }, u => u.CoverImageID == imageId);
+            return repository.Stores.Get<IUserAlbumStore>().DeleteCoverAsync(imageId);
         }
 
         /// <summary>
@@ -107,7 +108,7 @@ public static class UserAlbumRepositoryExtensions
         /// </returns>
         public long CountUserAlbum(int userId)
         {
-            return repository.Count(album => album.UserID == userId);
+            return repository.Stores.Get<IUserAlbumStore>().CountUserAlbum(userId);
         }
 
         /// <summary>
@@ -119,12 +120,9 @@ public static class UserAlbumRepositoryExtensions
         /// <param name="title">
         /// The title.
         /// </param>
-        public void UpdateTitle(int albumId,
-            string title)
+        public void UpdateTitle(int albumId, string title)
         {
-            repository.UpdateOnly(
-                () => new UserAlbum { Title = title },
-                album => album.ID == albumId);
+            repository.Stores.Get<IUserAlbumStore>().UpdateTitle(albumId, title);
         }
 
         /// <summary>
@@ -136,12 +134,9 @@ public static class UserAlbumRepositoryExtensions
         /// <param name="coverImageId">
         /// The cover image id.
         /// </param>
-        public void UpdateCover(int albumId,
-            int? coverImageId)
+        public void UpdateCover(int albumId, int? coverImageId)
         {
-            repository.UpdateOnly(
-                () => new UserAlbum { CoverImageID = coverImageId },
-                album => album.ID == albumId);
+            repository.Stores.Get<IUserAlbumStore>().UpdateCover(albumId, coverImageId);
         }
 
         /// <summary>
@@ -159,18 +154,9 @@ public static class UserAlbumRepositoryExtensions
         /// <returns>
         /// The <see cref="int"/>.
         /// </returns>
-        public int Save(int userId,
-            string title,
-            int? coverImageId)
+        public int Save(int userId, string title, int? coverImageId)
         {
-            var entity = new UserAlbum
-            {
-                UserID = userId, Title = title, CoverImageID = coverImageId, Updated = DateTime.UtcNow
-            };
-
-            var newId = repository.Insert(entity);
-
-            return newId;
+            return repository.Stores.Get<IUserAlbumStore>().Save(userId, title, coverImageId);
         }
     }
 }

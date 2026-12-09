@@ -25,6 +25,7 @@
 namespace YAF.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
 
 using YAF.Types.Objects;
@@ -32,6 +33,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// Creates, lists and deletes the zipped database backups (Admin > Database > Backup).
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IDatabaseBackupService
 {
     /// <summary>
@@ -78,4 +80,16 @@ public interface IDatabaseBackupService
     /// <param name="name">The file name of the backup.</param>
     /// <returns>If the backup was deleted.</returns>
     bool DeleteBackup(string name);
+
+    /// <summary>
+    /// Saves the settings of the nightly backup (host settings for all boards) and starts the backup task when the
+    /// backup is enabled.
+    /// </summary>
+    /// <param name="host">The host admin.</param>
+    /// <param name="enabled">The nightly backup is enabled.</param>
+    /// <param name="keep">The number of backups to keep (0 keeps all, a negative number is 0), null keeps the
+    /// setting.</param>
+    /// <returns>The number of backups to keep.</returns>
+    /// <exception cref="System.UnauthorizedAccessException">The actor is no host admin.</exception>
+    int SaveSettings(IForumActor host, bool enabled, int? keep);
 }

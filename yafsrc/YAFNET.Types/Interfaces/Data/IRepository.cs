@@ -36,11 +36,6 @@ using YAF.Types.Interfaces.Events;
 public interface IRepository<T> : IEntity, IHaveBoardID
 {
     /// <summary>
-    /// Gets the DB access.
-    /// </summary>
-    IDbAccess DbAccess { get; }
-
-    /// <summary>
     ///     Gets the DB event.
     /// </summary>
     IRaiseEvent DbEvent { get; }

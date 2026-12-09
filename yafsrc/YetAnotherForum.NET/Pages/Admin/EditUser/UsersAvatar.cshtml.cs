@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bj�rnar Henden
+ * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -22,33 +22,22 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
-using SkiaSharp;
-
-using YAF.Core.Model;
-
 namespace YAF.Pages.Admin.EditUser;
 
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
+using System.Threading.Tasks;
 
-using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Extensions.Logging;
 
 using YAF.Core.Context;
-using YAF.Core.Helpers;
+using YAF.Core.Extensions;
 using YAF.Core.Services;
-using YAF.Pages.Profile;
-using YAF.Types.EventProxies;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Events;
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
+using YAF.Types.Objects;
 
 /// <summary>
 /// Class UsersAvatarModel.
@@ -121,133 +110,79 @@ public class UsersAvatarModel : AdminPage
     }
 
     /// <summary>
-    /// Delete Current Avatar
+    /// Delete the avatar.
     /// </summary>
-    /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeleteAvatarAsync()
     {
-        if (!this.CanEditUser())
-        {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
-        }
+        var result = await this.Get<IUserAdminService>().DeleteAvatarAsync(this.Get<ICurrentForumUser>(), this.Input.UserId);
 
-        await this.GetRepository<User>().DeleteAvatarAsync(this.Input.UserId);
-
-        // clear the cache for this user...
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.Input.UserId));
-
-        return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View4" });
+        return result.Succeeded ? this.RedirectToTab() : this.RedirectToEditor();
     }
 
     /// <summary>
-    /// Save selected Avatar from Gallery
+    /// Sets an image of the avatar gallery.
     /// </summary>
-    /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostGalleryAsync()
     {
-        if (!this.CanEditUser())
-        {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
-        }
-
-        // only images of the avatar gallery can be selected
-        if (this.AvatarGallery.IsNotSet()
-            || !this.LoadAvatarGallery().Exists(item => item.Value.IsSet() && item.Value == this.AvatarGallery))
-        {
-            return this.Get<ILinkBuilder>().Redirect(
-                ForumPages.Admin_EditUser,
-                new {u = this.Input.UserId, tab = "View4"});
-        }
-
-        // save the avatar right now...
-        await this.GetRepository<User>().SaveAvatarAsync(
+        // only images of the avatar gallery can be selected (nothing is saved otherwise)
+        var result = await this.Get<IUserAdminService>().SetGalleryAvatarAsync(
+            this.Get<ICurrentForumUser>(),
             this.Input.UserId,
-            this.AvatarGallery,
-            null,
-            null);
+            this.AvatarGallery);
 
-        // clear the cache for this user...
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.Input.UserId));
-
-        return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View4" });
+        return result.Succeeded ? this.RedirectToTab() : this.RedirectToEditor();
     }
 
     /// <summary>
-    /// Upload selected avatar
+    /// Upload the avatar.
     /// </summary>
-    /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostUploadUpdateAsync()
     {
-        if (!this.CanEditUser())
+        var admin = this.Get<ICurrentForumUser>();
+
+        if (this.Get<IUserAdminService>().GetOpenedUser(admin, this.Input.UserId) is null)
         {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
+            return this.RedirectToEditor();
         }
 
-        // the upload form is only shown with the avatar upload enabled
+        // the upload form is only shown with the avatar upload enabled, without a file or with another file the
+        // tab is shown again without a message
         if (!this.PageBoardContext.BoardSettings.AvatarUpload || this.Upload is null || this.Upload.FileName.Trim().Length <= 0
             || !this.Upload.FileName.Trim().IsImageName())
         {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View4" });
+            return this.RedirectToTab();
         }
 
-        long x = this.PageBoardContext.BoardSettings.AvatarWidth;
-        long y = this.PageBoardContext.BoardSettings.AvatarHeight;
-        var avatarSize = this.PageBoardContext.BoardSettings.AvatarSize;
+        await using var content = this.Upload.OpenReadStream();
 
-        MemoryStream resizedImage = null;
+        var result = await this.Get<IUserAdminService>().UploadAvatarAsync(
+            admin,
+            this.Input.UserId,
+            content,
+            this.Upload.FileName,
+            this.Upload.Length);
 
-        try
+        if (result.Failure is ServiceFailure.NotFound or ServiceFailure.AccessDenied)
         {
-            using var image = SKBitmap.Decode(this.Upload.OpenReadStream());
-
-            if (image is null)
-            {
-                throw new InvalidOperationException("Invalid image file.");
-            }
-
-            if (image.Width > x || image.Height > y)
-            {
-                this.PageBoardContext.SessionNotify(
-                    $"{this.GetTextFormatted("WARN_TOOBIG", x, y)} {this.GetTextFormatted("WARN_SIZE", image.Width, image.Height)} {this.GetText("EDIT_AVATAR", "WARN_RESIZED")}",
-                    MessageTypes.warning);
-
-                resizedImage = ImageHelper.GetResizedImage(image, x, y);
-            }
-            else if (avatarSize > 0 && this.Upload.Length > avatarSize)
-            {
-                // the file is too big (and not resized), the avatar is not saved
-                this.PageBoardContext.SessionNotify(
-                    $"{this.GetTextFormatted("WARN_BIGFILE", avatarSize)} {this.GetTextFormatted("WARN_FILESIZE", this.Upload.Length)}",
-                    MessageTypes.warning);
-
-                return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View4" });
-            }
-
-            // Delete old first...
-            await this.GetRepository<User>().DeleteAvatarAsync(this.Input.UserId);
-
-            if (this.PageBoardContext.BoardSettings.UseFileTable)
-            {
-                await this.SaveAvatarToTableAsync(resizedImage);
-            }
-            else
-            {
-                await this.SaveAvatarToFolderAsync(resizedImage);
-            }
-
-            // clear the cache for this user...
-            this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.Input.UserId));
-
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View4" });
+            return this.RedirectToEditor();
         }
-        catch (Exception exception)
+
+        if (!result.Succeeded)
         {
-            this.Get<ILogger<EditAvatarModel>>().Error(exception, exception.Message);
-
-            // image is probably invalid...
-            this.PageBoardContext.SessionNotify(this.GetText("EDIT_AVATAR", "INVALID_FILE"), MessageTypes.danger);
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View4" });
+            // a too big file or an invalid image
+            this.PageBoardContext.SessionNotify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
+        else if (result.Value.ResizedFrom is { } size)
+        {
+            long x = this.PageBoardContext.BoardSettings.AvatarWidth;
+            long y = this.PageBoardContext.BoardSettings.AvatarHeight;
+
+            this.PageBoardContext.SessionNotify(
+                $"{this.GetTextFormatted("WARN_TOOBIG", x, y)} {this.GetTextFormatted("WARN_SIZE", size.Width, size.Height)} {this.GetText("EDIT_AVATAR", "WARN_RESIZED")}",
+                MessageTypes.warning);
+        }
+
+        return this.RedirectToTab();
     }
 
     /// <summary>
@@ -255,7 +190,9 @@ public class UsersAvatarModel : AdminPage
     /// </summary>
     private IActionResult BindData(int userId)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not Tuple<User, AspNetUsers, Rank, VAccess> user)
+        var user = this.Get<IUserAdminService>().GetOpenedUser(this.Get<ICurrentForumUser>(), userId);
+
+        if (user is null)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -323,143 +260,38 @@ public class UsersAvatarModel : AdminPage
     }
 
     /// <summary>
-    /// Checks if the user can be edited: the edit user page checked the user (board, host admin) and keeps it
-    /// for the admin in the cache, the user id of the form is sent by the client.
+    /// Goes back to the avatar tab.
     /// </summary>
-    /// <returns>Returns if the user can be edited</returns>
-    private bool CanEditUser()
+    /// <returns>The redirect.</returns>
+    private IActionResult RedirectToTab()
     {
-        return this.Get<IDataCache>()[string.Format(
-                   Constants.Cache.EditUser,
-                   $"{this.Input?.UserId}-{this.PageBoardContext.PageUserID}")] is Tuple<User, AspNetUsers, Rank, VAccess>;
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View4" });
     }
 
     /// <summary>
-    /// Loads the avatar gallery.
+    /// Opens the user editor (the user is not opened).
     /// </summary>
-    /// <returns>List&lt;SelectListItem&gt;</returns>
+    /// <returns>The redirect.</returns>
+    private IActionResult RedirectToEditor()
+    {
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input?.UserId });
+    }
+
+    /// <summary>
+    /// Loads the avatar gallery (with the "our avatars" entry first).
+    /// </summary>
+    /// <returns>The images, empty without the gallery.</returns>
     private List<SelectListItem> LoadAvatarGallery()
     {
-        var avatars = new List<SelectListItem>();
-
         if (!this.PageBoardContext.BoardSettings.AvatarGallery)
         {
-            return avatars;
+            return [];
         }
 
-        avatars.Add(new SelectListItem(this.GetText("OURAVATAR"), ""));
+        var avatars = this.Get<IUserProfileService>().GetAvatarGallery();
 
-        var dir = new DirectoryInfo(
-            Path.Combine(this.Get<BoardInfo>().WebRootPath, this.Get<BoardFolders>().Avatars));
-
-        var files = dir.GetFiles("*.*").ToList();
-
-        avatars.AddImageFiles(files, this.Get<BoardFolders>().Avatars);
+        avatars.Insert(0, new SelectListItem(this.GetText("OURAVATAR"), ""));
 
         return avatars;
-    }
-
-    /// <summary>
-    /// Saves the avatar to DB table.
-    /// </summary>
-    /// <param name="resized">The resized.</param>
-    private async Task SaveAvatarToTableAsync(Stream resized)
-    {
-        if (resized is null)
-        {
-            using var codec = SKCodec.Create(this.Upload.OpenReadStream());
-            using var image = SKBitmap.Decode(codec);
-
-            var memoryStream = new MemoryStream();
-
-            ImageHelper.Save(image, codec.EncodedFormat, memoryStream);
-
-            await this.GetRepository<User>().SaveAvatarAsync(
-                this.Input.UserId,
-                null,
-                memoryStream,
-                "image/webp");
-        }
-        else
-        {
-            await this.GetRepository<User>().SaveAvatarAsync(
-                this.Input.UserId,
-                null,
-                resized,
-                "image/webp");
-        }
-    }
-
-    /// <summary>
-    /// Saves the avatar to folder.
-    /// </summary>
-    /// <param name="resized">The resized.</param>
-    private async Task SaveAvatarToFolderAsync(MemoryStream resized)
-    {
-        var uploadFolderPath = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, this.Get<BoardFolders>().Uploads);
-
-        var extensionOld = Path.GetExtension(this.Upload.FileName);
-
-        var fileName = Path.Combine(uploadFolderPath, this.Upload.FileName.Replace(extensionOld, ".webp"));
-
-        var pos = fileName.LastIndexOfAny(['/', '\\']);
-
-        if (pos >= 0)
-        {
-            fileName = fileName[(pos + 1)..];
-        }
-
-        // filename can be only 255 characters long (due to table column)
-        if (fileName.Length > 255)
-        {
-            fileName = fileName[^255..];
-        }
-
-        var newFileName = $"{this.Input.UserId}{Path.GetExtension(fileName)}";
-
-        var filePath = Path.Combine(uploadFolderPath, newFileName);
-
-        // Validate that the requested file stays inside the base directory
-        if (!filePath.StartsWith(Path.GetFullPath(filePath), StringComparison.OrdinalIgnoreCase))
-        {
-            throw new UnauthorizedAccessException("Access denied.");
-        }
-
-        // Delete old avatar
-        if (System.IO.File.Exists(filePath))
-        {
-            System.IO.File.Delete(filePath);
-        }
-
-        if (resized is null)
-        {
-            using var avatarImage = SKBitmap.Decode(this.Upload.OpenReadStream());
-
-            using var memory = new MemoryStream();
-            await using var fs = new FileStream(filePath, FileMode.Create, FileAccess.ReadWrite);
-
-            ImageHelper.SaveAsWebp(avatarImage, memory);
-
-            var bytes = memory.ToArray();
-            await fs.WriteAsync(bytes);
-
-            await this.GetRepository<User>().SaveAvatarAsync(
-                this.Input.UserId,
-                this.Url.Content($"~/{this.Get<BoardFolders>().Uploads}/{newFileName}"),
-                null,
-                null);
-        }
-        else
-        {
-            await using var fs = new FileStream(filePath, FileMode.Create, FileAccess.ReadWrite);
-            var bytes = resized.ToArray();
-            await fs.WriteAsync(bytes);
-
-            await this.GetRepository<User>().SaveAvatarAsync(
-                this.Input.UserId,
-                this.Url.Content($"~/{this.Get<BoardFolders>().Uploads}/{newFileName}"),
-                null,
-                null);
-        }
     }
 }

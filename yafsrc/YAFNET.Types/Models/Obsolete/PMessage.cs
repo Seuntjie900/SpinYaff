@@ -22,7 +22,7 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using System.ComponentModel;
 
 namespace YAF.Types.Models;
 
@@ -30,51 +30,41 @@ namespace YAF.Types.Models;
 /// A class which represents the PMessage table.
 /// </summary>
 [Serializable]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class PMessage : IEntity, IHaveID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("PMessageID")]
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the from user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
     public int FromUserID { get; set; }
 
     /// <summary>
     /// Gets or sets the created.
     /// </summary>
-    [Required]
     public DateTime Created { get; set; }
 
     /// <summary>
     /// Gets or sets the subject.
     /// </summary>
-    [Required]
-    [StringLength(100)]
     public string Subject { get; set; }
 
     /// <summary>
     /// Gets or sets the body.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Body { get; set; }
 
     /// <summary>
     /// Gets or sets the flags.
     /// </summary>
-    [Required]
-    [Default(23)]
     public int Flags { get; set; }
 
     /// <summary>
     /// Gets or sets the reply to.
     /// </summary>
-    [Default(null)]
     public int? ReplyTo { get; set; }
 }

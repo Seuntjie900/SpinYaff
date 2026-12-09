@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The i add replace block.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IReplaceBlocks
 {
     /// <summary>

@@ -101,7 +101,7 @@ public class AlbumController : ForumBaseController
         var pageSize = System.Math.Clamp(pagedResults.PageSize, 1, 100);
         var pageNumber = System.Math.Max(pagedResults.PageNumber, 0);
 
-        var albumImages = this.GetRepository<UserAlbumImage>().GetUserAlbumImagesPaged(
+        var albumImages = this.Get<IAlbum>().GetUserImagesPaged(
             userId,
             pageNumber,
             pageSize);
@@ -135,7 +135,7 @@ public class AlbumController : ForumBaseController
                     PageNumber = pageNumber,
                     TotalRecords =
                         albumImages.HasItems()
-                            ? this.GetRepository<UserAlbumImage>().GetUserAlbumImageCount(userId)
+                            ? this.Get<IAlbum>().GetUserImageCount(userId)
                             : 0,
                     PageSize = pageSize,
                     AttachmentList = images

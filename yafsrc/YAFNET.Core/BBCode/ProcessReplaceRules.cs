@@ -36,7 +36,7 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 ///     Provides a way to handle layers of replacements rules
 /// </summary>
-public class ProcessReplaceRules : ICloneable, IProcessReplaceRules
+internal class ProcessReplaceRules : ICloneable, IProcessReplaceRules
 {
     /// <summary>
     ///     The rules list.

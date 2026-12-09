@@ -22,12 +22,13 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 
@@ -39,7 +40,7 @@ public static class GroupRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<Group> repository)
+        extension(IRepository<Group> repository)
     {
         /// <summary>
         /// The list.
@@ -50,12 +51,9 @@ public static class GroupRepositoryExtensions
         /// <param name="boardId">
         /// The board id.
         /// </param>
-        public IList<Group> List(int? groupId = null,
-            int? boardId = null)
+        public IList<Group> List(int? groupId = null, int? boardId = null)
         {
-            return groupId.HasValue
-                ? repository.Get(g => g.BoardID == boardId && g.ID == groupId.Value)
-                : [.. repository.Get(g => g.BoardID == boardId).OrderBy(o => o.SortOrder)];
+            return repository.Stores.Get<IGroupStore>().List(groupId, boardId);
         }
 
         /// <summary>
@@ -67,20 +65,9 @@ public static class GroupRepositoryExtensions
         /// <param name="userId">
         /// The user Id.
         /// </param>
-        public List<GroupMember> Member(int boardId,
-            int userId)
+        public List<GroupMember> Member(int boardId, int userId)
         {
-            return repository.DbAccess.Execute(
-                db =>
-                {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<Group>();
-
-                    expression.LeftJoin<UserGroup>((g, u) => u.UserID == userId && u.GroupID == g.ID)
-                        .Where(g => g.BoardID == boardId).OrderBy<Group>(a => a.Name).Select<Group, UserGroup>(
-                            (g, u) => new { GroupID = g.ID, g.Name, u.UserID });
-
-                    return db.Connection.Select<GroupMember>(expression);
-                });
+            return repository.Stores.Get<IGroupStore>().Member(boardId, userId);
         }
 
         /// <summary>
@@ -125,66 +112,9 @@ public static class GroupRepositoryExtensions
         /// <returns>
         /// Returns the group Id
         /// </returns>
-        public async Task<int> SaveAsync(int? groupId,
-            int boardId,
-            string name,
-            GroupFlags flags,
-            int accessMaskId,
-            string style,
-            short sortOrder,
-            string description,
-            int signatureChars,
-            string signatureBBCodes,
-            int userAlbums,
-            int userAlbumImages)
+        public Task<int> SaveAsync(int? groupId, int boardId, string name, GroupFlags flags, int accessMaskId, string style, short sortOrder, string description, int signatureChars, string signatureBBCodes, int userAlbums, int userAlbumImages)
         {
-            // a removed style has to be removed from the users too
-            var oldStyle = groupId.HasValue ? (await repository.GetByIdAsync(groupId.Value))?.Style : null;
-
-            if (groupId.HasValue)
-            {
-                await repository.UpdateOnlyAsync(
-                    () => new Group
-                    {
-                        Name = name,
-                        Flags = flags.BitValue,
-                        Style = style,
-                        SortOrder = sortOrder,
-                        Description = description,
-                        UsrSigChars = signatureChars,
-                        UsrSigBBCodes = signatureBBCodes,
-                        UsrAlbums = userAlbums,
-                        UsrAlbumImages = userAlbumImages
-                    },
-                    g => g.ID == groupId.Value && g.BoardID == boardId);
-            }
-            else
-            {
-                groupId = await repository.InsertAsync(
-                    new Group
-                    {
-                        Name = name,
-                        BoardID = boardId,
-                        Flags = flags.BitValue,
-                        Style = style,
-                        SortOrder = sortOrder,
-                        Description = description,
-                        UsrSigChars = signatureChars,
-                        UsrSigBBCodes = signatureBBCodes,
-                        UsrAlbums = userAlbums,
-                        UsrAlbumImages = userAlbumImages
-                    });
-
-                await BoardContext.Current.GetRepository<ForumAccess>().InitialAssignGroupAsync(groupId.Value, accessMaskId);
-            }
-
-            if (style.IsSet() || oldStyle.IsSet())
-            {
-                // -- group styles override rank styles
-                await BoardContext.Current.Get<IRaiseEventAsync>().RaiseAsync(new UpdateUserStylesEvent(boardId));
-            }
-
-            return groupId.Value;
+            return repository.Stores.Get<IGroupStore>().SaveAsync(groupId, boardId, name, flags, accessMaskId, style, sortOrder, description, signatureChars, signatureBBCodes, userAlbums, userAlbumImages);
         }
     }
 }

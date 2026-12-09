@@ -26,7 +26,7 @@ namespace YAF.Tests.Data;
 
 using ServiceStack.OrmLite;
 
-using YAF.Core.Migrations;
+using YAF.Data.Legacy.Migrations;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.Models;
 
@@ -37,12 +37,12 @@ using YAF.Types.Models;
 [NonParallelizable]
 public class Migration1000Tests
 {
-    private TestDatabase db;
+    private LegacyTestDatabase db;
 
     [SetUp]
     public void SetUp()
     {
-        this.db = new TestDatabase();
+        this.db = new LegacyTestDatabase();
     }
 
     [TearDown]

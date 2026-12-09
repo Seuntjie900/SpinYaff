@@ -34,12 +34,7 @@ using Microsoft.AspNetCore.Mvc;
 
 using YAF.Core.Context;
 using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
-using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using YAF.Types.Extensions;
 using YAF.Types.Objects;
 
 /// <summary>
@@ -93,11 +88,15 @@ public class UsersGroupsModel : AdminPage
     /// <returns>A Task&lt;IActionResult&gt; representing the asynchronous operation.</returns>
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        var addedRoles = new List<string>();
-        var removedRoles = new List<string>();
+        // only the roles of the board, a user keeps at least one role (the user gets an email about the changes
+        // with the setting)
+        var result = await this.Get<IUserAdminService>().SetRolesAsync(
+            this.Get<ICurrentForumUser>(),
+            this.Input.UserId,
+            [.. (this.UserGroups ?? []).Where(item => item.Selected).Select(item => item.GroupID)],
+            this.Input.SendEmail);
 
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        if (result.Failure is ServiceFailure.NotFound or ServiceFailure.AccessDenied)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -106,77 +105,10 @@ public class UsersGroupsModel : AdminPage
                 });
         }
 
-        // a user keeps at least one role (without a role the user could not read any forum; the bulk
-        // action of the users list keeps the last role too)
-        if (!this.UserGroups.Exists(item => item.Selected))
+        if (!result.Succeeded)
         {
-            this.PageBoardContext.SessionNotify(this.GetText("ADMIN_USERS", "BULK_LAST_ROLE"), MessageTypes.warning);
-
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View2" });
+            this.PageBoardContext.SessionNotify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
-
-        // go through all roles displayed on page
-        foreach (var item in this.UserGroups)
-        {
-            // get role ID from it
-            var roleId = item.GroupID;
-
-            // get role name (only groups of the board, the ids are sent by the client)
-            var role = await this.GetRepository<Group>().GetByIdAsync(roleId);
-
-            if (role is null || role.BoardID != this.PageBoardContext.PageBoardID)
-            {
-                continue;
-            }
-
-            var roleName = role.Name;
-
-            // is user supposed to be in that role?
-            var isChecked = item.Selected;
-
-            // save user in role
-            this.GetRepository<UserGroup>().AddOrRemove(this.Input.UserId, roleId, isChecked);
-
-            // update roles if this user isn't the guest
-            if (this.Get<IAspNetUsersHelper>().IsGuestUser(this.Input.UserId))
-            {
-                continue;
-            }
-
-            switch (isChecked)
-            {
-                // add/remove user from roles in membership provider
-                case true when !await this.Get<IAspNetUsersHelper>().IsUserInRoleAsync(user.Item2, roleName):
-                    this.Get<IAspNetRolesHelper>().AddUserToRole(user.Item2, roleName);
-
-                    addedRoles.Add(roleName);
-                    break;
-                case false when await this.Get<IAspNetUsersHelper>().IsUserInRoleAsync(user.Item2, roleName):
-                    await this.Get<IAspNetUsersHelper>().RemoveUserFromRoleAsync(user.Item2, roleName);
-
-                    removedRoles.Add(roleName);
-                    break;
-            }
-        }
-
-        await this.Get<IRaiseEventAsync>().RaiseAsync(new UpdateUserStyleEvent(this.Input.UserId));
-
-        if (this.Input.SendEmail)
-        {
-            // send notification to user
-            if (addedRoles.Count != 0)
-            {
-                await this.Get<ISendNotification>().SendRoleAssignmentNotificationAsync(user.Item1, addedRoles);
-            }
-
-            if (removedRoles.Count != 0)
-            {
-                await this.Get<ISendNotification>().SendRoleUnAssignmentNotificationAsync(user.Item1, removedRoles);
-            }
-        }
-
-        // clear the cache for this user...
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.Input.UserId));
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId, tab = "View2" });
     }
@@ -190,15 +122,8 @@ public class UsersGroupsModel : AdminPage
             UserId = userId
         };
 
-        // get user roles
-        var roles = this.GetRepository<Group>().Member(this.PageBoardContext.PageBoardID, userId);
-
-        foreach (var role in roles.Where(role => role.IsMember))
-        {
-            role.Selected = true;
-        }
-
-        this.UserGroups = roles;
+        // get user roles (the ones of the user are selected)
+        this.UserGroups = this.Get<IUserAdminService>().GetRoles(this.Get<ICurrentForumUser>(), userId);
 
         return this.Page();
     }

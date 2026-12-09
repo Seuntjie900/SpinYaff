@@ -38,7 +38,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The Syndication feeds.
 /// </summary>
-public class SyndicationFeeds : IHaveServiceLocator
+internal class SyndicationFeeds : IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="SyndicationFeeds"/> class.

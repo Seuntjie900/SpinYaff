@@ -35,9 +35,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.Extensions.Logging;
 
-using Newtonsoft.Json;
-using Newtonsoft.Json.Linq;
-
 using YAF.Configuration;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
@@ -45,13 +42,14 @@ using YAF.Types.Constants;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces;
 using YAF.Types.Interfaces.Data;
+using YAF.Types.Objects;
 
 using EventLog = YAF.Types.Models.EventLog;
 
 /// <summary>
 ///     The YAF Data Base logger.
 /// </summary>
-public class DbLogger : ILogger, IHaveServiceLocator
+internal class DbLogger : ILogger, IHaveServiceLocator
 {
 #if DEBUG
     /// <summary>
@@ -65,6 +63,12 @@ public class DbLogger : ILogger, IHaveServiceLocator
     /// <summary>
     /// Instance of <see cref="DbLoggerProvider" />.
     /// </summary>
+    /// <summary>
+    /// Whether this flow is writing an entry: the messages logged by the write itself (the EF engine logs its insert
+    /// command, 50-04) are not written, or each entry would write another one without end.
+    /// </summary>
+    private static readonly System.Threading.AsyncLocal<bool> Writing = new();
+
     private readonly DbLoggerProvider provider;
 
     /// <summary>
@@ -157,24 +161,38 @@ public class DbLogger : ILogger, IHaveServiceLocator
             return;
         }
 
-        this.provider.ScopeProvider?.ForEachScope(
-            (value, _) =>
-                {
-                    if (value is not EventLog)
+        if (Writing.Value)
+        {
+            return;
+        }
+
+        Writing.Value = true;
+
+        try
+        {
+            this.provider.ScopeProvider?.ForEachScope(
+                (value, _) =>
                     {
-                        return;
-                    }
+                        if (value is not EventLog)
+                        {
+                            return;
+                        }
 
-                    var eventEntry = value.ToType<EventLog>();
+                        var eventEntry = value.ToType<EventLog>();
 
-                    this.WriteLog(
-                        state.ToString(),
-                        eventEntry.EventType,
-                        eventEntry.UserID,
-                        eventEntry.Source,
-                        eventEntry.Exception);
-                },
-            state);
+                        this.WriteLog(
+                            state.ToString(),
+                            eventEntry.EventType,
+                            eventEntry.UserID,
+                            eventEntry.Source,
+                            eventEntry.Exception);
+                    },
+                state);
+        }
+        finally
+        {
+            Writing.Value = false;
+        }
     }
 
     /// <summary>
@@ -257,25 +275,16 @@ public class DbLogger : ILogger, IHaveServiceLocator
             userAgent = httpContext.Request.Headers.UserAgent.ToString();
         }
 
-        var values = new JObject
-                         {
-                             ["Message"] = message,
-                             ["UserIP"] = userIp,
-                             ["Url"] = url,
-                             ["UserAgent"] = userAgent,
-                             ["ExceptionMessage"] = exception?.Message,
-                             ["ExceptionStackTrace"] = exception?.StackTrace,
-                             ["ExceptionSource"] = exception?.Source
-                         };
-
-        var formattedDescription = JsonConvert.SerializeObject(
-            values,
-            new JsonSerializerSettings
-                {
-                    NullValueHandling = NullValueHandling.Ignore,
-                    DefaultValueHandling = DefaultValueHandling.Ignore,
-                    Formatting = Formatting.None
-                });
+        var formattedDescription = new EventLogDescription
+                                       {
+                                           Message = message,
+                                           UserIP = userIp,
+                                           Url = url,
+                                           UserAgent = userAgent,
+                                           ExceptionMessage = exception?.Message,
+                                           ExceptionStackTrace = exception?.StackTrace,
+                                           ExceptionSource = exception?.Source
+                                       }.ToJson();
 
         if (source.IsNotSet())
         {

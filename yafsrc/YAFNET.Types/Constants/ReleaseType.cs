@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The release type.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public enum ReleaseType
 {
     /// <summary>

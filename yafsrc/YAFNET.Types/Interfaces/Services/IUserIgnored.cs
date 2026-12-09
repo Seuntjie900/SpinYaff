@@ -24,6 +24,7 @@
  */
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
 
 namespace YAF.Types.Interfaces.Services;
@@ -31,6 +32,7 @@ namespace YAF.Types.Interfaces.Services;
 /// <summary>
 /// The UserIgnored interface.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IUserIgnored
 {
     /// <summary>

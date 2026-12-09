@@ -27,7 +27,7 @@ namespace YAF.Types.Constants;
 /// <summary>
 ///     The update DB failure type.
 /// </summary>
-public enum UpdateDBFailureType
+internal enum UpdateDBFailureType
 {
     /// <summary>
     ///     The none.

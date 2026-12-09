@@ -34,14 +34,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using YAF.Core.Context;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
-using YAF.Core.Model;
 using YAF.Types.Constants;
-using YAF.Types.EventProxies;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// Class UsersSettingsModel.
@@ -108,8 +105,9 @@ public class UsersSettingsModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{this.Input.UserId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        var admin = this.Get<ICurrentForumUser>();
+
+        if (this.Get<IUserAdminService>().GetOpenedUser(admin, this.Input.UserId) is null)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -118,123 +116,36 @@ public class UsersSettingsModel : AdminPage
                 });
         }
 
-        // the current flags are taken from the database, the cached user can be outdated (e.g. approved in the meantime)
-        var currentUser = await this.GetRepository<User>().GetByIdAsync(this.Input.UserId);
-
-        if (currentUser is null)
-        {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
-        }
-
-        var newEmail = this.Input.Email?.Trim();
-
         // the fields of turned off options are not shown (and not sent), the user keeps the values
-        var settings = this.PageBoardContext.BoardSettings;
-
-        if (settings.AllowEmailChange && !string.Equals(newEmail, currentUser.Email, StringComparison.OrdinalIgnoreCase))
-        {
-
-            if (!ValidationHelper.IsValidEmail(newEmail))
-            {
-                this.PageBoardContext.SessionNotify(this.GetText("EDIT_PROFILE", "BAD_EMAIL"), MessageTypes.warning);
-                return this.Get<ILinkBuilder>().Redirect(
-                    ForumPages.Admin_EditUser,
-                    new { u = this.Input.UserId, tab = "View10" });
-            }
-
-            var userFromEmail = await this.Get<IAspNetUsersHelper>().GetUserByEmailAsync(this.Input.Email.Trim());
-
-            if (userFromEmail != null)
-            {
-                this.PageBoardContext.SessionNotify(this.GetText("EDIT_PROFILE", "BAD_EMAIL"), MessageTypes.warning);
-                return this.Get<ILinkBuilder>().Redirect(
-                    ForumPages.Admin_EditUser,
-                    new { u = this.Input.UserId, tab = "View10" });
-            }
-
-            try
-            {
-                await this.Get<IAspNetUsersHelper>().UpdateEmailAsync(user.Item2, this.Input.Email.Trim());
-            }
-            catch (ApplicationException)
-            {
-                this.PageBoardContext.SessionNotify(
-                    this.GetText("PROFILE", "DUPLICATED_EMAIL"),
-                    MessageTypes.warning);
-                return this.Get<ILinkBuilder>().Redirect(
-                    ForumPages.Admin_EditUser,
-                    new { u = this.Input.UserId, tab = "View10" });
-            }
-        }
-
-        string language = null;
-        var culture = this.Input.Language;
-        var theme = this.Input.Theme;
-
-        if (!settings.AllowUserTheme)
-        {
-            theme = currentUser.ThemeFile;
-        }
-        else if (this.Input.Theme.IsNotSet())
-        {
-            theme = null;
-        }
-
-        if (!settings.AllowUserLanguage)
-        {
-            language = currentUser.LanguageFile;
-            culture = currentUser.Culture;
-        }
-        else if (this.Input.Language.IsNotSet())
-        {
-            culture = null;
-        }
-        else
-        {
-            StaticDataHelper.Cultures()
-                .Where(row => culture == row.CultureTag).ForEach(
-                    row => language = row.CultureFile);
-
-            // only the cultures of the list (the value is sent by the client)
-            if (language is null)
-            {
-                culture = null;
-            }
-        }
-
-        var flags = currentUser.UserFlags;
-
-        // the option is only shown when the achievements are enabled (the value is sent by the client)
-        if (this.PageBoardContext.BoardSettings.EnableAchievements)
-        {
-            flags.IsAchievementPopupDisabled = !this.Input.AchievementPopup;
-        }
-
-        // save remaining settings to the DB
-        await this.GetRepository<User>().SaveAsync(
+        var result = await this.Get<IUserAdminService>().UpdateSettingsAsync(
+            admin,
             this.Input.UserId,
-            flags,
-            this.Input.TimeZone,
-            language,
-            culture,
-            theme,
-            this.Input.HideMe,
-            this.Input.Activity,
-            this.Input.Size
-        );
-
-        if (user.Item1.UserFlags.IsGuest)
-        {
-            this.GetRepository<Registry>().Save(
-                "timezone",
+            new AdminUserSettingsCommand(
+                this.Input.Email,
                 this.Input.TimeZone,
-                this.PageBoardContext.PageBoardID);
+                this.Input.Theme,
+                this.Input.Language,
+                this.Input.HideMe,
+                this.Input.Activity,
+                this.Input.AchievementPopup,
+                this.Input.Size));
+
+        switch (result.Failure)
+        {
+            case ServiceFailure.AccessDenied:
+                return this.Get<ILinkBuilder>().Redirect(
+                    ForumPages.Admin_EditUser,
+                    new {
+                        u = this.Input.UserId
+                    });
+            case ServiceFailure.NotFound:
+                return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
 
-        // clear the cache for this user...
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(this.Input.UserId));
-
-        this.Get<IDataCache>().Clear();
+        if (!result.Succeeded)
+        {
+            this.PageBoardContext.SessionNotify(this.Localization.GetErrorText(result.Error), result.Severity);
+        }
 
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Admin_EditUser,
@@ -246,7 +157,9 @@ public class UsersSettingsModel : AdminPage
     /// </summary>
     private IActionResult BindData(int userId)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not Tuple<User, AspNetUsers, Rank, VAccess> user)
+        var user = this.Get<IUserAdminService>().GetOpenedUser(this.Get<ICurrentForumUser>(), userId);
+
+        if (user is null)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,

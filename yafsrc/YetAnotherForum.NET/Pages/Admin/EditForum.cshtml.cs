@@ -33,11 +33,11 @@ using System.Linq;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
-using YAF.Core.Model;
 using YAF.Core.Services;
 using YAF.Types.Extensions;
 using YAF.Types.Objects;
 using YAF.Types.Models;
+using YAF.Types.Objects.Commands.Admin;
 using YAF.Types.Objects.Model;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -141,8 +141,7 @@ public class EditForumModel : AdminPage
         this.Input = new EditForumInputModel();
 
         // a new forum in the chosen category (only a category of the board)
-        if (!fa.HasValue && c is > 0 && this.GetRepository<Category>().Exists(
-                x => x.ID == c.Value && x.BoardID == this.PageBoardContext.PageBoardID))
+        if (!fa.HasValue && c is > 0 && this.Get<ICategoryAdminService>().IsBoardCategory(this.Get<ICurrentForumUser>(), c.Value))
         {
             this.Input.CategoryID = c.Value;
         }
@@ -170,8 +169,10 @@ public class EditForumModel : AdminPage
     /// <param name="forumId">The forum identifier.</param>
     private void BindLists(int? forumId)
     {
+        var admin = this.Get<ICurrentForumUser>();
+
         this.AccessMaskList = new SelectList(
-            this.GetRepository<AccessMask>().GetByBoardId(),
+            this.Get<IGroupAdminService>().GetAccessMasks(admin),
             nameof(AccessMask.ID),
             nameof(AccessMask.Name));
 
@@ -183,28 +184,9 @@ public class EditForumModel : AdminPage
         // populate parent forums list with forums according to selected category
         this.BindParentList();
 
-        var groups = this.PageBoardContext.GetRepository<Group>().GetByBoardId();
-
-        if (!this.AccessList.NullOrEmpty())
-        {
-            // the posted access masks, the group names are not posted
-            this.AccessList.ForEach(a => a.GroupName = groups.FirstOrDefault(g => g.ID == a.GroupID)?.Name);
-        }
-        else if (forumId.HasValue)
-        {
-            this.AccessList = [.. this.GetRepository<ForumAccess>().GetForumAccessList(forumId.Value).Select(
-                i => new GroupAccessMask
-                     {GroupID = i.Item2.ID, GroupName = i.Item2.Name, AccessMaskID = i.Item1.AccessMaskID})];
-        }
-        else
-        {
-            // a mask of this board (the default of the setting belongs to the first board)
-            var defaultMask = this.GetRepository<AccessMask>()
-                .GetDefaultForumAccessMaskId(this.PageBoardContext.BoardSettings.ForumDefaultAccessMask);
-
-            this.AccessList = [.. groups.Select(
-                i => new GroupAccessMask {GroupID = i.ID, GroupName = i.Name, AccessMaskID = defaultMask })];
-        }
+        // the posted access masks (with the names of the roles), the access of the forum, or the roles with the
+        // default access mask of new forums
+        this.AccessList = this.Get<IForumAdminService>().GetAccess(admin, forumId, this.AccessList);
 
         // Load forum's themes
         var themes = StaticDataHelper.Themes().ToList();
@@ -237,22 +219,8 @@ public class EditForumModel : AdminPage
         {
             this.BindLists(null);
 
-            var sortOrder = 1;
-
-            try
-            {
-                // Currently creating a New Forum, and autofill the Forum Sort Order + 1
-                var forumCheck = this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID)
-                    .MaxBy(a => a.Item2.SortOrder);
-
-                sortOrder = forumCheck.Item2.SortOrder + sortOrder;
-            }
-            catch
-            {
-                sortOrder = 1;
-            }
-
-            this.Input.SortOrder = sortOrder;
+            // Currently creating a New Forum, and autofill the Forum Sort Order + 1
+            this.Input.SortOrder = this.Get<IForumAdminService>().GetNextSortOrder(this.Get<ICurrentForumUser>());
 
             // a new forum is hidden from the users without read access (like the forums before the option worked)
             this.Input.HideNoAccess = true;
@@ -260,7 +228,7 @@ public class EditForumModel : AdminPage
             return this.Page();
         }
 
-        var forum = this.GetRepository<Forum>().GetById(forumId.Value);
+        var forum = this.Get<IForumAdminService>().Get(this.Get<ICurrentForumUser>(), forumId.Value);
 
         if (forum is null)
         {
@@ -322,7 +290,8 @@ public class EditForumModel : AdminPage
         this.ParentForums = [];
 
         // all forums of the category except the forum and its sub forums (a forum of the third level keeps its parent)
-        var forums = this.GetRepository<Forum>().ListParentForums(
+        var forums = this.Get<IForumAdminService>().GetParentForums(
+            this.Get<ICurrentForumUser>(),
             this.Input.CategoryID,
             this.Input.Id > 0 && !this.Input.Copy ? this.Input.Id : null);
 
@@ -337,7 +306,7 @@ public class EditForumModel : AdminPage
 
     private void BindCategoryList()
     {
-        var categories = this.GetRepository<Category>().List();
+        var categories = this.Get<ICategoryAdminService>().List(this.Get<ICurrentForumUser>());
 
         if (this.Input.CategoryID == 0)
         {
@@ -355,64 +324,6 @@ public class EditForumModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSaveAsync(int? fa = null, bool copy = false)
     {
-        if (this.Input.CategoryID == 0)
-        {
-            return this.Warning(this.GetText("ADMIN_EDITFORUM", "MSG_CATEGORY"));
-        }
-
-        // Forum (a copy is a new forum, the id is the one of the copied forum)
-        int? forumId = this.Input.Id == 0 || this.Input.Copy ? null : this.Input.Id;
-
-        int? parentId = null;
-
-        if (this.Input.ParentID > 0)
-        {
-            parentId = this.Input.ParentID;
-        }
-
-        // The picked forum cannot be a child forum as it's a parent
-        // If we update a forum ForumID > 0
-        if (forumId.HasValue && parentId.HasValue && !this.Input.Copy)
-        {
-            // check if parent and forum is the same
-            if (parentId.Value == forumId.Value)
-            {
-                return this.Warning(this.GetText("ADMIN_EDITFORUM", "MSG_PARENT_SELF"));
-            }
-
-            // the parent can't be one of the sub forums (a forum with sub forums can still have a parent)
-            if (this.GetRepository<Forum>().IsOwnSubForum(forumId.Value, parentId.Value))
-            {
-                return this.Warning(this.GetText("ADMIN_EDITFORUM", "MSG_CHILD_PARENT"));
-            }
-        }
-
-        // duplicate name checking...
-        var forumName = this.Input.Name.Trim();
-
-        // the name must be unique in the category (also when a forum is renamed or copied)
-        var nameExists = await this.GetRepository<Forum>().ExistsAsync(
-            f => f.CategoryID == this.Input.CategoryID && f.Name == forumName && f.ID != (forumId ?? 0));
-
-        // other forums of the board with the same name (if not allowed)
-        if (!nameExists && !forumId.HasValue && !this.Input.Copy && !this.PageBoardContext.BoardSettings.AllowForumsWithSameName)
-        {
-            nameExists = this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID)
-                .Exists(f => f.Item2 != null && f.Item2.Name == forumName);
-        }
-
-        if (nameExists)
-        {
-            return this.Warning(this.GetText("ADMIN_EDITFORUM", "MSG_FORUMNAME_EXISTS"));
-        }
-
-        var themeUrl = string.Empty;
-
-        if (this.Input.ThemeURL.IsSet())
-        {
-            themeUrl = this.Input.ThemeURL;
-        }
-
         int? moderatedPostCount = null;
 
         if (!this.Input.ModerateAllPosts)
@@ -427,52 +338,33 @@ public class EditForumModel : AdminPage
             imageUrl = this.Input.ImageURL[(this.Input.ImageURL.LastIndexOf('/') + 1)..];
         }
 
-        var newForumId = this.GetRepository<Forum>().Save(
-            forumId,
-            this.Input.CategoryID,
-            parentId,
-            this.Input.Name.Trim(),
-            this.Input.Description.Trim(),
-            this.Input.SortOrder,
-            this.Input.Locked,
-            this.Input.HideNoAccess,
-            this.Input.IsTest,
-            this.Input.Moderated,
-            moderatedPostCount,
-            this.Input.ModerateNewTopicOnly,
-            this.Input.RemoteURL,
-            themeUrl,
-            imageUrl,
-            this.Input.Styles);
+        // Forum (a copy is a new forum, the id is the one of the copied forum); the parent can't be the forum or
+        // one of its sub forums, the name is unique in the category
+        var result = await this.Get<IForumAdminService>().SaveAsync(
+            this.Get<ICurrentForumUser>(),
+            new SaveForumCommand(
+                this.Input.Id == 0 || this.Input.Copy ? null : this.Input.Id,
+                this.Input.Copy,
+                this.Input.CategoryID,
+                this.Input.ParentID,
+                this.Input.Name,
+                this.Input.Description,
+                this.Input.SortOrder,
+                this.Input.Locked,
+                this.Input.HideNoAccess,
+                this.Input.IsTest,
+                this.Input.Moderated,
+                moderatedPostCount,
+                this.Input.ModerateNewTopicOnly,
+                this.Input.RemoteURL,
+                this.Input.ThemeURL,
+                imageUrl,
+                this.Input.Styles,
+                this.AccessList));
 
-        // Access
-        if (forumId.HasValue)
-        {
-            foreach (var item in this.AccessList)
-            {
-                var groupId = item.GroupID;
-
-                await this.GetRepository<ForumAccess>().SaveAsync(
-                    newForumId,
-                    groupId,
-                    item.AccessMaskID);
-            }
-        }
-        else
-        {
-            this.AccessList.ForEach(
-                item =>
-                {
-                    var groupId = item.GroupID;
-
-                    this.GetRepository<ForumAccess>().Create(
-                        newForumId,
-                        groupId,
-                        item.AccessMaskID);
-                });
-        }
-
-        return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Forums);
+        return result.Succeeded
+                   ? this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Forums)
+                   : this.Warning(this.Localization.GetErrorText(result.Error));
     }
 
     /// <summary>
@@ -482,12 +374,13 @@ public class EditForumModel : AdminPage
     public override void OnPageHandlerExecuting(Microsoft.AspNetCore.Mvc.Filters.PageHandlerExecutingContext context)
     {
         // the forum of the route and the forum of the form (the save uses the form)
-        var id = context.HandlerArguments.TryGetValue("fa", out var argument) && argument is int argumentId ? argumentId : 0;
-
-        if (id > 0 && !this.IsBoardForum(id)
-            || this.Input?.Id is > 0 && !this.IsBoardForum(this.Input.Id)
-            || this.Input is not null && (this.Input.CategoryID > 0 && !this.GetRepository<Category>().Exists(
-                                              c => c.ID == this.Input.CategoryID && c.BoardID == this.PageBoardContext.PageBoardID)
+        var id = context.HandlerArguments.TryGetValue("fa", out var argument) && argument is int argumentId ? argumentId : 0;
+
+        if (id > 0 && !this.IsBoardForum(id)
+            || this.Input?.Id is > 0 && !this.IsBoardForum(this.Input.Id)
+            || this.Input is not null && (this.Input.CategoryID > 0 && !this.Get<ICategoryAdminService>().IsBoardCategory(
+                                              this.Get<ICurrentForumUser>(),
+                                              this.Input.CategoryID)
                                           || this.Input.ParentID is > 0 && !this.IsBoardForum(this.Input.ParentID.Value)))
         {
             context.Result = this.Get<ILinkBuilder>().AccessDenied();
@@ -501,9 +394,6 @@ public class EditForumModel : AdminPage
     /// <returns>Returns if the forum belongs to the current board.</returns>
     private bool IsBoardForum(int forumId)
     {
-        var forum = this.GetRepository<Forum>().GetById(forumId);
-
-        return forum != null && this.GetRepository<Category>().Exists(
-                   c => c.ID == forum.CategoryID && c.BoardID == this.PageBoardContext.PageBoardID);
+        return this.Get<IForumAdminService>().IsBoardForum(this.Get<ICurrentForumUser>(), forumId);
     }
 }

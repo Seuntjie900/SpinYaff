@@ -22,6 +22,8 @@
  * under the License.
  */
 
+using System.ComponentModel;
+
 using System.Threading;
 
 namespace YAF.Types.Objects;
@@ -32,6 +34,7 @@ using System.Text.RegularExpressions;
 /// The bad word replace item.
 /// </summary>
 [Serializable]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class BadWordReplaceItem
 {
     /// <summary>

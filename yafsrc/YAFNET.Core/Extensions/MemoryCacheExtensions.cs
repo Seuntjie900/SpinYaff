@@ -30,7 +30,7 @@ using System.Runtime.Caching;
 /// <summary>
 /// The MemoryCache extensions.
 /// </summary>
-public static class MemoryCacheExtensions
+internal static class MemoryCacheExtensions
 {
     /// <param name="cache">
     /// The cache.

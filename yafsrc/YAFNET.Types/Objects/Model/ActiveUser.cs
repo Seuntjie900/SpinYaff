@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Objects.Model;
 
 /// <summary>
@@ -65,7 +63,6 @@ public class ActiveUser
     /// Gets the active flags.
     /// </summary>
     /// <value>The active flags.</value>
-    [Ignore]
     public ActiveFlags ActiveFlags => new(this.Flags);
 
     /// <summary>

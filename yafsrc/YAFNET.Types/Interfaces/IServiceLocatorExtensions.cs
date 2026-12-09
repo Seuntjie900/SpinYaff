@@ -169,20 +169,6 @@ public static class IServiceLocatorExtensions
         {
             return haveLocator.ServiceLocator.Get<TService>(named, parameters);
         }
-
-        /// <summary>
-        /// The get repository.
-        /// </summary>
-        /// <typeparam name="T">
-        /// </typeparam>
-        /// <returns>
-        /// The <see cref="IRepository{T}"/>.
-        /// </returns>
-        public IRepository<T> GetRepository<T>()
-            where T : IEntity
-        {
-            return haveLocator.Get<IRepository<T>>();
-        }
     }
 
     /// <param name="serviceLocator">

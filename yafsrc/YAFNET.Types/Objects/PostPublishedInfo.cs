@@ -24,10 +24,13 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The real-time signal of a published post, it carries only ids (never content):
 /// the clients load the html from the pages, which check the access of the user.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class PostPublishedInfo
 {
     /// <summary>

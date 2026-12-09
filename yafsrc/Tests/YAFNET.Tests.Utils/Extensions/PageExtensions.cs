@@ -172,7 +172,9 @@ public static class PageExtensions
             await page.GotoAsync($"{testSettings.TestForumUrl}Profile/Subscriptions");
 
             await page.GetByLabel("Select email notification").SelectOptionAsync(["0"]);
-            await page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Save" }).ClickAsync();
+
+            // the notification types have a save button too
+            await page.Locator("button[formaction$='/Subscriptions/Save']").ClickAsync();
             await page.GotoAsync($"{testSettings.TestForumUrl}Profile/Subscriptions");
 
             return await page.ContentAsync();
@@ -468,6 +470,9 @@ public static class PageExtensions
         public async Task OpenUserFilterAsync()
         {
             var name = page.Locator("#Input_Name");
+
+            // the users page can still be loading (after a click in the menu), the visibility is checked on it
+            await name.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Attached });
 
             if (!await name.IsVisibleAsync())
             {

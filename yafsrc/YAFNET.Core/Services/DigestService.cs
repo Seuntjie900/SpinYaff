@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The YAF digest.
 /// </summary>
-public class DigestService : IDigestService, IHaveServiceLocator
+internal class DigestService : IDigestService, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="DigestService"/> class.

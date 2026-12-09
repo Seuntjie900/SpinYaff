@@ -31,7 +31,7 @@ using YAF.Core.Services.Localization;
 /// <summary>
 /// The localization handler.
 /// </summary>
-public class LocalizationProvider
+internal class LocalizationProvider
 {
     /// <summary>
     ///   The localization is Initialized flag.

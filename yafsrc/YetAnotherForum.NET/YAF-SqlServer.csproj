@@ -27,7 +27,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\YAFNET.Core\YAFNET.Core.csproj" />
-    <ProjectReference Include="..\YAFNET.Data\YAFNET.Data.SqlServer\YAFNET.Data.SqlServer.csproj" />
+    <ProjectReference Include="..\YAFNET.Data\YAFNET.Data.Legacy\YAFNET.Data.Legacy.csproj" />
+    <ProjectReference Include="..\YAFNET.Data\YAFNET.Data.EF.SqlServer\YAFNET.Data.EF.SqlServer.csproj" />
     <ProjectReference Include="..\YAFNET.Types\YAFNET.Types.csproj" />
     <ProjectReference Include="..\YAFNET.Web\YAFNET.Web.csproj" />
   </ItemGroup>

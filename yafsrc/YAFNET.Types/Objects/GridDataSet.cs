@@ -25,10 +25,12 @@
 namespace YAF.Types.Objects;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 /// <summary>
 /// The Grid Data Set
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class GridDataSet
 {
     /// <summary>

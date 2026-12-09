@@ -30,7 +30,6 @@ using Autofac;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Extensions;
 using YAF.Core.Services;
@@ -76,7 +75,7 @@ public class DataBrokerTests
         this.board = new TestBoardContext(
             b =>
             {
-                b.RegisterType<DataBroker>().AsSelf();
+                b.Register(c => new YAF.Core.Services.DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf();
                 b.RegisterInstance(aspNetUsers).As<IAspNetUsersHelper>();
             },
             useDatabase: true);
@@ -158,25 +157,25 @@ public class DataBrokerTests
     {
         var parallelRowInserted = false;
 
-        // the filter runs right before the insert of the page load, after its check for the session
-        OrmLiteConfig.InsertFilter = (_, row) =>
-        {
-            if (row is Active)
-            {
-                OrmLiteConfig.InsertFilter = null;
-                parallelRowInserted = true;
+        // right before the insert of the page load, after its check for the session, the parallel request inserts
+        // the session row (on the connection of the forum, outside the failing statement)
+        var q = TestDatabase.Qualifier;
+        var now = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss.FFFFFFF", System.Globalization.CultureInfo.InvariantCulture) + "Z";
 
-                this.Repository<Active>().Insert(
-                    new Active
-                    {
-                        SessionID = "s1",
-                        BoardID = TestDatabase.BoardId,
-                        UserID = this.alice,
-                        IP = "10.0.0.2",
-                        Login = DateTime.UtcNow,
-                        LastActive = DateTime.UtcNow
-                    });
+        this.board.Database.Commands.BeforeExecute = command =>
+        {
+            if (parallelRowInserted || !command.CommandText.StartsWith($"INSERT INTO \"{q}Active\"", StringComparison.Ordinal))
+            {
+                return;
             }
+
+            parallelRowInserted = true;
+
+            using var parallel = command.Connection!.CreateCommand();
+            parallel.Transaction = command.Transaction;
+            parallel.CommandText =
+                $"INSERT INTO {q}Active (SessionID, BoardID, UserID, IP, Login, LastActive, Flags) VALUES ('s1', {TestDatabase.BoardId}, {this.alice}, '10.0.0.2', '{now}', '{now}', 0)";
+            parallel.ExecuteNonQuery();
         };
 
         PageLoad pageLoad;
@@ -188,7 +187,7 @@ public class DataBrokerTests
         }
         finally
         {
-            OrmLiteConfig.InsertFilter = null;
+            this.board.Database.Commands.BeforeExecute = null;
         }
 
         parallelRowInserted.Should().BeTrue("the session row was inserted while loading");

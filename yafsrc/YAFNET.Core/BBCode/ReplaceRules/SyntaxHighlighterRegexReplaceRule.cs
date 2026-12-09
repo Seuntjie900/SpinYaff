@@ -29,7 +29,7 @@ using System.Text.RegularExpressions;
 /// <summary>
 /// Syntax Highlighted code block regular express replace
 /// </summary>
-public class SyntaxHighlighterRegexReplaceRule : SimpleRegexReplaceRule
+internal class SyntaxHighlighterRegexReplaceRule : SimpleRegexReplaceRule
 {
     /// <summary>
     ///   The syntax highlighter.

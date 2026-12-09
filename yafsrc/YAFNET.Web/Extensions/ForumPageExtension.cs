@@ -50,7 +50,7 @@ public static class ForumPageExtensions
                 $"{BoardContext.Current.Get<ILocalization>().GetText("COMMON", "PAGE")} {BoardContext.Current.PageIndex + 1}");
         }
 
-        if (!page.IsAdminPage)
+        if (!page.Descriptor.IsAdminPage)
         {
             switch (page.PageName)
             {

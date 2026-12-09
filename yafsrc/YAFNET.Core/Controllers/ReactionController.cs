@@ -65,53 +65,11 @@ public class ReactionController : ForumBaseController
     [HttpPost("React/{messageId:int}/{reaction:int}")]
     public async Task<ActionResult<ReactionInfo>> React([FromRoute] int messageId, [FromRoute] int reaction)
     {
-        var userId = this.PageBoardContext.PageUserID;
-
-        if (this.PageBoardContext.IsGuest || !Enum.IsDefined(typeof(ReactionType), reaction))
+        // not for guests, the own messages and messages the user can't read
+        if (!Enum.IsDefined(typeof(ReactionType), reaction)
+            || !await this.Get<IReactions>().ReactAsync(this.Get<ICurrentForumUser>(), messageId, (ReactionType)reaction))
         {
             return this.NotFound();
-        }
-
-        // only messages the user can read, and not the own ones
-        var message = this.GetRepository<Message>().GetMessageWithAccess(messageId, userId)?.Item2;
-
-        if (message is null || message.UserID == userId)
-        {
-            return this.NotFound();
-        }
-
-        var existing = await this.GetRepository<Thanks>()
-            .GetSingleAsync(x => x.MessageID == messageId && x.ThanksFromUserID == userId);
-
-        if (existing is null)
-        {
-            this.GetRepository<Thanks>().AddMessageThanks(userId, message.UserID, messageId, (ReactionType)reaction);
-
-            this.Get<IActivityStream>().AddThanksReceivedToStream(
-                message.UserID,
-                message.TopicID,
-                messageId,
-                userId);
-
-            this.Get<IActivityStream>().AddThanksGivenToStream(userId, message.TopicID, messageId, message.UserID);
-
-            // the achievements of the reactions received (author) and given (user)
-            await this.Get<IAchievementService>().CheckUserAsync(message.UserID);
-            await this.Get<IAchievementService>().CheckUserAsync(userId);
-        }
-        else if (existing.Reaction == reaction)
-        {
-            this.GetRepository<Thanks>().RemoveMessageThanks(userId, messageId);
-
-            // only the activities of this reaction: "received" (from this user) and "given" (by this user)
-            await this.GetRepository<Activity>()
-                .DeleteAsync(
-                    a => a.MessageID == messageId
-                         && (a.Flags == 1024 && a.FromUserID == userId || a.Flags == 2048 && a.UserID == userId));
-        }
-        else
-        {
-            this.GetRepository<Thanks>().UpdateMessageReaction(userId, messageId, (ReactionType)reaction);
         }
 
         return this.Ok(this.Get<IReactions>().GetReactionInfo(messageId));

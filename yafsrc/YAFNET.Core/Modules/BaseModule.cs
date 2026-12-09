@@ -38,12 +38,19 @@ using YAF.Core.BaseModules;
 /// <summary>
 /// The base module.
 /// </summary>
-public abstract class BaseModule : Autofac.Module, IHaveSortOrder
+internal abstract class BaseModule : Autofac.Module, IHaveSortOrder
 {
     /// <summary>
-    ///     Gets or sets ExtensionAssemblies.
+    /// The assemblies of the forum (YAF*.dll) and some libraries, loaded once.
     /// </summary>
-    protected readonly static Assembly[] ExtensionAssemblies = LoadExtensionAssemblies();
+    private readonly static Assembly[] ScannedAssemblies = LoadExtensionAssemblies();
+
+    /// <summary>
+    /// Gets the assemblies whose types are registered: the assemblies of the forum and the assemblies of the
+    /// extensions (<see cref="YAF.Core.Extensibility.ForumExtensionRegistry"/>).
+    /// </summary>
+    protected static Assembly[] ExtensionAssemblies =>
+        [.. ScannedAssemblies.Concat(YAF.Core.Extensibility.ForumExtensionRegistry.Default.Assemblies).Distinct()];
 
     /// <summary>
     /// Loads the extension assemblies.
@@ -56,8 +63,7 @@ public abstract class BaseModule : Autofac.Module, IHaveSortOrder
             .. ModuleScanner.GetModules("YAF*.dll")
                         .Concat(
                             AppDomain.CurrentDomain.GetAssemblies().Where(
-                                a => a.FullName.StartsWith("Autofac") || a.FullName.StartsWith("FarsiLibrary")
-                                                                      || a.FullName.StartsWith("ServiceStack.")))
+                                a => a.FullName.StartsWith("Autofac") || a.FullName.StartsWith("FarsiLibrary")))
                         .Except([Assembly.GetExecutingAssembly()]).Where(a => !a.IsDynamic).Distinct()
                         .OrderByDescending(x => x.GetAssemblySortOrder())
         ];

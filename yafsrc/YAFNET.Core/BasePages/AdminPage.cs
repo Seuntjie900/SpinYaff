@@ -41,7 +41,6 @@ public class AdminPage : ForumPage
     public AdminPage(string transPage, ForumPages page)
         : base(transPage, page)
     {
-        this.IsAdminPage = true;
     }
 
     /// <summary>

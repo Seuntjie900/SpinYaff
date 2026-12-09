@@ -31,10 +31,12 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 
+using YAF.Configuration;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Core.Services;
+using YAF.Core.Services.Admin;
 using YAF.Types.Extensions;
 using YAF.Types.Objects;
 using YAF.Types.Models;
@@ -133,47 +135,37 @@ public class SettingsModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSaveAsync()
     {
-        // the board needs a name (an empty name stopped the save with an error)
-        if (this.Input.Name.IsNotSet())
+        // the name, the culture and the digest hours are checked and saved by the service, the other fields are set
+        // here
+        var result = this.Get<ISettingsAdminService>().Save(
+            this.Get<ICurrentForumUser>(),
+            new SaveBoardSettingsCommand(
+                this.Input.Name,
+                this.Input.Description,
+                this.Input.Culture,
+                this.Input.DigestSendEveryXHours,
+                this.ApplySettings));
+
+        if (!result.Succeeded)
         {
             await this.BindListsAsync();
 
-            return this.PageBoardContext.Notify(
-                this.GetText("ADMIN_EDITBOARD", "MSG_NAME_BOARD"),
-                MessageTypes.danger);
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
 
-        // at least one hour between the digests (else the digest is sent on each run of the task)
-        if (this.Input.DigestSendEveryXHours < 1)
-        {
-            await this.BindListsAsync();
+        // the settings stay open with the notice
+        return this.PageBoardContext.SessionNotify(
+            this.GetText("ADMIN_BOARDSETTINGS", "MSG_SAVED"),
+            MessageTypes.success,
+            ForumPages.Admin_Settings);
+    }
 
-            return this.PageBoardContext.Notify(
-                this.GetText("ADMIN_BOARDSETTINGS", "MSG_DIGEST_HOURS"),
-                MessageTypes.danger);
-        }
-
-        var languageFile = "english.json";
-
-        var cultures = StaticDataHelper.Cultures().Where(c => c.CultureTag.Equals(this.Input.Culture)).ToList();
-
-        if (cultures.Count != 0)
-        {
-            languageFile = cultures.FirstOrDefault()!.CultureFile;
-        }
-
-        this.GetRepository<Board>().Save(
-            this.PageBoardContext.PageBoardID,
-            this.Input.Name.Trim(),
-            this.Input.Description,
-            languageFile,
-            this.Input.Culture);
-
-        // save poll group
-        var boardSettings = this.Get<BoardSettingsService>().LoadBoardSettings(this.PageBoardContext.PageBoardID, null);
-
-        boardSettings.Language = languageFile;
-        boardSettings.Culture = this.Input.Culture;
+    /// <summary>
+    /// Sets the fields of the page to the settings of the board.
+    /// </summary>
+    /// <param name="boardSettings">The settings of the board.</param>
+    private void ApplySettings(BoardSettings boardSettings)
+    {
         boardSettings.Theme = this.Input.Theme;
         boardSettings.ForumDefaultAccessMask = this.Input.ForumDefaultAccessMask;
         boardSettings.ShowTopicsDefault = this.Input.ShowTopic;
@@ -189,7 +181,6 @@ public class SettingsModel : AdminPage
             this.Input.DefaultCollapsiblePanelState.ToEnum<CollapsiblePanelState>();
         boardSettings.BaseUrlMask = this.Input.ForumBaseUrlMask;
         boardSettings.ForumEmail = this.Input.ForumEmail;
-        boardSettings.DigestSendEveryXHours = this.Input.DigestSendEveryXHours;
 
         // only a page size the users can choose too (a page size of 0 shows empty lists)
         if (StaticDataHelper.PageEntries().Exists(x => x.Value == this.Input.DefaultPageSize.ToString()))
@@ -201,15 +192,6 @@ public class SettingsModel : AdminPage
         {
             boardSettings.ForumLogo = this.Input.BoardLogo;
         }
-
-        // save the settings to the database
-        this.Get<BoardSettingsService>().SaveRegistry(boardSettings);
-
-        // the settings stay open with the notice
-        return this.PageBoardContext.SessionNotify(
-            this.GetText("ADMIN_BOARDSETTINGS", "MSG_SAVED"),
-            MessageTypes.success,
-            ForumPages.Admin_Settings);
     }
 
     /// <summary>
@@ -268,7 +250,7 @@ public class SettingsModel : AdminPage
         ];
 
         this.ForumDefaultAccessMasks = new SelectList(
-            await this.GetRepository<AccessMask>().GetByBoardIdAsync(),
+            await this.Get<ISettingsAdminService>().GetAccessMasksAsync(this.Get<ICurrentForumUser>()),
             nameof(AccessMask.ID),
             nameof(AccessMask.Name));
     }
@@ -278,7 +260,7 @@ public class SettingsModel : AdminPage
     /// </summary>
     private async Task BindDataAsync()
     {
-        var board = await this.GetRepository<Board>().GetByIdAsync(this.PageBoardContext.PageBoardID);
+        var board = await this.Get<ISettingsAdminService>().GetBoardAsync(this.Get<ICurrentForumUser>());
 
         var boardSettings = this.PageBoardContext.BoardSettings;
 
@@ -286,8 +268,8 @@ public class SettingsModel : AdminPage
         this.Input.Description = board.Description;
 
         // a mask of this board (else the list showed the first mask and the next save stored it)
-        this.Input.ForumDefaultAccessMask = this.GetRepository<AccessMask>()
-            .GetDefaultForumAccessMaskId(boardSettings.ForumDefaultAccessMask);
+        this.Input.ForumDefaultAccessMask = this.Get<ISettingsAdminService>()
+            .GetDefaultForumAccessMaskId(this.Get<ICurrentForumUser>(), boardSettings.ForumDefaultAccessMask);
 
         this.Input.Theme = boardSettings.Theme.Contains(".xml") ? "yaf" : boardSettings.Theme;
 

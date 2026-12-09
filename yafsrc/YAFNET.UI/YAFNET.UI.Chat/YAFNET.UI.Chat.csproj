@@ -58,14 +58,13 @@
   </ItemGroup>
 
   <ItemGroup>
-	<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.15" />
 	<PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768">
 	  <PrivateAssets>all</PrivateAssets>
 	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	</PackageReference>
-	<PackageReference Include="YAFNET.Core" Version="4.1.1" />
-	<PackageReference Include="YAFNET.Types" Version="4.1.1" />
-	<PackageReference Include="YAFNET.Web" Version="4.1.1" />
+	<PackageReference Include="YAFNET.Core" Version="[4.1.1]" />
+	<PackageReference Include="YAFNET.Types" Version="[4.1.1]" />
+	<PackageReference Include="YAFNET.Web" Version="[4.1.1]" />
   </ItemGroup>
 
 	<Target Name="MyPreCompileTarget" BeforeTargets="Build">

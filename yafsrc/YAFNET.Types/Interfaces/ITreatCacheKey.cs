@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The i treat cache key.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface ITreatCacheKey
 {
     /// <summary>

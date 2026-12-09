@@ -24,7 +24,6 @@
 
 namespace YAF.Pages.Account;
 
-using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
@@ -33,7 +32,7 @@ using Microsoft.AspNetCore.Authorization;
 
 using YAF.Core.Extensions;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Identity;
+using YAF.Types.Objects.Commands.Accounts;
 
 /// <summary>
 /// The recover Password Page.
@@ -51,11 +50,6 @@ public class ResetPasswordModel : AccountPage
         : base("ACCOUNT_RESEST_PASSWORD", ForumPages.Account_ResetPassword)
     {
     }
-
-    /// <summary>
-    ///   Gets a value indicating whether IsProtected.
-    /// </summary>
-    public override bool IsProtected => false;
 
     /// <summary>
     /// Gets or sets the input.
@@ -104,41 +98,31 @@ public class ResetPasswordModel : AccountPage
             return this.PageBoardContext.Notify(this.GetText("REGISTER", "PASSWORD_NOTMATCH"), MessageTypes.danger);
         }
 
-        var user = await this.Get<IAspNetUsersHelper>().GetUserByEmailAsync(this.Input.Email);
-
-        if (user is null)
-        {
-            return this.PageBoardContext.Notify(this.GetText("USERNAME_FAILURE"), MessageTypes.danger);
-        }
-
-        var result = await this.Get<IAspNetUsersHelper>()
-            .ResetPasswordAsync(user, HttpUtility.UrlDecode(code, Encoding.UTF8), this.Input.Password);
+        var result = await this.Get<IAccountService>().ResetPasswordAsync(
+                         this.Input.Email,
+                         HttpUtility.UrlDecode(code, Encoding.UTF8),
+                         this.Input.Password);
 
         if (!result.Succeeded)
         {
-            return this.PageBoardContext.Notify(result.Errors.FirstOrDefault()?.Description, MessageTypes.danger);
+            return this.FailureResult(result);
         }
 
-        // Get User again to get updated Password Hash
-        user = await this.Get<IAspNetUsersHelper>().GetUserAsync(user.Id);
-
-        // a disabled account is not logged in
-        if (!user.IsApproved)
+        switch (result.Value.State)
         {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Account_Login);
+            case SignInState.TwoFactorRequired:
+                // with two factor authentication the code is needed too (the e-mail alone must not be enough)
+                this.Get<ISessionService>().SetPageData(result.Value.User);
+                this.HttpContext.Session.SetData(Constants.TwoFactorRememberMeSessionKey, false);
+
+                return this.Get<ILinkBuilder>().Redirect(ForumPages.Account_Authorize);
+
+            case SignInState.NotSignedIn:
+                // a disabled account is not logged in
+                return this.Get<ILinkBuilder>().Redirect(ForumPages.Account_Login);
+
+            default:
+                return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
         }
-
-        // with two factor authentication the code is needed too (the e-mail alone must not be enough)
-        if (user.TwoFactorEnabled)
-        {
-            this.Get<ISessionService>().SetPageData(user);
-            this.HttpContext.Session.SetData(Constants.TwoFactorRememberMeSessionKey, false);
-
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Account_Authorize);
-        }
-
-        await this.Get<IAspNetUsersHelper>().SignInAsync(user);
-
-        return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
     }
 }

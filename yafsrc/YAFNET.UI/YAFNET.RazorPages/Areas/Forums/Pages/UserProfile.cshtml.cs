@@ -31,7 +31,6 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Identity;
 using YAF.Types.Interfaces.Services;
@@ -257,15 +256,11 @@ public class UserProfileModel : ForumPage
 
         this.SetupUserLinks();
 
-        this.Groups = this.GetRepository<UserGroup>().List(this.CombinedUser.Item1.ID);
+        this.Groups = this.Get<IMemberQueryService>().GetGroups(this.CombinedUser.Item1.ID);
 
-        this.Thanks = this.GetRepository<Thanks>().ThanksToUser(this.CombinedUser.Item1.ID);
+        this.Thanks = this.Get<IMemberQueryService>().GetThanksReceived(this.CombinedUser.Item1.ID);
 
-        this.LastPosts = this.GetRepository<Message>().GetAllUserMessagesWithAccess(
-            this.PageBoardContext.PageBoardID,
-            userId,
-            this.PageBoardContext.PageUserID,
-            10);
+        this.LastPosts = this.Get<IMemberQueryService>().GetLastPosts(this.Get<ICurrentForumUser>(), userId, 10);
 
         // select hours
         this.SuspendUnit = "1";
@@ -278,7 +273,7 @@ public class UserProfileModel : ForumPage
             return this.Page();
         }
 
-        var albums = this.GetRepository<UserAlbum>().ListByUserPaged(
+        var albums = this.Get<IMemberQueryService>().GetAlbums(
             userId,
             this.PageBoardContext.PageIndex,
             this.PageBoardContext.BoardSettings.AlbumsPerPage);
@@ -300,7 +295,7 @@ public class UserProfileModel : ForumPage
         }
         else
         {
-            if (this.Get<IFriends>().IsBuddy(this.CombinedUser.Item1.ID))
+            if (this.Get<IFriends>().IsBuddy(this.Get<ICurrentForumUser>(), this.CombinedUser.Item1.ID))
             {
                 this.ShowAddBuddyLink = false;
                 this.ShowRemoveBuddyLink = true;
@@ -318,7 +313,7 @@ public class UserProfileModel : ForumPage
             }
         }
 
-        this.Friends = this.GetRepository<Buddy>().GetAllFriends(this.CombinedUser.Item1.ID);
+        this.Friends = this.Get<IMemberQueryService>().GetFriends(this.CombinedUser.Item1.ID);
     }
 
     /// <summary>
@@ -340,9 +335,7 @@ public class UserProfileModel : ForumPage
 
         this.ShowSocialMediaCard = this.BlogUrl.IsSet();
 
-        this.CustomProfile = this.DataCache.GetOrSet(
-            string.Format(Constants.Cache.UserCustomProfileData, this.CombinedUser.Item1.ID),
-            () => this.GetRepository<ProfileCustom>().ListByUser(this.CombinedUser.Item1.ID));
+        this.CustomProfile = this.Get<IMemberQueryService>().GetCustomProfile(this.CombinedUser.Item1.ID);
 
         // no contact buttons on the own profile and for guests (a guest can't send messages or emails)
         if (this.CombinedUser.Item1.ID == this.PageBoardContext.PageUserID || this.PageBoardContext.IsGuest)
@@ -351,8 +344,7 @@ public class UserProfileModel : ForumPage
         }
 
         // admins and users in the friend list of the user (not just a request) are excluded from the blocking
-        var isFriend = this.GetRepository<Buddy>().Exists(
-            b => b.FromUserID == this.CombinedUser.Item1.ID && b.ToUserID == this.PageBoardContext.PageUserID && b.Approved);
+        var isFriend = this.Get<IMemberQueryService>().HasFriend(this.CombinedUser.Item1.ID, this.PageBoardContext.PageUserID);
 
         this.ShowPmLink = !this.CombinedUser.Item1.UserFlags.IsGuest &&
                           this.PageBoardContext.BoardSettings.AllowPrivateMessages;

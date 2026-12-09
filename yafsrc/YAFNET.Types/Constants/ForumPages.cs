@@ -612,5 +612,11 @@ public enum ForumPages
     /// <summary>
     /// The Admin edit achievement page.
     /// </summary>
-    Admin_EditAchievement
+    Admin_EditAchievement,
+
+    /// <summary>
+    /// A custom page (of an extension or a website), its identity is its <see cref="YAF.Types.Pages.PageKey"/>.
+    /// Keep it the last value, the values of the forum pages must not change.
+    /// </summary>
+    Custom
 }

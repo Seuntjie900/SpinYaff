@@ -22,8 +22,6 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 using System.Text.RegularExpressions;
@@ -35,7 +33,6 @@ using YAF.Types.Extensions;
 /// A class which represents the User table.
 /// </summary>
 [Serializable]
-[UniqueConstraint(nameof(BoardID), nameof(Name))]
 public class User : IEntity, IHaveBoardID, IHaveID
 {
     /// <summary>
@@ -61,70 +58,51 @@ public class User : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("UserID")]
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [References(typeof(Board))]
-    [Required]
-    [Index]
     public int BoardID { get; set; }
 
     /// <summary>
     /// Gets or sets the provider user key.
     /// </summary>
-    [StringLength(255)]
     public string ProviderUserKey { get; set; }
 
     /// <summary>
     /// Gets or sets the name.
     /// </summary>
-    [Required]
-    [Index]
-    [StringLength(255)]
     public string Name { get; set; }
 
     /// <summary>
     /// Gets or sets the display name.
     /// </summary>
-    [Required]
-    [Index]
-    [StringLength(255)]
-    [Default("")]
     public string DisplayName { get; set; }
 
     /// <summary>
     /// Gets or sets the email.
     /// </summary>
-    [StringLength(255)]
     public string Email { get; set; }
 
     /// <summary>
     /// Gets or sets the joined.
     /// </summary>
-    [Required]
-    [Index]
     public DateTime Joined { get; set; }
 
     /// <summary>
     /// Gets or sets the last visit.
     /// </summary>
-    [Required]
     public DateTime LastVisit { get; set; }
 
     /// <summary>
     /// Gets or sets the IP Address.
     /// </summary>
-    [StringLength(39)]
     public string IP { get; set; }
 
     /// <summary>
     /// Gets or sets the number of posts.
     /// </summary>
-    [Required]
     public int NumPosts { get; set; }
 
     /// <summary>
@@ -135,7 +113,6 @@ public class User : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     ///   Gets TimeZone.
     /// </summary>
-    [Ignore]
     public TimeZoneInfo TimeZoneInfo
     {
         get
@@ -167,13 +144,11 @@ public class User : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the avatar.
     /// </summary>
-    [StringLength(255)]
     public string Avatar { get; set; }
 
     /// <summary>
     /// Gets or sets the signature.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string Signature { get; set; }
 
     /// <summary>
@@ -184,14 +159,11 @@ public class User : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the avatar image type.
     /// </summary>
-    [StringLength(50)]
     public string AvatarImageType { get; set; }
 
     /// <summary>
     /// Gets or sets the rank id.
     /// </summary>
-    [References(typeof(Rank))]
-    [Required]
     public int RankID { get; set; }
 
     /// <summary>
@@ -202,46 +174,36 @@ public class User : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the language file.
     /// </summary>
-    [StringLength(50)]
     public string LanguageFile { get; set; }
 
     /// <summary>
     /// Gets or sets the theme file.
     /// </summary>
-    [StringLength(50)]
     public string ThemeFile { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether auto watch topics.
     /// </summary>
-    [Required]
-    [Default(typeof(bool), "1")]
     public bool AutoWatchTopics { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether daily digest.
     /// </summary>
-    [Required]
-    [Default(typeof(bool), "0")]
     public bool DailyDigest { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether activity.
     /// </summary>
-    [Required]
-    [Default(typeof(bool), "1")]
     public bool Activity { get; set; }
 
     /// <summary>
     /// Gets or sets the notification type.
     /// </summary>
-    [Default(10)]
     public int? NotificationType { get; set; }
 
     /// <summary>
     /// Gets NotificationSetting.
     /// </summary>
-    [Ignore]
     public UserNotificationSetting NotificationSetting
     {
         get
@@ -255,14 +217,11 @@ public class User : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the flags.
     /// </summary>
-    [Required]
-    [Default(0)]
     public int Flags { get; set; }
 
     /// <summary>
     /// Gets or sets the user flags.
     /// </summary>
-    [Ignore]
     public UserFlags UserFlags
     {
         get => new(this.Flags);
@@ -273,14 +232,11 @@ public class User : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the block flags.
     /// </summary>
-    [Required]
-    [Default(0)]
     public int BlockFlags { get; set; }
 
     /// <summary>
     /// Gets or sets the block.
     /// </summary>
-    [Ignore]
     public UserBlockFlags Block
     {
         get => new(this.BlockFlags);
@@ -291,53 +247,41 @@ public class User : IEntity, IHaveBoardID, IHaveID
     /// <summary>
     /// Gets or sets the points.
     /// </summary>
-    [Required]
-    [Default(1)]
     public int Points { get; set; }
 
     /// <summary>
     /// Gets or sets the culture.
     /// </summary>
-    [StringLength(10)]
     public string Culture { get; set; }
 
     /// <summary>
     /// Gets or sets the user style.
     /// </summary>
-    [Index]
-    [StringLength(510)]
     public string UserStyle { get; set; }
 
     /// <summary>
     /// Gets or sets the suspended reason.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
     public string SuspendedReason { get; set; }
 
     /// <summary>
     /// Gets or sets the suspended by.
     /// </summary>
-    [Required]
-    [Default(0)]
     public int SuspendedBy { get; set; }
 
     /// <summary>
     /// Gets or sets the Page Size.
     /// </summary>
-    [Required]
-    [Default(5)]
     public int PageSize { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether to use Dark Mode or not.
     /// </summary>
-    [Ignore]
     public bool DarkMode { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether this <see cref="User"/> is selected.
     /// </summary>
     /// <value><c>true</c> if selected; otherwise, <c>false</c>.</value>
-    [Ignore]
     public bool Selected { get; set; }
 }

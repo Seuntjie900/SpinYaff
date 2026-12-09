@@ -189,8 +189,8 @@ public class FileUpload : ForumBaseController
                     using var memoryStream = new MemoryStream();
                     await file.OpenReadStream().CopyToAsync(memoryStream);
 
-                    newAttachmentId = this.GetRepository<Attachment>().Save(
-                        yafUserId,
+                    newAttachmentId = this.Get<IAttachmentService>().Save(
+                        this.Get<ICurrentForumUser>(),
                         fileName,
                         fileLength,
                         contentType,
@@ -198,8 +198,8 @@ public class FileUpload : ForumBaseController
                 }
                 else
                 {
-                    newAttachmentId = this.GetRepository<Attachment>().Save(
-                        yafUserId,
+                    newAttachmentId = this.Get<IAttachmentService>().Save(
+                        this.Get<ICurrentForumUser>(),
                         fileName,
                         fileLength,
                         contentType,
@@ -216,8 +216,8 @@ public class FileUpload : ForumBaseController
 
                 if (resized is null)
                 {
-                    newAttachmentId = this.GetRepository<Attachment>().Save(
-                        yafUserId,
+                    newAttachmentId = this.Get<IAttachmentService>().Save(
+                        this.Get<ICurrentForumUser>(),
                         fileName,
                         fileLength,
                         contentType);
@@ -229,8 +229,8 @@ public class FileUpload : ForumBaseController
                 }
                 else
                 {
-                    newAttachmentId = this.GetRepository<Attachment>().Save(
-                        yafUserId,
+                    newAttachmentId = this.Get<IAttachmentService>().Save(
+                        this.Get<ICurrentForumUser>(),
                         fileName,
                         fileLength,
                         contentType);

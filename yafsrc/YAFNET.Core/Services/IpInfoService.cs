@@ -39,7 +39,7 @@ using YAF.Types.Objects;
 /// <summary>
 /// The IP Info Service
 /// </summary>
-public class IpInfoService : IIpInfoService, IHaveServiceLocator
+internal class IpInfoService : IIpInfoService, IHaveServiceLocator
 {
     /// <summary>
     /// The fixed address of the public AbuseIPDB api, it does not depend on the environment.

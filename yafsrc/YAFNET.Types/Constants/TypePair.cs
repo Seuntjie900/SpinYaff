@@ -24,6 +24,9 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
+[EditorBrowsable(EditorBrowsableState.Never)]
 public readonly struct TypePair : IEquatable<TypePair>
 {
     public Type Source { get; }

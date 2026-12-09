@@ -108,7 +108,7 @@ public class BannedEmailsModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
-        await this.GetRepository<BannedEmail>().DeleteAsync(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID);
+        await this.Get<IBanAdminService>().DeleteAsync<BannedEmail>(this.Get<ICurrentForumUser>(), id);
 
         this.SearchInput = string.Empty;
 
@@ -155,7 +155,7 @@ public class BannedEmailsModel : AdminPage
     public PartialViewResult OnGetEdit(int id)
     {
         // Edit
-        var banned = this.GetRepository<BannedEmail>().GetSingle(x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID) ?? new BannedEmail();
+        var banned = this.Get<IBanAdminService>().Get<BannedEmail>(this.Get<ICurrentForumUser>(), id) ?? new BannedEmail();
 
         return new PartialViewResult {
                                          ViewName = "Dialogs/BannedEmailEdit",
@@ -199,23 +199,9 @@ public class BannedEmailsModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostExportAsync()
     {
-        var bannedEmails = await this.GetRepository<BannedEmail>().GetByBoardIdAsync();
+        var file = await this.Get<IBanAdminService>().ExportAsync<BannedEmail>(this.Get<ICurrentForumUser>());
 
-        const string fileName = "BannedEmailsExport.txt";
-
-        var stream = new MemoryStream();
-        var streamWriter = new StreamWriter(stream);
-
-        bannedEmails.ForEach(
-            email =>
-            {
-                streamWriter.Write(email.Mask);
-                streamWriter.Write(streamWriter.NewLine);
-            });
-
-        streamWriter.Close();
-
-        return this.File(stream.ToArray(), "application/vnd.text", fileName);
+        return this.File(file, "application/vnd.text", "BannedEmailsExport.txt");
     }
 
     /// <summary>
@@ -230,8 +216,7 @@ public class BannedEmailsModel : AdminPage
         if (value.IsSet())
         {
             this.TestBox.Value = value;
-            this.TestBox.Matches = [.. this.GetRepository<BannedEmail>().Get(x => x.BoardID == this.PageBoardContext.PageBoardID)
-                .Select(x => x.Mask).Where(mask => mask.IsSet() && ValidationHelper.IsBanMatch(value, mask))];
+            this.TestBox.Matches = this.Get<IBanAdminService>().Test<BannedEmail>(this.Get<ICurrentForumUser>(), value);
         }
 
         return this.Page();
@@ -247,32 +232,15 @@ public class BannedEmailsModel : AdminPage
             nameof(SelectListItem.Value),
             nameof(SelectListItem.Text));
 
-        var searchText = this.SearchInput;
-
-        List<BannedEmail> bannedList;
-
-        if (searchText.IsSet())
-        {
-            bannedList = this.GetRepository<BannedEmail>().GetPaged(
-                x => x.BoardID == this.PageBoardContext.PageBoardID && x.Mask.Contains(searchText),
-                this.PageBoardContext.PageIndex,
-                this.Size);
-        }
-        else
-        {
-            bannedList = this.GetRepository<BannedEmail>().GetPaged(
-                x => x.BoardID == this.PageBoardContext.PageBoardID,
-                this.PageBoardContext.PageIndex,
-                this.Size);
-        }
-
-        this.List = bannedList;
+        var bans = this.Get<IBanAdminService>().GetPaged<BannedEmail>(
+            this.Get<ICurrentForumUser>(),
+            this.SearchInput,
+            this.PageBoardContext.PageIndex,
+            this.Size);
 
         // the search finds the entries that contain the text, the pager counts them
-        this.TotalRows = searchText.IsSet()
-            ? this.GetRepository<BannedEmail>()
-                .Count(x => x.BoardID == this.PageBoardContext.PageBoardID && x.Mask.Contains(searchText)).ToType<int>()
-            : this.GetRepository<BannedEmail>().Count(x => x.BoardID == this.PageBoardContext.PageBoardID).ToType<int>();
+        this.List = bans.Items;
+        this.TotalRows = bans.TotalRows;
 
         this.TestBox = new BanTestBox { Placeholder = this.GetText("ADMINMENU", "SPAM_TEST_EMAIL") };
     }

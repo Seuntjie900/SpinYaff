@@ -22,7 +22,7 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using System.ComponentModel;
 
 namespace YAF.Types.Objects.Model;
 
@@ -30,6 +30,7 @@ namespace YAF.Types.Objects.Model;
 /// The forum read.
 /// </summary>
 [Serializable]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class ForumRead
 {
     /// <summary>
@@ -155,7 +156,6 @@ public class ForumRead
     /// <summary>
     /// Gets or sets the forum flags.
     /// </summary>
-    [Ignore]
     public ForumFlags ForumFlags
     {
         get => new(this.Flags);

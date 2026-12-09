@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The Attachment Item
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class AttachmentItem
 {
     /// <summary>

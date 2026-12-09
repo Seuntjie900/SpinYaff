@@ -29,7 +29,7 @@ using System.Text.RegularExpressions;
 /// <summary>
 /// The URL helper.
 /// </summary>
-public static class UrlHelper
+internal static class UrlHelper
 {
     /// <summary>
     /// Counts the URLs.

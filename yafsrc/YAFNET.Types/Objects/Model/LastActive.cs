@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects.Model;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Class LastActive.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class LastActive
 {
     /// <summary>

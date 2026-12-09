@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The Multi Quote Button
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class MultiQuoteButton
 {
     /// <summary>

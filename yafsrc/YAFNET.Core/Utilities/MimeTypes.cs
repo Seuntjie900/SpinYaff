@@ -22,12 +22,11 @@
  * under the License.
  */
 
-using Newtonsoft.Json;
-
 namespace YAF.Core.Utilities;
 
 using System.Collections.Generic;
 using System.IO;
+using System.Text.Json;
 
 using Microsoft.Extensions.Logging;
 
@@ -38,7 +37,7 @@ using YAF.Types.Objects;
 /// https://forums.asp.net/t/1964610.aspx?How+to+check+the+uploaded+file+is+SECURE+
 /// The mime types.
 /// </summary>
-public static class MimeTypes
+internal static class MimeTypes
 {
     /// <summary>
     /// The mime types.
@@ -108,6 +107,6 @@ public static class MimeTypes
     {
         var json = File.ReadAllText(Path.Combine(BoardContext.Current.Get<BoardInfo>().WebRootPath, BoardContext.Current.Get<BoardFolders>().Resources, "mimeTypes.json"));
 
-       return JsonConvert.DeserializeObject<List<MimeType>>(json);
+       return JsonSerializer.Deserialize<List<MimeType>>(json, JsonDefaults.Default);
     }
 }

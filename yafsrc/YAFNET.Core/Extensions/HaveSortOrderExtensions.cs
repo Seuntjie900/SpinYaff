@@ -29,7 +29,7 @@ using System.Collections.Generic;
 /// <summary>
 /// The have sort order extensions.
 /// </summary>
-public static class HaveSortOrderExtensions
+internal static class HaveSortOrderExtensions
 {
     /// <summary>
     /// By the optional sort order.

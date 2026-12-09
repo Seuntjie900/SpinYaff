@@ -22,7 +22,7 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using System.ComponentModel;
 
 namespace YAF.Types.Models;
 
@@ -30,41 +30,31 @@ namespace YAF.Types.Models;
 /// A class which represents the UserPMessage table.
 /// </summary>
 [Serializable]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class UserPMessage : IEntity, IHaveID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("UserPMessageID")]
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the user id.
     /// </summary>
-    [References(typeof(User))]
-    [Required]
-    [Index]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the p message id.
     /// </summary>
-    [References(typeof(PMessage))]
-    [Required]
     public int PMessageID { get; set; }
 
     /// <summary>
     /// Gets or sets the flags.
     /// </summary>
-    [Required]
-    [Default(0)]
     public int Flags { get; set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether is reply.
     /// </summary>
-    [Required]
-    [Default(0)]
     public bool IsReply { get; set; }
 }

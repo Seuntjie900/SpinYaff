@@ -45,6 +45,7 @@ using UAParser.Extensions;
 using WebEssentials.AspNetCore.Pwa;
 
 using YAF.Core.Hubs;
+using YAF.Core.Security.Authorization;
 using YAF.Types.Objects;
 
 namespace YAF.Core.Extensions;
@@ -84,7 +85,8 @@ public static class ServiceCollectionExtensionsExtensions
 
             services.AddOutputCache();
 
-            services.Configure<RazorPagesOptions>(options => options.Conventions.Add(new ShortRouteConvention()));
+            // the short routes of the pages, also of the custom pages (from the page registry in the container)
+            services.AddSingleton<IConfigureOptions<RazorPagesOptions>, ShortRouteConventionSetup>();
 
             return services;
         }
@@ -251,6 +253,9 @@ public static class ServiceCollectionExtensionsExtensions
 
                 services.AddYafAuthentication();
             }
+
+            // the policies and the requirements of the forum, the claims of the forum (the groups as roles)
+            services.AddForumAuthorization();
 
             services.AddYafInstallLanguages();
 

@@ -22,13 +22,14 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -39,7 +40,7 @@ public static class UserAlbumImageRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<UserAlbumImage> repository)
+        extension(IRepository<UserAlbumImage> repository)
     {
         /// <summary>
         /// Gets the number of images on the album with AlbumID.
@@ -49,7 +50,7 @@ public static class UserAlbumImageRepositoryExtensions
         /// </param>
         public long CountAlbumImages(int albumId)
         {
-            return repository.Count(albumImage => albumImage.AlbumID == albumId);
+            return repository.Stores.Get<IUserAlbumImageStore>().CountAlbumImages(albumId);
         }
 
         /// <summary>
@@ -63,7 +64,7 @@ public static class UserAlbumImageRepositoryExtensions
         /// </returns>
         public List<UserAlbumImage> List(int albumId)
         {
-            return [.. repository.Get(albumImage => albumImage.AlbumID == albumId).OrderByDescending(a => a.Uploaded)];
+            return repository.Stores.Get<IUserAlbumImageStore>().List(albumId);
         }
 
         /// <summary>
@@ -81,11 +82,9 @@ public static class UserAlbumImageRepositoryExtensions
         /// <returns>
         /// a Data table containing the image(s).
         /// </returns>
-        public List<UserAlbumImage> ListPaged(int albumId,
-            int pageIndex,
-            int pageSize)
+        public List<UserAlbumImage> ListPaged(int albumId, int pageIndex, int pageSize)
         {
-            return [.. repository.GetPaged(albumImage => albumImage.AlbumID == albumId, pageIndex, pageSize).OrderByDescending(a => a.Uploaded)];
+            return repository.Stores.Get<IUserAlbumImageStore>().ListPaged(albumId, pageIndex, pageSize);
         }
 
         /// <summary>
@@ -98,14 +97,9 @@ public static class UserAlbumImageRepositoryExtensions
         /// <returns>
         /// a Data table containing the image(s).
         /// </returns>
-        public async Task<Tuple<UserAlbumImage, UserAlbum>> GetImageAsync(int imageId)
+        public Task<Tuple<UserAlbumImage, UserAlbum>> GetImageAsync(int imageId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserAlbumImage>();
-
-            expression.Join<UserAlbumImage, UserAlbum>((image, userAlbum) => userAlbum.ID == image.AlbumID)
-                .Where<UserAlbumImage, UserAlbum>((image, userAlbum) => image.ID == imageId);
-
-            return (await repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<UserAlbumImage, UserAlbum>(expression))).FirstOrDefault();
+            return repository.Stores.Get<IUserAlbumImageStore>().GetImageAsync(imageId);
         }
 
         /// <summary>
@@ -117,17 +111,9 @@ public static class UserAlbumImageRepositoryExtensions
         /// <returns>
         /// Returns the list of entities
         /// </returns>
-        public List<UserAlbumImage> GetUserAlbumImagesPaged(int userId,
-            int pageIndex = 0,
-            int pageSize = 10000000)
+        public List<UserAlbumImage> GetUserAlbumImagesPaged(int userId, int pageIndex = 0, int pageSize = 10000000)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserAlbumImage>();
-
-            expression.Join<UserAlbumImage, UserAlbum>((image, userAlbum) => userAlbum.ID == image.AlbumID)
-                .Where<UserAlbumImage, UserAlbum>((image, userAlbum) => userAlbum.UserID == userId)
-                .OrderByDescending<UserAlbumImage>(item => item.ID).Page(pageIndex + 1, pageSize);
-
-            return repository.DbAccess.Execute(db => db.Connection.Select(expression));
+            return repository.Stores.Get<IUserAlbumImageStore>().GetUserAlbumImagesPaged(userId, pageIndex, pageSize);
         }
 
         /// <summary>
@@ -139,12 +125,7 @@ public static class UserAlbumImageRepositoryExtensions
         /// </returns>
         public int GetUserAlbumImageCount(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<UserAlbumImage>();
-
-            expression.Join<UserAlbumImage, UserAlbum>((image, userAlbum) => userAlbum.ID == image.AlbumID)
-                .Where<UserAlbumImage, UserAlbum>((image, userAlbum) => userAlbum.UserID == userId);
-
-            return repository.DbAccess.Execute(db => db.Connection.Select(expression)).Count;
+            return repository.Stores.Get<IUserAlbumImageStore>().GetUserAlbumImageCount(userId);
         }
 
         /// <summary>
@@ -153,7 +134,7 @@ public static class UserAlbumImageRepositoryExtensions
         /// <param name="imageId">The image identifier.</param>
         public Task IncrementDownloadAsync(int imageId)
         {
-            return repository.UpdateAddAsync(() => new UserAlbumImage { Downloads = 1 }, u => u.ID == imageId);
+            return repository.Stores.Get<IUserAlbumImageStore>().IncrementDownloadAsync(imageId);
         }
 
         /// <summary>
@@ -177,25 +158,19 @@ public static class UserAlbumImageRepositoryExtensions
         /// <param name="contentType">
         /// the content type.
         /// </param>
-        public void Save(int? imageId,
-            int albumId,
-            string caption,
-            string fileName,
-            int bytes,
-            string contentType)
+        public void Save(int? imageId, int albumId, string caption, string fileName, int bytes, string contentType)
         {
-            repository.Insert(
-                new UserAlbumImage
-                {
-                    ID = imageId ?? 0,
-                    AlbumID = albumId,
-                    Caption = caption,
-                    Bytes = bytes,
-                    ContentType = contentType,
-                    Uploaded = DateTime.UtcNow,
-                    FileName = fileName,
-                    Downloads = 0
-                });
+            repository.Stores.Get<IUserAlbumImageStore>().Save(imageId, albumId, caption, fileName, bytes, contentType);
+        }
+
+        /// <summary>
+        /// The number of the images of each album.
+        /// </summary>
+        /// <param name="albumIds">The album ids.</param>
+        /// <returns>The image count by album id.</returns>
+        public Dictionary<int, int> CountByAlbums(List<int> albumIds)
+        {
+            return repository.Stores.Get<IUserAlbumImageStore>().CountByAlbums(albumIds);
         }
     }
 }

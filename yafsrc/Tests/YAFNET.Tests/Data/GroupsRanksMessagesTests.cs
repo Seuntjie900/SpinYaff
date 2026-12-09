@@ -26,7 +26,6 @@ namespace YAF.Tests.Data;
 
 using System.Threading.Tasks;
 
-using ServiceStack.OrmLite;
 
 using YAF.Core.Extensions;
 using YAF.Core.Model;
@@ -351,6 +350,7 @@ public class GroupsRanksMessagesTests
     }
 
     private int Insert<T>(T entity)
+        where T : class, YAF.Types.Interfaces.Data.IEntity, new()
     {
         using var connection = this.db.Open();
 

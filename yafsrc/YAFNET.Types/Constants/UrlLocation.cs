@@ -24,16 +24,20 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 using System.Xml.Serialization;
 
 /// <summary>
 /// The URL location.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class UrlLocation
 {
     /// <summary>
     /// The change frequencies.
     /// </summary>
+    [EditorBrowsable(EditorBrowsableState.Never)]
     public enum ChangeFrequencies
     {
         /// <summary>

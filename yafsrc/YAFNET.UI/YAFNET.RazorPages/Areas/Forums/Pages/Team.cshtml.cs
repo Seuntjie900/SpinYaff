@@ -30,8 +30,6 @@ namespace YAF.Pages;
 using System.Collections.Generic;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Core.Services;
 using YAF.Types.Extensions;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -98,12 +96,9 @@ public class TeamModel : ForumPage
         var item = this.CompleteMods?.Find(x => x.SelectedForumId.IsSet());
 
         // the id is sent by the client: only a forum the user can read (its name is in the link)
-        if (item != null && int.TryParse(item.SelectedForumId, out var forumId)
-                         && await this.GetRepository<VAccess>().ExistsAsync(
-                             v => v.UserID == this.PageBoardContext.PageUserID && v.ForumID == forumId
-                                                                                && v.ReadAccess > 0))
+        if (item != null && int.TryParse(item.SelectedForumId, out var forumId))
         {
-            var forum = await this.GetRepository<Forum>().GetByIdAsync(forumId);
+            var forum = await this.Get<IMemberQueryService>().GetReadableForumAsync(this.Get<ICurrentForumUser>(), forumId);
 
             if (forum != null)
             {
@@ -132,16 +127,10 @@ public class TeamModel : ForumPage
     /// <returns>
     /// Moderators List
     /// </returns>
-    private async Task<List<User>> GetAdminsAsync()
+    private Task<List<User>> GetAdminsAsync()
     {
-        // get a row with user lazy data...
-        var adminList = await this.Get<IDataCache>().GetOrSetAsync(
-            Constants.Cache.BoardAdmins,
-            () => this.GetRepository<User>().ListAdminsAsync(),
-            TimeSpan.FromMinutes(this.PageBoardContext.BoardSettings.BoardModeratorsCacheTimeout));
-
         // disabled or not approved accounts are not shown in the team
-        return [.. adminList.Where(u => u.UserFlags.IsApproved && !u.UserFlags.IsDeleted)];
+        return this.Get<IMemberQueryService>().GetTeamAdminsAsync();
     }
 
     /// <summary>
@@ -150,75 +139,9 @@ public class TeamModel : ForumPage
     /// <returns>
     /// Moderators List
     /// </returns>
-    private async Task<List<SimpleModerator>> GetModeratorsAsync()
+    private Task<List<SimpleModerator>> GetModeratorsAsync()
     {
-        var moderators = await this.Get<DataBroker>().GetModeratorsAsync();
-
         // only the forums the user can read (the names of hidden forums are not shown)
-        var readableForums = (await this.GetRepository<VAccess>().GetAsync(
-                                  v => v.UserID == this.PageBoardContext.PageUserID && v.ReadAccess > 0))
-            .Select(v => v.ForumID).ToHashSet();
-
-        var modsSorted = new List<SimpleModerator>();
-
-        moderators.ForEach(
-            mod =>
-            {
-                // Check if Mod is already in modsSorted
-                if (modsSorted.Find(
-                        s => s.Name.Equals(mod.Name) && s.ModeratorID.Equals(mod.ModeratorID)) != null)
-                {
-                    return;
-                }
-
-                // Get All Items from that MOD
-                var modList = moderators.Where(m => m.Name.Equals(mod.Name) && readableForums.Contains(m.ForumID))
-                    .ToList();
-                var forumsCount = modList.Count;
-
-                if (forumsCount == 0)
-                {
-                    return;
-                }
-
-                // a copy, the moderators list is cached for all users
-                var sortedMod = new SimpleModerator
-                                {
-                                    ForumID = mod.ForumID,
-                                    ParentID = mod.ParentID,
-                                    ForumName = mod.ForumName,
-                                    CategoryID = mod.CategoryID,
-                                    CategoryName = mod.CategoryName,
-                                    ModeratorID = mod.ModeratorID,
-                                    Name = mod.Name,
-                                    Email = mod.Email,
-                                    ModeratorBlockFlags = mod.ModeratorBlockFlags,
-                                    UserBlockFlags = mod.UserBlockFlags,
-                                    Avatar = mod.Avatar,
-                                    AvatarImage = mod.AvatarImage,
-                                    DisplayName = mod.DisplayName,
-                                    Style = mod.Style,
-                                    Suspended = mod.Suspended,
-                                    ForumIDs = new ModeratorsForums[forumsCount]
-                                };
-
-                for (var i = 0; i < forumsCount; i++)
-                {
-                    var forumsId = new ModeratorsForums
-                                   {
-                                       CategoryID = modList[i].CategoryID,
-                                       CategoryName = modList[i].CategoryName,
-                                       ParentID = modList[i].ParentID,
-                                       ForumID = modList[i].ForumID,
-                                       ForumName = modList[i].ForumName
-                                   };
-
-                    sortedMod.ForumIDs[i] = forumsId;
-                }
-
-                modsSorted.Add(sortedMod);
-            });
-
-        return modsSorted;
+        return this.Get<IMemberQueryService>().GetTeamModeratorsAsync(this.Get<ICurrentForumUser>());
     }
 }

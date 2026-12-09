@@ -36,11 +36,12 @@ using YAF.Core.Identity;
 using YAF.Core.Services;
 using YAF.Core.Services.Cache;
 using YAF.Core.Services.Import;
+using YAF.Types.Objects;
 
 /// <summary>
 /// Registers all Service Modules
 /// </summary>
-public class ServicesModule : BaseModule
+internal class ServicesModule : BaseModule
 {
     /// <summary>
     /// Loads the specified container builder.
@@ -49,7 +50,6 @@ public class ServicesModule : BaseModule
     protected override void Load(ContainerBuilder builder)
     {
         RegisterServices(builder);
-        RegisterMigrationServices(builder);
         RegisterIdentityServices(builder);
         RegisterBoardContextServices(builder);
         RegisterHubs(builder);
@@ -84,7 +84,8 @@ public class ServicesModule : BaseModule
             .PreserveExistingDefaults();
         builder.RegisterType<FormatMessage>().As<IFormatMessage>().InstancePerLifetimeScope()
             .PreserveExistingDefaults();
-        builder.RegisterType<DataBroker>().AsSelf().InstancePerLifetimeScope().PreserveExistingDefaults();
+        builder.Register(c => new DataBroker(c.Resolve<YAF.Types.Interfaces.Data.Stores.IPageLoadStore>())).AsSelf()
+            .InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<Avatars>().As<IAvatars>().InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<Album>().As<IAlbum>().InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<Reputation>().As<IReputation>().InstancePerLifetimeScope().PreserveExistingDefaults();
@@ -98,7 +99,15 @@ public class ServicesModule : BaseModule
             .PreserveExistingDefaults();
         builder.RegisterType<CurrentBoardId>().As<IHaveBoardID>().InstancePerLifetimeScope()
             .PreserveExistingDefaults();
-        builder.RegisterType<Search>().As<ISearch>().InstancePerLifetimeScope().PreserveExistingDefaults();
+        // the search of BoardConfiguration:SearchProvider: Lucene (the default) or the database (50-11)
+        builder.RegisterType<Search>().AsSelf().InstancePerLifetimeScope();
+        builder.RegisterType<DatabaseSearch>().AsSelf().InstancePerLifetimeScope();
+        builder.Register<ISearch>(
+                c => c.IsRegistered<BoardConfiguration>() &&
+                     c.Resolve<BoardConfiguration>().SearchProvider == SearchProvider.Database
+                         ? c.Resolve<DatabaseSearch>()
+                         : c.Resolve<Search>())
+            .InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<LinkBuilder>().As<ILinkBuilder>().InstancePerLifetimeScope().PreserveExistingDefaults();
 
         builder.RegisterType<SessionService>().As<ISessionService>().InstancePerLifetimeScope()
@@ -118,7 +127,7 @@ public class ServicesModule : BaseModule
             .PreserveExistingDefaults();
         builder.RegisterType<SyndicationFeeds>().AsSelf().InstancePerLifetimeScope().PreserveExistingDefaults();
 
-        builder.RegisterType<PollService>().AsSelf().InstancePerLifetimeScope()
+        builder.RegisterType<PollService>().AsSelf().As<IPollService>().InstancePerLifetimeScope()
             .PreserveExistingDefaults();
 
         builder.RegisterType<InstallService>().AsSelf().PreserveExistingDefaults();
@@ -158,18 +167,6 @@ public class ServicesModule : BaseModule
 
         builder.RegisterType<HttpContextAccessor>().As<IHttpContextAccessor>().SingleInstance();
         builder.RegisterType<NotificationClient>().AsSelf().SingleInstance();
-    }
-
-    /// <summary>
-    /// Register Migration Services
-    /// </summary>
-    /// <param name="builder">
-    /// The builder.
-    /// </param>
-    private static void RegisterMigrationServices(ContainerBuilder builder)
-    {
-        builder.RegisterAssemblyTypes(Assembly.GetExecutingAssembly()).AssignableTo<IRepositoryMigration>().AsSelf()
-            .PreserveExistingDefaults();
     }
 
     /// <summary>

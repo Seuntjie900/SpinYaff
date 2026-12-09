@@ -32,7 +32,6 @@ using System.Globalization;
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
 
@@ -119,22 +118,15 @@ public class EditUserModel : AdminPage
             this.LastTab = lastTab;
         }
 
-        var editUser = await this.Get<IAspNetUsersHelper>().GetBoardUserAsync(u, includeNonApproved: true);
+        // only a host admin edits a host admin, the tabs edit the user opened here (only by this admin)
+        var result = await this.Get<IUserAdminService>().OpenUserAsync(this.Get<ICurrentForumUser>(), u);
 
-        if (editUser is null)
+        if (!result.Succeeded)
         {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+            return this.FailureResult(result);
         }
 
-        // do admin permission check...
-        if (!this.PageBoardContext.PageUser.UserFlags.IsHostAdmin && editUser.Item1.UserFlags.IsHostAdmin)
-        {
-            // user is not host admin and is attempted to edit host admin account...
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
-        // the tabs edit the user of this cache entry: only after the check, and only for this admin
-        this.Get<IDataCache>().Set(string.Format(Constants.Cache.EditUser, $"{u}-{this.PageBoardContext.PageUserID}"), editUser);
+        var editUser = result.Value;
 
         this.EditUser = editUser;
 

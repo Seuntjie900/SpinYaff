@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The paging.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class Paging : IPager
 {
     /// <summary>

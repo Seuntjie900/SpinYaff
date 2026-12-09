@@ -57,10 +57,7 @@ public class ForumController : ForumBaseController
     {
         if (searchTopic.SearchTerm.IsSet())
         {
-            var forums = this.GetRepository<Forum>().ListAllSorted(
-                this.PageBoardContext.PageBoardID,
-                this.PageBoardContext.PageUserID,
-                searchTopic.SearchTerm.ToLower());
+            var forums = this.Get<IForumQueryService>().SearchForumSelect(this.Get<ICurrentForumUser>(), searchTopic.SearchTerm);
 
             var pagedForums = new SelectPagedGroupOptions { Total = forums.Count, Results = forums };
 
@@ -68,12 +65,10 @@ public class ForumController : ForumBaseController
         }
         else
         {
-            var forums = this.GetRepository<Forum>().ListAllSorted(
-                this.PageBoardContext.PageBoardID,
-                this.PageBoardContext.PageUserID,
+            var (forums, total) = this.Get<IForumQueryService>().GetForumSelectPage(
+                this.Get<ICurrentForumUser>(),
                 searchTopic.Page,
-                20,
-                out var pager);
+                20);
 
             if (searchTopic.AllForumsOption)
             {
@@ -95,7 +90,7 @@ public class ForumController : ForumBaseController
 
             var pagedForums = new SelectPagedGroupOptions
                                   {
-                                      Total = forums.HasItems() ? pager.Count : 0,
+                                      Total = forums.HasItems() ? total : 0,
                                       Results = forums
                                   };
 

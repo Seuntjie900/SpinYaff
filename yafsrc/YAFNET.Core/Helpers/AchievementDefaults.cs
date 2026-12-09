@@ -33,7 +33,7 @@ using YAF.Types.Models;
 /// The achievements a new board gets (and the boards of the time before the achievements). Their texts are in the
 /// language files (page ACHIEVEMENT_DEFAULTS), so every user sees them in the own language.
 /// </summary>
-public static class AchievementDefaults
+internal static class AchievementDefaults
 {
     /// <summary>
     /// The default achievements: text key, type, goal, second type, second goal, points, rarity and icon.

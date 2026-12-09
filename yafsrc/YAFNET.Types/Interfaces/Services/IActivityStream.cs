@@ -24,11 +24,22 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 using YAF.Types.Models;
 
 /// <summary>
 /// Activity Stream Interface
 /// </summary>
+/// <remarks>
+/// The notifications of the stream (mention, quote, thanks received, new friends, unlocked achievements) are sent
+/// through <see cref="YAF.Types.Notifications.INotificationService"/>; these methods are kept for the callers and the
+/// extensions. New code sends a <see cref="YAF.Types.Notifications.NotificationRequest"/> instead. The rows of the
+/// activity stream (new topic, reply, thanks given) are no notifications and stay here. The forum no longer calls
+/// <see cref="AddWatchTopicToStream"/> and <see cref="AddWatchReplyToStream"/>: the watch notifications are one request
+/// of <see cref="ISendNotification.ToWatchingUsersAsync(YAF.Types.Models.Message, bool)"/>.
+/// </remarks>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IActivityStream
 {
     /// <summary>

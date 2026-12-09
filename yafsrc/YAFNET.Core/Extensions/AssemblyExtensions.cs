@@ -33,10 +33,10 @@ using YAF.Types.Attributes;
 /// <summary>
 ///     The assembly extensions.
 /// </summary>
-public static class AssemblyExtensions
+internal static class AssemblyExtensions
 {
     /// <summary>
-    /// The find classes with attribute.
+    /// Finds the non-abstract classes with the attribute, public or not: a service can be internal (20-13 step 4).
     /// </summary>
     /// <param name="assemblies">
     /// The assemblies.
@@ -53,8 +53,8 @@ public static class AssemblyExtensions
 
         // get classes...
         assemblies.Select(
-            a => a.GetExportedTypes()
-                .Where(t => !t.IsAbstract && t.GetCustomAttributes(attributeType, true).Length != 0)
+            a => a.GetTypes()
+                .Where(t => t.IsClass && !t.IsAbstract && t.GetCustomAttributes(attributeType, true).Length != 0)
                 .ToList()).ForEach(moduleClassTypes.AddRange);
 
         return moduleClassTypes.Distinct();

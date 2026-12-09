@@ -22,7 +22,7 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
+using System.ComponentModel;
 
 namespace YAF.Types.Models;
 
@@ -30,42 +30,36 @@ namespace YAF.Types.Models;
 ///     A class which represents the yaf_vaccess_group views.
 /// </summary>
 [Serializable]
-[Alias("vaccess_group")]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class VaccessGroup : IEntity, IHaveBoardID
 {
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [References(typeof(Board))]
-    [Required]
     public int BoardID { get; set; }
 
     /// <summary>
     /// Gets or sets the user identifier.
     /// </summary>
     /// <value>The user identifier.</value>
-    [Required]
     public int UserID { get; set; }
 
     /// <summary>
     /// Gets or sets the forum identifier.
     /// </summary>
     /// <value>The forum identifier.</value>
-    [Required]
     public int ForumID { get; set; }
 
     /// <summary>
     /// Gets or sets the access mask identifier.
     /// </summary>
     /// <value>The access mask identifier.</value>
-    [Required]
     public int AccessMaskID { get; set; }
 
     /// <summary>
     /// Gets or sets the group identifier.
     /// </summary>
     /// <value>The group identifier.</value>
-    [Required]
     public int GroupID { get; set; }
 
     /// <summary>

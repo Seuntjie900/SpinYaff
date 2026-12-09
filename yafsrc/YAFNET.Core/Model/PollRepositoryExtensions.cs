@@ -27,6 +27,8 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -37,7 +39,7 @@ public static class PollRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<Poll> repository)
+        extension(IRepository<Poll> repository)
     {
         /// <summary>
         /// Get the Poll with all Choices
@@ -47,11 +49,7 @@ public static class PollRepositoryExtensions
         /// </param>
         public List<Tuple<Poll, Choice>> GetPollAndChoices(int pollId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Poll>();
-
-            expression.Join<Choice>((p, c) => c.PollID == p.ID).Where<Poll>(p => p.ID == pollId);
-
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Poll, Choice>(expression));
+            return repository.Stores.Get<IPollStore>().GetPollAndChoices(pollId);
         }
 
         /// <summary>
@@ -62,21 +60,7 @@ public static class PollRepositoryExtensions
         /// </param>
         public void Remove(int pollId)
         {
-            // delete vote records first
-            BoardContext.Current.GetRepository<PollVote>().Delete(p => p.PollID == pollId);
-
-            // delete choices
-            BoardContext.Current.GetRepository<Choice>().Delete(p => p.PollID == pollId);
-
-            // update topics
-            BoardContext.Current.GetRepository<Topic>().UpdateOnly(
-                () => new Topic
-                {
-                    PollID = null
-                },
-                t => t.PollID == pollId);
-
-            repository.DeleteById(pollId);
+            repository.Stores.Get<IPollStore>().Remove(pollId);
         }
 
         /// <summary>
@@ -103,31 +87,9 @@ public static class PollRepositoryExtensions
         /// <param name="questionPath">
         /// The question path.
         /// </param>
-        public void Update(int pollId,
-            string question,
-            DateTime? closes,
-            bool isClosedBounded,
-            bool allowMultipleChoices,
-            bool showVoters,
-            string questionPath)
+        public void Update(int pollId, string question, DateTime? closes, bool isClosedBounded, bool allowMultipleChoices, bool showVoters, string questionPath)
         {
-            var flags = new PollFlags
-            {
-                IsClosedBound = isClosedBounded,
-                AllowMultipleChoice = allowMultipleChoices,
-                ShowVoters = showVoters,
-                AllowSkipVote = false
-            };
-
-            repository.UpdateOnly(
-                () => new Poll
-                {
-                    Question = question,
-                    Closes = closes,
-                    ObjectPath = questionPath,
-                    Flags = flags.BitValue
-                },
-                p => p.ID == pollId);
+            repository.Stores.Get<IPollStore>().Update(pollId, question, closes, isClosedBounded, allowMultipleChoices, showVoters, questionPath);
         }
 
         /// <summary>
@@ -157,31 +119,9 @@ public static class PollRepositoryExtensions
         /// <returns>
         /// The <see cref="int"/>.
         /// </returns>
-        public int Create(int userId,
-            string question,
-            DateTime? closes,
-            bool isClosedBounded,
-            bool allowMultipleChoices,
-            bool showVoters,
-            string questionPath)
+        public int Create(int userId, string question, DateTime? closes, bool isClosedBounded, bool allowMultipleChoices, bool showVoters, string questionPath)
         {
-            var flags = new PollFlags
-            {
-                IsClosedBound = isClosedBounded,
-                AllowMultipleChoice = allowMultipleChoices,
-                ShowVoters = showVoters,
-                AllowSkipVote = false
-            };
-
-            return repository.Insert(
-                new Poll
-                {
-                    UserID = userId,
-                    Question = question,
-                    Closes = closes,
-                    ObjectPath = questionPath,
-                    Flags = flags.BitValue
-                });
+            return repository.Stores.Get<IPollStore>().Create(userId, question, closes, isClosedBounded, allowMultipleChoices, showVoters, questionPath);
         }
     }
 }

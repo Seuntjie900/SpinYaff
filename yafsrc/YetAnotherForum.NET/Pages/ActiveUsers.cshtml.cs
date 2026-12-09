@@ -27,7 +27,6 @@ namespace YAF.Pages;
 using System.Collections.Generic;
 
 using Core.Extensions;
-using Core.Model;
 
 using Types.Models;
 using Types.Objects.Model;
@@ -176,11 +175,11 @@ public class ActiveUsersModel : ForumPage
         bool hiddenOnly = false,
         bool hideHidden = false)
     {
-        var activeUsers = this.GetRepository<Active>().ListUsersPaged(
-            this.PageBoardContext.PageUserID,
+        var activeUsers = this.Get<IMemberQueryService>().GetActiveUsers(
+            this.Get<ICurrentForumUser>(),
             showGuests,
             showCrawlers,
-            this.PageBoardContext.PageIndex + 1,
+            this.PageBoardContext.PageIndex,
             this.Size,
             guestsOnly,
             hiddenOnly,

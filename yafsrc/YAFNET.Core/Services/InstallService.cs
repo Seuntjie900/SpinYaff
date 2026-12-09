@@ -24,7 +24,6 @@
 
 using System.Threading.Tasks;
 
-using YAF.Core.Migrations;
 
 namespace YAF.Core.Services;
 
@@ -42,6 +41,7 @@ using YAF.Types.Models.Identity;
 using YAF.Types.Objects;
 
 using YAF.Core.Model;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -68,13 +68,9 @@ public class InstallService : IHaveServiceLocator
     /// <param name="raiseEvent">
     /// The raise Event.
     /// </param>
-    /// <param name="access">
-    /// The access.
-    /// </param>
-    public InstallService(IServiceLocator serviceLocator, IRaiseEvent raiseEvent, IDbAccess access)
+    public InstallService(IServiceLocator serviceLocator, IRaiseEvent raiseEvent)
     {
         this.RaiseEvent = raiseEvent;
-        this.DbAccess = access;
         this.ServiceLocator = serviceLocator;
     }
 
@@ -89,17 +85,14 @@ public class InstallService : IHaveServiceLocator
     public IRaiseEvent RaiseEvent { get; set; }
 
     /// <summary>
-    /// Gets or sets the database access.
-    /// </summary>
-    /// <value>
-    /// The database access.
-    /// </value>
-    public IDbAccess DbAccess { get; set; }
-
-    /// <summary>
     ///     Gets or sets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; set; }
+
+    /// <summary>
+    /// Gets the schema store (50-04).
+    /// </summary>
+    private IDatabaseSchemaStore SchemaStore => this.Get<IDatabaseSchemaStore>();
 
     /// <summary>
     /// Initializes the forum.
@@ -204,7 +197,7 @@ public class InstallService : IHaveServiceLocator
     /// </returns>
     public bool TestDatabaseConnection(out string exceptionMessage)
     {
-        return this.DbAccess.TestConnection(out exceptionMessage);
+        return this.SchemaStore.TestConnection(out exceptionMessage);
     }
 
     /// <summary>
@@ -215,28 +208,8 @@ public class InstallService : IHaveServiceLocator
     /// </returns>
     public bool InitializeDatabase()
     {
-        var migrator = new Migrator(this.DbAccess.ResolveDbFactory(), typeof(Migration01));
-
-        migrator.Run();
-
-        // the views of a database that was already initialized (an install that is continued) are created again:
-        // SQLite, MySQL and PostgreSQL failed with "view already exists" and the install could not be finished
-        this.DbAccess.Execute(
-            dbCommand =>
-            {
-                dbCommand.Connection.DropView<VAccess>();
-                dbCommand.Connection.DropView<VAccessFull>();
-                dbCommand.Connection.DropView<VaccessGroup>();
-                dbCommand.Connection.DropView<VaccessNull>();
-                dbCommand.Connection.DropView<VaccessUser>();
-
-                return true;
-            });
-
-        // Create views
-        this.DbAccess.Execute(dbCommand => this.DbAccess.Information.CreateViews(this.DbAccess, dbCommand));
-
-        this.DbAccess.Execute(dbCommand => this.DbAccess.Information.CreateIndexViews(this.DbAccess, dbCommand));
+        // the tables, indexes and views: the OrmLite migrations or the EF migrations (50-04)
+        this.SchemaStore.Create();
 
         this.GetRepository<Registry>().Save("version", this.Get<BoardInfo>().AppVersion.ToString());
 

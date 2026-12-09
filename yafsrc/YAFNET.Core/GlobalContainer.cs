@@ -27,7 +27,7 @@ namespace YAF.Core;
 /// <summary>
 /// Instance of the Global Container... yes, a God class. It's the best way to do it, though.
 /// </summary>
-public static class GlobalContainer
+internal static class GlobalContainer
 {
     /// <summary>
     /// Gets or sets the automatic fac container.

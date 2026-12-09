@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The inject services extensions.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public static class IInjectServicesExtensions
 {
     /// <summary>

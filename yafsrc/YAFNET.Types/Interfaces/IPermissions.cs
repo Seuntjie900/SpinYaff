@@ -24,6 +24,8 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 using Microsoft.AspNetCore.Mvc;
 
 using YAF.Types.Constants;
@@ -31,6 +33,7 @@ using YAF.Types.Constants;
 /// <summary>
 /// The i permissions.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IPermissions
 {
     /// <summary>

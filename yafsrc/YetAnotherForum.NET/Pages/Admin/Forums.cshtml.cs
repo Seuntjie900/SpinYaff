@@ -30,8 +30,9 @@ using System.Threading.Tasks;
 namespace YAF.Pages.Admin;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
+using YAF.Types.Extensions;
 using YAF.Types.Models;
+using YAF.Types.Objects;
 
 using Forum = YAF.Types.Models.Forum;
 
@@ -89,26 +90,25 @@ public class ForumsModel : AdminPage
     /// <returns>IActionResult.</returns>
     public async Task<IActionResult> OnPostDeleteCategoryAsync(int id)
     {
-        // only categories of the board
-        var category = await this.GetRepository<Category>().GetSingleAsync(
-                           x => x.ID == id && x.BoardID == this.PageBoardContext.PageBoardID);
+        // only categories of the board without forums
+        var result = await this.Get<ICategoryAdminService>().DeleteAsync(this.Get<ICurrentForumUser>(), id);
 
-        if (category is null)
+        if (result.Failure == ServiceFailure.AccessDenied)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        if (!await this.GetRepository<Category>().DeleteByIdAsync(id))
+        if (!result.Succeeded)
         {
             return this.PageBoardContext.SessionNotify(
-                this.GetText("ADMIN_FORUMS", "MSG_NOT_DELETE"),
-                MessageTypes.warning,
+                this.Localization.GetErrorText(result.Error),
+                result.Severity,
                 ForumPages.Admin_Forums);
         }
 
         // the notification shows the message as html
         return this.PageBoardContext.SessionNotify(
-            this.GetTextFormatted("CATEGORY_DELETED", WebUtility.HtmlEncode(category.Name)),
+            this.GetTextFormatted("CATEGORY_DELETED", WebUtility.HtmlEncode(result.Value)),
             MessageTypes.success,
             ForumPages.Admin_Forums);
     }
@@ -120,69 +120,17 @@ public class ForumsModel : AdminPage
     /// <returns>The result as json (ok or bad request).</returns>
     public async Task<IActionResult> OnPostSaveOrderAsync([FromBody] SortOrderInput order)
     {
-        if (order?.Ids is null || order.Ids.Count == 0 || order.Ids.Count != order.Ids.Distinct().Count())
+        var admin = this.Get<ICurrentForumUser>();
+
+        // only categories (all of them) or forums of one level of the board
+        var saved = order?.Type switch
         {
-            return this.BadRequest();
-        }
+            "categories" => await this.Get<ICategoryAdminService>().SaveOrderAsync(admin, order.Ids),
+            "forums" => await this.Get<IForumAdminService>().SaveOrderAsync(admin, order.Ids),
+            _ => false
+        };
 
-        var boardId = this.PageBoardContext.PageBoardID;
-
-        switch (order.Type)
-        {
-            case "categories":
-            {
-                var categories = await this.GetRepository<Category>().GetAsync(c => c.BoardID == boardId);
-
-                // only categories of the board, the order of all categories
-                if (order.Ids.Count != categories.Count || order.Ids.Exists(id => categories.TrueForAll(c => c.ID != id)))
-                {
-                    return this.BadRequest();
-                }
-
-                for (var i = 0; i < order.Ids.Count; i++)
-                {
-                    var categoryId = order.Ids[i];
-                    var sortOrder = (short)i;
-
-                    await this.GetRepository<Category>().UpdateOnlyAsync(
-                        () => new Category { SortOrder = sortOrder },
-                        c => c.ID == categoryId);
-                }
-
-                break;
-            }
-
-            case "forums":
-            {
-                var forums = this.GetRepository<Forum>().ListAll(boardId).Select(x => x.Item2).Where(IsForum).ToList();
-                var sorted = order.Ids.Select(id => forums.Find(f => f.ID == id)).ToList();
-
-                // only forums of the board and of one level (the same category and the same parent),
-                // a forum is moved to another category or parent on its edit page
-                if (sorted.Exists(f => f is null)
-                    || sorted.Exists(f => f.CategoryID != sorted[0].CategoryID || f.ParentID != sorted[0].ParentID))
-                {
-                    return this.BadRequest();
-                }
-
-                for (var i = 0; i < sorted.Count; i++)
-                {
-                    var forumId = sorted[i].ID;
-                    var sortOrder = i;
-
-                    await this.GetRepository<Forum>().UpdateOnlyAsync(
-                        () => new Forum { SortOrder = sortOrder },
-                        f => f.ID == forumId);
-                }
-
-                break;
-            }
-
-            default:
-                return this.BadRequest();
-        }
-
-        return new JsonResult(new { saved = true });
+        return saved ? new JsonResult(new { saved = true }) : this.BadRequest();
     }
 
     /// <summary>
@@ -190,7 +138,7 @@ public class ForumsModel : AdminPage
     /// </summary>
     public IActionResult OnPostSortCategoriesAscending()
     {
-        this.GetRepository<Category>().ReOrderAllAscending(this.LoadCategories());
+        this.Get<ICategoryAdminService>().SortAll(this.Get<ICurrentForumUser>(), true);
 
         return this.PageBoardContext.SessionNotify(
             this.GetText("ADMIN_FORUMS", "MSG_SORTING_CATEGORIES"),
@@ -203,7 +151,7 @@ public class ForumsModel : AdminPage
     /// </summary>
     public IActionResult OnPostSortCategoriesDescending()
     {
-        this.GetRepository<Category>().ReOrderAllDescending(this.LoadCategories());
+        this.Get<ICategoryAdminService>().SortAll(this.Get<ICurrentForumUser>(), false);
 
         return this.PageBoardContext.SessionNotify(
             this.GetText("ADMIN_FORUMS", "MSG_SORTING_CATEGORIES"),
@@ -216,7 +164,7 @@ public class ForumsModel : AdminPage
     /// </summary>
     public IActionResult OnPostSortForumsAscending()
     {
-        this.LoadForumsByCategory().ForEach(forums => this.GetRepository<Forum>().ReOrderAllAscending(forums));
+        this.Get<IForumAdminService>().SortAll(this.Get<ICurrentForumUser>(), true);
 
         return this.PageBoardContext.SessionNotify(
             this.GetText("ADMIN_FORUMS", "MSG_SORTING_FORUMS"),
@@ -229,7 +177,7 @@ public class ForumsModel : AdminPage
     /// </summary>
     public IActionResult OnPostSortForumsDescending()
     {
-        this.LoadForumsByCategory().ForEach(forums => this.GetRepository<Forum>().ReOrderAllDescending(forums));
+        this.Get<IForumAdminService>().SortAll(this.Get<ICurrentForumUser>(), false);
 
         return this.PageBoardContext.SessionNotify(
             this.GetText("ADMIN_FORUMS", "MSG_SORTING_FORUMS"),
@@ -299,27 +247,11 @@ public class ForumsModel : AdminPage
     private static bool IsForum(Forum forum) => forum is not null && forum.ID > 0;
 
     /// <summary>
-    /// Loads the categories of the board (for the sort tools).
-    /// </summary>
-    private List<Category> LoadCategories() =>
-        [.. this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID).Select(x => x.Item1).DistinctBy(x => x.ID)];
-
-    /// <summary>
-    /// Loads the forums of the board grouped by category (for the sort tools).
-    /// </summary>
-    private List<List<Forum>> LoadForumsByCategory() =>
-        [.. this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID)
-            .Select(x => x.Item2)
-            .Where(IsForum)
-            .GroupBy(f => f.CategoryID)
-            .Select(g => g.ToList())];
-
-    /// <summary>
     /// Binds the data.
     /// </summary>
     private void BindData()
     {
-        this.listAll = this.GetRepository<Forum>().ListAll(this.PageBoardContext.PageBoardID);
+        this.listAll = this.Get<IForumAdminService>().ListAll(this.Get<ICurrentForumUser>());
 
         this.CategoryList = [.. this.listAll.Select(x => x.Item1).DistinctBy(x => x.ID)];
     }

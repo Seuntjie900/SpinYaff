@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// the module definition
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IModuleDefinition
 {
     /// <summary>

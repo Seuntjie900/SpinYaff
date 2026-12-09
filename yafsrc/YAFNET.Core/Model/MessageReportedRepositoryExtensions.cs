@@ -22,13 +22,14 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 using YAF.Types.Objects.Model;
 
@@ -40,7 +41,7 @@ public static class MessageReportedRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<MessageReported> repository)
+        extension(IRepository<MessageReported> repository)
     {
         /// <summary>
         /// Retrieve all reported messages with the correct forumID argument.
@@ -50,49 +51,7 @@ public static class MessageReportedRepositoryExtensions
         /// </param>
         public Task<List<ReportedMessage>> ListReportedAsync(int forumId)
         {
-            return repository.DbAccess.ExecuteAsync(
-                db =>
-                {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<MessageReported>();
-
-                    expression
-                        .Join<Message>((a, m) => m.ID == a.ID)
-                        .Join<Message, Topic>((m, t) => t.ID == m.TopicID)
-                        .Join<Message, User>((m, u) => u.ID == m.UserID)
-                        .Where<Message, Topic>(
-                            (m, t) => t.ForumID == forumId && (m.Flags & 8) != 8 && (t.Flags & 8) != 8 &&
-                                      (m.Flags & 128) == 128);
-
-                    var q = db.From<MessageReportedAudit>(db.TableAlias("x"));
-                    q.Where(
-                        $"x.{q.Column<MessageReportedAudit>(a => a.MessageID)}={expression.Column<MessageReported>(a => a.ID, true)}");
-                    var subSql = q.Select(Sql.Count($"{q.Column<MessageReportedAudit>(a => a.LogID)}"))
-                        .ToSelectStatement();
-
-                    expression.Select<MessageReported, MessageReportedAudit, Message, Topic, User>(
-                        (a, b, m, t, u) => new
-                        {
-                            MessageID = a.ID,
-                            a.Message,
-                            a.ResolvedBy,
-                            a.ResolvedDate,
-                            a.Resolved,
-                            OriginalMessage = m.MessageText,
-                            m.Flags,
-                            m.IsModeratorChanged,
-                            UserName = m.UserName ?? u.Name,
-                            UserDisplayName = m.UserDisplayName ?? u.DisplayName,
-                            m.UserID,
-                            u.Suspended,
-                            u.UserStyle,
-                            m.Posted,
-                            m.TopicID,
-                            t.TopicName,
-                            NumberOfReports = Sql.Custom($"({subSql})")
-                        });
-
-                    return db.SelectAsync<ReportedMessage>(expression);
-                });
+            return repository.Stores.Get<IMessageReportedStore>().ListReportedAsync(forumId);
         }
 
         /// <summary>
@@ -110,63 +69,9 @@ public static class MessageReportedRepositoryExtensions
         /// <param name="reportText">
         /// The report text.
         /// </param>
-        public async Task ReportAsync(Message message,
-            int userId,
-            DateTime reportedDateTime,
-            string reportText)
+        public Task ReportAsync(Message message, int userId, DateTime reportedDateTime, string reportText)
         {
-            reportText ??= string.Empty;
-
-            if (!await repository.ExistsAsync(m => m.ID == message.ID))
-            {
-                try
-                {
-                    await repository.InsertAsync(new MessageReported { ID = message.ID, Message = message.MessageText });
-                }
-                catch (Exception)
-                {
-                    // Only swallow this if a concurrent report of the same (previously un-reported)
-                    // message already inserted the row between the check above and this insert --
-                    // otherwise this is a genuine failure and must propagate.
-                    if (!await repository.ExistsAsync(m => m.ID == message.ID))
-                    {
-                        throw;
-                    }
-                }
-            }
-
-            var reportAudit = await BoardContext.Current.GetRepository<MessageReportedAudit>()
-                .GetSingleAsync(m => m.MessageID == message.ID && m.UserID == userId);
-
-            if (reportAudit == null)
-            {
-                await BoardContext.Current.GetRepository<MessageReportedAudit>().InsertAsync(
-                    new MessageReportedAudit
-                    {
-                        MessageID = message.ID,
-                        UserID = userId,
-                        ReportedNumber = 1,
-                        Reported = reportedDateTime,
-                        ReportText = $"{DateTime.UtcNow.ToString(CultureInfo.InvariantCulture)}??{reportText}"
-                    });
-            }
-            else
-            {
-                await BoardContext.Current.GetRepository<MessageReportedAudit>().UpdateOnlyAsync(
-                    () => new MessageReportedAudit
-                    {
-                        ReportedNumber = reportAudit.ReportedNumber < 2147483647 ? reportAudit.ReportedNumber + 1 : reportAudit.ReportedNumber,
-                        Reported = reportedDateTime,
-                        ReportText = $"{reportAudit.ReportText}|{DateTime.UtcNow.ToString(CultureInfo.InvariantCulture)}??{reportText}"
-                    },
-                    m => m.MessageID == message.ID && m.UserID == userId);
-            }
-
-            var flags = message.MessageFlags;
-
-            flags.IsReported = true;
-
-            await BoardContext.Current.GetRepository<Message>().UpdateFlagsAsync(message.ID, flags.BitValue);
+            return repository.Stores.Get<IMessageReportedStore>().ReportAsync(message, userId, reportedDateTime, reportText);
         }
 
         /// <summary>
@@ -177,7 +82,7 @@ public static class MessageReportedRepositoryExtensions
         /// </param>
         public Task ReportCopyOverAsync(Message message)
         {
-            return repository.UpdateOnlyAsync(() => new MessageReported { Message = message.MessageText }, m => m.ID == message.ID);
+            return repository.Stores.Get<IMessageReportedStore>().ReportCopyOverAsync(message);
         }
     }
 }

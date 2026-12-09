@@ -27,7 +27,9 @@ namespace YAF.Core.Services;
 using System;
 using System.Collections.Generic;
 using System.Net;
+using System.Threading.Tasks;
 
+using YAF.Core.Extensions;
 using YAF.Core.Model;
 using YAF.Types.Models;
 using YAF.Types.Objects;
@@ -35,7 +37,7 @@ using YAF.Types.Objects;
 /// <summary>
 ///  Reactions Class to handle the reactions (thanks) of the posts
 /// </summary>
-public class Reactions : IReactions, IHaveServiceLocator
+internal class Reactions : IReactions, IHaveServiceLocator
 {
     /// <summary>
     /// The emoji of the reactions.
@@ -237,5 +239,59 @@ public class Reactions : IReactions, IHaveServiceLocator
                        "ONDATE",
                        this.Get<IDateTimeService>().FormatDateShort(thanks.ThanksDate))}"
                    : name;
+    }
+
+    /// <inheritdoc />
+    public async Task<bool> ReactAsync(IForumActor actor, int messageId, ReactionType reaction)
+    {
+        var userId = actor.UserId;
+
+        if (actor.IsGuest || !Enum.IsDefined(reaction))
+        {
+            return false;
+        }
+
+        // only messages the user can read, and not the own ones
+        var message = this.GetRepository<Message>().GetMessageWithAccess(messageId, userId)?.Item2;
+
+        if (message is null || message.UserID == userId)
+        {
+            return false;
+        }
+
+        var existing = await this.GetRepository<Thanks>()
+            .GetSingleAsync(x => x.MessageID == messageId && x.ThanksFromUserID == userId);
+
+        if (existing is null)
+        {
+            this.GetRepository<Thanks>().AddMessageThanks(userId, message.UserID, messageId, reaction);
+
+            this.Get<IActivityStream>().AddThanksReceivedToStream(
+                message.UserID,
+                message.TopicID,
+                messageId,
+                userId);
+            this.Get<IActivityStream>().AddThanksGivenToStream(userId, message.TopicID, messageId, message.UserID);
+
+            // the achievements of the reactions received (author) and given (user)
+            await this.Get<IAchievementService>().CheckUserAsync(message.UserID);
+            await this.Get<IAchievementService>().CheckUserAsync(userId);
+        }
+        else if (existing.Reaction == (int)reaction)
+        {
+            this.GetRepository<Thanks>().RemoveMessageThanks(userId, messageId);
+
+            // only the activities of this reaction: "received" (from this user) and "given" (by this user)
+            await this.GetRepository<Activity>()
+                .DeleteAsync(
+                    a => a.MessageID == messageId
+                         && (a.Flags == 1024 && a.FromUserID == userId || a.Flags == 2048 && a.UserID == userId));
+        }
+        else
+        {
+            this.GetRepository<Thanks>().UpdateMessageReaction(userId, messageId, reaction);
+        }
+
+        return true;
     }
 }

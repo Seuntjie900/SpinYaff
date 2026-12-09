@@ -32,27 +32,17 @@ using YAF.Types.Constants;
 public interface ILocatablePage
 {
     /// <summary>
-    /// Gets a value indicating whether is account page.
-    /// </summary>
-    bool IsAccountPage { get; }
-
-    /// <summary>
-    ///   Gets a value indicating whether IsAdminPage.
-    /// </summary>
-    bool IsAdminPage { get; }
-
-    /// <summary>
-    ///   Gets a value indicating whether IsHostAdminOnly.
-    /// </summary>
-    bool IsHostAdminOnly { get; }
-
-    /// <summary>
-    /// Gets a value indicating whether IsRegisteredPage.
-    /// </summary>
-    bool IsRegisteredPage { get; }
-
-    /// <summary>
     ///   Gets PageName.
     /// </summary>
     ForumPages PageName { get; }
+
+    /// <summary>
+    /// Gets the descriptor of the page.
+    /// </summary>
+    YAF.Types.Pages.PageDescriptor Descriptor { get; }
+
+    /// <summary>
+    /// Gets the key of the page.
+    /// </summary>
+    YAF.Types.Pages.PageKey PageKey { get; }
 }

@@ -36,6 +36,7 @@ using YAF.Core.BasePages;
 using YAF.Types.Models;
 using YAF.Types.Objects;
 using YAF.Types.Attributes;
+using YAF.Types.Notifications;
 
 /// <summary>
 /// The Notifications controller.
@@ -59,33 +60,44 @@ public class NotifyController : ForumBaseController
     [ValidateAntiForgeryToken]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(GridDataSet))]
     [HttpPost("GetNotifications")]
-    public Task<ActionResult<GridDataSet>> GetNotifications([FromBody] PagedResults pagedResults)
+    public async Task<ActionResult<GridDataSet>> GetNotifications([FromBody] PagedResults pagedResults)
     {
-        var userId = this.PageBoardContext.PageUserID;
         // the values come from the client
         var pageSize = System.Math.Clamp(pagedResults.PageSize, 1, 100);
         var pageNumber = System.Math.Max(pagedResults.PageNumber, 0);
 
-        // the notifications of another user and of the unlocked achievements
-        var activities = this.GetRepository<Activity>().GetPaged(
-            a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536) && a.Notification,
-            pageNumber,
-            pageSize);
+        // the notifications of another user and of the unlocked achievements, with their topic
+        var (notifications, totalRecords) = await this.Get<IUserNotificationService>().GetNotificationPageAsync(
+                                                this.Get<ICurrentForumUser>(),
+                                                pageNumber,
+                                                pageSize);
 
-        var achievements = activities.Exists(a => a.ActivityFlags.UnlockedAchievement)
+        var achievements = notifications.Exists(n => n.Item1.ActivityFlags.UnlockedAchievement)
                                ? this.Get<IAchievementService>().GetBoardAchievements(this.PageBoardContext.PageBoardID)
                                    .ToDictionary(a => a.ID)
                                : [];
 
+        // the notifications of the types without activity flags (e.g. of extensions), shown by their type
+        var rendered = new Dictionary<int, RenderedNotification>();
+
+        foreach (var activity in notifications.Select(n => n.Item1).Where(a => a.Flags == 0 && a.TypeKey is not null))
+        {
+            rendered[activity.ID] = await this.Get<INotificationRenderService>().RenderAsync(activity, NotificationView.Dropdown);
+        }
+
         var attachmentItems = new List<AttachmentItem>();
 
         // the topic name is shown: only topics the user can (still) read
-        var readableForums = this.GetRepository<VAccess>().Get(v => v.UserID == userId && v.ReadAccess > 0)
-            .Select(v => v.ForumID).ToHashSet();
+        var readableForums = (await this.Get<IForumAccessService>().GetForumIdsWithRightAsync(
+                                  this.Get<ICurrentForumUser>(),
+                                  ForumRight.Read)).ToHashSet();
 
-        activities.ForEach(
-            activity =>
+        notifications.ForEach(
+            notification =>
                 {
+                    var activity = notification.Item1;
+                    var topic = notification.Item2;
+
                     var messageHolder = new HtmlContentBuilder();
 
                     var iconLabel = new TagBuilder(HtmlTag.Span);
@@ -115,9 +127,16 @@ public class NotifyController : ForumBaseController
                         return;
                     }
 
-                    var topic = activity.TopicID.HasValue
-                                    ? this.GetRepository<Topic>().GetById(activity.TopicID.Value)
-                                    : null;
+                    if (rendered.TryGetValue(activity.ID, out var custom))
+                    {
+                        // null when the type is not registered (anymore)
+                        if (custom is not null)
+                        {
+                            attachmentItems.Add(new AttachmentItem { FileName = this.RenderCustomNotification(custom, created) });
+                        }
+
+                        return;
+                    }
 
                     if (topic is null || !activity.MessageID.HasValue || topic.TopicFlags.IsDeleted
                         || !readableForums.Contains(topic.ForumID))
@@ -212,21 +231,38 @@ public class NotifyController : ForumBaseController
                     attachmentItems.Add(attachment);
                 });
 
-        return Task.FromResult<ActionResult<GridDataSet>>(
-            this.Ok(
+        return this.Ok(
                 new GridDataSet
                     {
                         PageNumber = pageNumber,
-                        TotalRecords =
-                            activities.HasItems()
-                                ? this.GetRepository<Activity>().Count(
-                                    a => a.UserID == userId
-                                         && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536)
-                                         && a.Notification).ToType<int>()
-                                : 0,
+                        TotalRecords = totalRecords,
                         PageSize = pageSize,
                         AttachmentList = attachmentItems
-                    }));
+                    });
+    }
+
+    /// <summary>
+    /// Renders a notification of a type without activity flags (e.g. of an extension).
+    /// </summary>
+    /// <param name="notification">The notification as its type shows it.</param>
+    /// <param name="created">The time of the notification.</param>
+    /// <returns>The dropdown item.</returns>
+    private string RenderCustomNotification(RenderedNotification notification, string created)
+    {
+        // without a link of its own: the notification page
+        var link = notification.Url ?? this.Get<ILinkBuilder>().GetLink(ForumPages.Notification);
+
+        return $"""
+                <a href="{this.HtmlEncode(link)}" class="dropdown-item text-wrap">
+                    <div class="d-flex">
+                        <div class="flex-shrink-0 me-2"><span class="fa-stack"><i class="fas fa-circle fa-stack-2x text-success"></i><i class="fas fa-{this.HtmlEncode(notification.Icon)} fa-stack-1x fa-inverse"></i></span></div>
+                        <div class="flex-grow-1">
+                            <p class="mb-1 small">{notification.Html}</p>
+                            <p class="mb-0 small text-body-secondary"><i class="fas fa-clock me-1"></i>{created}</p>
+                        </div>
+                    </div>
+                </a>
+                """;
     }
 
     /// <summary>

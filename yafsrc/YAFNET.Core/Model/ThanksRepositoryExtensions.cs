@@ -27,6 +27,8 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -37,7 +39,7 @@ public static class ThanksRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<Thanks> repository)
+        extension(IRepository<Thanks> repository)
     {
         /// <summary>
         /// The thanks from user.
@@ -50,7 +52,7 @@ public static class ThanksRepositoryExtensions
         /// </returns>
         public long ThanksFromUser(int thanksFromUserId)
         {
-            return repository.Count(thanks => thanks.ThanksFromUserID == thanksFromUserId);
+            return repository.Stores.Get<IThanksStore>().ThanksFromUser(thanksFromUserId);
         }
 
         /// <summary>
@@ -66,13 +68,7 @@ public static class ThanksRepositoryExtensions
         /// </returns>
         public (int Posts, string ThanksReceived) ThanksToUser(int thanksToUserId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Thanks>();
-
-            expression.Where<Thanks>(t => t.ThanksToUserID == thanksToUserId).Select(
-                u => new { ThankesPosts = Sql.CountDistinct(u.MessageID), ThankesReceived = Sql.Count("*") });
-
-            return repository.DbAccess
-                .Execute(db => db.Connection.Single<(int Posts, string ThanksReceived)>(expression));
+            return repository.Stores.Get<IThanksStore>().ThanksToUser(thanksToUserId);
         }
 
         /// <summary>
@@ -90,20 +86,9 @@ public static class ThanksRepositoryExtensions
         /// <param name="reaction">
         /// The reaction.
         /// </param>
-        public void AddMessageThanks(int fromUserId,
-            int toUserId,
-            int messageId,
-            ReactionType reaction = ReactionType.Love)
+        public void AddMessageThanks(int fromUserId, int toUserId, int messageId, ReactionType reaction = ReactionType.Love)
         {
-            repository.Insert(
-                new Thanks
-                {
-                    ThanksFromUserID = fromUserId,
-                    ThanksToUserID = toUserId,
-                    MessageID = messageId,
-                    ThanksDate = DateTime.UtcNow,
-                    Reaction = (int)reaction
-                });
+            repository.Stores.Get<IThanksStore>().AddMessageThanks(fromUserId, toUserId, messageId, reaction);
         }
 
         /// <summary>
@@ -118,13 +103,9 @@ public static class ThanksRepositoryExtensions
         /// <param name="reaction">
         /// The new reaction.
         /// </param>
-        public void UpdateMessageReaction(int fromUserId,
-            int messageId,
-            ReactionType reaction)
+        public void UpdateMessageReaction(int fromUserId, int messageId, ReactionType reaction)
         {
-            repository.UpdateOnly(
-                () => new Thanks { Reaction = (int)reaction },
-                t => t.ThanksFromUserID == fromUserId && t.MessageID == messageId);
+            repository.Stores.Get<IThanksStore>().UpdateMessageReaction(fromUserId, messageId, reaction);
         }
 
         /// <summary>
@@ -140,11 +121,7 @@ public static class ThanksRepositoryExtensions
         /// </returns>
         public List<Tuple<Thanks, User>> MessageGetThanksList(int messageId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Thanks>();
-
-            expression.Join<User>((a, b) => a.ThanksFromUserID == b.ID).Where<Thanks>(b => b.MessageID == messageId);
-
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Thanks, User>(expression));
+            return repository.Stores.Get<IThanksStore>().MessageGetThanksList(messageId);
         }
 
         /// <summary>
@@ -156,10 +133,9 @@ public static class ThanksRepositoryExtensions
         /// <param name="messageId">
         /// The message id.
         /// </param>
-        public void RemoveMessageThanks(int fromUserId,
-            int messageId)
+        public void RemoveMessageThanks(int fromUserId, int messageId)
         {
-            repository.Delete(t => t.ThanksFromUserID == fromUserId && t.MessageID == messageId);
+            repository.Stores.Get<IThanksStore>().RemoveMessageThanks(fromUserId, messageId);
         }
 
         /// <summary>
@@ -174,12 +150,9 @@ public static class ThanksRepositoryExtensions
         /// <returns>
         /// If the User Thanked the Current Message
         /// </returns>
-        public bool ThankedMessage(int messageId,
-            int userId)
+        public bool ThankedMessage(int messageId, int userId)
         {
-            var thankCount = repository.Count(t => t.MessageID == messageId && t.ThanksFromUserID == userId);
-
-            return thankCount > 0;
+            return repository.Stores.Get<IThanksStore>().ThankedMessage(messageId, userId);
         }
     }
 }

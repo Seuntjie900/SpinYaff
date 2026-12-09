@@ -34,19 +34,15 @@ using Microsoft.AspNetCore.Identity;
 
 using NSubstitute;
 
-using ServiceStack.OrmLite;
-
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Services;
 using YAF.Core.Services.Cache;
 using YAF.Core.Services.Import;
-using YAF.Data.Sqlite;
+using YAF.Data.EF.Infrastructure;
 using YAF.Tests.TestInfrastructure;
 using YAF.Types.EventProxies;
-using YAF.Types.Extensions.Data;
 using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
 using YAF.Types.Interfaces.Identity;
 using YAF.Types.Interfaces.Services;
 using YAF.Types.Models;
@@ -71,7 +67,7 @@ public class InstallServiceTests
 
     private TestBoardContext board;
 
-    private SQLiteConnection keepAlive;
+    private Microsoft.Data.Sqlite.SqliteConnection keepAlive;
 
     [SetUp]
     public void SetUp()
@@ -142,7 +138,7 @@ public class InstallServiceTests
             .Be(new BoardInfo(this.board.Resolve<IServiceLocator>()).AppVersion.ToString());
 
         // the views are created too
-        using var db = this.board.Resolve<IDbAccess>().CreateConnectionOpen();
+        var db = this.Database();
         db.SqlScalar<int>("SELECT COUNT(*) FROM sqlite_master WHERE type = 'view'").Should().BePositive();
     }
 
@@ -154,7 +150,7 @@ public class InstallServiceTests
 
         install.InitializeDatabase().Should().BeTrue();
 
-        using var db = this.board.Resolve<IDbAccess>().CreateConnectionOpen();
+        var db = this.Database();
         var views = db.SqlScalar<int>("SELECT COUNT(*) FROM sqlite_master WHERE type = 'view'");
 
         install.Invoking(i => i.InitializeDatabase()).Should().NotThrow();
@@ -171,11 +167,11 @@ public class InstallServiceTests
         install.TestDatabaseConnection(out var message).Should().BeTrue();
         message.Should().BeEmpty();
 
-        var missing = new SqliteDbAccess(_ => SQLiteFactory.Instance);
-        missing.Information.ConnectionString =
-            () => SqliteTestProvider.ExistingFileConnectionString(Path.Combine(this.webRoot, "missing", "forum.db"));
+        // a database file in a folder that does not exist
+        var missing = TestDatabase.CreateFactory($"Data Source={Path.Combine(this.webRoot, "missing", "forum.db")}");
 
-        install.DbAccess = missing;
+        this.board.Dispose();
+        install = this.CreateInstallService(configure: b => b.RegisterInstance(missing).As<IYafDbContextFactory>());
 
         install.TestDatabaseConnection(out message).Should().BeFalse();
         message.Should().NotBeEmpty();
@@ -377,18 +373,17 @@ public class InstallServiceTests
         var environment = Substitute.For<IWebHostEnvironment>();
         environment.WebRootPath.Returns(this.webRoot);
 
-        SqliteDbAccess emptyAccess = null;
+        YafDbContextFactory emptyFactory = null;
 
         if (emptyDatabase)
         {
-            var connectionString = SqliteTestProvider.InMemoryConnectionString($"yaf_install_{Guid.NewGuid():N}");
+            var connectionString = TestDatabase.CreateConnectionString();
 
             // the in-memory database lives as long as a connection is open
-            this.keepAlive = new SQLiteConnection(connectionString);
+            this.keepAlive = new Microsoft.Data.Sqlite.SqliteConnection(connectionString);
             this.keepAlive.Open();
 
-            emptyAccess = new SqliteDbAccess(_ => SQLiteFactory.Instance);
-            emptyAccess.Information.ConnectionString = () => connectionString;
+            emptyFactory = TestDatabase.CreateFactory(connectionString);
         }
 
         this.board = new TestBoardContext(
@@ -403,18 +398,23 @@ public class InstallServiceTests
                 b.RegisterType<TreatCacheKeyWithBoard>().As<ITreatCacheKey>();
                 b.RegisterType<DataImporter>().As<IDataImporter>();
 
-                if (emptyAccess != null)
+                if (emptyFactory != null)
                 {
-                    b.RegisterInstance(emptyAccess).As<IDbAccess>();
+                    b.RegisterInstance(emptyFactory).As<IYafDbContextFactory>();
                 }
 
                 configure?.Invoke(b);
             },
             useDatabase: true);
 
-        return new InstallService(
-            this.board.Resolve<IServiceLocator>(),
-            this.board.Events,
-            this.board.Resolve<IDbAccess>());
+        return new InstallService(this.board.Resolve<IServiceLocator>(), this.board.Events);
+    }
+
+    /// <summary>
+    /// The database of the board (the empty database of an install).
+    /// </summary>
+    private TestDb Database()
+    {
+        return new TestDb(this.board.Resolve<IYafDbContextFactory>());
     }
 }

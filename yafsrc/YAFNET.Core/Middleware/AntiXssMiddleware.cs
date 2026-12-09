@@ -34,7 +34,7 @@ using Microsoft.AspNetCore.Builder;
 /// The anti XSS middleware.
 /// By https://www.loginradius.com/blog/async/anti-xss-middleware-asp-core/
 /// </summary>
-public class AntiXssMiddleware
+internal class AntiXssMiddleware
 {
     /// <summary>
     /// The status code.
@@ -164,7 +164,7 @@ public class AntiXssMiddleware
 /// <summary>
 /// Class AntiXssMiddlewareExtension.
 /// </summary>
-public static class AntiXssMiddlewareExtension
+internal static class AntiXssMiddlewareExtension
 {
     /// <summary>
     /// Uses the anti XSS middleware.
@@ -180,7 +180,7 @@ public static class AntiXssMiddlewareExtension
 /// <summary>
 /// Class ErrorResponse.
 /// </summary>
-public class ErrorResponse
+internal class ErrorResponse
 {
     /// <summary>
     /// Gets or sets the error code.

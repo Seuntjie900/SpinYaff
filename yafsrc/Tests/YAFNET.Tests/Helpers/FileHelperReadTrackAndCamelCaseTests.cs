@@ -25,6 +25,7 @@
 namespace YAF.Tests.Helpers;
 
 using System.IO;
+using System.Threading.Tasks;
 
 using Autofac;
 
@@ -155,9 +156,45 @@ public class FileHelperReadTrackAndCamelCaseTests
         var objectResult = new OkObjectResult(new { Name = "x" });
         attribute.OnResultExecuting(CreateContext(objectResult));
 
-        objectResult.Formatters.Should().ContainSingle().Which.Should().BeOfType<NewtonsoftJsonOutputFormatter>();
+        objectResult.Formatters.Should().ContainSingle().Which.Should().BeOfType<SystemTextJsonOutputFormatter>();
 
         FluentActions.Invoking(() => attribute.OnResultExecuting(CreateContext(new NotFoundResult()))).Should().NotThrow();
+    }
+
+    [Test]
+    [Description("The camel case json: property names and dictionary keys in camel case, nulls written, nested objects and lists, no reference ids")]
+    public async Task Camel_Case_Output_Json_Test()
+    {
+        var objectResult = new OkObjectResult(
+            new
+            {
+                UserId = 5,
+                DisplayName = (string)null,
+                Items = new List<object> { new { TopicName = "<b>x</b>", Posted = new DateTime(2026, 1, 2, 3, 4, 5, DateTimeKind.Utc) } },
+                Values = new Dictionary<string, int> { ["FirstKey"] = 1 }
+            });
+
+        new CamelCaseOutputAttribute().OnResultExecuting(CreateContext(objectResult));
+
+        var formatter = (TextOutputFormatter)objectResult.Formatters.Single();
+
+        var httpContext = new Microsoft.AspNetCore.Http.DefaultHttpContext();
+        using var body = new MemoryStream();
+        httpContext.Response.Body = body;
+
+        await formatter.WriteResponseBodyAsync(
+            new OutputFormatterWriteContext(httpContext, (s, e) => new StreamWriter(s, e), objectResult.Value!.GetType(), objectResult.Value),
+            System.Text.Encoding.UTF8);
+
+        var json = System.Text.Json.Nodes.JsonNode.Parse(body.ToArray())!;
+
+        json["userId"]!.GetValue<int>().Should().Be(5);
+        json.AsObject().Should().ContainKey("displayName");
+        json["displayName"].Should().BeNull();
+        json["items"]![0]!["topicName"]!.GetValue<string>().Should().Be("<b>x</b>");
+        json["items"]![0]!["posted"]!.GetValue<string>().Should().Be("2026-01-02T03:04:05Z");
+        json["values"]!["firstKey"]!.GetValue<int>().Should().Be(1);
+        json.AsObject().Should().NotContainKey("$id");
     }
 
     private static ResultExecutingContext CreateContext(IActionResult result)

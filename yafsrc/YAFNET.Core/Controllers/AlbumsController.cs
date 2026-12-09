@@ -71,8 +71,7 @@ public class Albums : ForumBaseController
             }
 
             // ImageID
-            var image = await this.GetRepository<UserAlbumImage>()
-                .GetImageAsync(imageId);
+            var image = await this.Get<IAlbum>().GetImageAsync(imageId);
 
             // an unknown image is no error (no event log entry)
             if (image is null || !IsImage(image.Item1))
@@ -81,8 +80,7 @@ public class Albums : ForumBaseController
             }
 
             // add a download count...
-            await this.GetRepository<UserAlbumImage>().IncrementDownloadAsync(
-                imageId);
+            await this.Get<IAlbum>().IncrementImageDownloadAsync(imageId);
 
             // output stream...
             var stream = new FileStream(this.GetImageFileName(image), FileMode.Open, FileAccess.Read, FileShare.Read);
@@ -122,8 +120,7 @@ public class Albums : ForumBaseController
             }
 
             // ImageID
-            var image = await this.GetRepository<UserAlbumImage>()
-                .GetImageAsync(imageId);
+            var image = await this.Get<IAlbum>().GetImageAsync(imageId);
 
             // an unknown image is no error (no event log entry)
             if (image is null || !IsImage(image.Item1))
@@ -174,18 +171,16 @@ public class Albums : ForumBaseController
             // CoverID
             if (coverId == 0)
             {
-                var album = this.GetRepository<UserAlbumImage>().List(albumId);
+                var album = this.Get<IAlbum>().GetAlbumImages(albumId);
 
                 if (!album.NullOrEmpty())
                 {
-                    image = await this.GetRepository<UserAlbumImage>()
-                        .GetImageAsync(album[album.Count > 1 ? RandomNumberGenerator.GetInt32(album.Count) : 0].ID);
+                    image = await this.Get<IAlbum>().GetImageAsync(album[album.Count > 1 ? RandomNumberGenerator.GetInt32(album.Count) : 0].ID);
                 }
             }
             else
             {
-                image = await this.GetRepository<UserAlbumImage>()
-                    .GetImageAsync(coverId);
+                image = await this.Get<IAlbum>().GetImageAsync(coverId);
             }
 
             if (image is null || !IsImage(image.Item1))

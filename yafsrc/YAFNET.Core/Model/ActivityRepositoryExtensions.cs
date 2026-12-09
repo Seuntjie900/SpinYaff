@@ -27,8 +27,13 @@ namespace YAF.Core.Model;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Core.Notifications;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
+using YAF.Types.Notifications;
 
 /// <summary>
 /// The Activity repository extensions.
@@ -38,7 +43,7 @@ public static class ActivityRepositoryExtensions
     /// <param name="repository">
     /// The repository.
     /// </param>
-    extension(IRepository<Activity> repository)
+        extension(IRepository<Activity> repository)
     {
         /// <summary>
         /// Gets the Users notifications.
@@ -51,36 +56,7 @@ public static class ActivityRepositoryExtensions
         /// </returns>
         public List<Tuple<Activity, User, Topic>> Notifications(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
-
-            // the notifications of another user (the user is shown) and of the unlocked achievements (no other user)
-            expression.LeftJoin<User>((a, u) => u.ID == a.FromUserID).LeftJoin<Topic>((a, t) => t.ID == a.TopicID.Value)
-                .Where<Activity>(a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536))
-                .OrderByDescending(a => a.Created);
-
-            var notifications = repository.DbAccess.Execute(db => db.Connection.SelectMulti<Activity, User, Topic>(expression));
-
-            // the topic name is shown: only topics the user can (still) read, the topic could have been
-            // moved to another forum or deleted
-            var readableForums = BoardContext.Current.GetRepository<VAccess>()
-                .Get(v => v.UserID == userId && v.ReadAccess > 0).Select(v => v.ForumID).ToHashSet();
-
-            notifications.RemoveAll(
-                n => n.Item1.TopicID.HasValue && (n.Item3 is null || n.Item3.ID == 0 || n.Item3.TopicFlags.IsDeleted
-                                                  || !readableForums.Contains(n.Item3.ForumID)));
-
-            // the achievement is shown: only achievements that (still) exist
-            if (notifications.Exists(n => n.Item1.ActivityFlags.UnlockedAchievement))
-            {
-                var achievements = BoardContext.Current.GetRepository<Achievement>()
-                    .Get(a => a.BoardID == BoardContext.Current.PageBoardID).Select(a => a.ID).ToHashSet();
-
-                notifications.RemoveAll(
-                    n => n.Item1.ActivityFlags.UnlockedAchievement
-                         && (!n.Item1.AchievementID.HasValue || !achievements.Contains(n.Item1.AchievementID.Value)));
-            }
-
-            return notifications;
+            return repository.Stores.Get<IActivityStore>().Notifications(userId);
         }
 
         /// <summary>
@@ -94,14 +70,7 @@ public static class ActivityRepositoryExtensions
         /// </returns>
         public List<Tuple<Activity, Topic>> Timeline(int userId)
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
-
-            expression.LeftJoin<Topic>((a, t) => t.ID == a.TopicID).Where<Activity>(
-                a => a.UserID == userId && (a.Flags & 1024) != 1024 && (a.Flags & 4096) != 4096
-                     && (a.Flags & 8192) != 8192 && (a.Flags & 16384) != 16384 && (a.Flags & 65536) != 65536)
-            .OrderByDescending(a => a.Created);
-
-            return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Activity, Topic>(expression));
+            return repository.Stores.Get<IActivityStore>().Timeline(userId);
         }
 
         /// <summary>
@@ -113,15 +82,9 @@ public static class ActivityRepositoryExtensions
         /// <param name="messageId">
         /// The message id.
         /// </param>
-        public void UpdateNotification(int userId,
-            int messageId)
+        public void UpdateNotification(int userId, int messageId)
         {
-            repository.UpdateOnly(
-                () => new Activity { Notification = false },
-                a => a.UserID == userId && a.MessageID == messageId && a.Notification);
-
-            // clear the cached unread counts after the update
-            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
+            repository.Stores.Get<IActivityStore>().UpdateNotification(userId, messageId);
         }
 
         /// <summary>
@@ -133,26 +96,14 @@ public static class ActivityRepositoryExtensions
         /// <param name="topicId">
         /// The message id.
         /// </param>
-        public void UpdateAchievementNotification(int userId,
-            int achievementId)
+        public void UpdateAchievementNotification(int userId, int achievementId)
         {
-            repository.UpdateOnly(
-                () => new Activity { Notification = false },
-                a => a.UserID == userId && a.AchievementID == achievementId && a.Notification);
-
-            // clear the cached unread counts after the update
-            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
+            repository.Stores.Get<IActivityStore>().UpdateAchievementNotification(userId, achievementId);
         }
 
-        public void UpdateTopicNotification(int userId,
-            int topicId)
+        public void UpdateTopicNotification(int userId, int topicId)
         {
-            repository.UpdateOnly(
-                () => new Activity { Notification = false },
-                a => a.UserID == userId && a.TopicID == topicId && a.Notification);
-
-            // clear the cached unread counts after the update
-            BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
+            repository.Stores.Get<IActivityStore>().UpdateTopicNotification(userId, topicId);
         }
 
         /// <summary>
@@ -163,21 +114,86 @@ public static class ActivityRepositoryExtensions
         /// </param>
         public void MarkAllAsRead(int userId)
         {
-            repository.UpdateOnly(
-                () => new Activity { Notification = false },
-                a => a.UserID == userId && a.Notification);
+            repository.Stores.Get<IActivityStore>().MarkAllAsRead(userId);
         }
 
         public int GetUnreadWatchTopics(int userId)
         {
-            // -- count Watch Topics
-            var countWatchTopicsExpression = OrmLiteConfig.DialectProvider.SqlExpression<Activity>();
+            return repository.Stores.Get<IActivityStore>().GetUnreadWatchTopics(userId);
+        }
 
-            countWatchTopicsExpression.Where(a => a.UserID == userId && a.Notification &&
-                                                  ((a.Flags & 8192) == 8192 || (a.Flags & 16384) == 16384)).Select(Sql.Count("1"));
+        /// <summary>
+        /// Adds a notification (or an entry of the activity stream) of a notification type.
+        /// </summary>
+        /// <param name="userId">The user who gets the notification.</param>
+        /// <param name="typeKey">The key of the notification type.</param>
+        /// <param name="unread">If the notification is unread (counts for the badge).</param>
+        /// <param name="fromUserId">The user who caused the notification.</param>
+        /// <param name="entity">The entity the notification is about.</param>
+        /// <param name="url">The link of the notification.</param>
+        /// <param name="data">The payload (JSON).</param>
+        /// <param name="topicId">The topic.</param>
+        /// <param name="messageId">The message.</param>
+        /// <param name="achievementId">The achievement.</param>
+        /// <returns>The id of the notification.</returns>
+        public Task<int> InsertNotificationAsync(int userId, string typeKey, bool unread, int? fromUserId = null, EntityRef entity = null, string url = null, string data = null, int? topicId = null, int? messageId = null, int? achievementId = null)
+        {
+            return repository.Stores.Get<IActivityStore>().InsertNotificationAsync(userId, typeKey, unread, fromUserId, entity, url, data, topicId, messageId, achievementId);
+        }
 
-            return repository.DbAccess
-                .Execute(db => db.Connection.Single<int>(countWatchTopicsExpression));
+        /// <summary>
+        /// Gets a page of the notifications of a user (<see cref="Notifications"/>), newest first.
+        /// </summary>
+        /// <param name="userId">The user.</param>
+        /// <param name="filterTypeKeys">The type keys to show; null for all.</param>
+        /// <param name="pageIndex">The page (from 0).</param>
+        /// <param name="pageSize">The size of the page.</param>
+        /// <returns>The notifications with the user who caused them and their topic.</returns>
+        public Task<List<Tuple<Activity, User, Topic>>> GetInboxAsync(int userId, ICollection<string> filterTypeKeys, int pageIndex, int pageSize)
+        {
+            return repository.Stores.Get<IActivityStore>().GetInboxAsync(userId, filterTypeKeys, pageIndex, pageSize);
+        }
+
+        /// <summary>
+        /// Counts the unread notifications of a user by notification type.
+        /// </summary>
+        /// <param name="userId">The user.</param>
+        /// <returns>The number of unread notifications by type key.</returns>
+        public Task<Dictionary<string, int>> CountUnreadByTypeAsync(int userId)
+        {
+            return repository.Stores.Get<IActivityStore>().CountUnreadByTypeAsync(userId);
+        }
+
+        /// <summary>
+        /// Counts the unread notifications of a user by notification type.
+        /// </summary>
+        /// <param name="userId">The user.</param>
+        /// <returns>The number of unread notifications by type key.</returns>
+        public Dictionary<string, int> CountUnreadByType(int userId)
+        {
+            return repository.Stores.Get<IActivityStore>().CountUnreadByType(userId);
+        }
+
+        /// <summary>
+        /// Marks a notification of the user as read.
+        /// </summary>
+        /// <param name="userId">The user.</param>
+        /// <param name="id">The id of the notification.</param>
+        /// <returns>The number of notifications marked as read (0 when it is not a notification of the user).</returns>
+        public Task<int> MarkReadAsync(int userId, int id)
+        {
+            return repository.Stores.Get<IActivityStore>().MarkReadAsync(userId, id);
+        }
+
+        /// <summary>
+        /// Marks the notifications of the user about an entity as read (e.g. when the user opens the entity).
+        /// </summary>
+        /// <param name="userId">The user.</param>
+        /// <param name="entity">The entity.</param>
+        /// <returns>The number of notifications marked as read.</returns>
+        public Task<int> MarkReadByEntityAsync(int userId, EntityRef entity)
+        {
+            return repository.Stores.Get<IActivityStore>().MarkReadByEntityAsync(userId, entity);
         }
     }
 }

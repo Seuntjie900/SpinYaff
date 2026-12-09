@@ -32,7 +32,7 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// Creates the nightly database backup, when it is enabled (Admin > Database > Backup) and possible.
 /// </summary>
-public class DatabaseBackupTask : IntermittentBackgroundTask
+internal class DatabaseBackupTask : IntermittentBackgroundTask
 {
     /// <summary>
     /// The first hour (server time) of the night in which the backup is made.

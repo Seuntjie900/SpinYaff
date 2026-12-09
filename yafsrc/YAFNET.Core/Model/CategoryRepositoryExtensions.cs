@@ -22,12 +22,13 @@
  * under the License.
  */
 
-using System.Threading.Tasks;
-
 namespace YAF.Core.Model;
 
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
+using YAF.Core.Data;
+using YAF.Types.Interfaces.Data.Stores;
 using YAF.Types.Models;
 
 /// <summary>
@@ -36,7 +37,7 @@ using YAF.Types.Models;
 public static class CategoryRepositoryExtensions
 {
     /// <param name="repository">The repository.</param>
-    extension(IRepository<Category> repository)
+        extension(IRepository<Category> repository)
     {
         /// <summary>
         /// Gets the highest sort order.
@@ -44,13 +45,7 @@ public static class CategoryRepositoryExtensions
         /// <returns>Returns the highest sort order.</returns>
         public int GetHighestSortOrder()
         {
-            var expression = OrmLiteConfig.DialectProvider.SqlExpression<Category>();
-
-            expression.Where(x => x.BoardID == repository.BoardID)
-                .Select(c => Sql.Max(c.SortOrder));
-
-            return repository.DbAccess.Execute(
-                db => db.Connection.Scalar<int>(expression));
+            return repository.Stores.Get<ICategoryStore>().GetHighestSortOrder();
         }
 
         /// <summary>
@@ -62,15 +57,9 @@ public static class CategoryRepositoryExtensions
         /// <param name="boardId">
         /// The board id.
         /// </param>
-        public List<Category> List(int? categoryId = null,
-            int? boardId = null)
+        public List<Category> List(int? categoryId = null, int? boardId = null)
         {
-            return categoryId.HasValue
-                ? [.. repository.Get(
-                    category => category.BoardID == (boardId ?? repository.BoardID)
-                                && category.ID == categoryId.Value).OrderBy(o => o.SortOrder)]
-                : [.. repository.Get(category => category.BoardID == (boardId ?? repository.BoardID))
-                    .OrderBy(o => o.SortOrder).ThenBy(o => o.Name)];
+            return repository.Stores.Get<ICategoryStore>().List(categoryId, boardId);
         }
 
         /// <summary>
@@ -97,31 +86,9 @@ public static class CategoryRepositoryExtensions
         /// <returns>
         /// Returns the Category ID of the Updated or new Category
         /// </returns>
-        public async Task<int> SaveAsync(int? categoryId,
-            string name,
-            string categoryImage,
-            short sortOrder,
-            CategoryFlags flags,
-            int? boardId = null)
+        public Task<int> SaveAsync(int? categoryId, string name, string categoryImage, short sortOrder, CategoryFlags flags, int? boardId = null)
         {
-            // an id of another board is not changed
-            var saveBoardId = boardId ?? repository.BoardID;
-
-            if (categoryId is > 0 && !await repository.ExistsAsync(x => x.ID == categoryId && x.BoardID == saveBoardId))
-            {
-                return 0;
-            }
-
-            return await repository.UpsertAsync(
-                new Category
-                {
-                    BoardID = saveBoardId,
-                    ID = categoryId ?? 0,
-                    Name = name,
-                    SortOrder = sortOrder,
-                    CategoryImage = categoryImage,
-                    Flags = flags.BitValue
-                });
+            return repository.Stores.Get<ICategoryStore>().SaveAsync(categoryId, name, categoryImage, sortOrder, flags, boardId);
         }
 
         /// <summary>
@@ -132,17 +99,7 @@ public static class CategoryRepositoryExtensions
         /// </param>
         public void ReOrderAllAscending(List<Category> categories)
         {
-            short sortOrder = 0;
-
-            categories.OrderBy(x => x.Name).ForEach(
-                category =>
-                {
-                    category.SortOrder = sortOrder;
-
-                    repository.Update(category);
-
-                    sortOrder++;
-                });
+            repository.Stores.Get<ICategoryStore>().ReOrderAllAscending(categories);
         }
 
         /// <summary>
@@ -153,17 +110,7 @@ public static class CategoryRepositoryExtensions
         /// </param>
         public void ReOrderAllDescending(List<Category> categories)
         {
-            short sortOrder = 0;
-
-            categories.OrderByDescending(x => x.Name).ForEach(
-                category =>
-                {
-                    category.SortOrder = sortOrder;
-
-                    repository.Update(category);
-
-                    sortOrder++;
-                });
+            repository.Stores.Get<ICategoryStore>().ReOrderAllDescending(categories);
         }
     }
 }

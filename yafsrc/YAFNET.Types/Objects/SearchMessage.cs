@@ -23,6 +23,7 @@
  */
 
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace YAF.Types.Objects;
@@ -35,6 +36,7 @@ using YAF.Types.Models;
 /// <summary>
 /// The Search Message
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class SearchMessage
 {
     /// <summary>

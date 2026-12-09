@@ -35,19 +35,15 @@ using System.Web;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.AspNetCore.Mvc.ViewFeatures;
-using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
-using YAF.Core.Model;
-using YAF.Types.EventProxies;
 using YAF.Types.Extensions;
 using YAF.Types.Flags;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
 using YAF.Types.Modals;
 using YAF.Types.Models;
-using YAF.Types.Models.Identity;
+using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Admin;
 using YAF.Types.Objects.Model;
 
 /// <summary>
@@ -153,58 +149,26 @@ public class UsersModel : AdminPage
     /// <returns>A Task&lt;IActionResult&gt; representing the asynchronous operation.</returns>
     public async Task<IActionResult> OnPostDeleteAsync(int id)
     {
-        // we are deleting user
-        if (this.PageBoardContext.PageUserID == id)
-        {
-            // deleting yourself isn't an option (the page is shown again with the list)
-            this.BindData();
+        // not the own user, the guest or admins
+        var result = await this.Get<IUserAdminService>().DeleteUserAsync(this.Get<ICurrentForumUser>(), id);
 
-            return this.PageBoardContext.Notify(
-                this.GetText("ADMIN_USERS", "MSG_SELF_DELETE"),
-                MessageTypes.danger);
-        }
+        // the list is shown again with the filter
+        this.BindData();
 
-        // get user(s) we are about to delete
-        var userToDelete = await this.Get<IAspNetUsersHelper>().GetBoardUserAsync(
-            id,
-            this.PageBoardContext.PageBoardID, true);
-
-        if (userToDelete is null)
+        if (result.Failure == ServiceFailure.NotFound)
         {
             // a user of another board or a user that was deleted already (the page was sent again): the list
-            this.BindData();
-
             return this.Page();
         }
 
-        if (userToDelete.Item1.UserFlags.IsGuest)
+        if (!result.Succeeded)
         {
-            // we cannot delete guest
-            this.BindData();
-
-            return this.PageBoardContext.Notify(
-                this.GetText("ADMIN_USERS", "MSG_DELETE_GUEST"),
-                MessageTypes.danger);
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
 
-        if (userToDelete.Item4.IsAdmin > 0 || userToDelete.Item1.UserFlags.IsHostAdmin)
-        {
-            // admin are not deletable either
-            this.BindData();
-
-            return this.PageBoardContext.Notify(
-                this.GetText("ADMIN_USERS", "MSG_DELETE_ADMIN"),
-                MessageTypes.danger);
-        }
-
-        // all is good, user can be deleted
-        await this.Get<IAspNetUsersHelper>().DeleteUserAsync(id);
-
-        // the list is shown again with the filter (the notification shows the message as html)
-        this.BindData();
-
+        // the notification shows the message as html
         return this.PageBoardContext.Notify(
-            this.GetTextFormatted("USER_DELETED", WebUtility.HtmlEncode(userToDelete.Item1.DisplayOrUserName())),
+            this.GetTextFormatted("USER_DELETED", WebUtility.HtmlEncode(result.Value)),
             MessageTypes.success);
     }
 
@@ -225,18 +189,9 @@ public class UsersModel : AdminPage
     /// <returns>A Task&lt;IActionResult&gt; representing the asynchronous operation.</returns>
     public async Task<IActionResult> OnPostBulkApproveAsync()
     {
-        var (users, skipped) = await this.GetSelectedUsersAsync(false);
-        var count = 0;
+        var result = await this.Get<IUserAdminService>().BulkApproveAsync(this.Get<ICurrentForumUser>(), this.SelectedUsers);
 
-        foreach (var user in users.Where(u => !u.Item1.UserFlags.IsApproved))
-        {
-            if (await this.Get<IAspNetUsersHelper>().ApproveUserAsync(user.Item1.ID))
-            {
-                count++;
-            }
-        }
-
-        return this.BulkDone(this.GetTextFormatted("BULK_APPROVED", count), skipped);
+        return this.BulkDone(this.GetTextFormatted("BULK_APPROVED", result.Count), result.Skipped);
     }
 
     /// <summary>
@@ -245,51 +200,15 @@ public class UsersModel : AdminPage
     /// <returns>A Task&lt;IActionResult&gt; representing the asynchronous operation.</returns>
     public async Task<IActionResult> OnPostBulkSuspendAsync()
     {
-        var (users, skipped) = await this.GetSelectedUsersAsync(true);
-
-        // at most 100 years like the suspension of a user, a huge value would fail
-        var unit = this.BulkSuspendUnit is >= 1 and <= 3 ? this.BulkSuspendUnit : 1;
-        var count = Math.Clamp(
+        // not admins (and moderators only by an admin), at most 100 years
+        var result = await this.Get<IUserAdminService>().BulkSuspendAsync(
+            this.Get<ICurrentForumUser>(),
+            this.SelectedUsers,
             this.BulkSuspendCount,
-            1,
-            unit switch
-            {
-                2 => 36500 * 24,
-                3 => 36500 * 24 * 60,
-                _ => 36500
-            });
+            (SuspendUnit)this.BulkSuspendUnit,
+            this.BulkSuspendReason);
 
-        var suspend = unit switch
-        {
-            2 => DateTime.UtcNow.AddHours(count),
-            3 => DateTime.UtcNow.AddMinutes(count),
-            _ => DateTime.UtcNow.AddDays(count)
-        };
-
-        var reason = this.BulkSuspendReason?.Trim();
-
-        foreach (var user in users.Select(u => u.Item1))
-        {
-            await this.GetRepository<User>().SuspendAsync(user.ID, suspend, reason, this.PageBoardContext.PageUserID);
-
-            if (this.PageBoardContext.BoardSettings.LogUserSuspendedUnsuspended)
-            {
-                this.Get<ILogger<UsersModel>>().Log(
-                    this.PageBoardContext.PageUserID,
-                    this,
-                    $"User {user.DisplayOrUserName()} was suspended by {this.PageBoardContext.PageUser.DisplayOrUserName()} until: {suspend} (UTC)",
-                    EventLogTypes.UserSuspended);
-            }
-
-            this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(user.ID));
-
-            await this.Get<ISendNotification>().SendUserSuspensionNotificationAsync(
-                this.Get<IDateTimeService>().GetUserDateTime(suspend, user.TimeZoneInfo),
-                reason,
-                user);
-        }
-
-        return this.BulkDone(this.GetTextFormatted("BULK_SUSPENDED", users.Count), skipped);
+        return this.BulkDone(this.GetTextFormatted("BULK_SUSPENDED", result.Count), result.Skipped);
     }
 
     /// <summary>
@@ -298,30 +217,9 @@ public class UsersModel : AdminPage
     /// <returns>A Task&lt;IActionResult&gt; representing the asynchronous operation.</returns>
     public async Task<IActionResult> OnPostBulkUnsuspendAsync()
     {
-        var (users, skipped) = await this.GetSelectedUsersAsync(false);
-        var count = 0;
+        var result = await this.Get<IUserAdminService>().BulkUnsuspendAsync(this.Get<ICurrentForumUser>(), this.SelectedUsers);
 
-        foreach (var user in users.Select(u => u.Item1).Where(u => u.Suspended.HasValue))
-        {
-            await this.GetRepository<User>().SuspendAsync(user.ID);
-
-            if (this.PageBoardContext.BoardSettings.LogUserSuspendedUnsuspended)
-            {
-                this.Get<ILogger<UsersModel>>().Log(
-                    this.PageBoardContext.PageUserID,
-                    this,
-                    $"User {user.DisplayOrUserName()} was un-suspended by {this.PageBoardContext.PageUser.DisplayOrUserName()}.",
-                    EventLogTypes.UserUnsuspended);
-            }
-
-            this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(user.ID));
-
-            await this.Get<ISendNotification>().SendUserSuspensionEndedNotificationAsync(user);
-
-            count++;
-        }
-
-        return this.BulkDone(this.GetTextFormatted("BULK_UNSUSPENDED", count), skipped);
+        return this.BulkDone(this.GetTextFormatted("BULK_UNSUSPENDED", result.Count), result.Skipped);
     }
 
     /// <summary>
@@ -348,18 +246,9 @@ public class UsersModel : AdminPage
     /// <returns>A Task&lt;IActionResult&gt; representing the asynchronous operation.</returns>
     public async Task<IActionResult> OnPostBulkDeleteAsync()
     {
-        var (users, skipped) = await this.GetSelectedUsersAsync(true);
-        var count = 0;
+        var result = await this.Get<IUserAdminService>().BulkDeleteAsync(this.Get<ICurrentForumUser>(), this.SelectedUsers);
 
-        foreach (var user in users)
-        {
-            if (await this.Get<IAspNetUsersHelper>().DeleteUserAsync(user.Item1.ID))
-            {
-                count++;
-            }
-        }
-
-        return this.BulkDone(this.GetTextFormatted("BULK_DELETED", count), skipped);
+        return this.BulkDone(this.GetTextFormatted("BULK_DELETED", result.Count), result.Skipped);
     }
 
     /// <summary>
@@ -459,17 +348,19 @@ public class UsersModel : AdminPage
     /// <param name="r">The rank to filter by (the users of a rank of the ranks page).</param>
     public void OnGet(int? g = null, int? r = null)
     {
+        var admin = this.Get<ICurrentForumUser>();
+
         this.Input = new UsersInputModel
         {
             Since = "9999",
 
             // only a group of the board
-            Group = g is > 0 && this.GetRepository<Group>().Exists(x => x.ID == g && x.BoardID == this.PageBoardContext.PageBoardID)
+            Group = g is > 0 && this.Get<IUserAdminService>().GetListRoles(admin).Exists(x => x.ID == g)
                         ? g.Value
                         : 0,
 
             // only a rank of the board
-            Rank = r is > 0 && this.GetRepository<Rank>().Exists(x => x.ID == r && x.BoardID == this.PageBoardContext.PageBoardID)
+            Rank = r is > 0 && this.Get<IUserAdminService>().GetListRanks(admin).Exists(x => x.ID == r)
                        ? r.Value
                        : 0
         };
@@ -491,15 +382,9 @@ public class UsersModel : AdminPage
     public async Task<IActionResult> OnPostLockAccountsAsync()
     {
         // at least one year, 0 or a negative value would lock (almost) all users
-        var years = Math.Clamp(this.Input.YearsOld, 1, 100);
-
-        var lockedCount = await this.Get<IAspNetUsersHelper>().LockInactiveAccountsAsync(DateTime.UtcNow.AddYears(-years));
-
-        this.Get<ILogger<UsersModel>>().Log(
-            this.PageBoardContext.PageUserID,
-            this,
-            $"{lockedCount} inactive account(s) (no visit for more than {years} year(s)) were locked by {this.PageBoardContext.PageUser.DisplayOrUserName()}",
-            EventLogTypes.UserSuspended);
+        var lockedCount = await this.Get<IUserAdminService>().LockInactiveAccountsAsync(
+            this.Get<ICurrentForumUser>(),
+            this.Input.YearsOld);
 
         this.BindData();
 
@@ -528,97 +413,27 @@ public class UsersModel : AdminPage
     /// <returns>A Task&lt;IActionResult&gt; representing the asynchronous operation.</returns>
     private async Task<IActionResult> BulkRoleAsync(bool add)
     {
-        // only a role of the board (the id is sent by the client)
-        var role = this.BulkRole > 0 ? await this.GetRepository<Group>().GetByIdAsync(this.BulkRole) : null;
+        // only a role of the board (the id is sent by the client), a user keeps at least one role
+        var result = await this.Get<IUserAdminService>().BulkSetRoleAsync(
+            this.Get<ICurrentForumUser>(),
+            this.SelectedUsers,
+            this.BulkRole,
+            add);
 
-        if (role is null || role.BoardID != this.PageBoardContext.PageBoardID)
+        if (!result.Succeeded)
         {
             this.BindData();
 
-            return this.PageBoardContext.Notify(this.GetText("ADMIN_USERS", "BULK_NO_ROLE"), MessageTypes.warning);
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
         }
 
-        var (users, skipped) = await this.GetSelectedUsersAsync(false);
-        var count = 0;
-
-        foreach (var user in users)
-        {
-            var memberships = this.GetRepository<Group>().Member(this.PageBoardContext.PageBoardID, user.Item1.ID)
-                .Where(g => g.IsMember).ToList();
-            var isMember = memberships.Exists(g => g.GroupID == role.ID);
-
-            if (isMember == add)
-            {
-                // nothing to change
-                continue;
-            }
-
-            if (!add && memberships.Count <= 1)
-            {
-                // a user keeps at least one role
-                skipped++;
-                continue;
-            }
-
-            this.GetRepository<UserGroup>().AddOrRemove(user.Item1.ID, role.ID, add);
-
-            if (add)
-            {
-                if (!await this.Get<IAspNetUsersHelper>().IsUserInRoleAsync(user.Item2, role.Name))
-                {
-                    this.Get<IAspNetRolesHelper>().AddUserToRole(user.Item2, role.Name);
-                }
-            }
-            else if (await this.Get<IAspNetUsersHelper>().IsUserInRoleAsync(user.Item2, role.Name))
-            {
-                await this.Get<IAspNetUsersHelper>().RemoveUserFromRoleAsync(user.Item2, role.Name);
-            }
-
-            await this.Get<IRaiseEventAsync>().RaiseAsync(new UpdateUserStyleEvent(user.Item1.ID));
-            this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(user.Item1.ID));
-
-            count++;
-        }
-
-        var name = WebUtility.HtmlEncode(role.Name);
+        var name = WebUtility.HtmlEncode(result.Value.RoleName);
 
         return this.BulkDone(
             add
-                ? this.GetTextFormatted("BULK_ROLE_ADDED", count, name)
-                : this.GetTextFormatted("BULK_ROLE_REMOVED", count, name),
-            skipped);
-    }
-
-    /// <summary>
-    /// Gets the selected users of the board that can be changed: not the guest, a host admin or yourself, the ids
-    /// are sent by the client.
-    /// </summary>
-    /// <param name="skipAdmins">Skip the admins and (if the current user is no admin) the moderators, e.g. for the
-    /// delete and the suspension like for a single user.</param>
-    /// <returns>The users and the number of the skipped users.</returns>
-    private async Task<(List<Tuple<User, AspNetUsers, Rank, VAccess>> Users, int Skipped)> GetSelectedUsersAsync(bool skipAdmins)
-    {
-        var users = new List<Tuple<User, AspNetUsers, Rank, VAccess>>();
-        var skipped = 0;
-
-        foreach (var id in (this.SelectedUsers ?? []).Distinct())
-        {
-            var user = id == this.PageBoardContext.PageUserID
-                           ? null
-                           : await this.Get<IAspNetUsersHelper>().GetBoardUserAsync(id, this.PageBoardContext.PageBoardID, true);
-
-            if (user is null || user.Item1.UserFlags.IsGuest || user.Item1.UserFlags.IsHostAdmin
-                || skipAdmins && (user.Item4.IsAdmin > 0
-                                  || !this.PageBoardContext.IsAdmin && user.Item4.IsForumModerator > 0))
-            {
-                skipped++;
-                continue;
-            }
-
-            users.Add(user);
-        }
-
-        return (users, skipped);
+                ? this.GetTextFormatted("BULK_ROLE_ADDED", result.Value.Count, name)
+                : this.GetTextFormatted("BULK_ROLE_REMOVED", result.Value.Count, name),
+            result.Value.Skipped);
     }
 
     /// <summary>
@@ -654,7 +469,9 @@ public class UsersModel : AdminPage
         this.InitSinceDropdown();
 
         // get list of user groups for filtering
-        var groups = this.GetRepository<Group>().List(boardId: this.PageBoardContext.PageBoardID);
+        var admin = this.Get<ICurrentForumUser>();
+
+        var groups = this.Get<IUserAdminService>().GetListRoles(admin);
 
         groups.Insert(0, new Group { Name = this.GetText("FILTER_NO"), ID = 0 });
 
@@ -670,55 +487,26 @@ public class UsersModel : AdminPage
         ];
 
         // get list of user ranks for filtering
-        var ranks = this.GetRepository<Rank>().GetByBoardId().OrderBy(r => r.SortOrder).ToList();
+        var ranks = this.Get<IUserAdminService>().GetListRanks(admin);
 
         // add empty for no filtering
         ranks.Insert(0, new Rank { Name = this.GetText("FILTER_NO"), ID = 0 });
 
         this.Ranks = new SelectList(ranks, nameof(Rank.ID), nameof(Rank.Name));
 
-        // default since date is now
-        DateTime? sinceDate = null;
-
-         // default since option is "since last visit"
-         var sinceValue = 0;
-
-         // is any "since"option selected
-         if (this.Input.Since.IsSet())
-         {
-             // get selected value (sent by the client, a value that is not a number shows all users)
-             sinceValue = int.TryParse(this.Input.Since, NumberStyles.Integer, CultureInfo.InvariantCulture, out var since)
-                              ? since
-                              : 9999;
-
-             sinceDate = sinceValue switch {
-                 > 0 => DateTime.UtcNow.AddDays(-Math.Min(sinceValue, 36500)),
-                 < 0 => DateTime.UtcNow.AddHours(Math.Max(sinceValue, -876000)),
-                 _ => null
-             };
-         }
-
-         // we want to filter topics since last visit
-         if (sinceValue == 0)
-         {
-             sinceDate = this.Get<ISessionService>().LastVisit ?? DateTime.UtcNow;
-         }
-
-         // get users, eventually filter by groups or ranks
-         var users = this.Get<IAspNetUsersHelper>().GetUsersPaged(
-             this.PageBoardContext.PageBoardID,
-             this.PageBoardContext.PageIndex,
-             this.Size,
-             this.Input.Name,
-             this.Input.Email,
-             sinceDate,
-             this.Input.SuspendedOnly,
-             this.Input.Group == 0 ? null : this.Input.Group,
-             this.Input.Rank == 0 ? null : this.Input.Rank,
-             includeNonApproved: true);
-
-         // bind list
-         this.List = users;
+        // the "since" filter (a value that is not a number shows all users), get users, eventually filter by groups or ranks
+        this.List = this.Get<IUserAdminService>().GetUsersPaged(
+            admin,
+            new UserListQuery(
+                this.Input.Name,
+                this.Input.Email,
+                this.Input.Since,
+                this.Get<ISessionService>().LastVisit,
+                this.Input.SuspendedOnly,
+                this.Input.Group,
+                this.Input.Rank,
+                this.PageBoardContext.PageIndex,
+                this.Size));
     }
 
     /// <summary>
@@ -726,7 +514,7 @@ public class UsersModel : AdminPage
     /// </summary>
     private FileContentResult ExportAllUsers()
     {
-        var usersList = this.GetRepository<User>().GetByBoardId(this.PageBoardContext.PageBoardID);
+        var usersList = this.Get<IUserAdminService>().GetUsersForExport(this.Get<ICurrentForumUser>());
 
         return this.ExportAsXml(usersList);
     }

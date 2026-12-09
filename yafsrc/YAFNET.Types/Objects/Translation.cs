@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Objects;
 
+using System.ComponentModel;
+
 /// <summary>
 /// Support class for TextBox.Tag property value
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class Translation
 {
     /// <summary>

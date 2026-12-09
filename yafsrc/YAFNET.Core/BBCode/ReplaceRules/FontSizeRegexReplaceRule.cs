@@ -31,7 +31,7 @@ using System.Text.RegularExpressions;
 /// <summary>
 /// For the font size with replace
 /// </summary>
-public class FontSizeRegexReplaceRule : VariableRegexReplaceRule
+internal class FontSizeRegexReplaceRule : VariableRegexReplaceRule
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="FontSizeRegexReplaceRule"/> class.

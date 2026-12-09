@@ -26,16 +26,10 @@ namespace YAF.Pages.Admin;
 
 using System.Collections.Generic;
 using System.Collections.Specialized;
-using System.Linq;
 using System.Threading.Tasks;
 
 using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.EventProxies;
 using YAF.Types.Extensions;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models;
 
 /// <summary>
@@ -82,11 +76,6 @@ public class GroupsModel : AdminPage
     }
 
     /// <summary>
-    ///   Temporary storage of un-linked provider roles.
-    /// </summary>
-    private readonly StringCollection availableRoles = [];
-
-    /// <summary>
     /// Format string color.
     /// </summary>
     /// <param name="item">
@@ -124,7 +113,7 @@ public class GroupsModel : AdminPage
     public async Task OnGetAsync()
     {
         // sync roles just in case...
-        await this.Get<IAspNetRolesHelper>().SyncRolesAsync(this.PageBoardContext.PageBoardID);
+        await this.Get<IGroupAdminService>().SyncRolesAsync(this.Get<ICurrentForumUser>());
 
         // bind data
         this.BindData();
@@ -137,27 +126,8 @@ public class GroupsModel : AdminPage
     /// <returns>Microsoft.AspNetCore.Mvc.IActionResult.</returns>
     public async Task<IActionResult> OnPostAddAsync(string role)
     {
-        // save role and get its ID
-        var groupFlags = new GroupFlags();
-
-        // the default access mask of new forums (the id 1 was "Admin Access" with moderator rights on the
-        // first board, and a mask of another board on the other boards)
-        var accessMaskId = this.GetRepository<AccessMask>()
-            .GetDefaultForumAccessMaskId(this.PageBoardContext.BoardSettings.ForumDefaultAccessMask);
-
-        var groupId = await this.GetRepository<Group>().SaveAsync(
-            null,
-            this.PageBoardContext.PageBoardID,
-            role,
-            groupFlags,
-            accessMaskId,
-            null,
-            100,
-            null,
-            0,
-            null,
-            0,
-            0);
+        // save role and get its ID (with the default access mask of new forums)
+        var groupId = await this.Get<IGroupAdminService>().AddAsync(this.Get<ICurrentForumUser>(), role);
 
         // redirect to newly created role
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditGroup, new { i = groupId });
@@ -169,16 +139,8 @@ public class GroupsModel : AdminPage
     /// <param name="role">The role.</param>
     public async Task OnPostDeleteNetAsync(string role)
     {
-        // the roles are shared by all boards: only a role that is not the group of any board can be deleted
-        // (the list only contains the roles without a group of this board)
-        var usedByGroup = role.IsNotSet() || (await this.GetRepository<Group>().GetAsync(_ => true))
-                              .Exists(g => string.Equals(g.Name, role, StringComparison.CurrentCultureIgnoreCase));
-
-        if (!usedByGroup)
-        {
-            // delete role from provider data
-            await this.Get<IAspNetRolesHelper>().DeleteRoleAsync(role);
-        }
+        // only a role that is not the group of any board can be deleted
+        await this.Get<IGroupAdminService>().DeleteProviderRoleAsync(this.Get<ICurrentForumUser>(), role);
 
         // re-bind data
         this.BindData();
@@ -186,27 +148,8 @@ public class GroupsModel : AdminPage
 
     public async Task OnPostDeleteAsync(int id)
     {
-        var groupId = id;
-
-        var group = await this.GetRepository<Group>().GetByIdAsync(groupId);
-
-        // only groups of the board, the guest group and the administrators group can't be deleted (the list has no
-        // delete button for them, without the administrators group the board has no admins)
-        if (group is not null && group.BoardID == this.PageBoardContext.PageBoardID && !group.GroupFlags.IsGuest
-            && !group.GroupFlags.IsAdmin)
-        {
-            // delete role
-            await this.GetRepository<GroupMedal>().DeleteAsync(g => g.GroupID == groupId);
-            await this.GetRepository<ForumAccess>().DeleteAsync(g => g.GroupID == groupId);
-            await this.GetRepository<UserGroup>().DeleteAsync(g => g.GroupID == groupId);
-            await this.GetRepository<Group>().DeleteAsync(g => g.ID == groupId);
-
-            // the members lose the style of the group
-            if (group.Style.IsSet())
-            {
-                await this.Get<IRaiseEventAsync>().RaiseAsync(new UpdateUserStylesEvent(this.PageBoardContext.PageBoardID));
-            }
-        }
+        // only groups of the board, the guest group and the administrators group can't be deleted
+        await this.Get<IGroupAdminService>().DeleteAsync(this.Get<ICurrentForumUser>(), id);
 
         // re-bind data
         this.BindData();
@@ -217,33 +160,13 @@ public class GroupsModel : AdminPage
     /// </summary>
     private void BindData()
     {
-        // list roles of this board
-        var groups = this.GetRepository<Group>().List(boardId: this.PageBoardContext.PageBoardID);
+        // list roles of this board, with the members and the provider roles without a role of the board
+        var list = this.Get<IGroupAdminService>().GetList(this.Get<ICurrentForumUser>());
 
-        // set repeater data-source
-        this.RoleListYaf = groups;
+        this.RoleListYaf = list.Groups;
+        this.MemberCounts = list.MemberCounts;
 
-        // the members of the groups (linked to the users filtered by the group)
-        this.MemberCounts = groups.ToDictionary(
-            g => g.ID,
-            g => (int)this.GetRepository<UserGroup>().Count(x => x.GroupID == g.ID));
-
-        // clear cached list of roles
-        this.availableRoles.Clear();
-
-        // get all provider roles
-        var roles = this.Get<IAspNetRolesHelper>().GetAllRoles();
-
-        foreach (var role in roles.Where(role =>
-                     groups.All(g => !string.Equals(g.Name, role, StringComparison.CurrentCultureIgnoreCase))))
-        {
-            this.availableRoles.Add(role);
-        }
-
-        // check if there are any roles for syncing
-        // make it data-source
-        this.RoleListNet = this.availableRoles.Count > 0 ? this.availableRoles :
-                               // no data-source for provider roles
-                               null;
+        // the provider roles for syncing (no data-source without them)
+        this.RoleListNet = list.UnlinkedRoles.Count > 0 ? [.. list.UnlinkedRoles] : null;
     }
 }

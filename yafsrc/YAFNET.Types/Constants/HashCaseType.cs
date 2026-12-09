@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Constants;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The hash case type.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public enum HashCaseType
 {
     /// <summary>

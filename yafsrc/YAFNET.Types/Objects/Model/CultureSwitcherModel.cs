@@ -26,10 +26,12 @@ namespace YAF.Types.Objects.Model;
 
 using System.Globalization;
 using System.Collections.Generic;
+using System.ComponentModel;
 
 /// <summary>
 /// Class CultureSwitcherModel.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class CultureSwitcherModel
 {
     /// <summary>

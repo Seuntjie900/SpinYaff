@@ -276,6 +276,16 @@ public partial class UpgradeTests
         var actual = string.Join(Environment.NewLine, lines) + Environment.NewLine;
 
         var baseline = Path.Combine(SnapshotStore.Folder, $"{release.SnapshotName(databaseType)}.schema.txt");
+
+        // 50-13: the new install of the EF engine can differ from the one of OrmLite (on SQL Server it has unique
+        // indexes where OrmLite had unique constraints), its approved list is then the .EF one (the only engine since 50-14)
+        var efBaseline = Path.ChangeExtension(baseline, ".EF.txt");
+
+        if (File.Exists(efBaseline) || Environment.GetEnvironmentVariable("UPDATE_SCHEMA_BASELINE") == "1")
+        {
+            baseline = efBaseline;
+        }
+
         var received = Path.ChangeExtension(baseline, ".received.txt");
 
         TestContext.Out.WriteLine(actual);

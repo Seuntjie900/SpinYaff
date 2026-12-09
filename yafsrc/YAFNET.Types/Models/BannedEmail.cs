@@ -22,36 +22,27 @@
  * under the License.
  */
 
-using ServiceStack.DataAnnotations;
-
 namespace YAF.Types.Models;
 
 /// <summary>
 /// The Banned Email Table
 /// </summary>
 [Serializable]
-[UniqueConstraint(nameof(BoardID), nameof(Mask))]
 public class BannedEmail : IEntity, IHaveID, IHaveBoardID
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [AutoIncrement]
-    [Alias("ID")]
     public int ID { get; set; }
 
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [References(typeof(Board))]
-    [Required]
     public int BoardID { get; set; }
 
     /// <summary>
     /// Gets or sets the mask.
     /// </summary>
-    [Required]
-    [StringLength(255)]
     public string Mask { get; set; }
 
     /// <summary>
@@ -60,7 +51,6 @@ public class BannedEmail : IEntity, IHaveID, IHaveBoardID
     /// <value>
     /// The since.
     /// </value>
-    [Required]
     public DateTime Since { get; set; }
 
     /// <summary>
@@ -69,6 +59,5 @@ public class BannedEmail : IEntity, IHaveID, IHaveBoardID
     /// <value>
     /// The reason.
     /// </value>
-    [StringLength(128)]
     public string Reason { get; set; }
 }

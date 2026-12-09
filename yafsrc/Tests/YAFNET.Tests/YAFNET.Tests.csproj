@@ -7,9 +7,9 @@
     <RootNamespace>YAF.Tests</RootNamespace>
     <AssemblyName>YAF.Tests</AssemblyName>
   </PropertyGroup>
-  <!-- the tests run on System.Data.SQLite, with dotnet test -p:SqliteProvider=Microsoft.Data.Sqlite on Microsoft.Data.Sqlite
-       (YAFNET.Data.Sqlite.Data), see TestInfrastructure/SqliteTestProvider.cs -->
-  <PropertyGroup Condition="'$(SqliteProvider)' == 'Microsoft.Data.Sqlite'">
+  <!-- the tests run on EF Core (50-14) with Microsoft.Data.Sqlite; the legacy upgrade steps (OrmLite, YAFNET.Data.Legacy)
+       use the same SQLite library, so both reach the same in-memory database, see TestInfrastructure/SqliteTestProvider.cs -->
+  <PropertyGroup>
     <DefineConstants>$(DefineConstants);MICROSOFT_DATA_SQLITE</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Deploy|AnyCPU'">
@@ -17,8 +17,12 @@
     <Optimize>true</Optimize>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="..\..\YetAnotherForum.NET\wwwroot\languages\english.json" Link="languages\english.json" CopyToOutputDirectory="PreserveNewest" />
-    <None Include="..\..\YetAnotherForum.NET\wwwroot\languages\german-du.json" Link="languages\german-du.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- all language files, the tests load each one -->
+    <None Include="..\..\YetAnotherForum.NET\wwwroot\languages\*.json" LinkBase="languages" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the JSON resources of the forum, the tests read them into their types -->
+    <None Include="..\..\YetAnotherForum.NET\wwwroot\resources\*.json" LinkBase="resources" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the language files of a test extension, embedded -->
+    <EmbeddedResource Include="TestInfrastructure\languages\*.json" LogicalName="YafTests.languages.%(Filename)%(Extension)" />
   </ItemGroup>
   <ItemGroup>
     <!-- the chat project references the released YAF.NET packages, its rules file is compiled here -->
@@ -27,9 +31,10 @@
   <ItemGroup>
     <ProjectReference Include="..\..\YAFNET.Core\YAFNET.Core.csproj" />
     <ProjectReference Include="..\..\YAFNET.Web\YAFNET.Web.csproj" />
-    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite\YAFNET.Data.Sqlite.csproj" Condition="'$(SqliteProvider)' != 'Microsoft.Data.Sqlite'" />
-    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Sqlite.Data\YAFNET.Data.Sqlite.Data.csproj" Condition="'$(SqliteProvider)' == 'Microsoft.Data.Sqlite'" />
-    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.SqlServer\YAFNET.Data.SqlServer.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF\YAFNET.Data.EF.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.Sqlite\YAFNET.Data.EF.Sqlite.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.EF.SqlServer\YAFNET.Data.EF.SqlServer.csproj" />
+    <ProjectReference Include="..\..\YAFNET.Data\YAFNET.Data.Legacy\YAFNET.Data.Legacy.csproj" />
     <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite.PostgreSQL\ServiceStack.OrmLite.PostgreSQL.Core.csproj" />
     <ProjectReference Include="..\..\ServiceStack\ServiceStack.OrmLite.MySql\ServiceStack.OrmLite.MySql.Core.csproj" />
   </ItemGroup>
@@ -40,6 +45,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="5.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
     <PackageReference Include="NSubstitute" Version="6.2.0" />
     <PackageReference Include="NUnit" Version="5.0.0" />

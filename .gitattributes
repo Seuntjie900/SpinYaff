@@ -58,6 +58,9 @@
 .classpath        eol=crlf
 .project          eol=crlf
 
+# Shell scripts run in linux containers (the docker-compose init scripts), CR breaks them
+*.sh              text eol=lf
+
 
 ###############################################################################
 # diff behavior for common document formats

@@ -22,25 +22,32 @@
  * under the License.
  */
 
-using System.Buffers;
+using System.ComponentModel;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.AspNetCore.Mvc.Formatters;
 
-using Newtonsoft.Json;
-using Newtonsoft.Json.Serialization;
+using YAF.Types.Objects;
 
 namespace YAF.Types.Attributes;
 
 /// <summary>
-/// Class CamelCaseOutputAttribute.
+/// Writes the object results of an api controller (or action) as camel case JSON (System.Text.Json,
+/// <see cref="JsonDefaults.CamelCase"/>): the property names and the dictionary keys in camel case and the
+/// values that are not set as null, which the scripts of the forum read.
 /// Implements the <see cref="ActionFilterAttribute" />
 /// </summary>
 /// <seealso cref="ActionFilterAttribute" />
 [AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+[EditorBrowsable(EditorBrowsableState.Never)]
 public class CamelCaseOutputAttribute : ActionFilterAttribute
 {
+    /// <summary>
+    /// The formatter of the results (it is thread-safe, the options are read-only).
+    /// </summary>
+    private static readonly SystemTextJsonOutputFormatter Formatter = new(JsonDefaults.CamelCase);
+
     /// <summary>
     /// Called when [result executing].
     /// </summary>
@@ -50,19 +57,7 @@ public class CamelCaseOutputAttribute : ActionFilterAttribute
     {
         if (context.Result is ObjectResult objectResult)
         {
-            var serializerSettings = new JsonSerializerSettings
-            {
-                PreserveReferencesHandling = PreserveReferencesHandling.Objects,
-                NullValueHandling = NullValueHandling.Include,
-                ContractResolver = new CamelCasePropertyNamesContractResolver()
-            };
-
-            var jsonOutputFormatter = new NewtonsoftJsonOutputFormatter(
-                serializerSettings,
-                ArrayPool<char>.Shared,
-                new MvcOptions(), null);
-
-            objectResult.Formatters.Add(jsonOutputFormatter);
+            objectResult.Formatters.Add(Formatter);
         }
 
         base.OnResultExecuting(context);

@@ -25,6 +25,7 @@
 namespace YAF.Types.Interfaces;
 
 using System.Collections.Generic;
+using System.ComponentModel;
 
 using YAF.Types.Extensions;
 using YAF.Types.Interfaces.Services;
@@ -32,6 +33,7 @@ using YAF.Types.Interfaces.Services;
 /// <summary>
 /// The read track current user extensions.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public static class IReadTrackCurrentUserExtensions
 {
     /// <param name="readTrackCurrentUser">

@@ -28,15 +28,13 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.Extensions.Logging;
 
 using YAF.Core.Extensions;
 using YAF.Core.Helpers;
 using YAF.Core.Model;
 using YAF.Types.Extensions;
-using YAF.Types.Flags;
-using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models;
+using YAF.Types.Objects.Commands.Posting;
 
 /// <summary>
 /// The post New Topic Page.
@@ -53,11 +51,6 @@ public class PostTopicModel : ForumPage
     /// Gets or sets the Topic Priorities.
     /// </summary>
     public IReadOnlyCollection<SelectListItem> Priorities => StaticDataHelper.TopicPriorities();
-
-    /// <summary>
-    ///   The Spam Approved Indicator
-    /// </summary>
-    private bool spamApproved = true;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="PostTopicModel"/> class.
@@ -90,110 +83,6 @@ public class PostTopicModel : ForumPage
         return this.Get<ILinkBuilder>().Redirect(
             ForumPages.Topics,
             new {f = this.PageBoardContext.PageForumID, name = this.PageBoardContext.PageForum.Name});
-    }
-
-    /// <summary>
-    /// Verifies the user isn't posting too quickly, if so, tells them to wait.
-    /// </summary>
-    /// <returns>
-    /// True if there is a delay in effect.
-    /// </returns>
-    protected bool IsPostReplyDelay()
-    {
-        // see if there is a post delay
-        if (this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess
-                                          || this.PageBoardContext.BoardSettings.PostFloodDelay <= 0)
-        {
-            return false;
-        }
-
-        // all guests are the same user: the delay of a guest is the one of the address
-        var lastPosted = this.GetRepository<Message>().GetUserLastPosted(
-            this.PageBoardContext.PageUserID,
-            this.PageBoardContext.IsGuest ? this.HttpContext.GetUserRealIPAddress() : null);
-
-        if (!lastPosted.HasValue)
-        {
-            return false;
-        }
-
-        // see if they've past that delay point
-        if (lastPosted
-            <= DateTime.UtcNow.AddSeconds(-this.PageBoardContext.BoardSettings.PostFloodDelay))
-        {
-            return false;
-        }
-
-        this.PageBoardContext.Notify(
-            this.GetTextFormatted(
-                "wait",
-                (int)Math.Ceiling((lastPosted.Value
-                 - DateTime.UtcNow.AddSeconds(-this.PageBoardContext.BoardSettings.PostFloodDelay)).TotalSeconds)),
-            MessageTypes.warning);
-        return true;
-    }
-
-    /// <summary>
-    /// Handles verification of the PostReply. Adds java script message if there is a problem.
-    /// </summary>
-    /// <returns>
-    /// true if everything is verified
-    /// </returns>
-    protected bool IsPostReplyVerified()
-    {
-        // To avoid posting whitespace(s) or empty messages
-        var postedMessage = HtmlTagHelper.StripHtml(BBCodeHelper.EncodeCodeBlocks(this.Input.Editor ?? string.Empty));
-
-        if (postedMessage.IsNotSet())
-        {
-            this.PageBoardContext.Notify(this.GetText("ISEMPTY"), MessageTypes.warning);
-            return false;
-        }
-
-        // No need to check whitespace if they are actually posting something
-        if (this.PageBoardContext.BoardSettings.MaxPostSize > 0
-            && this.Input.Editor.Length >= this.PageBoardContext.BoardSettings.MaxPostSize)
-        {
-            this.PageBoardContext.Notify(this.GetText("ISEXCEEDED"), MessageTypes.warning);
-            return false;
-        }
-
-        // a guest without a name posts with the name of the guest user (an empty field is not sent)
-        if (this.PageBoardContext.IsGuest && this.Input.From.IsNotSet())
-        {
-            this.Input.From = this.PageBoardContext.PageUser.DisplayOrUserName();
-        }
-
-        // Check if the Entered Guest Username is not too long
-        if (this.PageBoardContext.IsGuest && this.Input.From.Length > 100)
-        {
-            this.PageBoardContext.Notify(this.GetText("GUEST_NAME_TOOLONG"), MessageTypes.warning);
-
-            this.Input.From = this.Input.From[..100];
-            return false;
-        }
-
-        // a guest can't use the name of a member (the post looked like a post of the member)
-        if (this.PageBoardContext.IsGuest && UserHelper.IsMemberName(this.Input.From, this.PageBoardContext.PageBoardID))
-        {
-            this.PageBoardContext.Notify(this.GetText("POSTMESSAGE", "GUEST_NAME_EXISTS"), MessageTypes.warning);
-            return false;
-        }
-
-        if (HtmlTagHelper.StripHtml(this.Input.TopicSubject).IsNotSet())
-        {
-            this.PageBoardContext.Notify(this.GetText("POSTMESSAGE", "NEED_SUBJECT"), MessageTypes.warning);
-            return false;
-        }
-
-        if (!this.Get<IPermissions>().Check(this.PageBoardContext.BoardSettings.AllowCreateTopicsSameName) && this
-                .GetRepository<Topic>().CheckForDuplicate(HtmlTagHelper.StripHtml(this.Input.TopicSubject).Trim()))
-        {
-            this.PageBoardContext.Notify(this.GetText("SUBJECT_EXISTS"), MessageTypes.warning);
-            return false;
-        }
-
-        return true;
     }
 
     /// <summary>
@@ -251,11 +140,9 @@ public class PostTopicModel : ForumPage
 
         if (this.PageBoardContext.PageTopicID > 0)
         {
-            var check = await this.GetRepository<WatchTopic>().CheckAsync(
-                this.PageBoardContext.PageUserID,
-                this.PageBoardContext.PageTopicID);
-
-            this.Input.TopicWatch = check.HasValue;
+            this.Input.TopicWatch = await this.Get<ITopicService>().IsWatchingAsync(
+                                        this.Get<ICurrentForumUser>(),
+                                        this.PageBoardContext.PageTopicID);
         }
         else
         {
@@ -266,176 +153,50 @@ public class PostTopicModel : ForumPage
     }
 
     /// <summary>
-    /// The post reply handle new post.
-    /// </summary>
-    /// <returns>
-    /// Returns the Message Id.
-    /// </returns>
-    protected async Task<Message> PostReplyHandleNewTopicAsync()
-    {
-        // Check if Forum is Moderated
-        var isForumModerated = this.CheckForumModerateStatus(this.PageBoardContext.PageForum, true);
-
-        // If Forum is Moderated
-        if (isForumModerated)
-        {
-            this.spamApproved = false;
-        }
-
-        // Bypass Approval if Admin or Moderator
-        if (this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess)
-        {
-            this.spamApproved = true;
-        }
-
-        // make message flags
-        var messageFlags = new MessageFlags {
-                                                IsHtml = false,
-                                                IsBBCode = true,
-                                                IsPersistent = this.Input.Persistent,
-                                                IsApproved = this.spamApproved
-                                            };
-
-        var messageText = this.Input.Editor;
-
-        // Save to Db
-        var (topic, message) = await this.GetRepository<Topic>().SaveNewAsync(
-            this.PageBoardContext.PageForum,
-            HtmlTagHelper.StripHtml(this.Input.TopicSubject),
-            string.Empty,
-            // only moderators and admins can style the topic title (the field is only shown to them)
-            this.PageBoardContext.BoardSettings.UseStyledTopicTitles
-            && (this.PageBoardContext.ForumModeratorAccess || this.PageBoardContext.IsAdmin)
-                ? HtmlTagHelper.StripHtml(this.Input.TopicStyles)
-                : string.Empty,
-            HtmlTagHelper.StripHtml(this.Input.TopicDescription),
-            HtmlTagHelper.StripHtml(BBCodeHelper.EncodeCodeBlocks(messageText)),
-            this.PageBoardContext.PageUser,
-            // sticky topics and announcements need priority access
-            this.PageBoardContext.ForumPriorityAccess ? (short)Math.Clamp(this.Input.Priority, 0, 2) : (short)0,
-            this.PageBoardContext.IsGuest ? this.Input.From : this.PageBoardContext.PageUser.Name,
-            this.PageBoardContext.IsGuest ? this.Input.From : this.PageBoardContext.PageUser.DisplayName,
-            this.HttpContext.GetUserRealIPAddress(),
-            DateTime.UtcNow,
-            messageFlags);
-
-        message.Topic = topic;
-
-        await this.UpdateWatchTopicAsync(this.PageBoardContext.PageUserID, topic.ID);
-
-        return message;
-    }
-
-    /// <summary>
     /// Handles the PostReply click including: Replying, Editing and New post.
     /// </summary>
     public async Task<IActionResult> OnPostPostReplyAsync()
     {
-        if (!this.IsPostReplyVerified())
+        var posting = this.Get<IPostingService>();
+        var actor = this.Get<ICurrentForumUser>();
+
+        var command = new NewTopicCommand(
+            this.PageBoardContext.PageForumID,
+            this.Input.TopicSubject,
+            this.Input.TopicDescription,
+            this.Input.TopicStyles,
+            this.Input.Editor,
+            this.Input.Priority,
+            this.Input.Persistent,
+            this.Input.TopicWatch,
+            this.Input.From,
+            this.Input.TagsValue);
+
+        // the form shows the guest name the way it is posted
+        var validation = posting.ValidateNewTopic(actor, command);
+
+        this.Input.From = validation.GuestName;
+
+        if (this.NotifyIfFailed(validation.Result))
         {
             return this.Page();
         }
 
-        if (this.IsPostReplyDelay())
+        var result = await posting.CreateTopicAsync(actor, command with { GuestName = validation.GuestName });
+
+        if (!result.Succeeded)
         {
-            return this.Page();
+            // the spam check deleted and banned the user
+            return result.Error.Tag == PostingErrors.SpamUserDeleted ? this.Page() : this.FailureResult(result);
         }
 
-        var isPossibleSpamMessage = false;
-
-        var message = HtmlTagHelper.StripHtml(this.Input.Editor);
-
-        // Check for SPAM
-        if (!this.PageBoardContext.IsAdmin && !this.PageBoardContext.ForumModeratorAccess && this.Get<ISpamCheck>().CheckPostForSpam(
-                this.PageBoardContext.IsGuest
-                    ? this.Input.From
-                    : this.PageBoardContext.PageUser.DisplayOrUserName(),
-                this.HttpContext.GetUserRealIPAddress(),
-                BBCodeHelper.StripBBCode(HtmlTagHelper.StripHtml(HtmlTagHelper.CleanHtmlString(this.Input.Editor)))
-                    .RemoveMultipleWhitespace(),
-                this.PageBoardContext.IsGuest ? null : this.PageBoardContext.MembershipUser.Email,
-                out var spamResult))
-        {
-            // Check content for spam
-            var description = $"""
-                               Spam Check detected possible SPAM ({spamResult})
-                                                          posted by PageUser: {(this.PageBoardContext.IsGuest ? "Guest" : this.PageBoardContext.PageUser.DisplayOrUserName())}
-                               """;
-
-            switch (this.PageBoardContext.BoardSettings.SpamPostHandling)
-            {
-                case SpamPostHandling.DoNothing:
-                    this.Get<ILogger<PostTopicModel>>().SpamMessageDetected(
-                        this.PageBoardContext.PageUserID,
-                        description);
-                    break;
-                case SpamPostHandling.FlagMessageUnapproved:
-                    this.spamApproved = false;
-                    isPossibleSpamMessage = true;
-                    this.Get<ILogger<PostTopicModel>>().SpamMessageDetected(
-                        this.PageBoardContext.PageUserID,
-                        $"{description}, it was flagged as unapproved post.");
-                    break;
-                case SpamPostHandling.RejectMessage:
-                    this.Get<ILogger<PostTopicModel>>().SpamMessageDetected(
-                        this.PageBoardContext.PageUserID,
-                        $"S{description}, post was rejected");
-                    return this.PageBoardContext.Notify(this.GetText("SPAM_MESSAGE"), MessageTypes.danger);
-                case SpamPostHandling.DeleteBanUser:
-                    this.Get<ILogger<PostTopicModel>>().SpamMessageDetected(
-                        this.PageBoardContext.PageUserID,
-                        $"{description}, user was deleted and banned");
-
-                    await this.Get<IAspNetUsersHelper>().DeleteAndBanUserAsync(
-                        this.PageBoardContext.PageUser,
-                        this.PageBoardContext.MembershipUser,
-                        this.PageBoardContext.PageUser.IP);
-
-                    return this.Page();
-            }
-        }
-
-        // New Topic
-        var newMessage = await this.PostReplyHandleNewTopicAsync();
-
-        // Add tags (also to a topic that needs the approval and without the activity stream of the user)
-        if (this.Input.TagsValue.IsSet())
-        {
-            await this.GetRepository<TopicTag>().AddTagsToTopicAsync(this.Input.TagsValue, newMessage.TopicID);
-
-            // the post was added to the search index before the tags were saved
-            await this.GetRepository<Message>().UpdateSearchIndexOfTopicAsync(newMessage.TopicID);
-        }
-
-        // Check if message is approved
-        var isApproved = newMessage.MessageFlags.IsApproved;
+        var newMessage = result.Value.Message;
 
         // vzrus^ the poll access controls are enabled and this is a new topic - we add the variables
         var attachPollParameter = this.PageBoardContext.ForumPollAccess;
 
-        // Create notification emails
-        if (isApproved)
+        if (!result.Value.NeedsApproval)
         {
-            await this.Get<ISendNotification>().ToWatchingUsersAsync(newMessage, true);
-
-            if (!this.PageBoardContext.IsGuest && this.PageBoardContext.PageUser.Activity)
-            {
-                // Handle Mentions and User Quoting
-                MentionHelper.NotifyMentionedAndQuotedUsers(
-                    message,
-                    this.PageBoardContext.PageForumID,
-                    newMessage.TopicID,
-                    newMessage.ID,
-                    this.PageBoardContext.PageUserID);
-
-                this.Get<IActivityStream>().AddTopicToStream(
-                    this.PageBoardContext.PageUser,
-                    newMessage.TopicID,
-                    newMessage.ID,
-                    HtmlTagHelper.StripHtml(this.Input.TopicSubject),
-                    message);
-            }
-
             if (!attachPollParameter || !this.Input.AddPoll)
             {
                 // regular redirect...
@@ -446,16 +207,6 @@ public class PostTopicModel : ForumPage
 
             // poll edit redirect...
             return this.Get<ILinkBuilder>().Redirect(ForumPages.PollEdit, new {t = newMessage.TopicID});
-        }
-
-        // Not Approved
-        if (this.PageBoardContext.BoardSettings.EmailModeratorsOnModeratedPost)
-        {
-            // not approved, notify moderators
-            await this.Get<ISendNotification>().ToModeratorsThatMessageNeedsApprovalAsync(
-                this.PageBoardContext.PageForumID,
-                newMessage.ID,
-                isPossibleSpamMessage);
         }
 
         // 't' variable is required only for poll and this is a attach poll token for attachments page
@@ -483,61 +234,5 @@ public class PostTopicModel : ForumPage
         this.Input.PreviewMessage = this.Input.Editor;
 
         return this.Page();
-    }
-
-    /// <summary>
-    /// Updates Watch Topic based on controls/settings for user...
-    /// </summary>
-    /// <param name="userId">
-    /// The user Id.
-    /// </param>
-    /// <param name="topicId">
-    /// The topic Id.
-    /// </param>
-    private async Task UpdateWatchTopicAsync(int userId, int topicId)
-    {
-        if (this.Input.TopicWatch)
-        {
-            // subscribe to this topic...
-            await this.GetRepository<WatchTopic>().AddAsync(userId, topicId);
-        }
-    }
-
-    /// <summary>
-    /// Checks the forum moderate status.
-    /// </summary>
-    /// <param name="forumInfo">The forum information.</param>
-    /// <param name="isNewTopic">if set to <c>true</c> [is new topic].</param>
-    /// <returns>
-    /// Returns if the forum needs to be moderated
-    /// </returns>
-    private bool CheckForumModerateStatus(Forum forumInfo, bool isNewTopic)
-    {
-        // User Moderate override
-        if (this.PageBoardContext.PageUser.UserFlags.Moderated)
-        {
-            return true;
-        }
-
-        var forumModerated = forumInfo.ForumFlags.IsModerated;
-
-        if (!forumModerated)
-        {
-            return false;
-        }
-
-        if (forumInfo.IsModeratedNewTopicOnly && !isNewTopic)
-        {
-            return false;
-        }
-
-        if (!forumInfo.ModeratedPostCount.HasValue || this.PageBoardContext.IsGuest)
-        {
-            return true;
-        }
-
-        var moderatedPostCount = forumInfo.ModeratedPostCount;
-
-        return !(this.PageBoardContext.PageUser.NumPosts >= moderatedPostCount);
     }
 }

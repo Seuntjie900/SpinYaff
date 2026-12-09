@@ -687,7 +687,7 @@ public class ProfileTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                     await page.EvaluateAsync("() => window.yafTestOldPage = true");
                     await page.Locator("select#Input_NotificationType").SelectOptionAsync(["0"]);
                     await page.WaitForFunctionAsync("() => !window.yafTestOldPage && document.readyState === 'complete'");
-                    await page.SubmitAndWaitAsync(page.Locator("button[formaction*='Save']"));
+                    await page.SubmitAndWaitAsync(page.Locator("button[formaction$='/Subscriptions/Save']"));
 
                     try
                     {
@@ -735,7 +735,7 @@ public class ProfileTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
                         await page.EvaluateAsync("() => window.yafTestOldPage = true");
                         await page.Locator("select#Input_NotificationType").SelectOptionAsync([notification]);
                         await page.WaitForFunctionAsync("() => !window.yafTestOldPage && document.readyState === 'complete'");
-                        await page.SubmitAndWaitAsync(page.Locator("button[formaction*='Save']"));
+                        await page.SubmitAndWaitAsync(page.Locator("button[formaction$='/Subscriptions/Save']"));
                     }
                 });
     }

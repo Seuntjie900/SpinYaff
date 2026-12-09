@@ -24,9 +24,12 @@
 
 namespace YAF.Types.Interfaces;
 
+using System.ComponentModel;
+
 /// <summary>
 /// The Pager interface.
 /// </summary>
+[EditorBrowsable(EditorBrowsableState.Never)]
 public interface IPager
 {
     /// <summary>

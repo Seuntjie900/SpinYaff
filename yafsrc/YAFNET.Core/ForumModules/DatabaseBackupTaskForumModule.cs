@@ -33,7 +33,7 @@ using YAF.Types.Attributes;
 /// Starts the nightly database backup task, when the nightly backup is enabled.
 /// </summary>
 [Module("Database Backup Task Starting Module", "Ingo Herbote", 1)]
-public class DatabaseBackupTaskForumModule : BaseForumModule
+internal class DatabaseBackupTaskForumModule : BaseForumModule
 {
     /// <summary>
     /// The init.

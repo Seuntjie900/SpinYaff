@@ -14,7 +14,7 @@ using System.IO;
 /// <summary>
 /// JS Minify Class
 /// </summary>
-public class JsMinify
+internal class JsMinify
 {
     /// <summary>
     /// The eof.

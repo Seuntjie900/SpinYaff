@@ -32,12 +32,10 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 
 using YAF.Core.Context;
 using YAF.Core.Extensions;
-using YAF.Core.Model;
-using YAF.Types.EventProxies;
-using YAF.Types.Interfaces.Events;
-using YAF.Types.Interfaces.Identity;
 using YAF.Types.Models;
 using YAF.Types.Models.Identity;
+using YAF.Types.Objects;
+using YAF.Types.Objects.Commands.Admin;
 
 /// <summary>
 /// Class UsersInfoModel.
@@ -93,8 +91,9 @@ public class UsersInfoModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostSaveAsync(int userId)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user)
+        var user = this.Get<IUserAdminService>().GetOpenedUser(this.Get<ICurrentForumUser>(), userId);
+
+        if (user is null)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -105,40 +104,21 @@ public class UsersInfoModel : AdminPage
 
         this.EditUser = user;
 
-        // the current flags are taken from the database, the cached user can be outdated (e.g. approved in the meantime)
-        var currentUser = await this.GetRepository<User>().GetByIdAsync(userId);
+        // the flags of the database are changed (the cached user can be outdated), only a host admin changes the
+        // host admin setting, the rank must be a rank of this board
+        var result = await this.Get<IUserAdminService>().UpdateInfoAsync(
+            this.Get<ICurrentForumUser>(),
+            userId,
+            new UpdateUserInfoCommand(
+                this.Input.IsHostAdminX,
+                this.Input.IsExcludedFromActiveUsers,
+                this.Input.Moderated,
+                this.Input.RankID));
 
-        if (currentUser is null)
+        if (result.Failure == ServiceFailure.NotFound)
         {
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
         }
-
-        var userFlags = currentUser.UserFlags;
-
-        // only a host admin can see (and change) the host admin setting,
-        // the guest setting is read only (disabled checkboxes are not posted)
-        if (this.PageBoardContext.PageUser.UserFlags.IsHostAdmin)
-        {
-            userFlags.IsHostAdmin = this.Input.IsHostAdminX;
-        }
-
-        userFlags.IsActiveExcluded = this.Input.IsExcludedFromActiveUsers;
-        userFlags.Moderated = this.Input.Moderated;
-
-        // the rank must be a rank of this board
-        if (!await this.GetRepository<Rank>().ExistsAsync(
-                r => r.ID == this.Input.RankID && r.BoardID == this.PageBoardContext.PageBoardID))
-        {
-            this.Input.RankID = currentUser.RankID;
-        }
-
-        await this.GetRepository<User>().AdminSaveAsync(
-            this.PageBoardContext.PageBoardID,
-            userId,
-            userFlags.BitValue,
-            this.Input.RankID);
-
-        this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = userId, tab = "View1" });
     }
@@ -149,13 +129,12 @@ public class UsersInfoModel : AdminPage
     public async Task<IActionResult> OnPostApproveUserAsync(int id)
     {
         // only the user that is edited (checked by the edit user page) can be approved
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{id}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess>)
+        var result = await this.Get<IUserAdminService>().ApproveAsync(this.Get<ICurrentForumUser>(), id);
+
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Users);
         }
-
-        await this.Get<IAspNetUsersHelper>().ApproveUserAsync(id);
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = id, tab = "View1" });
     }
@@ -165,22 +144,12 @@ public class UsersInfoModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostUnlockUserAsync(int id)
     {
-        // only the user that is edited (checked by the edit user page) can be unlocked
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{id}-{this.PageBoardContext.PageUserID}")] is not
-            Tuple<User, AspNetUsers, Rank, VAccess> user || user.Item2 is null)
+        // only the user that is edited (checked by the edit user page) can be unlocked, the current account is changed
+        var result = await this.Get<IUserAdminService>().UnlockAsync(this.Get<ICurrentForumUser>(), id);
+
+        if (!result.Succeeded)
         {
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Users);
-        }
-
-        // the cached account can be outdated, the current one is taken from the database
-        var aspNetUser = await this.Get<IAspNetUsersHelper>().GetUserAsync(user.Item2.Id);
-
-        if (aspNetUser is not null)
-        {
-            aspNetUser.AccessFailedCount = 0;
-            aspNetUser.LockoutEndDateUtc = null;
-
-            await this.Get<IAspNetUsersHelper>().UpdateUserAsync(aspNetUser);
         }
 
         return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = id, tab = "View1" });
@@ -191,7 +160,9 @@ public class UsersInfoModel : AdminPage
     /// </summary>
     private IActionResult BindData(int userId)
     {
-        if (this.Get<IDataCache>()[string.Format(Constants.Cache.EditUser, $"{userId}-{this.PageBoardContext.PageUserID}")] is not Tuple<User, AspNetUsers, Rank, VAccess> user)
+        var user = this.Get<IUserAdminService>().GetOpenedUser(this.Get<ICurrentForumUser>(), userId);
+
+        if (user is null)
         {
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
@@ -202,7 +173,7 @@ public class UsersInfoModel : AdminPage
 
         this.EditUser = user;
 
-        this.Ranks = new SelectList(this.GetRepository<Rank>().GetByBoardId(), nameof(Rank.ID), nameof(Rank.Name));
+        this.Ranks = new SelectList(this.Get<IMemberQueryService>().GetRanks(), nameof(Rank.ID), nameof(Rank.Name));
 
         this.Input.Name = this.EditUser.Item1.Name;
         this.Input.DisplayName = this.EditUser.Item1.DisplayName;
