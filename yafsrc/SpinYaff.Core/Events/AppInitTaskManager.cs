@@ -26,6 +26,10 @@ namespace SpinYaff.Core.Events;
 
 using System;
 using System.Collections.Generic;
+using System.Threading;
+
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 using Microsoft.Extensions.Logging;
 
@@ -41,6 +45,16 @@ internal class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpCont
     ///   The app instance.
     /// </summary>
     private HttpContext appInstance;
+
+    /// <summary>
+    /// Whether the tasks are stopped when the application stops, then no task starts again.
+    /// </summary>
+    private volatile bool stopped;
+
+    /// <summary>
+    /// Whether the tasks are stopped with the application.
+    /// </summary>
+    private int stopRegistered;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="AppInitTaskManager"/> class.
@@ -89,7 +103,7 @@ internal class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpCont
         ArgumentNullException.ThrowIfNull(instanceName);
         ArgumentNullException.ThrowIfNull(startTask);
 
-        if (this.appInstance == null)
+        if (this.appInstance == null || this.stopped)
         {
             return false;
         }
@@ -102,7 +116,7 @@ internal class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpCont
 
         var injectServices = this.Get<IInjectServices>();
 
-        TaskManager.AddOrUpdate(
+        this.TaskManager.AddOrUpdate(
             instanceName,
             _ =>
                 {
@@ -133,6 +147,17 @@ internal class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpCont
     public void Handle(HttpContextInitEvent @event)
     {
         this.appInstance = @event.HttpContext;
+
+        // the tasks run with the services of this application, they stop with it
+        if (Interlocked.Exchange(ref this.stopRegistered, 1) == 0)
+        {
+            @event.HttpContext.RequestServices?.GetService<IHostApplicationLifetime>()?.ApplicationStopping.Register(
+                () =>
+                    {
+                        this.stopped = true;
+                        this.StopAllTasks();
+                    });
+        }
 
         // create intermittent cleanup task...
         this.StartTask(nameof(CleanUpTask), () => new CleanUpTask { TaskManager = this });

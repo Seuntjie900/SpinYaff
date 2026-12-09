@@ -34,9 +34,24 @@ using System.Collections.Generic;
 internal abstract class BaseTaskModuleManager : ITaskModuleManager
 {
     /// <summary>
-    /// The task manager.
+    /// Gets the tasks of this application. Not static: a task runs with the services of the
+    /// application that started it, and must not outlive it in a process that hosts more than one.
     /// </summary>
-    protected readonly static ConcurrentDictionary<string, IBackgroundTask> TaskManager = new();
+    protected ConcurrentDictionary<string, IBackgroundTask> TaskManager { get; } = new();
+
+    /// <summary>
+    /// Stops and removes all tasks, when the application stops.
+    /// </summary>
+    public virtual void StopAllTasks()
+    {
+        foreach (var name in this.TaskManager.Keys)
+        {
+            if (this.TaskManager.TryRemove(name, out var task))
+            {
+                task?.Dispose();
+            }
+        }
+    }
 
     /// <summary>
     ///     Gets TaskCount.
