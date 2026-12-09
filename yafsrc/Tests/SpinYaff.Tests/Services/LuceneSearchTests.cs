@@ -59,6 +59,8 @@ public class LuceneSearchTests
 {
     private string webRoot;
 
+    private readonly List<Search> searches = [];
+
     private TestBoardContext board;
 
     private ILogger<Search> searchLogger;
@@ -121,13 +123,17 @@ public class LuceneSearchTests
     [TearDown]
     public void TearDown()
     {
+        // an open searcher keeps the index files open, they could not be deleted
+        this.searches.ForEach(s => s.Dispose());
+        this.searches.Clear();
+
         this.board?.Dispose();
 
         try
         {
             Directory.Delete(this.webRoot, true);
         }
-        catch (IOException)
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             // index files may still be mapped, the temp folder is cleaned up eventually
         }
@@ -723,7 +729,9 @@ public class LuceneSearchTests
 
     private Search NewSearch()
     {
-        return new Search(this.board.Current.ServiceLocator);
+        var search = new Search(this.board.Current.ServiceLocator);
+        this.searches.Add(search);
+        return search;
     }
 
     private void Index(int messageId, int topicId, int forumId, string topic, string text, MessageFlags flags = null)

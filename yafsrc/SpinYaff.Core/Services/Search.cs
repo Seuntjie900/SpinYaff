@@ -375,10 +375,18 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
             return 0;
         }
 
-        var parser = new QueryParser(MatchVersion, "Message", this.standardAnalyzer);
-        var query = ParseQuery(input, parser);
+        try
+        {
+            var parser = new QueryParser(MatchVersion, "Message", this.standardAnalyzer);
+            var query = ParseQuery(input, parser);
 
-        return searcher.Search(query, 1000).TotalHits;
+            return searcher.Search(query, 1000).TotalHits;
+        }
+        finally
+        {
+            // an acquired searcher keeps the index files open until it is released
+            this.searcherManager.Release(searcher);
+        }
     }
 
     /// <summary>
