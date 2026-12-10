@@ -45,8 +45,10 @@ public abstract class BasePage(IPage page)
         return await this.Page.Locator("h4").First.InnerTextAsync();
     }
 
-    public async Task ClickNextAsync()
+    /// <summary>Clicks the next button and waits for the next step.</summary>
+    /// <param name="timeoutMs">The time for the click and the next page, without one the default timeout is used.</param>
+    public async Task ClickNextAsync(float? timeoutMs = null)
     {
-        await this.NextButton.ClickAsync();
+        await this.NextButton.ClickAsync(new LocatorClickOptions { Timeout = timeoutMs });
     }
 }

@@ -62,7 +62,9 @@ public class InstallWizard(DatabaseFixture fixture, TestConfig testSettings)
 
         content.Should().Contain("Initialize Database");
 
-        await initDatabase.ClickNextAsync();
+        // the tables are created before the next page is sent (MariaDB took 33 seconds for them, the default
+        // timeout of 30 seconds stopped the installation)
+        await initDatabase.ClickNextAsync(timeoutMs: 180_000);
 
         // Step 4: Create the new board
         var createBoard = new CreateBoardPage(fixture.Page);
