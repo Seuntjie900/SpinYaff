@@ -166,7 +166,10 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
             boardSettings.LastSearchIndexUpdated = DateTime.UtcNow.ToString(CultureInfo.InvariantCulture);
             boardSettings.ForceUpdateSearchIndex = false;
 
-            BoardContext.Current.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+            BoardContext.Current.Get<BoardSettingsService>().SaveBoardValues(
+                boardSettings,
+                nameof(BoardSettings.LastSearchIndexUpdated),
+                nameof(BoardSettings.ForceUpdateSearchIndex));
 
             return true;
         }
@@ -182,7 +185,7 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
 
         boardSettings.LastSearchIndexUpdated = DateTime.UtcNow.ToString(CultureInfo.InvariantCulture);
 
-        BoardContext.Current.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+        BoardContext.Current.Get<BoardSettingsService>().SaveBoardValues(boardSettings, nameof(BoardSettings.LastSearchIndexUpdated));
 
         return true;
     }

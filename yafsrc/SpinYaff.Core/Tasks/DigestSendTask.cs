@@ -126,7 +126,10 @@ internal class DigestSendTask : LongBackgroundTask
         boardSettings.LastDigestSend = now.ToString(CultureInfo.InvariantCulture);
         boardSettings.ForceDigestSend = false;
 
-        BoardContext.Current.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+        BoardContext.Current.Get<BoardSettingsService>().SaveBoardValues(
+            boardSettings,
+            nameof(BoardSettings.LastDigestSend),
+            nameof(BoardSettings.ForceDigestSend));
 
         return true;
     }

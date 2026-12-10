@@ -33,6 +33,8 @@ using System.Threading.Tasks;
 
 using MimeKit;
 
+using SpinYaff.Configuration;
+
 using SpinYaff.Core.Extensions;
 using SpinYaff.Core.Services;
 using SpinYaff.Types.Extensions;
@@ -83,7 +85,9 @@ public class DigestModel : AdminPage
     public IActionResult OnPostForceSend()
     {
         this.PageBoardContext.BoardSettings.ForceDigestSend = true;
-        this.Get<BoardSettingsService>().SaveRegistry(this.PageBoardContext.BoardSettings);
+        this.Get<BoardSettingsService>().SaveBoardValues(
+            this.PageBoardContext.BoardSettings,
+            nameof(BoardSettings.ForceDigestSend));
 
         this.BindData();
 

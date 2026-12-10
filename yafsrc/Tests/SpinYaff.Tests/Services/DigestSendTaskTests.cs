@@ -35,6 +35,7 @@ using NSubstitute;
 
 using SpinYaff.Core.Extensions;
 using SpinYaff.Core.Helpers;
+using SpinYaff.Core.Model;
 using SpinYaff.Core.Services;
 using SpinYaff.Core.Services.Cache;
 using SpinYaff.Core.Tasks;
@@ -181,6 +182,29 @@ public class DigestSendTaskTests
         // the digest of the second board stays due for its own application
         (await this.board.Current.GetRepository<Registry>()
             .CountAsync(r => r.BoardID == SecondBoard && r.Name == "lastdigestsend")).Should().Be(0);
+    }
+
+    [Test]
+    [Description("The task saves only the time of the digest: a board value an admin saved after the task loaded its settings stays (the whole registry wrote the old forum email back)")]
+    public async Task Keeps_Values_Saved_Meanwhile_Test()
+    {
+        this.EnableDigest();
+
+        this.AddDigestUser("Alice");
+
+        // the admin saves another forum email (the settings of the task still have the old one)
+        var registry = this.board.Current.GetRepository<Registry>();
+        registry.Save("forumemail", "admin@example.com", TestDatabase.BoardId);
+
+        await this.RunAsync();
+
+        this.mail.Sent.Select(m => m.Subject).Should().Equal("digest for Alice");
+
+        (await registry.CountAsync(
+            r => r.BoardID == TestDatabase.BoardId && r.Name == "forumemail" && r.Value == "admin@example.com"))
+            .Should().Be(1, "the forum email the admin saved is kept");
+        (await registry.CountAsync(r => r.BoardID == TestDatabase.BoardId && r.Name == "lastdigestsend"))
+            .Should().Be(1, "the time of the digest is saved");
     }
 
     [Test]
