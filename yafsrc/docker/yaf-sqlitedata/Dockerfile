@@ -28,6 +28,8 @@ RUN apt-get update -yq
 RUN apt-get install curl gnupg -yq 
 RUN curl -sL https://deb.nodesource.com/setup_24.x | bash -
 RUN apt-get install -y nodejs
+# the nodejs of Ubuntu comes without npm (the nodesource packages are not used on the Ubuntu release of the sdk image)
+RUN command -v npm || apt-get install -y npm
 
 RUN npm install
 
