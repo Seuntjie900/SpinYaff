@@ -142,25 +142,29 @@ public class CoreStoreParityTests
                 locator.GetRepository<TopicReadTracking>().Insert(new TopicReadTracking { TopicID = this.topicId, UserID = this.adminId, LastAccessDate = Now.AddMinutes(-5) }, false);
                 locator.GetRepository<ForumReadTracking>().Insert(new ForumReadTracking { ForumID = this.forumId, UserID = this.adminId, LastAccessDate = Now.AddMinutes(-5) }, false);
 
+                // one second apart (MySQL stores whole seconds: the same time sorted the users at random), in the order
+                // of the other databases
+                var lastActive = DateTime.UtcNow;
+
                 var actives = locator.GetRepository<Active>();
                 actives.Insert(
                     new Active
                     {
-                        SessionID = "admin-session", BoardID = BoardId, UserID = this.adminId, IP = "127.0.0.1", Login = Now, LastActive = DateTime.UtcNow,
+                        SessionID = "admin-session", BoardID = BoardId, UserID = this.adminId, IP = "127.0.0.1", Login = Now, LastActive = lastActive,
                         ForumID = this.forumId, TopicID = this.topicId, Browser = "Firefox", Platform = "Windows", Flags = 5
                     },
                     false);
                 actives.Insert(
                     new Active
                     {
-                        SessionID = "guest-session", BoardID = BoardId, UserID = this.guestId, IP = "127.0.0.9", Login = Now, LastActive = DateTime.UtcNow,
+                        SessionID = "guest-session", BoardID = BoardId, UserID = this.guestId, IP = "127.0.0.9", Login = Now, LastActive = lastActive.AddSeconds(1),
                         ForumID = this.forumId, Browser = "Bot", Platform = "Linux", Flags = 11
                     },
                     false);
                 actives.Insert(
                     new Active
                     {
-                        SessionID = "friend-session", BoardID = BoardId, UserID = this.friendId, IP = "127.0.0.2", Login = Now.AddMinutes(-30), LastActive = DateTime.UtcNow,
+                        SessionID = "friend-session", BoardID = BoardId, UserID = this.friendId, IP = "127.0.0.2", Login = Now.AddMinutes(-30), LastActive = lastActive.AddSeconds(2),
                         Browser = "Chrome", Platform = "Mac", Flags = null
                     },
                     false);
