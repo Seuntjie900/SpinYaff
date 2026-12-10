@@ -344,7 +344,10 @@ public class ProfileTests(ComposeScenario scenario) : DatabaseTestBase(scenario)
 
                     // Switch Country to "Germany"
                     await page.Locator("//select[@id='Input_Country']/following::div[1]").ClickAsync();
-                    await page.Locator("//div[contains(@data-value,'DE')]").Last.ClickAsync();
+                    // the country sends the form: the region list is on the next page (a click before it is loaded
+                    // went to the page without the region dropdown)
+                    await page.RunAndWaitForNextPageAsync(
+                        () => page.Locator("//div[contains(@data-value,'DE')]").Last.ClickAsync());
 
                     // Switch Region to "Berlin"
                     await page.Locator("//select[@id='Input_Region']/following::div[1]").ClickAsync();
