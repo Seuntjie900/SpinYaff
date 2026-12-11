@@ -12,12 +12,7 @@
 @model MyMessagesModel
 
 @{
-    var activeUsers = Model.Get<IDataCache>().GetOrSet(
-        Constants.Cache.UsersOnlineStatus,
-        () => Model.GetRepository<Active>().List(
-            Model.PageBoardContext.BoardSettings.ShowCrawlersInActiveList,
-            Model.PageBoardContext.BoardSettings.ActiveListTime),
-        TimeSpan.FromMilliseconds(BoardContext.Current.BoardSettings.OnlineStatusCacheTimeout));
+    var activeUsers = Model.Get<IMemberQueryService>().GetOnlineUsers();
 
     var showStatus = Model.PageBoardContext.BoardSettings.ShowUserOnlineStatus;
 }

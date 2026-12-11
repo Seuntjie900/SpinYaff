@@ -87,25 +87,25 @@
                     <div class="moderate-reporters mt-3">
                         <div class="small fw-semibold mb-2">@Html.LocalizedText("REPORTEDBY")</div>
                         <ul class="list-group">
-                            @foreach (var reporter in await Model.GetRepository<User>().MessageReportersAsync(report.MessageID))
+                            @foreach (var reporter in await Model.Get<IModerationService>().GetReportersAsync(report.MessageID))
                             {
-                                var reporterName = reporter.Item2.DisplayOrUserName();
+                                var reporterName = reporter.User.DisplayOrUserName();
 
                                 <li class="list-group-item moderate-reporter">
                                     <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                                        <a class="fw-semibold" href="@(Model.Get<ILinkBuilder>().GetUserProfileLink(reporter.Item2.ID, reporterName))">@reporterName</a>
-                                        @if (reporter.Item1.ReportedNumber > 1)
+                                        <a class="fw-semibold" href="@(Model.Get<ILinkBuilder>().GetUserProfileLink(reporter.User.ID, reporterName))">@reporterName</a>
+                                        @if (reporter.ReportedNumber > 1)
                                         {
                                             <span class="badge bg-body-tertiary text-body-secondary border">
-                                                @Model.GetTextFormatted("REPORTED_TIMES", reporter.Item1.ReportedNumber)
+                                                @Model.GetTextFormatted("REPORTED_TIMES", reporter.ReportedNumber)
                                             </span>
                                         }
                                         <a class="btn btn-sm btn-link ms-auto p-0"
-                                           href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.MyMessages, new { u = reporter.Item2.ID, r = report.MessageID }))">
+                                           href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.MyMessages, new { u = reporter.User.ID, r = report.MessageID }))">
                                             @Html.Icon("envelope")@Html.LocalizedText("REPLYTO") @reporterName
                                         </a>
                                     </div>
-                                    @foreach (var item in ReportTextHelper.Parse(reporter.Item1.ReportText))
+                                    @foreach (var item in ReportTextHelper.Parse(reporter.ReportText))
                                     {
                                         // the text is user input (encoded)
                                         <div class="moderate-report-text">

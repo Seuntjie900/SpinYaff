@@ -24,6 +24,8 @@
 
 namespace SpinYaff.Core.Services;
 
+using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using SpinYaff.Core.Model;
@@ -130,5 +132,25 @@ public partial class PollService
         }
 
         return ServiceResult.Ok(new PollVoteResult(topic, null));
+    }
+
+    /// <inheritdoc />
+    public List<Tuple<Poll, Choice>> GetPollAndChoices(int pollId)
+    {
+        return this.GetRepository<Poll>().GetPollAndChoices(pollId);
+    }
+
+    /// <inheritdoc />
+    public List<PollVote> GetVotes(IForumActor actor, int pollId)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        return this.GetRepository<PollVote>().VoteCheck(pollId, actor.UserId);
+    }
+
+    /// <inheritdoc />
+    public List<Tuple<PollVote, User>> GetVoters(int pollId)
+    {
+        return this.GetRepository<PollVote>().Voters(pollId);
     }
 }

@@ -299,4 +299,28 @@ internal class MemberQueryService : IMemberQueryService, IHaveServiceLocator
     {
         return this.GetRepository<User>().GetByIdAsync(userId);
     }
+
+    /// <inheritdoc />
+    public int CountAlbums(int userId)
+    {
+        return this.GetRepository<UserAlbum>().ListByUser(userId).Count;
+    }
+
+    /// <inheritdoc />
+    public long GetThanksFromUser(int userId)
+    {
+        return this.GetRepository<Thanks>().ThanksFromUser(userId);
+    }
+
+    /// <inheritdoc />
+    public List<ActiveUser> GetForumActiveUsers(int forumId)
+    {
+        return this.GetRepository<Active>().ListForum(forumId);
+    }
+
+    /// <inheritdoc />
+    public List<ActiveUser> GetTopicActiveUsers(int topicId)
+    {
+        return this.GetRepository<Active>().ListTopic(topicId);
+    }
 }

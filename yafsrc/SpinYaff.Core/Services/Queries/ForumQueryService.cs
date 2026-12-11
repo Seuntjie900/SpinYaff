@@ -33,6 +33,7 @@ using SpinYaff.Core.Model;
 using SpinYaff.Types.Attributes;
 using SpinYaff.Types.Models;
 using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Reading the forums of a board and watching forums (moved from the Index and Topics pages).
@@ -163,5 +164,11 @@ internal class ForumQueryService : IForumQueryService, IHaveServiceLocator
     public List<Tuple<Forum, Category, ActiveAccess>> GetForumsWithAccess(int boardId, int userId)
     {
         return this.GetRepository<Forum>().ListAllWithAccess(boardId, userId);
+    }
+
+    /// <inheritdoc />
+    public List<ForumSorted> SortModeratorForums(IEnumerable<ModeratorsForums> forums)
+    {
+        return this.GetRepository<Forum>().SortModeratorList(forums);
     }
 }

@@ -24,6 +24,8 @@
 
 namespace SpinYaff.Types.Interfaces.Services;
 
+using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using SpinYaff.Types.InputModels;
@@ -78,4 +80,26 @@ public interface IPollService
     /// <returns>The topic and the warning, or not found when the ids don't belong together or the voter has no
     /// access to the forum.</returns>
     Task<ServiceResult<PollVoteResult>> VoteAsync(IForumActor actor, int choiceId, int topicId, int pollId, int forumId);
+
+    /// <summary>
+    /// Gets a poll with its choices (the poll of a topic). The access is not checked.
+    /// </summary>
+    /// <param name="pollId">The poll.</param>
+    /// <returns>The poll with each choice, empty when the poll does not exist.</returns>
+    List<Tuple<Poll, Choice>> GetPollAndChoices(int pollId);
+
+    /// <summary>
+    /// Gets the votes of the actor in a poll.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="pollId">The poll.</param>
+    /// <returns>The votes.</returns>
+    List<PollVote> GetVotes(IForumActor actor, int pollId);
+
+    /// <summary>
+    /// Gets the voters of a poll (shown for a poll that shows its voters).
+    /// </summary>
+    /// <param name="pollId">The poll.</param>
+    /// <returns>The votes with their user.</returns>
+    List<Tuple<PollVote, User>> GetVoters(int pollId);
 }

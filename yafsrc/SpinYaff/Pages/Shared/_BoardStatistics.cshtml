@@ -4,26 +4,21 @@
 @using SpinYaff.Types.Constants
 @using SpinYaff.Types.Interfaces
 @using SpinYaff.Types.Models
+@using SpinYaff.Types.Interfaces.Services
 
 @inject BoardContext Current
 
 @{
     // Forum Statistics
-    var postsStatistics = await Current.Get<IDataCache>().GetOrSetAsync(
-        Constants.Cache.BoardStats,
-        () => Current.GetRepository<Board>().PostStatsAsync(Current.PageBoardID, true),
-        TimeSpan.FromMinutes(Current.BoardSettings.ForumStatisticsCacheTimeout));
+    var statistics = Current.Get<IBoardStatisticsService>();
+    var actor = Current.Get<ICurrentForumUser>();
 
-    var latestUsers = await Current.Get<IDataCache>().GetOrSetAsync(
-	    Constants.Cache.BoardUserStats,
-	    () => Current.GetRepository<User>().LatestAsync(Current.PageBoardID),
-	    TimeSpan.FromMinutes(Current.BoardSettings.BoardUserStatsCacheTimeout));
+    var postsStatistics = await statistics.GetPostStatsAsync(actor);
+
+    var latestUsers = await statistics.GetLatestUsersAsync(actor);
 
     // Member Count
-    var membersCount = await Current.Get<IDataCache>().GetOrSetAsync(
-        Constants.Cache.BoardMembers,
-        () => Current.GetRepository<User>().BoardMembersAsync(Current.PageBoardID),
-        TimeSpan.FromMinutes(Current.BoardSettings.BoardUserStatsCacheTimeout));
+    var membersCount = await statistics.GetMemberCountAsync(actor);
 
     var hasSpamStats = Current.BoardSettings.DeniedRegistrations > 0 || Current.BoardSettings.BannedUsers > 0
                         || Current.BoardSettings.ReportedSpammers > 0;

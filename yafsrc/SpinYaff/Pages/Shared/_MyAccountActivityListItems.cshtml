@@ -6,6 +6,7 @@
 @using SpinYaff.Types.Extensions
 @using SpinYaff.Types.Interfaces
 @using SpinYaff.Types.Models
+@using SpinYaff.Types.Interfaces.Services
 @model List<Tuple<Activity, Topic>>
 
 @for (var index = 0; index < Model.Count; index++)
@@ -36,7 +37,7 @@
 
     if (activity.Item1.ActivityFlags.GivenThanks)
     {
-        var user = await BoardContext.Current.GetRepository<User>().GetByIdAsync(activity.Item1.FromUserID.Value);
+        var user = await BoardContext.Current.Get<IMemberQueryService>().GetUserAsync(activity.Item1.FromUserID.Value);
 
         var userLink = Html.UserLink(user);
 
@@ -50,7 +51,7 @@
 
     if (activity.Item1.ActivityFlags.BecomeFriends)
     {
-        var user = await BoardContext.Current.GetRepository<User>().GetByIdAsync(activity.Item1.FromUserID.Value);
+        var user = await BoardContext.Current.Get<IMemberQueryService>().GetUserAsync(activity.Item1.FromUserID.Value);
 
         var userLink = Html.UserLink(user);
 

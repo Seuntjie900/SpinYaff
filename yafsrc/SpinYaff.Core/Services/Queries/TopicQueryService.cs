@@ -25,9 +25,11 @@
 namespace SpinYaff.Core.Services.Queries;
 
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
+using SpinYaff.Configuration;
 using SpinYaff.Core.Extensions;
 using SpinYaff.Core.Helpers;
 using SpinYaff.Core.Model;
@@ -352,5 +354,42 @@ internal class TopicQueryService : ITopicQueryService, IHaveServiceLocator
     public List<Message> GetMessages(IEnumerable<int> messageIds)
     {
         return this.GetRepository<Message>().GetByIds(messageIds);
+    }
+
+    /// <inheritdoc />
+    public List<Tuple<Message, User>> GetLatestPosts(int topicId)
+    {
+        return this.GetRepository<Message>().LastPosts(topicId);
+    }
+
+    /// <inheritdoc />
+    public List<LatestTopic> GetActiveDiscussions(IForumActor actor, int categoryId)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        var settings = this.Get<BoardSettings>();
+
+        List<LatestTopic> Load() =>
+            this.GetRepository<Topic>().Latest(
+                actor.BoardId,
+                categoryId,
+                settings.ActiveDiscussionsCount,
+                actor.UserId,
+                settings.NoCountForumsInActiveDiscussions,
+                settings.UseReadTrackingByDatabase);
+
+        if (!actor.IsGuest)
+        {
+            return Load();
+        }
+
+        // the guests share the lists, one per category (the index of a category shows only its topics), all in one
+        // cache entry, so clearing the entry clears all categories
+        var guestLists = this.Get<IDataCache>().GetOrSet(
+            Constants.Cache.ActiveDiscussions,
+            () => new ConcurrentDictionary<int, List<LatestTopic>>(),
+            TimeSpan.FromMinutes(settings.ActiveDiscussionsCacheTimeout));
+
+        return guestLists.GetOrAdd(categoryId, _ => Load());
     }
 }

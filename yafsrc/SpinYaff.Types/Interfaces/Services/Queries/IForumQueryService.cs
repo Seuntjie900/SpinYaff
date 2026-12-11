@@ -29,6 +29,7 @@ using System.Threading.Tasks;
 
 using SpinYaff.Types.Models;
 using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Reading the forums of a board and watching forums.
@@ -108,4 +109,11 @@ public interface IForumQueryService
     /// <param name="userId">The user.</param>
     /// <returns>The forums with their category and the access.</returns>
     List<Tuple<Forum, Category, ActiveAccess>> GetForumsWithAccess(int boardId, int userId);
+
+    /// <summary>
+    /// Sorts the forums of a moderator by category and forum (the team page).
+    /// </summary>
+    /// <param name="forums">The forums of the moderator.</param>
+    /// <returns>The sorted forums.</returns>
+    List<ForumSorted> SortModeratorForums(IEnumerable<ModeratorsForums> forums);
 }

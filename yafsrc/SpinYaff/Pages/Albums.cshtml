@@ -7,10 +7,11 @@
 @using SpinYaff.Types.Extensions
 @using SpinYaff.Types.Interfaces
 @using SpinYaff.Types.Models
+@using SpinYaff.Types.Interfaces.Services
 @model AlbumsModel
 
 @{
-    var albumsCount = !Model.Albums.NullOrEmpty() ? Model.GetRepository<UserAlbum>().ListByUser(Model.AlbumUser.ID).Count.ToType<int>() : 0;
+    var albumsCount = !Model.Albums.NullOrEmpty() ? Model.Get<IMemberQueryService>().CountAlbums(Model.AlbumUser.ID) : 0;
     var isOwn = Model.AlbumUser.ID == Model.PageBoardContext.PageUserID;
 }
 

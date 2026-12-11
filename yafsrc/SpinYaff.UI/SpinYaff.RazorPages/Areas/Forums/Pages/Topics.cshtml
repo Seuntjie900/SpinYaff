@@ -146,15 +146,15 @@
         @if (!Model.PageBoardContext.IsGuest && Model.PageBoardContext.ForumReadAccess)
         {
             // check if this forum is being watched by this user
-            var watchForumId = await Model.GetRepository<WatchForum>().CheckAsync(Model.PageBoardContext.PageUserID, Model.PageBoardContext.PageForumID);
+            var watchingForum = await Model.Get<IForumQueryService>().IsWatchingForumAsync(Model.Get<ICurrentForumUser>(), Model.PageBoardContext.PageForumID);
 
             <form method="post" class="btn-group btn-group-sm" role="group">
                 <button asp-page-handler="WatchForum"
                         asp-route-f="@RouteData.Values["f"]"
                         button-style="OutlineSecondary"
                         button-size="Small"
-                        icon="@(watchForumId.HasValue ? "eye-slash" : "eye")"
-                        text-localized-tag="@(watchForumId.HasValue ? "UNWATCHFORUM" : "WATCHFORUM")">
+                        icon="@(watchingForum ? "eye-slash" : "eye")"
+                        text-localized-tag="@(watchingForum ? "UNWATCHFORUM" : "WATCHFORUM")">
                 </button>
 
                 <button asp-page-handler="MarkRead"

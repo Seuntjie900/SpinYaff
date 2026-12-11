@@ -108,4 +108,11 @@ public interface IAdminDashboardService
     /// <param name="admin">The admin.</param>
     /// <returns>The IP addresses.</returns>
     List<StatsData> GetActiveIps(IForumActor admin);
+
+    /// <summary>
+    /// Gets the banned IP masks of the board of the admin (cached; the active users mark the banned addresses).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <returns>The trimmed masks.</returns>
+    List<string> GetBannedIpMasks(IForumActor admin);
 }

@@ -337,4 +337,12 @@ public interface IUserAdminService
     /// <param name="admin">The admin.</param>
     /// <returns>The users.</returns>
     List<User> GetUsersForExport(IForumActor admin);
+
+    /// <summary>
+    /// Gets the number of attachments of a user (admins only, 0 otherwise).
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <param name="userId">The user.</param>
+    /// <returns>The number of attachments.</returns>
+    Task<int> CountAttachmentsAsync(IForumActor admin, int userId);
 }

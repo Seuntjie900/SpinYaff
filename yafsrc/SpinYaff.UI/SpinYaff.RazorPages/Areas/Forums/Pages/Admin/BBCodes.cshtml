@@ -13,8 +13,7 @@
 @using SpinYaff.Web.HtmlHelpers
 
 @{
-    var totalRows = (await Model.GetRepository<BBCode>()
-        .CountAsync(x => x.BoardID == Model.PageBoardContext.PageBoardID)).ToType<int>();
+    var totalRows = await Model.Get<IBBCodeAdminService>().CountAsync(Model.Get<ICurrentForumUser>());
 }
 
 <form method="post" class="admin-edit-form admin-bbcodes">

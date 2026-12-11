@@ -196,4 +196,32 @@ public interface IMemberQueryService
     /// <param name="userId">The user.</param>
     /// <returns>The user, or <c>null</c>.</returns>
     Task<User> GetUserAsync(int userId);
+
+    /// <summary>
+    /// Gets the number of albums of a user (the pager of the albums page and of the profile).
+    /// </summary>
+    /// <param name="userId">The user.</param>
+    /// <returns>The number of albums.</returns>
+    int CountAlbums(int userId);
+
+    /// <summary>
+    /// Gets how often a user has thanked for posts (the profile).
+    /// </summary>
+    /// <param name="userId">The user.</param>
+    /// <returns>The number of thanks the user gave.</returns>
+    long GetThanksFromUser(int userId);
+
+    /// <summary>
+    /// Gets the users who are in a forum right now (the active users of the forum page).
+    /// </summary>
+    /// <param name="forumId">The forum.</param>
+    /// <returns>The active users.</returns>
+    List<ActiveUser> GetForumActiveUsers(int forumId);
+
+    /// <summary>
+    /// Gets the users who read a topic right now (the active users of the topic page).
+    /// </summary>
+    /// <param name="topicId">The topic.</param>
+    /// <returns>The active users.</returns>
+    List<ActiveUser> GetTopicActiveUsers(int topicId);
 }

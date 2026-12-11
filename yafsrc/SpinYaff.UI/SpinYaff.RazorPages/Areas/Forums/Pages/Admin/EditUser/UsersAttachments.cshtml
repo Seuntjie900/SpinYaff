@@ -4,6 +4,7 @@
 @using SpinYaff.Types.Extensions
 @using SpinYaff.Types.Models
 @using SpinYaff.Web.HtmlHelpers
+@using SpinYaff.Types.Interfaces.Services
 
 @model SpinYaff.Pages.Admin.EditUser.UsersAttachmentsModel
 
@@ -80,7 +81,7 @@
                         return-confirm-tag="CONFIRM_DELETE"></button>
                 }
                 <pager page-size="@Model.Size" use-submit="false"
-                   count="!Model.Attachments.NullOrEmpty() ? (await Model.GetRepository<Attachment>().CountAsync(a => a.UserID == Model.Input.UserId)).ToType<int>() : 0">
+                   count="!Model.Attachments.NullOrEmpty() ? await Model.Get<IUserAdminService>().CountAttachmentsAsync(Model.Get<ICurrentForumUser>(), Model.Input.UserId) : 0">
             </pager>
         </div>
     </div>

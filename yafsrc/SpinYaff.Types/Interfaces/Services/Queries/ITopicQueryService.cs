@@ -234,4 +234,20 @@ public interface ITopicQueryService
     /// <param name="messageIds">The messages.</param>
     /// <returns>The found messages.</returns>
     List<Message> GetMessages(IEnumerable<int> messageIds);
+
+    /// <summary>
+    /// Gets the latest posts of a topic with their authors (shown below the reply editor). The access is not checked.
+    /// </summary>
+    /// <param name="topicId">The topic.</param>
+    /// <returns>The posts with their authors.</returns>
+    List<Tuple<Message, User>> GetLatestPosts(int topicId);
+
+    /// <summary>
+    /// Gets the active discussions of the board of the actor (the latest topics of the forums the actor can read,
+    /// of one category or of all). The lists of the guests are cached per category.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="categoryId">The category, 0 for all.</param>
+    /// <returns>The latest topics.</returns>
+    List<LatestTopic> GetActiveDiscussions(IForumActor actor, int categoryId);
 }
