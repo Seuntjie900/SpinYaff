@@ -109,6 +109,23 @@ internal class TopicQueryService : ITopicQueryService, IHaveServiceLocator
     }
 
     /// <inheritdoc />
+    public async Task<bool> IsAwaitingApprovalAsync(IForumActor actor, int topicId)
+    {
+        var topic = await this.GetTopicAsync(actor, topicId);
+
+        if (topic is null)
+        {
+            return false;
+        }
+
+        var messages = this.GetRepository<Message>();
+
+        // not deleted (8), and not approved (16) / approved
+        return await messages.ExistsAsync(m => m.TopicID == topic.ID && (m.Flags & 8) != 8 && (m.Flags & 16) != 16)
+               && !await messages.ExistsAsync(m => m.TopicID == topic.ID && (m.Flags & 8) != 8 && (m.Flags & 16) == 16);
+    }
+
+    /// <inheritdoc />
     public async Task<(int MessagePosition, int MessageID)> FindMessageAsync(
         IForumActor actor,
         int topicId,

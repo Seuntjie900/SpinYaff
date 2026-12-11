@@ -119,6 +119,39 @@ public class QueryServiceTests : ServiceTestBase
     }
 
     [Test]
+    [Description("A topic whose only post waits for approval has no posts to show and is awaiting approval (no error is logged for it, bug #9); a topic with an approved post is not")]
+    public async Task Topic_Of_An_Unapproved_Post_Is_Awaiting_Approval()
+    {
+        var waiting = this.Database.AddTopic(this.Actors.ForumId, this.Actors.MemberId, "Held back");
+
+        this.Database.AddMessage(
+            waiting,
+            this.Actors.MemberId,
+            "Waits for a moderator",
+            configure: m => m.Flags &= ~(int)MessageFlags.Flags.IsApproved);
+
+        (await this.Topics.GetPostsAsync(this.Actors.Member, waiting, 0, 20)).Should().BeEmpty();
+        (await this.Topics.IsAwaitingApprovalAsync(this.Actors.Member, waiting)).Should().BeTrue();
+        (await this.Topics.IsAwaitingApprovalAsync(this.Actors.Guest, waiting)).Should().BeTrue();
+
+        (await this.Topics.IsAwaitingApprovalAsync(this.Actors.Member, this.topicId)).Should()
+            .BeFalse("the topic has approved posts");
+        (await this.Topics.IsAwaitingApprovalAsync(this.Actors.Member, 99999)).Should()
+            .BeFalse("there is no such topic");
+
+        var hiddenTopic = this.Database.AddTopic(this.hiddenForum, this.Actors.MemberId, "Secret");
+
+        this.Database.AddMessage(
+            hiddenTopic,
+            this.Actors.MemberId,
+            "Secret and waiting",
+            configure: m => m.Flags &= ~(int)MessageFlags.Flags.IsApproved);
+
+        (await this.Topics.IsAwaitingApprovalAsync(this.Actors.Member, hiddenTopic)).Should()
+            .BeFalse("the member can't read the topic");
+    }
+
+    [Test]
     public async Task FindMessage_Finds_The_First_Unread_Message()
     {
         var found = await this.Topics.FindMessageAsync(this.Actors.Member, this.topicId, null, DateTime.UtcNow.AddMinutes(-7.5));

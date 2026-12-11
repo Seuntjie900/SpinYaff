@@ -78,6 +78,15 @@ public interface ITopicQueryService
         bool? showDeleted = null);
 
     /// <summary>
+    /// Whether a topic has no visible post because its posts wait for the approval of a moderator (a new topic in a
+    /// moderated forum, or a topic whose only post the spam check held back).
+    /// </summary>
+    /// <param name="actor">The reader.</param>
+    /// <param name="topicId">The topic.</param>
+    /// <returns>Whether the topic has posts waiting for approval and no approved post (false when the actor cannot read the topic).</returns>
+    Task<bool> IsAwaitingApprovalAsync(IForumActor actor, int topicId);
+
+    /// <summary>
     /// Finds a message of a topic and its position: the given message, or the first message posted after
     /// <paramref name="lastRead"/> (the first unread one).
     /// </summary>

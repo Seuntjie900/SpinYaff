@@ -763,6 +763,7 @@ enum SpinYaff.Types.Constants.ForumRight
 
 enum SpinYaff.Types.Constants.InfoMessage
     AccessDenied = 4
+    AwaitingApproval = 12
     Disabled = 5
     Failure = 7
     HostAdminPermissionsAreRequired = 11
@@ -1813,6 +1814,7 @@ interface SpinYaff.Types.Interfaces.Services.ITopicQueryService
     System.Collections.Generic.List<System.Tuple<SpinYaff.Types.Models.TopicTag, SpinYaff.Types.Models.Tag>> GetTopicTags(System.Int32 topicId)
     System.Threading.Tasks.Task<SpinYaff.Types.Models.Topic> GetAdjacentTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Boolean next)
     System.Threading.Tasks.Task<SpinYaff.Types.Models.Topic> GetTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+    System.Threading.Tasks.Task<System.Boolean> IsAwaitingApprovalAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
     System.Threading.Tasks.Task<System.Boolean> ShowDeletedAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Models.Tag>> GetBoardTagsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Objects.Model.PagedMessage>> GetPostsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Int32 pageIndex, System.Int32 pageSize, System.Int32 messagePosition = default, System.Boolean countView = default, System.Boolean? showDeleted = default)

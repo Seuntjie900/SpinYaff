@@ -88,6 +88,11 @@ public class InfoModel : ForumPage
                     this.Title = this.GetText("title_moderated");
                     this.InfoLabel = this.GetText("moderated");
                     break;
+                case InfoMessage.AwaitingApproval: // a topic not approved yet
+                    this.Icon = "hourglass-half";
+                    this.Title = this.GetText("title_moderated");
+                    this.InfoLabel = this.GetText("AWAITING_APPROVAL");
+                    break;
                 case InfoMessage.Suspended: // Suspended
                     this.Icon = "ban";
                     this.IsWarning = true;

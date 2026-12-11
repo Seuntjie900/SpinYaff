@@ -12615,6 +12615,10 @@
                     "#text": "Since you posted to a moderated forum, a forum moderator must approve your post before it will become visible."
                 },
                 {
+                    "@tag": "AWAITING_APPROVAL",
+                    "#text": "This topic is waiting for a moderator to approve it. It will be shown once a moderator has approved its first post."
+                },
+                {
                     "@tag": "REGISTRATION",
                     "#text": "An email has been sent to the email address you supplied. Please read the instructions in the email to log in."
                 },

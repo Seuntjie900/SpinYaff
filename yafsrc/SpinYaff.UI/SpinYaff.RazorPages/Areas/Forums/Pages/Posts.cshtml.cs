@@ -389,6 +389,18 @@ public class PostsModel : ForumPage
 
         if (postList.Count == 0)
         {
+            // the posts of the topic wait for a moderator: not an error (the starter gets the message of a post to a
+            // moderated forum)
+            if (await this.Get<ITopicQueryService>().IsAwaitingApprovalAsync(
+                    this.Get<ICurrentForumUser>(),
+                    this.PageBoardContext.PageTopicID))
+            {
+                return this.Get<ILinkBuilder>().RedirectInfoPage(
+                    !this.PageBoardContext.IsGuest && this.PageBoardContext.PageTopic?.UserID == this.PageBoardContext.PageUserID
+                        ? InfoMessage.Moderated
+                        : InfoMessage.AwaitingApproval);
+            }
+
             var topicException = new NoPostsFoundForTopicException(
                 this.PageBoardContext.PageTopicID,
                 this.PageBoardContext.PageUserID,
