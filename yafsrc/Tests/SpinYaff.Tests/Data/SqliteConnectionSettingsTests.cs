@@ -125,6 +125,55 @@ public class SqliteConnectionSettingsTests
         }
     }
 
+    [Test]
+    [Description("Every connection EF opens gets SQLite's busy timeout, so a locked database is waited for in SQLite and not in steps of 150 ms by Microsoft.Data.Sqlite")]
+    public void Ef_Connection_Gets_Busy_Timeout_Test()
+    {
+        using var connection = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+
+        connection.Open();
+        SqliteBusyTimeoutInterceptor.Instance.ConnectionOpened(connection, null);
+        BusyTimeout(connection).Should().Be(SqliteBusyTimeoutInterceptor.BusyTimeoutMilliseconds);
+
+        var options = new Microsoft.EntityFrameworkCore.DbContextOptionsBuilder();
+        new SqliteYafDbProvider(SqliteYafDbProvider.MicrosoftDataSqlite).Configure(
+            options,
+            "Data Source=:memory:",
+            new SpinYaff.Data.EF.YafDbNames(null, null),
+            null);
+
+        options.Options.FindExtension<Microsoft.EntityFrameworkCore.Infrastructure.CoreOptionsExtension>()!
+            .Interceptors.Should().Contain(SqliteBusyTimeoutInterceptor.Instance, "the provider adds the interceptor");
+    }
+
+    [Test]
+    [Description("A connection EF opens asynchronously gets SQLite's busy timeout too")]
+    public async Task Ef_Async_Connection_Gets_Busy_Timeout_Test()
+    {
+        await using var connection = new Microsoft.Data.Sqlite.SqliteConnection("Data Source=:memory:");
+
+        await connection.OpenAsync();
+        await SqliteBusyTimeoutInterceptor.Instance.ConnectionOpenedAsync(connection, null);
+
+        await using var command = connection.CreateCommand();
+        command.CommandText = "PRAGMA busy_timeout;";
+
+        ((long)(await command.ExecuteScalarAsync())!).Should().Be(SqliteBusyTimeoutInterceptor.BusyTimeoutMilliseconds);
+    }
+
+    /// <summary>
+    /// Reads the busy timeout of a connection.
+    /// </summary>
+    /// <param name="connection">The connection.</param>
+    /// <returns>The busy timeout in milliseconds.</returns>
+    private static long BusyTimeout(System.Data.Common.DbConnection connection)
+    {
+        using var command = connection.CreateCommand();
+        command.CommandText = "PRAGMA busy_timeout;";
+
+        return (long)command.ExecuteScalar()!;
+    }
+
     /// <summary>
     /// Reads the journal mode of a database file with a new connection.
     /// </summary>

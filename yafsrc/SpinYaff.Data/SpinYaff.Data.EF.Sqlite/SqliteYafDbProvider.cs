@@ -154,6 +154,9 @@ internal class SqliteYafDbProvider(string providerName) : IYafDbProvider
                 }
             });
 
+        // a locked database: SQLite waits until the lock is free, not Microsoft.Data.Sqlite in steps of 150 ms
+        options.AddInterceptors(SqliteBusyTimeoutInterceptor.Instance);
+
         // string.Contains/StartsWith/EndsWith as LIKE, which ignores the case like OrmLite
         ((Microsoft.EntityFrameworkCore.Infrastructure.IDbContextOptionsBuilderInfrastructure)options)
             .AddOrUpdateExtension(new SqliteYafOptionsExtension());
