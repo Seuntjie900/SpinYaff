@@ -46,11 +46,20 @@ jobs:
             if ($LASTEXITCODE -ne 0) { throw "dotnet pack failed for $proj" }
           }
 
+      - name: Check the NuGet.org user is configured
+        shell: pwsh
+        env:
+          NUGET_USER: ${{ vars.NUGET_USER || secrets.NUGET_USER }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:NUGET_USER)) {
+            throw "Set the repository variable NUGET_USER (Settings > Secrets and variables > Actions > Variables) to the nuget.org profile name that owns the trusted publishing policy."
+          }
+
       - name: NuGet login (OIDC -> temporary API key)
         id: login
         uses: NuGet/login@v1
         with:
-          user: ${{ secrets.NUGET_USER }}
+          user: ${{ vars.NUGET_USER || secrets.NUGET_USER }}
 
       - name: Push packages to NuGet.org
         shell: pwsh
