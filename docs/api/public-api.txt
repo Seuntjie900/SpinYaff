@@ -322,6 +322,7 @@ interface SpinYaff.Core.Extensibility.IForumExtension
     default System.Void ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection services, Microsoft.Extensions.Configuration.IConfiguration configuration)
 
 interface SpinYaff.Core.Extensibility.IForumExtensionBuilder
+    Microsoft.Extensions.DependencyInjection.IServiceCollection Services { get; }
     SpinYaff.Core.Extensibility.IForumExtension Extension { get; }
     SpinYaff.Core.Extensibility.IForumExtensionBuilder AddLanguageFiles(System.String directory)
     SpinYaff.Core.Extensibility.IForumExtensionBuilder AddLanguageResources(System.Reflection.Assembly assembly, System.String prefix)
@@ -336,6 +337,10 @@ interface SpinYaff.Core.Extensibility.IForumExtensionBuilder
 interface SpinYaff.Core.Extensibility.IForumExtensionContext : SpinYaff.Types.Interfaces.IHaveServiceLocator
     SpinYaff.Types.Interfaces.Services.IForumActor SystemActor { get; }
     System.Int32 BoardId { get; }
+
+interface SpinYaff.Core.Extensibility.IForumExtensionDataMigration
+    System.String ExtensionName { get; }
+    System.Threading.Tasks.Task MigrateAsync(System.Threading.CancellationToken token = default)
 
 static class SpinYaff.Core.Extensions.HostingHostBuilderExtensions
     static Microsoft.Extensions.Hosting.IHostBuilder ConfigureYafLogging(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
@@ -495,6 +500,33 @@ class SpinYaff.Core.Services.Localization.FileLanguageResourceSource : SpinYaff.
     System.String GetVersion(System.String languageFile)
     System.String Name { get; }
     ctor(System.String name, System.String directory)
+
+static class SpinYaff.Data.EF.ForumExtensionBuilderDataExtensions
+    static SpinYaff.Core.Extensibility.IForumExtensionBuilder AddDbContext<TContext>(SpinYaff.Core.Extensibility.IForumExtensionBuilder forum)
+
+interface SpinYaff.Data.EF.IYafExtensionDbContextFactory<TContext>
+    TContext CreateDbContext()
+
+interface SpinYaff.Data.EF.IYafUnitOfWork
+    System.Threading.Tasks.Task ExecuteAsync(System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task> action, System.Threading.CancellationToken token = default)
+    System.Threading.Tasks.Task<TResult> ExecuteAsync<TResult>(System.Func<System.Threading.CancellationToken, System.Threading.Tasks.Task<TResult>> action, System.Threading.CancellationToken token = default)
+
+static class SpinYaff.Data.EF.Sqlite.SqliteYafDesignTime
+    static Microsoft.EntityFrameworkCore.DbContextOptions<TContext> CreateOptions<TContext>(System.String extensionName)
+
+abstract class SpinYaff.Data.EF.YafExtensionDbContext : Microsoft.EntityFrameworkCore.DbContext, Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>, Microsoft.EntityFrameworkCore.Infrastructure.IResettableService, Microsoft.EntityFrameworkCore.Internal.IDbContextDependencies, Microsoft.EntityFrameworkCore.Internal.IDbContextPoolable, Microsoft.EntityFrameworkCore.Internal.IDbSetCache, System.IAsyncDisposable, System.IDisposable
+    System.String ExtensionName { get; }
+    System.String ProviderName { get; }
+    protected ctor(Microsoft.EntityFrameworkCore.DbContextOptions options)
+    protected sealed override System.Void OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder modelBuilder)
+    protected virtual System.Void OnExtensionModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder modelBuilder)
+    static System.Boolean IsForumEntity(System.Type type)
+
+abstract class SpinYaff.Data.EF.YafExtensionMigration : Microsoft.EntityFrameworkCore.Migrations.Migration
+    override Microsoft.EntityFrameworkCore.Metadata.IModel TargetModel { get; }
+    override System.Collections.Generic.IReadOnlyList<Microsoft.EntityFrameworkCore.Migrations.Operations.MigrationOperation> DownOperations { get; }
+    override System.Collections.Generic.IReadOnlyList<Microsoft.EntityFrameworkCore.Migrations.Operations.MigrationOperation> UpOperations { get; }
+    protected ctor()
 
 class SpinYaff.Types.Attributes.ExportServiceAttribute : System.Attribute
     SpinYaff.Types.Attributes.ServiceLifetimeScope ServiceLifetimeScope { get; protected set; }

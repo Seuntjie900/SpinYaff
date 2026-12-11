@@ -68,9 +68,12 @@ internal class ForumExtensionInstaller(IServiceLocator serviceLocator) : IHaveSe
 
         var count = 0;
 
+        // the tables of the extensions first (50-15): an extension whose tables fail is not installed
+        var ready = await this.MigrateAsync(extensions);
+
         foreach (var board in await this.GetRepository<Board>().GetAllAsync())
         {
-            foreach (var extension in extensions)
+            foreach (var extension in ready)
             {
                 if (await this.RunAsync(extension, board.ID))
                 {
@@ -80,6 +83,41 @@ internal class ForumExtensionInstaller(IServiceLocator serviceLocator) : IHaveSe
         }
 
         return count;
+    }
+
+    /// <summary>
+    /// Runs the migrations of the tables of the extensions (<see cref="IForumExtensionDataMigration"/>). An error is
+    /// logged, the extension is left out until the next start.
+    /// </summary>
+    /// <param name="extensions">The extensions.</param>
+    /// <returns>The extensions whose tables are up to date.</returns>
+    private async Task<List<IForumExtension>> MigrateAsync(IReadOnlyList<IForumExtension> extensions)
+    {
+        var migrations = this.Get<IEnumerable<IForumExtensionDataMigration>>().ToList();
+        var ready = new List<IForumExtension>();
+
+        foreach (var extension in extensions)
+        {
+            try
+            {
+                foreach (var migration in migrations.Where(m => string.Equals(m.ExtensionName, extension.Name, StringComparison.Ordinal)))
+                {
+                    await migration.MigrateAsync();
+                }
+
+                ready.Add(extension);
+            }
+            catch (Exception ex) when (ex is not OutOfMemoryException)
+            {
+                this.Get<ILogger<ForumExtensionInstaller>>().LogError(
+                    ex,
+                    "The tables of the extension {Extension} {Version} could not be created or upgraded.",
+                    extension.Name,
+                    extension.Version);
+            }
+        }
+
+        return ready;
     }
 
     /// <summary>

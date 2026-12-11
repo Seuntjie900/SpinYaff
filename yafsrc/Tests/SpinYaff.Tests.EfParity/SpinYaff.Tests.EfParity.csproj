@@ -21,6 +21,8 @@
     <!-- System.Data.SQLite: the databases of the old releases are read and written as they wrote them -->
     <PackageReference Include="System.Data.SQLite.Core" Version="1.0.119" />
     <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF.Sqlite\SpinYaff.Data.EF.Sqlite.csproj" />
+    <!-- 50-15: the tables of an extension (ExtensionDataTests) -->
+    <ProjectReference Include="..\..\samples\SpinYaff.Sample.Extension\SpinYaff.Sample.Extension.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Update="expected-differences.*.json" CopyToOutputDirectory="Always" />

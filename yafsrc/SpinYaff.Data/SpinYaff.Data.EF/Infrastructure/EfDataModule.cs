@@ -43,7 +43,8 @@ internal class EfDataModule : Module
     /// <inheritdoc />
     protected override void Load(ContainerBuilder builder)
     {
-        builder.RegisterType<YafDbContextFactory>().As<IYafDbContextFactory>().SingleInstance();
+        // the factory is also the unit of work of the stores and the extension contexts (50-15)
+        builder.RegisterType<YafDbContextFactory>().As<IYafDbContextFactory>().As<IYafUnitOfWork>().SingleInstance();
 
         builder.RegisterAssemblyTypes(typeof(EfDataModule).Assembly)
             .Where(

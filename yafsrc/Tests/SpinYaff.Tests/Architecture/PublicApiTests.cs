@@ -224,6 +224,9 @@ public static class PublicApi
         "SpinYaff.Core.Tasks",
         "SpinYaff.Core.Utilities",
         "SpinYaff.Core.Utilities.StringUtils",
+        "SpinYaff.Data.EF",
+        "SpinYaff.Data.EF.Migrations",
+        "SpinYaff.Data.EF.Sqlite",
         "SpinYaff.Types",
         "SpinYaff.Types.EventProxies",
         "SpinYaff.Types.Exceptions",
@@ -288,7 +291,14 @@ public static class PublicApi
         "SpinYaff.Web.HtmlHelpers.UserLinkHtmlHelper",
         "SpinYaff.Web.TagHelpers.AlertTagHelper",
         "SpinYaff.Web.TagHelpers.ButtonHelper",
-        "SpinYaff.Web.TagHelpers.ForumPageLinkTagHelper"
+        "SpinYaff.Web.TagHelpers.ForumPageLinkTagHelper",
+        // the data of the extensions (50-15)
+        "SpinYaff.Data.EF.ForumExtensionBuilderDataExtensions",
+        "SpinYaff.Data.EF.IYafExtensionDbContextFactory`1",
+        "SpinYaff.Data.EF.IYafUnitOfWork",
+        "SpinYaff.Data.EF.YafExtensionDbContext",
+        "SpinYaff.Data.EF.YafExtensionMigration",
+        "SpinYaff.Data.EF.Sqlite.SqliteYafDesignTime"
     ];
 
     private const BindingFlags Declared =
@@ -302,7 +312,9 @@ public static class PublicApi
         typeof(SpinYaff.Types.Interfaces.IServiceLocator).Assembly,
         typeof(SpinYaff.Configuration.BoardSettings).Assembly,
         typeof(SpinYaff.Core.BasePages.ForumPage).Assembly,
-        typeof(SpinYaff.Web.TagHelpers.ButtonHelper).Assembly
+        typeof(SpinYaff.Web.TagHelpers.ButtonHelper).Assembly,
+        typeof(SpinYaff.Data.EF.YafExtensionDbContext).Assembly,
+        typeof(SpinYaff.Data.EF.Sqlite.SqliteYafDesignTime).Assembly
     ];
 
     /// <summary>

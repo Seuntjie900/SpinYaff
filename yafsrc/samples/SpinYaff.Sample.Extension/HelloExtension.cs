@@ -24,7 +24,10 @@
 
 namespace Sample.HelloExtension;
 
+using Sample.HelloExtension.Data;
+
 using SpinYaff.Core.Extensibility;
+using SpinYaff.Data.EF;
 using SpinYaff.Types.Interfaces;
 
 /// <summary>
@@ -42,7 +45,12 @@ public sealed class HelloExtension : IForumExtension
     public const string LanguagePrefix = "Sample.HelloExtension.Languages";
 
     /// <inheritdoc />
-    public string Name => "Hello";
+    public string Name => ExtensionName;
+
+    /// <summary>
+    /// The name of the extension (also the prefix of its tables).
+    /// </summary>
+    public const string ExtensionName = "Hello";
 
     /// <inheritdoc />
     public Version Version => new(1, 0);
@@ -54,7 +62,8 @@ public sealed class HelloExtension : IForumExtension
             .AddNavigation<HelloNavigation>()
             .AddLanguageResources(typeof(HelloExtension).Assembly, LanguagePrefix)
             .AddSettings<HelloSettings>()
-            .AddNotificationTypes(HelloNotifications.Waved);
+            .AddNotificationTypes(HelloNotifications.Waved)
+            .AddDbContext<HelloDbContext>();
     }
 
     /// <inheritdoc />
