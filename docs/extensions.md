@@ -158,6 +158,82 @@ The context has the `BoardId`, a `SystemActor` for the board (for the forum's se
 service locator (`context.Get<IGroupAdminService>()`, `context.Get<IForumAdminService>()`, ...). A board created
 later gets the extension at the next start of the application.
 
+## Tables of the extension
+
+An extension with its own data has an EF Core context on the forum's database (50-15). Reference
+`SpinYaff.Data.EF`, and for the migrations `Microsoft.EntityFrameworkCore.Design` and `SpinYaff.Data.EF.Sqlite`, both
+with `PrivateAssets="all"`. The sample extension (`Data/HelloDbContext.cs`) and the chat (`SpinYaff.UI.Chat`) show it.
+
+```csharp
+public sealed class ContentDbContext(DbContextOptions<ContentDbContext> options) : YafExtensionDbContext(options)
+{
+    public DbSet<Submission> Submissions => this.Set<Submission>();
+
+    public DbSet<User> Users => this.Set<User>();   // a forum table to join, read-only
+
+    protected override void OnExtensionModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<Submission>(s => s.ToTable("Submission"));
+    }
+}
+
+// in ConfigureForum
+forum.AddDbContext<ContentDbContext>();
+```
+
+- The tables of the extension get the qualifier and the name of the extension: `yaf_Content_Submission`. The forum
+  entities the context uses (as a `DbSet`, or as the target of a navigation or foreign key) map to the forum's
+  tables and are never changed by the extension's migrations; the other forum entities are not in its model.
+- The migrations are in the extension's assembly, with their own history table (`yaf___EFMigrationsHistory_Content`).
+  Generate them with a design-time factory on SQLite, then change the base class of each migration to
+  `YafExtensionMigration`, which adapts the column types to the forum's database when it runs, so one set of
+  migrations works on SQL Server, MySQL, PostgreSQL and SQLite:
+
+  ```csharp
+  internal class ContentDesignTimeFactory : IDesignTimeDbContextFactory<ContentDbContext>
+  {
+      public ContentDbContext CreateDbContext(string[] args) =>
+          new(SqliteYafDesignTime.CreateOptions<ContentDbContext>("Content"));
+  }
+  ```
+
+  ```cmd
+  dotnet ef migrations add Initial -p <extension project> -s <extension project>
+  ```
+
+  Raw SQL in a migration (`migrationBuilder.Sql`) is not adapted: write it for every database.
+- The migrations run on every start, after the forum's own install or upgrade and before `InstallAsync` /
+  `UpgradeAsync` of the extension. If they fail, the error is logged and the extension is not installed or upgraded
+  until the next start.
+- Create a context per operation with `IYafExtensionDbContextFactory<ContentDbContext>` (`CreateDbContext()`, then
+  dispose it). Like the forum's contexts they don't track the entities they read: write with `Add`, `Update`,
+  `Remove` or `ExecuteUpdate` / `ExecuteDelete`.
+- A foreign key to a forum table works, but the forum deletes its rows (a user, a topic) without knowing the
+  extension's tables: use `OnDelete(DeleteBehavior.Cascade)`, or no foreign key (the chat joins on the user id).
+- `ForumTable("ChatMessage")` gives the delimited name of a table with the qualifier for raw SQL,
+  `ForumTableExistsAsync(name)` whether it exists.
+
+**One transaction for the forum and the extension.** `IYafUnitOfWork.ExecuteAsync` runs an action in one
+transaction: the forum's stores and repositories and the extension contexts created inside it share its connection
+and transaction, commit together when the action returns and roll back when it throws.
+
+```csharp
+await this.Get<IYafUnitOfWork>().ExecuteAsync(async token =>
+{
+    // a write of the forum: a service, or a repository
+    await this.GetRepository<Registry>().InsertAsync(new Registry { Name = "content.last", Value = "1", BoardID = 1 }, token: token);
+
+    // a write of the extension
+    await using var db = this.Get<IYafExtensionDbContextFactory<ContentDbContext>>().CreateDbContext();
+    db.Submissions.Add(submission);
+    await db.SaveChangesAsync(token);
+});
+```
+
+The action may run more than once (a retry of the database connection, e.g. on PostgreSQL), so it should do nothing
+outside the database it can't repeat. The forum's events and cache updates of the writes happen at once, also when
+the transaction is rolled back later.
+
 ## Static files
 
 Put CSS, scripts and images in the `wwwroot` folder of a Razor class library. ASP.NET Core serves them at
@@ -179,6 +255,10 @@ with the assemblies, so every change to the API shows up there.
   `SpinYaff.Types.Objects.Language`, `SpinYaff.Types.Objects.Model`
 - `SpinYaff.Core.Extensibility` (`IForumExtension` and its context), `SpinYaff.Core.Security.Authorization` (the policies)
 
+**Supported types of the extension data** (`SpinYaff.Data.EF`, `SpinYaff.Data.EF.Sqlite`): `YafExtensionDbContext`,
+`IYafExtensionDbContextFactory<T>`, `AddDbContext<T>()` (`ForumExtensionBuilderDataExtensions`), `YafExtensionMigration`,
+`IYafUnitOfWork` and `SqliteYafDesignTime`. The rest of these assemblies is unsupported.
+
 **Supported types in other namespaces:** the page base classes `ForumPage` and `CustomForumPage`, `BoardContext`
 and `UserPageBase` (without the members marked `[EditorBrowsable(Never)]`), `BoardSettings`, the page security
 contracts (`ForumSecurityAttribute`, `IPageSecurityRule`, `PageSecurityContext`), the language sources
@@ -198,7 +278,7 @@ are implemented by the forum only: call them, don't implement them.
 ## Versioning
 
 The forum's packages (`SpinYaff.Types`, `SpinYaff.Configuration`, `SpinYaff.Core`, `SpinYaff.Web`, the `SpinYaff.Data.*`
-providers, `SpinYaff.RazorPages`, `YAFNET.UI.Chat`) share one version and depend on each other's exact version; update
+providers, `SpinYaff.RazorPages`, `SpinYaff.UI.Chat`) share one version and depend on each other's exact version; update
 them together. The supported API follows semantic versioning:
 
 - **Major**: a breaking change to the supported API.
@@ -245,7 +325,8 @@ The public types of these namespaces are unsupported, except the supported types
   `SpinYaff.Types.Interfaces.Data`, `SpinYaff.Types.Interfaces.Identity`, `SpinYaff.Types.Interfaces.Tasks`, `SpinYaff.Types.Modals`,
   `SpinYaff.Types.Models.Identity`
 - `SpinYaff.Web.BBCodes`, `SpinYaff.Web.Extensions`, `SpinYaff.Web.HtmlHelpers`, `SpinYaff.Web.TagHelpers`
-- all of the `SpinYaff.Data.*` assemblies (the database providers, the EF context and the stores)
+- all of the `SpinYaff.Data.*` assemblies (the database providers, the EF context and the stores), except the
+  extension data types of `SpinYaff.Data.EF` and `SpinYaff.Data.EF.Sqlite` (see above)
 
-`Architecture/PublicApiTests` checks that every namespace of `SpinYaff.Types`, `SpinYaff.Configuration`, `SpinYaff.Core` and
-`SpinYaff.Web` is in one of the two lists.
+`Architecture/PublicApiTests` checks that every namespace of `SpinYaff.Types`, `SpinYaff.Configuration`, `SpinYaff.Core`,
+`SpinYaff.Web`, `SpinYaff.Data.EF` and `SpinYaff.Data.EF.Sqlite` is in one of the two lists.
