@@ -122,9 +122,14 @@ document.addEventListener('DOMContentLoaded', () => {
 		const url = `${loadMoreUrl}${separator}index=${categoryIndex}`;
 		const tokenInput = document.querySelector<HTMLInputElement>('input[name="__RequestVerificationToken"]');
 
-		fetch(url, {
-			headers: tokenInput ? { 'RequestVerificationToken': tokenInput.value } : {}
-		})
+		// a background request: it doesn't move the user away from the page opened last (bug #8)
+		const headers: Record<string, string> = { 'X-Requested-With': 'XMLHttpRequest' };
+
+		if (tokenInput) {
+			headers['RequestVerificationToken'] = tokenInput.value;
+		}
+
+		fetch(url, { headers })
 			.then(res => res.text())
 			.then(html => {
 				categoryList.innerHTML = html;
