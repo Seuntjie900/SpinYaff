@@ -120,4 +120,22 @@ public class BoardSettingsService : IHaveServiceLocator
         // Reset Board Settings
         this.Get<CurrentBoardSettings>().Reset();
     }
+
+    /// <summary>
+    ///     Saves only the named values of the board to the database.
+    /// </summary>
+    /// <remarks>
+    ///     For the values a task or a page changes itself: the whole registry of settings loaded before wrote back the
+    ///     values an admin had saved meanwhile (the forum email of the board settings was set back by the digest task).
+    /// </remarks>
+    /// <param name="boardSettings">The board settings with the new values.</param>
+    /// <param name="names">The names of the board values to save.</param>
+    public void SaveBoardValues(BoardSettings boardSettings, params string[] names)
+    {
+        names.ForEach(
+            name => this.GetRepository<Registry>().Save(name, boardSettings.RegistryBoard[name], boardSettings.BoardId));
+
+        // Reset Board Settings
+        this.Get<CurrentBoardSettings>().Reset();
+    }
 }

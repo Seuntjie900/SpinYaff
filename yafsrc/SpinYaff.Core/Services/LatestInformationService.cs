@@ -30,6 +30,7 @@ namespace SpinYaff.Core.Services;
 
 using System;
 using System.Dynamic;
+using System.Net;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
@@ -41,6 +42,18 @@ using Microsoft.Extensions.Logging;
 /// </summary>
 internal class LatestInformationService : IHaveServiceLocator, ILatestInformationService
 {
+#pragma warning disable S1075
+    /// <summary>
+    /// The latest release of SpinYaff on GitHub.
+    /// </summary>
+    private const string LatestReleaseUrl = "https://api.github.com/repos/Seuntjie900/SpinYaff/releases/latest";
+
+    /// <summary>
+    /// The releases page of SpinYaff, linked when a release has no url.
+    /// </summary>
+    private const string ReleasesUrl = "https://github.com/Seuntjie900/SpinYaff/releases";
+#pragma warning restore S1075
+
     /// <summary>
     /// The release package name for each database provider.
     /// </summary>
@@ -81,19 +94,24 @@ internal class LatestInformationService : IHaveServiceLocator, ILatestInformatio
         {
             var client = this.Get<IHttpClientFactory>().CreateClient();
 
-            client.DefaultRequestHeaders.UserAgent.ParseAdd("YAF.NET");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd("SpinYaff");
 
-#pragma warning disable S1075
-            const string url = "https://api.github.com/repos/YAFNET/YAFNET/releases";
+            // the latest release of SpinYaff, GitHub leaves out drafts and pre-releases
+            using var response = await client.GetAsync(LatestReleaseUrl);
 
-            var releases = await client.GetFromJsonAsync<List<GitHubRelease>>(url);
+            if (response.StatusCode == HttpStatusCode.NotFound)
+            {
+                // no release yet
+                return version;
+            }
 
-            var release = releases.First(x => x.TagName.StartsWith("v4"));
+            response.EnsureSuccessStatusCode();
 
-            version.UpgradeUrl = this.GetDownloadUrl(release) ?? "https://yetanotherforum.net/downloads";
+            var release = await response.Content.ReadFromJsonAsync<GitHubRelease>();
+
+            version.UpgradeUrl = this.GetDownloadUrl(release) ?? ReleasesUrl;
             version.VersionDate = release.PublishedAt;
-            version.Version = release.TagName.Replace("v", string.Empty);
-#pragma warning restore S1075
+            version.Version = release.TagName.TrimStart('v');
         }
         catch (Exception x)
         {
@@ -105,7 +123,7 @@ internal class LatestInformationService : IHaveServiceLocator, ILatestInformatio
 
     /// <summary>
     /// Gets the download url of the release package for the database this forum runs on
-    /// (e.g. YAF.SqlServer-v4.0.11.zip), or the release page when there is no matching package.
+    /// (e.g. SpinYaff.SqlServer-v5.0.0.zip), or the release page when there is no matching package.
     /// </summary>
     /// <param name="release">The release.</param>
     /// <returns>The download url, or null when the release has no url at all.</returns>
@@ -124,7 +142,7 @@ internal class LatestInformationService : IHaveServiceLocator, ILatestInformatio
 
         if (providerName != null && PackageNames.TryGetValue(providerName, out var packageName))
         {
-            var fileName = $"YAF.{packageName}-{release.TagName}.zip";
+            var fileName = $"SpinYaff.{packageName}-{release.TagName}.zip";
 
             var asset = release.Assets?.Find(
                 a => string.Equals(a.Name, fileName, StringComparison.OrdinalIgnoreCase));

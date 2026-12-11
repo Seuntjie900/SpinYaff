@@ -459,7 +459,12 @@ public static class PageExtensions
         /// </returns>
         public async Task<bool> LoginAdminUserAsync(TestConfig testSettings)
         {
-            await page.LogOutUserAsync();
+            // only a signed in user is logged out (the browser of the first test of a run has no user, the menu to
+            // log out was waited for until the timeout)
+            if (await page.Locator(".nav-link-user-dropdown").IsVisibleAsync())
+            {
+                await page.LogOutUserAsync();
+            }
 
             return await page.LoginUserAsync(testSettings, testSettings.AdminUserName, testSettings.AdminPassword);
         }

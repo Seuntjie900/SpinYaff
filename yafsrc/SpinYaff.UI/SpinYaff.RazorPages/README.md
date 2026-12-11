@@ -1,4 +1,4 @@
-![SpinYaff logo](https://raw.githubusercontent.com/Seuntjie900/YAFNET/master/yafsrc/SpinYaff/wwwroot/images/Logos/YAFLogo.svg)
+![SpinYaff logo](https://raw.githubusercontent.com/Seuntjie900/SpinYaff/master/yafsrc/SpinYaff/wwwroot/images/Logos/YAFLogo.svg)
 
 SpinYaff Razor Pages Client Library. SpinYaff is a fork of [YAF.NET (YetAnotherForum.NET)](https://github.com/YAFNET/YAFNET) by Ingo Herbote.
 
@@ -158,7 +158,7 @@ The login and register links of the forum go to the `Account/Login` and `Account
 
 ## Community Support Forum
 
-SpinYaff is based on YAF.NET. See a real live YAF.NET forum by visiting the YetAnotherForum.NET community support forum: https://yetanotherforum.net/forums. Report SpinYaff bugs in the issue tracker of the fork: https://github.com/Seuntjie900/YAFNET/issues.
+SpinYaff is based on YAF.NET. See a real live YAF.NET forum by visiting the YetAnotherForum.NET community support forum: https://yetanotherforum.net/forums. Report SpinYaff bugs in the issue tracker of the fork: https://github.com/Seuntjie900/SpinYaff/issues.
 
 ## License
 

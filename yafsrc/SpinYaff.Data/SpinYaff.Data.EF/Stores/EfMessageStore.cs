@@ -725,6 +725,9 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
         // MessageFlags returns a new instance on every get, so keep a local copy to modify
         var flags = originalMessage.MessageFlags;
 
+        // the edit hides a visible post: the topic and the forum don't show it as their last post anymore
+        var hidesPost = isPossibleSpam && flags.IsApproved && !flags.IsDeleted;
+
         if (isPossibleSpam)
         {
             // an edit that is found as spam is hidden until a moderator approves it,
@@ -804,6 +807,11 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
                 EditReason = reasonOfEdit
             },
             m => m.ID == originalMessage.ID);
+
+        if (hidesPost)
+        {
+            await this.HidePostOfLastPostsAsync(originalMessage, forum.ID);
+        }
 
         if (priority.HasValue)
         {
@@ -1361,6 +1369,42 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
         // -- update topic Post Count
         await this.UpdateTopicPostCountAsync(message.TopicID);
         await this.UpdateTopicPostCountAsync(moveToTopicId);
+    }
+
+    /// <summary>
+    /// A visible post was hidden (an edit found as spam waits for the approval of a moderator): the topic and the
+    /// forum get their last visible post again. A topic without a visible post is not listed anymore, like a new topic
+    /// that waits for the approval (guests and members opened the topic and found no posts).
+    /// </summary>
+    /// <param name="message">The hidden post.</param>
+    /// <param name="forumId">The forum of the post.</param>
+    private async Task HidePostOfLastPostsAsync(Message message, int forumId)
+    {
+        var topics = BoardContext.Current.GetRepository<Topic>();
+
+        if (await repository.CountAsync(m => m.TopicID == message.TopicID && (m.Flags & 24) == 16) == 0)
+        {
+            await topics.UpdateOnlyAsync(
+                () => new Topic
+                {
+                    LastPosted = null,
+                    LastMessageID = null,
+                    LastUserID = null,
+                    LastUserName = null,
+                    LastUserDisplayName = null,
+                    LastMessageFlags = null,
+                    NumPosts = 0
+                },
+                t => t.ID == message.TopicID);
+        }
+        else
+        {
+            await topics.UpdateLastPostAsync(message.TopicID);
+        }
+
+        BoardContext.Current.GetRepository<Forum>().UpdateLastPost(forumId);
+
+        BoardContext.Current.Get<IRaiseEvent>().Raise(new UpdateForumStatsEvent(forumId));
     }
 
     /// <summary>

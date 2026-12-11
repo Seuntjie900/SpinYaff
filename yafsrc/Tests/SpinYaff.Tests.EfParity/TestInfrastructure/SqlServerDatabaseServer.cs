@@ -62,8 +62,17 @@ public sealed partial class SqlServerDatabaseServer : DatabaseServer
     public override IYafDbProvider EfProvider { get; } = new SqlServerYafDbProvider();
 
     /// <inheritdoc />
+    /// <remarks>
+    /// The working database is restored before every run while the forum of the tests is open: a connection that
+    /// opens in the moment it is single user fails, and with the pool blocking period SqlClient then fails the next
+    /// opens of the pool with that error without asking the server (the next run's operation, seconds later).
+    /// </remarks>
     public override string ConnectionString =>
-        Environment.GetEnvironmentVariable("YAF_TEST_SQLSERVER") is { Length: > 0 } value ? value : DefaultConnectionString;
+        new SqlConnectionStringBuilder(
+            Environment.GetEnvironmentVariable("YAF_TEST_SQLSERVER") is { Length: > 0 } value ? value : DefaultConnectionString)
+        {
+            PoolBlockingPeriod = PoolBlockingPeriod.NeverBlock
+        }.ConnectionString;
 
     /// <inheritdoc />
     public override string TablesSql => "select name from sys.tables where schema_id = schema_id('dbo') order by name";

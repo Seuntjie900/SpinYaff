@@ -24,6 +24,8 @@
 
 using System.Collections.Generic;
 
+using Microsoft.Playwright;
+
 namespace SpinYaff.Tests.LighthouseTests;
 
 /// <summary>
@@ -67,11 +69,31 @@ public class PageTests : Setup
     /// <param name="path">The relative url of the page.</param>
     /// <param name="indexable">If the page can be indexed by search engines, only then the seo score is checked.</param>
     [TestCaseSource(nameof(Pages))]
-    public Task PagePerformanceTest(string path, bool indexable)
+    public async Task PagePerformanceTest(string path, bool indexable)
     {
-        return this.AuditAsync(
-            path.Replace("{forumId}", this.TestSettings.TestForumId.ToString())
-                .Replace("{topicId}", this.TestSettings.TestTopicId.ToString()),
-            indexable);
+        path = path.Replace("{forumId}", this.TestSettings.TestForumId.ToString())
+            .Replace("{topicId}", this.TestSettings.TestTopicId.ToString());
+
+        await this.WarmUpAsync(path);
+
+        await this.AuditAsync(path, indexable);
+    }
+
+    /// <summary>
+    /// Opens the page once before the audit, so the audit doesn't measure the first request of the
+    /// page on the server (compiling the view, filling the caches), like the logged-in pages, which
+    /// are opened before their audit to check the access.
+    /// </summary>
+    /// <param name="path">The relative url of the page.</param>
+    private async Task WarmUpAsync(string path)
+    {
+        using var playwright = await Playwright.CreateAsync();
+
+        await using var request = await playwright.APIRequest.NewContextAsync(
+            new APIRequestNewContextOptions { IgnoreHTTPSErrors = true });
+
+        var response = await request.GetAsync($"{this.TestSettings.TestForumUrl}{path.TrimStart('/')}");
+
+        Assert.That(response.Ok, Is.True, $"/{path} answered {response.Status} before the audit");
     }
 }

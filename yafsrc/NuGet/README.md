@@ -1,6 +1,6 @@
-![SpinYaff logo](https://raw.githubusercontent.com/Seuntjie900/YAFNET/master/yafsrc/SpinYaff/wwwroot/images/Logos/YAFLogo.svg)
+![SpinYaff logo](https://raw.githubusercontent.com/Seuntjie900/SpinYaff/master/yafsrc/SpinYaff/wwwroot/images/Logos/YAFLogo.svg)
 
-[![License](https://img.shields.io/github/license/Seuntjie900/YAFNET)](https://github.com/Seuntjie900/YAFNET/blob/master/LICENSE.md)
+[![License](https://img.shields.io/github/license/Seuntjie900/SpinYaff)](https://github.com/Seuntjie900/SpinYaff/blob/master/LICENSE.md)
 [![NuGet](https://img.shields.io/nuget/v/SpinYaff.Core.svg)](https://www.nuget.org/packages/SpinYaff.Core)
 
 **SpinYaff** is an open source forum for ASP.NET Core. This package is one of the libraries that make up SpinYaff 4.x.
@@ -39,13 +39,13 @@ Then register the forum in your `Program.cs` as described in the [SpinYaff.Razor
 
 ## Documentation
 
-- [Source code](https://github.com/Seuntjie900/YAFNET)
+- [Source code](https://github.com/Seuntjie900/SpinYaff)
 - The YAF.NET documentation mostly applies: [installation](https://github.com/YAFNET/YAFNET/wiki#getting-started), [upgrade from YAF.NET 3.x or older](https://github.com/YAFNET/YAFNET/wiki/Upgrade-to-YAF-v4), [troubleshooting](https://github.com/YAFNET/YAFNET/wiki/Troubleshooting)
 
 ## Support
 
-- Report bugs and request features of SpinYaff in the [issue tracker of the fork](https://github.com/Seuntjie900/YAFNET/issues), not at YAF.NET.
+- Report bugs and request features of SpinYaff in the [issue tracker of the fork](https://github.com/Seuntjie900/SpinYaff/issues), not at YAF.NET.
 
 ## License
 
-SpinYaff, like YAF.NET, is licensed under the [Apache License 2.0](https://github.com/Seuntjie900/YAFNET/blob/master/LICENSE.md).
+SpinYaff, like YAF.NET, is licensed under the [Apache License 2.0](https://github.com/Seuntjie900/SpinYaff/blob/master/LICENSE.md).

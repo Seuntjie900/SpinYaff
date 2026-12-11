@@ -36,8 +36,8 @@
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.md</PackageLicenseFile>
 		<Authors>Ingo Herbote</Authors>
-		<PackageProjectUrl>https://github.com/Seuntjie900/YAFNET</PackageProjectUrl>
-		<RepositoryUrl>https://github.com/Seuntjie900/YAFNET</RepositoryUrl>
+		<PackageProjectUrl>https://github.com/Seuntjie900/SpinYaff</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/Seuntjie900/SpinYaff</RepositoryUrl>
 	</PropertyGroup>
 
 	<UsingTask TaskName="ExtractReleaseNotes" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
@@ -104,7 +104,7 @@ if (ReleaseNotes.Length > 30000)
 	  <PrivateAssets>all</PrivateAssets>
 	  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 	</PackageReference>
-	<PackageReference Include="Microsoft.Extensions.FileProviders.Embedded" version="10.0.15" />
+	<PackageReference Include="Microsoft.Extensions.FileProviders.Embedded" version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>

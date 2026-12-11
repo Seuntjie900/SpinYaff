@@ -68,23 +68,23 @@ jobs:
           - name: SqlServer
             slnx: SpinYaff-SqlServer.slnx
             appsettings: appsettings-SqlServer.json
-            zipPrefix: YAF.SqlServer
+            zipPrefix: SpinYaff.SqlServer
           - name: MySql
             slnx: SpinYaff-MySql.slnx
             appsettings: appsettings-MySql.json
-            zipPrefix: YAF.MySql
+            zipPrefix: SpinYaff.MySql
           - name: PostgreSQL
             slnx: SpinYaff-PostgreSQL.slnx
             appsettings: appsettings-PostgreSQL.json
-            zipPrefix: YAF.PostgreSQL
+            zipPrefix: SpinYaff.PostgreSQL
           - name: Sqlite
             slnx: SpinYaff-Sqlite.slnx
             appsettings: appsettings-Sqlite.json
-            zipPrefix: YAF.Sqlite
+            zipPrefix: SpinYaff.Sqlite
           - name: SqliteData
             slnx: SpinYaff-SqliteData.slnx
             appsettings: appsettings-SqliteData.json
-            zipPrefix: YAF.SqliteData
+            zipPrefix: SpinYaff.SqliteData
     steps:
       - name: Checkout master
         uses: actions/checkout@v7

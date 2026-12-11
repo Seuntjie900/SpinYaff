@@ -10,10 +10,10 @@
     <readme>README.md</readme>
     <license type="file">LICENSE.md</license>
     <icon>yaf.png</icon>
-    <projectUrl>https://github.com/Seuntjie900/YAFNET</projectUrl>
+    <projectUrl>https://github.com/Seuntjie900/SpinYaff</projectUrl>
     <description>SpinYaff data provider for MySQL and MariaDB (Entity Framework Core). SpinYaff is based on YAF.NET (YetAnotherForum.NET).</description>
     <tags>forums spinyaff yaf yaf.net forum</tags>
-    <repository type="git" url="https://github.com/Seuntjie900/YAFNET" />
+    <repository type="git" url="https://github.com/Seuntjie900/SpinYaff" />
     <dependencies>
       <group targetFramework="net10.0">
         <dependency id="SpinYaff.Data.EF" version="[4.1.1]" exclude="Build,Analyzers" />

@@ -97,7 +97,16 @@ public class LoadPageRequestInformation : IHandleEvent<InitPageLoadEvent>, IHave
 
         var isSearchEngine = UserAgentHelper.SearchEngineSpiderName(userAgent);
 
-        var doNotTrack = !this.Get<BoardSettings>().ShowCrawlersInActiveList && isSearchEngine;
+        // the requests of a page in the background (the real-time updates and the lazy loading of the forum list)
+        // don't change the location of the user: the user is still on the page that was opened last (a page of
+        // the index still open in another tab moved the user away from the topic of the "users browsing this topic")
+        var isBackgroundRequest = this.HttpRequestBase is not null
+                                  && string.Equals(
+                                      this.HttpRequestBase.Headers.XRequestedWith.ToString(),
+                                      "XMLHttpRequest",
+                                      System.StringComparison.OrdinalIgnoreCase);
+
+        var doNotTrack = (!this.Get<BoardSettings>().ShowCrawlersInActiveList && isSearchEngine) || isBackgroundRequest;
 
         @event.UserRequestData.DontTrack = doNotTrack;
         @event.UserRequestData.UserAgent = userAgent;

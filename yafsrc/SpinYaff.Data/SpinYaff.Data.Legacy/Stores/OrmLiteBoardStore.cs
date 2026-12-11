@@ -315,7 +315,7 @@ internal class OrmLiteBoardStore : IBoardStore
             """
             😎 Thank you for installing SpinYaff, a fork of [url=https://github.com/YAFNET/YAFNET]YAF.NET[/url].
 
-            If you found any issues or have problems use the GitHub Issue tracker on the [url=https://github.com/Seuntjie900/YAFNET/issues]Project Site[/url]
+            If you found any issues or have problems use the GitHub Issue tracker on the [url=https://github.com/Seuntjie900/SpinYaff/issues]Project Site[/url]
             """,
             adminUser,
             0,

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Loaded into the forum by ASPNETCORE_HOSTINGSTARTUPASSEMBLIES=PerfProbe (the dll is copied next to the forum's dll).
+    It references only the ASP.NET Core framework: OrmLite and EF Core are reached by reflection / DiagnosticListener,
+    so the same dll works with the OrmLite baseline and the EF forum.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>PerfProbe</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+</Project>

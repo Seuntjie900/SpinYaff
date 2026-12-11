@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Seuntjie900/YAFNET/master/yafsrc/SpinYaff/wwwroot/images/Logos/YAFLogo.svg" alt="SpinYaff logo" width="400">
+  <img src="https://raw.githubusercontent.com/Seuntjie900/SpinYaff/master/yafsrc/SpinYaff/wwwroot/images/Logos/YAFLogo.svg" alt="SpinYaff logo" width="400">
 </p>
 
 <p align="center">
-  <a href="LICENSE.md"><img src="https://img.shields.io/github/license/Seuntjie900/YAFNET" alt="license"></a>
-  <a href="https://github.com/Seuntjie900/YAFNET/actions/workflows/build.yml"><img src="https://github.com/Seuntjie900/YAFNET/actions/workflows/build.yml/badge.svg" alt="build status"></a>
+  <a href="LICENSE.md"><img src="https://img.shields.io/github/license/Seuntjie900/SpinYaff" alt="license"></a>
+  <a href="https://github.com/Seuntjie900/SpinYaff/actions/workflows/build.yml"><img src="https://github.com/Seuntjie900/SpinYaff/actions/workflows/build.yml/badge.svg" alt="build status"></a>
 </p>
 
 **SpinYaff** is an open source forum for ASP.NET Core.
@@ -29,7 +29,7 @@ See a live YAF.NET forum in action at the [YAF.NET community support forum](http
 
 | Version   | Platform                       | Branch                                                 | Status         |
 |-----------|--------------------------------|--------------------------------------------------------|----------------|
-| SpinYaff 4.x   | ASP.NET Core / .NET 10 or 11   | [`master`](https://github.com/Seuntjie900/YAFNET)      | in development |
+| SpinYaff 4.x   | ASP.NET Core / .NET 10 or 11   | [`master`](https://github.com/Seuntjie900/SpinYaff)      | in development |
 | YAF.NET 3.2.x  | ASP.NET / .NET Framework 4.8.1 | [`netfx` of YAF.NET](https://github.com/YAFNET/YAFNET/tree/netfx) | upstream |
 
 SpinYaff supports the following databases:
@@ -140,7 +140,7 @@ See [BUILDING.md](BUILDING.md) and the YAF.NET wiki for the full instructions: [
 
 ## Support
 
-- Report bugs and request features of SpinYaff in the [issue tracker of the fork](https://github.com/Seuntjie900/YAFNET/issues), not at YAF.NET.
+- Report bugs and request features of SpinYaff in the [issue tracker of the fork](https://github.com/Seuntjie900/SpinYaff/issues), not at YAF.NET.
 - For YAF.NET itself: the [YAF.NET support forum](https://yetanotherforum.net/Forums) and the [YAF.NET issue tracker](https://github.com/YAFNET/YAFNET/issues).
 - Read the [YAF.NET wiki](https://github.com/YAFNET/YAFNET/wiki) for documentation.
 
