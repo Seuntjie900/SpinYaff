@@ -36,6 +36,7 @@ YetAnotherForum.NET Changelog
 * Post topic / Edit message: an existing tag chosen from the list of the tags input was saved with its id as the name (e.g. the tag "1"), now with its name
 * Post topic / Edit message: a tag that was just added to a topic was not found in the tags input of other topics for up to 5 minutes, and a tag deleted in Admin > Tags was still listed (the tag list was cached)
 * Admin > Dashboard > Who is Online: on phones the IP address and the "Add Banned IP Address" button were cut off at a long (IPv6) address, on large screens the address was next to the name or below the location depending on the length of the texts; now the address is always below the location, wraps when it is long, shows the active requests as a badge (the text is the tooltip) and the ban button shows only its icon on phones
+* Admin > Edit user > Attachments: the pager counted the attachments of the admin who opened the page instead of the ones of the edited user, so it showed the wrong number of pages (none when the admin had no attachments)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes
