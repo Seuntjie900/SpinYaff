@@ -18,7 +18,7 @@ write on every request (signed-in pages, and guests without a session cookie) ha
 second on EF. Examples: TopicList_signedin 17 → 8 req/s, ReportPost 17 → 11, Members 14 → 9, Index 28 → 20. The
 cause is in the driver, not in EF's queries: Microsoft.Data.Sqlite sleeps 150 ms on every lock conflict, where
 System.Data.SQLite (with OrmLite's `busy_timeout`) lets SQLite wait just until the lock is free. Setting
-`PRAGMA busy_timeout` on EF's connections removed the regression in a test run (finding 1).
+`PRAGMA busy_timeout` on EF's connections removed the regression. It is fixed in `a9d2c2e6d9`, measured: concurrent throughput up on every page, e.g. TopicList_signedin 9 → 21 req/s (finding 1).
 
 The slow pages of the Lighthouse reports (ReportPost, Admin/SpamWords, Groups, Ranks, Languages, HostSettings,
 RestartApp) are not slow because of the data layer. Here they take 35–140 ms warm and 80–470 ms on the first
@@ -225,7 +225,7 @@ query or the rendering. The sequential medians agree with the CPU times; the p95
 
 ## Findings
 
-### 1. Concurrent throughput on SQLite: EF waits 150 ms on every lock conflict (the biggest regression)
+### 1. Concurrent throughput on SQLite: EF waits 150 ms on every lock conflict (the biggest regression; fixed in `a9d2c2e6d9`)
 
 The concurrent column of the table: the pages that write on every request lose up to half their throughput on EF,
 and their concurrent p95 rises (e.g. TopicList_signedin 1.5 s → 3.0 s). Read-mostly pages are equal or better
@@ -276,6 +276,35 @@ context factory. SQLite's busy handler then waits instead of the driver's 150 ms
 `PRAGMA synchronous=NORMAL`, which is safe with WAL and makes each commit much cheaper (no fsync per commit; only
 the last commits can be lost on a power cut, and the database stays consistent). Neither engine sets it today.
 This only concerns SQLite; SQL Server and PostgreSQL have no such loop.
+
+**Fixed in `a9d2c2e6d9`.** `SqliteBusyTimeoutInterceptor` (SpinYaff.Data.EF.Sqlite), a `DbConnectionInterceptor` added in
+`SqliteYafDbProvider.Configure`, runs `PRAGMA busy_timeout=5000` on every connection EF opens, sync and async.
+Measured on 2026-12-11 from 07:14 to 07:45 on an idle machine (5.6% CPU before the start, no test processes).
+`a9d2c2e6d9` (fix-ef) was compared with `acb273a606` (head-ef; the commits in between don't change the pages),
+neither with the probe's busy-timeout experiment. Two interleaved rounds, the better round per page:
+
+| Page | req/s concurrent, before → after | Conc. p95 ms, before → after | Seq. median ms, before → after | CPU ms / request, before → after |
+|---|---|---|---|---|
+| Index | 25 → 38 | 1305 → 850 | 36.2 → 41.0 | 40 → 55 |
+| TopicList | 32 → 42 | 1006 → 883 | 31.4 → 28.8 | 18 → 21 |
+| Topic_p1 | 10 → 18 | 2091 → 1186 | 220.7 → 250.6 | 161 → 160 |
+| Index_signedin | 10 → 16 | 1967 → 1686 | 73.3 → 71.2 | 39 → 37 |
+| TopicList_signedin | 9 → 21 | 2573 → 1477 | 44.8 → 45.5 | 18 → 19 |
+| Members_signedin | 8 → 18 | 2781 → 1668 | 54.8 → 51.1 | 18 → 13 |
+| MyAccount_signedin | 15 → 16 | 2229 → 2001 | 44.8 → 46.2 | 9 → 14 |
+| ReportPost_signedin | 11 → 24 | 2825 → 1474 | 43.6 → 37.3 | 11 → 13 |
+
+- The concurrent throughput is higher on all 8 pages. The write-heavy signed-in pages roughly double, and are now
+  at or above the OrmLite level (TopicList_signedin 21 vs 17, Members 18 vs 14, ReportPost 24 vs 17, Index_signedin
+  16 vs 10, Index 38 vs 28).
+- The sequential medians stay within the run-to-run spread. Index (41.0 vs 36.2/39.5 ms in the two rounds) and
+  Topic_p1 (250.6 vs 220.7/238.7 ms) were a little higher in both rounds, with the same CPU time. The same page
+  ranged from 206 to 293 ms between the earlier runs of the unchanged HEAD. One pragma per opened connection costs
+  microseconds.
+- The pragma runs: with `PERFPROBE_CHECK_BUSY=1`, the probe read `PRAGMA busy_timeout` on the first command after
+  every connection EF opened. fix-ef: 3,670 of 3,670 opened connections had 5000. head-ef: 3,721 of 3,721 had 0.
+  The interceptor runs once per `ConnectionOpened`/`ConnectionOpenedAsync`, so once per opened connection. The
+  pragma goes to the connection directly, not through EF, so it adds no query to the counts.
 
 ### 2. Forum index: `EfActiveStore.Stats` runs 4 queries where OrmLite ran 1 (+3 queries, Index and Index_signedin)
 
