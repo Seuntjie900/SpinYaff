@@ -367,6 +367,9 @@ internal static class Probe
                     adoHook,
                     adoCommands = Interlocked.Read(ref adoCommands),
                     adoEvents = AdoEvents,
+                    connectionOpens = Interlocked.Read(ref connectionOpens),
+                    busyChecks = Interlocked.Read(ref busyChecks),
+                    busyTimeoutValues = BusyTimeoutValues,
                     pages = Pages.ToDictionary(
                         p => p.Key,
                         p =>
@@ -432,6 +435,21 @@ internal static class Probe
     internal static readonly string BusyTimeout =
         int.TryParse(Environment.GetEnvironmentVariable("PERFPROBE_SQLITE_BUSY_TIMEOUT"), out var ms) ? ms.ToString(System.Globalization.CultureInfo.InvariantCulture) : null;
 
+    /// <summary>
+    /// A check, off by default: PERFPROBE_CHECK_BUSY=1 counts the connections EF opens and reads
+    /// <c>PRAGMA busy_timeout</c> on the first command after each open (the value the forum's own interceptor set).
+    /// The read is not counted as a query.
+    /// </summary>
+    internal static readonly bool CheckBusy = Environment.GetEnvironmentVariable("PERFPROBE_CHECK_BUSY") == "1";
+
+    internal static long connectionOpens;
+
+    internal static long busyChecks;
+
+    internal static readonly ConcurrentDictionary<string, long> BusyTimeoutValues = new();
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<DbConnection, object> JustOpened = new();
+
     private sealed class ListenerObserver : IObserver<DiagnosticListener>
     {
         public void OnNext(DiagnosticListener value)
@@ -442,7 +460,7 @@ internal static class Probe
                     new EventObserver(),
                     name => name.EndsWith(".CommandExecuted", StringComparison.Ordinal)
                             || name.EndsWith(".CommandError", StringComparison.Ordinal)
-                            || (BusyTimeout is not null && name.EndsWith(".ConnectionOpened", StringComparison.Ordinal)));
+                            || ((BusyTimeout is not null || CheckBusy) && name.EndsWith(".ConnectionOpened", StringComparison.Ordinal)));
             }
         }
 
@@ -471,6 +489,17 @@ internal static class Probe
 
             if (value.Key.EndsWith(".ConnectionOpened", StringComparison.Ordinal))
             {
+                if (CheckBusy && value.Value.GetType().GetProperty("Connection")?.GetValue(value.Value) is DbConnection opened)
+                {
+                    Interlocked.Increment(ref connectionOpens);
+                    JustOpened.AddOrUpdate(opened, null);
+                }
+
+                if (BusyTimeout is null)
+                {
+                    return;
+                }
+
                 if (value.Value.GetType().GetProperty("Connection")?.GetValue(value.Value) is DbConnection connection
                     && connection.GetType().Name == "SqliteConnection")
                 {
@@ -488,6 +517,25 @@ internal static class Probe
 
             var command = commandProperty?.GetValue(value.Value) as DbCommand;
             var duration = durationProperty?.GetValue(value.Value) is TimeSpan d ? d : TimeSpan.Zero;
+
+            if (CheckBusy && command?.Connection is { } used && JustOpened.Remove(used))
+            {
+                string timeout;
+
+                try
+                {
+                    using var read = used.CreateCommand();
+                    read.CommandText = "PRAGMA busy_timeout;";
+                    timeout = Convert.ToString(read.ExecuteScalar(), System.Globalization.CultureInfo.InvariantCulture);
+                }
+                catch (Exception e)
+                {
+                    timeout = "error: " + e.GetType().Name;
+                }
+
+                Interlocked.Increment(ref busyChecks);
+                BusyTimeoutValues.AddOrUpdate(timeout, 1, (_, n) => n + 1);
+            }
 
             Interlocked.Increment(ref efCommands);
             Record(

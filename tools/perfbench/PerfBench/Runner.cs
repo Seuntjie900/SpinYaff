@@ -52,6 +52,13 @@ internal sealed partial class Runner
         result.OrmLiteHook = stats["ormLiteHook"]!.GetValue<string>();
         result.AdoCommands = stats["adoCommands"]?.GetValue<long>() ?? 0;
         result.WorkingSetMb = stats["memory"]!["workingSetBytes"]!.GetValue<long>() / 1024.0 / 1024.0;
+
+        // PERFPROBE_CHECK_BUSY=1: the connections EF opened and the busy_timeout their first command saw
+        if (stats["connectionOpens"]?.GetValue<long>() is > 0 and var opens)
+        {
+            result.BusyCheck = $"connections opened {opens}, checked {stats["busyChecks"]}, busy_timeout values {stats["busyTimeoutValues"]?.ToJsonString()}";
+            Console.WriteLine($"[{this.options.Label}] {result.BusyCheck}");
+        }
         result.Finished = DateTime.UtcNow;
 
         return result;
@@ -426,6 +433,8 @@ internal sealed class RunResult
     public long AdoCommands { get; set; }
 
     public double WorkingSetMb { get; set; }
+
+    public string BusyCheck { get; set; }
 
     public List<PageResult> Pages { get; set; } = [];
 }
