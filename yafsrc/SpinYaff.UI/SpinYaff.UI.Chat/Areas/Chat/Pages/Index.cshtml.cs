@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 BjÃ¸rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -22,25 +22,26 @@
  * under the License.
  */
 
+namespace SpinYaff.UI.Chat.Areas.Chat.Pages;
+
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.EntityFrameworkCore;
 
-using ServiceStack.OrmLite;
-
-using YAF.Core.Context;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
-
-namespace YAF.UI.Chat.Areas.Chat.Pages;
+using SpinYaff.Core.Context;
+using SpinYaff.Data.EF;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
 /// <summary>
-/// Class ChatModel.
+/// The chat page.
 /// Implements the <see cref="PageModel" />
 /// Implements the <see cref="IHaveServiceLocator" />
 /// </summary>
@@ -68,7 +69,7 @@ public class ChatModel : PageModel, IHaveServiceLocator
     /// Shows the chat (members only).
     /// </summary>
     /// <returns>The page, or the login page for guests.</returns>
-    public IActionResult OnGet()
+    public async Task<IActionResult> OnGetAsync()
     {
         if (BoardContext.Current.IsGuest)
         {
@@ -77,23 +78,21 @@ public class ChatModel : PageModel, IHaveServiceLocator
 
         this.CanSend = ChatRules.CanSendMessages(BoardContext.Current.IsGuest, BoardContext.Current.IsSuspendedNow);
 
-        // Inject Table
-        this.Get<IDbAccess>().Execute(db => db.Connection.CreateTableIfNotExists<ChatMessage>());
+        var boardId = BoardContext.Current.BoardSettings.BoardId;
 
-        var expression = OrmLiteConfig.DialectProvider.SqlExpression<ChatMessage>();
+        await using var db = this.Get<IYafExtensionDbContextFactory<ChatDbContext>>().CreateDbContext();
 
-        // the latest messages (all messages of all years were loaded, in the order of the database)
-        expression.Join<ChatMessage, User>((msg, usr) => msg.UserId == usr.ID)
-            .Where<ChatMessage>(msg => msg.BoardId == BoardContext.Current.BoardSettings.BoardId)
-            .OrderByDescending<ChatMessage>(msg => msg.Created)
-            .Limit(ChatRules.MessagesShown);
-
-        var latest = this.GetRepository<ChatMessage>().DbAccess.Execute(
-            db => db.Connection.SelectMulti<ChatMessage, User>(expression));
+        // the latest messages of the board, with their users (a message of a deleted user is not shown)
+        var latest = await db.Messages.Where(m => m.BoardId == boardId)
+                         .Join(db.Users, m => m.UserId, u => u.ID, (m, u) => new { Message = m, User = u })
+                         .OrderByDescending(x => x.Message.Created)
+                         .ThenByDescending(x => x.Message.ID)
+                         .Take(ChatRules.MessagesShown)
+                         .ToListAsync();
 
         latest.Reverse();
 
-        this.Messages = latest;
+        this.Messages = [.. latest.Select(x => Tuple.Create(x.Message, x.User))];
 
         return this.Page();
     }

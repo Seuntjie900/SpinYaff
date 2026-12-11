@@ -27,8 +27,12 @@ namespace SpinYaff.Data.EF;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
 
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 
 /// <summary>
 /// The base of the context of an extension with its own tables (50-15), on the database of the forum:
@@ -92,6 +96,32 @@ public abstract class YafExtensionDbContext : DbContext
     /// <c>Microsoft.Data.SqlClient</c>, <c>Npgsql Data Provider</c>, ...), for SQL that differs between them.
     /// </summary>
     public string ProviderName => this.Provider.ProviderName;
+
+    /// <summary>
+    /// Gets the name of a table of the forum's database with the qualifier and the schema, delimited for raw SQL
+    /// (<c>ForumTable("ChatMessage")</c> is <c>[yaf_ChatMessage]</c> on SQL Server, <c>"yaf_ChatMessage"</c> on
+    /// PostgreSQL).
+    /// </summary>
+    /// <param name="name">The name without qualifier.</param>
+    /// <returns>The delimited name.</returns>
+    public string ForumTable(string name)
+    {
+        return this.GetService<ISqlGenerationHelper>().DelimitIdentifier(this.Names.Table(name), this.Names.Schema);
+    }
+
+    /// <summary>
+    /// Gets whether a table exists in the forum's database (e.g. a table of an older version of the extension).
+    /// </summary>
+    /// <param name="name">The name without qualifier.</param>
+    /// <param name="token">The cancellation token.</param>
+    /// <returns>Returns if the table exists.</returns>
+    public async Task<bool> ForumTableExistsAsync(string name, CancellationToken token = default)
+    {
+        var count = await this.Database.SqlQuery<int>(this.Provider.TableExistsQuery(this.Names.Table(name), this.Names.Schema))
+                        .ToListAsync(token);
+
+        return count.Single() > 0;
+    }
 
     /// <summary>
     /// Gets whether a type is an entity of the forum (the models of <c>SpinYaff.Types</c>).

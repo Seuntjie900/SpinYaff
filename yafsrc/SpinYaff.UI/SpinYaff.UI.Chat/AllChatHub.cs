@@ -28,23 +28,24 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Types.Interfaces;
-using YAF.Types.Extensions;
-using YAF.Types.Interfaces.Services;
-using YAF.Types.Models;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Data.EF;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Extensions;
+using SpinYaff.Types.Interfaces.Services;
+using SpinYaff.Types.Models;
 
-namespace YAF.UI.Chat;
+namespace SpinYaff.UI.Chat;
 
 /// <summary>
 /// Class AllChatHub.
 /// Implements the <see cref="Hub" />
-/// Implements the <see cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// Implements the <see cref="SpinYaff.Types.Interfaces.IHaveServiceLocator" />
 /// </summary>
 /// <seealso cref="Hub" />
-/// <seealso cref="YAF.Types.Interfaces.IHaveServiceLocator" />
+/// <seealso cref="SpinYaff.Types.Interfaces.IHaveServiceLocator" />
 [Authorize]
 public class AllChatHub : Hub, IHaveServiceLocator
 {
@@ -76,14 +77,19 @@ public class AllChatHub : Hub, IHaveServiceLocator
             return;
         }
 
-        await this.GetRepository<ChatMessage>().InsertAsync(
-            new ChatMessage
-            {
-                Message = body,
-                Created = currentDateTime,
-                UserId = BoardContext.Current.PageUserID,
-                BoardId = BoardContext.Current.BoardSettings.BoardId
-            });
+        await using (var db = this.Get<IYafExtensionDbContextFactory<ChatDbContext>>().CreateDbContext())
+        {
+            db.Messages.Add(
+                new ChatMessage
+                {
+                    Message = body,
+                    Created = currentDateTime,
+                    UserId = BoardContext.Current.PageUserID,
+                    BoardId = BoardContext.Current.BoardSettings.BoardId
+                });
+
+            await db.SaveChangesAsync();
+        }
 
         // the sender, every page decides itself if the message is its own (the message was shown as their own to all users)
         var user = BoardContext.Current.PageUser;

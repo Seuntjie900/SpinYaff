@@ -516,7 +516,9 @@ static class SpinYaff.Data.EF.Sqlite.SqliteYafDesignTime
 
 abstract class SpinYaff.Data.EF.YafExtensionDbContext : Microsoft.EntityFrameworkCore.DbContext, Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure<System.IServiceProvider>, Microsoft.EntityFrameworkCore.Infrastructure.IResettableService, Microsoft.EntityFrameworkCore.Internal.IDbContextDependencies, Microsoft.EntityFrameworkCore.Internal.IDbContextPoolable, Microsoft.EntityFrameworkCore.Internal.IDbSetCache, System.IAsyncDisposable, System.IDisposable
     System.String ExtensionName { get; }
+    System.String ForumTable(System.String name)
     System.String ProviderName { get; }
+    System.Threading.Tasks.Task<System.Boolean> ForumTableExistsAsync(System.String name, System.Threading.CancellationToken token = default)
     protected ctor(Microsoft.EntityFrameworkCore.DbContextOptions options)
     protected sealed override System.Void OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder modelBuilder)
     protected virtual System.Void OnExtensionModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder modelBuilder)

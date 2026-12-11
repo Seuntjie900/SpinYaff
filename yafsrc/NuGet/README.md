@@ -23,7 +23,7 @@ SpinYaff is a fork of [YAF.NET (YetAnotherForum.NET)](https://github.com/YAFNET/
 | [SpinYaff.Data.EF.Sqlite](https://www.nuget.org/packages/SpinYaff.Data.EF.Sqlite) | Data provider for SQLite (Microsoft.Data.Sqlite, also runs on ARM64) |
 | [SpinYaff.Data.Legacy](https://www.nuget.org/packages/SpinYaff.Data.Legacy) | Upgrade of databases from versions before the EF Core baseline, needed by every application |
 
-The optional chat UI is still the YAF.NET package [YAFNET.UI.Chat](https://www.nuget.org/packages/YAFNET.UI.Chat).
+The optional chat UI is the forum extension SpinYaff.UI.Chat (see its README; it replaces the YAF.NET package YAFNET.UI.Chat and copies its messages).
 
 ## Getting started
 

@@ -23,6 +23,7 @@
     <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF.Sqlite\SpinYaff.Data.EF.Sqlite.csproj" />
     <!-- 50-15: the tables of an extension (ExtensionDataTests) -->
     <ProjectReference Include="..\..\samples\SpinYaff.Sample.Extension\SpinYaff.Sample.Extension.csproj" />
+    <ProjectReference Include="..\..\SpinYaff.UI\SpinYaff.UI.Chat\SpinYaff.UI.Chat.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Update="expected-differences.*.json" CopyToOutputDirectory="Always" />

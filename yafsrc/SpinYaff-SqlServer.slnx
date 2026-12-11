@@ -31,4 +31,7 @@
   <Project Path="SpinYaff.Types/SpinYaff.Types.csproj" />
   <Project Path="SpinYaff.Web/SpinYaff.Web.csproj" />
   <Project DefaultStartup="true" Path="SpinYaff/SpinYaff-SqlServer.csproj" />
+  <Folder Name="/UI/">
+    <Project Path="SpinYaff.UI/SpinYaff.UI.Chat/SpinYaff.UI.Chat.csproj" />
+  </Folder>
 </Solution>

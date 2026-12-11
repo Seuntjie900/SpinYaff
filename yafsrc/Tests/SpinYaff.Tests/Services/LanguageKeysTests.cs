@@ -54,7 +54,7 @@ public partial class LanguageKeysTests
         foreach (var folder in new[]
                  {
                      "SpinYaff.Core", "SpinYaff.Web", Path.Combine("SpinYaff", "Pages"),
-                     Path.Combine("SpinYaff.UI", "YAFNET.UI.Chat", "Areas")
+                     Path.Combine("SpinYaff.UI", "SpinYaff.UI.Chat", "Areas")
                  })
         {
             foreach (var file in Directory.EnumerateFiles(Path.Combine(root, folder), "*.*", SearchOption.AllDirectories)
