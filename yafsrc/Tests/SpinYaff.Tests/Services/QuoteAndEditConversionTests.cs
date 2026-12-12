@@ -382,6 +382,28 @@ public class QuoteAndEditConversionTests
         html.Should().Contain("<strong>World</strong>").And.Contain("href=\"https://example.com\"");
     }
 
+    [Test]
+    [Description("The code of a code block is never shown as html, also when it was saved unencoded")]
+    [TestCase("[code]<script>alert(1)</script>[/code]")]
+    [TestCase("[code=cs]<script>alert(1)</script>[/code]")]
+    [TestCase("[code=stacktrace]<script>alert(1)</script>[/code]")]
+    [TestCase("[code]&lt;script&gt;alert(1)&lt;/script&gt;[/code]")]
+    public async Task Code_Block_Is_Never_Html_Test(string message)
+    {
+        var html = await this.FormatAsync(message);
+
+        html.Should().Contain("<pre").And.NotContain("<script").And.Contain("script").And.Contain("alert(1)");
+    }
+
+    [Test]
+    [Description("Code saved encoded is shown as it was typed, an entity typed in the code stays an entity")]
+    public async Task Code_Block_Encoded_Test()
+    {
+        var html = await this.FormatAsync("[code]&lt;b&gt;x&lt;/b&gt; &amp;lt;[/code]");
+
+        html.Should().Contain("<!---->&lt;b&gt;x&lt;/b&gt; &amp;lt;<!---->");
+    }
+
     private IBBCodeService Service => this.board.Resolve<IBBCodeService>();
 
     private static void AssertBalanced(string html)
