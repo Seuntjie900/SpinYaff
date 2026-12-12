@@ -25,6 +25,7 @@
 namespace SpinYaff.Pages.Admin.EditUser;
 
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -235,7 +236,7 @@ public class UsersProfileModel : AdminPage
         this.Input.Birthday =
             this.EditUser.Item2.Profile_Birthday.HasValue && this.EditUser.Item2.Profile_Birthday.Value >
             DateTimeHelper.SqlDbMinTime()
-                ? this.EditUser.Item2.Profile_Birthday.Value.Date.ToString("yyyy-MM-dd")
+                ? this.EditUser.Item2.Profile_Birthday.Value.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
                 : string.Empty;
 
         this.Input.DisplayName = this.EditUser.Item1.DisplayName;

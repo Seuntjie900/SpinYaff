@@ -238,7 +238,7 @@ public class EditProfileModel : ProfilePage
         this.Input.Birthday =
             this.PageBoardContext.MembershipUser.Profile_Birthday.HasValue && this.PageBoardContext.MembershipUser.Profile_Birthday.Value >
             DateTimeHelper.SqlDbMinTime()
-                ? this.PageBoardContext.MembershipUser.Profile_Birthday.Value.Date.ToString("yyyy-MM-dd")
+                ? this.PageBoardContext.MembershipUser.Profile_Birthday.Value.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
                 : string.Empty;
 
         this.Input.DisplayName = this.PageBoardContext.PageUser.DisplayName;
