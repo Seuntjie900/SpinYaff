@@ -53,6 +53,15 @@ public static class AlphaSortHtmlHelper
         var buttonGroup = new TagBuilder(HtmlTag.Div);
         buttonGroup.AddCssClass("btn-group mb-3 d-none d-md-block");
 
+        // the link to all members (no letter selected)
+        var allLink = new TagBuilder(HtmlTag.A);
+
+        allLink.MergeAttribute(HtmlAttribute.Href, context.Get<ILinkBuilder>().GetLink(ForumPages.Members));
+        allLink.InnerHtml.Append(context.Get<ILocalization>().GetText("MEMBERS", "ALL"));
+        allLink.AddCssClass(currentLetter == char.MinValue ? "btn btn-secondary active" : "btn btn-secondary");
+
+        buttonGroup.InnerHtml.AppendHtml(allLink);
+
         // get the localized character set
         var charSet = context.Get<ILocalization>().GetText("LANGUAGE", "CHARSET").Split('/');
 

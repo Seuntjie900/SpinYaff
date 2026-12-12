@@ -1240,9 +1240,19 @@ internal class OrmLiteUserStore : IUserStore
                             expression.And<User>(u => u.Name.Contains(name) || u.DisplayName.Contains(name));
                         }
                     }
+                    else if (startLetter == '#')
+                    {
+                        // the names that are listed under none of the letters
+                        var noLetter = StartsWithNoneOf(BoardContext.Current.Get<ILocalization>().GetText("LANGUAGE", "CHARSET"));
+
+                        if (noLetter is not null)
+                        {
+                            expression.And(noLetter);
+                        }
+                    }
                     else
                     {
-                        var startsWith = startLetter == '#' ? string.Empty : startLetter.ToString();
+                        var startsWith = startLetter.ToString();
 
                         expression.And<User>(u => u.Name.StartsWith(startsWith) ||
                                                   u.DisplayName.StartsWith(startsWith));
@@ -1376,5 +1386,37 @@ internal class OrmLiteUserStore : IUserStore
 
                     return db.Connection.Select<PagedUser>(expression);
                 });
+    }
+
+    /// <summary>
+    /// The users whose user name and display name start with none of the letters of the character set (the letter
+    /// "#" of the members list: digits, symbols and letters of other alphabets).
+    /// </summary>
+    /// <param name="charSet">The character set of the language (<c>LANGUAGE.CHARSET</c>, e.g. "ABC/#").</param>
+    /// <returns>The filter, or null without letters.</returns>
+    private static Expression<Func<User, bool>> StartsWithNoneOf(string charSet)
+    {
+        var user = Expression.Parameter(typeof(User), "u");
+        var startsWith = typeof(string).GetMethod(nameof(string.StartsWith), [typeof(string)])!;
+
+        // both cases, "like" is case-sensitive on PostgreSQL
+        var letters = charSet.Where(c => c is not '#' and not '/')
+            .SelectMany(c => new[] { char.ToUpperInvariant(c), char.ToLowerInvariant(c) }).Distinct()
+            .Select(c => c.ToString()).ToList();
+
+        if (letters.Count == 0)
+        {
+            return null;
+        }
+
+        Expression NoneOf(Expression column) =>
+            letters.Select(Expression (l) => Expression.Not(Expression.Call(column, startsWith, Expression.Constant(l))))
+                .Aggregate(Expression.AndAlso);
+
+        var body = Expression.OrElse(
+            NoneOf(Expression.Property(user, nameof(User.Name))),
+            NoneOf(Expression.Property(user, nameof(User.DisplayName))));
+
+        return Expression.Lambda<Func<User, bool>>(body, user);
     }
 }

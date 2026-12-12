@@ -31,6 +31,7 @@ using System;
 using System.Collections.Generic;
 using System.Dynamic;
 using System.IO;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Hosting;
@@ -1036,9 +1037,21 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
                 rows = rows.Where(x => x.u.Name.Contains(name) || x.u.DisplayName.Contains(name));
             }
         }
+        else if (startLetter == '#')
+        {
+            // the names that are listed under none of the letters
+            var noLetter = StartsWithNoneOf(BoardContext.Current.Get<ILocalization>().GetText("LANGUAGE", "CHARSET"));
+
+            if (noLetter is not null)
+            {
+                var users = context.Set<User>().Where(noLetter).Select(u => u.ID);
+
+                rows = rows.Where(x => users.Contains(x.u.ID));
+            }
+        }
         else
         {
-            var startsWith = startLetter == '#' ? string.Empty : startLetter.ToString();
+            var startsWith = startLetter.ToString();
 
             rows = rows.Where(x => x.u.Name.StartsWith(startsWith) || x.u.DisplayName.StartsWith(startsWith));
         }
@@ -1124,5 +1137,37 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
                         TotalRows = total.Count()
                     }).OrmLitePage(pageIndex, pageSize)
         ];
+    }
+
+    /// <summary>
+    /// The users whose user name and display name start with none of the letters of the character set (the letter
+    /// "#" of the members list: digits, symbols and letters of other alphabets).
+    /// </summary>
+    /// <param name="charSet">The character set of the language (<c>LANGUAGE.CHARSET</c>, e.g. "ABC/#").</param>
+    /// <returns>The filter, or null without letters.</returns>
+    private static Expression<Func<User, bool>> StartsWithNoneOf(string charSet)
+    {
+        var user = Expression.Parameter(typeof(User), "u");
+        var startsWith = typeof(string).GetMethod(nameof(string.StartsWith), [typeof(string)])!;
+
+        // both cases, "like" is case-sensitive on PostgreSQL
+        var letters = charSet.Where(c => c is not '#' and not '/')
+            .SelectMany(c => new[] { char.ToUpperInvariant(c), char.ToLowerInvariant(c) }).Distinct()
+            .Select(c => c.ToString()).ToList();
+
+        if (letters.Count == 0)
+        {
+            return null;
+        }
+
+        Expression NoneOf(Expression column) =>
+            letters.Select(Expression (l) => Expression.Not(Expression.Call(column, startsWith, Expression.Constant(l))))
+                .Aggregate(Expression.AndAlso);
+
+        var body = Expression.OrElse(
+            NoneOf(Expression.Property(user, nameof(User.Name))),
+            NoneOf(Expression.Property(user, nameof(User.DisplayName))));
+
+        return Expression.Lambda<Func<User, bool>>(body, user);
     }
 }
