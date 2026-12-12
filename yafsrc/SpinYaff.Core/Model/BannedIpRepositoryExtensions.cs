@@ -51,7 +51,7 @@ public static class BannedIpRepositoryExtensions
     /// The reason.
     /// </param>
     /// <param name="userId">
-    /// The user id.
+    /// The user who added the ban (shown as "reported by"), null for a ban of the automatic spam system.
     /// </param>
     /// <param name="boardId">
     /// The board Id.
@@ -59,7 +59,7 @@ public static class BannedIpRepositoryExtensions
     /// <returns>
     /// The <see cref="bool"/>.
     /// </returns>
-    public static bool Save(this IRepository<BannedIP> repository, int? id, string mask, string reason, int userId, int? boardId = null)
+    public static bool Save(this IRepository<BannedIP> repository, int? id, string mask, string reason, int? userId, int? boardId = null)
     {
         return repository.Stores.Get<IBannedIpStore>().Save(id, mask, reason, userId, boardId);
     }
