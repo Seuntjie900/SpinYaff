@@ -1,8 +1,14 @@
-YetAnotherForum.NET Changelog
-====================
+SpinYaff Changelog
+==================
 
-# YetAnotherForum.NET v4.1.2
+SpinYaff 5.0.0 is the first release of the fork. The versions before it are the releases of YAF.NET (YetAnotherForum.NET).
+
+# SpinYaff v5.0.0
 ## 🛠️ Improvements
+* New logo: a wire fox terrier with a speech bubble, so the SpinYaff packages and forums are not taken for the official YAF.NET ones; it is the NuGet package icon, the favicon, the app icons and splash screens, the logo of the install wizard and the default forum logo of a new board (SpinYaffLogo.png; boards that use YAFLogo.svg keep it)
+* Telemetry and logging: Serilog writes the logs (console, configured in the "Serilog" section), and with an endpoint in the new "OpenTelemetry" section the traces and logs are exported with OTLP, e.g. to SigNoz (see docs/telemetry.md): a span for each service method call (IServiceName.MethodName), request, HttpClient call and database command; a failing service method sets the error status of its span, records the exception (the Exceptions page of SigNoz) and logs it once; the logs carry the trace and span ids. Without an endpoint nothing is exported; the event log of the forum is written as before
+* Extensions can have their own tables: an EF Core context (YafExtensionDbContext, forum.AddDbContext<TContext>()) on the forum database, with the tables prefixed by the extension name, read-only joins to the forum tables, migrations generated once and run on every database at the start of the forum, and IYafUnitOfWork for one transaction across the forum and the extension (see docs/extensions.md)
+* Chat: the chat is the forum extension SpinYaff.UI.Chat (it was the YAF.NET package YAFNET.UI.Chat), registered with AddForumExtension<ChatExtension>(); its messages are in its own table (yaf_Chat_Message), the messages of the old table yaf_ChatMessage are copied at the first start
 * Renamed to SpinYaff, a fork of YAF.NET: the projects, assemblies, root namespaces (YAF.* is SpinYaff.*) and NuGet packages (YAFNET.* is SpinYaff.*; the data providers are SpinYaff.Data.EF.* and SpinYaff.Data.Legacy) and the product name in the forum. The database, the configuration keys, cookies and URLs stay the same; the upgrade renames the BB code module classes stored in the database (old names still load)
 * Upgrade from YAF.NET 1.x and 2.x (SQL Server): the users, roles and role memberships of the membership provider (of YAF.NET or of ASP.NET) are imported by the upgrade itself, the upgrade.sql script is removed; the identity tables are now the same as the ones of a new install (before, the script created them with other column sizes and keys), a column is only widened where the data of the forum needs it (e.g. a user name longer than 50 characters, a longer password hash), and role memberships of deleted users or roles are no longer imported
 * Upgrade from YAF.NET 1.x and 2.x (SQL Server): the upgrade adds the keys and unique indexes that the tables of 1.x and 2.x did not have and a new install has: the primary key and the foreign keys of the role memberships (memberships of deleted users or roles and duplicates are removed), unique user names (the column is changed from NVARCHAR(MAX) to NVARCHAR(256)), role names, e-mail verification hashes, forum names in a category and group names of a board; the primary keys of the read tracking of forums and topics (replacing their unique constraints, the tracking of deleted users, forums and topics and duplicates are removed), the active users, the medals of users and groups, the edit history, the reports, the report history and the reputation votes (replacing their unique constraint), and the foreign keys of the read tracking, the medals, the report history, the reputation votes and the attachments (their users); each is skipped when the data does not allow it (migration 1008)
@@ -34,6 +40,7 @@ YetAnotherForum.NET Changelog
 * Post topic / Edit message: an existing tag chosen from the list of the tags input was saved with its id as the name (e.g. the tag "1"), now with its name
 * Post topic / Edit message: a tag that was just added to a topic was not found in the tags input of other topics for up to 5 minutes, and a tag deleted in Admin > Tags was still listed (the tag list was cached)
 * Admin > Dashboard > Who is Online: on phones the IP address and the "Add Banned IP Address" button were cut off at a long (IPv6) address, on large screens the address was next to the name or below the location depending on the length of the texts; now the address is always below the location, wraps when it is long, shows the active requests as a badge (the text is the tooltip) and the ban button shows only its icon on phones
+* Admin > Edit user > Attachments: the pager counted the attachments of the admin who opened the page instead of the ones of the edited user, so it showed the wrong number of pages (none when the admin had no attachments)
 
 # YetAnotherForum.NET v4.1.1
 ## 🐞 Bug fixes

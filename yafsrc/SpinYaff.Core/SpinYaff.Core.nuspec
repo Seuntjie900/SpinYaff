@@ -4,23 +4,24 @@
     <id>SpinYaff.Core</id>
 	<title>SpinYaff.Core</title>
 	<copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
-	<version>4.1.1</version>
+	<version>5.0.0</version>
     <authors>Ingo Herbote</authors>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
 	<readme>README.md</readme>
 	<license type="file">LICENSE.md</license>
-	<icon>yaf.png</icon>
+	<icon>spinyaff.png</icon>
     <projectUrl>https://github.com/Seuntjie900/SpinYaff</projectUrl>
     <description>SpinYaff Core Library. SpinYaff is based on YAF.NET (YetAnotherForum.NET).</description>
     <tags>forums spinyaff yaf yaf.net forum</tags>
     <repository type="git" url="https://github.com/Seuntjie900/SpinYaff" />
     <dependencies>
 		<group targetFramework="net10.0">
-			<dependency id="SpinYaff.Configuration" version="[4.1.1]" exclude="Build,Analyzers" />
-			<dependency id="SpinYaff.Types" version="[4.1.1]" exclude="Build,Analyzers" />
+			<dependency id="SpinYaff.Configuration" version="[5.0.0]" exclude="Build,Analyzers" />
+			<dependency id="SpinYaff.Types" version="[5.0.0]" exclude="Build,Analyzers" />
 			<dependency id="Autofac" version="9.3.4" exclude="Build,Analyzers" />
 			<dependency id="Autofac.Extensions.DependencyInjection" version="11.0.2" exclude="Build,Analyzers" />
 			<dependency id="BouncyCastle.Cryptography" version="2.7.0" exclude="Build,Analyzers" />
+			<dependency id="Castle.Core" version="5.1.1" exclude="Build,Analyzers" />
 			<dependency id="FarsiLibrary.Core" version="2.8.2" exclude="Build,Analyzers" />
 			<dependency id="GoogleAuthenticator" version="3.2.0" exclude="Build,Analyzers" />
 			<dependency id="HtmlProperties" version="1.0.2" exclude="Build,Analyzers" />
@@ -34,12 +35,21 @@
 			<dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="10.0.15" exclude="Build,Analyzers" />
 			<dependency id="Microsoft.AspNetCore.Identity.UI" version="10.0.15" exclude="Build,Analyzers" />
 			<dependency id="OEmbed.Core" version="2.0.7" exclude="Build,Analyzers" />
+			<dependency id="OpenTelemetry.Exporter.OpenTelemetryProtocol" version="1.21.0" exclude="Build,Analyzers" />
+			<dependency id="OpenTelemetry.Extensions.Hosting" version="1.21.0" exclude="Build,Analyzers" />
+			<dependency id="OpenTelemetry.Instrumentation.AspNetCore" version="1.21.0" exclude="Build,Analyzers" />
+			<dependency id="OpenTelemetry.Instrumentation.Http" version="1.21.0" exclude="Build,Analyzers" />
+			<dependency id="Serilog.Extensions.Logging" version="11.0.1" exclude="Build,Analyzers" />
+			<dependency id="Serilog.Settings.Configuration" version="11.0.1" exclude="Build,Analyzers" />
+			<dependency id="Serilog.Sinks.Console" version="6.1.2" exclude="Build,Analyzers" />
+			<dependency id="Serilog.Sinks.OpenTelemetry" version="4.3.1" exclude="Build,Analyzers" />
 			<dependency id="SimdLinq" version="1.3.2" exclude="Build,Analyzers" />
 			<dependency id="SkiaSharp" version="4.158.0" exclude="Build,Analyzers" />
 			<dependency id="SkiaSharp.NativeAssets.Linux.NoDependencies" version="4.158.0" exclude="Build,Analyzers" />
 			<dependency id="StackTraceBeautify" version="2.0.1" exclude="Build,Analyzers" />
 			<dependency id="System.Runtime.Caching" version="11.0.0" exclude="Build,Analyzers" />
 			<dependency id="System.ServiceModel.Syndication" version="11.0.0" exclude="Build,Analyzers" />
+			<dependency id="System.Text.Json" version="11.0.1" exclude="Build,Analyzers" />
 			<dependency id="UAParser.Core" version="4.0.7" exclude="Build,Analyzers" />
 		</group>
     </dependencies>
@@ -54,6 +64,6 @@
     <file src="bin\Release\net10.0\SpinYaff.Core.dll" target="lib\net10.0\"/>
 	<file src="..\..\LICENSE.md" target=""/>
     <file src="..\NuGet\README.md" target=""/>
-    <file src="..\yaf.png" target=""/>
+    <file src="..\spinyaff.png" target=""/>
   </files>
 </package>

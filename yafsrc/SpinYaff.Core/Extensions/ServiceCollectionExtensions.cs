@@ -46,6 +46,7 @@ using WebEssentials.AspNetCore.Pwa;
 
 using SpinYaff.Core.Hubs;
 using SpinYaff.Core.Security.Authorization;
+using SpinYaff.Core.Telemetry;
 using SpinYaff.Types.Objects;
 
 namespace SpinYaff.Core.Extensions;
@@ -304,6 +305,9 @@ public static class ServiceCollectionExtensionsExtensions
                     rateOptions.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
                 });
             }
+
+            // the traces of the services, the database, ASP.NET Core and the HttpClient (OpenTelemetry:Endpoint)
+            services.AddYafTelemetry(configuration);
 
             services.AddOptions();
 

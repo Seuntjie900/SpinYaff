@@ -103,4 +103,11 @@ public interface IBBCodeAdminService
     /// <param name="bbCodeIds">The selected bb codes (other ids are skipped).</param>
     /// <returns>The XML file, or <c>ADMIN_BBCODE</c> <c>MSG_NOTHING_SELECTED</c>.</returns>
     Task<ServiceResult<byte[]>> ExportAsync(IForumActor admin, IReadOnlyCollection<int> bbCodeIds);
+
+    /// <summary>
+    /// Gets the number of bb code extensions of the board.
+    /// </summary>
+    /// <param name="admin">The admin.</param>
+    /// <returns>The number of bb codes.</returns>
+    Task<int> CountAsync(IForumActor admin);
 }

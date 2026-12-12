@@ -205,7 +205,8 @@ internal class EfEntityStore<T>(IRepository<T> repository, IYafDbContextFactory 
             {
                 context.ChangeTracker.Clear();
 
-                using var transaction = context.Database.BeginTransaction();
+                // inside a unit of work (50-15) the context has its transaction already
+                using var transaction = context.Database.CurrentTransaction == null ? context.Database.BeginTransaction() : null;
 
                 var updated = Where(context, where)
                     .ExecuteUpdate(EntityExpressions.AllColumns(EntityType(context), entity));
@@ -219,7 +220,7 @@ internal class EfEntityStore<T>(IRepository<T> repository, IYafDbContextFactory 
                     restore();
                 }
 
-                transaction.Commit();
+                transaction?.Commit();
             });
     }
 

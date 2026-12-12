@@ -286,4 +286,14 @@ internal partial class UserAdminService
                 this.GetRepository<BannedIP>().Save(null, ip, linkUserBan, admin.UserId);
             });
     }
+
+    /// <inheritdoc />
+    public async Task<int> CountAttachmentsAsync(IForumActor admin, int userId)
+    {
+        ArgumentNullException.ThrowIfNull(admin);
+
+        return admin.IsAdmin
+                   ? (await this.GetRepository<Attachment>().CountAsync(a => a.UserID == userId)).ToType<int>()
+                   : 0;
+    }
 }

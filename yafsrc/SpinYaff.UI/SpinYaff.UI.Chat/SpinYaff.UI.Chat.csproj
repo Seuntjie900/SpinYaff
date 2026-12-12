@@ -1,0 +1,94 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Version>5.0.0</Version>
+    <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
+    <RootNamespace>SpinYaff.UI.Chat</RootNamespace>
+    <Description>Chat UI for SpinYaff (a forum extension). SpinYaff is based on YAF.NET (YetAnotherForum.NET).</Description>
+    <PackageId>SpinYaff.UI.Chat</PackageId>
+    <PackageTags>forums spinyaff yaf yaf.net forum chat signalr</PackageTags>
+    <GenerateEmbeddedFilesManifest>true</GenerateEmbeddedFilesManifest>
+    <CompressionEnabled>false</CompressionEnabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="wwwroot\lib\chat.ts" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="wwwroot\lib\chat.ts" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <StaticWebAssetBasePath Condition="$(StaticWebAssetBasePath) == ''">/</StaticWebAssetBasePath>
+    <Title>SpinYaff Chat UI</Title>
+    <Company>Ingo Herbote</Company>
+    <PackageIcon>spinyaff.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
+    <Authors>Ingo Herbote</Authors>
+    <PackageProjectUrl>https://github.com/Seuntjie900/SpinYaff</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/Seuntjie900/SpinYaff</RepositoryUrl>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Remove="package.json" />
+    <Content Remove="package-lock.json" />
+    <Content Remove="tsconfig.json" />
+    <Folder Include="Areas\Chat\Pages\" />
+    <Folder Include="wwwroot\js\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\..\LICENSE.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\..\spinyaff.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="package.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SonarAnalyzer.CSharp" Version="10.37.0.15768">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <!-- dotnet ef: the design-time factory generates the migrations with SQLite, they run on every provider (50-15) -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\SpinYaff.Core\SpinYaff.Core.csproj" />
+    <ProjectReference Include="..\..\SpinYaff.Types\SpinYaff.Types.csproj" />
+    <ProjectReference Include="..\..\SpinYaff.Web\SpinYaff.Web.csproj" />
+    <!-- the messages are a table of the extension (50-15) -->
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF\SpinYaff.Data.EF.csproj" />
+    <ProjectReference Include="..\..\SpinYaff.Data\SpinYaff.Data.EF.Sqlite\SpinYaff.Data.EF.Sqlite.csproj" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- the script (wwwroot/js/chat.min.js, committed) is built from wwwroot/lib/chat.ts when the npm packages are restored
+       (npm install in this folder); without them the committed script is used -->
+  <Target Name="MyPreCompileTarget" BeforeTargets="Build" Condition="Exists('$(ProjectDir)node_modules\.bin')">
+    <Exec Command="node --version" ContinueOnError="true">
+      <Output TaskParameter="ExitCode" PropertyName="ErrorCode" />
+    </Exec>
+    <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build the chat script. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE." />
+    <Exec WorkingDirectory="$(ProjectDir)" Command="node_modules\.bin\webpack" />
+  </Target>
+
+</Project>

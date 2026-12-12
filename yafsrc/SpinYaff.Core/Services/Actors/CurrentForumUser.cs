@@ -33,6 +33,7 @@ using SpinYaff.Types.Objects;
 /// The user of the current request: a thin adapter over <see cref="BoardContext.Current"/>,
 /// every value is read when it is used.
 /// </summary>
+[Telemetry.NoServiceActivity]
 [ExportService(ServiceLifetimeScope.InstancePerScope, null, typeof(ICurrentForumUser), typeof(IForumActor))]
 internal class CurrentForumUser : ICurrentForumUser
 {

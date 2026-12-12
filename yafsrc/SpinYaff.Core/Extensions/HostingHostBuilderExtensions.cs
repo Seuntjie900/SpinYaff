@@ -25,6 +25,12 @@
 using Autofac.Extensions.DependencyInjection;
 
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging.Console;
+
+using Serilog;
+
+using SpinYaff.Core.Telemetry;
 
 namespace SpinYaff.Core.Extensions;
 
@@ -46,14 +52,27 @@ public static class HostingHostBuilderExtensions
         }
 
         /// <summary>
-        /// Configure Yaf Logging
+        /// Configure Yaf Logging: the event log of the forum (the database), and Serilog: the console (or the
+        /// "Serilog" section of the configuration) and the OTLP export of the logs when the "OpenTelemetry" section
+        /// has an endpoint.
         /// </summary>
         /// <returns>The <see cref="IHostBuilder"/>.</returns>
         public IHostBuilder ConfigureYafLogging()
         {
-            return hostBuilder.ConfigureLogging(logging =>
+            return hostBuilder.ConfigureLogging((context, logging) =>
             {
                 logging.AddDbLogger();
+
+                // Serilog writes the console, the console logger of ASP.NET Core would write each entry again
+                foreach (var console in logging.Services.Where(
+                                 d => d.ServiceType == typeof(ILoggerProvider) &&
+                                      d.ImplementationType == typeof(ConsoleLoggerProvider))
+                             .ToList())
+                {
+                    logging.Services.Remove(console);
+                }
+
+                logging.AddSerilog(TelemetrySetup.CreateSerilogLogger(context.Configuration), dispose: true);
             });
         }
     }

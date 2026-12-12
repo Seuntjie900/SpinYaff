@@ -32,6 +32,7 @@ using SpinYaff.Types.Models;
 /// <summary>
 /// Creates actors for users other than the current request user.
 /// </summary>
+[Telemetry.NoServiceActivity]
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
 internal class ForumActorFactory : IForumActorFactory, IHaveServiceLocator
 {

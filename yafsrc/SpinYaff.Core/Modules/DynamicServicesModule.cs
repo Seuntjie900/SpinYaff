@@ -28,6 +28,7 @@ using System;
 using System.Collections.Generic;
 using System.Reflection;
 
+using SpinYaff.Core.Telemetry;
 using SpinYaff.Types.Attributes;
 
 /// <summary>
@@ -48,6 +49,9 @@ internal class DynamicServicesModule : BaseModule
     /// </param>
     protected override void Load(ContainerBuilder builder)
     {
+        // the activities of the service methods
+        builder.RegisterType<ServiceActivityInterceptor>().AsSelf().SingleInstance();
+
         // external first...
         RegisterDynamicServices(builder, ExtensionAssemblies);
 
@@ -85,8 +89,6 @@ internal class DynamicServicesModule : BaseModule
                         return;
                     }
 
-                    var built = builder.RegisterType(c).As(c);
-
                     Type[] typesToRegister;
 
                     if (exportAttribute.RegisterSpecifiedTypes != null
@@ -101,11 +103,21 @@ internal class DynamicServicesModule : BaseModule
                         typesToRegister = [.. c.GetInterfaces().Where(i => !exclude.Contains(i))];
                     }
 
+                    // the services of the forum start an activity for each method call: a proxy of their interfaces
+                    var traced = IsTracedService(c) && typesToRegister.All(t => t.IsInterface && t.IsVisible);
+
+                    var built = traced ? builder.RegisterType(c) : builder.RegisterType(c).As(c);
+
                     built = exportAttribute.Named.IsSet()
                                 ? typesToRegister.Aggregate(
                                     built,
                                     (current, regType) => current.Named(exportAttribute.Named, regType))
                                 : typesToRegister.Aggregate(built, (current, regType) => current.As(regType));
+
+                    if (traced)
+                    {
+                        built.WithServiceActivity(typesToRegister);
+                    }
 
                     switch (exportAttribute.ServiceLifetimeScope)
                     {
@@ -134,5 +146,18 @@ internal class DynamicServicesModule : BaseModule
                             break;
                     }
                 });
+    }
+
+    /// <summary>
+    /// Whether the methods of a service start an activity: the services of the forum (SpinYaff.Core.Services), not
+    /// the infrastructure marked with <see cref="NoServiceActivityAttribute"/>.
+    /// </summary>
+    /// <param name="type">The service class.</param>
+    /// <returns><see langword="true"/> when its interfaces are proxied.</returns>
+    internal static bool IsTracedService(Type type)
+    {
+        return type.Assembly == typeof(DynamicServicesModule).Assembly &&
+               type.Namespace?.StartsWith("SpinYaff.Core.Services", StringComparison.Ordinal) == true &&
+               !type.IsDefined(typeof(NoServiceActivityAttribute), false);
     }
 }

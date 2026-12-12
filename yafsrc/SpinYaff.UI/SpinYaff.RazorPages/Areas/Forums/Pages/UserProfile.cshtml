@@ -133,7 +133,7 @@
 				<div class="col">
 					<div class="stat-tile bg-body-tertiary h-100 text-center rounded">
 						@Html.Icon("heart", "text-danger")
-						<div class="stat-tile-value fw-bold">@Html.Raw(Model.GetRepository<Thanks>().ThanksFromUser(Model.CombinedUser.Item1.ID).ToString())</div>
+						<div class="stat-tile-value fw-bold">@Html.Raw(Model.Get<IMemberQueryService>().GetThanksFromUser(Model.CombinedUser.Item1.ID).ToString())</div>
 						<div class="stat-tile-label">@Html.LocalizedText("PROFILE", "THANKSFROM")</div>
 					</div>
 				</div>
@@ -403,7 +403,7 @@
 									</div>
 									<div class="d-flex justify-content-end mt-2">
 										<pager page-size="@Model.PageBoardContext.BoardSettings.AlbumsPerPage" use-submit="false"
-										       count="!Model.Albums.NullOrEmpty() ? Model.GetRepository<UserAlbum>().ListByUser(Model.CombinedUser.Item1.ID).Count.ToType<int>() : 0">
+										       count="!Model.Albums.NullOrEmpty() ? Model.Get<IMemberQueryService>().CountAlbums(Model.CombinedUser.Item1.ID) : 0">
 										</pager>
 									</div>
 								</div>

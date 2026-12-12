@@ -23,7 +23,7 @@
  */
 
 
-namespace YAF.UI.Chat;
+namespace SpinYaff.UI.Chat;
 
 /// <summary>
 /// The rules of the chat. No dependencies, so the unit tests can compile this file.

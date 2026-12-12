@@ -124,7 +124,7 @@
 </form>
 
 @{
-    var messages = Model.GetRepository<Message>().LastPosts(Model.PageBoardContext.PageTopicID);
+    var messages = Model.Get<ITopicQueryService>().GetLatestPosts(Model.PageBoardContext.PageTopicID);
 }
 
 @if (!messages.NullOrEmpty())

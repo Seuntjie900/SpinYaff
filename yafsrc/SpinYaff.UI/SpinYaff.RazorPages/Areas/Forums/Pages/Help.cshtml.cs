@@ -251,7 +251,7 @@ public class HelpModel : ForumPage
     {
         var customCodes = (await this.Get<IBBCodeService>().GetCustomBBCodesAsync()).ToList();
 
-        var logo = $"{this.Get<BoardInfo>().ForumBaseUrl}/{this.Get<BoardFolders>().Logos}/YAFLogo.svg";
+        var logo = $"{this.Get<BoardInfo>().ForumBaseUrl}/{this.Get<BoardFolders>().Logos}/SpinYaffLogo.png";
 
         foreach (var (group, code, customCode) in BBCodeExamples)
         {

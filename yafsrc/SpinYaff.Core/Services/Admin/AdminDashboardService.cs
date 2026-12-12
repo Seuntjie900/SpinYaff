@@ -173,4 +173,16 @@ internal class AdminDashboardService : IAdminDashboardService, IHaveServiceLocat
                 .OrderByDescending(x => x.Data)
         ];
     }
+
+    /// <inheritdoc />
+    public List<string> GetBannedIpMasks(IForumActor admin)
+    {
+        ArgumentNullException.ThrowIfNull(admin);
+
+        // the same cache entry as the ban check of the requests
+        return this.Get<IDataCache>().GetOrSet(
+            Constants.Cache.BannedIP,
+            () => this.GetRepository<BannedIP>().Get(x => x.BoardID == admin.BoardId).Select(x => x.Mask.Trim())
+                .ToList());
+    }
 }

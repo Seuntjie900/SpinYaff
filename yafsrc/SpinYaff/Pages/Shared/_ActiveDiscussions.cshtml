@@ -13,34 +13,10 @@
 
 @{
     // Latest forum posts
-    // Shows the latest n number of posts on the main forum list page
-    const string cacheKey = Constants.Cache.ActiveDiscussions;
-
-    List<LatestTopic> LoadActiveTopics() => Current.GetRepository<Topic>().Latest(
-        Current.PageBoardID,
-        Current.PageCategoryID,
-        Current.BoardSettings.ActiveDiscussionsCount,
-        Current.PageUserID,
-        Current.BoardSettings.NoCountForumsInActiveDiscussions,
-        Current.BoardSettings.UseReadTrackingByDatabase);
-
-    List<LatestTopic> activeTopics;
-
-    if (Current.IsGuest)
-    {
-        // allow caching since this is a guest, one list per category (the index of a category shows only its topics),
-        // all in one cache entry, so clearing the entry clears all categories
-        var guestLists = Current.Get<IDataCache>().GetOrSet(
-            cacheKey,
-            () => new System.Collections.Concurrent.ConcurrentDictionary<int, List<LatestTopic>>(),
-            TimeSpan.FromMinutes(Current.BoardSettings.ActiveDiscussionsCacheTimeout));
-
-        activeTopics = guestLists.GetOrAdd(Current.PageCategoryID, _ => LoadActiveTopics());
-    }
-    else
-    {
-        activeTopics = LoadActiveTopics();
-    }
+    // Shows the latest n number of posts on the main forum list page (cached for the guests)
+    var activeTopics = Current.Get<ITopicQueryService>().GetActiveDiscussions(
+        Current.Get<ICurrentForumUser>(),
+        Current.PageCategoryID);
 }
 
 @{

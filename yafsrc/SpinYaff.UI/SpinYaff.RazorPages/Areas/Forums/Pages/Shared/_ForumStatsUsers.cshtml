@@ -16,23 +16,18 @@
     var recentUsersCount = string.Empty;
 
     // Active users : Call this before forum_stats to clean up active users
-    var activeUsers = Current.Get<IDataCache>().GetOrSet(
-        Constants.Cache.UsersOnlineStatus,
-        () => Current.GetRepository<Active>().List(
-            Current.BoardSettings.ShowCrawlersInActiveList,
-            Current.BoardSettings.ActiveListTime),
-        TimeSpan.FromMilliseconds(Current.BoardSettings.OnlineStatusCacheTimeout));
+    var activeUsers = Current.Get<IMemberQueryService>().GetOnlineUsers();
+
+    var statistics = Current.Get<IBoardStatisticsService>();
+    var actor = Current.Get<ICurrentForumUser>();
 
     // "Active Users" Count and Most Users Count
-    var activeStats = Current.GetRepository<Active>().Stats(Current.PageBoardID);
+    var activeStats = statistics.GetActiveStats(actor);
 
     // Tommy MOD "Recent Users" Count.
     if (Model.PageBoardContext.BoardSettings.ShowRecentUsers)
     {
-        var activeUsers30Day = await Current.Get<IDataCache>().GetOrSetAsync(
-            Constants.Cache.VisitorsInTheLast30Days,
-            () => Current.GetRepository<User>().GetRecentUsersAsync(),
-            TimeSpan.FromMinutes(Current.BoardSettings.ForumStatisticsCacheTimeout));
+        var activeUsers30Day = await statistics.GetRecentVisitorsAsync();
 
         if (!activeUsers30Day.NullOrEmpty())
         {
@@ -62,14 +57,7 @@
                 Current.Get<IDateTimeService>().FormatDateTimeTopic(DateTime.UtcNow));
 
     // most active users
-    var mostActiveUsers = await Current.Get<IDataCache>().GetOrSetAsync(
-        Constants.Cache.MostActiveUsers,
-        () => Current.GetRepository<User>().LastActiveAsync(
-            Current.PageBoardID,
-            Current.Get<IAspNetUsersHelper>().GuestUser(Current.PageBoardID).ID,
-            DateTime.UtcNow.AddDays(-7),
-            10),
-        TimeSpan.FromMinutes(5));
+    var mostActiveUsers = await statistics.GetMostActiveUsersAsync(actor);
 }
 
 <div class="card mb-3">

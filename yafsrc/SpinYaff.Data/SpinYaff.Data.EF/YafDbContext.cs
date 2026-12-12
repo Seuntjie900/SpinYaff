@@ -93,6 +93,17 @@ public class YafDbContext : DbContext
 
         YafModel.Configure(modelBuilder, this.Names);
 
+        ApplyForumConventions(modelBuilder);
+
+        this.Provider.ConfigureModel(modelBuilder);
+    }
+
+    /// <summary>
+    /// The conventions of the forum tables, also used by the extension contexts (50-15).
+    /// </summary>
+    /// <param name="modelBuilder">The model builder.</param>
+    internal static void ApplyForumConventions(ModelBuilder modelBuilder)
+    {
         // OrmLite leaves a column with a default value out of an insert only when the value is null, every other value
         // is written, also the default of the type (EF would leave a false to the database default, which can be
         // true): the properties of a value type are always written, the nullable ones are left out when null
@@ -116,8 +127,6 @@ public class YafDbContext : DbContext
                 property.SetColumnOrder(order.IndexOf(property.PropertyInfo!.Name));
             }
         }
-
-        this.Provider.ConfigureModel(modelBuilder);
     }
 }
 
@@ -202,9 +211,13 @@ internal sealed class YafModelCacheKeyFactory : IModelCacheKeyFactory
     /// <inheritdoc />
     public object Create(DbContext context, bool designTime)
     {
-        return context is YafDbContext yaf
-                   ? (context.GetType(), yaf.Names.ModelKey(), yaf.Provider.ProviderName, designTime)
-                   : (context.GetType(), designTime);
+        return context switch
+        {
+            YafDbContext yaf => (context.GetType(), yaf.Names.ModelKey(), yaf.Provider.ProviderName, designTime),
+            YafExtensionDbContext extension => (context.GetType(), extension.Names.ModelKey(), extension.Provider.ProviderName,
+                                                   extension.ExtensionName, designTime),
+            _ => (context.GetType(), designTime)
+        };
     }
 }
 
@@ -239,6 +252,9 @@ public static class YafDbContextOptionsExtensions
 
             // the SQL null semantics of OrmLite: column != value leaves out the nulls
             options.AddInterceptors(Infrastructure.OrmLiteNullSemanticsInterceptor.Instance);
+
+            // a span for each command (the traces of the forum, OpenTelemetry)
+            options.AddInterceptors(Infrastructure.DbCommandActivityInterceptor.Instance);
 
             // the model snapshot of the migrations has the placeholder qualifier (50-04), the model of a forum its own:
             // the names always differ. The tests check that the model has no change the migrations miss.

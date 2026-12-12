@@ -4,11 +4,12 @@
 @using SpinYaff.Web.HtmlHelpers
 @using SpinYaff.Types.Interfaces
 @using SpinYaff.Types.Models
+@using SpinYaff.Types.Interfaces.Services
 
 @inject BoardContext Current
 
 @{
-    var activeUsers = Current.GetRepository<Active>().ListForum(Current.PageForumID);
+    var activeUsers = Current.Get<IMemberQueryService>().GetForumActiveUsers(Current.PageForumID);
 }
 
 @if (activeUsers.HasItems() && (activeUsers.Any(x => !x.IsGuest) && Current.IsAdmin))

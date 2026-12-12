@@ -3,25 +3,15 @@
 @using SpinYaff.Types.Interfaces
 @using SpinYaff.Types.Models
 @using SpinYaff.Web.HtmlHelpers
+@using SpinYaff.Types.Interfaces.Services
 
 @model SpinYaff.Types.Modals.ModForumUserModal
 
 @inject BoardContext Current
 
 @{
-    IList<AccessMask> masks;
-
-    // only admin can assign all access masks
-    if (!Current.IsAdmin)
-    {
-        // non-admins cannot assign moderation access masks
-        masks = [.. (await Current.GetRepository<AccessMask>().GetByBoardIdAsync())
-            .Where(a => !a.AccessFlags.ModeratorAccess)];
-    }
-    else
-    {
-        masks = await Current.GetRepository<AccessMask>().GetByBoardIdAsync();
-    }
+    // only an admin can assign the moderation access masks
+    var masks = await Current.Get<IModerationService>().GetAssignableAccessMasksAsync(Current.Get<ICurrentForumUser>());
 
     var maskList = new SelectList(masks, nameof(AccessMask.ID), nameof(AccessMask.Name));
 }

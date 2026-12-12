@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-	<Version>4.1.1</Version>
+	<Version>5.0.0</Version>
     <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
     <RootNamespace>SpinYaff.RazorPages</RootNamespace>
     <Description>SpinYaff UI using ASP.NET Core MVC Razor Pages. SpinYaff is based on YAF.NET (YetAnotherForum.NET).</Description>
@@ -32,7 +32,7 @@
 		<StaticWebAssetBasePath Condition="$(StaticWebAssetBasePath) == ''">/</StaticWebAssetBasePath>
 		<Title>SpinYaff Razor Pages UI</Title>
 		<Company>Ingo Herbote</Company>
-		<PackageIcon>yaf.png</PackageIcon>
+		<PackageIcon>spinyaff.png</PackageIcon>
 		<PackageReadmeFile>README.md</PackageReadmeFile>
 		<PackageLicenseFile>LICENSE.md</PackageLicenseFile>
 		<Authors>Ingo Herbote</Authors>
@@ -89,7 +89,7 @@ if (ReleaseNotes.Length > 30000)
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>
-    <None Include="..\..\yaf.png">
+    <None Include="..\..\spinyaff.png">
       <Pack>True</Pack>
       <PackagePath>\</PackagePath>
     </None>

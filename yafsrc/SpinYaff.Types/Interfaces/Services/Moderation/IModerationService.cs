@@ -162,4 +162,20 @@ public interface IModerationService
     /// <param name="userId">The user id.</param>
     /// <returns>The result.</returns>
     Task<ServiceResult> RemoveUserForumAccessAsync(IForumActor actor, int forumId, int userId);
+
+    /// <summary>
+    /// Gets the users who reported a message, with their reports (the reported posts page). The access is not
+    /// checked: the page lists only the reports of a forum the actor moderates.
+    /// </summary>
+    /// <param name="messageId">The message.</param>
+    /// <returns>The reporters with their reports.</returns>
+    Task<List<MessageReporter>> GetReportersAsync(int messageId);
+
+    /// <summary>
+    /// Gets the access masks of the board of the actor that the actor can give a user in a forum: all for an admin,
+    /// the masks without moderator access for a moderator.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <returns>The access masks.</returns>
+    Task<IList<AccessMask>> GetAssignableAccessMasksAsync(IForumActor actor);
 }

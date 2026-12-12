@@ -4,19 +4,19 @@
     <id>SpinYaff.Data.EF.PostgreSQL</id>
     <title>SpinYaff.Data.EF.PostgreSQL</title>
     <copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
-    <version>4.1.1</version>
+    <version>5.0.0</version>
     <authors>Ingo Herbote</authors>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <readme>README.md</readme>
     <license type="file">LICENSE.md</license>
-    <icon>yaf.png</icon>
+    <icon>spinyaff.png</icon>
     <projectUrl>https://github.com/Seuntjie900/SpinYaff</projectUrl>
     <description>SpinYaff data provider for PostgreSQL (Entity Framework Core). SpinYaff is based on YAF.NET (YetAnotherForum.NET).</description>
     <tags>forums spinyaff yaf yaf.net forum</tags>
     <repository type="git" url="https://github.com/Seuntjie900/SpinYaff" />
     <dependencies>
       <group targetFramework="net10.0">
-        <dependency id="SpinYaff.Data.EF" version="[4.1.1]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Data.EF" version="[5.0.0]" exclude="Build,Analyzers" />
         <dependency id="Autofac" version="9.3.4" exclude="Build,Analyzers" />
         <dependency id="Npgsql.EntityFrameworkCore.PostgreSQL" version="10.0.4" exclude="Build,Analyzers" />
         <dependency id="Npgsql" version="11.0.0" exclude="Build,Analyzers" />
@@ -32,6 +32,6 @@
     <file src="bin\Release\net10.0\SpinYaff.Data.EF.PostgreSQL.dll" target="lib\net10.0\"/>
     <file src="..\..\..\LICENSE.md" target=""/>
     <file src="..\..\NuGet\README.md" target=""/>
-    <file src="..\..\yaf.png" target=""/>
+    <file src="..\..\spinyaff.png" target=""/>
   </files>
 </package>

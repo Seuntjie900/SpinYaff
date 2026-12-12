@@ -322,10 +322,7 @@
 			</div>
 			@if (!Model.ActiveUserList.NullOrEmpty())
 			{
-				var bannedIPs = Model.Get<IDataCache>().GetOrSet(
-					Constants.Cache.BannedIP,
-					() => Model.GetRepository<BannedIP>().Get(x => x.BoardID == BoardContext.Current.PageBoardID)
-						.Select(x => x.Mask.Trim()).ToList());
+				var bannedIPs = Model.Get<IAdminDashboardService>().GetBannedIpMasks(Model.Get<ICurrentForumUser>());
 
 				<ul class="list-group list-group-flush flex-grow-1">
 

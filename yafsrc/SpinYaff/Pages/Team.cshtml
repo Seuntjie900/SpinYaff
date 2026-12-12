@@ -19,8 +19,7 @@
         }
 
         // the user has the current user in the friend list (not just a request)
-        var isFriend = await Model.GetRepository<SpinYaff.Types.Models.Buddy>().ExistsAsync(
-                           b => b.FromUserID == userId && b.ToUserID == Model.PageBoardContext.PageUserID && b.Approved);
+        var isFriend = Model.Get<IMemberQueryService>().HasFriend(userId, Model.PageBoardContext.PageUserID);
 
         var pm = Model.PageBoardContext.BoardSettings.AllowPrivateMessages
                  && (!blockPms || Model.PageBoardContext.IsAdmin || isFriend);
@@ -131,7 +130,7 @@
 
                     var forums = mod.ForumIDs.Select(forumsItem => forumsItem);
 
-                    var sortedForums = Model.GetRepository<Types.Models.Forum>().SortModeratorList(forums);
+                    var sortedForums = Model.Get<IForumQueryService>().SortModeratorForums(forums);
 
                     var modForums = new SelectList(sortedForums, nameof(ForumSorted.ForumID), nameof(ForumSorted.Forum), null, nameof(ForumSorted.Category))
                         .ToList();

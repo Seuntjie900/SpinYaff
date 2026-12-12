@@ -25,15 +25,18 @@
 namespace SpinYaff.Tests.Architecture;
 
 using System.IO;
+using System.Text.RegularExpressions;
 
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Text;
 
 /// <summary>
-/// The pages, the controllers and the view components must not access the database directly: they call the
-/// services (workstream 20). The check parses the source files with Roslyn, so comments and strings don't count,
-/// and it finds the repository extension methods through the repository they are called on.
+/// The pages, their views, the controllers and the view components must not access the database directly: they call
+/// the services (workstream 20). The check parses the source files with Roslyn, so comments and strings don't count,
+/// and it finds the repository extension methods through the repository they are called on. The Razor views
+/// (<c>.cshtml</c>) are not C#: their tokens are checked instead (without the Razor comments).
 /// </summary>
 [TestFixture]
 public class LayeringTests
@@ -49,6 +52,20 @@ public class LayeringTests
         ("SpinYaff.UI/SpinYaff.RazorPages/Areas/Forums/Pages", "*.cs"),
         ("SpinYaff.UI/SpinYaff.RazorPages/ViewComponents", "*.cs")
     ];
+
+    /// <summary>
+    /// The folders of the Razor views (the pages, the partials and the views of the view components).
+    /// </summary>
+    private static readonly string[] ViewFolders =
+    [
+        "SpinYaff/Pages",
+        "SpinYaff.UI/SpinYaff.RazorPages/Areas/Forums/Pages"
+    ];
+
+    /// <summary>
+    /// A Razor comment (<c>@* ... *@</c>).
+    /// </summary>
+    private static readonly Regex RazorComment = new(@"@\*.*?\*@", RegexOptions.Singleline | RegexOptions.Compiled, TimeSpan.FromSeconds(1));
 
     /// <summary>
     /// The generic names of the direct data access: a repository (its extension methods need one).
@@ -97,6 +114,40 @@ public class LayeringTests
     }
 
     [Test]
+    public void Views_Do_Not_Access_The_Database()
+    {
+        var files = this.GetViewFiles();
+
+        files.Should().HaveCountGreaterThan(100, "the views are found");
+
+        var offenders = files.SelectMany(
+            file => FindDataAccessInView(File.ReadAllText(file))
+                .Select(hit => $"{Path.GetRelativePath(this.sourceRoot, file).Replace('\\', '/')}:{hit}")).ToList();
+
+        offenders.Should().BeEmpty(
+            "views call a service, not GetRepository<T>() / IRepository<T> / IDbAccess (see docs/refactor-plan/services-catalogue.md)");
+    }
+
+    [Test]
+    public void The_View_Check_Finds_The_Data_Access_But_Not_Razor_Comments()
+    {
+        string[] lines =
+        [
+            "@inject BoardContext Current",
+            "@* Current.GetRepository<User>() in a comment *@",
+            "@{",
+            "    var users = Current.GetRepository<User>().Get(u => u.ID == 1);",
+            "}",
+            "<p>@Model.GetRepository<Topic>().Count()</p>",
+            "@inject IDbAccess Db",
+            "<span>@(Current.DbAccess.Name)</span>"
+        ];
+
+        FindDataAccessInView(string.Join("\n", lines))
+            .Should().Equal("4: GetRepository<", "6: GetRepository<", "7: IDbAccess", "8: DbAccess");
+    }
+
+    [Test]
     public void The_Check_Finds_The_Data_Access_But_Not_Comments_Or_Strings()
     {
         string[] lines =
@@ -140,6 +191,55 @@ public class LayeringTests
                         _ => false
                     })
             .Select(node => $"{node.GetLocation().GetLineSpan().StartLinePosition.Line + 1}: {node}")];
+    }
+
+    /// <summary>
+    /// Finds the direct data access in a Razor view: the C# tokens of the view (the markup becomes tokens too, but
+    /// the names don't occur there), without the Razor comments.
+    /// </summary>
+    /// <param name="view">The view.</param>
+    /// <returns>The line (1 based) and the name of each data access.</returns>
+    private static List<string> FindDataAccessInView(string view)
+    {
+        // the comments are blanked, the lines stay where they are
+        var text = RazorComment.Replace(view, comment => Regex.Replace(comment.Value, @"[^\n]", " ", RegexOptions.None, TimeSpan.FromSeconds(1)));
+
+        var source = SourceText.From(text);
+        var tokens = SyntaxFactory.ParseTokens(text).ToList();
+        var hits = new List<string>();
+
+        for (var index = 0; index < tokens.Count; index++)
+        {
+            var token = tokens[index];
+
+            if (!token.IsKind(SyntaxKind.IdentifierToken))
+            {
+                continue;
+            }
+
+            var line = source.Lines.GetLineFromPosition(token.SpanStart).LineNumber + 1;
+
+            if (GenericNames.Contains(token.ValueText) && index + 1 < tokens.Count
+                                                       && tokens[index + 1].IsKind(SyntaxKind.LessThanToken))
+            {
+                hits.Add($"{line}: {token.ValueText}<");
+            }
+            else if (Identifiers.Contains(token.ValueText))
+            {
+                hits.Add($"{line}: {token.ValueText}");
+            }
+        }
+
+        return hits;
+    }
+
+    private List<string> GetViewFiles()
+    {
+        return [.. ViewFolders.SelectMany(
+            folder => Directory.EnumerateFiles(
+                Path.Combine(this.sourceRoot, folder),
+                "*.cshtml",
+                SearchOption.AllDirectories))];
     }
 
     private List<string> GetSourceFiles()

@@ -322,4 +322,24 @@ internal class ModerationService : IModerationService, IHaveServiceLocator
 
         return ServiceResult.Ok();
     }
+
+    /// <inheritdoc />
+    public async Task<List<MessageReporter>> GetReportersAsync(int messageId)
+    {
+        var reporters = await this.GetRepository<User>().MessageReportersAsync(messageId);
+
+        return reporters.ConvertAll(
+            r => new MessageReporter(r.Item2, r.Item1.ReportedNumber, r.Item1.ReportText, r.Item1.Reported));
+    }
+
+    /// <inheritdoc />
+    public async Task<IList<AccessMask>> GetAssignableAccessMasksAsync(IForumActor actor)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        var masks = await this.GetRepository<AccessMask>().GetByBoardIdAsync(actor.BoardId);
+
+        // only an admin can give the moderation access masks
+        return actor.IsAdmin ? masks : [.. masks.Where(a => !a.AccessFlags.ModeratorAccess)];
+    }
 }

@@ -23,12 +23,12 @@
  */
 
 
-using YAF.UI.Chat;
+using SpinYaff.UI.Chat;
 
 namespace SpinYaff.Tests.Chat;
 
 /// <summary>
-/// Tests of the rules of the chat (YAFNET.UI.Chat, the file is linked into this project).
+/// Tests of the rules of the chat (SpinYaff.UI.Chat, the file is linked into this project).
 /// </summary>
 [TestFixture]
 public class ChatRulesTests

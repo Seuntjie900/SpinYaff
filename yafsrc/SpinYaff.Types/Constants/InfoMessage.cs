@@ -72,5 +72,10 @@ public enum InfoMessage
     /// <summary>
     /// The message for admin to ask access for admin pages viewing.
     /// </summary>
-    HostAdminPermissionsAreRequired = 11
+    HostAdminPermissionsAreRequired = 11,
+
+    /// <summary>
+    /// a topic whose posts all wait for the approval of a moderator
+    /// </summary>
+    AwaitingApproval = 12
 }

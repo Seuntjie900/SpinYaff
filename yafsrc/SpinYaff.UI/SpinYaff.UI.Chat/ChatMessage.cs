@@ -22,72 +22,52 @@
  * under the License.
  */
 
+namespace SpinYaff.UI.Chat;
+
 using System;
 
-using ServiceStack.DataAnnotations;
-using ServiceStack.OrmLite;
-
-using YAF.Configuration;
-using YAF.Core.Context;
-using YAF.Core.Extensions;
-using YAF.Core.Helpers;
-using YAF.Types.Constants;
-using YAF.Types.Interfaces;
-using YAF.Types.Interfaces.Data;
-using YAF.Types.Interfaces.Services;
-
-namespace YAF.UI.Chat;
+using SpinYaff.Configuration;
+using SpinYaff.Core.Context;
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Constants;
+using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
-/// A class which represents the Private Message Table.
+/// A message of the chat: the table <c>{qualifier}Chat_Message</c> of the extension (<see cref="ChatDbContext"/>).
 /// </summary>
-[Serializable]
-public class ChatMessage : IEntity, IHaveID
+public class ChatMessage
 {
     /// <summary>
     /// Gets or sets the id.
     /// </summary>
-    [Alias("PMessageID")]
-    [AutoIncrement]
     public int ID { get; set; }
 
     /// <summary>
-    /// Gets or sets the user id.
+    /// Gets or sets the user id (the forum's <c>User</c> table).
     /// </summary>
-    [Required]
     public int UserId { get; set; }
 
     /// <summary>
     /// Gets or sets the board id.
     /// </summary>
-    [Required]
     public int BoardId { get; set; }
 
     /// <summary>
-    /// Gets or sets the created.
+    /// Gets or sets the time (UTC).
     /// </summary>
-    [Required]
     public DateTime Created { get; set; }
 
     /// <summary>
     /// Gets or sets the message.
     /// </summary>
-    [CustomField(OrmLiteVariables.MaxTextUnicode)]
-    [Required]
     public string Message { get; set; }
 
     /// <summary>
-    /// Gets or sets the avatar URL.
-    /// </summary>
-    /// <value>The avatar URL.</value>
-    [Ignore]
-    public string AvatarUrl { get; set; }
-
-    /// <summary>
-    /// Gets or sets the date time.
+    /// Gets the time as the board shows it (not stored).
     /// </summary>
     /// <value>The date time.</value>
-    [Ignore]
     public string DateTime =>
         BoardContext.Current.Get<BoardSettings>().ShowRelativeTime
             ? this.Created.ToRelativeTime()

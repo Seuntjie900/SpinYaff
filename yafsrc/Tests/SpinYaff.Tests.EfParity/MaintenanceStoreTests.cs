@@ -234,5 +234,12 @@ public class MaintenanceStoreTests
         public Task<TResult> ExecuteInTransactionAsync<TResult>(
             Func<SpinYaff.Data.EF.YafDbContext, Task<TResult>> action,
             System.Threading.CancellationToken token = default) => throw new NotSupportedException();
+
+        public void ConfigureOptions(Microsoft.EntityFrameworkCore.DbContextOptionsBuilder options) => throw new NotSupportedException();
+
+        public void Enlist(Microsoft.EntityFrameworkCore.DbContext context)
+        {
+            // no unit of work
+        }
     }
 }

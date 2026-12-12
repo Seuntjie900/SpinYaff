@@ -4,21 +4,21 @@
     <id>SpinYaff.Data.Legacy</id>
     <title>SpinYaff.Data.Legacy</title>
     <copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
-    <version>4.1.1</version>
+    <version>5.0.0</version>
     <authors>Ingo Herbote</authors>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <readme>README.md</readme>
     <license type="file">LICENSE.md</license>
-    <icon>yaf.png</icon>
+    <icon>spinyaff.png</icon>
     <projectUrl>https://github.com/Seuntjie900/SpinYaff</projectUrl>
     <description>SpinYaff upgrade path for databases of YAF.NET versions before the Entity Framework baseline (OrmLite, with its own copy of ServiceStack.OrmLite). Every forum host needs it: the upgrade runs it before the EF migrations. SpinYaff is based on YAF.NET (YetAnotherForum.NET).</description>
     <tags>forums spinyaff yaf yaf.net forum</tags>
     <repository type="git" url="https://github.com/Seuntjie900/SpinYaff" />
     <dependencies>
       <group targetFramework="net10.0">
-        <dependency id="SpinYaff.Configuration" version="[4.1.1]" exclude="Build,Analyzers" />
-        <dependency id="SpinYaff.Core" version="[4.1.1]" exclude="Build,Analyzers" />
-        <dependency id="SpinYaff.Types" version="[4.1.1]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Configuration" version="[5.0.0]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Core" version="[5.0.0]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Types" version="[5.0.0]" exclude="Build,Analyzers" />
         <dependency id="Autofac" version="9.3.4" exclude="Build,Analyzers" />
         <dependency id="Microsoft.Data.SqlClient" version="8.0.0" exclude="Build,Analyzers" />
         <dependency id="Microsoft.Data.Sqlite" version="11.0.0" exclude="Build,Analyzers" />
@@ -44,6 +44,6 @@
     <file src="bin\Release\net10.0\ServiceStack.OrmLite.Sqlite.Data.dll" target="lib\net10.0\"/>
     <file src="..\..\..\LICENSE.md" target=""/>
     <file src="..\..\NuGet\README.md" target=""/>
-    <file src="..\..\yaf.png" target=""/>
+    <file src="..\..\spinyaff.png" target=""/>
   </files>
 </package>

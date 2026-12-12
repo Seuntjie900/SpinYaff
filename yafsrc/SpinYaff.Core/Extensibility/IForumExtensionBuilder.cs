@@ -28,6 +28,7 @@ using System;
 using System.Reflection;
 
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.Extensions.DependencyInjection;
 
 using SpinYaff.Core.Security;
 using SpinYaff.Types.Notifications;
@@ -42,6 +43,12 @@ public interface IForumExtensionBuilder
     /// Gets the extension.
     /// </summary>
     IForumExtension Extension { get; }
+
+    /// <summary>
+    /// Gets the services of the application (Autofac takes them over), for the registrations of other assemblies
+    /// (e.g. <c>AddDbContext&lt;TContext&gt;()</c> of <c>SpinYaff.Data.EF</c>).
+    /// </summary>
+    IServiceCollection Services { get; }
 
     /// <summary>
     /// Adds the custom pages of an assembly (<c>[ForumPageDescriptor]</c>); the assembly is scanned like the

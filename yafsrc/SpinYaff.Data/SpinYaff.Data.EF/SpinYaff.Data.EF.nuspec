@@ -4,21 +4,21 @@
     <id>SpinYaff.Data.EF</id>
     <title>SpinYaff.Data.EF</title>
     <copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
-    <version>4.1.1</version>
+    <version>5.0.0</version>
     <authors>Ingo Herbote</authors>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <readme>README.md</readme>
     <license type="file">LICENSE.md</license>
-    <icon>yaf.png</icon>
+    <icon>spinyaff.png</icon>
     <projectUrl>https://github.com/Seuntjie900/SpinYaff</projectUrl>
     <description>SpinYaff data layer on Entity Framework Core (the stores, the model and the migrations runner); use it with one of the provider packages. SpinYaff is based on YAF.NET (YetAnotherForum.NET).</description>
     <tags>forums spinyaff yaf yaf.net forum</tags>
     <repository type="git" url="https://github.com/Seuntjie900/SpinYaff" />
     <dependencies>
       <group targetFramework="net10.0">
-        <dependency id="SpinYaff.Configuration" version="[4.1.1]" exclude="Build,Analyzers" />
-        <dependency id="SpinYaff.Core" version="[4.1.1]" exclude="Build,Analyzers" />
-        <dependency id="SpinYaff.Types" version="[4.1.1]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Configuration" version="[5.0.0]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Core" version="[5.0.0]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Types" version="[5.0.0]" exclude="Build,Analyzers" />
         <dependency id="Autofac" version="9.3.4" exclude="Build,Analyzers" />
         <dependency id="Microsoft.EntityFrameworkCore.Relational" version="10.0.15" exclude="Build,Analyzers" />
       </group>
@@ -33,6 +33,6 @@
     <file src="bin\Release\net10.0\SpinYaff.Data.EF.dll" target="lib\net10.0\"/>
     <file src="..\..\..\LICENSE.md" target=""/>
     <file src="..\..\NuGet\README.md" target=""/>
-    <file src="..\..\yaf.png" target=""/>
+    <file src="..\..\spinyaff.png" target=""/>
   </files>
 </package>

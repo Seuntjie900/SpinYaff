@@ -5,13 +5,14 @@
 @using SpinYaff.Types.Interfaces
 @using SpinYaff.Types.Models
 @using SpinYaff.Web.HtmlHelpers
+@using SpinYaff.Types.Interfaces.Services
 
 @inject BoardContext Current
 
 @model SpinYaff.Types.Modals.GroupMedalEditModal
 
 @{
-    var groups = new SelectList(Current.GetRepository<Group>().List(boardId: Current.PageBoardID), nameof(Group.ID), nameof(Group.Name));
+    var groups = new SelectList(Current.Get<IMedalAdminService>().GetGroups(Current.Get<ICurrentForumUser>()), nameof(Group.ID), nameof(Group.Name));
 }
 
 <!-- Modal -->

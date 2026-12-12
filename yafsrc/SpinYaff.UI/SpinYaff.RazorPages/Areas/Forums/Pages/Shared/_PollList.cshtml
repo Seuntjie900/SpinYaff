@@ -50,7 +50,7 @@
     // if this is > 0 then we already have a poll and will display all buttons
     if (Current.PageTopic.PollID.HasValue)
     {
-        pollAndChoices = Current.GetRepository<Poll>().GetPollAndChoices(Current.PageTopic.PollID.Value);
+        pollAndChoices = Current.Get<IPollService>().GetPollAndChoices(Current.PageTopic.PollID.Value);
 
         var pollTuple = pollAndChoices.FirstOrDefault();
 
@@ -70,14 +70,14 @@
             if (pollAndChoices.HasItems())
             {
                 // Check if the user is already voted in polls in the group
-                userPollVotes = Current.GetRepository<PollVote>().VoteCheck(poll.ID, Current.PageUserID);
+                userPollVotes = Current.Get<IPollService>().GetVotes(Current.Get<ICurrentForumUser>(), poll.ID);
 
                 isNotVoted = !userPollVotes.HasItems();
 
                 // This is not a guest w/o poll option view permissions, we bind the control.
                 if (poll.PollFlags.ShowVoters)
                 {
-                    voters = Current.GetRepository<PollVote>().Voters(poll.ID);
+                    voters = Current.Get<IPollService>().GetVoters(poll.ID);
                 }
 
                 var isPollClosed = Current.Get<PollService>().IsPollClosed(poll);

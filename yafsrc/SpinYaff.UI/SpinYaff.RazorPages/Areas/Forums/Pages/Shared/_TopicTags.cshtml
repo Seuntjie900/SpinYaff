@@ -5,11 +5,12 @@
 @using SpinYaff.Types.Constants
 @using SpinYaff.Types.Interfaces
 @using SpinYaff.Types.Models
+@using SpinYaff.Types.Interfaces.Services
 
 @inject BoardContext Current
 
 @{
-    var tagsList = Current.GetRepository<TopicTag>().List(Current.PageTopicID);
+    var tagsList = Current.Get<ITopicQueryService>().GetTopicTags(Current.PageTopicID);
 }
 
 @if (!tagsList.NullOrEmpty())

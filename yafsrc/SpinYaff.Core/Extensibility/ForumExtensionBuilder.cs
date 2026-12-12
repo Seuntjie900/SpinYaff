@@ -52,13 +52,16 @@ internal sealed class ForumExtensionBuilder(IForumExtension extension, IServiceC
     public IForumExtension Extension { get; } = extension ?? throw new ArgumentNullException(nameof(extension));
 
     /// <inheritdoc />
+    public IServiceCollection Services { get; } = services;
+
+    /// <inheritdoc />
     public IForumExtensionBuilder AddPages(Assembly assembly)
     {
         registry.AddAssembly(assembly);
 
         // the pages and views of the assembly (a Razor class library): an application part, unless the website
         // references it already (then ASP.NET Core found it)
-        services.AddMvcCore().ConfigureApplicationPartManager(
+        this.Services.AddMvcCore().ConfigureApplicationPartManager(
             manager =>
             {
                 if (manager.ApplicationParts.OfType<AssemblyPart>().Any(p => p.Assembly == assembly))
@@ -87,21 +90,21 @@ internal sealed class ForumExtensionBuilder(IForumExtension extension, IServiceC
     /// <inheritdoc />
     public IForumExtensionBuilder AddLanguageResources(Assembly assembly, string prefix)
     {
-        services.AddSingleton<ILanguageResourceSource>(new EmbeddedLanguageResourceSource(assembly, prefix, this.Extension.Name));
+        this.Services.AddSingleton<ILanguageResourceSource>(new EmbeddedLanguageResourceSource(assembly, prefix, this.Extension.Name));
         return this;
     }
 
     /// <inheritdoc />
     public IForumExtensionBuilder AddLanguageFiles(string directory)
     {
-        services.AddSingleton<ILanguageResourceSource>(new FileLanguageResourceSource(this.Extension.Name, directory));
+        this.Services.AddSingleton<ILanguageResourceSource>(new FileLanguageResourceSource(this.Extension.Name, directory));
         return this;
     }
 
     /// <inheritdoc />
     public IForumExtensionBuilder AddPolicies(Action<AuthorizationOptions> configure)
     {
-        services.AddForumAuthorization(configure);
+        this.Services.AddForumAuthorization(configure);
         return this;
     }
 
@@ -127,7 +130,7 @@ internal sealed class ForumExtensionBuilder(IForumExtension extension, IServiceC
     {
         ArgumentNullException.ThrowIfNull(types);
 
-        services.AddSingleton<INotificationTypeProvider>(new SpinYaff.Core.Notifications.NotificationTypeList([.. types]));
+        this.Services.AddSingleton<INotificationTypeProvider>(new SpinYaff.Core.Notifications.NotificationTypeList([.. types]));
         return this;
     }
 

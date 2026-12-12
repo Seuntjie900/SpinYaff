@@ -223,4 +223,14 @@ internal class BBCodeAdminService : IBBCodeAdminService, IHaveServiceLocator
 
         return ServiceResult.Ok(stream.ToArray());
     }
+
+    /// <inheritdoc />
+    public async Task<int> CountAsync(IForumActor admin)
+    {
+        ArgumentNullException.ThrowIfNull(admin);
+
+        var boardId = admin.BoardId;
+
+        return (await this.GetRepository<BBCode>().CountAsync(x => x.BoardID == boardId)).ToType<int>();
+    }
 }
