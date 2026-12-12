@@ -641,6 +641,12 @@ internal class TestDataService : ITestDataService, IHaveServiceLocator
         {
             var forum = await this.GetRepository<Forum>().GetByIdAsync(forumId);
 
+            // no forum is selected (the forums are only listed after a category was selected, it failed with an error)
+            if (forum is null)
+            {
+                return 0;
+            }
+
             // the selected priority (normal, sticky, announcement), it was only used without a forum (never)
             var priority = this.Input.TopicsPriorityList;
 
