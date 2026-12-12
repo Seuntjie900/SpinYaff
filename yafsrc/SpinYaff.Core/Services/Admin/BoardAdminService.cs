@@ -276,10 +276,11 @@ internal class BoardAdminService : IBoardAdminService, IHaveServiceLocator
             return (newBoardId, null);
         }
 
-        // Successfully created the new board
+        // Successfully created the new board (the root of the static files is not set by default, the board was
+        // created without its folders)
         var boardFolder = Path.Combine(
             this.Get<IWebHostEnvironment>().WebRootPath,
-            this.Get<BoardConfiguration>().StaticFilesRoot,
+            this.Get<BoardConfiguration>().StaticFilesRoot ?? string.Empty,
             $"{newBoardId}/");
 
         // Create New Folders.
