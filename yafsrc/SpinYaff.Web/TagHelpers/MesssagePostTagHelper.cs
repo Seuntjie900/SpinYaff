@@ -225,10 +225,10 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
 
         body.AddCssClass("card-body");
 
-        this.Signature = Core.Helpers.HtmlTagHelper.StripHtml(this.Signature);
-
-        var formattedMessage = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
-            this.Signature, this.CurrentMessage.ID, this.DisplayUserId);
+        var formattedMessage = await this.Get<IFormatMessage>().FormatSignatureAsync(
+            this.Signature.IsSet() ? this.Signature : this.CurrentMessage?.Signature,
+            this.CurrentMessage?.ID ?? 0,
+            this.DisplayUserId);
 
         body.InnerHtml.AppendHtml(formattedMessage);
 

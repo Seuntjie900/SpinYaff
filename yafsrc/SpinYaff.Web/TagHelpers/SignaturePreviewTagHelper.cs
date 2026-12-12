@@ -83,8 +83,8 @@ public class SignaturePreviewTagHelper : TagHelper, IHaveServiceLocator, IHaveLo
 
         cardBody.AddCssClass("card-body");
 
-        var signatureRendered = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
-            Core.Helpers.HtmlTagHelper.StripHtml(this.Signature), 0, this.DisplayUserID);
+        var signatureRendered = await this.Get<IFormatMessage>().FormatSignatureAsync(
+            this.Signature, 0, this.DisplayUserID);
 
         cardBody.InnerHtml.AppendHtml(
             signatureRendered);
