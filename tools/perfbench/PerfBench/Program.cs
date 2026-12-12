@@ -1,6 +1,7 @@
 // The page benchmark of SpinYaff (tools/perfbench, see README.md):
 //
 //   PerfBench seed   --db <forum.db> [--users 500 --topics 4000 --mega 2000] -> <forum.db>.manifest.json
+//   PerfBench seed   --provider SqlServer|MySql|PostgreSql --cs <connection string> --manifest <file> [...]
 //   PerfBench run    --url http://localhost:5100 --label <name> --manifest <file> --password <admin password>
 //                    [--requests 200 --warmup 30 --concurrency 8 --concurrent-requests 400 --only Index,Search]
 //                    --out <result.json>
@@ -8,8 +9,6 @@
 
 using System.Globalization;
 using System.Text.Json;
-
-using Microsoft.Data.Sqlite;
 
 using PerfBench;
 
@@ -46,7 +45,10 @@ switch (command)
 {
     case "seed":
     {
-        var file = Arg("db") ?? throw new ArgumentException("--db is needed");
+        var provider = Arg("provider", "Sqlite");
+        var file = Arg("db");
+        var connection = string.Equals(provider, "Sqlite", StringComparison.OrdinalIgnoreCase) ? file ?? throw new ArgumentException("--db is needed") : Arg("cs") ?? throw new ArgumentException("--cs is needed");
+        var manifestFile = Arg("manifest") ?? (file ?? throw new ArgumentException("--manifest is needed")) + ".manifest.json";
         var options = new SeedOptions
         {
             AdminName = Arg("admin", "admin"),
@@ -55,13 +57,12 @@ switch (command)
             MegaTopicPosts = IntArg("mega", 2000)
         };
 
-        using var db = new SqliteConnection($"Data Source={file};Pooling=False");
-        db.Open();
+        using var db = Db.Open(provider, connection);
 
         var watch = System.Diagnostics.Stopwatch.StartNew();
         var manifest = new Seeder(db, options).Run();
 
-        File.WriteAllText(file + ".manifest.json", manifest.ToJson());
+        File.WriteAllText(manifestFile, manifest.ToJson());
         Console.WriteLine(
             $"seeded {manifest.Users} users, {manifest.Forums} forums, {manifest.Topics} topics, {manifest.Messages} posts in {watch.Elapsed.TotalSeconds:F0} s (big forum {manifest.BigForumId}, mega topic {manifest.MegaTopicId}, dates {manifest.DateFormat})");
         return 0;
@@ -119,11 +120,11 @@ switch (command)
     case "sql":
     {
         // a query on the database, for checks: PerfBench sql --db <file> "select ..."
-        using var db = new SqliteConnection($"Data Source={Arg("db")};Pooling=False");
-        db.Open();
+        // (or --provider SqlServer|MySql|PostgreSql --cs <connection string>; {Name} is a quoted name)
+        var provider = Arg("provider", "Sqlite");
+        using var db = Db.Open(provider, string.Equals(provider, "Sqlite", StringComparison.OrdinalIgnoreCase) ? Arg("db") : Arg("cs"));
 
-        using var query = db.CreateCommand();
-        query.CommandText = positional[0];
+        using var query = db.Command(positional[0], null);
 
         using var reader = query.ExecuteReader();
         Console.WriteLine(string.Join(" | ", Enumerable.Range(0, reader.FieldCount).Select(reader.GetName)));

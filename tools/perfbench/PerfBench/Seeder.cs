@@ -1,29 +1,32 @@
 namespace PerfBench;
 
+using System.Data.Common;
 using System.Globalization;
 using System.Text;
 using System.Text.Json;
 
-using Microsoft.Data.Sqlite;
-
 /// <summary>
-/// Fills an installed (empty) SQLite forum with a forum-sized, deterministic data set: users, categories, forums,
-/// topics and posts. The rows are copies of the rows the install created (the admin, the first category / forum,
-/// the welcome topic and message) with the changed columns, so the seeder works with the schema of the OrmLite
-/// install and of the EF migrations alike. The counters (topic, forum and user post counts, last posts) are set
-/// at the end, like the forum keeps them.
+/// Fills an installed (empty) forum with a forum-sized, deterministic data set: users, categories, forums, topics and
+/// posts, on SQLite, SQL Server, MySQL / MariaDB or PostgreSQL. The rows are copies of the rows the install created
+/// (the admin, the first category / forum, the welcome topic and message) with the changed columns, so the seeder
+/// works with the schema of the OrmLite install and of the EF migrations alike. The counters (topic, forum and user
+/// post counts, last posts) are set at the end, like the forum keeps them.
 /// </summary>
 internal sealed class Seeder
 {
-    private readonly SqliteConnection db;
+    private readonly Db db;
 
     private readonly SeedOptions options;
 
     private readonly Random random = new(42);
 
+    // SQLite stores the dates as text, in the format the install used
     private string dateFormat = "yyyy-MM-dd HH:mm:ss.FFFFFFF";
 
-    public Seeder(SqliteConnection db, SeedOptions options)
+    // the other databases get DateTime values, with the kind the install's dates have (Npgsql checks it)
+    private DateTimeKind dateKind = DateTimeKind.Unspecified;
+
+    public Seeder(Db db, SeedOptions options)
     {
         this.db = db;
         this.options = options;
@@ -31,35 +34,45 @@ internal sealed class Seeder
 
     public SeedManifest Run()
     {
-        var manifest = new SeedManifest();
+        var manifest = new SeedManifest { Provider = this.db.Kind.ToString() };
 
         // a fixed "now": the newest posts are within the last day, so the active topics are not empty
         var now = DateTime.UtcNow;
 
-        var templateUser = this.Scalar<long>("select min(UserID) from yaf_User where Name = @n", ("@n", this.options.AdminName));
-        var templateCategory = this.Scalar<long>("select min(CategoryID) from yaf_Category");
-        var templateForum = this.Scalar<long>("select min(ForumID) from yaf_Forum");
-        var templateTopic = this.Scalar<long>("select min(TopicID) from yaf_Topic");
-        var templateMessage = this.Scalar<long>("select min(MessageID) from yaf_Message");
-        var boardId = this.Scalar<long>("select BoardID from yaf_User where UserID = @u", ("@u", templateUser));
+        var templateUser = this.db.Scalar<long>("select min({UserID}) from {yaf_User} where {Name} = @n", ("@n", this.options.AdminName));
+        var templateCategory = this.db.Scalar<long>("select min({CategoryID}) from {yaf_Category}");
+        var templateForum = this.db.Scalar<long>("select min({ForumID}) from {yaf_Forum}");
+        var templateTopic = this.db.Scalar<long>("select min({TopicID}) from {yaf_Topic}");
+        var templateMessage = this.db.Scalar<long>("select min({MessageID}) from {yaf_Message}");
+        var boardId = this.db.Scalar<long>("select {BoardID} from {yaf_User} where {UserID} = @u", ("@u", templateUser));
 
         if (templateUser == 0 || templateForum == 0 || templateTopic == 0 || templateMessage == 0)
         {
             throw new InvalidOperationException("The database has no installed forum (admin, forum, welcome topic).");
         }
 
-        if (this.Scalar<long>("select count(*) from yaf_Topic") > 1)
+        if (this.db.Scalar<long>("select count(*) from {yaf_Topic}") > 1)
         {
             throw new InvalidOperationException("The forum has more than the welcome topic: it is already seeded.");
         }
 
-        this.dateFormat = this.DetectDateFormat(this.Scalar<string>("select Posted from yaf_Message where MessageID = @m", ("@m", templateMessage)));
-        manifest.DateFormat = this.dateFormat;
+        var posted = this.db.ScalarObject("select {Posted} from {yaf_Message} where {MessageID} = @m", ("@m", templateMessage));
 
-        var registeredGroup = this.Scalar<long>("select min(GroupID) from yaf_Group where (Flags & 4) = 4 and BoardID = @b", ("@b", boardId));
-        var adminProviderKey = this.Scalar<string>("select ProviderUserKey from yaf_User where UserID = @u", ("@u", templateUser));
+        if (this.db.Kind == DbKind.Sqlite)
+        {
+            this.dateFormat = this.DetectDateFormat(Convert.ToString(posted, CultureInfo.InvariantCulture));
+            manifest.DateFormat = this.dateFormat;
+        }
+        else
+        {
+            this.dateKind = posted is DateTime value ? value.Kind : DateTimeKind.Unspecified;
+            manifest.DateFormat = $"DateTime ({this.dateKind})";
+        }
 
-        using var transaction = this.db.BeginTransaction();
+        var registeredGroup = this.db.Scalar<long>("select min({GroupID}) from {yaf_Group} where ({Flags} & 4) = 4 and {BoardID} = @b", ("@b", boardId));
+        var adminProviderKey = this.db.Scalar<string>("select {ProviderUserKey} from {yaf_User} where {UserID} = @u", ("@u", templateUser));
+
+        using var transaction = this.db.Connection.BeginTransaction();
 
         // users
         var users = new List<(long Id, string Name, string Display)>();
@@ -100,7 +113,7 @@ internal sealed class Seeder
                 ["Signature"] = i % 3 == 0 ? $"[i]{display} - signature with a [url=https://example.com/{i}]link[/url][/i]" : null
             });
 
-            this.Execute(transaction, "insert into yaf_UserGroup (UserID, GroupID) values (@u, @g)", ("@u", id), ("@g", registeredGroup));
+            this.db.Execute(transaction, "insert into {yaf_UserGroup} ({UserID}, {GroupID}) values (@u, @g)", ("@u", id), ("@g", registeredGroup));
 
             users.Add((id, name, display));
         }
@@ -150,9 +163,9 @@ internal sealed class Seeder
                 });
 
                 // the same access as the forum of the install
-                this.Execute(
+                this.db.Execute(
                     transaction,
-                    "insert into yaf_ForumAccess (GroupID, ForumID, AccessMaskID) select GroupID, @f, AccessMaskID from yaf_ForumAccess where ForumID = @t",
+                    "insert into {yaf_ForumAccess} ({GroupID}, {ForumID}, {AccessMaskID}) select {GroupID}, @f, {AccessMaskID} from {yaf_ForumAccess} where {ForumID} = @t",
                     ("@f", forumId),
                     ("@t", templateForum));
 
@@ -223,7 +236,7 @@ internal sealed class Seeder
             for (var p = 0; p < posts; p++)
             {
                 var poster = p == 0 ? author : users[this.random.Next(users.Count)];
-                var posted = p == 0 ? started : started.AddTicks(span.Ticks / (posts + 1) * p);
+                var postedAt = p == 0 ? started : started.AddTicks(span.Ticks / (posts + 1) * p);
 
                 lastMessage = messageTable.Insert(new Dictionary<string, object>
                 {
@@ -234,7 +247,7 @@ internal sealed class Seeder
                     ["UserID"] = poster.Id,
                     ["UserName"] = poster.Name,
                     ["UserDisplayName"] = poster.Display,
-                    ["Posted"] = this.Date(posted),
+                    ["Posted"] = this.Date(postedAt),
                     ["Message"] = this.Text(users),
                     ["IP"] = "127.0.0.1",
                     ["Edited"] = null,
@@ -247,15 +260,15 @@ internal sealed class Seeder
                     firstMessage = lastMessage;
                 }
 
-                lastPosted = posted;
+                lastPosted = postedAt;
                 lastAuthor = poster;
             }
 
             totalMessages += posts;
 
-            this.Execute(
+            this.db.Execute(
                 transaction,
-                "update yaf_Topic set NumPosts = @n, LastPosted = @lp, LastMessageID = @lm, LastUserID = @lu, LastUserName = @ln, LastUserDisplayName = @ld, LastMessageFlags = (select Flags from yaf_Message where MessageID = @lm) where TopicID = @t",
+                "update {yaf_Topic} set {NumPosts} = @n, {LastPosted} = @lp, {LastMessageID} = @lm, {LastUserID} = @lu, {LastUserName} = @ln, {LastUserDisplayName} = @ld, {LastMessageFlags} = (select {Flags} from {yaf_Message} where {MessageID} = @lm) where {TopicID} = @t",
                 ("@n", posts),
                 ("@lp", this.Date(lastPosted)),
                 ("@lm", lastMessage),
@@ -269,44 +282,46 @@ internal sealed class Seeder
         manifest.Messages = totalMessages;
 
         // forum and user counters, from the rows
-        this.Execute(
+        var lastTopic = this.db.First("t.{TopicID}", "from {yaf_Topic} t where t.{ForumID} = {yaf_Forum}.{ForumID} order by t.{LastPosted} desc");
+
+        this.db.Execute(
+            transaction,
+            "update {yaf_Forum} set "
+            + "{NumTopics} = (select count(*) from {yaf_Topic} t where t.{ForumID} = {yaf_Forum}.{ForumID} and t.{TopicMovedID} is null), "
+            + "{NumPosts} = (select coalesce(sum(t.{NumPosts}), 0) from {yaf_Topic} t where t.{ForumID} = {yaf_Forum}.{ForumID} and t.{TopicMovedID} is null), "
+            + $"{{LastTopicID}} = ({lastTopic})");
+
+        this.db.Execute(
             transaction,
             """
-            update yaf_Forum set
-              NumTopics = (select count(*) from yaf_Topic t where t.ForumID = yaf_Forum.ForumID and t.TopicMovedID is null),
-              NumPosts = (select coalesce(sum(t.NumPosts), 0) from yaf_Topic t where t.ForumID = yaf_Forum.ForumID and t.TopicMovedID is null),
-              LastTopicID = (select t.TopicID from yaf_Topic t where t.ForumID = yaf_Forum.ForumID order by t.LastPosted desc limit 1)
+            update {yaf_Forum} set
+              {LastPosted} = (select t.{LastPosted} from {yaf_Topic} t where t.{TopicID} = {yaf_Forum}.{LastTopicID}),
+              {LastMessageID} = (select t.{LastMessageID} from {yaf_Topic} t where t.{TopicID} = {yaf_Forum}.{LastTopicID}),
+              {LastUserID} = (select t.{LastUserID} from {yaf_Topic} t where t.{TopicID} = {yaf_Forum}.{LastTopicID}),
+              {LastUserName} = (select t.{LastUserName} from {yaf_Topic} t where t.{TopicID} = {yaf_Forum}.{LastTopicID}),
+              {LastUserDisplayName} = (select t.{LastUserDisplayName} from {yaf_Topic} t where t.{TopicID} = {yaf_Forum}.{LastTopicID})
             """);
 
-        this.Execute(
+        this.db.Execute(
             transaction,
-            """
-            update yaf_Forum set
-              LastPosted = (select t.LastPosted from yaf_Topic t where t.TopicID = yaf_Forum.LastTopicID),
-              LastMessageID = (select t.LastMessageID from yaf_Topic t where t.TopicID = yaf_Forum.LastTopicID),
-              LastUserID = (select t.LastUserID from yaf_Topic t where t.TopicID = yaf_Forum.LastTopicID),
-              LastUserName = (select t.LastUserName from yaf_Topic t where t.TopicID = yaf_Forum.LastTopicID),
-              LastUserDisplayName = (select t.LastUserDisplayName from yaf_Topic t where t.TopicID = yaf_Forum.LastTopicID)
-            """);
-
-        this.Execute(
-            transaction,
-            "update yaf_User set NumPosts = (select count(*) from yaf_Message m where m.UserID = yaf_User.UserID)");
+            "update {yaf_User} set {NumPosts} = (select count(*) from {yaf_Message} m where m.{UserID} = {yaf_User}.{UserID})");
 
         // the access cache of the users (ActiveAccess) and the sessions are built again by the next pages
-        this.Execute(transaction, "delete from yaf_ActiveAccess");
-        this.Execute(transaction, "delete from yaf_Active");
+        this.db.Execute(transaction, "delete from {yaf_ActiveAccess}");
+        this.db.Execute(transaction, "delete from {yaf_Active}");
 
         // the Lucene index is built again with all posts at the next page (UpdateSearchIndexTask)
-        this.Execute(transaction, "delete from yaf_Registry where lower(Name) in ('lastsearchindexupdated', 'forceupdatesearchindex')");
-        this.Execute(
+        this.db.Execute(transaction, "delete from {yaf_Registry} where lower({Name}) in ('lastsearchindexupdated', 'forceupdatesearchindex')");
+        this.db.Execute(
             transaction,
-            "insert into yaf_Registry (Name, Value, BoardID) values ('forceupdatesearchindex', 'True', @b)",
+            "insert into {yaf_Registry} ({Name}, {Value}, {BoardID}) values ('forceupdatesearchindex', 'True', @b)",
             ("@b", boardId));
 
         transaction.Commit();
 
-        this.Execute(null, "analyze");
+        this.db.Execute(
+            null,
+            this.db.Analyze("yaf_User", "yaf_AspNetUsers", "yaf_UserGroup", "yaf_Category", "yaf_Forum", "yaf_ForumAccess", "yaf_Topic", "yaf_Message"));
 
         return manifest;
     }
@@ -333,7 +348,10 @@ internal sealed class Seeder
         return this.dateFormat;
     }
 
-    private string Date(DateTime value) => value.ToString(this.dateFormat, CultureInfo.InvariantCulture);
+    private object Date(DateTime value) =>
+        this.db.Kind == DbKind.Sqlite
+            ? value.ToString(this.dateFormat, CultureInfo.InvariantCulture)
+            : DateTime.SpecifyKind(value, this.dateKind);
 
     private static readonly string[] Words =
     [
@@ -396,43 +414,15 @@ internal sealed class Seeder
         return text.ToString().TrimEnd();
     }
 
-    private T Scalar<T>(string sql, params (string Name, object Value)[] parameters)
-    {
-        using var command = this.db.CreateCommand();
-        command.CommandText = sql;
-
-        foreach (var (name, value) in parameters)
-        {
-            command.Parameters.AddWithValue(name, value ?? DBNull.Value);
-        }
-
-        var result = command.ExecuteScalar();
-
-        return result is null or DBNull ? default : (T)Convert.ChangeType(result, typeof(T), CultureInfo.InvariantCulture);
-    }
-
-    private void Execute(SqliteTransaction transaction, string sql, params (string Name, object Value)[] parameters)
-    {
-        using var command = this.db.CreateCommand();
-        command.Transaction = transaction;
-        command.CommandText = sql;
-
-        foreach (var (name, value) in parameters)
-        {
-            command.Parameters.AddWithValue(name, value ?? DBNull.Value);
-        }
-
-        command.ExecuteNonQuery();
-    }
-
     /// <summary>
-    /// Inserts copies of a template row with some columns changed (the key is generated, or given).
+    /// Inserts copies of a template row with some columns changed (the key is generated, or given). The columns the
+    /// database computes (SQL Server: computed, identity and rowversion columns) are left out.
     /// </summary>
     private sealed class TableCopier
     {
-        private readonly SqliteConnection db;
+        private readonly Db db;
 
-        private readonly SqliteTransaction transaction;
+        private readonly DbTransaction transaction;
 
         private readonly string table;
 
@@ -442,7 +432,13 @@ internal sealed class Seeder
 
         private readonly Dictionary<string, object> template = new(StringComparer.OrdinalIgnoreCase);
 
-        public TableCopier(SqliteConnection db, SqliteTransaction transaction, string table, string key, object templateKey, bool keyIsGenerated = true)
+        private readonly Dictionary<string, Type> types = new(StringComparer.OrdinalIgnoreCase);
+
+        private readonly List<string> columns;
+
+        private readonly string sql;
+
+        public TableCopier(Db db, DbTransaction transaction, string table, string key, object templateKey, bool keyIsGenerated = true)
         {
             this.db = db;
             this.transaction = transaction;
@@ -450,44 +446,69 @@ internal sealed class Seeder
             this.key = key;
             this.keyIsGenerated = keyIsGenerated;
 
-            using var command = db.CreateCommand();
-            command.Transaction = transaction;
-            command.CommandText = $"select * from {table} where {key} = @k";
-            command.Parameters.AddWithValue("@k", templateKey);
+            var skipped = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
-            using var reader = command.ExecuteReader();
-
-            if (!reader.Read())
+            if (db.Kind == DbKind.SqlServer)
             {
-                throw new InvalidOperationException($"{table}: no template row {templateKey}.");
+                using var computed = db.Command(
+                    "select c.name from sys.columns c join sys.types t on t.user_type_id = c.user_type_id where c.object_id = object_id(@t) and (c.is_computed = 1 or c.is_identity = 1 or t.name in ('timestamp', 'rowversion'))",
+                    transaction,
+                    ("@t", table));
+
+                using var names = computed.ExecuteReader();
+
+                while (names.Read())
+                {
+                    skipped.Add(names.GetString(0));
+                }
             }
 
-            for (var i = 0; i < reader.FieldCount; i++)
+            using (var command = db.Command($"select * from {{{table}}} where {{{key}}} = @k", transaction, ("@k", templateKey)))
+            using (var reader = command.ExecuteReader())
             {
-                this.template[reader.GetName(i)] = reader.GetValue(i);
+                if (!reader.Read())
+                {
+                    throw new InvalidOperationException($"{table}: no template row {templateKey}.");
+                }
+
+                for (var i = 0; i < reader.FieldCount; i++)
+                {
+                    this.template[reader.GetName(i)] = reader.GetValue(i);
+                    this.types[reader.GetName(i)] = reader.GetFieldType(i);
+                }
             }
+
+            this.columns = this.template.Keys
+                .Where(c => !skipped.Contains(c) && !(keyIsGenerated && string.Equals(c, key, StringComparison.OrdinalIgnoreCase)))
+                .ToList();
+
+            var insert =
+                $"insert into {db.Quote(table)} ({string.Join(", ", this.columns.Select(db.Quote))}) values ({string.Join(", ", this.columns.Select((_, i) => $"@p{i}"))})";
+
+            this.sql = keyIsGenerated ? db.InsertReturningKey(insert, key) : insert;
         }
 
         public long Insert(Dictionary<string, object> values)
         {
-            var columns = this.template.Keys
-                .Where(c => !this.keyIsGenerated || !string.Equals(c, this.key, StringComparison.OrdinalIgnoreCase))
-                .ToList();
-
             foreach (var column in values.Keys.Where(c => !this.template.ContainsKey(c)))
             {
                 throw new InvalidOperationException($"{this.table} has no column {column}.");
             }
 
-            using var command = this.db.CreateCommand();
+            using var command = this.db.Connection.CreateCommand();
             command.Transaction = this.transaction;
-            command.CommandText =
-                $"insert into {this.table} ({string.Join(", ", columns.Select(c => $"\"{c}\""))}) values ({string.Join(", ", columns.Select((_, i) => $"@p{i}"))}); select last_insert_rowid();";
+            command.CommandText = this.sql;
 
-            for (var i = 0; i < columns.Count; i++)
+            for (var i = 0; i < this.columns.Count; i++)
             {
-                var value = values.TryGetValue(columns[i], out var v) ? v : this.template[columns[i]];
-                command.Parameters.AddWithValue($"@p{i}", value ?? DBNull.Value);
+                var value = values.TryGetValue(this.columns[i], out var v) ? v : this.template[this.columns[i]];
+                Db.AddParameter(command, $"@p{i}", value, this.types[this.columns[i]]);
+            }
+
+            if (!this.keyIsGenerated)
+            {
+                command.ExecuteNonQuery();
+                return 0;
             }
 
             return Convert.ToInt64(command.ExecuteScalar(), CultureInfo.InvariantCulture);
@@ -514,6 +535,8 @@ internal sealed class SeedOptions
 
 internal sealed class SeedManifest
 {
+    public string Provider { get; set; }
+
     public int Users { get; set; }
 
     public int Forums { get; set; }
