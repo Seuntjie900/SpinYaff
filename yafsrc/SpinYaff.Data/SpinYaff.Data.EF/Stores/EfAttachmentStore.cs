@@ -67,10 +67,51 @@ internal class EfAttachmentStore(IRepository<Attachment> repository, IYafDbConte
 
         count = query.Count();
 
+        // without the file data (attachments stored in the database: the files of the whole page were loaded)
         return
         [
-            .. query.OrderByDescending(x => x.Attachment.ID).OrmLitePage(pageIndex, pageSize).AsEnumerable()
+            .. query.OrderByDescending(x => x.Attachment.ID).OrmLitePage(pageIndex, pageSize)
+                .Select(
+                    x => new
+                    {
+                        x.User,
+                        Attachment = new Attachment
+                        {
+                            ID = x.Attachment.ID,
+                            MessageID = x.Attachment.MessageID,
+                            FileName = x.Attachment.FileName,
+                            Bytes = x.Attachment.Bytes,
+                            UserID = x.Attachment.UserID,
+                            ContentType = x.Attachment.ContentType,
+                            Downloads = x.Attachment.Downloads
+                        }
+                    })
+                .AsEnumerable()
                 .Select(x => Tuple.Create(x.User, x.Attachment))
+        ];
+    }
+
+    /// <inheritdoc />
+    public List<Attachment> GetByUserPaged(int userId, int pageIndex, int pageSize)
+    {
+        using var context = factory.CreateDbContext();
+
+        // without the file data (attachments stored in the database: the files of the whole page were loaded)
+        return
+        [
+            .. context.Set<Attachment>().Where(a => a.UserID == userId).OrderByDescending(a => a.ID)
+                .OrmLitePage(pageIndex, pageSize)
+                .Select(
+                    a => new Attachment
+                    {
+                        ID = a.ID,
+                        MessageID = a.MessageID,
+                        FileName = a.FileName,
+                        Bytes = a.Bytes,
+                        UserID = a.UserID,
+                        ContentType = a.ContentType,
+                        Downloads = a.Downloads
+                    })
         ];
     }
 
