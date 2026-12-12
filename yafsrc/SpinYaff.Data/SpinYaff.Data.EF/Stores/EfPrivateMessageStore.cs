@@ -114,13 +114,12 @@ internal class EfPrivateMessageStore(IRepository<PrivateMessage> repository, IYa
     {
         await using var context = factory.CreateDbContext();
 
-        // the last row of the unordered query (OrmLite)
-        var list = await (from m in context.Set<PrivateMessage>()
-                          join u in context.Set<User>() on m.FromUserId equals u.ID
-                          where m.ToUserId == userId && (m.Flags & 4) != 4 && (m.Flags & 1) != 1
-                          select u).ToListAsync();
-
-        return list.LastOrDefault();
+        // the sender of the newest unread message (the last row of the unordered query was used)
+        return await (from m in context.Set<PrivateMessage>()
+                      join u in context.Set<User>() on m.FromUserId equals u.ID
+                      where m.ToUserId == userId && (m.Flags & 4) != 4 && (m.Flags & 1) != 1
+                      orderby m.Created descending, m.ID descending
+                      select u).FirstOrDefaultAsync();
     }
 
     /// <inheritdoc />
