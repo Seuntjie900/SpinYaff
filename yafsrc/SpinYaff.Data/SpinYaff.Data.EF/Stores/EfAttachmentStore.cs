@@ -97,16 +97,16 @@ internal class EfAttachmentStore(IRepository<Attachment> repository, IYafDbConte
             return usages;
         }
 
-        // the posts with one of the numbers after "attach]" (in lower case: the tag can be upper case), the tags are
-        // checked below
+        // the posts with an attach tag: one pattern, the posts are read once (one pattern for each attachment read
+        // all posts again for each attachment, about a second for each attachment of the page with 38000 posts).
+        // In lower case: the tag can be upper case. The ids are checked below, also "[attach] 7 [/attach]".
         var message = Expression.Parameter(typeof(Message), "m");
         var lowerText = Expression.Call(
             Expression.Property(message, nameof(Message.MessageText)),
             typeof(string).GetMethod(nameof(string.ToLower), Type.EmptyTypes)!);
         var contains = typeof(string).GetMethod(nameof(string.Contains), [typeof(string)])!;
 
-        var mentions = usages.Keys.Select(id => (Expression)Expression.Call(lowerText, contains, EntityExpressions.Parameter($"attach]{id}")))
-            .Aggregate(Expression.OrElse);
+        var mentions = Expression.Call(lowerText, contains, EntityExpressions.Parameter("attach]"));
 
         using var context = factory.CreateDbContext();
 
