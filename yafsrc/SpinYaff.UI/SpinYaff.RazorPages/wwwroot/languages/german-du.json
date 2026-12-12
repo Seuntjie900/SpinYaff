@@ -9495,6 +9495,10 @@
             "#text": "Einträge pro Seite"
           },
           {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Zum Hauptinhalt springen"
+          },
+          {
             "@tag": "SUBMIT",
             "#text": "Abschicken"
           },
