@@ -447,19 +447,13 @@ internal class OrmLiteMessageStore : IMessageStore
         var numPostsCount = (await repository.CountAsync(m => m.TopicID == message.TopicID && (m.Flags & 8) != 8))
             .ToType<int>();
 
-        // -- update Topic table with info about last post in topic
         await BoardContext.Current.GetRepository<Topic>().UpdateOnlyAsync(
-            () => new Topic
-            {
-                LastPosted = message.Posted,
-                LastMessageID = message.ID,
-                LastUserID = message.UserID,
-                LastUserName = message.UserName,
-                LastUserDisplayName = message.UserDisplayName,
-                LastMessageFlags = flags.BitValue,
-                NumPosts = numPostsCount
-            },
+            () => new Topic { NumPosts = numPostsCount },
             x => x.ID == message.TopicID);
+
+        // -- the last post of the topic: the approved post only if no newer post was approved before (an older post
+        // that waited for the approval became the last post although newer posts were shown)
+        await BoardContext.Current.GetRepository<Topic>().UpdateLastPostAsync(message.TopicID);
 
         // the search index has the flags of the post (not approved posts are only found by moderators)
         await this.UpdateSearchIndexAsync(message, forumId, flags.BitValue);
