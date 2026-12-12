@@ -177,6 +177,12 @@ internal class OrmLiteRegistryStore : IRegistryStore
                 // needs upgrading...
                 return DbVersionType.Upgrade;
             }
+
+            if (registryVersion > appVersion)
+            {
+                // a database of a newer version: its tables do not fit this version
+                return DbVersionType.Newer;
+            }
         }
         catch (Exception)
         {
