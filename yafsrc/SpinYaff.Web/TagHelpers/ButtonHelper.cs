@@ -392,8 +392,12 @@ public class ButtonHelper : TagHelper, IHaveServiceLocator
 
         if (this.TitleParam0.IsSet())
         {
-            var title =
-                this.Get<ILocalization>().GetTextFormatted(this.TitleLocalizedTag, this.TitleParam0);
+            // the text of the given page (like the text of the button), otherwise of the current page
+            var title = this.TitleLocalizedPage.IsSet()
+                            ? string.Format(
+                                this.Get<ILocalization>().GetText(this.TitleLocalizedPage, this.TitleLocalizedTag),
+                                this.TitleParam0)
+                            : this.Get<ILocalization>().GetTextFormatted(this.TitleLocalizedTag, this.TitleParam0);
 
             output.Attributes.SetAttribute(HtmlAttribute.Title, title);
         }
