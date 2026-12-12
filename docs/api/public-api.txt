@@ -1268,6 +1268,7 @@ interface SpinYaff.Types.Interfaces.Events.IRaiseEventAsync
 
 interface SpinYaff.Types.Interfaces.IDataCache : SpinYaff.Types.Interfaces.IObjectStore, SpinYaff.Types.Interfaces.IReadValue<System.Object>, SpinYaff.Types.Interfaces.IRemoveValue, SpinYaff.Types.Interfaces.IWriteValue<System.Object>
     System.Threading.Tasks.Task<T> GetOrSetAsync<T>(System.String key, System.Func<System.Threading.Tasks.Task<T>> getValue, System.TimeSpan timeout)
+    System.Void ClearAllBoards()
     System.Void Set(System.String key, System.Object value, System.TimeSpan timeout)
     T GetOrSet<T>(System.String key, System.Func<T> getValue, System.TimeSpan timeout)
 
