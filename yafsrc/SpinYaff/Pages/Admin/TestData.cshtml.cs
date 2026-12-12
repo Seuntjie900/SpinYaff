@@ -138,13 +138,14 @@ public class TestDataModel : AdminPage
     {
         var report = await this.Get<ITestDataService>().CreateAsync(this.Get<ICurrentForumUser>(), this.Input);
 
-        // the notices of the generator (e.g. a user that was not created)
-        report.Notices.ForEach(notice => this.PageBoardContext.Notify(notice.Text, notice.Type));
-
         // the lists are shown again (the selects were empty, a second launch used no board)
         await this.BindDataAsync();
 
-        return this.PageBoardContext.Notify(report.Text, MessageTypes.success);
+        // the notices of the generator (e.g. an unknown 'from' user of the private messages) are shown with the
+        // report, a notification of their own was replaced by the report
+        return this.PageBoardContext.Notify(
+            string.Concat(report.Text, string.Concat(report.Notices.Select(notice => notice.Text))),
+            report.Notices.Exists(notice => notice.Type == MessageTypes.warning) ? MessageTypes.warning : MessageTypes.success);
     }
 
     /// <summary>
