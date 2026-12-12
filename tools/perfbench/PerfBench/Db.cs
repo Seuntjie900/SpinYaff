@@ -20,6 +20,12 @@ internal sealed partial class Db : IDisposable
 {
     private readonly Dictionary<string, string> names = new(StringComparer.OrdinalIgnoreCase);
 
+    // the exact names, to prefer a name with the case the SQL wrote when two tables differ in case (ID and Id)
+    private readonly HashSet<string> exactNames = new(StringComparer.Ordinal);
+
+    // the columns of each table: a column of a table is looked up there first
+    private readonly Dictionary<string, Dictionary<string, string>> tableColumns = new(StringComparer.OrdinalIgnoreCase);
+
     private Db(DbKind kind, DbConnection connection)
     {
         this.Kind = kind;
@@ -59,9 +65,18 @@ internal sealed partial class Db : IDisposable
     /// <summary>
     /// The quoted name of a table or column, with the case it has in the database.
     /// </summary>
-    public string Quote(string name)
+    public string Quote(string name) => this.QuoteName(this.exactNames.Contains(name) ? name : this.names.GetValueOrDefault(name, name));
+
+    /// <summary>
+    /// The quoted name of a column of a table, with the case it has in that table.
+    /// </summary>
+    public string Quote(string table, string column) =>
+        this.tableColumns.TryGetValue(table, out var columns) && columns.TryGetValue(column, out var found)
+            ? this.QuoteName(found)
+            : this.Quote(column);
+
+    private string QuoteName(string real)
     {
-        var real = this.names.TryGetValue(name, out var found) ? found : name;
 
         return this.Kind switch
         {
@@ -79,13 +94,13 @@ internal sealed partial class Db : IDisposable
     /// <summary>
     /// The SQL that returns the key of the row the insert added.
     /// </summary>
-    public string InsertReturningKey(string insert, string key) =>
+    public string InsertReturningKey(string insert, string table, string key) =>
         this.Kind switch
         {
             DbKind.Sqlite => $"{insert}; select last_insert_rowid();",
             DbKind.SqlServer => $"{insert}; select cast(scope_identity() as bigint);",
             DbKind.MySql => $"{insert}; select last_insert_id();",
-            _ => $"{insert} returning {this.Quote(key)}"
+            _ => $"{insert} returning {this.Quote(table, key)}"
         };
 
     /// <summary>
@@ -178,8 +193,21 @@ internal sealed partial class Db : IDisposable
 
         while (reader.Read())
         {
-            this.names.TryAdd(reader.GetString(0), reader.GetString(0));
-            this.names.TryAdd(reader.GetString(1), reader.GetString(1));
+            var table = reader.GetString(0);
+            var column = reader.GetString(1);
+
+            this.names.TryAdd(table, table);
+            this.names.TryAdd(column, column);
+            this.exactNames.Add(table);
+            this.exactNames.Add(column);
+
+            if (!this.tableColumns.TryGetValue(table, out var columns))
+            {
+                columns = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+                this.tableColumns[table] = columns;
+            }
+
+            columns.TryAdd(column, column);
         }
 
         if (this.names.Count == 0)
