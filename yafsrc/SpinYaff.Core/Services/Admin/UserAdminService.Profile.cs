@@ -75,17 +75,13 @@ internal partial class UserAdminService
         // find forbidden BBCodes in signature
         var detectedBbCode = this.Get<IFormatMessage>().BBCodeForbiddenDetector(body, allowedBbCodes, ',');
 
-        if (allowedBbCodes.IndexOf("ALL", StringComparison.Ordinal) < 0)
+        // every BB code of the signature has to be allowed (the list of the roles and the rank of the user)
+        if (detectedBbCode.IsSet())
         {
-            if (detectedBbCode.IsSet() && detectedBbCode != "ALL")
-            {
-                return ServiceResult<string>.From(ServiceResult.Fail(EditUserPage, "SIGNATURE_BBCODE_WRONG", detectedBbCode));
-            }
-
-            if (detectedBbCode.IsSet() && detectedBbCode == "ALL")
-            {
-                return ServiceResult<string>.From(ServiceResult.Fail(EditUserPage, "BBCODE_FORBIDDEN"));
-            }
+            return ServiceResult<string>.From(
+                allowedBbCodes.IsNotSet()
+                    ? ServiceResult.Fail(EditUserPage, "BBCODE_FORBIDDEN")
+                    : ServiceResult.Fail(EditUserPage, "SIGNATURE_BBCODE_WRONG", detectedBbCode.ToUpperInvariant()));
         }
 
         return signature.Length <= allowedCharacters
