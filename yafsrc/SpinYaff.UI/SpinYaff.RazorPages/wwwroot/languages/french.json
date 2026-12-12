@@ -9459,6 +9459,10 @@
             "#text": "Envoyer"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Image publiée"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Propulsé par"
           },

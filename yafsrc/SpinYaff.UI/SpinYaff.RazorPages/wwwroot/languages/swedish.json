@@ -9459,6 +9459,10 @@
             "#text": "Skicka"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Publicerad bild"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Drivs av"
           },

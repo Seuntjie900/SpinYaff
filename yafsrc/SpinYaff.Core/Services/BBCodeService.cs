@@ -24,6 +24,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
@@ -37,12 +38,18 @@ namespace SpinYaff.Core.Services;
 /// <summary>
 /// The BBCode Class to Format Message From BB Code to HTML and Reverse.
 /// </summary>
-internal class BBCodeService : IBBCodeService, IHaveServiceLocator
+internal partial class BBCodeService : IBBCodeService, IHaveServiceLocator
 {
     /// <summary>
     ///   The _options.
     /// </summary>
     private const RegexOptions Options = RegexOptions.IgnoreCase | RegexOptions.Singleline;
+
+    /// <summary>
+    ///   The placeholder of the alternative text of an image without a description: the rules are cached for all
+    ///   languages, <see cref="LocalizePostedImageAlt"/> replaces it with the text of the language of the reader.
+    /// </summary>
+    private const string PostedImageAlt = "yaf-posted-image";
 
     /// <summary>
     /// Initializes a new instance of the <see cref="BBCode"/> class.
@@ -763,14 +770,14 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
             if (messageId > 0)
             {
                 imageHtml =
-                    $"<a href=\"${{http}}${{inner}}\" data-gallery=\"gallery-{messageId}\"><img src=\"${{http}}${{inner}}\" alt=\"UserPostedImage\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
+                    $"<a href=\"${{http}}${{inner}}\" data-gallery=\"gallery-{messageId}\"><img src=\"${{http}}${{inner}}\" alt=\"{PostedImageAlt}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
                 imageHtmlWithDesc =
-                    $"<a href=\"${{http}}${{inner}}\" alt=\"${{description}}\" title=\"${{description}}\" data-gallery=\"gallery-{messageId}\"><img src=\"${{http}}${{inner}}\" alt=\"UserPostedImage\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
+                    $"<a href=\"${{http}}${{inner}}\" title=\"${{description}}\" data-gallery=\"gallery-{messageId}\"><img src=\"${{http}}${{inner}}\" alt=\"${{description}}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
             }
             else
             {
                 imageHtml =
-                    "<img src=\"${http}${inner}\" alt=\"UserPostedImage\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${height}px;\">";
+                    $"<img src=\"${{http}}${{inner}}\" alt=\"{PostedImageAlt}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\">";
                 imageHtmlWithDesc =
                     "<img src=\"${http}${inner}\" alt=\"${description}\" title=\"${description}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${height}px;\">";
             }
@@ -901,6 +908,48 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
     }
 
     /// <summary>
+    /// Replaces the placeholder of the alternative text of the images without a description (<c>[img]url[/img]</c>)
+    /// with the text <c>POSTED_IMAGE</c> of the page <c>COMMON</c> in the language of the reader.
+    /// </summary>
+    /// <param name="html">
+    /// The html of the message.
+    /// </param>
+    /// <returns>
+    /// The html with the localized alternative texts.
+    /// </returns>
+    public string LocalizePostedImageAlt(string html)
+    {
+        const string Placeholder = $"alt=\"{PostedImageAlt}\"";
+
+        if (html.IsNotSet())
+        {
+            return html;
+        }
+
+        // the WYSIWYG editor saved an image without a description with its address as the description
+        // ([img=url]url[/img]): the address is no alternative text
+        if (html.Contains("img-user-posted", StringComparison.Ordinal))
+        {
+            html = ImageAddressAsAltRegex().Replace(html, $"${{img}}{Placeholder}");
+        }
+
+        if (!html.Contains(Placeholder, StringComparison.Ordinal))
+        {
+            return html;
+        }
+
+        var text = WebUtility.HtmlEncode(this.Get<ILocalization>().GetText("COMMON", "POSTED_IMAGE"));
+
+        return html.Replace(Placeholder, $"alt=\"{text}\"", StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// An image of a post whose alternative text is its address (<c>[img=url]url[/img]</c>).
+    /// </summary>
+    [GeneratedRegex(@"(?<img><img src=""(?<src>[^""]*)"" )alt=""\k<src>""", RegexOptions.None, 1000)]
+    private static partial Regex ImageAddressAsAltRegex();
+
+    /// <summary>
     /// Handles localization for a Custom BBCode Elements using
     ///   the code [localization=tag]default[/localization]
     /// </summary>
@@ -960,7 +1009,7 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
     /// <returns>
     /// The make html.
     /// </returns>
-    public Task<string> MakeHtmlAsync(string inputString, bool doFormatting, bool targetBlankOverride)
+    public async Task<string> MakeHtmlAsync(string inputString, bool doFormatting, bool targetBlankOverride)
     {
         var ruleEngine = this.ProcessReplaceRulesFactory(
             [doFormatting, targetBlankOverride, this.Get<BoardSettings>().UseNoFollowLinks]);
@@ -975,7 +1024,7 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
                 this.Get<BoardSettings>().UseNoFollowLinks);
         }
 
-        return ruleEngine.ProcessAsync(inputString);
+        return this.LocalizePostedImageAlt(await ruleEngine.ProcessAsync(inputString));
     }
 
     /// <summary>

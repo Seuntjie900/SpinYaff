@@ -9459,6 +9459,10 @@
             "#text": "Postita"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Postitatud pilt"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Toetab"
           },

@@ -9459,6 +9459,10 @@
             "#text": "Gửi bài"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Hình ảnh đã đăng"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Powered by"
           },
