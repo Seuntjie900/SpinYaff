@@ -10,7 +10,7 @@
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <projectUrl>https://github.com/Seuntjie900/SpinYaff</projectUrl>
 	<license type="file">LICENSE.md</license>
-	<icon>yaf.png</icon>
+	<icon>spinyaff.png</icon>
 	<description>SpinYaff Types and Definitions. SpinYaff is based on YAF.NET (YetAnotherForum.NET).</description>
     <tags>forums spinyaff yaf yaf.net forum</tags>
     <repository type="git" url="https://github.com/Seuntjie900/SpinYaff" />
@@ -31,6 +31,6 @@
     <file src="bin\Release\net10.0\SpinYaff.Types.dll" target="lib\net10.0\"/>
     <file src="..\..\LICENSE.md" target=""/>
 	<file src="..\NuGet\README.md" target=""/>
-    <file src="..\yaf.png" target=""/>
+    <file src="..\spinyaff.png" target=""/>
   </files>
 </package>

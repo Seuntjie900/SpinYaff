@@ -9,7 +9,7 @@
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <readme>README.md</readme>
     <license type="file">LICENSE.md</license>
-    <icon>yaf.png</icon>
+    <icon>spinyaff.png</icon>
     <projectUrl>https://github.com/Seuntjie900/SpinYaff</projectUrl>
     <description>SpinYaff upgrade path for databases of YAF.NET versions before the Entity Framework baseline (OrmLite, with its own copy of ServiceStack.OrmLite). Every forum host needs it: the upgrade runs it before the EF migrations. SpinYaff is based on YAF.NET (YetAnotherForum.NET).</description>
     <tags>forums spinyaff yaf yaf.net forum</tags>
@@ -44,6 +44,6 @@
     <file src="bin\Release\net10.0\ServiceStack.OrmLite.Sqlite.Data.dll" target="lib\net10.0\"/>
     <file src="..\..\..\LICENSE.md" target=""/>
     <file src="..\..\NuGet\README.md" target=""/>
-    <file src="..\..\yaf.png" target=""/>
+    <file src="..\..\spinyaff.png" target=""/>
   </files>
 </package>

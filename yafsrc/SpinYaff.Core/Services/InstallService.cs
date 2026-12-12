@@ -328,7 +328,7 @@ public class InstallService : IHaveServiceLocator
                 forumDescription,
                 culture,
                 forumEmail,
-                "YAFLogo.svg",
+                "SpinYaffLogo.png",
                 forumBaseUrlMask,
                 user.UserName,
                 user.Email,

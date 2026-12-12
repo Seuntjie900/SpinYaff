@@ -1,4 +1,4 @@
-![SpinYaff logo](https://raw.githubusercontent.com/Seuntjie900/SpinYaff/master/yafsrc/SpinYaff/wwwroot/images/Logos/YAFLogo.svg)
+![SpinYaff logo](https://raw.githubusercontent.com/Seuntjie900/SpinYaff/master/docs/images/SpinYaffLogo.png)
 
 [![License](https://img.shields.io/github/license/Seuntjie900/SpinYaff)](https://github.com/Seuntjie900/SpinYaff/blob/master/LICENSE.md)
 [![NuGet](https://img.shields.io/nuget/v/SpinYaff.Core.svg)](https://www.nuget.org/packages/SpinYaff.Core)

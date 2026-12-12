@@ -1772,7 +1772,7 @@ public class BoardSettings
     /// </summary>
     public string ForumLogo
     {
-        get => this.Registry.GetValue("ForumLogo", "YAFLogo.svg");
+        get => this.Registry.GetValue("ForumLogo", "SpinYaffLogo.png");
 
         // saved for the board (the value of the install is used until the board has its own value)
         set => this.Registry.SetValue("ForumLogo", value, true);

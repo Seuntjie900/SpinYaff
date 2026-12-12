@@ -1,4 +1,4 @@
-![SpinYaff logo](https://raw.githubusercontent.com/Seuntjie900/SpinYaff/master/yafsrc/SpinYaff/wwwroot/images/Logos/YAFLogo.svg)
+![SpinYaff logo](https://raw.githubusercontent.com/Seuntjie900/SpinYaff/master/docs/images/SpinYaffLogo.png)
 
 SpinYaff Razor Pages Client Library. SpinYaff is a fork of [YAF.NET (YetAnotherForum.NET)](https://github.com/YAFNET/YAFNET) by Ingo Herbote.
 
