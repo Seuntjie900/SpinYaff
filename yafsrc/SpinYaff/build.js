@@ -25,7 +25,7 @@ process.chdir(__dirname);
 const themesFolder = 'wwwroot/lib/themes';
 
 /**
- * The npm package @yafnet/theme-kit, the theme sources and forum styles to build a theme without the source code.
+ * The npm package @spinyaff/theme-kit, the theme sources and forum styles to build a theme without the source code.
  */
 const themeKitFolder = '../SpinYaff.ThemeKit';
 

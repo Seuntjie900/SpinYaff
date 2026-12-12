@@ -3,6 +3,14 @@ SpinYaff Changelog
 
 SpinYaff 5.0.0 is the first release of the fork. The versions before it are the releases of YAF.NET (YetAnotherForum.NET).
 
+# SpinYaff v5.0.1
+## 🛠️ Improvements
+* Release: tools/set-version.ps1 sets the version in every file that holds it (package.json, the Directory.Build.props, the nuspecs and their SpinYaff.* dependencies, the RazorPages and Chat projects) and adds the section of the version to CHANGES.md; BUILDING.md describes how a release works
+* Page benchmark (tools/perfbench): measures on SQL Server, MySQL / MariaDB and PostgreSQL as well as SQLite (run-bench.ps1 -Provider, with the database in a Docker container)
+
+## 🐞 Bug fixes
+* Theme kit: the npm package is @spinyaff/theme-kit (it was @yafnet/theme-kit) and its command line tool is spinyaff-theme (it was yafnet-theme): npm install --save-dev @spinyaff/theme-kit, npx spinyaff-theme build; the 5.0.0 release could not publish it to npm (@yafnet is the scope of the official YAF.NET project)
+
 # SpinYaff v5.0.0
 ## 🛠️ Improvements
 * New logo: a wire fox terrier with a speech bubble, so the SpinYaff packages and forums are not taken for the official YAF.NET ones; it is the NuGet package icon, the favicon, the app icons and splash screens, the logo of the install wizard and the default forum logo of a new board (SpinYaffLogo.png; boards that use YAFLogo.svg keep it)

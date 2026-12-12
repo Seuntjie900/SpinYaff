@@ -1,6 +1,6 @@
 # perfbench: server-side page benchmark (OrmLite vs EF Core)
 
-Measures the server time of the forum's pages on a seeded SQLite forum. It was written to compare the last OrmLite
+Measures the server time of the forum's pages on a seeded forum, on SQLite, SQL Server, MySQL / MariaDB or PostgreSQL. It was written to compare the last OrmLite
 version with the EF Core version. Results and analysis: [docs/perf/ormlite-vs-efcore.md](../../docs/perf/ormlite-vs-efcore.md).
 
 ## Parts
@@ -8,8 +8,8 @@ version with the EF Core version. Results and analysis: [docs/perf/ormlite-vs-ef
 | Part | What it does |
 |---|---|
 | `PerfProbe/` | A hosting startup assembly loaded into the forum (`ASPNETCORE_HOSTINGSTARTUPASSEMBLIES=PerfProbe`, made loadable by `DOTNET_STARTUP_HOOKS`). It counts the SQL commands of each request: EF Core through its `DiagnosticListener`, OrmLite through `OrmLiteConfig.Before/AfterExecFilter` and, because OrmLite skips the filters on some paths (e.g. `Exists`), through System.Data.SQLite's `SQLiteConnection.Changed` event. It serves `/__probe/stats`, `/__probe/sql?key=<page>`, `/__probe/gc` and `/__probe/reset`. It only references the ASP.NET Core framework, so the same dll works with both versions. **Never deploy it: the endpoints are open.** |
-| `PerfBench/` | Console app. `seed` fills an installed forum's SQLite database, `run` measures the pages of a running forum, `report` writes the markdown tables and the SQL of each page, `sql` runs a query on a database file. |
-| `run-bench.ps1` | Does everything: publishes the SQLite forum of each worktree (Release), installs it from the configuration, seeds it, then runs the pages for each configuration, round after round, and writes `results/report.md`. |
+| `PerfBench/` | Console app. `seed` fills the database of an installed forum (any of the four), `run` measures the pages of a running forum, `report` writes the markdown tables and the SQL of each page, `sql` runs a query on a database. |
+| `run-bench.ps1` | Does everything: publishes the forum of each worktree for the database (Release), creates its database (a server database in a Docker container), installs it from the configuration, seeds it, then runs the pages for each configuration, round after round, and writes `results/report.md`. |
 
 ## Data set (`PerfBench seed`)
 
@@ -59,10 +59,24 @@ git worktree add --detach $env:TEMP\wt-head HEAD
 .\tools\perfbench\run-bench.ps1 -Work $env:TEMP\perf `
     -Runs "base-ormlite=$env:TEMP\wt-base|OrmLite", "base-ef=$env:TEMP\wt-base|EF", "head-ef=$env:TEMP\wt-head|EF" `
     -Rounds 2
+
+# the same on SQL Server, in a container (e.g. the one of yafsrc\docker-compose-SqlServer.yml; MySql and PostgreSql alike)
+.\tools\perfbench\run-bench.ps1 -Work $env:TEMP\perf-sqlserver -Provider SqlServer `
+    -DbContainer <container> -DbPort <port> -DbPassword <sa password> `
+    -Runs "base-ormlite=$env:TEMP\wt-base|OrmLite", "base-ef=$env:TEMP\wt-base|EF", "head-ef=$env:TEMP\wt-head|EF" `
+    -Rounds 2
 ```
 
 - `-Runs label=worktree|engine`: the first run is the baseline of the report. The engine sets `Data__Engine`. Only the
   baseline commit has the switch; on later commits EF is the only engine and the value is ignored.
+- `-Provider Sqlite|SqlServer|MySql|PostgreSql` (default Sqlite): the database. A server database needs
+  `-DbContainer` (the Docker container of the server), `-DbPort` (its port on this machine) and `-DbPassword` (of `sa`,
+  `root` or `postgres`). Each run gets the databases `perf_<label>` and `perf_<label>_seeded` (SQL Server: a backup
+  file); a run starts from a copy of the seeded database (SQL Server: restore, PostgreSQL: `CREATE DATABASE ... TEMPLATE`,
+  MariaDB: a dump file in the container, loaded, then `ANALYZE TABLE`). The client tools of the container are used (`sqlcmd`, `mariadb`,
+  `psql`). Use one `-Work` folder per database. MySQL is measured on MariaDB (the forum's MySQL provider). On the
+  server databases the probe counts OrmLite's commands only through its exec filters, which some paths skip (e.g.
+  `Exists`): the OrmLite counts are a lower bound there.
 - `-Reuse` keeps the published forums and the seeded databases of an earlier call; every run starts from a copy of the
   seeded database and rebuilds the search index.
 - `-Only Index,Topic_p1` measures only these pages; `-Requests`, `-Warmup`, `-Concurrency`, `-ConcurrentRequests`

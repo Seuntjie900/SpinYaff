@@ -23,3 +23,15 @@ The data layer is EF Core: `yafsrc/SpinYaff.Data/SpinYaff.Data.EF` and one provi
 The two SQLite solutions build the same application: `SpinYaff-Sqlite.slnx` and `SpinYaff-SqliteData.slnx` both run on Microsoft.Data.Sqlite (also on ARM64, e.g. Windows on ARM, Apple silicon, Raspberry Pi) and only differ in their `appsettings.json`: `ConnectionProviderName` `System.Data.SQLite` or `Microsoft.Data.Sqlite` (see `appsettings-Sqlite.json` and `appsettings-SqliteData.json`), both names work with the same database file.
 
 How to run the unit and UI tests is described in the [tests README](yafsrc/Tests/README.md).
+
+## Releasing
+
+A release starts when a new version reaches `master`: the release workflow (`.github/workflows/release-master.yml`) reads the version of `yafsrc/SpinYaff/package.json` and, when there is no GitHub release of it yet, builds the zips, creates the release with the notes of the version's section in `CHANGES.md` and pushes the NuGet packages. The UI packages (`SpinYaff.RazorPages`, `SpinYaff.UI.Chat`) are published by the `release-ui` workflow, started by hand.
+
+Nothing increments the version for you. Set it before merging, with the script (Windows PowerShell or PowerShell 7):
+
+```powershell
+.\tools\set-version.ps1 5.0.1            # -WhatIf lists the files without changing them
+```
+
+It writes the version into every file that holds it (`package.json`, `package-lock.json`, the `Directory.Build.props`, every nuspec and its `SpinYaff.*` dependencies, the RazorPages and Chat projects), adds an empty section `# SpinYaff v5.0.1` at the top of `CHANGES.md` and, for a new major version, changes the major version the release workflow accepts. The new version must be higher than the current one, and the script changes nothing if a file does not have the current version. Then fill in the section of `CHANGES.md` (the release fails without it), commit and merge.

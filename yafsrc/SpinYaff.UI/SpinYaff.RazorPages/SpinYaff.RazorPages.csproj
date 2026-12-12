@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-	<Version>5.0.0</Version>
+	<Version>5.0.1</Version>
     <AddRazorSupportForMvc>true</AddRazorSupportForMvc>
     <RootNamespace>SpinYaff.RazorPages</RootNamespace>
     <Description>SpinYaff UI using ASP.NET Core MVC Razor Pages. SpinYaff is based on YAF.NET (YetAnotherForum.NET).</Description>
