@@ -1,11 +1,11 @@
-name: Release SpinYaff v4.x.x
+name: Release SpinYaff v5.x.x
 
 permissions:
   contents: write
 
 on:
   workflow_run:
-    workflows: ["SpinYaff v4 (.NET v11)"]
+    workflows: ["SpinYaff v5 (.NET v11)"]
     types:
       - completed
 
@@ -35,15 +35,15 @@ jobs:
           echo "Found version: $version"
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
-      - name: Check version is v4.x and release does not exist yet
+      - name: Check version is v5.x and release does not exist yet
         id: check-tag
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           version="${{ steps.version.outputs.version }}"
 
-          if [[ "$version" != 4.* ]]; then
-            echo "Version $version is not a 4.x.x release, skipping."
+          if [[ "$version" != 5.* ]]; then
+            echo "Version $version is not a 5.x.x release, skipping."
             echo "should-release=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -295,14 +295,14 @@ jobs:
           $version = "${{ needs.check-version.outputs.version }}"
           $lines = Get-Content CHANGES.md
 
-          $startMatch = $lines | Select-String -Pattern "^# YetAnotherForum\.NET v$([regex]::Escape($version))$"
+          $startMatch = $lines | Select-String -Pattern "^# (SpinYaff|YetAnotherForum\.NET) v$([regex]::Escape($version))$"
           if (-not $startMatch) {
             throw "Could not find a CHANGES.md section for v$version"
           }
           $startIdx = $startMatch[0].LineNumber - 1
           $rest = $lines[$startIdx..($lines.Length - 1)]
 
-          $nextMatch = $rest | Select-Object -Skip 1 | Select-String -Pattern "^# YetAnotherForum\.NET v"
+          $nextMatch = $rest | Select-Object -Skip 1 | Select-String -Pattern "^# (SpinYaff|YetAnotherForum\.NET) v"
           if ($nextMatch) {
             $endIdx = $nextMatch[0].LineNumber
             $section = $rest[0..($endIdx - 1)]

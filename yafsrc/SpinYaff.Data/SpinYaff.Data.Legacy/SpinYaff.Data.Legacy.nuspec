@@ -4,7 +4,7 @@
     <id>SpinYaff.Data.Legacy</id>
     <title>SpinYaff.Data.Legacy</title>
     <copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
-    <version>4.1.1</version>
+    <version>5.0.0</version>
     <authors>Ingo Herbote</authors>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <readme>README.md</readme>
@@ -16,9 +16,9 @@
     <repository type="git" url="https://github.com/Seuntjie900/SpinYaff" />
     <dependencies>
       <group targetFramework="net10.0">
-        <dependency id="SpinYaff.Configuration" version="[4.1.1]" exclude="Build,Analyzers" />
-        <dependency id="SpinYaff.Core" version="[4.1.1]" exclude="Build,Analyzers" />
-        <dependency id="SpinYaff.Types" version="[4.1.1]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Configuration" version="[5.0.0]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Core" version="[5.0.0]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Types" version="[5.0.0]" exclude="Build,Analyzers" />
         <dependency id="Autofac" version="9.3.4" exclude="Build,Analyzers" />
         <dependency id="Microsoft.Data.SqlClient" version="8.0.0" exclude="Build,Analyzers" />
         <dependency id="Microsoft.Data.Sqlite" version="11.0.0" exclude="Build,Analyzers" />

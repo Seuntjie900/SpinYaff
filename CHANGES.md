@@ -1,7 +1,9 @@
-YetAnotherForum.NET Changelog
-====================
+SpinYaff Changelog
+==================
 
-# YetAnotherForum.NET v4.1.2
+SpinYaff 5.0.0 is the first release of the fork. The versions before it are the releases of YAF.NET (YetAnotherForum.NET).
+
+# SpinYaff v5.0.0
 ## 🛠️ Improvements
 * New logo: a wire fox terrier with a speech bubble, so the SpinYaff packages and forums are not taken for the official YAF.NET ones; it is the NuGet package icon, the favicon, the app icons and splash screens, the logo of the install wizard and the default forum logo of a new board (SpinYaffLogo.png; boards that use YAFLogo.svg keep it)
 * Telemetry and logging: Serilog writes the logs (console, configured in the "Serilog" section), and with an endpoint in the new "OpenTelemetry" section the traces and logs are exported with OTLP, e.g. to SigNoz (see docs/telemetry.md): a span for each service method call (IServiceName.MethodName), request, HttpClient call and database command; a failing service method sets the error status of its span, records the exception (the Exceptions page of SigNoz) and logs it once; the logs carry the trace and span ids. Without an endpoint nothing is exported; the event log of the forum is written as before
