@@ -29,6 +29,8 @@ using System.Collections.Generic;
 using System.Data.Common;
 using System.Threading.Tasks;
 
+using Microsoft.Extensions.Logging;
+
 using SpinYaff.Core.Model;
 using SpinYaff.Types.Interfaces.Data.Stores;
 using SpinYaff.Types.Models;
@@ -149,8 +151,11 @@ internal class OrmLitePageLoadStore : IPageLoadStore, IHaveServiceLocator
                 pageIndex,
                 pageSize);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            // the page shows no forums, the reason is in the event log
+            BoardContext.Current.Get<ILogger<OrmLitePageLoadStore>>().Error(ex, "Loading the forums of the board failed");
+
             return [];
         }
     }

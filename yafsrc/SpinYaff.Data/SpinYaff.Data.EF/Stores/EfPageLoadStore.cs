@@ -30,6 +30,8 @@ using System.Data.Common;
 using System.Linq;
 using System.Threading.Tasks;
 
+using Microsoft.Extensions.Logging;
+
 using Microsoft.EntityFrameworkCore;
 
 using SpinYaff.Core.Model;
@@ -162,8 +164,11 @@ internal class EfPageLoadStore : IPageLoadStore, IHaveServiceLocator
                 pageIndex,
                 pageSize);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            // the page shows no forums, the reason is in the event log
+            BoardContext.Current.Get<ILogger<EfPageLoadStore>>().Error(ex, "Loading the forums of the board failed");
+
             return [];
         }
     }
