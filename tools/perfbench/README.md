@@ -73,7 +73,7 @@ git worktree add --detach $env:TEMP\wt-head HEAD
   `-DbContainer` (the Docker container of the server), `-DbPort` (its port on this machine) and `-DbPassword` (of `sa`,
   `root` or `postgres`). Each run gets the databases `perf_<label>` and `perf_<label>_seeded` (SQL Server: a backup
   file); a run starts from a copy of the seeded database (SQL Server: restore, PostgreSQL: `CREATE DATABASE ... TEMPLATE`,
-  MariaDB: dump and load, then `ANALYZE TABLE`). The client tools of the container are used (`sqlcmd`, `mariadb`,
+  MariaDB: a dump file in the container, loaded, then `ANALYZE TABLE`). The client tools of the container are used (`sqlcmd`, `mariadb`,
   `psql`). Use one `-Work` folder per database. MySQL is measured on MariaDB (the forum's MySQL provider). On the
   server databases the probe counts OrmLite's commands only through its exec filters, which some paths skip (e.g.
   `Exists`): the OrmLite counts are a lower bound there.

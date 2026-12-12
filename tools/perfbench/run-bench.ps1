@@ -99,11 +99,14 @@ function Get-Connection([string]$database) {
 
 # runs SQL on the database server, as its admin, with the client in the container
 function Invoke-DbAdmin([string[]]$statements) {
+    # the tools write notices to stderr (e.g. psql: "does not exist, skipping"): only the exit code counts
+    $ErrorActionPreference = "Continue"
+
     foreach ($sql in $statements) {
         switch ($Provider) {
-            "SqlServer" { $output = docker exec $DbContainer /opt/mssql-tools18/bin/sqlcmd -C -b -S localhost -U sa -P $DbPassword -Q $sql }
-            "MySql" { $output = docker exec $DbContainer mariadb -uroot "-p$DbPassword" -e $sql }
-            "PostgreSql" { $output = docker exec $DbContainer psql -U postgres -v ON_ERROR_STOP=1 -c $sql }
+            "SqlServer" { $output = docker exec $DbContainer /opt/mssql-tools18/bin/sqlcmd -C -b -S localhost -U sa -P $DbPassword -Q $sql 2>&1 }
+            "MySql" { $output = docker exec $DbContainer mariadb --skip-ssl -uroot "-p$DbPassword" -e $sql 2>&1 }
+            "PostgreSql" { $output = docker exec $DbContainer psql -U postgres -v ON_ERROR_STOP=1 -c $sql 2>&1 }
         }
         if ($LASTEXITCODE -ne 0) { throw "SQL failed on ${DbContainer}: $sql`n$output" }
     }
@@ -123,10 +126,13 @@ function Reset-Database([string]$database, [string]$copyOf = "") {
         "MySql" {
             Invoke-DbAdmin @("DROP DATABASE IF EXISTS ``$database``; CREATE DATABASE ``$database`` CHARACTER SET utf8mb4")
             if ($copyOf) {
-                docker exec $DbContainer sh -c "mariadb-dump -uroot -p'$DbPassword' --single-transaction --routines --triggers $copyOf | mariadb -uroot -p'$DbPassword' $database"
-                if ($LASTEXITCODE -ne 0) { throw "copy of $copyOf failed" }
+                $ErrorActionPreference = "Continue"
+                # the dump of the seeded database (a pipe from mariadb-dump into mariadb stalls: the server drops the dump)
+                $output = docker exec $DbContainer bash -c "mariadb --skip-ssl -uroot -p'$DbPassword' $database < /tmp/$copyOf.sql" 2>&1
+                if ($LASTEXITCODE -ne 0) { throw "copy of $copyOf failed: $output" }
+                $ErrorActionPreference = "Stop"
                 # the statistics are not in the dump: the same as after the seeding
-                $tables = (docker exec $DbContainer mariadb -uroot "-p$DbPassword" -N -e "select group_concat(concat('``', table_name, '``')) from information_schema.tables where table_schema = '$database'")
+                $tables = (docker exec $DbContainer mariadb --skip-ssl -uroot "-p$DbPassword" -N -e "select group_concat(concat('``', table_name, '``')) from information_schema.tables where table_schema = '$database'")
                 Invoke-DbAdmin @("USE ``$database``; ANALYZE TABLE $tables")
             }
         }
@@ -140,10 +146,16 @@ function Reset-Database([string]$database, [string]$copyOf = "") {
     }
 }
 
-# keeps the seeded database: <database>_seeded (SQL Server: a backup file)
+# keeps the seeded database: <database>_seeded (SQL Server: a backup file, MariaDB: a dump file in the container)
 function Save-SeededDatabase([string]$database) {
     if ($Provider -eq "SqlServer") {
         Invoke-DbAdmin @("BACKUP DATABASE [$database] TO DISK = '/var/opt/mssql/data/${database}_seeded.bak' WITH INIT, COPY_ONLY")
+    }
+    elseif ($Provider -eq "MySql") {
+        $ErrorActionPreference = "Continue"
+        $output = docker exec $DbContainer bash -c "mariadb-dump --skip-ssl -uroot -p'$DbPassword' --single-transaction --routines --triggers $database > /tmp/${database}_seeded.sql" 2>&1
+        if ($LASTEXITCODE -ne 0) { throw "dump of $database failed: $output" }
+        $ErrorActionPreference = "Stop"
     }
     else {
         Reset-Database "${database}_seeded" $database
