@@ -155,7 +155,7 @@ internal class Reputation : IReputation, IHaveServiceLocator
                              { int.MaxValue, " bg-success" }
                          };
 
-        var color = "bg-danger";
+        var color = " bg-danger";
 
         if (percentage > 1)
         {
