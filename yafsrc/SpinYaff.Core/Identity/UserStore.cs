@@ -497,9 +497,17 @@ internal class UserStore : IUserEmailStore<AspNetUsers>,
                             r => r.RoleId == role.Id,
                             cancellationToken: cancellationToken);
 
-        var userIds = userRoles.Select(r => r.UserId).ToHashSet();
+        var userIds = userRoles.Select(r => r.UserId).Distinct().ToList();
 
-        return [.. this.Users.AsEnumerable().Where(u => userIds.Contains(u.Id))];
+        if (userIds.Count == 0)
+        {
+            return [];
+        }
+
+        // only the users of the role are loaded (not the whole users table)
+        return await this.GetRepository<AspNetUsers>().GetAsync(
+                   u => userIds.Contains(u.Id),
+                   cancellationToken: cancellationToken);
     }
 
     /// <summary>
