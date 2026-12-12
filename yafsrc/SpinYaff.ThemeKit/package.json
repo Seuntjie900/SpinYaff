@@ -1,8 +1,9 @@
 {
-	"name": "@yafnet/theme-kit",
+	"name": "@spinyaff/theme-kit",
 	"version": "5.0.0",
-	"description": "Create and build custom themes for YetAnotherForum.NET without the forum source code",
+	"description": "Create and build custom themes for SpinYaff without the forum source code",
 	"keywords": [
+		"spinyaff",
 		"yafnet",
 		"yetanotherforum",
 		"forum",
@@ -12,16 +13,16 @@
 		"sass"
 	],
 	"author": "Ingo Herbote",
-	"homepage": "https://github.com/YAFNET/YAFNET/wiki/Customization",
+	"homepage": "https://github.com/Seuntjie900/SpinYaff#readme",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/YAFNET/YAFNET.git",
+		"url": "git+https://github.com/Seuntjie900/SpinYaff.git",
 		"directory": "yafsrc/SpinYaff.ThemeKit"
 	},
-	"bugs": "https://github.com/YAFNET/YAFNET/issues",
+	"bugs": "https://github.com/Seuntjie900/SpinYaff/issues",
 	"license": "Apache-2.0",
 	"bin": {
-		"yafnet-theme": "bin/yafnet-theme.js"
+		"spinyaff-theme": "bin/spinyaff-theme.js"
 	},
 	"files": [
 		"bin",

@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
 /**
- * yafnet-theme: creates and builds custom themes for YetAnotherForum.NET.
+ * spinyaff-theme: creates and builds custom themes for SpinYaff.
  *
- * The kit contains the theme sources and the forum styles of the YAF.NET version with the same version number,
- * so a theme can be built without the YAF.NET source code.
+ * The kit contains the theme sources and the forum styles of the SpinYaff version with the same version number,
+ * so a theme can be built without the SpinYaff source code.
  */
 
 const { spawnSync } = require('node:child_process');
@@ -20,15 +20,15 @@ const kitThemes = path.join(kit, 'themes');
 const kitScss = path.join(kit, 'scss');
 const kitEmail = path.join(kit, 'email');
 
-const themeConfigFile = 'yafnet-theme.json';
+const themeConfigFile = 'spinyaff-theme.json';
 
-const usage = `yafnet-theme ${kitPackage.version} - custom themes for YetAnotherForum.NET ${kitPackage.version}
+const usage = `spinyaff-theme ${kitPackage.version} - custom themes for SpinYaff ${kitPackage.version}
 
 Usage:
-  yafnet-theme list                          list the themes of the kit, to start from
-  yafnet-theme new <name> [--from <theme>]   create the theme <name> in the themes folder (default from: yaf)
-  yafnet-theme build [<name>...]             build all themes in the themes folder (or the named ones)
-  yafnet-theme watch [<name>...]             build the css again when a file in the themes folder changes
+  spinyaff-theme list                          list the themes of the kit, to start from
+  spinyaff-theme new <name> [--from <theme>]   create the theme <name> in the themes folder (default from: yaf)
+  spinyaff-theme build [<name>...]             build all themes in the themes folder (or the named ones)
+  spinyaff-theme watch [<name>...]             build the css again when a file in the themes folder changes
 
 Options:
   --themes <folder>   folder with the theme sources (default: themes)
@@ -71,7 +71,7 @@ function kitThemeNames() {
  */
 function selectThemes(themesFolder, names) {
 	if (!fs.existsSync(themesFolder)) {
-		throw new UserError(`The themes folder ${themesFolder} doesn't exist. Create a theme with: yafnet-theme new <name>`);
+		throw new UserError(`The themes folder ${themesFolder} doesn't exist. Create a theme with: spinyaff-theme new <name>`);
 	}
 
 	if (names.length > 0) {
@@ -87,7 +87,7 @@ function selectThemes(themesFolder, names) {
 	const themes = listFolders(themesFolder).filter(name => isThemeFolder(path.join(themesFolder, name)));
 
 	if (themes.length === 0) {
-		throw new UserError(`No themes found in ${themesFolder}. Create a theme with: yafnet-theme new <name>`);
+		throw new UserError(`No themes found in ${themesFolder}. Create a theme with: spinyaff-theme new <name>`);
 	}
 
 	return themes;
@@ -131,7 +131,7 @@ function renameEmailPaths(themeFolder, name) {
 
 function newTheme(name, { themes, from }) {
 	if (!name) {
-		throw new UserError('Missing theme name: yafnet-theme new <name> [--from <theme>]');
+		throw new UserError('Missing theme name: spinyaff-theme new <name> [--from <theme>]');
 	}
 
 	if (!/^[a-z0-9][a-z0-9_-]*$/i.test(name)) {
@@ -161,7 +161,7 @@ function newTheme(name, { themes, from }) {
 Next steps:
   1. Change the variables in ${path.join(destination, '_variables.scss')}
      (Bootstrap variables, e.g. $primary, $font-family-sans-serif, $border-radius)
-  2. Build the theme:   npx yafnet-theme build ${name}
+  2. Build the theme:   npx spinyaff-theme build ${name}
   3. Copy the folder dist/${name} to the wwwroot/css/themes folder of your forum`);
 }
 
@@ -239,10 +239,10 @@ const emailTemplates = [
 
 /**
  * bootstrap-email resolves the theme import (../themes/[name]/variables) from its sass folder, so the
- * theme is compiled in a temporary folder with the same layout as the YAF.NET source.
+ * theme is compiled in a temporary folder with the same layout as the SpinYaff source.
  */
 function buildEmailTemplates(themesFolder, name, out, tool) {
-	const work = fs.mkdtempSync(path.join(os.tmpdir(), 'yafnet-theme-'));
+	const work = fs.mkdtempSync(path.join(os.tmpdir(), 'spinyaff-theme-'));
 	const slash = folder => `${folder.replaceAll('\\', '/')}/`;
 
 	try {
