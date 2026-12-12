@@ -30,6 +30,7 @@ using SpinYaff.Types.Attributes;
 /// The data of the current HTTP request, read from <see cref="IHttpContextAccessor"/> when it is used.
 /// Outside a request (background tasks) every value is empty, like <see cref="NullRequestInfo"/>.
 /// </summary>
+[Telemetry.NoServiceActivity]
 [ExportService(ServiceLifetimeScope.InstancePerScope)]
 internal class RequestInfo : IRequestInfo
 {

@@ -239,6 +239,13 @@ the transaction is rolled back later.
 Put CSS, scripts and images in the `wwwroot` folder of a Razor class library. ASP.NET Core serves them at
 `_content/<assembly name>/...`, for example `~/_content/Content.Forum/css/content.css`.
 
+## Telemetry and logging
+
+The forum logs with Serilog and can export traces and logs with OpenTelemetry (OTLP), e.g. to SigNoz: see
+[telemetry.md](telemetry.md). An extension logs through `ILogger` as usual; its log entries are exported with the
+ones of the forum. For spans of its own it starts activities on its own `ActivitySource` and adds the source with
+`builder.Services.ConfigureOpenTelemetryTracerProvider(t => t.AddSource("MyExtension"))`.
+
 ## What you can use
 
 The public API of the forum is what an extension or a custom page compiles against. Every supported type, with its

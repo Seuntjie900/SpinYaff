@@ -27,12 +27,17 @@ namespace SpinYaff.Tests.HostIntegration;
 using System.Data.SQLite;
 using System.Net.Http.Json;
 
+using Castle.DynamicProxy;
+
 using Microsoft.Extensions.DependencyInjection;
+
+using OpenTelemetry.Trace;
 
 using SpinYaff.Core.Identity;
 using SpinYaff.Tests.HostIntegration.TestInfrastructure;
 using SpinYaff.Types.Constants;
 using SpinYaff.Types.Interfaces;
+using SpinYaff.Types.Interfaces.Services;
 
 /// <summary>
 /// The forum inside of a web application, with the tests of every identity setup.
@@ -144,6 +149,20 @@ public abstract class HostIntegrationTests(HostIdentityMode mode, bool areaScope
         (await ShouldBeOkAsync(response)).Should().Contain(HostApplication.ForumName);
 
         this.ScalarOfForumDatabase($"select Value {VersionSql}").Should().Be(version);
+    }
+
+    [Test]
+    public void The_Services_Of_The_Forum_Start_Activities_And_Nothing_Is_Exported()
+    {
+        using var scope = this.Host.App.Services.CreateScope();
+
+        // the service methods start an activity (a proxy of the service), the infrastructure is not proxied
+        ProxyUtil.IsProxy(scope.ServiceProvider.GetRequiredService<IModerationService>()).Should().BeTrue();
+        ProxyUtil.IsProxy(scope.ServiceProvider.GetRequiredService<IBoardStatisticsService>()).Should().BeTrue();
+        ProxyUtil.IsProxy(scope.ServiceProvider.GetRequiredService<IRequestInfo>()).Should().BeFalse();
+
+        // without an OpenTelemetry endpoint there is no tracing
+        this.Host.App.Services.GetService<TracerProvider>().Should().BeNull();
     }
 
     [Test]

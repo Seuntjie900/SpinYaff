@@ -253,6 +253,9 @@ public static class YafDbContextOptionsExtensions
             // the SQL null semantics of OrmLite: column != value leaves out the nulls
             options.AddInterceptors(Infrastructure.OrmLiteNullSemanticsInterceptor.Instance);
 
+            // a span for each command (the traces of the forum, OpenTelemetry)
+            options.AddInterceptors(Infrastructure.DbCommandActivityInterceptor.Instance);
+
             // the model snapshot of the migrations has the placeholder qualifier (50-04), the model of a forum its own:
             // the names always differ. The tests check that the model has no change the migrations miss.
             options.ConfigureWarnings(w => w.Ignore(Microsoft.EntityFrameworkCore.Diagnostics.RelationalEventId.PendingModelChangesWarning));
