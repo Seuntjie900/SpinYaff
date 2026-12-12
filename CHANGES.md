@@ -3,9 +3,16 @@ SpinYaff Changelog
 
 SpinYaff 5.0.0 is the first release of the fork. The versions before it are the releases of YAF.NET (YetAnotherForum.NET).
 
+# SpinYaff v5.0.1
+## 🛠️ Improvements
+* Release: tools/set-version.ps1 sets the version in every file that holds it (package.json, the Directory.Build.props, the nuspecs and their SpinYaff.* dependencies, the RazorPages and Chat projects) and adds the section of the version to CHANGES.md; BUILDING.md describes how a release works
+* Page benchmark (tools/perfbench): measures on SQL Server, MySQL / MariaDB and PostgreSQL as well as SQLite (run-bench.ps1 -Provider, with the database in a Docker container)
+
+## 🐞 Bug fixes
+* Theme kit: the npm package is @spinyaff/theme-kit (it was @yafnet/theme-kit) and its command line tool is spinyaff-theme (it was yafnet-theme): npm install --save-dev @spinyaff/theme-kit, npx spinyaff-theme build; the 5.0.0 release could not publish it to npm (@yafnet is the scope of the official YAF.NET project)
+
 # SpinYaff v5.0.0
 ## 🛠️ Improvements
-* Theme kit: the npm package is @spinyaff/theme-kit (it was @yafnet/theme-kit) and its command line tool is spinyaff-theme (it was yafnet-theme): npm install --save-dev @spinyaff/theme-kit, npx spinyaff-theme build
 * New logo: a wire fox terrier with a speech bubble, so the SpinYaff packages and forums are not taken for the official YAF.NET ones; it is the NuGet package icon, the favicon, the app icons and splash screens, the logo of the install wizard and the default forum logo of a new board (SpinYaffLogo.png; boards that use YAFLogo.svg keep it)
 * Telemetry and logging: Serilog writes the logs (console, configured in the "Serilog" section), and with an endpoint in the new "OpenTelemetry" section the traces and logs are exported with OTLP, e.g. to SigNoz (see docs/telemetry.md): a span for each service method call (IServiceName.MethodName), request, HttpClient call and database command; a failing service method sets the error status of its span, records the exception (the Exceptions page of SigNoz) and logs it once; the logs carry the trace and span ids. Without an endpoint nothing is exported; the event log of the forum is written as before
 * Extensions can have their own tables: an EF Core context (YafExtensionDbContext, forum.AddDbContext<TContext>()) on the forum database, with the tables prefixed by the extension name, read-only joins to the forum tables, migrations generated once and run on every database at the start of the forum, and IYafUnitOfWork for one transaction across the forum and the extension (see docs/extensions.md)
