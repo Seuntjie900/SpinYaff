@@ -11284,6 +11284,10 @@
                     "#text": "Get Location from IP Address"
                 },
                 {
+                    "@tag": "LOCATION_NOT_FOUND",
+                    "#text": "No location was found for the IP address."
+                },
+                {
                     "@tag": "HIDEME",
                     "#text": "Hide me from active users"
                 },
