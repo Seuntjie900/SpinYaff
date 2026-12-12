@@ -1252,10 +1252,13 @@ internal class OrmLiteUserStore : IUserStore
                     }
                     else
                     {
-                        var startsWith = startLetter.ToString();
+                        // both cases, "like" is case-sensitive on PostgreSQL (and on SQLite for letters that aren't ASCII)
+                        var upper = char.ToUpperInvariant(startLetter).ToString();
+                        var lower = char.ToLowerInvariant(startLetter).ToString();
 
-                        expression.And<User>(u => u.Name.StartsWith(startsWith) ||
-                                                  u.DisplayName.StartsWith(startsWith));
+                        expression.And<User>(u => u.Name.StartsWith(upper) || u.Name.StartsWith(lower) ||
+                                                  u.DisplayName.StartsWith(upper) ||
+                                                  u.DisplayName.StartsWith(lower));
                     }
 
                     // Remove Guests amd deleted

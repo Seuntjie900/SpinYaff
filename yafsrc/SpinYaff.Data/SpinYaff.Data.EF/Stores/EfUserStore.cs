@@ -1051,9 +1051,13 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
         }
         else
         {
-            var startsWith = startLetter.ToString();
+            // both cases, "like" is case-sensitive on PostgreSQL (and on SQLite for letters that aren't ASCII)
+            var upper = char.ToUpperInvariant(startLetter).ToString();
+            var lower = char.ToLowerInvariant(startLetter).ToString();
 
-            rows = rows.Where(x => x.u.Name.StartsWith(startsWith) || x.u.DisplayName.StartsWith(startsWith));
+            rows = rows.Where(
+                x => x.u.Name.StartsWith(upper) || x.u.Name.StartsWith(lower) || x.u.DisplayName.StartsWith(upper) ||
+                     x.u.DisplayName.StartsWith(lower));
         }
 
         // Remove Guests amd deleted
