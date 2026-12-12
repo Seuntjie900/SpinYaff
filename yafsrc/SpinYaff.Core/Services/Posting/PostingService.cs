@@ -242,8 +242,7 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
                           actor,
                           actor.IsGuest ? guestName : actor.User.DisplayOrUserName(),
                           CleanForSpamCheck(command.Body),
-                          spamResult => $"Spam Check detected possible SPAM ({spamResult}){NewLine}{new string(' ', 27)}posted by PageUser: {(actor.IsGuest ? "Guest" : actor.User.DisplayOrUserName())}",
-                          rejectPrefix: "S");
+                          spamResult => $"Spam Check detected possible SPAM ({spamResult}){NewLine}{new string(' ', 27)}posted by PageUser: {(actor.IsGuest ? "Guest" : actor.User.DisplayOrUserName())}");
 
             var rejected = RejectionResult(verdict, TopicPage);
 
@@ -1019,7 +1018,6 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
     /// <param name="userName">The name the spam check gets.</param>
     /// <param name="text">The text the spam check gets.</param>
     /// <param name="description">The log description for the spam check result.</param>
-    /// <param name="rejectPrefix">The prefix of the log entry of a rejected post.</param>
     /// <param name="flaggedSuffix">The suffix of the log entry of a flagged post.</param>
     /// <returns>The verdict.</returns>
     private async Task<SpamVerdict> CheckForSpamAsync(
@@ -1027,7 +1025,6 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
         string userName,
         string text,
         Func<string, string> description,
-        string rejectPrefix = "",
         string flaggedSuffix = ", it was flagged as unapproved post.")
     {
         if (!this.Get<ISpamCheck>().CheckPostForSpam(
@@ -1049,7 +1046,7 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
                 logger.SpamMessageDetected(actor.UserId, $"{logDescription}{flaggedSuffix}");
                 return SpamVerdict.Flagged;
             case SpamPostHandling.RejectMessage:
-                logger.SpamMessageDetected(actor.UserId, $"{rejectPrefix}{logDescription}, post was rejected");
+                logger.SpamMessageDetected(actor.UserId, $"{logDescription}, post was rejected");
                 return SpamVerdict.Rejected;
             case SpamPostHandling.DeleteBanUser:
                 logger.SpamMessageDetected(actor.UserId, $"{logDescription}, user was deleted and banned");
