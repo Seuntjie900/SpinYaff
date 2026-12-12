@@ -145,7 +145,7 @@ public class AttachmentsModel : ProfilePage
         var isImage = fileName.IsImageName();
 
         var url =
-            AttachmentLinkHelper.GetUrl(attach.ID, true);
+            AttachmentLinkHelper.GetUrl(attach.ID, false);
 
         var icon = new TagBuilder(HtmlTag.I);
         icon.AddCssClass("far fa-file-alt attachment-icon me-2");
@@ -158,6 +158,7 @@ public class AttachmentsModel : ProfilePage
         image.MergeAttribute(HtmlAttribute.Alt, fileName);
         image.MergeAttribute(HtmlAttribute.Title, fileName);
         image.MergeAttribute("data-url", url);
+        image.MergeAttribute("loading", "lazy");
         image.MergeAttribute(HtmlAttribute.Style, "max-width:30px");
 
         return isImage ? image : icon;
