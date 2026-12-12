@@ -120,11 +120,11 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
     {
         using var context = factory.CreateDbContext();
 
-        // only topics of forums the user (still) can read, the list shows the last post (the user of the row is the
-        // watching user, as in the OrmLite version)
+        // only topics of forums the user (still) can read, the list shows the last post; the user of the row is the
+        // starter of the topic (not the user who watches it)
         var watched = from a in context.Set<WatchTopic>()
-                      join b in context.Set<User>() on a.UserID equals b.ID
                       join c in context.Set<Topic>() on a.TopicID equals c.ID
+                      join b in context.Set<User>() on c.UserID equals b.ID
                       join d in context.Set<Forum>() on c.ForumID equals d.ID
                       join x in context.Set<ActiveAccess>() on c.ForumID equals x.ForumID
                       where a.UserID == userId && x.UserID == userId && x.ReadAccess && (c.Flags & 8) != 8 &&
