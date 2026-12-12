@@ -1159,7 +1159,7 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
                 }
             }
 
-            // -- update ReplyTo
+            // -- update ReplyTo: the replies of the erased message become replies of the first message
             var replyMessage = await repository.GetSingleAsync(
                 x => x.TopicID == topicId && x.Position == 0 && x.ID != message.ID);
 
@@ -1167,7 +1167,7 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
             {
                 await repository.UpdateOnlyAsync(
                     () => new Message { ReplyTo = replyMessage.ID },
-                    x => x.TopicID == topicId && x.ID == message.ID);
+                    x => x.TopicID == topicId && x.ReplyTo == message.ID);
 
                 // -- fix Reply To if equal with MessageID
                 await repository.UpdateOnlyAsync(
