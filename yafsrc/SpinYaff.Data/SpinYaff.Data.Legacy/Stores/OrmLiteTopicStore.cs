@@ -931,13 +931,20 @@ internal class OrmLiteTopicStore : ITopicStore
     /// <inheritdoc />
     public bool CheckForDuplicate(string topicSubject, int? topicId = null)
     {
-        // the same subject (ignoring the case), not a subject that only contains it; deleted topics don't count
+        // the same subject (ignoring the case), not a subject that only contains it; deleted topics and the topics of
+        // other boards don't count
         var subject = topicSubject.Trim().ToUpperInvariant();
         var excludedId = topicId ?? 0;
+        var boardId = repository.BoardID;
 
-        return repository.Exists(
-            t => t.TopicName.ToUpper() == subject && t.TopicMovedID == null && (t.Flags & 8) != 8
-                 && t.ID != excludedId);
+        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+
+        expression.Join<Forum>((t, f) => f.ID == t.ForumID).Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
+            .Where<Topic, Category>(
+                (t, c) => c.BoardID == boardId && t.TopicName.ToUpper() == subject && t.TopicMovedID == null &&
+                          (t.Flags & 8) != 8 && t.ID != excludedId);
+
+        return repository.DbAccess.Execute(db => db.Connection.Count(expression)) > 0;
     }
 
     /// <inheritdoc />

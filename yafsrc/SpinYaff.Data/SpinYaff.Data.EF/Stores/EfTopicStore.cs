@@ -710,13 +710,20 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
     /// <inheritdoc />
     public bool CheckForDuplicate(string topicSubject, int? topicId = null)
     {
-        // the same subject (ignoring the case), not a subject that only contains it; deleted topics don't count
+        // the same subject (ignoring the case), not a subject that only contains it; deleted topics and the topics of
+        // other boards don't count
         var subject = topicSubject.Trim().ToUpperInvariant();
         var excludedId = topicId ?? 0;
+        var boardId = repository.BoardID;
 
-        return repository.Exists(
-            t => t.TopicName.ToUpper() == subject && t.TopicMovedID == null && (t.Flags & 8) != 8
-                 && t.ID != excludedId);
+        using var context = factory.CreateDbContext();
+
+        return (from t in context.Set<Topic>()
+                join f in context.Set<Forum>() on t.ForumID equals f.ID
+                join c in context.Set<Category>() on f.CategoryID equals c.ID
+                where c.BoardID == boardId && t.TopicName.ToUpper() == subject && t.TopicMovedID == null &&
+                      (t.Flags & 8) != 8 && t.ID != excludedId
+                select t.ID).Any();
     }
 
     /// <inheritdoc />
