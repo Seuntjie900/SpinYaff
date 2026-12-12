@@ -458,7 +458,7 @@ internal class TestDataService : ITestDataService, IHaveServiceLocator
                     100,
                     false,
                     true,
-                    countMessagesInStatistics,
+                    !countMessagesInStatistics,
                     false,
                     null,
                     false,
