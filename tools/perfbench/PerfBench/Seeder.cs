@@ -462,8 +462,23 @@ internal sealed class Seeder
                     skipped.Add(names.GetString(0));
                 }
             }
+            else if (db.Kind == DbKind.PostgreSql)
+            {
+                // generated columns (e.g. the SearchVector of the EF schema) and identity columns that refuse a value
+                using var generated = db.Command(
+                    "select column_name from information_schema.columns where table_schema = current_schema() and lower(table_name) = lower(@t) and (is_generated = 'ALWAYS' or identity_generation = 'ALWAYS')",
+                    transaction,
+                    ("@t", table));
 
-            using (var command = db.Command($"select * from {{{table}}} where {{{key}}} = @k", transaction, ("@k", templateKey)))
+                using var names = generated.ExecuteReader();
+
+                while (names.Read())
+                {
+                    skipped.Add(names.GetString(0));
+                }
+            }
+
+            using (var command = db.Command($"select * from {{{table}}} where {db.Quote(table, key)} = @k", transaction, ("@k", templateKey)))
             using (var reader = command.ExecuteReader())
             {
                 if (!reader.Read())
@@ -483,9 +498,9 @@ internal sealed class Seeder
                 .ToList();
 
             var insert =
-                $"insert into {db.Quote(table)} ({string.Join(", ", this.columns.Select(db.Quote))}) values ({string.Join(", ", this.columns.Select((_, i) => $"@p{i}"))})";
+                $"insert into {db.Quote(table)} ({string.Join(", ", this.columns.Select(c => db.Quote(table, c)))}) values ({string.Join(", ", this.columns.Select((_, i) => $"@p{i}"))})";
 
-            this.sql = keyIsGenerated ? db.InsertReturningKey(insert, key) : insert;
+            this.sql = keyIsGenerated ? db.InsertReturningKey(insert, table, key) : insert;
         }
 
         public long Insert(Dictionary<string, object> values)
