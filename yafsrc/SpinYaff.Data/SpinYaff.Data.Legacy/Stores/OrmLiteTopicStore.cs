@@ -999,18 +999,24 @@ internal class OrmLiteTopicStore : ITopicStore
     {
         var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
 
+        // the links of a deleted moved topic are not listed, they are restored or erased with their topic
+        var deletedTargets = OrmLiteConfig.DialectProvider.SqlExpression<Topic>().Where(x => (x.Flags & 8) == 8)
+            .Select(x => x.ID);
+
         if (filter.IsSet())
         {
             expression.Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
                 .Join<Topic>((f, t) => t.ForumID == f.ID).Where<Topic, Category>(
                     (t, category) =>
-                        category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 && t.TopicName.Contains(filter));
+                        category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 && t.TopicName.Contains(filter) &&
+                        (t.TopicMovedID == null || !Sql.In(t.TopicMovedID, deletedTargets)));
         }
         else
         {
             expression.Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
                 .Join<Topic>((f, t) => t.ForumID == f.ID).Where<Topic, Category>(
-                    (t, category) => category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8);
+                    (t, category) => category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 &&
+                                     (t.TopicMovedID == null || !Sql.In(t.TopicMovedID, deletedTargets)));
         }
 
         return repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<Forum, Topic>(expression));
@@ -1021,18 +1027,24 @@ internal class OrmLiteTopicStore : ITopicStore
     {
         var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
 
+        // the links of a deleted moved topic are not listed, they are restored or erased with their topic
+        var deletedTargets = OrmLiteConfig.DialectProvider.SqlExpression<Topic>().Where(x => (x.Flags & 8) == 8)
+            .Select(x => x.ID);
+
         if (filter.IsSet())
         {
             expression.Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
                 .Join<Topic>((f, t) => t.ForumID == f.ID).Where<Topic, Category>(
                     (t, category) =>
-                        category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 && t.TopicName.Contains(filter));
+                        category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 && t.TopicName.Contains(filter) &&
+                        (t.TopicMovedID == null || !Sql.In(t.TopicMovedID, deletedTargets)));
         }
         else
         {
             expression.Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
                 .Join<Topic>((f, t) => t.ForumID == f.ID).Where<Topic, Category>(
-                    (t, category) => category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8);
+                    (t, category) => category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 &&
+                                     (t.TopicMovedID == null || !Sql.In(t.TopicMovedID, deletedTargets)));
         }
 
         // -- count total

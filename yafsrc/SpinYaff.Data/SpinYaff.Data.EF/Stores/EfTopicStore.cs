@@ -781,7 +781,10 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
         var query = from forum in context.Set<Forum>()
                     join category in context.Set<Category>() on forum.CategoryID equals category.ID
                     join t in context.Set<Topic>() on forum.ID equals t.ForumID
-                    where category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8
+                    // the links of a deleted moved topic are not listed, they are restored or erased with their topic
+                    where category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 &&
+                          (t.TopicMovedID == null ||
+                           !context.Set<Topic>().Any(d => d.ID == t.TopicMovedID && (d.Flags & 8) == 8))
                     select new { forum, t };
 
         if (filter.IsSet())
@@ -800,7 +803,10 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
         var query = from forum in context.Set<Forum>()
                     join category in context.Set<Category>() on forum.CategoryID equals category.ID
                     join topic in context.Set<Topic>() on forum.ID equals topic.ForumID
-                    where category.BoardID == boardId && (category.Flags & 1) == 1 && (topic.Flags & 8) == 8
+                    // the links of a deleted moved topic are not listed, they are restored or erased with their topic
+                    where category.BoardID == boardId && (category.Flags & 1) == 1 && (topic.Flags & 8) == 8 &&
+                          (topic.TopicMovedID == null ||
+                           !context.Set<Topic>().Any(d => d.ID == topic.TopicMovedID && (d.Flags & 8) == 8))
                     select new { forum, topic };
 
         if (filter.IsSet())
