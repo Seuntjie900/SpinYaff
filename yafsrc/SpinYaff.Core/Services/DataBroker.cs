@@ -86,7 +86,8 @@ public class DataBroker
         int? topicId,
         int? messageId,
         bool isCrawler,
-        bool doNotTrack) =>
+        bool doNotTrack,
+        bool keepLocation = false) =>
         this.store.GetPageLoad(
             sessionId,
             boardId,
@@ -104,7 +105,8 @@ public class DataBroker
             topicId,
             messageId,
             isCrawler,
-            doNotTrack);
+            doNotTrack,
+            keepLocation);
 
     /// <inheritdoc cref="IPageLoadStore.GetDigestTopics"/>
     public List<PagedTopic> GetDigestTopics(int boardId, int userId, DateTime timeFrame, int maxCount) =>

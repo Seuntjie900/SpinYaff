@@ -214,6 +214,9 @@ internal class OrmLitePageLoadStore : IPageLoadStore, IHaveServiceLocator
     /// <param name="doNotTrack">
     /// The do Not Track.
     /// </param>
+    /// <param name="keepLocation">
+    /// Whether the request is no visit of a page: only the last activity is updated.
+    /// </param>
     /// <returns>
     /// The <see cref="PageLoad"/>.
     /// </returns>
@@ -234,7 +237,8 @@ internal class OrmLitePageLoadStore : IPageLoadStore, IHaveServiceLocator
         int? topicId,
         int? messageId,
         bool isCrawler,
-        bool doNotTrack)
+        bool doNotTrack,
+        bool keepLocation = false)
     {
         int userId;
         bool isGuest;
@@ -443,6 +447,25 @@ internal class OrmLitePageLoadStore : IPageLoadStore, IHaveServiceLocator
         {
             void UpdateSession()
             {
+                // a request that is no visit of a page (e.g. the hover card of a user name) keeps the location of the
+                // last page (the user stays in "users browsing this topic")
+                if (keepLocation)
+                {
+                    this.GetRepository<Active>().UpdateOnly(
+                        () => new Active {
+                            UserID = userId,
+                            IP = ip,
+                            LastActive = DateTime.UtcNow,
+                            Browser = browser,
+                            Platform = platform,
+                            UserAgent = userAgent,
+                            Flags = activeFlags.BitValue
+                        },
+                        a => a.SessionID == sessionId && a.BoardID == boardId);
+
+                    return;
+                }
+
                 this.GetRepository<Active>().UpdateOnly(
                     () => new Active {
                         UserID = userId,

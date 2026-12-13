@@ -181,7 +181,8 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
                     @event.PageQueryData.TopicID,
                     @event.PageQueryData.MessageID,
                     @event.UserRequestData.IsSearchEngine,
-                    @event.UserRequestData.DontTrack);
+                    @event.UserRequestData.DontTrack,
+                    IsBackgroundRequest(context));
 
                 // if the user doesn't exist create the user...
                 if (userKey != null && pageRow == null && !this.Get<IAspNetRolesHelper>().DidCreateForumUser(
@@ -277,5 +278,31 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
             // (a redirect can't be returned from here, the page would continue with missing data)
             throw;
         }
+    }
+
+    /// <summary>
+    /// Whether the request is no visit of a page: an api request of a script (e.g. the hover card of a user name)
+    /// or the GET of a named page handler (a script of the page). It keeps the location of the user (the page,
+    /// forum and topic), only the last activity is updated. The background requests with X-Requested-With are not
+    /// tracked at all (<see cref="LoadPageRequestInformation"/>).
+    /// </summary>
+    /// <param name="context">The http context.</param>
+    /// <returns>True if the request is no visit of a page.</returns>
+    private static bool IsBackgroundRequest(HttpContext context)
+    {
+        if (context is null || !HttpMethods.IsGet(context.Request.Method))
+        {
+            return false;
+        }
+
+        // not a page (an api controller)
+        if (context.GetEndpoint()?.Metadata.GetMetadata<PageActionDescriptor>() is null)
+        {
+            return true;
+        }
+
+        var handler = context.GetRouteValue("handler")?.ToString();
+
+        return handler.IsSet() || context.Request.Query["handler"].ToString().IsSet();
     }
 }
