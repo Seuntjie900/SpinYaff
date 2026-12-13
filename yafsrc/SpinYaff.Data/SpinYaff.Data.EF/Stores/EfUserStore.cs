@@ -131,6 +131,22 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
     }
 
     /// <inheritdoc />
+    public List<string> GetMemberInitials(int boardId)
+    {
+        using var context = factory.CreateDbContext();
+
+        var members = context.Set<User>().Where(
+            u => u.BoardID == boardId && (u.Flags & 2) == 2 && u.ProviderUserKey != null && (u.Flags & 4) != 4 &&
+                 (u.Flags & 32) != 32);
+
+        // select distinct substring(...): the database returns the distinct characters only
+        var names = members.Select(u => u.Name.Substring(0, 1)).Distinct().ToList();
+        var displayNames = members.Select(u => u.DisplayName.Substring(0, 1)).Distinct().ToList();
+
+        return [.. names.Union(displayNames).Where(c => c.IsSet()).Distinct()];
+    }
+
+    /// <inheritdoc />
     public async Task<List<User>> LatestAsync(int boardId)
     {
         await using var context = factory.CreateDbContext();

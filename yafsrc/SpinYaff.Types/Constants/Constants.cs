@@ -55,6 +55,11 @@ public static class Constants
         public const string ActiveDiscussions = "ActiveDiscussions";
 
         /// <summary>
+        ///   The first characters of the member names (the letters of the members page).
+        /// </summary>
+        public const string MemberInitials = "MemberInitials";
+
+        /// <summary>
         ///   The user data which is not refreshed too often.
         /// </summary>
         public const string ActiveUserLazyData = "ActiveUserLazyData{0}";

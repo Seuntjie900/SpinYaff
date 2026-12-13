@@ -96,6 +96,17 @@ public static class UserRepositoryExtensions
         }
 
         /// <summary>
+        /// Gets the first characters of the user names and display names of the members of the board (the letters of
+        /// the members page): approved users with an account, not the guests and not the deleted users.
+        /// </summary>
+        /// <param name="boardId">The board id.</param>
+        /// <returns>The distinct first characters.</returns>
+        public List<string> GetMemberInitials(int boardId)
+        {
+            return repository.Stores.Get<IUserStore>().GetMemberInitials(boardId);
+        }
+
+        /// <summary>
         /// Gets the Latest Users (for the last 6 month).
         /// </summary>
         /// <param name="boardId">
@@ -212,9 +223,12 @@ public static class UserRepositoryExtensions
         /// <param name="rankId">
         /// The rank id.
         /// </param>
-        public Task AdminSaveAsync(int boardId, int userId, int flags, int rankId)
+        public async Task AdminSaveAsync(int boardId, int userId, int flags, int rankId)
         {
-            return repository.Stores.Get<IUserStore>().AdminSaveAsync(boardId, userId, flags, rankId);
+            await repository.Stores.Get<IUserStore>().AdminSaveAsync(boardId, userId, flags, rankId);
+
+            // the user may be approved: the letters of the members page
+            ClearMemberInitials();
         }
 
         /// <summary>
@@ -223,9 +237,12 @@ public static class UserRepositoryExtensions
         /// <param name="userId">
         /// The user Id.
         /// </param>
-        public Task ApproveAsync(int userId)
+        public async Task ApproveAsync(int userId)
         {
-            return repository.Stores.Get<IUserStore>().ApproveAsync(userId);
+            await repository.Stores.Get<IUserStore>().ApproveAsync(userId);
+
+            // the letters of the members page
+            ClearMemberInitials();
         }
 
         /// <summary>
@@ -234,9 +251,12 @@ public static class UserRepositoryExtensions
         /// <param name="user">
         /// The user.
         /// </param>
-        public Task ApproveAsync(User user)
+        public async Task ApproveAsync(User user)
         {
-            return repository.Stores.Get<IUserStore>().ApproveAsync(user);
+            await repository.Stores.Get<IUserStore>().ApproveAsync(user);
+
+            // the letters of the members page
+            ClearMemberInitials();
         }
 
         /// <summary>
@@ -269,9 +289,14 @@ public static class UserRepositoryExtensions
         /// <returns>
         /// The <see cref="int"/>.
         /// </returns>
-        public Task<int> AspNetAsync(int boardId, string userName, string displayName, string email, string providerUserKey, int pageSize, bool isApproved, User existingUser = null)
+        public async Task<int> AspNetAsync(int boardId, string userName, string displayName, string email, string providerUserKey, int pageSize, bool isApproved, User existingUser = null)
         {
-            return repository.Stores.Get<IUserStore>().AspNetAsync(boardId, userName, displayName, email, providerUserKey, pageSize, isApproved, existingUser);
+            var userId = await repository.Stores.Get<IUserStore>().AspNetAsync(boardId, userName, displayName, email, providerUserKey, pageSize, isApproved, existingUser);
+
+            // a new or changed member: the letters of the members page
+            ClearMemberInitials();
+
+            return userId;
         }
 
         /// <summary>
@@ -459,9 +484,12 @@ public static class UserRepositoryExtensions
         /// <param name="displayName">
         /// The display name.
         /// </param>
-        public Task UpdateDisplayNameAsync(User user, string displayName)
+        public async Task UpdateDisplayNameAsync(User user, string displayName)
         {
-            return repository.Stores.Get<IUserStore>().UpdateDisplayNameAsync(user, displayName);
+            await repository.Stores.Get<IUserStore>().UpdateDisplayNameAsync(user, displayName);
+
+            // the letters of the members page
+            ClearMemberInitials();
         }
 
         /// <summary>
@@ -734,5 +762,13 @@ public static class UserRepositoryExtensions
                 numPosts,
                 numPostCompare);
         }
+    }
+
+    /// <summary>
+    /// Clears the cached first characters of the member names (the letters of the members page).
+    /// </summary>
+    private static void ClearMemberInitials()
+    {
+        BoardContext.Current?.Get<IDataCache>().Remove(Constants.Cache.MemberInitials);
     }
 }

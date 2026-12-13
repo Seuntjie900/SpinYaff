@@ -142,6 +142,28 @@ internal class OrmLiteUserStore : IUserStore
     }
 
     /// <inheritdoc />
+    public List<string> GetMemberInitials(int boardId)
+    {
+        return repository.DbAccess.Execute(
+            db =>
+                {
+                    SqlExpression<User> Members() =>
+                        db.Connection.From<User>().Where(
+                            u => u.BoardID == boardId && (u.Flags & 2) == 2 && u.ProviderUserKey != null &&
+                                 (u.Flags & 4) != 4 && (u.Flags & 32) != 32);
+
+                    // select distinct substring(...): the database returns the distinct characters only
+                    var names = db.Connection.ColumnDistinct<string>(
+                        Members().SelectDistinct(u => u.Name.Substring(0, 1)));
+
+                    var displayNames = db.Connection.ColumnDistinct<string>(
+                        Members().SelectDistinct(u => u.DisplayName.Substring(0, 1)));
+
+                    return names.Union(displayNames).Where(c => c.IsSet()).Distinct().ToList();
+                });
+    }
+
+    /// <inheritdoc />
     public Task<List<User>> LatestAsync(int boardId)
     {
         return repository.DbAccess.ExecuteAsync(db =>
