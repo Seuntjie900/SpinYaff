@@ -31,6 +31,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
 using SpinYaff.Types.Extensions;
 using SpinYaff.Types.Models;
 using SpinYaff.Types.Objects.Model;
@@ -136,6 +137,32 @@ public class TestDataModel : AdminPage
     /// </summary>
     public async Task<IActionResult> OnPostCreateTestDataAsync()
     {
+        // the password of the created users is typed twice, nothing is created if they differ
+        if (this.Input.Password != this.Input.Password2)
+        {
+            await this.BindDataAsync();
+
+            return this.PageBoardContext.Notify(this.GetText("ADMIN_EDITBOARD", "MSG_PASS_MATCH"), MessageTypes.warning);
+        }
+
+        // the home page of the users like on the profile: https:// is added to an address without a scheme
+        if (this.Input.HomePage.IsSet())
+        {
+            this.Input.HomePage = this.Input.HomePage.Trim();
+
+            if (!this.Input.HomePage.Contains("://"))
+            {
+                this.Input.HomePage = $"https://{this.Input.HomePage}";
+            }
+
+            if (!ValidationHelper.IsValidUrl(this.Input.HomePage))
+            {
+                await this.BindDataAsync();
+
+                return this.PageBoardContext.Notify(this.GetText("PROFILE", "BAD_HOME"), MessageTypes.warning);
+            }
+        }
+
         var report = await this.Get<ITestDataService>().CreateAsync(this.Get<ICurrentForumUser>(), this.Input);
 
         // the lists are shown again (the selects were empty, a second launch used no board)
