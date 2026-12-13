@@ -789,7 +789,8 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
 
         var formattedMessage = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
             message, doc.Get("MessageId").ToType<int>(),
-            doc.Get("UserId").ToType<int>());
+            doc.Get("UserId").ToType<int>(),
+            messageFlags: new MessageFlags(doc.Get("Flags").ToType<int>()));
 
         message = ReplaceHighlightMarkers(formattedMessage);
 

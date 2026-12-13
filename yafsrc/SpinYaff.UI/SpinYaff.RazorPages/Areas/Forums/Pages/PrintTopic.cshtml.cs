@@ -31,6 +31,7 @@ using System.Threading.Tasks;
 using SpinYaff.Core.Extensions;
 using SpinYaff.Core.Helpers;
 using SpinYaff.Core.Model;
+using SpinYaff.Types.Flags;
 using SpinYaff.Types.Models;
 using SpinYaff.Types.Objects.Model;
 
@@ -92,7 +93,8 @@ public class PrintTopicModel : ForumPage
             post.Message = await this.Get<IFormatMessage>().FormatSyndicationMessageAsync(
                 post.Message,
                 post.MessageID,
-                post.UserID);
+                post.UserID,
+                new MessageFlags(post.Flags));
         }
 
         this.Posts = posts;

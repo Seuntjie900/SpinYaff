@@ -402,7 +402,7 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         {
             var formattedMessage = this.HighlightMessage(
                 await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
-                    this.Message, 0, this.DisplayUserId));
+                    this.Message, 0, this.DisplayUserId, messageFlags: this.MessageFlags));
 
             output.Content.AppendHtml(formattedMessage);
         }
@@ -444,7 +444,8 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
                     this.CurrentMessage.ID,
                     this.DisplayUserId,
                     false,
-                    editedMessageDateTime));
+                    editedMessageDateTime,
+                    this.MessageFlags));
 
             output.Content.AppendHtml(formattedMessage);
 
@@ -467,7 +468,7 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
             var formattedMessage = this.HighlightMessage(
                 await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
                     this.CurrentMessage.MessageText, this.CurrentMessage.ID,
-                    this.DisplayUserId));
+                    this.DisplayUserId, messageFlags: this.MessageFlags));
 
             output.Content.AppendHtml(formattedMessage);
 

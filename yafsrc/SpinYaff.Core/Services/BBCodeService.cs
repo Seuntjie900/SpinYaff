@@ -27,6 +27,7 @@ using System.Collections.Generic;
 using System.Net;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.Web;
 
 using Microsoft.Extensions.Logging;
 
@@ -200,8 +201,13 @@ internal partial class BBCodeService : IBBCodeService, IHaveServiceLocator
     /// <returns>
     /// The converted text
     /// </returns>
-    public Task<string> ConvertHtmlToBBCodeForEditAsync(string message)
+    public async Task<string> ConvertHtmlToBBCodeForEditAsync(string message)
     {
+        if (message.IsNotSet())
+        {
+            return string.Empty;
+        }
+
         const bool doFormatting = true;
         const bool targetBlankOverride = false;
         const bool forBbCodeEditing = true;
@@ -217,8 +223,23 @@ internal partial class BBCodeService : IBBCodeService, IHaveServiceLocator
             CreateHtmlRules(ruleEngine);
         }
 
-        return ruleEngine.ProcessAsync(message);
+        // line breaks in html are only white space (the editors of older versions wrapped their html),
+        // as bb code they would be shown, only <br> and <p> are line breaks; code blocks keep them
+        message = HtmlLineBreakRegex().Replace(
+            message,
+            match => match.Groups["pre"].Success ? match.Value : " ");
+
+        var bbCode = await ruleEngine.ProcessAsync(message);
+
+        // the text of html is entity encoded, the bb code is the plain text (it is encoded when it is shown)
+        return HttpUtility.HtmlDecode(bbCode).Trim();
     }
+
+    /// <summary>
+    /// A code block of html or bb code (kept as it is) or a line break with the white space around it.
+    /// </summary>
+    [GeneratedRegex(@"(?<pre><pre[\s>].*?</pre>|\[code[=\]].*?\[/code\])|[ \t]*\r?\n\s*", RegexOptions.IgnoreCase | RegexOptions.Singleline, 1000)]
+    private static partial Regex HtmlLineBreakRegex();
 
     /// <summary>
     /// Creates the rules that convert HTML to <see cref="BBCode" />
@@ -407,6 +428,12 @@ internal partial class BBCodeService : IBBCodeService, IHaveServiceLocator
         ruleEngine.AddRule(new SingleRegexReplaceRule("<em>", "[i]", Options) { RuleRank = 0 });
         ruleEngine.AddRule(new SingleRegexReplaceRule("</em>", "[/i]", Options) { RuleRank = 0 });
 
+        ruleEngine.AddRule(new SingleRegexReplaceRule("<i>", "[i]", Options) { RuleRank = 0 });
+        ruleEngine.AddRule(new SingleRegexReplaceRule("</i>", "[/i]", Options) { RuleRank = 0 });
+
+        ruleEngine.AddRule(new SingleRegexReplaceRule("<(strike|del)>", "[s]", Options) { RuleRank = 0 });
+        ruleEngine.AddRule(new SingleRegexReplaceRule("</(strike|del)>", "[/s]", Options) { RuleRank = 0 });
+
         ruleEngine.AddRule(new SingleRegexReplaceRule("<u>", "[u]", Options) { RuleRank = 0 });
         ruleEngine.AddRule(new SingleRegexReplaceRule("</u>", "[/u]", Options) { RuleRank = 0 });
         ruleEngine.AddRule(
@@ -441,6 +468,20 @@ internal partial class BBCodeService : IBBCodeService, IHaveServiceLocator
                 "[img=${inner}]${description}[/img]",
                 Options,
                 ["description"]));
+
+        // an image without a description (after the rule above)
+        ruleEngine.AddRule(
+            new SimpleRegexReplaceRule(
+                """<img[^>]*?src="(?<inner>([^"]*))"[^>]*>""",
+                "[img]${inner}[/img]",
+                Options) { RuleRank = 51 });
+
+        // quotes of the html editors
+        ruleEngine.AddRule(
+            new SimpleRegexReplaceRule(
+                "<blockquote[^>]*>(?<inner>(.*?))</blockquote>",
+                "[quote]${inner}[/quote]",
+                Options));
 
         ruleEngine.AddRule(
             new SimpleRegexReplaceRule(
@@ -485,7 +526,7 @@ internal partial class BBCodeService : IBBCodeService, IHaveServiceLocator
         // there is no [br] BBCode ([br] is an emoji short code), <p> already adds the line breaks
         ruleEngine.AddRule(new SimpleRegexReplaceRule("</p>", string.Empty, Options) { RuleRank = 90 });
 
-        ruleEngine.AddRule(new SimpleRegexReplaceRule("&nbsp;", string.Empty, Options) { RuleRank = 90 });
+        ruleEngine.AddRule(new SimpleRegexReplaceRule("&nbsp;", " ", Options) { RuleRank = 90 });
 
         // remove remaining tags
         ruleEngine.AddRule(new SimpleRegexReplaceRule("<[^>]+>", string.Empty, Options) { RuleRank = 100 });
