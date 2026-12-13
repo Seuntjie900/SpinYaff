@@ -1270,9 +1270,9 @@ public class BoardSettings
     /// </summary>
     public bool AllowUsersHidePollResults
     {
-        get => this.Registry.GetValue("AllowViewPollVotesIfNoPollAcces", true);
+        get => this.Registry.GetValue("AllowUsersHidePollResults", true);
 
-        set => this.Registry.SetValue("AllowViewPollVotesIfNoPollAcces", value);
+        set => this.Registry.SetValue("AllowUsersHidePollResults", value);
     }
 
     /// <summary>
