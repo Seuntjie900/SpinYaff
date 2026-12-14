@@ -108,6 +108,7 @@ internal static class YafModel
         modelBuilder.ApplyConfiguration(new AspNetRolesConfiguration(names));
         modelBuilder.ApplyConfiguration(new AspNetUserClaimsConfiguration(names));
         modelBuilder.ApplyConfiguration(new AspNetUserLoginsConfiguration(names));
+        modelBuilder.ApplyConfiguration(new AspNetUserPasskeysConfiguration(names));
         modelBuilder.ApplyConfiguration(new AspNetUserRolesConfiguration(names));
         modelBuilder.ApplyConfiguration(new VAccessConfiguration(names));
         modelBuilder.ApplyConfiguration(new VaccessGroupConfiguration(names));

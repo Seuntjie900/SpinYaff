@@ -15,7 +15,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214133554_ScheduledTopics";
+    public override string LastMigrationId => "20261214171121_Passkeys";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1452,6 +1452,62 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .HasName("PK_{YafQ}AspNetUserLogins");
 
                 b.ToTable("{YafQ}AspNetUserLogins");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.Identity.AspNetUserPasskeys", b =>
+            {
+                b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("PasskeyID")
+                    .HasColumnOrder(0);
+
+                b.Property<DateTime>("Created")
+                    .HasColumnType("datetime")
+                    .HasColumnOrder(5);
+
+                b.Property<string>("CredentialHash")
+                    .IsRequired()
+                    .HasMaxLength(64)
+                    .HasColumnType("nvarchar(64)")
+                    .HasColumnOrder(2);
+
+                b.Property<string>("CredentialId")
+                    .IsRequired()
+                    .HasMaxLength(2048)
+                    .HasColumnType("nvarchar(2048)")
+                    .HasColumnOrder(3);
+
+                b.Property<string>("Data")
+                    .IsRequired()
+                    .HasColumnType("longtext")
+                    .HasColumnOrder(7)
+                    .HasAnnotation("Yaf:MaxText", true);
+
+                b.Property<DateTime?>("LastUsed")
+                    .HasColumnType("datetime")
+                    .HasColumnOrder(6);
+
+                b.Property<string>("Name")
+                    .HasMaxLength(255)
+                    .HasColumnType("nvarchar(255)")
+                    .HasColumnOrder(4);
+
+                b.Property<string>("UserId")
+                    .IsRequired()
+                    .HasMaxLength(56)
+                    .HasColumnType("nvarchar(56)")
+                    .HasColumnOrder(1);
+
+                b.HasKey("ID")
+                    .HasName("PK_{YafQ}AspNetUserPasskeys");
+
+                b.HasIndex(new[] { "UserId" }, "idx_aspnetuserpasskeys_userid");
+
+                b.HasIndex(new[] { "CredentialHash" }, "uidx_aspnetuserpasskeys_credentialhash")
+                    .IsUnique();
+
+                b.ToTable("{YafQ}AspNetUserPasskeys");
             });
 
         modelBuilder.Entity("SpinYaff.Types.Models.Identity.AspNetUserRoles", b =>
@@ -3805,6 +3861,16 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired()
                     .HasConstraintName("FK_{YafQ}AspNetUserLogins_{YafQ}AspNetUsers_UserId");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.Identity.AspNetUserPasskeys", b =>
+            {
+                b.HasOne("SpinYaff.Types.Models.Identity.AspNetUsers", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired()
+                    .HasConstraintName("FK_{YafQ}AspNetUserPasskeys_{YafQ}AspNetUsers_UserId");
             });
 
         modelBuilder.Entity("SpinYaff.Types.Models.Identity.AspNetUserRoles", b =>

@@ -1774,6 +1774,16 @@ interface SpinYaff.Types.Interfaces.Services.IModerationService
     System.Threading.Tasks.Task<System.Collections.Generic.List<System.Tuple<SpinYaff.Types.Models.User, SpinYaff.Types.Models.UserForum, SpinYaff.Types.Models.AccessMask>>> GetForumUsersAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32? userId = default)
     System.Threading.Tasks.Task<System.ValueTuple<System.Collections.Generic.List<SpinYaff.Types.Models.Category>, System.Collections.Generic.List<SpinYaff.Types.Objects.Model.ModerateForum>>> GetOverviewAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
 
+interface SpinYaff.Types.Interfaces.Services.IPasskeyService
+    System.Boolean IsAvailable { get; }
+    System.Collections.Generic.List<SpinYaff.Types.Objects.PasskeyInfo> GetOwnPasskeys(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Objects.Commands.Accounts.SignInOutcome>> SignInAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.String credentialJson, System.Boolean rememberMe)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.String>> MakeCreationOptionsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> AddAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.String currentPassword, System.String credentialJson, System.String name)
+    System.Threading.Tasks.Task<System.Boolean> RemoveAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 passkeyId)
+    System.Threading.Tasks.Task<System.String> MakeSignInOptionsAsync()
+    const System.Int32 MaxPasskeys = 20
+
 interface SpinYaff.Types.Interfaces.Services.IPollService
     SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.Topic> RemovePoll(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 pollId)
     System.Collections.Generic.List<SpinYaff.Types.Models.PollVote> GetVotes(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 pollId)
@@ -4365,6 +4375,23 @@ class SpinYaff.Types.Objects.ModeratorsForums
     System.String CategoryName { get; set; }
     System.String ForumName { get; set; }
     ctor()
+
+class SpinYaff.Types.Objects.PasskeyInfo : System.IEquatable<SpinYaff.Types.Objects.PasskeyInfo>
+    System.DateTime Created { get; init; }
+    System.DateTime? LastUsed { get; init; }
+    System.Int32 ID { get; init; }
+    System.String Name { get; init; }
+    System.Void Deconstruct(out System.Int32 ID, out System.String Name, out System.DateTime Created, out System.DateTime? LastUsed)
+    ctor(System.Int32 ID, System.String Name, System.DateTime Created, System.DateTime? LastUsed)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.PasskeyInfo original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.PasskeyInfo left, SpinYaff.Types.Objects.PasskeyInfo right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.PasskeyInfo left, SpinYaff.Types.Objects.PasskeyInfo right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.PasskeyInfo other)
 
 class SpinYaff.Types.Objects.PollVoteResult : System.IEquatable<SpinYaff.Types.Objects.PollVoteResult>
     SpinYaff.Types.Models.Topic Topic { get; init; }
