@@ -721,6 +721,7 @@ enum SpinYaff.Types.Constants.ForumPages
     MoveMessage = 13
     MyAccount = 42
     MyAchievements = 114
+    MyBookmarks = 119
     MyDrafts = 118
     MyFriends = 110
     MyMessages = 111
@@ -1518,6 +1519,13 @@ interface SpinYaff.Types.Interfaces.Services.IBoardStatisticsService
     System.Threading.Tasks.Task<System.Int64> GetMemberCountAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
     System.ValueTuple<System.Int32, System.Int32, System.Int32, System.Int32> GetActiveStats(SpinYaff.Types.Interfaces.Services.IForumActor actor)
 
+interface SpinYaff.Types.Interfaces.Services.IBookmarkService
+    System.Collections.Generic.HashSet<System.Int32> GetTopicBookmarks(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+    System.Threading.Tasks.Task SetNoteAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 bookmarkId, System.String note)
+    System.Threading.Tasks.Task<System.Boolean> DeleteOwnAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 bookmarkId)
+    System.Threading.Tasks.Task<System.Boolean?> ToggleAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.Bookmark, SpinYaff.Types.Models.Message, SpinYaff.Types.Models.Topic, SpinYaff.Types.Models.Forum, SpinYaff.Types.Models.User>>> GetOwnBookmarksAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+
 interface SpinYaff.Types.Interfaces.Services.ICategoryAdminService
     System.Boolean IsBoardCategory(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 categoryId)
     System.Collections.Generic.List<SpinYaff.Types.Models.Category> List(SpinYaff.Types.Interfaces.Services.IForumActor admin)
@@ -2134,6 +2142,14 @@ class SpinYaff.Types.Models.Board : SpinYaff.Types.Interfaces.Data.IEntity, Spin
     System.Int32 ID { get; set; }
     System.String Description { get; set; }
     System.String Name { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.Bookmark : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.DateTime Created { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 MessageID { get; set; }
+    System.Int32 UserID { get; set; }
+    System.String Note { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.Buddy : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
@@ -3078,6 +3094,12 @@ class SpinYaff.Types.Objects.BoardStat
     System.Int32 Posts { get; set; }
     System.Int32 Topics { get; set; }
     System.Int32 Users { get; set; }
+    ctor()
+
+class SpinYaff.Types.Objects.BookmarkInfo
+    System.Boolean Bookmarked { get; set; }
+    System.String Message { get; set; }
+    System.String Text { get; set; }
     ctor()
 
 static class SpinYaff.Types.Objects.Commands.Accounts.AccountErrors

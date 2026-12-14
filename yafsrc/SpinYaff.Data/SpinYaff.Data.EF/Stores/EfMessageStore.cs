@@ -1143,6 +1143,7 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
             await BoardContext.Current.GetRepository<MessageReported>().DeleteAsync(x => x.ID == message.ID);
             await BoardContext.Current.GetRepository<Thanks>().DeleteAsync(x => x.MessageID == message.ID);
             await BoardContext.Current.GetRepository<MessageHistory>().DeleteAsync(x => x.MessageID == message.ID);
+            await BoardContext.Current.GetRepository<Bookmark>().DeleteAsync(x => x.MessageID == message.ID);
 
             // -- update message positions inside the topic
             if (!isTopicDeleteAction)
