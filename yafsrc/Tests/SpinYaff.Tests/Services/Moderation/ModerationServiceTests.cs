@@ -200,6 +200,63 @@ public class ModerationServiceTests : ServiceTestBase
         (await this.Moderation.GetForumUsersAsync(this.Actors.Admin, this.Actors.ForumId, this.Actors.MemberId)).Should().BeEmpty();
     }
 
+    [Test]
+    [Description("The selected posts that wait for the approval are approved at once; approved, unknown and other posts are left out")]
+    public async Task Approve_Selected_Test()
+    {
+        var second = this.Database.AddMessage(
+            this.topicId,
+            this.Actors.MemberId,
+            "Waiting too",
+            configure: m => m.Flags &= ~(int)MessageFlags.Flags.IsApproved);
+        var approvedPost = (await this.Messages.GetAsync(m => m.TopicID == this.topicId && m.MessageText == "First")).Single().ID;
+
+        var result = await this.Moderation.ApproveMessagesAsync(
+                         this.Actors.Moderator,
+                         this.Actors.ForumId,
+                         [this.unapprovedId, second, second, approvedPost, 999999]);
+
+        result.Succeeded.Should().BeTrue();
+        result.Value.Should().Be(2);
+        (await this.Messages.GetByIdAsync(second)).MessageFlags.IsApproved.Should().BeTrue();
+        this.Board.Events.OfType<MessageApprovedEvent>().Should().HaveCount(2);
+
+        // nothing left to approve
+        (await this.Moderation.ApproveMessagesAsync(this.Actors.Moderator, this.Actors.ForumId, [this.unapprovedId])).Succeeded
+            .Should().BeFalse();
+        (await this.Moderation.ApproveMessagesAsync(this.Actors.Moderator, this.Actors.ForumId, null)).Succeeded.Should().BeFalse();
+    }
+
+    [Test]
+    [Description("The selected posts that wait for the approval are deleted at once; members delete nothing")]
+    public async Task Delete_Selected_Test()
+    {
+        var second = this.Database.AddMessage(
+            this.topicId,
+            this.Actors.MemberId,
+            "Waiting too",
+            configure: m => m.Flags &= ~(int)MessageFlags.Flags.IsApproved);
+
+        (await this.Moderation.RejectMessagesAsync(this.Actors.Member, this.Actors.ForumId, [this.unapprovedId, second])).Succeeded
+            .Should().BeFalse();
+
+        var result = await this.Moderation.RejectMessagesAsync(this.Actors.Moderator, this.Actors.ForumId, [this.unapprovedId, second]);
+
+        result.Value.Should().Be(2);
+        (await this.Messages.GetByIdAsync(this.unapprovedId)).Should().BeNull();
+        (await this.Messages.GetByIdAsync(second)).Should().BeNull();
+        this.Board.Events.OfType<MessageRejectedEvent>().Should().HaveCount(2);
+    }
+
+    [Test]
+    [Description("The authors of the queue: only for moderators of the forum")]
+    public async Task Authors_Test()
+    {
+        (await this.Moderation.GetAuthorsAsync(this.Actors.Moderator, this.Actors.ForumId, [this.Actors.MemberId, this.Actors.MemberId]))
+            .Keys.Should().Equal(this.Actors.MemberId);
+        (await this.Moderation.GetAuthorsAsync(this.Actors.Member, this.Actors.ForumId, [this.Actors.MemberId])).Should().BeEmpty();
+    }
+
     private IRepository<Message> Messages => this.Board.Current.GetRepository<Message>();
 
     /// <inheritdoc />

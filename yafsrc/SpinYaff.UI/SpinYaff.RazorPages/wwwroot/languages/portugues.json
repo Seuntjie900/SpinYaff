@@ -13552,12 +13552,32 @@
             "#text": "Mensagem aprovada."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} mensagem(ns) aprovada(s)."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Aprovar"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Eliminar esta mensagem?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "membro desde {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} mensagens"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Eliminar esta mensagem do tópico {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Eliminar as mensagens selecionadas?"
           },
           {
             "@tag": "COPYOVER",
@@ -13572,6 +13592,14 @@
             "#text": "Mensagem eliminada."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} mensagem(ns) eliminada(s)."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Eliminar"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Histórico"
           },
@@ -13582,6 +13610,10 @@
           {
             "@tag": "NOTES_COUNT",
             "#text": "{0} nota(s)"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Tem de selecionar pelo menos uma mensagem."
           },
           {
             "@tag": "NUMBERREPORTED",

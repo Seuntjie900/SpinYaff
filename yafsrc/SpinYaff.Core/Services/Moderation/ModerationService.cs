@@ -141,6 +141,67 @@ internal class ModerationService : IModerationService, IHaveServiceLocator
     }
 
     /// <inheritdoc />
+    public async Task<ServiceResult<int>> ApproveMessagesAsync(IForumActor actor, int forumId, IEnumerable<int> messageIds)
+    {
+        var messages = await this.GetUnapprovedMessagesAsync(actor, forumId, messageIds);
+
+        if (messages.Count == 0)
+        {
+            return ServiceResult<int>.From(ServiceResult.Fail("MODERATE_FORUM", "NOTHING_SELECTED"));
+        }
+
+        var approved = 0;
+
+        foreach (var message in messages)
+        {
+            var result = await this.ApproveMessageAsync(actor, forumId, message.ID);
+
+            if (result.Succeeded && result.Value)
+            {
+                approved++;
+            }
+        }
+
+        return ServiceResult.Ok(approved);
+    }
+
+    /// <inheritdoc />
+    public async Task<ServiceResult<int>> RejectMessagesAsync(IForumActor actor, int forumId, IEnumerable<int> messageIds)
+    {
+        var messages = await this.GetUnapprovedMessagesAsync(actor, forumId, messageIds);
+
+        if (messages.Count == 0)
+        {
+            return ServiceResult<int>.From(ServiceResult.Fail("MODERATE_FORUM", "NOTHING_SELECTED"));
+        }
+
+        var deleted = 0;
+
+        foreach (var message in messages)
+        {
+            if ((await this.RejectMessageAsync(actor, forumId, message.ID)).Succeeded)
+            {
+                deleted++;
+            }
+        }
+
+        return ServiceResult.Ok(deleted);
+    }
+
+    /// <inheritdoc />
+    public async Task<Dictionary<int, User>> GetAuthorsAsync(IForumActor actor, int forumId, IEnumerable<int> userIds)
+    {
+        var ids = userIds?.Distinct().ToList() ?? [];
+
+        if (ids.Count == 0 || !await this.CanModerateAsync(actor, forumId))
+        {
+            return [];
+        }
+
+        return (await this.GetRepository<User>().GetAsync(u => ids.Contains(u.ID))).ToDictionary(u => u.ID);
+    }
+
+    /// <inheritdoc />
     public async Task<List<ReportedMessage>> GetReportedAsync(IForumActor actor, int forumId)
     {
         return await this.CanModerateAsync(actor, forumId)
@@ -307,6 +368,28 @@ internal class ModerationService : IModerationService, IHaveServiceLocator
         var topic = await this.GetRepository<Topic>().GetByIdAsync(message.TopicID);
 
         return topic?.ForumID == forumId ? message : null;
+    }
+
+    /// <summary>
+    /// Gets the selected posts of a forum that wait for the approval (at most 500, unknown ones left out).
+    /// </summary>
+    /// <param name="actor">The moderator.</param>
+    /// <param name="forumId">The forum.</param>
+    /// <param name="messageIds">The selected posts.</param>
+    /// <returns>The posts.</returns>
+    private async Task<List<Message>> GetUnapprovedMessagesAsync(IForumActor actor, int forumId, IEnumerable<int> messageIds)
+    {
+        var list = new List<Message>();
+
+        foreach (var id in (messageIds ?? []).Distinct().Take(500))
+        {
+            if (await this.GetModeratedMessageAsync(actor, forumId, id) is { MessageFlags.IsApproved: false } message)
+            {
+                list.Add(message);
+            }
+        }
+
+        return list;
     }
 
     private async Task<ServiceResult> EraseMessageAsync(IForumActor actor, int forumId, int messageId)

@@ -1745,6 +1745,8 @@ interface SpinYaff.Types.Interfaces.Services.IMessageReportService
 interface SpinYaff.Types.Interfaces.Services.IModerationService
     System.Threading.Tasks.Task<SpinYaff.Types.Models.Topic> GetMessageTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Boolean>> ApproveMessageAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Int32>> ApproveMessagesAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Collections.Generic.IEnumerable<System.Int32> messageIds)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Int32>> RejectMessagesAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Collections.Generic.IEnumerable<System.Int32> messageIds)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> CopyOverReportedAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> DeleteReportedMessageAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> RejectMessageAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
@@ -1752,6 +1754,7 @@ interface SpinYaff.Types.Interfaces.Services.IModerationService
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> ResolveReportAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> SetUserForumAccessAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 userId, System.Int32 accessMaskId)
     System.Threading.Tasks.Task<System.Boolean> IsTopicInForumAsync(System.Int32 forumId, System.Int32 topicId)
+    System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<System.Int32, SpinYaff.Types.Models.User>> GetAuthorsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Collections.Generic.IEnumerable<System.Int32> userIds)
     System.Threading.Tasks.Task<System.Collections.Generic.IList<SpinYaff.Types.Models.AccessMask>> GetAssignableAccessMasksAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Objects.MessageReporter>> GetReportersAsync(System.Int32 messageId)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Objects.Model.PagedTopic>> GetForumTopicsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 pageIndex, System.Int32 pageSize)

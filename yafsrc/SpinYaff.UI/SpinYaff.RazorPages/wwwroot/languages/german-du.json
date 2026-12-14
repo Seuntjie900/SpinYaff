@@ -13552,12 +13552,32 @@
             "#text": "Beitrag bestätigt."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} Beitrag/Beiträge freigegeben."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Freigeben"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Diesen Beitrag löschen?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "Mitglied seit {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} Beiträge"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Diesen Beitrag des Themas {0} löschen?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Die ausgewählten Beiträge löschen?"
           },
           {
             "@tag": "COPYOVER",
@@ -13572,6 +13592,14 @@
             "#text": "Beitrag gelöscht."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} Beitrag/Beiträge gelöscht."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Löschen"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Verlauf"
           },
@@ -13582,6 +13610,10 @@
           {
             "@tag": "NOTES_COUNT",
             "#text": "{0} Notiz(en)"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Du musst mindestens einen Beitrag auswählen."
           },
           {
             "@tag": "NUMBERREPORTED",
