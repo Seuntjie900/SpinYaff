@@ -813,6 +813,7 @@ enum SpinYaff.Types.Constants.SpamService
 enum SpinYaff.Types.Constants.TopicListMode
     Active = 0
     Unanswered = 1
+    Unread = 4
     User = 3
     Watch = 2
 
