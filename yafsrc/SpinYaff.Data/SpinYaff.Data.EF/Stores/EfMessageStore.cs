@@ -1458,4 +1458,16 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
                       where m.UserID == userId && (m.Flags & 8) != 8 && (m.Flags & 16) == 16 && (f.Flags & 4) != 4
                       select m.ID).CountAsync();
     }
+
+    /// <inheritdoc />
+    public async Task<DateTime?> GetPostedTimeAsync(int topicId, DateTime? before)
+    {
+        await using var context = factory.CreateDbContext();
+
+        var posts = context.Set<Message>().Where(m => m.TopicID == topicId);
+
+        return before is { } time
+                   ? await posts.Where(m => m.Posted < time).MaxAsync(m => (DateTime?)m.Posted)
+                   : await posts.MinAsync(m => (DateTime?)m.Posted);
+    }
 }

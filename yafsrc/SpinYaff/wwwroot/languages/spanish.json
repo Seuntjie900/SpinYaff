@@ -14533,6 +14533,10 @@
             "#text": "Gestionar el tema"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "El tema está marcado como no leído."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Marcar como respuesta"
           },
@@ -14547,6 +14551,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Marcar este mensaje como respuesta"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Marcar tema como no leído"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Marcar como no leído desde aquí"
           },
           {
             "@tag": "MESSAGE_ANSWER",

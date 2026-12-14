@@ -524,5 +524,11 @@ public static class MessageRepositoryExtensions
         {
             return repository.Stores.Get<IMessageStore>().UpdateSearchIndexOfTopicAsync(topicId);
         }
+
+        /// <inheritdoc cref="IMessageStore.GetPostedTimeAsync"/>
+        public Task<DateTime?> GetPostedTimeAsync(int topicId, DateTime? before)
+        {
+            return repository.Stores.Get<IMessageStore>().GetPostedTimeAsync(topicId, before);
+        }
     }
 }

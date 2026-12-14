@@ -25,6 +25,7 @@
 namespace SpinYaff.Types.Interfaces.Services;
 
 using System.ComponentModel;
+using System.Threading.Tasks;
 
 /// <summary>
 /// Read Tracking Interface for the Current User
@@ -75,4 +76,22 @@ public interface IReadTrackCurrentUser
     /// The topic id to mark read.
     /// </param>
     void SetTopicRead(int topicId);
+
+    /// <summary>
+    /// Marks a topic as read until a time: the later posts are unread again. When the forum was marked read later,
+    /// the other topics of the forum with posts between the two times stay read (upstream YAF.NET 94c5534589).
+    /// </summary>
+    /// <param name="forumId">The forum of the topic.</param>
+    /// <param name="topicId">The topic.</param>
+    /// <param name="readTime">The time the topic is read until.</param>
+    void SetTopicUnread(int forumId, int topicId, DateTime readTime);
+
+    /// <summary>
+    /// Marks a topic as unread: all posts, or a post and the posts after it.
+    /// </summary>
+    /// <param name="forumId">The forum of the topic.</param>
+    /// <param name="topicId">The topic.</param>
+    /// <param name="messageId">The first unread post (of the topic), or <c>null</c> for all posts.</param>
+    /// <returns><c>false</c> when the topic has no posts or the post is not a post of the topic.</returns>
+    Task<bool> MarkTopicUnreadAsync(int forumId, int topicId, int? messageId);
 }

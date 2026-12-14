@@ -80,6 +80,38 @@ public class PostsController : ForumBaseController
     }
 
     /// <summary>
+    /// Marks a topic as unread: all posts ("Mark topic as unread" in the tools of the topic), or a post and the posts
+    /// after it ("Mark as unread from here" in the menu of the post); the member gets back to the topics of the forum
+    /// (upstream YAF.NET 94c5534589).
+    /// </summary>
+    /// <param name="t">The topic (the page data of the request carries the access of its forum).</param>
+    /// <param name="m">The first unread post, or none for all posts.</param>
+    /// <returns>The topics of the forum.</returns>
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Route("MarkUnread/{t:int}")]
+    public async Task<IActionResult> MarkUnread(int t, int? m = null)
+    {
+        var topic = this.PageBoardContext.PageTopic;
+
+        if (this.PageBoardContext.IsGuest || topic is null || topic.ID != t || !this.PageBoardContext.ForumReadAccess)
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        if (!await this.Get<IReadTrackCurrentUser>().MarkTopicUnreadAsync(topic.ForumID, t, m))
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Posts, new { t, name = topic.TopicName });
+        }
+
+        this.PageBoardContext.SessionNotify(this.GetText("POSTS", "MARKED_UNREAD"), MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.Topics,
+            new { f = topic.ForumID, name = this.PageBoardContext.PageForum.Name });
+    }
+
+    /// <summary>
     /// Makes a post a wiki post, or a normal post again (the author or a moderator).
     /// </summary>
     /// <param name="m">The post.</param>

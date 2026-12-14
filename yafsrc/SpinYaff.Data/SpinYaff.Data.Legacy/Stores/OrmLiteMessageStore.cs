@@ -1504,4 +1504,14 @@ internal class OrmLiteMessageStore : IMessageStore
             () => new Topic { NumPosts = numPosts },
             x => x.ID == topicId);
     }
+
+    /// <inheritdoc />
+    public Task<DateTime?> GetPostedTimeAsync(int topicId, DateTime? before)
+    {
+        return before is { } time
+                   ? repository.DbAccess.ExecuteAsync(
+                       db => db.ScalarAsync<Message, DateTime?>(x => Sql.Max(x.Posted), x => x.TopicID == topicId && x.Posted < time))
+                   : repository.DbAccess.ExecuteAsync(
+                       db => db.ScalarAsync<Message, DateTime?>(x => Sql.Min(x.Posted), x => x.TopicID == topicId));
+    }
 }

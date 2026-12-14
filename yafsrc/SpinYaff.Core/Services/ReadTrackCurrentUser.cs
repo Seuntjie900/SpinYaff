@@ -25,6 +25,8 @@
 namespace SpinYaff.Core.Services;
 
 using System;
+using System.Linq;
+using System.Threading.Tasks;
 
 using SpinYaff.Core.Model;
 using SpinYaff.Types.Models;
@@ -228,5 +230,84 @@ internal class ReadTrackCurrentUser : IReadTrackCurrentUser, IHaveServiceLocator
         }
 
         return null;
+    }
+
+    /// <inheritdoc />
+    public void SetTopicUnread(int forumId, int topicId, DateTime readTime)
+    {
+        if (this.IsGuest)
+        {
+            return;
+        }
+
+        // a topic is read until the later time of the topic and of its forum
+        var forumRead = this.GetForumRead(forumId, null);
+
+        if (forumRead > readTime)
+        {
+            // the other topics with posts between the two times were read with the forum, they stay read
+            var keepRead = this.GetRepository<Topic>()
+                .Get(t => t.ForumID == forumId && t.ID != topicId && t.LastPosted > readTime && t.LastPosted <= forumRead)
+                .Select(t => t.ID)
+                .ToList();
+
+            if (this.UseDatabaseReadTracking)
+            {
+                this.GetRepository<TopicReadTracking>().KeepRead(this.CurrentUserId, keepRead, forumRead);
+                this.GetRepository<ForumReadTracking>().SetLastRead(this.CurrentUserId, forumId, readTime);
+            }
+            else
+            {
+                keepRead.Where(id => this.GetTopicRead(id, null) < forumRead).ToList()
+                    .ForEach(id => this.Get<ISessionService>().SetTopicRead(id, forumRead));
+
+                this.Get<ISessionService>().SetForumRead(forumId, readTime);
+            }
+        }
+
+        if (this.UseDatabaseReadTracking)
+        {
+            this.GetRepository<TopicReadTracking>().SetLastRead(this.CurrentUserId, topicId, readTime);
+        }
+        else
+        {
+            this.Get<ISessionService>().SetTopicRead(topicId, readTime);
+        }
+    }
+
+    /// <inheritdoc />
+    public async Task<bool> MarkTopicUnreadAsync(int forumId, int topicId, int? messageId)
+    {
+        var messages = this.GetRepository<Message>();
+
+        DateTime readTime;
+
+        if (messageId.HasValue)
+        {
+            var message = await messages.GetByIdAsync(messageId.Value);
+
+            if (message is null || message.TopicID != topicId)
+            {
+                return false;
+            }
+
+            // the posts before it stay read (posts of the same second: MySQL saves whole seconds)
+            readTime = await messages.GetPostedTimeAsync(topicId, message.Posted) ?? message.Posted.AddSeconds(-1);
+        }
+        else
+        {
+            var first = await messages.GetPostedTimeAsync(topicId, null);
+
+            if (first is null)
+            {
+                return false;
+            }
+
+            readTime = first.Value.AddSeconds(-1);
+        }
+
+        this.SetTopicUnread(forumId, topicId, readTime);
+
+        return true;
     }
 }
