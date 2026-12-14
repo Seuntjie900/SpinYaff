@@ -72,6 +72,20 @@
         .topic-starter-meta {
             margin-top: .15rem;
         }
+
+        // marks a read topic as unread (at the end of the starter line, as quiet as the line)
+        .topic-mark-unread {
+            margin-inline-start: auto;
+            padding: 0 .25rem;
+            font-size: inherit;
+            line-height: 1;
+            color: var(--bs-secondary-color);
+
+            &:hover,
+            &:focus-visible {
+                color: var(--bs-link-hover-color);
+            }
+        }
     }
 }
 
@@ -174,5 +188,20 @@
             min-height: calc(1.5em + .5rem + 2px);
             padding: .15rem .5rem;
         }
+    }
+}
+
+// marks a read topic as unread (in the line of the topic starter, as quiet as the line; upstream YAF.NET 94c5534589)
+.topic-mark-unread {
+    margin-inline-start: .25rem;
+    padding: 0 .25rem;
+    font-size: inherit;
+    line-height: 1.5rem;
+    vertical-align: baseline;
+    color: var(--bs-secondary-color);
+
+    &:hover,
+    &:focus-visible {
+        color: var(--bs-link-hover-color);
     }
 }

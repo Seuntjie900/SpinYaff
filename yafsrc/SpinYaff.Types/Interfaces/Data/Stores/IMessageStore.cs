@@ -434,4 +434,13 @@ internal interface IMessageStore
     /// </summary>
     /// <param name="topicId">The topic identifier.</param>
     Task UpdateSearchIndexOfTopicAsync(int topicId);
+
+    /// <summary>
+    /// Gets the time of the newest post of a topic before a time, or the time of the first post when
+    /// <paramref name="before"/> is null (mark as unread, upstream YAF.NET 94c5534589).
+    /// </summary>
+    /// <param name="topicId">The topic.</param>
+    /// <param name="before">The time, or <c>null</c> for the first post.</param>
+    /// <returns>The time, <c>null</c> when there is no such post.</returns>
+    Task<DateTime?> GetPostedTimeAsync(int topicId, DateTime? before);
 }

@@ -14533,6 +14533,10 @@
             "#text": "Thema verwalten"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Das Thema ist als ungelesen markiert."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Als Antwort markieren"
           },
@@ -14547,6 +14551,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Diesen Beitrag als Antwort markieren"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Thema als ungelesen markieren"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Ab hier als ungelesen markieren"
           },
           {
             "@tag": "MESSAGE_ANSWER",
