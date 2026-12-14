@@ -216,7 +216,7 @@ internal partial class Album
     /// Checks the uploaded files, every file has to be an image.
     /// </summary>
     /// <param name="files">The files.</param>
-    /// <returns>Null when all files are valid, otherwise the failure (without a text for an empty or a text file).</returns>
+    /// <returns>Null when all files are valid, otherwise the failure (without a text for a file without a name).</returns>
     private ServiceResult CheckValidFiles(IReadOnlyList<IFormFile> files)
     {
         var invalid = ServiceResult.FailText(null);
@@ -225,12 +225,7 @@ internal partial class Album
         {
             var filePath = item.FileName.Trim();
 
-            if (filePath.IsNotSet() || item.Length == 0)
-            {
-                return invalid;
-            }
-
-            if (item.ContentType.Contains("text", StringComparison.CurrentCultureIgnoreCase))
+            if (filePath.IsNotSet())
             {
                 return invalid;
             }
@@ -245,6 +240,12 @@ internal partial class Album
             if (Array.IndexOf(imageExtensions, extension) == -1)
             {
                 return ServiceResult.Fail("EDIT_ALBUMIMAGES", "FILEERROR", this.unicodeEncoder.XSSEncode(extension));
+            }
+
+            // an empty file or a text file with the name of an image (the page was shown again without a message)
+            if (item.Length == 0 || item.ContentType.Contains("text", StringComparison.CurrentCultureIgnoreCase))
+            {
+                return ServiceResult.Fail("EDIT_AVATAR", "INVALID_FILE");
             }
         }
 

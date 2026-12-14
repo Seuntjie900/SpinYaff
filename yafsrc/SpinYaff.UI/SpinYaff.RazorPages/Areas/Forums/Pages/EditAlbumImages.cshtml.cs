@@ -196,7 +196,7 @@ public class EditAlbumImagesModel : ForumPageRegistered
                 return this.FailureResult(result);
             }
 
-            // an empty file or a text file fails without a message
+            // a file without a name fails without a message
             if (result.Error?.Tag is not null)
             {
                 this.NotifyIfFailed(result);
