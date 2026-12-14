@@ -13580,6 +13580,10 @@
             "#text": "Příspěvek byl změněn!"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "Poznámky: {0}"
+          },
+          {
             "@tag": "NUMBERREPORTED",
             "#text": "Počet nahlášení:"
           },
@@ -14725,6 +14729,38 @@
           {
             "@tag": "MONTH",
             "#text": "měsíc"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Tyto poznámky vidí jen moderátoři a správci, člen je nevidí."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Poznámky moderátorů"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Přidat poznámku"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Poznámka přidána."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Poznámka smazána."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Smazat tuto poznámku?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Poznámka o tomto členovi pro ostatní moderátory"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Smazaný uživatel"
           },
           {
             "@tag": "NUMPOSTS",

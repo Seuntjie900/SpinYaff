@@ -13580,6 +13580,10 @@
             "#text": "Postarea a fost modificată!"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} notă/note"
+          },
+          {
             "@tag": "NUMBERREPORTED",
             "#text": "De câte ori a fost raportată:"
           },
@@ -14725,6 +14729,38 @@
           {
             "@tag": "MONTH",
             "#text": "lună"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Doar moderatorii și administratorii văd aceste note, membrul nu."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Notele moderatorilor"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Adaugă notă"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Nota a fost adăugată."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Nota a fost ștearsă."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Ștergeți această notă?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "O notă despre acest membru pentru ceilalți moderatori"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Utilizator șters"
           },
           {
             "@tag": "NUMPOSTS",

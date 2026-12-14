@@ -13580,6 +13580,10 @@
             "#text": "Inlägget har ändrats!"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} anteckning(ar)"
+          },
+          {
             "@tag": "NUMBERREPORTED",
             "#text": "Antal gånger anmält:"
           },
@@ -14725,6 +14729,38 @@
           {
             "@tag": "MONTH",
             "#text": "månad"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Bara moderatorer och administratörer ser dessa anteckningar, medlemmen gör det inte."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Moderatoranteckningar"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Lägg till anteckning"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Anteckning tillagd."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Anteckning borttagen."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Ta bort denna anteckning?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "En anteckning om denna medlem till de andra moderatorerna"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Borttagen användare"
           },
           {
             "@tag": "NUMPOSTS",

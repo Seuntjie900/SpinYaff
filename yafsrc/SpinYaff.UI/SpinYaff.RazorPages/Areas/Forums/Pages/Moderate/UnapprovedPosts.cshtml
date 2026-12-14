@@ -56,6 +56,13 @@
                                 message.Item3.DisplayOrUserName(),
                                 message.Item3.Suspended,
                                 message.Item3.UserStyle)
+                            @if (Model.NoteCounts.GetValueOrDefault(message.Item2.UserID) is > 0 and var notes)
+                            {
+                                <a class="badge text-bg-warning ms-1 text-decoration-none"
+                                   href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.UserProfile, new { u = message.Item2.UserID, name = message.Item3.DisplayOrUserName() }))#UserNotes">
+                                    @Html.Icon("note-sticky")@(string.Format(Model.GetText("MODERATE_FORUM", "NOTES_COUNT"), notes))
+                                </a>
+                            }
                             <div class="small text-body-secondary">
                                 @Html.Icon("clock")@Html.Raw(Model.Get<IDateTimeService>().FormatDateTimeTopic(message.Item2.Posted))
                             </div>

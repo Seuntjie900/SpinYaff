@@ -1928,6 +1928,14 @@ interface SpinYaff.Types.Interfaces.Services.IUserMailService
     System.Threading.Tasks.Task<SpinYaff.Types.Models.User> GetRecipientAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> SendToUserAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId, System.String subject, System.String body)
 
+interface SpinYaff.Types.Interfaces.Services.IUserNoteService
+    System.Boolean CanUse(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.User>> AddAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId, System.String note)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.User>> DeleteAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId, System.Int32 noteId)
+    System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<System.Int32, System.Int32>> GetNoteCountsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Collections.Generic.IEnumerable<System.Int32> userIds)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.UserNote, SpinYaff.Types.Models.User>>> GetNotesAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId)
+    const System.Int32 MaxLength = 1000
+
 interface SpinYaff.Types.Interfaces.Services.IUserProfileService
     System.Collections.Generic.List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> GetAvatarGallery()
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.Commands.Profiles.SignatureRules> GetSignatureRulesAsync(System.Int32 userId, System.Int32 boardId)
@@ -2667,6 +2675,14 @@ class SpinYaff.Types.Models.UserMedal : SpinYaff.Types.Interfaces.Data.IEntity
     System.Int32 MedalID { get; set; }
     System.Int32 UserID { get; set; }
     System.String Message { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.UserNote : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.DateTime Created { get; set; }
+    System.Int32 AuthorID { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 UserID { get; set; }
+    System.String Note { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.UserNotificationPreference : SpinYaff.Types.Interfaces.Data.IEntity

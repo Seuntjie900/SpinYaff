@@ -16,7 +16,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214073413_UserWarnings";
+    public override string LastMigrationId => "20261214111054_UserNotes";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -2929,6 +2929,42 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("{YafQ}UserMedal");
             });
 
+        modelBuilder.Entity("SpinYaff.Types.Models.UserNote", b =>
+            {
+                var iD = b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("integer")
+                    .HasColumnName("UserNoteID")
+                    .HasColumnOrder(0);
+
+                NpgsqlPropertyBuilderExtensions.UseSerialColumn(iD);
+
+                b.Property<int>("AuthorID")
+                    .HasColumnType("integer")
+                    .HasColumnOrder(2);
+
+                b.Property<DateTime>("Created")
+                    .HasColumnType("timestamp without time zone")
+                    .HasColumnOrder(4);
+
+                b.Property<string>("Note")
+                    .IsRequired()
+                    .HasMaxLength(1000)
+                    .HasColumnType("character varying(1000)")
+                    .HasColumnOrder(3);
+
+                b.Property<int>("UserID")
+                    .HasColumnType("integer")
+                    .HasColumnOrder(1);
+
+                b.HasKey("ID")
+                    .HasName("{YafQ}UserNote_pkey");
+
+                b.HasIndex(new[] { "UserID" }, "idx_usernote_userid");
+
+                b.ToTable("{YafQ}UserNote");
+            });
+
         modelBuilder.Entity("SpinYaff.Types.Models.UserNotificationPreference", b =>
             {
                 b.Property<int>("UserID")
@@ -4051,6 +4087,16 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.NoAction)
                     .IsRequired()
                     .HasConstraintName("FK_{YafQ}UserMedal_{YafQ}User_UserID");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.UserNote", b =>
+            {
+                b.HasOne("SpinYaff.Types.Models.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserID")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired()
+                    .HasConstraintName("FK_{YafQ}UserNote_{YafQ}User_UserID");
             });
 
         modelBuilder.Entity("SpinYaff.Types.Models.UserNotificationPreference", b =>

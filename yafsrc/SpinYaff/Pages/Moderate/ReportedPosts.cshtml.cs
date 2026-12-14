@@ -25,6 +25,7 @@
 namespace SpinYaff.Pages.Moderate;
 
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 using SpinYaff.Core.Extensions;
@@ -47,6 +48,11 @@ public class ReportedPostsModel : ModerateForumPage
     /// Gets or sets the reported.
     /// </summary>
     public List<ReportedMessage> Reported { get; set; }
+
+    /// <summary>
+    /// Gets or sets the number of moderator notes about the authors (only authors with notes).
+    /// </summary>
+    public Dictionary<int, int> NoteCounts { get; set; } = [];
 
     /// <summary>
     /// Only moderators of the forum and admins, and the forum must exist (the page failed without a forum).
@@ -227,6 +233,10 @@ public class ReportedPostsModel : ModerateForumPage
         }
 
         this.Reported = reported;
+
+        this.NoteCounts = await this.Get<IUserNoteService>().GetNoteCountsAsync(
+            this.Get<ICurrentForumUser>(),
+            reported.Select(r => r.UserID));
 
         return this.Page();
     }
