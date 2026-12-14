@@ -1093,6 +1093,7 @@ class SpinYaff.Types.Flags.MessageFlags : SpinYaff.Types.Flags.FlagsBase
     System.Boolean IsReported { get; set; }
     System.Boolean IsReportedSpam { get; set; }
     System.Boolean IsSmilies { get; set; }
+    System.Boolean IsWiki { get; set; }
     System.Boolean NotFormatted { get; set; }
     ctor()
     ctor(SpinYaff.Types.Flags.MessageFlags.Flags flags)
@@ -1112,6 +1113,7 @@ class SpinYaff.Types.Flags.MessageFlags : SpinYaff.Types.Flags.FlagsBase
     IsReported = 128
     IsReportedSpam = 256
     IsSmilies = 4
+    IsWiki = 2048
     NotFormatted = 64
 
 class SpinYaff.Types.Flags.PollFlags : SpinYaff.Types.Flags.FlagsBase
@@ -1790,6 +1792,7 @@ interface SpinYaff.Types.Interfaces.Services.IPostingService
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Objects.Commands.Posting.PostOutcome>> EditAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Objects.Commands.Posting.EditMessageCommand command, SpinYaff.Types.Objects.Commands.Posting.PostingOptions options = default)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Objects.Commands.Posting.PostOutcome>> QuickReplyAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Objects.Commands.Posting.QuickReplyCommand command)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Objects.Commands.Posting.PostOutcome>> ReplyAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Objects.Commands.Posting.ReplyCommand command, SpinYaff.Types.Objects.Commands.Posting.PostingOptions options = default)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Boolean>> ToggleWikiAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Int32>> SplitToNewTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId, System.Int32 forumId, System.String subject)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> CheckFloodDelayAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.String localizationPage = default)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> RestoreHistoryAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId, System.String edited)
@@ -4208,6 +4211,7 @@ class SpinYaff.Types.Objects.Model.PagedMessage
     System.Int32 UserID { get; set; }
     System.Int32 Views { get; set; }
     System.Int32? AnswerMessageId { get; set; }
+    System.Int32? EditedBy { get; set; }
     System.Int32? PollID { get; set; }
     System.String Avatar { get; set; }
     System.String DeleteReason { get; set; }

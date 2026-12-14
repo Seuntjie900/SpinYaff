@@ -687,7 +687,7 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
         // the topic keeps its styles when the user can not change them (the field is not shown)
         var stylesSave = topic.Styles;
 
-        var canChangeTopic = topic.UserID == message.UserID || rights.Moderate;
+        var canChangeTopic = CanChangeTopic(actor, message, topic, rights);
 
         if (canChangeTopic)
         {
@@ -713,7 +713,8 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
 
         message.Flags = messageFlags.BitValue;
 
-        var isModeratorChanged = actor.UserId != message.UserID;
+        // a member who edits a wiki post is no moderator (the post shows who edited it)
+        var isModeratorChanged = actor.UserId != message.UserID && (rights.Moderate || actor.IsAdmin);
 
         var messageUser = await this.GetRepository<User>().GetByIdAsync(message.UserID);
 
@@ -762,6 +763,35 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
         }
 
         return ServiceResult.Ok(new PostOutcome(topic, message, !isApproved, isPossibleSpamMessage));
+    }
+
+    /// <inheritdoc />
+    public async Task<ServiceResult<bool>> ToggleWikiAsync(IForumActor actor, int messageId)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        var message = await this.GetRepository<Message>().GetByIdAsync(messageId);
+        var topic = message is null ? null : await this.GetRepository<Topic>().GetByIdAsync(message.TopicID);
+
+        if (topic is null || actor.IsGuest || message.MessageFlags.IsDeleted)
+        {
+            return ServiceResult<bool>.From(ServiceResult.AccessDenied());
+        }
+
+        var rights = await this.Get<IForumAccessService>().GetRightsAsync(actor, topic.ForumID);
+
+        if (!rights.Moderate && !(message.UserID == actor.UserId && rights.Edit))
+        {
+            return ServiceResult<bool>.From(ServiceResult.AccessDenied());
+        }
+
+        var flags = message.MessageFlags;
+
+        flags.IsWiki = !flags.IsWiki;
+
+        await this.GetRepository<Message>().UpdateFlagsAsync(message.ID, flags.BitValue);
+
+        return ServiceResult.Ok(flags.IsWiki);
     }
 
     /// <inheritdoc />
@@ -950,6 +980,20 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
     }
 
     /// <summary>
+    /// Checks if the subject, description and tags of the topic are edited with the post: the topic starter in the
+    /// own first post, or a moderator (not a member who edits a wiki post).
+    /// </summary>
+    /// <param name="actor">The user.</param>
+    /// <param name="message">The post.</param>
+    /// <param name="topic">The topic.</param>
+    /// <param name="rights">The rights of the user in the forum.</param>
+    /// <returns><c>true</c> if the topic is edited too.</returns>
+    private static bool CanChangeTopic(IForumActor actor, Message message, Topic topic, ForumRights rights)
+    {
+        return topic.UserID == message.UserID && message.UserID == actor.UserId || rights.Moderate;
+    }
+
+    /// <summary>
     /// Validates the subject of an edit (only when the editor started the topic or moderates the forum).
     /// </summary>
     /// <param name="actor">The actor.</param>
@@ -965,7 +1009,7 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
         Topic topic,
         ForumRights rights)
     {
-        if (topic.UserID != message.UserID && !rights.Moderate)
+        if (!CanChangeTopic(actor, message, topic, rights))
         {
             return ServiceResult.Ok();
         }
@@ -1103,7 +1147,26 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
         return (!postLocked && !forum.ForumFlags.IsLocked && !topic.TopicFlags.IsLocked
                 && message.UserID == actor.UserId
                 && (!actor.IsGuest || message.IP == actor.IpAddress)
-                || rights.Moderate) && rights.Edit;
+                || rights.Moderate) && rights.Edit
+               || CanEditAsWiki(actor, message, topic, rights, forum);
+    }
+
+    /// <summary>
+    /// Checks if a member edits a wiki post: reply and edit access, the post, topic and forum are not locked (no
+    /// lock period), the post is not deleted (upstream YAF.NET 05f317a1e7).
+    /// </summary>
+    /// <param name="actor">The member.</param>
+    /// <param name="message">The post.</param>
+    /// <param name="topic">The topic.</param>
+    /// <param name="rights">The rights of the member in the forum.</param>
+    /// <param name="forum">The forum.</param>
+    /// <returns><c>true</c> if the member edits the wiki post.</returns>
+    private static bool CanEditAsWiki(IForumActor actor, Message message, Topic topic, ForumRights rights, Forum forum)
+    {
+        var flags = message.MessageFlags;
+
+        return flags.IsWiki && !flags.IsLocked && !flags.IsDeleted && !topic.TopicFlags.IsLocked
+               && !forum.ForumFlags.IsLocked && !actor.IsGuest && rights.Reply && rights.Edit;
     }
 
     /// <summary>
