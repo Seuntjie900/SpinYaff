@@ -77,6 +77,7 @@ internal static class YafModel
         modelBuilder.ApplyConfiguration(new GroupPageAccessConfiguration(names));
         modelBuilder.ApplyConfiguration(new ExternalLinkConfiguration(names));
         modelBuilder.ApplyConfiguration(new UserNotificationPreferenceConfiguration(names));
+        modelBuilder.ApplyConfiguration(new CannedReplyConfiguration(names));
         modelBuilder.ApplyConfiguration(new DraftConfiguration(names));
         modelBuilder.ApplyConfiguration(new BookmarkConfiguration(names));
         modelBuilder.ApplyConfiguration(new UserWarningConfiguration(names));

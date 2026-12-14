@@ -718,6 +718,7 @@ enum SpinYaff.Types.Constants.ForumPages
     Members = 17
     MergeTopic = 120
     MessageHistory = 14
+    Moderate_CannedReplies = 123
     Moderate_Forums = 28
     Moderate_Moderate = 27
     Moderate_ReportedPosts = 29
@@ -1532,6 +1533,13 @@ interface SpinYaff.Types.Interfaces.Services.IBookmarkService
     System.Threading.Tasks.Task<System.Boolean?> ToggleAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId)
     System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.Bookmark, SpinYaff.Types.Models.Message, SpinYaff.Types.Models.Topic, SpinYaff.Types.Models.Forum, SpinYaff.Types.Models.User>>> GetOwnBookmarksAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
 
+interface SpinYaff.Types.Interfaces.Services.ICannedReplyService
+    System.Boolean CanUse(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> DeleteAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 id)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> SaveAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32? id, System.String title, System.String text)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Models.CannedReply>> GetRepliesAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    const System.Int32 MaxCount = 100
+
 interface SpinYaff.Types.Interfaces.Services.ICategoryAdminService
     System.Boolean IsBoardCategory(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 categoryId)
     System.Collections.Generic.List<SpinYaff.Types.Models.Category> List(SpinYaff.Types.Interfaces.Services.IForumActor admin)
@@ -2188,6 +2196,13 @@ class SpinYaff.Types.Models.Buddy : SpinYaff.Types.Interfaces.Data.IEntity, Spin
     System.Int32 FromUserID { get; set; }
     System.Int32 ID { get; set; }
     System.Int32 ToUserID { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.CannedReply : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID, SpinYaff.Types.Interfaces.IHaveBoardID
+    System.Int32 BoardID { get; set; }
+    System.Int32 ID { get; set; }
+    System.String Text { get; set; }
+    System.String Title { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.Category : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID, SpinYaff.Types.Interfaces.IHaveBoardID
