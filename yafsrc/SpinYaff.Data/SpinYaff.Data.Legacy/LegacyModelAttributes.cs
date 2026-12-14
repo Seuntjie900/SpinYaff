@@ -1097,6 +1097,11 @@ internal static class LegacyModelAttributes
             new global::ServiceStack.DataAnnotations.RequiredAttribute());
         Property(typeof(global::SpinYaff.Types.Models.Topic), "TopicFlags").AddAttributes(
             new global::ServiceStack.DataAnnotations.IgnoreAttribute());
+
+        // the column PriorityEnd is added by the EF migration ScheduledTopics after the legacy upgrade (like the
+        // auto-lock columns of the forums)
+        Property(typeof(global::SpinYaff.Types.Models.Topic), "PriorityEnd").AddAttributes(
+            new global::ServiceStack.DataAnnotations.IgnoreAttribute());
         Property(typeof(global::SpinYaff.Types.Models.Topic), "Flags").AddAttributes(
             new global::ServiceStack.DataAnnotations.RequiredAttribute(),
             new global::ServiceStack.DataAnnotations.IndexAttribute());

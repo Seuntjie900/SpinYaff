@@ -162,6 +162,8 @@ public sealed class TestBoardContext : IDisposable
 
             // the drafts of new topics and replies (the posting service deletes the draft of a posted message)
             builder.RegisterType<Core.Services.Posting.DraftService>().As<IDraftService>().InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Posting.ScheduledTopicService>().As<IScheduledTopicService>()
+                .InstancePerLifetimeScope();
             // the bookmarked posts of the members
             builder.RegisterType<Core.Services.Profiles.BookmarkService>().As<IBookmarkService>().InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Queries.BoardStatisticsService>().As<IBoardStatisticsService>()

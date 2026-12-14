@@ -1838,6 +1838,17 @@ interface SpinYaff.Types.Interfaces.Services.IRecycleBinService
     System.Threading.Tasks.Task<System.Boolean> RestorePostAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 messageId)
     System.Threading.Tasks.Task<System.Boolean> RestoreTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 topicId)
 
+interface SpinYaff.Types.Interfaces.Services.IScheduledTopicService
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.ScheduledTopic>> ScheduleAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Objects.Commands.Posting.NewTopicCommand command, System.DateTime publishAt, System.DateTime? priorityEnd)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.Topic>> PublishNowAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 id)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Int32>> EditAsDraftAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 id)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> SetPriorityEndAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.DateTime? priorityEnd)
+    System.Threading.Tasks.Task<System.Boolean> CanScheduleAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId)
+    System.Threading.Tasks.Task<System.Boolean> DeleteOwnAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 id)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.ScheduledTopic, SpinYaff.Types.Models.Forum>>> GetOwnScheduledAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<System.Int32> EndPrioritiesAsync(System.DateTime now)
+    System.Threading.Tasks.Task<System.Int32> PublishDueAsync(System.DateTime now)
+
 interface SpinYaff.Types.Interfaces.Services.ISubscriptionService
     System.Threading.Tasks.Task DeleteDeviceSubscriptionAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.String device)
     System.Threading.Tasks.Task SaveDeviceSubscriptionAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Models.DeviceSubscription deviceSubscription)
@@ -2548,6 +2559,24 @@ class SpinYaff.Types.Models.ReputationVote : SpinYaff.Types.Interfaces.Data.IEnt
     System.Int32 ReputationToUserID { get; set; }
     ctor()
 
+class SpinYaff.Types.Models.ScheduledTopic : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.Boolean Persistent { get; set; }
+    System.Boolean Watch { get; set; }
+    System.DateTime Created { get; set; }
+    System.DateTime PublishAt { get; set; }
+    System.DateTime? PriorityEnd { get; set; }
+    System.Int16 Priority { get; set; }
+    System.Int32 ForumID { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 UserID { get; set; }
+    System.String Description { get; set; }
+    System.String IP { get; set; }
+    System.String MessageText { get; set; }
+    System.String Styles { get; set; }
+    System.String Subject { get; set; }
+    System.String Tags { get; set; }
+    ctor()
+
 class SpinYaff.Types.Models.SpamWords : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID, SpinYaff.Types.Interfaces.IHaveBoardID
     System.Int32 BoardID { get; set; }
     System.Int32 ID { get; set; }
@@ -2575,6 +2604,7 @@ class SpinYaff.Types.Models.Topic : SpinYaff.Types.Interfaces.Data.IEntity, Spin
     System.DateTime Posted { get; set; }
     System.DateTime? LastPosted { get; set; }
     System.DateTime? LinkDate { get; set; }
+    System.DateTime? PriorityEnd { get; set; }
     System.Int16 Priority { get; set; }
     System.Int32 Flags { get; set; }
     System.Int32 ForumID { get; set; }

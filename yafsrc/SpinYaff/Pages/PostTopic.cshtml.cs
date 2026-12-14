@@ -24,6 +24,7 @@
 
 namespace SpinYaff.Pages;
 
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -198,6 +199,12 @@ public class PostTopicModel : ForumPage
             return this.Page();
         }
 
+        // a topic that is published later (the time between two posts does not apply)
+        if (this.CanSchedule && this.Input.PublishAt.HasValue)
+        {
+            return await this.ScheduleAsync(command);
+        }
+
         var result = await posting.CreateTopicAsync(actor, command with { GuestName = validation.GuestName });
 
         if (!result.Succeeded)
@@ -207,6 +214,12 @@ public class PostTopicModel : ForumPage
         }
 
         var newMessage = result.Value.Message;
+
+        // the end of the priority (sticky or announcement)
+        if (this.GetPriorityEnd() is { } priorityEnd)
+        {
+            await this.Get<IScheduledTopicService>().SetPriorityEndAsync(actor, newMessage.TopicID, priorityEnd);
+        }
 
         // vzrus^ the poll access controls are enabled and this is a new topic - we add the variables
         var attachPollParameter = this.PageBoardContext.ForumPollAccess;
@@ -250,5 +263,54 @@ public class PostTopicModel : ForumPage
         this.Input.PreviewMessage = this.Input.Editor;
 
         return this.Page();
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the user publishes the topic later: admins, moderators and members with the
+    /// priority access (the service checks it again).
+    /// </summary>
+    public bool CanSchedule =>
+        !this.PageBoardContext.IsGuest && (this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess
+                                                                       || this.PageBoardContext.ForumPriorityAccess);
+
+    /// <summary>
+    /// The end of the priority of a sticky topic or announcement (UTC), from the time of the user.
+    /// </summary>
+    /// <returns>The time, or <c>null</c>.</returns>
+    private DateTime? GetPriorityEnd()
+    {
+        if (this.Input.Priority == 0 || !this.PageBoardContext.ForumPriorityAccess || !this.Input.PriorityEnd.HasValue)
+        {
+            return null;
+        }
+
+        return DateTimeHelper.UserTimeToUtc(this.Input.PriorityEnd.Value, this.PageBoardContext.PageUser.TimeZoneInfo);
+    }
+
+    /// <summary>
+    /// Schedules the topic: My Drafts lists it until it is published.
+    /// </summary>
+    /// <param name="command">The new topic.</param>
+    /// <returns>My Drafts.</returns>
+    private async Task<IActionResult> ScheduleAsync(NewTopicCommand command)
+    {
+        var publishAt = DateTimeHelper.UserTimeToUtc(this.Input.PublishAt!.Value, this.PageBoardContext.PageUser.TimeZoneInfo);
+
+        var result = await this.Get<IScheduledTopicService>().ScheduleAsync(
+                         this.Get<ICurrentForumUser>(),
+                         command,
+                         publishAt,
+                         this.GetPriorityEnd());
+
+        if (!result.Succeeded)
+        {
+            return this.FailureResult(result);
+        }
+
+        this.PageBoardContext.SessionNotify(
+            this.GetTextFormatted("SCHEDULED", this.Get<IDateTimeService>().FormatDateTime(publishAt)),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.MyDrafts);
     }
 }

@@ -170,4 +170,10 @@ public class Topic : IEntity, IHaveID
     /// Gets or sets the last user display name.
     /// </summary>
     public string LastUserDisplayName { get; set; }
+
+    /// <summary>
+    /// Gets or sets the end of the priority (sticky or announcement): then the topic is a normal topic again
+    /// (null: the priority stays).
+    /// </summary>
+    public DateTime? PriorityEnd { get; set; }
 }

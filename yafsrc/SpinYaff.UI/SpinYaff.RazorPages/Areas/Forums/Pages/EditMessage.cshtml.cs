@@ -26,6 +26,7 @@ using SpinYaff.Types.Models;
 
 namespace SpinYaff.Pages;
 
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -200,6 +201,18 @@ public class EditMessageModel : ForumPage
             return result.Error.Tag == PostingErrors.SpamUserDeleted ? this.Page() : this.FailureResult(result);
         }
 
+        // the end of the priority (sticky or announcement), with the priority field
+        if (this.PageBoardContext.ForumPriorityAccess && this.CanEditTopic)
+        {
+            DateTime? priorityEnd = this.Input.Priority > 0 && this.Input.PriorityEnd.HasValue
+                                        ? DateTimeHelper.UserTimeToUtc(
+                                            this.Input.PriorityEnd.Value,
+                                            this.PageBoardContext.PageUser.TimeZoneInfo)
+                                        : null;
+
+            await this.Get<IScheduledTopicService>().SetPriorityEndAsync(actor, this.PageBoardContext.PageTopicID, priorityEnd);
+        }
+
         if (!result.Value.NeedsApproval)
         {
             return this.Get<ILinkBuilder>().Redirect(
@@ -271,6 +284,14 @@ public class EditMessageModel : ForumPage
     /// </summary>
     private async Task InitEditedPostAsync()
     {
+        // the end of the priority in the time zone of the user (minutes, the field has no seconds)
+        if (this.PageBoardContext.PageTopic.PriorityEnd is { } priorityEnd)
+        {
+            var userTime = this.Get<IDateTimeService>().GetUserDateTime(priorityEnd, this.PageBoardContext.PageUser.TimeZoneInfo);
+
+            this.Input.PriorityEnd = userTime.AddSeconds(-userTime.Second).AddMilliseconds(-userTime.Millisecond);
+        }
+
         if (this.PageBoardContext.PageMessage.MessageFlags.IsHtml)
         {
             // If the message is in HTML but the editor uses YafBBCode, convert the message text to BBCode

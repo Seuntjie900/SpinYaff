@@ -60,6 +60,27 @@ public static partial class DateTimeHelper
     private const int Month = 30 * Day;
 
     /// <summary>
+    /// Converts the time of a date field (datetime-local, the time of the zone of the user) to UTC; a time skipped by
+    /// the change to daylight saving time is taken an hour later (upstream YAF.NET 5f1fe5b0c6).
+    /// </summary>
+    /// <param name="userTime">The time of the user.</param>
+    /// <param name="timeZone">The time zone of the user, <c>null</c> for UTC.</param>
+    /// <returns>The time in UTC.</returns>
+    public static DateTime UserTimeToUtc(DateTime userTime, TimeZoneInfo timeZone)
+    {
+        var unspecified = DateTime.SpecifyKind(userTime, DateTimeKind.Unspecified);
+
+        try
+        {
+            return TimeZoneInfo.ConvertTimeToUtc(unspecified, timeZone ?? TimeZoneInfo.Utc);
+        }
+        catch (ArgumentException)
+        {
+            return TimeZoneInfo.ConvertTimeToUtc(unspecified.AddHours(1), timeZone ?? TimeZoneInfo.Utc);
+        }
+    }
+
+    /// <summary>
     /// the SQL compatible DateTime Min Value
     /// </summary>
     /// <returns>

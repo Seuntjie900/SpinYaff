@@ -56,6 +56,11 @@ public class MyDraftsModel : ForumPageRegistered
     public List<DraftItem> Drafts { get; set; } = [];
 
     /// <summary>
+    /// Gets or sets the own scheduled topics with their forums, the next first.
+    /// </summary>
+    public List<(ScheduledTopic Scheduled, Forum Forum)> Scheduled { get; set; } = [];
+
+    /// <summary>
     /// Creates the page links.
     /// </summary>
     public override void CreatePageLinks()
@@ -95,10 +100,64 @@ public class MyDraftsModel : ForumPageRegistered
     }
 
     /// <summary>
+    /// Publishes an own scheduled topic now.
+    /// </summary>
+    /// <param name="id">The scheduled topic.</param>
+    /// <returns>The new topic.</returns>
+    public async Task<IActionResult> OnPostPublishAsync(int id)
+    {
+        var result = await this.Get<IScheduledTopicService>().PublishNowAsync(this.Get<ICurrentForumUser>(), id);
+
+        if (!result.Succeeded)
+        {
+            await this.BindDataAsync();
+
+            return this.PageBoardContext.Notify(this.GetText("PUBLISH_FAILED"), MessageTypes.warning);
+        }
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Posts, new { t = result.Value.ID, name = result.Value.TopicName });
+    }
+
+    /// <summary>
+    /// Makes an own scheduled topic the draft of a new topic again, and opens it.
+    /// </summary>
+    /// <param name="id">The scheduled topic.</param>
+    /// <returns>The new topic page.</returns>
+    public async Task<IActionResult> OnPostEditAsync(int id)
+    {
+        var result = await this.Get<IScheduledTopicService>().EditAsDraftAsync(this.Get<ICurrentForumUser>(), id);
+
+        if (!result.Succeeded)
+        {
+            await this.BindDataAsync();
+
+            return this.Page();
+        }
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.PostTopic, new { f = result.Value });
+    }
+
+    /// <summary>
+    /// Deletes an own scheduled topic.
+    /// </summary>
+    /// <param name="id">The scheduled topic.</param>
+    /// <returns>The page.</returns>
+    public async Task<IActionResult> OnPostDeleteScheduledAsync(int id)
+    {
+        await this.Get<IScheduledTopicService>().DeleteOwnAsync(this.Get<ICurrentForumUser>(), id);
+
+        await this.BindDataAsync();
+
+        return this.PageBoardContext.Notify(this.GetText("SCHEDULED_DELETED"), MessageTypes.success);
+    }
+
+    /// <summary>
     /// Loads the drafts with the links to continue them.
     /// </summary>
     private async Task BindDataAsync()
     {
+        this.Scheduled = await this.Get<IScheduledTopicService>().GetOwnScheduledAsync(this.Get<ICurrentForumUser>());
+
         var linkBuilder = this.Get<ILinkBuilder>();
 
         this.Drafts = [];
