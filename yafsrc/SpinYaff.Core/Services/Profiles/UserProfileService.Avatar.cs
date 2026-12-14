@@ -373,7 +373,7 @@ internal partial class UserProfileService
             }
             else
             {
-                await this.SaveAvatarToFolderAsync(userId, upload, fileName, resizedImage);
+                await this.SaveAvatarToFolderAsync(userId, upload, resizedImage);
             }
 
             // clear the cache for this user...
@@ -419,41 +419,16 @@ internal partial class UserProfileService
         }
     }
 
-    private async Task SaveAvatarToFolderAsync(int userId, byte[] upload, string uploadName, MemoryStream resized)
+    private async Task SaveAvatarToFolderAsync(int userId, byte[] upload, MemoryStream resized)
     {
         var uploadFolderPath = Path.Combine(
             this.Get<IWebHostEnvironment>().WebRootPath,
             this.Get<BoardFolders>().Uploads);
 
-        var extensionOld = Path.GetExtension(uploadName);
-
-        var fileName = Path.Combine(uploadFolderPath, uploadName.Replace(extensionOld, ".webp"));
-
-        var pos = fileName.LastIndexOfAny(['/', '\\']);
-
-        if (pos >= 0)
-        {
-            fileName = fileName[(pos + 1)..];
-        }
-
-        // filename can be only 255 characters long (due to table column)
-        if (fileName.Length > 255)
-        {
-            fileName = fileName[^255..];
-        }
-
-        var newFileName = $"{userId}{Path.GetExtension(fileName)}";
+        // the avatar is always saved as webp, named after the user (the name of the uploaded file is not used)
+        var newFileName = $"{userId}.webp";
 
         var filePath = Path.Combine(uploadFolderPath, newFileName);
-
-        // Validate that the requested file stays inside the base directory (both full paths: the folder of a board
-        // has a "/", the file was compared with its own full path and the upload failed on Windows)
-        var folderFullPath = Path.GetFullPath(uploadFolderPath).TrimEnd(Path.DirectorySeparatorChar) + Path.DirectorySeparatorChar;
-
-        if (!Path.GetFullPath(filePath).StartsWith(folderFullPath, StringComparison.OrdinalIgnoreCase))
-        {
-            throw new UnauthorizedAccessException("Access denied.");
-        }
 
         // Delete old avatar
         if (File.Exists(filePath))
