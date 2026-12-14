@@ -150,6 +150,67 @@ public class LoginModel : AccountPage
     }
 
     /// <summary>
+    /// Gets a value indicating whether the page offers the sign-in with a passkey.
+    /// </summary>
+    public bool PasskeysAvailable => this.Get<IPasskeyService>().IsAvailable;
+
+    /// <summary>
+    /// The options of the browser for the sign-in with a passkey (JSON, the browser asks for any passkey of the forum).
+    /// </summary>
+    /// <returns>The options.</returns>
+    public async Task<IActionResult> OnPostPasskeyOptionsAsync()
+    {
+        var options = await this.Get<IPasskeyService>().MakeSignInOptionsAsync();
+
+        return options is null ? this.NotFound() : this.Content(options, "application/json");
+    }
+
+    /// <summary>
+    /// Signs in with a passkey (upstream YAF.NET 28beace164): like with the password, the two factor code is asked
+    /// when the device did not verify the member.
+    /// </summary>
+    /// <param name="passkeyCredential">The answer of the browser (JSON).</param>
+    /// <param name="passkeyRememberMe">Whether the sign-in is remembered.</param>
+    /// <returns>The start page or the login page with the error.</returns>
+    public async Task<IActionResult> OnPostPasskeyAsync(string passkeyCredential, bool passkeyRememberMe)
+    {
+        this.Input ??= new LoginInputModel();
+        this.Input.RememberMe = passkeyRememberMe;
+
+        var result = await this.Get<IPasskeyService>().SignInAsync(
+                         this.Get<ICurrentForumUser>(),
+                         passkeyCredential,
+                         passkeyRememberMe);
+
+        if (!result.Succeeded)
+        {
+            return this.FailureResult(result);
+        }
+
+        var outcome = result.Value;
+
+        switch (outcome.State)
+        {
+            case SignInState.NotApproved:
+                this.Email = outcome.User.Email;
+                this.ShowNotApproved = true;
+
+                return this.PageBoardContext.Notify(this.GetText("LOGIN", "ACCOUNT_NOT_APPROVED"), MessageTypes.warning);
+
+            case SignInState.TwoFactorRequired:
+                this.Get<ISessionService>().SetPageData(outcome.User);
+
+                // the "remember me" choice is used after the two factor code
+                this.HttpContext.Session.SetData(Constants.TwoFactorRememberMeSessionKey, passkeyRememberMe);
+
+                return this.Get<ILinkBuilder>().Redirect(ForumPages.Account_Authorize);
+
+            default:
+                return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
+        }
+    }
+
+    /// <summary>
     /// Go to Register Page.
     /// </summary>
     public IActionResult OnPostRegister()

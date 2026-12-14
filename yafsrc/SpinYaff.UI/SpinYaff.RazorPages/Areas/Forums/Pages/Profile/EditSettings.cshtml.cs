@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 Bjï¿½rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -136,6 +136,28 @@ public class EditSettingsModel : ProfilePage
     public string CurrentPassword { get; set; }
 
     /// <summary>
+    /// Gets a value indicating whether the card Passkeys is shown (the forum manages the accounts itself).
+    /// </summary>
+    public bool PasskeysAvailable => this.Get<IPasskeyService>().IsAvailable;
+
+    /// <summary>
+    /// Gets or sets the passkeys of the member, the oldest first.
+    /// </summary>
+    public List<PasskeyInfo> Passkeys { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the name of a new passkey.
+    /// </summary>
+    [BindProperty]
+    public string PasskeyName { get; set; }
+
+    /// <summary>
+    /// Gets or sets the answer of the browser for a new passkey (JSON).
+    /// </summary>
+    [BindProperty]
+    public string PasskeyCredential { get; set; }
+
+    /// <summary>
     /// Gets or sets the time zones.
     /// </summary>
     public IReadOnlyCollection<SelectListItem> TimeZones { get; set; }
@@ -250,6 +272,61 @@ public class EditSettingsModel : ProfilePage
     }
 
     /// <summary>
+    /// The options of the browser to add a passkey (JSON).
+    /// </summary>
+    /// <returns>The options.</returns>
+    public async Task<IActionResult> OnPostPasskeyOptionsAsync()
+    {
+        var result = await this.Get<IPasskeyService>().MakeCreationOptionsAsync(this.Get<ICurrentForumUser>());
+
+        return result.Succeeded ? this.Content(result.Value, "application/json") : this.NotFound();
+    }
+
+    /// <summary>
+    /// Adds a passkey: the current password is asked (upstream YAF.NET 28beace164).
+    /// </summary>
+    /// <returns>The page.</returns>
+    public async Task<IActionResult> OnPostAddPasskeyAsync()
+    {
+        var result = await this.Get<IPasskeyService>().AddAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.CurrentPassword,
+                         this.PasskeyCredential,
+                         this.PasskeyName);
+
+        if (result.Failure is ServiceFailure.NotFound)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Profile_EditSettings);
+        }
+
+        if (!result.Succeeded)
+        {
+            this.BindData();
+
+            return this.PageBoardContext.Notify(this.Localization.GetErrorText(result.Error), result.Severity);
+        }
+
+        this.PageBoardContext.SessionNotify(this.GetText("PASSKEY_ADDED"), MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Profile_EditSettings);
+    }
+
+    /// <summary>
+    /// Removes an own passkey.
+    /// </summary>
+    /// <param name="passkeyId">The passkey.</param>
+    /// <returns>The page.</returns>
+    public async Task<IActionResult> OnPostRemovePasskeyAsync(int passkeyId)
+    {
+        if (await this.Get<IPasskeyService>().RemoveAsync(this.Get<ICurrentForumUser>(), passkeyId))
+        {
+            this.PageBoardContext.SessionNotify(this.GetText("PASSKEY_REMOVED"), MessageTypes.success);
+        }
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Profile_EditSettings);
+    }
+
+    /// <summary>
     /// Binds the data.
     /// </summary>
     private void BindData()
@@ -303,6 +380,8 @@ public class EditSettingsModel : ProfilePage
         this.AchievementPopup = !this.PageBoardContext.PageUser.UserFlags.IsAchievementPopupDisabled;
 
         this.RenderTwoFactor();
+
+        this.Passkeys = this.Get<IPasskeyService>().GetOwnPasskeys(this.Get<ICurrentForumUser>());
 
         if (!this.PageBoardContext.BoardSettings.AllowUserLanguage || this.Languages.Count == 0)
         {
