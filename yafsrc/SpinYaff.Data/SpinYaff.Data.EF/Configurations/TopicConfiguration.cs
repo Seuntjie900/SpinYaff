@@ -66,6 +66,7 @@ internal sealed class TopicConfiguration(YafDbNames names) : IEntityTypeConfigur
         builder.Property(x => x.LinkDate);
         builder.Property(x => x.UserDisplayName).HasMaxLength(255);
         builder.Property(x => x.LastUserDisplayName).HasMaxLength(255);
+        builder.Property(x => x.PriorityEnd);
         builder.Ignore(x => x.TopicFlags);
 
         builder.HasOne(x => x.Forum).WithMany().HasForeignKey(x => x.ForumID)

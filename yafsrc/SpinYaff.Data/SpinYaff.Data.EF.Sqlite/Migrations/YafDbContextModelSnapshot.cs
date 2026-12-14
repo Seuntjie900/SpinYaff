@@ -14,7 +14,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214122059_AutoLock";
+    public override string LastMigrationId => "20261214133544_ScheduledTopics";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -2296,6 +2296,93 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("{YafQ}ReputationVote");
             });
 
+        modelBuilder.Entity("SpinYaff.Types.Models.ScheduledTopic", b =>
+            {
+                b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("ScheduledTopicID")
+                    .HasColumnOrder(0);
+
+                b.Property<string>("Created")
+                    .IsRequired()
+                    .HasColumnType("VARCHAR(8000)")
+                    .HasColumnOrder(14);
+
+                b.Property<string>("Description")
+                    .HasMaxLength(255)
+                    .HasColumnType("NVARCHAR(255)")
+                    .HasColumnOrder(4);
+
+                b.Property<int>("ForumID")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(2);
+
+                b.Property<string>("IP")
+                    .HasMaxLength(39)
+                    .HasColumnType("NVARCHAR(39)")
+                    .HasColumnOrder(12);
+
+                b.Property<string>("MessageText")
+                    .HasColumnType("NVARCHAR(1000000)")
+                    .HasColumnName("Message")
+                    .HasColumnOrder(6)
+                    .HasAnnotation("Yaf:MaxText", true);
+
+                b.Property<bool>("Persistent")
+                    .HasColumnType("INTEGER")
+                    .HasDefaultValue(false)
+                    .HasColumnOrder(10);
+
+                b.Property<short>("Priority")
+                    .HasColumnType("INTEGER")
+                    .HasDefaultValue((short)0)
+                    .HasColumnOrder(7);
+
+                b.Property<string>("PriorityEnd")
+                    .HasColumnType("VARCHAR(8000)")
+                    .HasColumnOrder(8);
+
+                b.Property<string>("PublishAt")
+                    .IsRequired()
+                    .HasColumnType("VARCHAR(8000)")
+                    .HasColumnOrder(13);
+
+                b.Property<string>("Styles")
+                    .HasMaxLength(255)
+                    .HasColumnType("NVARCHAR(255)")
+                    .HasColumnOrder(5);
+
+                b.Property<string>("Subject")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("NVARCHAR(100)")
+                    .HasColumnOrder(3);
+
+                b.Property<string>("Tags")
+                    .HasMaxLength(255)
+                    .HasColumnType("NVARCHAR(255)")
+                    .HasColumnOrder(9);
+
+                b.Property<int>("UserID")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(1);
+
+                b.Property<bool>("Watch")
+                    .HasColumnType("INTEGER")
+                    .HasDefaultValue(false)
+                    .HasColumnOrder(11);
+
+                b.HasKey("ID")
+                    .HasName("PK_{YafQ}ScheduledTopic");
+
+                b.HasIndex(new[] { "PublishAt" }, "idx_scheduledtopic_publishat");
+
+                b.HasIndex(new[] { "UserID" }, "idx_scheduledtopic_userid");
+
+                b.ToTable("{YafQ}ScheduledTopic");
+            });
+
         modelBuilder.Entity("SpinYaff.Types.Models.SpamWords", b =>
             {
                 b.Property<int>("ID")
@@ -2455,6 +2542,10 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<short>("Priority")
                     .HasColumnType("INTEGER")
                     .HasColumnOrder(8);
+
+                b.Property<string>("PriorityEnd")
+                    .HasColumnType("VARCHAR(8000)")
+                    .HasColumnOrder(27);
 
                 b.Property<string>("Status")
                     .HasMaxLength(255)
@@ -3892,6 +3983,23 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.NoAction)
                     .IsRequired()
                     .HasConstraintName("FK_{YafQ}ReputationVote_{YafQ}User_ReputationToUserID");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.ScheduledTopic", b =>
+            {
+                b.HasOne("SpinYaff.Types.Models.Forum", null)
+                    .WithMany()
+                    .HasForeignKey("ForumID")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired()
+                    .HasConstraintName("FK_{YafQ}ScheduledTopic_{YafQ}Forum_ForumID");
+
+                b.HasOne("SpinYaff.Types.Models.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserID")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired()
+                    .HasConstraintName("FK_{YafQ}ScheduledTopic_{YafQ}User_UserID");
             });
 
         modelBuilder.Entity("SpinYaff.Types.Models.Tag", b =>
