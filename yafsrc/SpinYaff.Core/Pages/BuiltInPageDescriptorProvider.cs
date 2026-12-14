@@ -73,7 +73,8 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.UserProfile, "ProfileViewPermissions" },
         { ForumPages.Albums, "ProfileViewPermissions" },
         { ForumPages.Album, "ProfileViewPermissions" },
-        { ForumPages.Search, "SearchPermissions" }
+        { ForumPages.Search, "SearchPermissions" },
+        { ForumPages.Calendar, "ShowCalendarTo" }
     };
 
     /// <summary>
@@ -175,6 +176,7 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.Moderate_ReportedPosts, "MODERATE_FORUM" },
         { ForumPages.Moderate_UnapprovedPosts, "MODERATE_FORUM" },
         { ForumPages.Moderate_CannedReplies, "CANNED_REPLIES" },
+        { ForumPages.Calendar, "CALENDAR" },
         { ForumPages.Email, "IM_EMAIL" },
         { ForumPages.PollEdit, "POLLEDIT" },
         { ForumPages.Help, "HELP_INDEX" },

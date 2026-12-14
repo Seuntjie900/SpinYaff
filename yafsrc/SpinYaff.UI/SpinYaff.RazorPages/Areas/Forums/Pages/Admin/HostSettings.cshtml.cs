@@ -168,6 +168,11 @@ public class HostSettingsModel : AdminPage
     public List<SelectListItem> ShowShareTopicToList { get; set; }
 
     /// <summary>
+    /// Gets or sets who sees the Calendar page.
+    /// </summary>
+    public List<SelectListItem> ShowCalendarToList { get; set; }
+
+    /// <summary>
     /// Gets or sets the editor enter mode list.
     /// </summary>
     /// <value>The editor enter mode list.</value>
@@ -443,6 +448,7 @@ public class HostSettingsModel : AdminPage
         this.ShowHelpToList = dropDownLists;
         this.ShowTeamToList = dropDownLists;
         this.ShowShareTopicToList = dropDownLists;
+        this.ShowCalendarToList = dropDownLists;
 
         this.SpamServiceTypeList = [
             new SelectListItem(this.GetText("ADMIN_COMMON", "DISABLED"), "0"),

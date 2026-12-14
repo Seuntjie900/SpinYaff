@@ -158,7 +158,8 @@ public class BuiltInPageDescriptorTests
         var settings = PageRegistry.Create([]).All.Select(d => d.Security.ViewPermissionSetting).Where(s => s is not null)
             .Distinct().ToList();
 
-        settings.Should().HaveCount(4);
+        // ShowCalendarTo: the Calendar page (upstream YAF.NET 84ebda62ac)
+        settings.Should().HaveCount(5);
 
         foreach (var setting in settings)
         {

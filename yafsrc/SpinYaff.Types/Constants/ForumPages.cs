@@ -648,5 +648,10 @@ public enum ForumPages
     /// <summary>
     /// The canned replies of the moderators.
     /// </summary>
-    Moderate_CannedReplies
+    Moderate_CannedReplies,
+
+    /// <summary>
+    /// The Calendar page (the events of the topics).
+    /// </summary>
+    Calendar
 }
