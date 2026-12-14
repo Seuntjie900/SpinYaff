@@ -87,11 +87,6 @@ public class RegisterModel : AccountPage
     {
         this.Input = new RegisterInputModel();
 
-        if (this.PageBoardContext.BoardSettings.DisableRegistrations)
-        {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.AccessDenied);
-        }
-
         await this.LoadCustomProfileAsync();
 
         return this.Page();
