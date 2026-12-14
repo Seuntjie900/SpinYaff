@@ -711,6 +711,17 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
             await BoardContext.Current.GetRepository<Draft>().DeleteAsync(x => x.TopicID == topicId);
             await BoardContext.Current.GetRepository<WatchTopic>().DeleteAsync(x => x.TopicID == topicId);
             await BoardContext.Current.GetRepository<TopicReadTracking>().DeleteAsync(x => x.TopicID == topicId);
+
+            // the event of the topic with its attendees
+            var eventIds = (await BoardContext.Current.GetRepository<TopicEvent>().GetAsync(x => x.TopicID == topicId))
+                .Select(x => x.ID).ToList();
+
+            if (eventIds.Count > 0)
+            {
+                await BoardContext.Current.GetRepository<EventAttendee>().DeleteAsync(x => eventIds.Contains(x.TopicEventID));
+                await BoardContext.Current.GetRepository<TopicEvent>().DeleteAsync(x => x.TopicID == topicId);
+            }
+
             await BoardContext.Current.GetRepository<Topic>().DeleteAsync(x => x.TopicMovedID == topicId);
             await BoardContext.Current.GetRepository<Topic>().DeleteAsync(x => x.ID == topicId);
         }

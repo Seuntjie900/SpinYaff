@@ -14,7 +14,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214171055_Passkeys";
+    public override string LastMigrationId => "20261214182846_TopicEvents";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1009,6 +1009,38 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex(new[] { "UserID" }, "idx_draft_userid");
 
                 b.ToTable("{YafQ}Draft");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.EventAttendee", b =>
+            {
+                b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("EventAttendeeID")
+                    .HasColumnOrder(0);
+
+                b.Property<string>("Created")
+                    .IsRequired()
+                    .HasColumnType("VARCHAR(8000)")
+                    .HasColumnOrder(3);
+
+                b.Property<int>("TopicEventID")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(1);
+
+                b.Property<int>("UserID")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(2);
+
+                b.HasKey("ID")
+                    .HasName("PK_{YafQ}EventAttendee");
+
+                b.HasIndex(new[] { "TopicEventID", "UserID" }, "UC_{YafQ}EventAttendee_TopicEventID_UserID")
+                    .IsUnique();
+
+                b.HasIndex(new[] { "UserID" }, "idx_eventattendee_userid");
+
+                b.ToTable("{YafQ}EventAttendee");
             });
 
         modelBuilder.Entity("SpinYaff.Types.Models.EventLog", b =>
@@ -2660,6 +2692,48 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("{YafQ}Topic");
             });
 
+        modelBuilder.Entity("SpinYaff.Types.Models.TopicEvent", b =>
+            {
+                b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("TopicEventID")
+                    .HasColumnOrder(0);
+
+                b.Property<bool>("AllDay")
+                    .HasColumnType("INTEGER")
+                    .HasDefaultValue(false)
+                    .HasColumnOrder(4);
+
+                b.Property<string>("EndDate")
+                    .HasColumnType("VARCHAR(8000)")
+                    .HasColumnOrder(3);
+
+                b.Property<string>("Location")
+                    .HasMaxLength(255)
+                    .HasColumnType("NVARCHAR(255)")
+                    .HasColumnOrder(5);
+
+                b.Property<string>("StartDate")
+                    .IsRequired()
+                    .HasColumnType("VARCHAR(8000)")
+                    .HasColumnOrder(2);
+
+                b.Property<int>("TopicID")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(1);
+
+                b.HasKey("ID")
+                    .HasName("PK_{YafQ}TopicEvent");
+
+                b.HasIndex(new[] { "StartDate" }, "idx_topicevent_startdate");
+
+                b.HasIndex(new[] { "TopicID" }, "uidx_topicevent_topicid")
+                    .IsUnique();
+
+                b.ToTable("{YafQ}TopicEvent");
+            });
+
         modelBuilder.Entity("SpinYaff.Types.Models.TopicReadTracking", b =>
             {
                 b.Property<int>("UserID")
@@ -3750,6 +3824,23 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .HasConstraintName("FK_{YafQ}Draft_{YafQ}User_UserID");
             });
 
+        modelBuilder.Entity("SpinYaff.Types.Models.EventAttendee", b =>
+            {
+                b.HasOne("SpinYaff.Types.Models.TopicEvent", null)
+                    .WithMany()
+                    .HasForeignKey("TopicEventID")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired()
+                    .HasConstraintName("FK_{YafQ}EventAttendee_{YafQ}TopicEvent_TopicEventID");
+
+                b.HasOne("SpinYaff.Types.Models.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserID")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired()
+                    .HasConstraintName("FK_{YafQ}EventAttendee_{YafQ}User_UserID");
+            });
+
         modelBuilder.Entity("SpinYaff.Types.Models.ExternalLink", b =>
             {
                 b.HasOne("SpinYaff.Types.Models.Attachment", null)
@@ -4118,6 +4209,16 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .HasConstraintName("FK_{YafQ}Topic_{YafQ}User_UserID");
 
                 b.Navigation("Forum");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.TopicEvent", b =>
+            {
+                b.HasOne("SpinYaff.Types.Models.Topic", null)
+                    .WithMany()
+                    .HasForeignKey("TopicID")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired()
+                    .HasConstraintName("FK_{YafQ}TopicEvent_{YafQ}Topic_TopicID");
             });
 
         modelBuilder.Entity("SpinYaff.Types.Models.TopicReadTracking", b =>

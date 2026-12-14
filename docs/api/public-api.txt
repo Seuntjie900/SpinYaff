@@ -166,6 +166,7 @@ class SpinYaff.Configuration.BoardSettings
     System.Int32 SearchStringMinLength { get; set; }
     System.Int32 SendWelcomeNotificationAfterRegister { get; set; }
     System.Int32 ServerTimeCorrection { get; set; }
+    System.Int32 ShowCalendarTo { get; set; }
     System.Int32 ShowHelpTo { get; set; }
     System.Int32 ShowShareTopicTo { get; set; }
     System.Int32 ShowTeamTo { get; set; }
@@ -693,6 +694,7 @@ enum SpinYaff.Types.Constants.ForumPages
     Admin_Users = 56
     Album = 20
     Albums = 21
+    Calendar = 124
     Cookies = 24
     Custom = 117
     DeleteMessage = 12
@@ -1881,6 +1883,14 @@ interface SpinYaff.Types.Interfaces.Services.ITheme
     System.String BuildThemePath(System.String filename)
     System.String ThemeFile { get; }
 
+interface SpinYaff.Types.Interfaces.Services.ITopicEventService
+    SpinYaff.Types.Models.TopicEvent GetEvent(System.Int32 topicId)
+    System.Collections.Generic.List<SpinYaff.Types.Models.User> GetAttendees(System.Int32 eventId)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> SaveAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand command, System.TimeZoneInfo timeZone)
+    System.Threading.Tasks.Task<System.Boolean?> ToggleAttendanceAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.TopicEvent, SpinYaff.Types.Models.Topic, SpinYaff.Types.Models.Forum>>> ListInRangeAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.DateTime from, System.DateTime to)
+    System.Threading.Tasks.Task<System.ValueTuple<SpinYaff.Types.Models.TopicEvent, SpinYaff.Types.Models.Topic>?> GetReadableEventAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+
 interface SpinYaff.Types.Interfaces.Services.ITopicMergeService
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.Topic>> MergeAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 sourceTopicId, System.Int32 targetTopicId, System.Boolean leavePointer, System.Int32 linkDays)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.ValueTuple<SpinYaff.Types.Models.Topic, System.Int32>>> SplitAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Collections.Generic.IList<System.Int32> messageIds, System.Int32 targetTopicId)
@@ -2277,6 +2287,13 @@ class SpinYaff.Types.Models.Draft : SpinYaff.Types.Interfaces.Data.IEntity, Spin
     System.String Subject { get; set; }
     ctor()
 
+class SpinYaff.Types.Models.EventAttendee : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.DateTime Created { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 TopicEventID { get; set; }
+    System.Int32 UserID { get; set; }
+    ctor()
+
 class SpinYaff.Types.Models.EventLog : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
     SpinYaff.Types.Constants.EventLogTypes EventType { get; set; }
     System.DateTime EventTime { get; set; }
@@ -2638,6 +2655,15 @@ class SpinYaff.Types.Models.Topic : SpinYaff.Types.Interfaces.Data.IEntity, Spin
     System.String TopicName { get; set; }
     System.String UserDisplayName { get; set; }
     System.String UserName { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.TopicEvent : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.Boolean AllDay { get; set; }
+    System.DateTime StartDate { get; set; }
+    System.DateTime? EndDate { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 TopicID { get; set; }
+    System.String Location { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.TopicReadTracking : SpinYaff.Types.Interfaces.Data.IEntity
@@ -3880,6 +3906,24 @@ class SpinYaff.Types.Objects.Commands.Posting.ReplyCommand : System.IEquatable<S
     static System.Boolean op_Equality(SpinYaff.Types.Objects.Commands.Posting.ReplyCommand left, SpinYaff.Types.Objects.Commands.Posting.ReplyCommand right)
     static System.Boolean op_Inequality(SpinYaff.Types.Objects.Commands.Posting.ReplyCommand left, SpinYaff.Types.Objects.Commands.Posting.ReplyCommand right)
     virtual System.Boolean Equals(SpinYaff.Types.Objects.Commands.Posting.ReplyCommand other)
+
+class SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand : System.IEquatable<SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand>
+    System.Boolean AddEvent { get; init; }
+    System.Boolean AllDay { get; init; }
+    System.DateTime? End { get; init; }
+    System.DateTime? Start { get; init; }
+    System.String Location { get; init; }
+    System.Void Deconstruct(out System.Boolean AddEvent, out System.DateTime? Start, out System.DateTime? End, out System.Boolean AllDay, out System.String Location)
+    ctor(System.Boolean AddEvent, System.DateTime? Start, System.DateTime? End, System.Boolean AllDay, System.String Location)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand left, SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand left, SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand other)
 
 class SpinYaff.Types.Objects.Commands.Profiles.AvatarUploadOutcome : System.IEquatable<SpinYaff.Types.Objects.Commands.Profiles.AvatarUploadOutcome>
     System.ValueTuple<System.Int32, System.Int32>? ResizedFrom { get; init; }

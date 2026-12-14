@@ -36,6 +36,7 @@
 	    : string.Empty;
 }
 
+@await Html.PartialAsync("_TopicEvent")
 @await Html.TopicBacklinkAsync(Model.PageBoardContext.PageTopicID)
 
 @if (Model.PageBoardContext.PageTopic.PollID.HasValue)

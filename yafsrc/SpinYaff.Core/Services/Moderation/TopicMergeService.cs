@@ -347,6 +347,7 @@ internal class TopicMergeService : ITopicMergeService, IHaveServiceLocator
 
         await this.MoveWatchesAsync(sourceId, targetId);
         await this.MoveTagsAsync(sourceId, targetId);
+        await this.MoveEventAsync(sourceId, targetId);
 
         await this.GetRepository<Activity>().UpdateOnlyAsync(() => new Activity { TopicID = targetId }, a => a.TopicID == sourceId);
 
@@ -446,5 +447,36 @@ internal class TopicMergeService : ITopicMergeService, IHaveServiceLocator
         }
 
         await tags.DeleteAsync(t => t.TopicID == sourceId);
+    }
+
+    /// <summary>
+    /// The event of the merged topic is the event of the other topic, unless it has one (upstream YAF.NET 84ebda62ac);
+    /// the event that is not kept is deleted with its attendees.
+    /// </summary>
+    /// <param name="sourceId">The merged topic.</param>
+    /// <param name="targetId">The other topic.</param>
+    /// <returns>A task.</returns>
+    private async Task MoveEventAsync(int sourceId, int targetId)
+    {
+        var events = this.GetRepository<TopicEvent>();
+
+        var source = (await events.GetAsync(e => e.TopicID == sourceId)).FirstOrDefault();
+
+        if (source is null)
+        {
+            return;
+        }
+
+        if ((await events.GetAsync(e => e.TopicID == targetId)).Count > 0)
+        {
+            var sourceEventId = source.ID;
+
+            await this.GetRepository<EventAttendee>().DeleteAsync(a => a.TopicEventID == sourceEventId);
+            await events.DeleteAsync(e => e.ID == sourceEventId);
+
+            return;
+        }
+
+        await events.UpdateOnlyAsync(() => new TopicEvent { TopicID = targetId }, e => e.TopicID == sourceId);
     }
 }

@@ -1,0 +1,152 @@
+/* Yet Another Forum.NET
+ * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2006-2013 Jaben Cargman
+ * Copyright (C) 2014-2026 Ingo Herbote
+ * https://www.yetanotherforum.net/
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership.  The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License.  You may obtain a copy of the License at
+
+ * https://www.apache.org/licenses/LICENSE-2.0
+
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
+ */
+
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Threading.Tasks;
+
+namespace SpinYaff.Pages;
+
+using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
+using SpinYaff.Types.Models;
+
+/// <summary>
+/// The Calendar page: the events of the topics of the forums the member can read, in a month view and as a list
+/// (upstream YAF.NET 84ebda62ac).
+/// </summary>
+public class CalendarModel : ForumPage
+{
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CalendarModel"/> class.
+    /// </summary>
+    public CalendarModel()
+        : base("CALENDAR", ForumPages.Calendar)
+    {
+    }
+
+    /// <summary>
+    /// Gets the first day of the month that is shown.
+    /// </summary>
+    public DateTime Month { get; private set; }
+
+    /// <summary>
+    /// Gets the day of today of the member.
+    /// </summary>
+    public DateTime Today { get; private set; }
+
+    /// <summary>
+    /// Gets the days of the month view (whole weeks).
+    /// </summary>
+    public List<DateTime> Days { get; private set; } = [];
+
+    /// <summary>
+    /// Gets the events of the month view.
+    /// </summary>
+    public List<CalendarEvent> Events { get; private set; } = [];
+
+    /// <summary>
+    /// Gets the culture of the member.
+    /// </summary>
+    public CultureInfo Culture => this.Get<ILocalization>().Culture;
+
+    /// <summary>
+    /// The events of a day.
+    /// </summary>
+    /// <param name="day">The day.</param>
+    /// <returns>The events.</returns>
+    public IEnumerable<CalendarEvent> EventsOn(DateTime day)
+    {
+        return this.Events.Where(e => e.First <= day && e.Last >= day);
+    }
+
+    /// <inheritdoc />
+    public override void CreatePageLinks()
+    {
+        this.PageBoardContext.PageLinks.AddLink(this.GetText("CALENDAR", "TITLE"), string.Empty);
+    }
+
+    /// <summary>
+    /// Shows a month, the current month of the member by default.
+    /// </summary>
+    /// <param name="y">The year.</param>
+    /// <param name="m">The month.</param>
+    /// <returns>The page.</returns>
+    public async Task<IActionResult> OnGetAsync(int? y = null, int? m = null)
+    {
+        if (!this.Get<IPermissions>().Check(this.PageBoardContext.BoardSettings.ShowCalendarTo))
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        var timeZone = this.PageBoardContext.TimeZoneInfoUser;
+
+        this.Today = TimeZoneInfo.ConvertTimeFromUtc(DateTime.UtcNow, timeZone).Date;
+        this.Month = y is >= 1900 and <= 2200 && m is >= 1 and <= 12
+                         ? new DateTime(y.Value, m.Value, 1, 0, 0, 0, DateTimeKind.Unspecified)
+                         : new DateTime(this.Today.Year, this.Today.Month, 1, 0, 0, 0, DateTimeKind.Unspecified);
+
+        var firstDayOfWeek = (int)this.Culture.DateTimeFormat.FirstDayOfWeek;
+        var gridStart = this.Month.AddDays(-(((int)this.Month.DayOfWeek - firstDayOfWeek + 7) % 7));
+        var monthEnd = this.Month.AddMonths(1);
+        var gridEnd = monthEnd.AddDays((7 - ((int)monthEnd.DayOfWeek - firstDayOfWeek + 7) % 7) % 7);
+
+        for (var day = gridStart; day < gridEnd; day = day.AddDays(1))
+        {
+            this.Days.Add(day);
+        }
+
+        // a day more on both sides: the days of the user are not the UTC days
+        var events = await this.Get<ITopicEventService>().ListInRangeAsync(
+                         this.Get<ICurrentForumUser>(),
+                         DateTime.SpecifyKind(gridStart.AddDays(-1), DateTimeKind.Utc),
+                         DateTime.SpecifyKind(gridEnd.AddDays(1), DateTimeKind.Utc));
+
+        foreach (var (topicEvent, topic, forum) in events)
+        {
+            var (first, last) = TopicEventHelper.GetUserDays(topicEvent, timeZone);
+
+            if (last < gridStart || first >= gridEnd)
+            {
+                continue;
+            }
+
+            this.Events.Add(new CalendarEvent(topicEvent, topic, forum, first, last));
+        }
+
+        return this.Page();
+    }
+
+    /// <summary>
+    /// An event of the month view: its first and last day of the member.
+    /// </summary>
+    /// <param name="Event">The event.</param>
+    /// <param name="Topic">The topic.</param>
+    /// <param name="Forum">The forum.</param>
+    /// <param name="First">The first day.</param>
+    /// <param name="Last">The last day.</param>
+    public record CalendarEvent(TopicEvent Event, Topic Topic, Forum Forum, DateTime First, DateTime Last);
+}

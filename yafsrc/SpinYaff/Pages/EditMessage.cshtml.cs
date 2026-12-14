@@ -188,6 +188,12 @@ public class EditMessageModel : ForumPage
             return this.Page();
         }
 
+        // the event of the topic (the fields are only shown in the first post)
+        if (this.CanEditEvent && TopicEventHelper.Validate(this.Input.Event) is { } eventError)
+        {
+            return this.PageBoardContext.Notify(this.GetText("CALENDAR", eventError), MessageTypes.warning);
+        }
+
         if (!this.PageBoardContext.ForumEditAccess)
         {
             return this.Get<ILinkBuilder>().AccessDenied();
@@ -199,6 +205,16 @@ public class EditMessageModel : ForumPage
         {
             // the spam check deleted and banned the user
             return result.Error.Tag == PostingErrors.SpamUserDeleted ? this.Page() : this.FailureResult(result);
+        }
+
+        // the event of the topic (the fields are only shown in the first post)
+        if (this.CanEditEvent)
+        {
+            await this.Get<ITopicEventService>().SaveAsync(
+                actor,
+                this.PageBoardContext.PageTopicID,
+                TopicEventHelper.ToCommand(this.Input.Event),
+                this.PageBoardContext.PageUser.TimeZoneInfo);
         }
 
         // the end of the priority (sticky or announcement), with the priority field
@@ -235,12 +251,13 @@ public class EditMessageModel : ForumPage
     }
 
     /// <summary>
-    /// The can edit post check.
+    /// Gets a value indicating whether the event of the topic is edited too: in the first post, for the users who
+    /// edit the topic (upstream YAF.NET 84ebda62ac).
     /// </summary>
-    /// <returns>
-    /// Returns if user can edit post check.
-    /// </returns>
-/// <summary>
+    public bool CanEditEvent =>
+        !this.PageBoardContext.IsGuest && this.PageBoardContext.PageMessage.Position == 0 && this.CanEditTopic;
+
+    /// <summary>
     /// Gets a value indicating whether the subject, description and tags of the topic are edited too: the topic
     /// starter in the own first post, or a moderator (not a member who edits a wiki post).
     /// </summary>
@@ -249,7 +266,13 @@ public class EditMessageModel : ForumPage
         && this.PageBoardContext.PageMessage.UserID == this.PageBoardContext.PageUserID
         || this.PageBoardContext.ForumModeratorAccess;
 
-        private bool CanEditPostCheck()
+    /// <summary>
+    /// The can edit post check.
+    /// </summary>
+    /// <returns>
+    /// Returns if user can edit post check.
+    /// </returns>
+    private bool CanEditPostCheck()
     {
         var message = this.PageBoardContext.PageMessage;
 
@@ -284,6 +307,13 @@ public class EditMessageModel : ForumPage
     /// </summary>
     private async Task InitEditedPostAsync()
     {
+        if (this.CanEditEvent)
+        {
+            this.Input.Event = TopicEventHelper.ToInput(
+                this.Get<ITopicEventService>().GetEvent(this.PageBoardContext.PageTopicID),
+                this.PageBoardContext.PageUser.TimeZoneInfo);
+        }
+
         // the end of the priority in the time zone of the user (minutes, the field has no seconds)
         if (this.PageBoardContext.PageTopic.PriorityEnd is { } priorityEnd)
         {

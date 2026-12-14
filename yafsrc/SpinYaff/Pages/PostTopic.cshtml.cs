@@ -199,6 +199,12 @@ public class PostTopicModel : ForumPage
             return this.Page();
         }
 
+        // the event of the topic (members only, the fields are not shown to guests)
+        if (this.EventError() is { } eventError)
+        {
+            return this.PageBoardContext.Notify(this.GetText("CALENDAR", eventError), MessageTypes.warning);
+        }
+
         // a topic that is published later (the time between two posts does not apply)
         if (this.CanSchedule && this.Input.PublishAt.HasValue)
         {
@@ -214,6 +220,16 @@ public class PostTopicModel : ForumPage
         }
 
         var newMessage = result.Value.Message;
+
+        // the event of the topic (members only, the fields are not shown to guests)
+        if (!this.PageBoardContext.IsGuest && this.Input.Event is { AddEvent: true })
+        {
+            await this.Get<ITopicEventService>().SaveAsync(
+                actor,
+                newMessage.TopicID,
+                TopicEventHelper.ToCommand(this.Input.Event),
+                this.PageBoardContext.PageUser.TimeZoneInfo);
+        }
 
         // the end of the priority (sticky or announcement)
         if (this.GetPriorityEnd() is { } priorityEnd)
@@ -272,6 +288,21 @@ public class PostTopicModel : ForumPage
     public bool CanSchedule =>
         !this.PageBoardContext.IsGuest && (this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess
                                                                        || this.PageBoardContext.ForumPriorityAccess);
+
+    /// <summary>
+    /// The error of the event fields (a text of CALENDAR), or <c>null</c>: a scheduled topic gets its event when it
+    /// is published (edit the first post), upstream YAF.NET 84ebda62ac.
+    /// </summary>
+    /// <returns>The error, or <c>null</c>.</returns>
+    private string EventError()
+    {
+        if (this.PageBoardContext.IsGuest || this.Input.Event is not { AddEvent: true })
+        {
+            return null;
+        }
+
+        return this.CanSchedule && this.Input.PublishAt.HasValue ? "SCHEDULED_EVENT" : TopicEventHelper.Validate(this.Input.Event);
+    }
 
     /// <summary>
     /// The end of the priority of a sticky topic or announcement (UTC), from the time of the user.
