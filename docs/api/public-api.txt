@@ -2287,6 +2287,8 @@ class SpinYaff.Types.Models.Forum : SpinYaff.Types.Interfaces.Data.IEntity, Spin
     System.Int32 NumPosts { get; set; }
     System.Int32 NumTopics { get; set; }
     System.Int32 SortOrder { get; set; }
+    System.Int32? AutoLockDays { get; set; }
+    System.Int32? AutoLockSolvedDays { get; set; }
     System.Int32? LastMessageID { get; set; }
     System.Int32? LastTopicID { get; set; }
     System.Int32? LastUserID { get; set; }
@@ -3565,6 +3567,8 @@ class SpinYaff.Types.Objects.Commands.Admin.SaveForumCommand : System.IEquatable
     System.Collections.Generic.IReadOnlyList<SpinYaff.Types.Objects.GroupAccessMask> Access { get; init; }
     System.Int32 CategoryId { get; init; }
     System.Int32 SortOrder { get; init; }
+    System.Int32? AutoLockDays { get; init; }
+    System.Int32? AutoLockSolvedDays { get; init; }
     System.Int32? Id { get; init; }
     System.Int32? ModeratedPostCount { get; init; }
     System.Int32? ParentId { get; init; }

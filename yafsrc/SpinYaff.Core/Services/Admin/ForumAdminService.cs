@@ -216,6 +216,14 @@ internal class ForumAdminService : IForumAdminService, IHaveServiceLocator
             command.ImageUrl,
             command.Styles);
 
+        // the auto-lock of the topics (0 or none: never, at most 10 years)
+        int? autoLockDays = command.AutoLockDays > 0 ? Math.Min(command.AutoLockDays.Value, 3650) : null;
+        int? autoLockSolvedDays = command.AutoLockSolvedDays > 0 ? Math.Min(command.AutoLockSolvedDays.Value, 3650) : null;
+
+        await this.GetRepository<Forum>().UpdateOnlyAsync(
+            () => new Forum { AutoLockDays = autoLockDays, AutoLockSolvedDays = autoLockSolvedDays },
+            f => f.ID == newForumId);
+
         // Access
         foreach (var item in command.Access ?? [])
         {
