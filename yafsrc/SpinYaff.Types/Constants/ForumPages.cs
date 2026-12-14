@@ -616,7 +616,12 @@ public enum ForumPages
 
     /// <summary>
     /// A custom page (of an extension or a website), its identity is its <see cref="SpinYaff.Types.Pages.PageKey"/>.
-    /// Keep it the last value, the values of the forum pages must not change.
+    /// The values never change (compiled extensions use them): new pages are added after it.
     /// </summary>
-    Custom
+    Custom,
+
+    /// <summary>
+    /// The My Bookmarks page.
+    /// </summary>
+    MyBookmarks
 }

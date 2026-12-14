@@ -14,7 +14,7 @@ namespace SpinYaff.Data.EF.Sqlite.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("SpinYaff.Types.Models.AccessMask", b =>
                 {
@@ -682,6 +682,43 @@ namespace SpinYaff.Data.EF.Sqlite.Migrations
                         .HasName("PK_{YafQ}Board");
 
                     b.ToTable("{YafQ}Board", (string)null);
+                });
+
+            modelBuilder.Entity("SpinYaff.Types.Models.Bookmark", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("BookmarkID")
+                        .HasColumnOrder(0);
+
+                    b.Property<string>("Created")
+                        .IsRequired()
+                        .HasColumnType("VARCHAR(8000)")
+                        .HasColumnOrder(4);
+
+                    b.Property<int>("MessageID")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(2);
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(255)
+                        .HasColumnType("NVARCHAR(255)")
+                        .HasColumnOrder(3);
+
+                    b.Property<int>("UserID")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(1);
+
+                    b.HasKey("ID")
+                        .HasName("PK_{YafQ}Bookmark");
+
+                    b.HasIndex(new[] { "UserID", "MessageID" }, "UC_{YafQ}Bookmark_UserID_MessageID")
+                        .IsUnique();
+
+                    b.HasIndex(new[] { "MessageID" }, "idx_bookmark_messageid");
+
+                    b.ToTable("{YafQ}Bookmark", (string)null);
                 });
 
             modelBuilder.Entity("SpinYaff.Types.Models.Buddy", b =>
@@ -3279,6 +3316,23 @@ namespace SpinYaff.Data.EF.Sqlite.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}BannedUserAgent_{YafQ}Board_BoardID");
+                });
+
+            modelBuilder.Entity("SpinYaff.Types.Models.Bookmark", b =>
+                {
+                    b.HasOne("SpinYaff.Types.Models.Message", null)
+                        .WithMany()
+                        .HasForeignKey("MessageID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired()
+                        .HasConstraintName("FK_{YafQ}Bookmark_{YafQ}Message_MessageID");
+
+                    b.HasOne("SpinYaff.Types.Models.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired()
+                        .HasConstraintName("FK_{YafQ}Bookmark_{YafQ}User_UserID");
                 });
 
             modelBuilder.Entity("SpinYaff.Types.Models.Buddy", b =>

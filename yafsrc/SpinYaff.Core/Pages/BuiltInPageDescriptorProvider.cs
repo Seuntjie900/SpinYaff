@@ -44,7 +44,7 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
     [
         ForumPages.EditAlbumImages, ForumPages.MessageHistory, ForumPages.MoveMessage, ForumPages.MyAccount,
         ForumPages.MyAchievements, ForumPages.MyFriends, ForumPages.MyMessages, ForumPages.MyTopics,
-        ForumPages.Notification
+        ForumPages.Notification, ForumPages.MyBookmarks
     ];
 
     /// <summary>
@@ -247,6 +247,7 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.MyTopics, "MYTOPICS" },
         { ForumPages.Profile_Subscriptions, "SUBSCRIPTIONS" },
         { ForumPages.MyAchievements, "ACHIEVEMENTS" },
+        { ForumPages.MyBookmarks, "BOOKMARKS" },
         { ForumPages.Admin_Achievements, "ADMIN_ACHIEVEMENTS" },
         { ForumPages.Admin_EditAchievement, "ADMIN_EDITACHIEVEMENT" }
     };

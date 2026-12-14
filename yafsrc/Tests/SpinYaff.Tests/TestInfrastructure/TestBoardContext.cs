@@ -159,6 +159,9 @@ public sealed class TestBoardContext : IDisposable
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Profiles.MemberQueryService>().As<IMemberQueryService>()
                 .InstancePerLifetimeScope();
+
+            // the bookmarked posts of the members
+            builder.RegisterType<Core.Services.Profiles.BookmarkService>().As<IBookmarkService>().InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Queries.BoardStatisticsService>().As<IBoardStatisticsService>()
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Profiles.SubscriptionService>().As<ISubscriptionService>()
