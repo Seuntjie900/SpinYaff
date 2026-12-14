@@ -25,7 +25,6 @@
 namespace SpinYaff.Core.Helpers;
 
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Net.Sockets;
 
@@ -39,27 +38,24 @@ public static class IPHelper
     /// <summary>
     /// The non routable IP v4 networks.
     /// </summary>
-    private readonly static List<string> NonRoutableIPv4Networks = [
-        "10.0.0.0/8",
-        "172.16.0.0/12",
-        "192.168.0.0/16",
-        "169.254.0.0/16",
-        "127.0.0.0/8",
-        "0.0.0.0/8"
+    private readonly static List<IPNetwork> NonRoutableIPv4Networks = [
+        IPNetwork.Parse("10.0.0.0/8"),
+        IPNetwork.Parse("172.16.0.0/12"),
+        IPNetwork.Parse("192.168.0.0/16"),
+        IPNetwork.Parse("169.254.0.0/16"),
+        IPNetwork.Parse("127.0.0.0/8"),
+        IPNetwork.Parse("0.0.0.0/8")
     ];
 
     /// <summary>
     /// The non routable IP v6 networks.
     /// </summary>
-    private readonly static List<string> NonRoutableIPv6Networks = [
-        "::/128",
-        "::1/128",
-        "2001:db8::/32",
-        "fc00::/7",
-        "::ffff:0:0/96"
+    private readonly static List<IPNetwork> NonRoutableIPv6Networks = [
+        IPNetwork.Parse("::/128"),
+        IPNetwork.Parse("::1/128"),
+        IPNetwork.Parse("2001:db8::/32"),
+        IPNetwork.Parse("fc00::/7")
     ];
-
-    private readonly static char[] separator = ['/'];
 
     /// <summary>
     /// Attempts to get an IPv4 from IPv6 address - falls back to IPv6, then localhost.
@@ -275,118 +271,6 @@ public static class IPHelper
     }
 
     /// <summary>
-    /// Converts to byte array.
-    /// </summary>
-    /// <param name="bitArray">The bit array.</param>
-    /// <returns>Returns the byte array</returns>
-    private static byte[] ConvertToByteArray(BitArray bitArray)
-    {
-        // pack (in this case, using the first bool as the lsb - if you want
-        // the first bool as the msb, reverse things ;-p)
-        var bytes = (bitArray.Length + 7) / 8;
-        var arr2 = new byte[bytes];
-        var bitIndex = 0;
-        var byteIndex = 0;
-
-        for (var i = 0; i < bitArray.Length; i++)
-        {
-            if (bitArray[i])
-            {
-                arr2[byteIndex] |= (byte)(1 << bitIndex);
-            }
-
-            bitIndex++;
-
-#pragma warning disable S2583 // Conditionally executed code should be reachable
-            if (bitIndex != 8)
-            {
-                continue;
-            }
-#pragma warning restore S2583 // Conditionally executed code should be reachable
-
-            bitIndex = 0;
-            byteIndex++;
-        }
-
-        return arr2;
-    }
-
-    /// <summary>
-    /// Determines whether [is ip address in range] [the specified ip address bytes].
-    /// </summary>
-    /// <param name="ipAddressBytes">The ip address bytes.</param>
-    /// <param name="reservedIpAddress">The reserved ip address.</param>
-    /// <returns>
-    /// The <see cref="bool" />.
-    /// </returns>
-    /// <see cref="http://stackoverflow.com/questions/8230728/is-there-a-function-that-can-take-an-ipaddress-as-string-and-tell-me-if-its-a-no" />
-    private static bool IsIpAddressInRange(byte[] ipAddressBytes, string reservedIpAddress)
-    {
-        if (reservedIpAddress.IsNotSet())
-        {
-            return false;
-        }
-
-        if (ipAddressBytes == null)
-        {
-            return false;
-        }
-
-        var ipAddressSplit = reservedIpAddress.Split(separator, StringSplitOptions.RemoveEmptyEntries);
-
-        if (ipAddressSplit.Length != 2)
-        {
-            return false;
-        }
-
-        var ipAddressRange = ipAddressSplit[0];
-
-        if (!IPAddress.TryParse(ipAddressRange, out var ipAddress))
-        {
-            return false;
-        }
-
-        var ipBytes = ipAddress.GetAddressBytes();
-        if (!int.TryParse(ipAddressSplit[1], out var bits))
-        {
-            bits = 0;
-        }
-
-        byte[] maskBytes = null;
-
-        switch (ipAddress.AddressFamily)
-        {
-            case AddressFamily.InterNetwork:
-            {
-                var mask = ~(uint.MaxValue >> bits);
-                maskBytes = [.. BitConverter.GetBytes(mask)];
-
-                Array.Reverse(maskBytes);
-            }
-
-                break;
-            case AddressFamily.InterNetworkV6:
-            {
-                var bitArray = new BitArray(128, false);
-                ShiftRight(bitArray, bits, true);
-                maskBytes = [.. ConvertToByteArray(bitArray)];
-
-                Array.Reverse(maskBytes);
-            }
-
-                break;
-        }
-
-        var result = true;
-        for (var i = 0; i < ipBytes.Length; i++)
-        {
-            result &= (byte)(ipAddressBytes[i] & maskBytes[i]) == ipBytes[i];
-        }
-
-        return result;
-    }
-
-    /// <summary>
     /// Is this ip address non-routable?
     /// </summary>
     /// <param name="ipAddress">
@@ -400,34 +284,17 @@ public static class IPHelper
         ArgumentNullException.ThrowIfNull(ipAddress);
 
         // Reference: http://en.wikipedia.org/wiki/Reserved_IP_addresses
-        var ipAddressBytes = ipAddress.GetAddressBytes();
+        // an IPv4 address mapped to IPv6 (::ffff:0:0/96) is not routable (IPNetwork.Contains does not match it)
+        if (ipAddress.IsIPv4MappedToIPv6)
+        {
+            return false;
+        }
 
         return ipAddress.AddressFamily switch
             {
-                AddressFamily.InterNetwork => !NonRoutableIPv4Networks.Exists(
-                                                  network => IsIpAddressInRange(ipAddressBytes, network)),
-                AddressFamily.InterNetworkV6 => !NonRoutableIPv6Networks.Exists(
-                                                    network => IsIpAddressInRange(ipAddressBytes, network)),
+                AddressFamily.InterNetwork => !NonRoutableIPv4Networks.Exists(network => network.Contains(ipAddress)),
+                AddressFamily.InterNetworkV6 => !NonRoutableIPv6Networks.Exists(network => network.Contains(ipAddress)),
                 _ => false
             };
-    }
-
-    /// <summary>
-    /// Shifts the right.
-    /// </summary>
-    /// <param name="bitArray">The bit array.</param>
-    /// <param name="shiftN">The shift n.</param>
-    /// <param name="fillValue">if set to <c>true</c> [fill value].</param>
-    private static void ShiftRight(BitArray bitArray, int shiftN, bool fillValue)
-    {
-        for (var i = shiftN; i < bitArray.Count; i++)
-        {
-            bitArray[i - shiftN] = bitArray[i];
-        }
-
-        for (var index = bitArray.Count - shiftN; index < bitArray.Count; index++)
-        {
-            bitArray[index] = fillValue;
-        }
     }
 }
