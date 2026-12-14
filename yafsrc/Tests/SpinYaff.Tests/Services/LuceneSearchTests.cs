@@ -602,6 +602,41 @@ public class LuceneSearchTests
     }
 
     [Test]
+    [Description("Instances (of requests and background tasks) writing to the index at the same time don't remove each other's write lock: every post is indexed, no error is logged")]
+    public async Task Concurrent_Writers_Test()
+    {
+        // created up front, the list of the searches to dispose is not thread safe
+        var searches = Enumerable.Range(0, 4).Select(_ => this.NewSearch()).ToList();
+
+        await Task.WhenAll(
+            searches.Select(
+                (search, s) => Task.Run(
+                    async () =>
+                    {
+                        for (var i = 1; i <= 10; i++)
+                        {
+                            var message = this.Message(s * 10 + i, 10 + s, this.forumA, "concurrent", "concurrent fox");
+
+                            if (s % 2 == 0)
+                            {
+                                search.UpdateSearchIndexItem(message, true);
+                            }
+                            else
+                            {
+                                await search.AddSearchIndexAsync([message]);
+                            }
+                        }
+                    })));
+
+        (await this.NewSearch().SearchPagedAsync(0, "concurrent", 0, 100)).Item2.Should().Be(40);
+
+        this.searchLogger.ReceivedCalls()
+            .SelectMany(call => call.GetArguments())
+            .OfType<SpinYaff.Types.Models.EventLog>()
+            .Should().BeEmpty();
+    }
+
+    [Test]
     [Description("When the search index folder can't be created the posts are not indexed, the cause is logged instead of a lock error and nothing throws")]
     public async Task Search_Index_Folder_Not_Writable_Test()
     {
