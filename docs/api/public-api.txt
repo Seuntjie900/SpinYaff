@@ -713,6 +713,7 @@ enum SpinYaff.Types.Constants.ForumPages
     Index = 0
     Info = 23
     Members = 17
+    MergeTopic = 120
     MessageHistory = 14
     Moderate_Forums = 28
     Moderate_Moderate = 27
@@ -746,6 +747,7 @@ enum SpinYaff.Types.Constants.ForumPages
     ReportPost = 18
     Search = 26
     SiteMap = 8
+    SplitTopic = 121
     Team = 34
     Topics = 3
     UserProfile = 6
@@ -1838,6 +1840,12 @@ interface SpinYaff.Types.Interfaces.Services.ITheme
     System.String BuildMappedThemePath(System.String filename)
     System.String BuildThemePath(System.String filename)
     System.String ThemeFile { get; }
+
+interface SpinYaff.Types.Interfaces.Services.ITopicMergeService
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.Topic>> MergeAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 sourceTopicId, System.Int32 targetTopicId, System.Boolean leavePointer, System.Int32 linkDays)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.ValueTuple<SpinYaff.Types.Models.Topic, System.Int32>>> SplitAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Collections.Generic.IList<System.Int32> messageIds, System.Int32 targetTopicId)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.ValueTuple<SpinYaff.Types.Models.Topic, System.Int32>>> SplitToNewTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Collections.Generic.IList<System.Int32> messageIds, System.Int32 forumId, System.String subject)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.Message, SpinYaff.Types.Models.User>>> GetTopicPostsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
 
 interface SpinYaff.Types.Interfaces.Services.ITopicQueryService
     SpinYaff.Types.Models.Message GetMessage(System.Int32 messageId)

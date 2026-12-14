@@ -628,5 +628,15 @@ public enum ForumPages
     /// <summary>
     /// The My Bookmarks page.
     /// </summary>
-    MyBookmarks
+    MyBookmarks,
+
+    /// <summary>
+    /// The page that merges a topic into another topic (moderators).
+    /// </summary>
+    MergeTopic,
+
+    /// <summary>
+    /// The page that splits posts of a topic into a new or another topic (moderators).
+    /// </summary>
+    SplitTopic
 }
