@@ -13552,12 +13552,32 @@
             "#text": "ההודעה אושרה."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} הודעות אושרו."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "אישור"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "האם למחוק הודעה זו?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "הצטרף ב-{0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} הודעות"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "למחוק הודעה זו מהדיון {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "למחוק את ההודעות שנבחרו?"
           },
           {
             "@tag": "COPYOVER",
@@ -13572,6 +13592,14 @@
             "#text": "ההודעה נמחקה."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} הודעות נמחקו."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "מחיקה"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "היסטוריה"
           },
@@ -13582,6 +13610,10 @@
           {
             "@tag": "NOTES_COUNT",
             "#text": "{0} הערות"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "עליך לבחור הודעה אחת לפחות."
           },
           {
             "@tag": "NUMBERREPORTED",

@@ -13552,12 +13552,32 @@
             "#text": "Post zatwierdzony."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "Zatwierdzono postów: {0}."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Zatwierdź"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Usunąć ten post?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "dołączył {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} postów"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Usunąć ten post z tematu {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Usunąć wybrane posty?"
           },
           {
             "@tag": "COPYOVER",
@@ -13572,6 +13592,14 @@
             "#text": "Post usunięty."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "Usunięto postów: {0}."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Usuń"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Historia"
           },
@@ -13582,6 +13610,10 @@
           {
             "@tag": "NOTES_COUNT",
             "#text": "Notatki: {0}"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Musisz wybrać co najmniej jeden post."
           },
           {
             "@tag": "NUMBERREPORTED",

@@ -13552,12 +13552,32 @@
             "#text": "帖子已批准。"
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "已批准 {0} 个帖子。"
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "批准"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "删除此帖子？"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "注册于 {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} 个帖子"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "删除主题 {0} 中的这个帖子？"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "删除所选帖子？"
           },
           {
             "@tag": "COPYOVER",
@@ -13572,6 +13592,14 @@
             "#text": "帖子已删除。"
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "已删除 {0} 个帖子。"
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "删除"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "历史"
           },
@@ -13582,6 +13610,10 @@
           {
             "@tag": "NOTES_COUNT",
             "#text": "{0} 条备注"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "请至少选择一个帖子。"
           },
           {
             "@tag": "NUMBERREPORTED",

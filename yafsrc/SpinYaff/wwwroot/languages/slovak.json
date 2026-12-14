@@ -13552,12 +13552,32 @@
             "#text": "Príspevok schválený."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "Schválené príspevky: {0}."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Schváliť"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Odstrániť tento príspevok?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "členom od {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} príspevkov"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Odstrániť tento príspevok témy {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Odstrániť vybrané príspevky?"
           },
           {
             "@tag": "COPYOVER",
@@ -13572,6 +13592,14 @@
             "#text": "Príspevok bol odstránený."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "Odstránené príspevky: {0}."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Odstrániť"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "História"
           },
@@ -13582,6 +13610,10 @@
           {
             "@tag": "NOTES_COUNT",
             "#text": "Poznámky: {0}"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Musíte vybrať aspoň jeden príspevok."
           },
           {
             "@tag": "NUMBERREPORTED",
