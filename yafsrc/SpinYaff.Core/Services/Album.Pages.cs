@@ -321,16 +321,7 @@ internal partial class Album
                 return (albumId, ServiceResult.Fail(new ServiceError("EDIT_ALBUMIMAGES", "ERROR_TOOBIG", []), MessageTypes.danger));
             }
 
-            long allStats;
-
-            try
-            {
-                allStats = this.GetRepository<UserAlbumImage>().CountAlbumImages(albumId.Value);
-            }
-            catch (Exception)
-            {
-                allStats = 0;
-            }
+            var allStats = this.GetRepository<UserAlbumImage>().CountAlbumImages(albumId.Value);
 
             // Images count. If we reached limit then we exit.
             if (allStats >= usrAlbumImagesAllowed)

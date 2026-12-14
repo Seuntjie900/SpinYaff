@@ -25,7 +25,6 @@
 namespace SpinYaff.Core.Controllers.Modals;
 
 using System;
-using System.Threading;
 using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
@@ -132,10 +131,7 @@ public class PostsModalController : ForumBaseController
         }
         catch (Exception exception)
         {
-            if (exception.GetType() != typeof(ThreadAbortException))
-            {
-                this.Get<ILogger<PostsModalController>>().Log(this.PageBoardContext.PageUserID, this, exception);
-            }
+            this.Get<ILogger<PostsModalController>>().Log(this.PageBoardContext.PageUserID, this, exception);
 
             return this.Ok();
         }
