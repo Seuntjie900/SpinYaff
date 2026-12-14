@@ -132,7 +132,6 @@ internal class SyndicationFeeds : IHaveServiceLocator
                     topic.Item1.ID,
                     topic.Item1.UserID,
                     topic.Item1.MessageFlags),
-                null,
                 this.Get<ILinkBuilder>().GetAbsoluteLink(
                     ForumPages.Posts,
                     new { t = topic.Item2.ID, name = topic.Item2.TopicName }),
@@ -199,7 +198,6 @@ internal class SyndicationFeeds : IHaveServiceLocator
                     row.MessageID,
                     row.UserID,
                     new MessageFlags(row.Flags)),
-                null,
                 this.Get<ILinkBuilder>().GetAbsoluteLink(
                     ForumPages.Posts,
                     new { m = row.MessageID, name = row.Topic, t = row.TopicID }),
@@ -267,7 +265,6 @@ internal class SyndicationFeeds : IHaveServiceLocator
             syndicationItems.AddSyndicationItem(
                 topic.Topic,
                 content,
-                null,
                 postLink,
                 $"urn:{urlAlphaNum}:ft{RssFeeds.Topics}:tid{topic.TopicID}:lmid{topic.LastMessageID}:{BoardContext.Current.PageBoardID}"
                     .Unidecode(),
