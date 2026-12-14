@@ -13580,6 +13580,10 @@
             "#text": "تم تعديل المشاركة!"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} ملاحظة"
+          },
+          {
             "@tag": "NUMBERREPORTED",
             "#text": "عدد مرات الإبلاغ:"
           },
@@ -14725,6 +14729,38 @@
           {
             "@tag": "MONTH",
             "#text": "شهر"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "يرى هذه الملاحظات المشرفون والمديرون فقط، ولا يراها العضو."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "ملاحظات المشرفين"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "إضافة ملاحظة"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "تمت إضافة الملاحظة."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "تم حذف الملاحظة."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "حذف هذه الملاحظة؟"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "ملاحظة عن هذا العضو للمشرفين الآخرين"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "مستخدم محذوف"
           },
           {
             "@tag": "NUMPOSTS",

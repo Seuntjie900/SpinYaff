@@ -166,6 +166,63 @@ public class UserProfileModel : ForumPage
     public List<UserAlbum> Albums { get; set; }
 
     /// <summary>
+    /// Gets or sets the notes of the moderators about the user (null: the current user can not see them).
+    /// </summary>
+    public List<(UserNote Note, User Author)> Notes { get; set; }
+
+    /// <summary>
+    /// Gets or sets the new note.
+    /// </summary>
+    [BindProperty]
+    public string NewNote { get; set; }
+
+    /// <summary>
+    /// Adds a note about the user (admins and moderators).
+    /// </summary>
+    /// <param name="u">The user.</param>
+    /// <returns>The profile.</returns>
+    public async Task<IActionResult> OnPostAddNoteAsync(int u)
+    {
+        var result = await this.Get<IUserNoteService>().AddAsync(this.Get<ICurrentForumUser>(), u, this.NewNote);
+
+        if (!result.Succeeded)
+        {
+            return this.FailureResult(result);
+        }
+
+        if (this.NewNote.IsSet() && this.NewNote.Trim().Length > 0)
+        {
+            this.PageBoardContext.SessionNotify(this.GetText("PROFILE", "NOTE_ADDED"), MessageTypes.success);
+        }
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.UserProfile,
+            new { u = result.Value.ID, name = result.Value.DisplayOrUserName() });
+    }
+
+    /// <summary>
+    /// Deletes a note about the user: the own note, or any note for admins.
+    /// </summary>
+    /// <param name="u">The user.</param>
+    /// <param name="noteId">The note.</param>
+    /// <returns>The profile.</returns>
+    public async Task<IActionResult> OnPostDeleteNoteAsync(int u, int noteId)
+    {
+        var result = await this.Get<IUserNoteService>().DeleteAsync(this.Get<ICurrentForumUser>(), u, noteId);
+
+        if (!result.Succeeded)
+        {
+            return this.FailureResult(result);
+        }
+
+        this.PageBoardContext.SessionNotify(this.GetText("PROFILE", "NOTE_DELETED"), MessageTypes.info);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.UserProfile,
+            new { u = result.Value.ID, name = result.Value.DisplayOrUserName() });
+    }
+
+    /// <summary>
     /// Gets the suspend units.
     /// </summary>
     /// <value>The suspend units.</value>
@@ -223,6 +280,9 @@ public class UserProfileModel : ForumPage
         {
             return slugRedirect;
         }
+
+        // the notes of the moderators (null when the user can not see them)
+        this.Notes = await this.Get<IUserNoteService>().GetNotesAsync(this.Get<ICurrentForumUser>(), userId);
 
         // populate user information controls...
         // Is BuddyList feature enabled?

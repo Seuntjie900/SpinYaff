@@ -379,6 +379,7 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
         await BoardContext.Current.GetRepository<Draft>().DeleteAsync(x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<Bookmark>().DeleteAsync(x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<UserWarning>().DeleteAsync(x => x.UserID == user.ID);
+        await BoardContext.Current.GetRepository<UserNote>().DeleteAsync(x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<EventLog>().DeleteAsync(x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<PrivateMessage>().DeleteAsync(x => x.FromUserId == user.ID);
         await BoardContext.Current.GetRepository<PrivateMessage>().DeleteAsync(x => x.ToUserId == user.ID);

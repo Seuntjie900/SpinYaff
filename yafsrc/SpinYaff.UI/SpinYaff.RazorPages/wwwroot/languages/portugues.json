@@ -13580,6 +13580,10 @@
             "#text": "A mensagem foi alterada!"
           },
           {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} nota(s)"
+          },
+          {
             "@tag": "NUMBERREPORTED",
             "#text": "Número de denúncias:"
           },
@@ -14725,6 +14729,38 @@
           {
             "@tag": "MONTH",
             "#text": "mês"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Apenas moderadores e administradores veem estas notas, o membro não."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Notas dos moderadores"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Adicionar nota"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Nota adicionada."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Nota eliminada."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Eliminar esta nota?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Uma nota sobre este membro para os outros moderadores"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Utilizador eliminado"
           },
           {
             "@tag": "NUMPOSTS",

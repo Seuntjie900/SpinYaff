@@ -25,6 +25,7 @@
 namespace SpinYaff.Pages.Moderate;
 
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 using SpinYaff.Core.Extensions;
@@ -48,6 +49,11 @@ public class UnapprovedPostsModel : ModerateForumPage
     /// Gets or sets the messages.
     /// </summary>
     public List<Tuple<Topic, Message, User>> Messages { get; set; }
+
+    /// <summary>
+    /// Gets or sets the number of moderator notes about the authors (only authors with notes).
+    /// </summary>
+    public Dictionary<int, int> NoteCounts { get; set; } = [];
 
     /// <summary>
     /// Only moderators of the forum and admins, and the forum must exist (the page failed without a forum).
@@ -195,6 +201,10 @@ public class UnapprovedPostsModel : ModerateForumPage
         }
 
         this.Messages = messages;
+
+        this.NoteCounts = await this.Get<IUserNoteService>().GetNoteCountsAsync(
+            this.Get<ICurrentForumUser>(),
+            messages.Select(m => m.Item2.UserID));
 
         return this.Page();
     }
