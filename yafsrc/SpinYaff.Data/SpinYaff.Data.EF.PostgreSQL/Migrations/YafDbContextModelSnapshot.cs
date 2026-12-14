@@ -16,7 +16,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214115721_CannedReplies";
+    public override string LastMigrationId => "20261214122132_AutoLock";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1151,6 +1151,14 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .HasColumnOrder(0);
 
                 NpgsqlPropertyBuilderExtensions.UseSerialColumn(iD);
+
+                b.Property<int?>("AutoLockDays")
+                    .HasColumnType("integer")
+                    .HasColumnOrder(24);
+
+                b.Property<int?>("AutoLockSolvedDays")
+                    .HasColumnType("integer")
+                    .HasColumnOrder(25);
 
                 b.Property<int>("CategoryID")
                     .HasColumnType("integer")

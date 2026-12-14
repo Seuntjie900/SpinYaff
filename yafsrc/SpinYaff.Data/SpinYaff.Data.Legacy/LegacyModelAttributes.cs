@@ -514,6 +514,13 @@ internal static class LegacyModelAttributes
             new global::ServiceStack.DataAnnotations.DefaultAttribute(0));
         Property(typeof(global::SpinYaff.Types.Models.Forum), "ForumFlags").AddAttributes(
             new global::ServiceStack.DataAnnotations.IgnoreAttribute());
+
+        // the auto-lock columns are added by the EF migration AutoLock after the legacy upgrade (upstream fixed the
+        // same failure in 7953d72c16: the old upgrade steps read the forums before the columns existed)
+        Property(typeof(global::SpinYaff.Types.Models.Forum), "AutoLockDays").AddAttributes(
+            new global::ServiceStack.DataAnnotations.IgnoreAttribute());
+        Property(typeof(global::SpinYaff.Types.Models.Forum), "AutoLockSolvedDays").AddAttributes(
+            new global::ServiceStack.DataAnnotations.IgnoreAttribute());
         Property(typeof(global::SpinYaff.Types.Models.Forum), "ThemeURL").AddAttributes(
             new global::ServiceStack.DataAnnotations.StringLengthAttribute(50));
         Property(typeof(global::SpinYaff.Types.Models.Forum), "ImageURL").AddAttributes(
