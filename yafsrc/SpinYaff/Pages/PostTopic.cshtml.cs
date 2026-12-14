@@ -108,7 +108,7 @@ public class PostTopicModel : ForumPage
     /// <summary>
     /// Handles the Load event of the Page control.
     /// </summary>
-    public async Task<IActionResult> OnGetAsync()
+    public IActionResult OnGet()
     {
         this.Input = new PostTopicInputModel {
             Persistent = true
@@ -120,16 +120,7 @@ public class PostTopicModel : ForumPage
             this.Input.From = this.PageBoardContext.PageUser.DisplayOrUserName();
         }
 
-        if (this.PageBoardContext.PageForumID == 0)
-        {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
-        }
-
-        if (!this.PageBoardContext.ForumPostAccess)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
+        // the forum and the post access are checked by OnPageHandlerExecuting
         this.Input.Priority = 0;
 
         // update options...
@@ -138,16 +129,8 @@ public class PostTopicModel : ForumPage
             return this.Page();
         }
 
-        if (this.PageBoardContext.PageTopicID > 0)
-        {
-            this.Input.TopicWatch = await this.Get<ITopicService>().IsWatchingAsync(
-                                        this.Get<ICurrentForumUser>(),
-                                        this.PageBoardContext.PageTopicID);
-        }
-        else
-        {
-            this.Input.TopicWatch = this.PageBoardContext.PageUser.AutoWatchTopics;
-        }
+        // the page creates a new topic: there is no topic to watch yet
+        this.Input.TopicWatch = this.PageBoardContext.PageUser.AutoWatchTopics;
 
         return this.Page();
     }
