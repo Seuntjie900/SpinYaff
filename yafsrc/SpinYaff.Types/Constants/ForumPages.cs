@@ -638,5 +638,10 @@ public enum ForumPages
     /// <summary>
     /// The page that splits posts of a topic into a new or another topic (moderators).
     /// </summary>
-    SplitTopic
+    SplitTopic,
+
+    /// <summary>
+    /// The page that warns the author of a post (moderators).
+    /// </summary>
+    WarnUser
 }

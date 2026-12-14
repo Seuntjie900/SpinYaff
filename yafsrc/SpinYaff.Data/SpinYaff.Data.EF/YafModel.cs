@@ -79,6 +79,7 @@ internal static class YafModel
         modelBuilder.ApplyConfiguration(new UserNotificationPreferenceConfiguration(names));
         modelBuilder.ApplyConfiguration(new DraftConfiguration(names));
         modelBuilder.ApplyConfiguration(new BookmarkConfiguration(names));
+        modelBuilder.ApplyConfiguration(new UserWarningConfiguration(names));
         modelBuilder.ApplyConfiguration(new UserForumConfiguration(names));
         modelBuilder.ApplyConfiguration(new PrivateMessageConfiguration(names));
         modelBuilder.ApplyConfiguration(new ReplaceWordsConfiguration(names));

@@ -170,6 +170,8 @@ public sealed class TestBoardContext : IDisposable
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Moderation.TopicMergeService>().As<ITopicMergeService>()
                 .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Moderation.UserWarningService>().As<IUserWarningService>()
+                .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Social.UserNotificationService>().As<IUserNotificationService>()
                 .InstancePerLifetimeScope();
 
