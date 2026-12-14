@@ -45,7 +45,7 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         ForumPages.EditAlbumImages, ForumPages.MessageHistory, ForumPages.MoveMessage, ForumPages.MyAccount,
         ForumPages.MyAchievements, ForumPages.MyFriends, ForumPages.MyMessages, ForumPages.MyTopics,
         ForumPages.Notification, ForumPages.MyDrafts, ForumPages.MyBookmarks, ForumPages.MergeTopic,
-        ForumPages.SplitTopic
+        ForumPages.SplitTopic, ForumPages.WarnUser
     ];
 
     /// <summary>
@@ -252,6 +252,7 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.MyBookmarks, "BOOKMARKS" },
         { ForumPages.MergeTopic, "MERGETOPIC" },
         { ForumPages.SplitTopic, "SPLITTOPIC" },
+        { ForumPages.WarnUser, "WARNUSER" },
         { ForumPages.Admin_Achievements, "ADMIN_ACHIEVEMENTS" },
         { ForumPages.Admin_EditAchievement, "ADMIN_EDITACHIEVEMENT" }
     };

@@ -177,6 +177,9 @@ class SpinYaff.Configuration.BoardSettings
     System.Int32 TopicsFeedItemsCount { get; set; }
     System.Int32 UpdateSearchIndexEveryXHours { get; set; }
     System.Int32 UserNameMaxLength { get; set; }
+    System.Int32 WarningExpireDays { get; set; }
+    System.Int32 WarningSuspendDays { get; set; }
+    System.Int32 WarningSuspendPoints { get; set; }
     System.String AbuseIpDbApiKey { get; set; }
     System.String AdPost { get; set; }
     System.String AllowedFileExtensions { get; set; }
@@ -751,6 +754,7 @@ enum SpinYaff.Types.Constants.ForumPages
     Team = 34
     Topics = 3
     UserProfile = 6
+    WarnUser = 122
 
 enum SpinYaff.Types.Constants.ForumRight
     Delete = 8
@@ -1940,6 +1944,13 @@ interface SpinYaff.Types.Interfaces.Services.IUserProfileService
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Models.ProfileDefinition>> GetCustomProfileAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId, System.Collections.Generic.IEnumerable<SpinYaff.Types.Models.ProfileCustom> values = default)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Models.User>> GetIgnoredUsersAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
 
+interface SpinYaff.Types.Interfaces.Services.IUserWarningService
+    System.Threading.Tasks.Task<SpinYaff.Types.Models.User> GetWarnableAuthorAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.ValueTuple<System.Int32, System.DateTime?>>> WarnAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId, System.String reason, System.Int32 points, System.Int32 expireDays, System.Boolean sendMessage)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> RemoveAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId, System.Int32 warningId)
+    System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<System.Int32, System.Collections.Generic.List<SpinYaff.Types.Models.UserWarning>>> GetTopicWarningsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+    System.Threading.Tasks.Task<System.ValueTuple<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.UserWarning, SpinYaff.Types.Models.User>>, System.Int32>> GetWarningsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId)
+
 interface SpinYaff.Types.Interfaces.Services.IWordListAdminService
     SpinYaff.Types.Models.ReplaceWords GetReplaceWord(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 id)
     SpinYaff.Types.Models.SpamWords GetSpamWord(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 id)
@@ -2662,6 +2673,17 @@ class SpinYaff.Types.Models.UserNotificationPreference : SpinYaff.Types.Interfac
     System.Int32 Channels { get; set; }
     System.Int32 UserID { get; set; }
     System.String TypeKey { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.UserWarning : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.DateTime Created { get; set; }
+    System.DateTime? Expires { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 Points { get; set; }
+    System.Int32 UserID { get; set; }
+    System.Int32 WarnedBy { get; set; }
+    System.Int32? MessageID { get; set; }
+    System.String Reason { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.VAccess : SpinYaff.Types.Interfaces.Data.IEntity
