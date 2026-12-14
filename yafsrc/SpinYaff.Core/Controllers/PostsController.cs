@@ -78,4 +78,30 @@ public class PostsController : ForumBaseController
             return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
         }
     }
+
+    /// <summary>
+    /// Makes a post a wiki post, or a normal post again (the author or a moderator).
+    /// </summary>
+    /// <param name="m">The post.</param>
+    /// <returns>The post.</returns>
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    [Route("ToggleWiki/{m:int}")]
+    public async Task<IActionResult> ToggleWiki(int m)
+    {
+        var result = await this.Get<IPostingService>().ToggleWikiAsync(this.Get<ICurrentForumUser>(), m);
+
+        if (!result.Succeeded)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Post, new { m, name = "Topic" });
+        }
+
+        this.PageBoardContext.SessionNotify(
+            this.GetText("POSTS", result.Value ? "WIKI_MADE" : "WIKI_REMOVED"),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.Post,
+            new { m, name = this.PageBoardContext.PageTopic?.TopicName ?? "Topic" });
+    }
 }

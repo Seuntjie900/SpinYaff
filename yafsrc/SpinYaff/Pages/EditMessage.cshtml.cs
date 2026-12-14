@@ -227,7 +227,16 @@ public class EditMessageModel : ForumPage
     /// <returns>
     /// Returns if user can edit post check.
     /// </returns>
-    private bool CanEditPostCheck()
+/// <summary>
+    /// Gets a value indicating whether the subject, description and tags of the topic are edited too: the topic
+    /// starter in the own first post, or a moderator (not a member who edits a wiki post).
+    /// </summary>
+    public bool CanEditTopic =>
+        this.PageBoardContext.PageTopic.UserID == this.PageBoardContext.PageMessage.UserID
+        && this.PageBoardContext.PageMessage.UserID == this.PageBoardContext.PageUserID
+        || this.PageBoardContext.ForumModeratorAccess;
+
+        private bool CanEditPostCheck()
     {
         var message = this.PageBoardContext.PageMessage;
 
@@ -249,7 +258,12 @@ public class EditMessageModel : ForumPage
         return (!postLocked && !forumInfo.ForumFlags.IsLocked && !this.PageBoardContext.PageTopic.TopicFlags.IsLocked
                 && message.UserID == this.PageBoardContext.PageUserID
                 && (!this.PageBoardContext.IsGuest || message.IP == this.HttpContext.GetUserRealIPAddress())
-                || this.PageBoardContext.ForumModeratorAccess) && this.PageBoardContext.ForumEditAccess;
+                || this.PageBoardContext.ForumModeratorAccess) && this.PageBoardContext.ForumEditAccess
+               || WikiPostHelper.CanEditAsWiki(
+                   this.PageBoardContext,
+                   message.MessageFlags,
+                   this.PageBoardContext.PageTopic.TopicFlags,
+                   forumInfo.ForumFlags);
     }
 
     /// <summary>

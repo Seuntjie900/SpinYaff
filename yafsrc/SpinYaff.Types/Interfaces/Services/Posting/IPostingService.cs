@@ -112,12 +112,22 @@ public interface IPostingService
 
     /// <summary>
     /// Checks if the actor can edit a message: edit access, and unless a moderator: the own message
-    /// (a guest only from the same address), not locked (also by the lock period), forum and topic not locked.
+    /// (a guest only from the same address), not locked (also by the lock period), forum and topic not locked;
+    /// a wiki post also every member with the reply and edit access (not locked, without the lock period).
     /// </summary>
     /// <param name="actor">The actor.</param>
     /// <param name="messageId">The message.</param>
     /// <returns>Returns if the actor can edit the message.</returns>
     Task<bool> CanEditAsync(IForumActor actor, int messageId);
+
+    /// <summary>
+    /// Makes a post a wiki post (every member with the reply and edit access of the forum can edit it), or a
+    /// normal post again: the author (with the edit access) or a moderator, not for a deleted post or a guest.
+    /// </summary>
+    /// <param name="actor">The author or moderator.</param>
+    /// <param name="messageId">The post.</param>
+    /// <returns><c>true</c> when the post is a wiki post now.</returns>
+    Task<ServiceResult<bool>> ToggleWikiAsync(IForumActor actor, int messageId);
 
     /// <summary>
     /// Checks if the actor can delete a message: delete access, and unless a moderator: the own message
