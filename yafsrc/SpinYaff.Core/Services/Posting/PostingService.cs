@@ -350,6 +350,9 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
                 isPossibleSpamMessage);
         }
 
+        // the topic is posted, its draft is not needed any more
+        await this.Get<IDraftService>().DeleteTopicDraftAsync(actor, command.ForumId);
+
         return ServiceResult.Ok(new PostOutcome(topic, message, !isApproved, isPossibleSpamMessage));
     }
 
@@ -486,6 +489,9 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
                 isPossibleSpamMessage);
         }
 
+        // the reply is posted, its draft is not needed any more
+        await this.Get<IDraftService>().DeleteReplyDraftAsync(actor, topic.ID);
+
         return ServiceResult.Ok(new PostOutcome(topic, message, !isApproved, isPossibleSpamMessage));
     }
 
@@ -608,6 +614,9 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
                 message.ID,
                 isPossibleSpamMessage);
         }
+
+        // the reply is posted, its draft is not needed any more
+        await this.Get<IDraftService>().DeleteReplyDraftAsync(actor, topic.ID);
 
         return ServiceResult.Ok(new PostOutcome(topic, message, !messageFlags.IsApproved, isPossibleSpamMessage));
     }

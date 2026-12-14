@@ -48,6 +48,11 @@ public class PostTopicModel : ForumPage
     public PostTopicInputModel Input { get; set; }
 
     /// <summary>
+    /// Gets or sets the time of the draft that is shown in the editor (or null).
+    /// </summary>
+    public DateTime? DraftRestored { get; set; }
+
+    /// <summary>
     /// Gets or sets the Topic Priorities.
     /// </summary>
     public IReadOnlyCollection<SelectListItem> Priorities => StaticDataHelper.TopicPriorities();
@@ -147,6 +152,17 @@ public class PostTopicModel : ForumPage
         else
         {
             this.Input.TopicWatch = this.PageBoardContext.PageUser.AutoWatchTopics;
+        }
+
+        // the draft the user saved in this forum
+        var draft = this.Get<IDraftService>().GetTopicDraft(this.Get<ICurrentForumUser>(), this.PageBoardContext.PageForumID);
+
+        if (draft is not null)
+        {
+            this.Input.TopicSubject = draft.Subject;
+            this.Input.TopicDescription = draft.Description;
+            this.Input.Editor = draft.MessageText;
+            this.DraftRestored = draft.Updated;
         }
 
         return this.Page();

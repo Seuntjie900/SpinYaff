@@ -17,7 +17,7 @@ namespace SpinYaff.Data.EF.PostgreSQL.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.15")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
@@ -914,6 +914,56 @@ namespace SpinYaff.Data.EF.PostgreSQL.Migrations
                     b.HasIndex(new[] { "UserID" }, "idx_devicesubscription_userid");
 
                     b.ToTable("{YafQ}DeviceSubscription", (string)null);
+                });
+
+            modelBuilder.Entity("SpinYaff.Types.Models.Draft", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("DraftID")
+                        .HasColumnOrder(0);
+
+                    NpgsqlPropertyBuilderExtensions.UseSerialColumn(b.Property<int>("ID"));
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)")
+                        .HasColumnOrder(5);
+
+                    b.Property<int?>("ForumID")
+                        .HasColumnType("integer")
+                        .HasColumnOrder(2);
+
+                    b.Property<string>("MessageText")
+                        .HasColumnType("text")
+                        .HasColumnName("Message")
+                        .HasColumnOrder(6)
+                        .HasAnnotation("Yaf:MaxText", true);
+
+                    b.Property<string>("Subject")
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)")
+                        .HasColumnOrder(4);
+
+                    b.Property<int?>("TopicID")
+                        .HasColumnType("integer")
+                        .HasColumnOrder(3);
+
+                    b.Property<DateTime>("Updated")
+                        .HasColumnType("timestamp without time zone")
+                        .HasColumnOrder(7);
+
+                    b.Property<int>("UserID")
+                        .HasColumnType("integer")
+                        .HasColumnOrder(1);
+
+                    b.HasKey("ID")
+                        .HasName("{YafQ}Draft_pkey");
+
+                    b.HasIndex(new[] { "UserID" }, "idx_draft_userid");
+
+                    b.ToTable("{YafQ}Draft", (string)null);
                 });
 
             modelBuilder.Entity("SpinYaff.Types.Models.EventLog", b =>
@@ -3388,6 +3438,28 @@ namespace SpinYaff.Data.EF.PostgreSQL.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}DeviceSubscription_{YafQ}User_UserID");
+                });
+
+            modelBuilder.Entity("SpinYaff.Types.Models.Draft", b =>
+                {
+                    b.HasOne("SpinYaff.Types.Models.Forum", null)
+                        .WithMany()
+                        .HasForeignKey("ForumID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_{YafQ}Draft_{YafQ}Forum_ForumID");
+
+                    b.HasOne("SpinYaff.Types.Models.Topic", null)
+                        .WithMany()
+                        .HasForeignKey("TopicID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_{YafQ}Draft_{YafQ}Topic_TopicID");
+
+                    b.HasOne("SpinYaff.Types.Models.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired()
+                        .HasConstraintName("FK_{YafQ}Draft_{YafQ}User_UserID");
                 });
 
             modelBuilder.Entity("SpinYaff.Types.Models.ExternalLink", b =>

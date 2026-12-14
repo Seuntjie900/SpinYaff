@@ -14,7 +14,7 @@ namespace SpinYaff.Data.EF.Sqlite.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.16");
 
             modelBuilder.Entity("SpinYaff.Types.Models.AccessMask", b =>
                 {
@@ -886,6 +886,55 @@ namespace SpinYaff.Data.EF.Sqlite.Migrations
                     b.HasIndex(new[] { "UserID" }, "idx_devicesubscription_userid");
 
                     b.ToTable("{YafQ}DeviceSubscription", (string)null);
+                });
+
+            modelBuilder.Entity("SpinYaff.Types.Models.Draft", b =>
+                {
+                    b.Property<int>("ID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("DraftID")
+                        .HasColumnOrder(0);
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(255)
+                        .HasColumnType("NVARCHAR(255)")
+                        .HasColumnOrder(5);
+
+                    b.Property<int?>("ForumID")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(2);
+
+                    b.Property<string>("MessageText")
+                        .HasColumnType("NVARCHAR(1000000)")
+                        .HasColumnName("Message")
+                        .HasColumnOrder(6)
+                        .HasAnnotation("Yaf:MaxText", true);
+
+                    b.Property<string>("Subject")
+                        .HasMaxLength(100)
+                        .HasColumnType("NVARCHAR(100)")
+                        .HasColumnOrder(4);
+
+                    b.Property<int?>("TopicID")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(3);
+
+                    b.Property<string>("Updated")
+                        .IsRequired()
+                        .HasColumnType("VARCHAR(8000)")
+                        .HasColumnOrder(7);
+
+                    b.Property<int>("UserID")
+                        .HasColumnType("INTEGER")
+                        .HasColumnOrder(1);
+
+                    b.HasKey("ID")
+                        .HasName("PK_{YafQ}Draft");
+
+                    b.HasIndex(new[] { "UserID" }, "idx_draft_userid");
+
+                    b.ToTable("{YafQ}Draft", (string)null);
                 });
 
             modelBuilder.Entity("SpinYaff.Types.Models.EventLog", b =>
@@ -3336,6 +3385,28 @@ namespace SpinYaff.Data.EF.Sqlite.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired()
                         .HasConstraintName("FK_{YafQ}DeviceSubscription_{YafQ}User_UserID");
+                });
+
+            modelBuilder.Entity("SpinYaff.Types.Models.Draft", b =>
+                {
+                    b.HasOne("SpinYaff.Types.Models.Forum", null)
+                        .WithMany()
+                        .HasForeignKey("ForumID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_{YafQ}Draft_{YafQ}Forum_ForumID");
+
+                    b.HasOne("SpinYaff.Types.Models.Topic", null)
+                        .WithMany()
+                        .HasForeignKey("TopicID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .HasConstraintName("FK_{YafQ}Draft_{YafQ}Topic_TopicID");
+
+                    b.HasOne("SpinYaff.Types.Models.User", null)
+                        .WithMany()
+                        .HasForeignKey("UserID")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired()
+                        .HasConstraintName("FK_{YafQ}Draft_{YafQ}User_UserID");
                 });
 
             modelBuilder.Entity("SpinYaff.Types.Models.ExternalLink", b =>

@@ -721,6 +721,7 @@ enum SpinYaff.Types.Constants.ForumPages
     MoveMessage = 13
     MyAccount = 42
     MyAchievements = 114
+    MyDrafts = 118
     MyFriends = 110
     MyMessages = 111
     MyTopics = 112
@@ -1542,6 +1543,15 @@ interface SpinYaff.Types.Interfaces.Services.IDateTimeService
     System.String FormatTime(System.DateTime dateTime)
     System.TimeSpan TimeOffset { get; }
 
+interface SpinYaff.Types.Interfaces.Services.IDraftService
+    SpinYaff.Types.Models.Draft GetReplyDraft(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+    SpinYaff.Types.Models.Draft GetTopicDraft(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId)
+    System.Threading.Tasks.Task DeleteReplyDraftAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+    System.Threading.Tasks.Task DeleteTopicDraftAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId)
+    System.Threading.Tasks.Task<SpinYaff.Types.Models.Draft> SaveAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32? forumId, System.Int32? topicId, SpinYaff.Types.Objects.DraftData data)
+    System.Threading.Tasks.Task<System.Boolean> DeleteOwnAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 draftId)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.Draft, SpinYaff.Types.Models.Forum, SpinYaff.Types.Models.Topic>>> GetOwnDraftsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+
 interface SpinYaff.Types.Interfaces.Services.IEventLogService
     System.Collections.Generic.Dictionary<System.Int32, System.Int32> CountByType(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.DateTime sinceDate, System.DateTime toDate)
     System.Collections.Generic.List<SpinYaff.Types.Objects.Model.PagedEventLog> ListPaged(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 pageIndex, System.Int32 pageSize, System.DateTime sinceDate, System.DateTime toDate, System.Int32? eventType, System.Boolean spamOnly = default)
@@ -2168,6 +2178,17 @@ class SpinYaff.Types.Models.DeviceSubscription : SpinYaff.Types.Interfaces.Data.
     System.String EndPoint { get; set; }
     System.String P256dh { get; set; }
     System.String UserAgent { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.Draft : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.DateTime Updated { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 UserID { get; set; }
+    System.Int32? ForumID { get; set; }
+    System.Int32? TopicID { get; set; }
+    System.String Description { get; set; }
+    System.String MessageText { get; set; }
+    System.String Subject { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.EventLog : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
@@ -3797,6 +3818,12 @@ class SpinYaff.Types.Objects.Commands.Profiles.UpdateSettingsCommand : System.IE
     static System.Boolean op_Equality(SpinYaff.Types.Objects.Commands.Profiles.UpdateSettingsCommand left, SpinYaff.Types.Objects.Commands.Profiles.UpdateSettingsCommand right)
     static System.Boolean op_Inequality(SpinYaff.Types.Objects.Commands.Profiles.UpdateSettingsCommand left, SpinYaff.Types.Objects.Commands.Profiles.UpdateSettingsCommand right)
     virtual System.Boolean Equals(SpinYaff.Types.Objects.Commands.Profiles.UpdateSettingsCommand other)
+
+class SpinYaff.Types.Objects.DraftData
+    System.String Description { get; set; }
+    System.String Message { get; set; }
+    System.String Subject { get; set; }
+    ctor()
 
 class SpinYaff.Types.Objects.ExternalBacklink : System.IEquatable<SpinYaff.Types.Objects.ExternalBacklink>
     System.String Text { get; init; }
