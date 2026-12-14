@@ -86,17 +86,38 @@ public class MyTopicsModel : ForumPageRegistered
     }
 
     /// <summary>
-    /// The Page_ Load Event.
+    /// Shows the active topics since the last visit, or another list (the Unread Topics button of the start page).
     /// </summary>
-    public  void OnGet()
+    /// <param name="mode">The list (the value of <see cref="TopicListMode"/>), none for the active topics.</param>
+    public void OnGet(int? mode = null)
     {
+        var listMode = mode.HasValue && Enum.IsDefined(typeof(TopicListMode), mode.Value)
+                           ? (TopicListMode)mode.Value
+                           : TopicListMode.Active;
+
         this.Input = new MyTopicsInputModel
         {
-            // default since option is "since last visit"
-            SinceValue = 0
+            TopicModeValue = (int)listMode,
+            SinceValue = GetDefaultSince(listMode)
         };
 
         this.BindData();
+    }
+
+    /// <summary>
+    /// The "since" of a list: the active topics since the last visit, the unread topics of the last month, the
+    /// other lists all topics.
+    /// </summary>
+    /// <param name="mode">The list.</param>
+    /// <returns>The value of the "since" dropdown.</returns>
+    private static int GetDefaultSince(TopicListMode mode)
+    {
+        return mode switch
+            {
+                TopicListMode.Active => 0,
+                TopicListMode.Unread => 31,
+                _ => 9999
+            };
     }
 
     /// <summary>
@@ -119,7 +140,7 @@ public class MyTopicsModel : ForumPageRegistered
         this.ModelState.Clear();
 
         this.Input.TopicModeValue = (int)listMode;
-        this.Input.SinceValue = listMode == TopicListMode.Active ? 0 : 9999;
+        this.Input.SinceValue = GetDefaultSince(listMode);
 
         this.BindData();
     }

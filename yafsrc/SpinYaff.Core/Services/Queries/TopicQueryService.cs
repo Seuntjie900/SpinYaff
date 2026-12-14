@@ -27,6 +27,7 @@ namespace SpinYaff.Core.Services.Queries;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 using SpinYaff.Configuration;
@@ -246,8 +247,35 @@ internal class TopicQueryService : ITopicQueryService, IHaveServiceLocator
                 TopicListMode.Unanswered => repository.ListUnansweredPaged(actor.UserId, since, DateTime.UtcNow, pageIndex, pageSize, readTracking),
                 TopicListMode.Watch => repository.ListWatchedPaged(actor.UserId, since, DateTime.UtcNow, pageIndex, pageSize, readTracking),
                 TopicListMode.User => repository.ListByUserPaged(actor.UserId, since, DateTime.UtcNow, pageIndex, pageSize, readTracking),
+                TopicListMode.Unread => readTracking
+                                            ? repository.ListUnreadPaged(actor.UserId, since, DateTime.UtcNow, pageIndex, pageSize, true)
+                                            : this.GetSessionUnreadTopics(actor, since, pageIndex, pageSize),
                 _ => []
             };
+    }
+
+    /// <summary>
+    /// The unread topics with the read tracking of the session (the board does not track in the database): the
+    /// active topics whose last post is newer than the read time of the session (upstream YAF.NET a43673c6bb).
+    /// </summary>
+    /// <param name="actor">The current user.</param>
+    /// <param name="since">The topics with a post since.</param>
+    /// <param name="pageIndex">The page index.</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <returns>The unread topics.</returns>
+    private List<PagedTopic> GetSessionUnreadTopics(IForumActor actor, DateTime since, int pageIndex, int pageSize)
+    {
+        var readTracking = this.Get<IReadTrackCurrentUser>();
+
+        var unread = this.GetRepository<Topic>()
+            .ListActivePaged(actor.UserId, since, DateTime.UtcNow, 0, 1000, false)
+            .Where(t => t.LastPosted > readTracking.GetForumTopicRead(t.ForumID, t.TopicID, null, null)).ToList();
+
+        var page = unread.Skip(pageIndex * pageSize).Take(pageSize).ToList();
+
+        page.ForEach(t => t.TotalRows = unread.Count);
+
+        return page;
     }
 
     /// <summary>
