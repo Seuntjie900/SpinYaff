@@ -4,7 +4,7 @@
     <id>SpinYaff.Configuration</id>
 	<title>SpinYaff.Configuration</title>
 	<copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
-    <version>5.0.1</version>
+    <version>5.0.2</version>
     <authors>Ingo Herbote</authors>
 	<readme>README.md</readme>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
@@ -15,18 +15,18 @@
     <tags>forums spinyaff yaf yaf.net forum</tags>
     <repository type="git" url="https://github.com/Seuntjie900/SpinYaff" />
     <dependencies>
-		<group targetFramework="net10.0">
-			<dependency id="SpinYaff.Types" version="[5.0.1]" exclude="Build,Analyzers" />
+		<group targetFramework="net11.0">
+			<dependency id="SpinYaff.Types" version="[5.0.2]" exclude="Build,Analyzers" />
 		</group>
     </dependencies>
     <frameworkReferences>
-	    <group targetFramework="net10.0">
+	    <group targetFramework="net11.0">
 		    <frameworkReference name="Microsoft.AspNetCore.App" />
 	    </group>
     </frameworkReferences>
   </metadata>
   <files>
-    <file src="bin\Release\net10.0\SpinYaff.Configuration.dll" target="lib\net10.0\"/>
+    <file src="bin\Release\net11.0\SpinYaff.Configuration.dll" target="lib\net11.0\"/>
 	<file src="..\..\LICENSE.md" target=""/>
     <file src="..\NuGet\README.md" target=""/>
 	<file src="..\spinyaff.png" target=""/>

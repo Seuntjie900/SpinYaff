@@ -46,7 +46,7 @@ gets a new forum session on every request: that is how the forum behaves for a c
 
 ## Running it
 
-Requirements: .NET 10 SDK, Node.js (the forum's build runs `node build.js`), PowerShell 5.1+. Nothing else may use
+Requirements: .NET 11 SDK, Node.js (the forum's build runs `node build.js`), PowerShell 5.1+. Nothing else may use
 port 5180. Measure on an idle machine: stop test runs (`dotnet test`, Playwright/Lighthouse) first.
 
 ```powershell

@@ -78,7 +78,7 @@ The UI tests drive a real browser through the forum: they run the installation w
 - PowerShell (`pwsh`). After the build the project runs `playwright install chromium` to download the browser. If that fails, run it manually:
 
   ```powershell
-  pwsh Tests/SpinYaff.Tests.UITests/bin/Debug/net10.0/playwright.ps1 install chromium
+  pwsh Tests/SpinYaff.Tests.UITests/bin/Debug/net11.0/playwright.ps1 install chromium
   ```
 
 - The ports `8001` (forum) and `2525` (test mail server) must be free
@@ -159,7 +159,7 @@ Other environment variables:
 - **Screenshots** of failed tests: `screenshots/<TestName>.png`
 - **Videos** (with `RecordVideos`): `videos/`
 
-Both folders are created in the output folder of the test project (`Tests/SpinYaff.Tests.UITests/bin/<Configuration>/net10.0`).
+Both folders are created in the output folder of the test project (`Tests/SpinYaff.Tests.UITests/bin/<Configuration>/net11.0`).
 
 ### Without Docker
 
@@ -200,7 +200,7 @@ dotnet test Tests/SpinYaff.Tests.MiddlewareTests/SpinYaff.Tests.MiddlewareTests.
 dotnet test Tests/SpinYaff.Tests.LighthouseTests/SpinYaff.Tests.LighthouseTests.csproj
 ```
 
-The Lighthouse tests need Node.js with `npm install -g lighthouse playwright playwright-lighthouse`. `PageTests` audits the pages a guest can open; `LoggedInPageTests` logs in as `AdminUserName` once, saves the cookies as Playwright storage state and audits all other pages (profile, moderate, admin, host settings, edit user tabs) with it. Pages that need an id (message, user, album, language, ...) are opened by the first matching link on a list page, the test is ignored when there is no such link. The html reports are written to `bin/Debug/net10.0/lighthouse`. A full run takes about half an hour, one page:
+The Lighthouse tests need Node.js with `npm install -g lighthouse playwright playwright-lighthouse`. `PageTests` audits the pages a guest can open; `LoggedInPageTests` logs in as `AdminUserName` once, saves the cookies as Playwright storage state and audits all other pages (profile, moderate, admin, host settings, edit user tabs) with it. Pages that need an id (message, user, album, language, ...) are opened by the first matching link on a list page, the test is ignored when there is no such link. The html reports are written to `bin/Debug/net11.0/lighthouse`. A full run takes about half an hour, one page:
 
 ```bash
 dotnet test Tests/SpinYaff.Tests.LighthouseTests/SpinYaff.Tests.LighthouseTests.csproj --filter "Name=Lighthouse_User_MyAccount"

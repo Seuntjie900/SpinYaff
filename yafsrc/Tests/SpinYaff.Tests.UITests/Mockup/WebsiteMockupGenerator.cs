@@ -439,7 +439,7 @@ public class WebsiteMockupGenerator
 
         if (string.IsNullOrWhiteSpace(assets))
         {
-            // bin/Debug/net10.0 of the ui tests > yafsrc
+            // bin/Debug/net11.0 of the ui tests > yafsrc
             assets = Path.GetFullPath(
                 Path.Combine(
                     TestContext.CurrentContext.TestDirectory,

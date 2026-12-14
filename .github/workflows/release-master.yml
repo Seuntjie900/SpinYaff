@@ -111,7 +111,7 @@ jobs:
       - name: Publish ${{ matrix.name }}
         shell: pwsh
         run: |
-          $publishDir = "yafsrc/SpinYaff/bin/Release/net10.0/publish"
+          $publishDir = "yafsrc/SpinYaff/bin/Release/net11.0/publish"
           if (Test-Path $publishDir) {
             Remove-Item $publishDir -Recurse -Force
           }
@@ -121,14 +121,14 @@ jobs:
       - name: Minify language files
         shell: pwsh
         run: |
-          $languagesDir = "yafsrc/SpinYaff/bin/Release/net10.0/publish/wwwroot/languages/"
+          $languagesDir = "yafsrc/SpinYaff/bin/Release/net11.0/publish/wwwroot/languages/"
           yaf-langmgr $languagesDir -minify
           if ($LASTEXITCODE -ne 0) { throw "yaf-langmgr failed" }
 
       - name: Prepare publish folder for ${{ matrix.name }}
         shell: pwsh
         run: |
-          $publishDir = "yafsrc/SpinYaff/bin/Release/net10.0/publish"
+          $publishDir = "yafsrc/SpinYaff/bin/Release/net11.0/publish"
 
           Copy-Item "yafsrc/SpinYaff/${{ matrix.appsettings }}" "$publishDir/appsettings.json" -Force
           Copy-Item "README.md" "$publishDir/README.md" -Force
@@ -143,7 +143,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path yafsrc/deploy | Out-Null
           $zipName = "${{ matrix.zipPrefix }}-v${{ needs.check-version.outputs.version }}.zip"
-          Compress-Archive -Path "yafsrc/SpinYaff/bin/Release/net10.0/publish/*" -DestinationPath "yafsrc/deploy/$zipName" -Force
+          Compress-Archive -Path "yafsrc/SpinYaff/bin/Release/net11.0/publish/*" -DestinationPath "yafsrc/deploy/$zipName" -Force
 
       - name: Upload ${{ matrix.name }} artifact
         uses: actions/upload-artifact@v7
