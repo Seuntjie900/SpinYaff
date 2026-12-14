@@ -643,5 +643,10 @@ public enum ForumPages
     /// <summary>
     /// The page that warns the author of a post (moderators).
     /// </summary>
-    WarnUser
+    WarnUser,
+
+    /// <summary>
+    /// The canned replies of the moderators.
+    /// </summary>
+    Moderate_CannedReplies
 }

@@ -15,7 +15,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214111050_UserNotes";
+    public override string LastMigrationId => "20261214115716_CannedReplies";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -756,6 +756,38 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex(new[] { "ToUserID" }, "idx_buddy_touserid");
 
                 b.ToTable("{YafQ}Buddy");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.CannedReply", b =>
+            {
+                b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("CannedReplyID")
+                    .HasColumnOrder(0);
+
+                b.Property<int>("BoardID")
+                    .HasColumnType("int")
+                    .HasColumnOrder(1);
+
+                b.Property<string>("Text")
+                    .IsRequired()
+                    .HasMaxLength(4000)
+                    .HasColumnType("nvarchar(4000)")
+                    .HasColumnOrder(3);
+
+                b.Property<string>("Title")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("nvarchar(100)")
+                    .HasColumnOrder(2);
+
+                b.HasKey("ID")
+                    .HasName("PK_{YafQ}CannedReply");
+
+                b.HasIndex(new[] { "BoardID" }, "idx_cannedreply_boardid");
+
+                b.ToTable("{YafQ}CannedReply");
             });
 
         modelBuilder.Entity("SpinYaff.Types.Models.Category", b =>
@@ -3453,6 +3485,16 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.NoAction)
                     .IsRequired()
                     .HasConstraintName("FK_{YafQ}Buddy_{YafQ}User_FromUserID");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.CannedReply", b =>
+            {
+                b.HasOne("SpinYaff.Types.Models.Board", null)
+                    .WithMany()
+                    .HasForeignKey("BoardID")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired()
+                    .HasConstraintName("FK_{YafQ}CannedReply_{YafQ}Board_BoardID");
             });
 
         modelBuilder.Entity("SpinYaff.Types.Models.Category", b =>

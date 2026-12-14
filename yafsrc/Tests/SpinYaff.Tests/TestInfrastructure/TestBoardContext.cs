@@ -174,6 +174,8 @@ public sealed class TestBoardContext : IDisposable
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Moderation.UserNoteService>().As<IUserNoteService>()
                 .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Moderation.CannedReplyService>().As<ICannedReplyService>()
+                .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Social.UserNotificationService>().As<IUserNotificationService>()
                 .InstancePerLifetimeScope();
 

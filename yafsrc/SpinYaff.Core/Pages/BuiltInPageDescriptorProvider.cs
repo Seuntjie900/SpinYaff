@@ -174,6 +174,7 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.Moderate_Forums, "MODERATING" },
         { ForumPages.Moderate_ReportedPosts, "MODERATE_FORUM" },
         { ForumPages.Moderate_UnapprovedPosts, "MODERATE_FORUM" },
+        { ForumPages.Moderate_CannedReplies, "CANNED_REPLIES" },
         { ForumPages.Email, "IM_EMAIL" },
         { ForumPages.PollEdit, "POLLEDIT" },
         { ForumPages.Help, "HELP_INDEX" },
