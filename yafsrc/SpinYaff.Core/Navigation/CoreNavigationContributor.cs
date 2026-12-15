@@ -179,6 +179,9 @@ internal class CoreNavigationContributor(IServiceLocator serviceLocator) : INavi
                              Visible = _ => this.Get<IDatabaseBackupService>().GetSupport().IsSupported
                          };
 
+        // the mails of all boards (upstream YAF.NET 0701c78899)
+        yield return Host(string.Empty, 50, ForumPages.Admin_MailQueue, "admin_MailQueue", "paper-plane");
+
         // it stops the application of all boards
         yield return Host(string.Empty, 60, ForumPages.Admin_RestartApp, "admin_RestartApp", "sync");
 

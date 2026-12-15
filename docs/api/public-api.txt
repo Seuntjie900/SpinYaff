@@ -682,6 +682,7 @@ enum SpinYaff.Types.Constants.ForumPages
     Admin_HostSettings = 44
     Admin_Languages = 82
     Admin_Mail = 58
+    Admin_MailQueue = 125
     Admin_Medals = 59
     Admin_PageAccessEdit = 61
     Admin_PageAccessList = 60
@@ -792,6 +793,11 @@ enum SpinYaff.Types.Constants.InfoMessage
     RegistrationEmail = 3
     RequiresCookies = 8
     Suspended = 2
+
+enum SpinYaff.Types.Constants.MailQueueStatus
+    Failed = 2
+    Pending = 0
+    Sent = 1
 
 enum SpinYaff.Types.Constants.MessageTypes
     danger = 0
@@ -1718,6 +1724,22 @@ interface SpinYaff.Types.Interfaces.Services.IMailAdminService
     System.Collections.Generic.List<System.ValueTuple<System.Int32, System.String, System.Int32>> GetRoles(SpinYaff.Types.Interfaces.Services.IForumActor admin)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Int32>> SendToRoleAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 groupId, System.String subject, System.String body)
 
+interface SpinYaff.Types.Interfaces.Services.IMailQueueAdminService
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.MailQueueOverview> GetOverviewAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 status, System.Int32 pageIndex, System.Int32 pageSize)
+    System.Threading.Tasks.Task<System.Boolean> DeleteAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 id)
+    System.Threading.Tasks.Task<System.Int32> DeleteFailedAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin)
+    System.Threading.Tasks.Task<System.Int32> RetryAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32? id)
+    System.Threading.Tasks.Task<System.ValueTuple<System.Int32, System.DateTime?>> GetWarningsAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin)
+
+interface SpinYaff.Types.Interfaces.Services.IMailQueueProcessor
+    System.Threading.Tasks.Task CleanUpAsync()
+    System.Threading.Tasks.Task<System.Int32> ProcessAsync(System.Threading.CancellationToken cancellationToken = default)
+    System.Void Wake()
+
+interface SpinYaff.Types.Interfaces.Services.IMailSender
+    System.DateTimeOffset? PausedUntil { get; }
+    System.Threading.Tasks.Task SendAsync(System.Collections.Generic.IReadOnlyList<MimeKit.MimeMessage> messages, System.Func<System.Int32, SpinYaff.Types.Objects.MailSendResult, System.Threading.Tasks.Task> onResult, System.Threading.CancellationToken cancellationToken = default)
+
 interface SpinYaff.Types.Interfaces.Services.IMedalAdminService
     SpinYaff.Types.Models.Medal Get(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 medalId)
     SpinYaff.Types.Objects.Commands.Admin.MedalList List(SpinYaff.Types.Interfaces.Services.IForumActor admin)
@@ -2452,6 +2474,21 @@ class SpinYaff.Types.Models.Identity.AspNetUsers<TKey> : SpinYaff.Types.Interfac
 class SpinYaff.Types.Models.IgnoreUser : SpinYaff.Types.Interfaces.Data.IEntity
     System.Int32 IgnoredUserID { get; set; }
     System.Int32 UserID { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.MailQueue : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    SpinYaff.Types.Constants.MailQueueStatus QueueStatus { get; }
+    System.DateTime Created { get; set; }
+    System.DateTime NextAttempt { get; set; }
+    System.DateTime? LockedUntil { get; set; }
+    System.DateTime? SentOn { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 Status { get; set; }
+    System.Int32 Tries { get; set; }
+    System.String LastError { get; set; }
+    System.String Message { get; set; }
+    System.String Subject { get; set; }
+    System.String ToEmail { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.Medal : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID, SpinYaff.Types.Interfaces.IHaveBoardID
@@ -4104,6 +4141,44 @@ class SpinYaff.Types.Objects.Language.Resources
     System.String Code { get; set; }
     System.String Language { get; set; }
     ctor()
+
+class SpinYaff.Types.Objects.MailQueueOverview : System.IEquatable<SpinYaff.Types.Objects.MailQueueOverview>
+    System.Collections.Generic.Dictionary<SpinYaff.Types.Constants.MailQueueStatus, System.Int32> Counts { get; init; }
+    System.Collections.Generic.List<SpinYaff.Types.Models.MailQueue> Mails { get; init; }
+    System.DateTime? PausedUntil { get; init; }
+    System.Int32 MaxMailsPerHour { get; init; }
+    System.Int32 SentLastHour { get; init; }
+    System.Int32 Status { get; init; }
+    System.Int32 Total { get; init; }
+    System.Void Deconstruct(out System.Int32 Status, out System.Collections.Generic.List<SpinYaff.Types.Models.MailQueue> Mails, out System.Int32 Total, out System.Collections.Generic.Dictionary<SpinYaff.Types.Constants.MailQueueStatus, System.Int32> Counts, out System.DateTime? PausedUntil, out System.Int32 MaxMailsPerHour, out System.Int32 SentLastHour)
+    ctor(System.Int32 Status, System.Collections.Generic.List<SpinYaff.Types.Models.MailQueue> Mails, System.Int32 Total, System.Collections.Generic.Dictionary<SpinYaff.Types.Constants.MailQueueStatus, System.Int32> Counts, System.DateTime? PausedUntil, System.Int32 MaxMailsPerHour, System.Int32 SentLastHour)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.MailQueueOverview original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.MailQueueOverview left, SpinYaff.Types.Objects.MailQueueOverview right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.MailQueueOverview left, SpinYaff.Types.Objects.MailQueueOverview right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.MailQueueOverview other)
+
+enum SpinYaff.Types.Objects.MailSendOutcome
+    Permanent = 1
+    Sent = 0
+    Temporary = 2
+    Throttled = 3
+
+sealed class SpinYaff.Types.Objects.MailSendResult : System.IEquatable<SpinYaff.Types.Objects.MailSendResult>
+    SpinYaff.Types.Objects.MailSendOutcome Outcome { get; init; }
+    System.Boolean Equals(SpinYaff.Types.Objects.MailSendResult other)
+    System.Exception Error { get; init; }
+    System.Void Deconstruct(out SpinYaff.Types.Objects.MailSendOutcome Outcome, out System.Exception Error)
+    ctor(SpinYaff.Types.Objects.MailSendOutcome Outcome, System.Exception Error = default)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.MailSendResult left, SpinYaff.Types.Objects.MailSendResult right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.MailSendResult left, SpinYaff.Types.Objects.MailSendResult right)
 
 class SpinYaff.Types.Objects.MessageReporter : System.IEquatable<SpinYaff.Types.Objects.MessageReporter>
     SpinYaff.Types.Models.User User { get; init; }

@@ -376,6 +376,15 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
 
         await BoardContext.Current.GetRepository<Active>().DeleteAsync(x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<Activity>().DeleteAsync(x => x.FromUserID == user.ID || x.UserID == user.ID);
+
+        // the mails to the user that are not sent yet or failed (not when another user has the address)
+        if (user.Email.IsSet()
+            && !await BoardContext.Current.GetRepository<User>().ExistsAsync(x => x.Email == user.Email && x.ID != user.ID))
+        {
+            await BoardContext.Current.GetRepository<MailQueue>().DeleteAsync(
+                x => x.ToEmail == user.Email && x.Status != (int)MailQueueStatus.Sent);
+        }
+
         await BoardContext.Current.GetRepository<EventAttendee>().DeleteAsync(x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<ScheduledTopic>().DeleteAsync(x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<Draft>().DeleteAsync(x => x.UserID == user.ID);
