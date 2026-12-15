@@ -4,7 +4,8 @@
     <id>SpinYaff.Data.EF.MySql</id>
     <title>SpinYaff.Data.EF.MySql</title>
     <copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
-    <version>5.0.2</version>
+    <!-- prerelease until Oracle ships a stable MySql.EntityFrameworkCore for EF Core 11: a stable package cannot depend on a preview (NU5104); updateVersionNumber keeps the suffix -->
+    <version>5.0.2-preview</version>
     <authors>Ingo Herbote</authors>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <readme>README.md</readme>

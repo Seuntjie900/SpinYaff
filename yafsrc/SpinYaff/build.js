@@ -83,7 +83,7 @@ const versionReplacements = [
 			'../ServiceStack/Directory.Build.props',
 			'../Tests/Directory.Build.props',
 			'../SpinYaff.UI/SpinYaff.RazorPages/SpinYaff.RazorPages.csproj',
-			'../SpinYaff.UI/YAFNET.UI.Chat/YAFNET.UI.Chat.csproj'
+			'../SpinYaff.UI/SpinYaff.UI.Chat/SpinYaff.UI.Chat.csproj'
 		],
 		patterns: [
 			[/Version>([\d.]+)<\//, `Version>${pkg.version}</`],
@@ -98,7 +98,8 @@ const versionReplacements = [
 			'../SpinYaff.Web/SpinYaff.Web.nuspec'
 		],
 		patterns: [
-			[/version>([\d.]+)<\//, `version>${pkg.version}</`]
+			// a prerelease suffix (e.g. -preview of the MySQL package) is kept
+			[/version>([\d.]+)(-[\w.]+)?<\//, `version>${pkg.version}$2</`]
 		]
 	},
 	{

@@ -177,7 +177,8 @@ jobs:
           $nuspecs = Get-ChildItem -Path yafsrc -Recurse -Filter "SpinYaff.*.nuspec"
           foreach ($file in $nuspecs) {
             $content = Get-Content $file.FullName -Raw
-            if ($content -notmatch "<version>$([regex]::Escape($expected))</version>") {
+            # a prerelease suffix is allowed: the MySQL package is a preview until its EF Core provider is stable
+            if ($content -notmatch "<version>$([regex]::Escape($expected))(-[\w.]+)?</version>") {
               throw "Version mismatch in $($file.FullName): expected $expected. Run 'npm run updateVersionNumber' and commit before releasing."
             }
           }
