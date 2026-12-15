@@ -1347,6 +1347,18 @@
             "#text": " активных запросов с этого IP-адреса"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Сообщения"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Сообщения за последние 30 дней"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Новые темы"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Одобрить пользователя"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Тем в день:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "За последние 30 дней сообщений нет."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Самые активные форумы (30 дней)"
           },
           {
             "@tag": "UP_TO_DATE",

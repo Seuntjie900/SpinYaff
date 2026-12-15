@@ -1347,6 +1347,18 @@
             "#text": " активни заявки от този IP адрес"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Публикации"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Публикации през последните 30 дни"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Нови теми"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Одобряване на потребител"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Теми на ден:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Няма публикации през последните 30 дни."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Най-активни форуми (30 дни)"
           },
           {
             "@tag": "UP_TO_DATE",

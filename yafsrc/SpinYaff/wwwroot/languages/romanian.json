@@ -1347,6 +1347,18 @@
             "#text": " cereri active pentru această adresă IP"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Mesaje"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Mesaje în ultimele 30 de zile"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Subiecte noi"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Aprobați utilizatorul"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Subiecte pe zi:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Niciun mesaj în ultimele 30 de zile."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Cele mai active forumuri (30 de zile)"
           },
           {
             "@tag": "UP_TO_DATE",

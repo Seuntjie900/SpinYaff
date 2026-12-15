@@ -1347,6 +1347,18 @@
             "#text": " actieve verzoeken voor dit IP-adres"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Berichten"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Berichten in de laatste 30 dagen"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Nieuwe onderwerpen"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Gebruiker goedkeuren"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Topics per dag:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Geen berichten in de laatste 30 dagen."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Meest actieve forums (30 dagen)"
           },
           {
             "@tag": "UP_TO_DATE",

@@ -1347,6 +1347,18 @@
             "#text": " aktiva förfrågningar för denna IP-adress"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Inlägg"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Inlägg de senaste 30 dagarna"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Nya ämnen"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Godkänn användare"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Ämnen per dag:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Inga inlägg de senaste 30 dagarna."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Mest aktiva forum (30 dagar)"
           },
           {
             "@tag": "UP_TO_DATE",

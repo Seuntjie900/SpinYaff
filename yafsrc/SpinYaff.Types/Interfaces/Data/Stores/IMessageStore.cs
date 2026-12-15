@@ -443,4 +443,13 @@ internal interface IMessageStore
     /// <param name="before">The time, or <c>null</c> for the first post.</param>
     /// <returns>The time, <c>null</c> when there is no such post.</returns>
     Task<DateTime?> GetPostedTimeAsync(int topicId, DateTime? before);
+
+    /// <summary>
+    /// Gets the approved, not deleted posts of a board since a time: the time, the forum and whether it is the first
+    /// post of its topic (the activity charts of the admin dashboard, upstream YAF.NET 4841c049e9 and 2679228a4a).
+    /// </summary>
+    /// <param name="boardId">The board.</param>
+    /// <param name="since">The first time (UTC).</param>
+    /// <returns>One entry for every post.</returns>
+    Task<List<(DateTime Posted, int ForumId, bool IsFirst)>> GetPostActivityAsync(int boardId, DateTime since);
 }

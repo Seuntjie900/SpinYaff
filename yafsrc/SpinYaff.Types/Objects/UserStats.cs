@@ -56,4 +56,19 @@ public class UserStats
     /// </summary>
     /// <value>The new user registrations.</value>
     public IEnumerable<StatsData> Registrations { get; set; }
+
+    /// <summary>
+    /// Gets or sets the posts of the last 30 days (by day).
+    /// </summary>
+    public IEnumerable<StatsData> Posts { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the new topics of the last 30 days (by day).
+    /// </summary>
+    public IEnumerable<StatsData> Topics { get; set; } = [];
+
+    /// <summary>
+    /// Gets or sets the forums with the most posts of the last 30 days.
+    /// </summary>
+    public IEnumerable<StatsData> TopForums { get; set; } = [];
 }

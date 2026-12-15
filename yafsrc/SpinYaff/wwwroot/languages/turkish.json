@@ -1347,6 +1347,18 @@
             "#text": " aktif istek (bu IP adresi için)"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "İletiler"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Son 30 gündeki iletiler"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Yeni konular"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Kullanıcıyı onayla"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Günlük konu sayısı:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Son 30 günde ileti yok."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "En etkin forumlar (30 gün)"
           },
           {
             "@tag": "UP_TO_DATE",

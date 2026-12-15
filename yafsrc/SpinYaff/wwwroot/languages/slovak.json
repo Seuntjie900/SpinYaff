@@ -1347,6 +1347,18 @@
             "#text": " aktívnych požiadaviek z tejto IP adresy"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Príspevky"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Príspevky za posledných 30 dní"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Nové témy"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Schváliť používateľa"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Tém za deň:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Za posledných 30 dní žiadne príspevky."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Najaktívnejšie fóra (30 dní)"
           },
           {
             "@tag": "UP_TO_DATE",
