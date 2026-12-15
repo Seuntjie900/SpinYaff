@@ -23,6 +23,8 @@
  */
 
 using System;
+using System.IO;
+using System.Linq;
 
 using Autofac.Extensions.DependencyInjection;
 
@@ -31,10 +33,12 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Rewrite;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Options;
 
 using UAParser.Extensions;
 
+using SpinYaff.Core.Extensibility;
 using SpinYaff.Core.Middleware;
 using SpinYaff.Types;
 using SpinYaff.Types.Objects;
@@ -100,6 +104,8 @@ public static class IApplicationBuilderExtensions
                     }
                 }
             });
+
+            UsePluginStaticFiles(app);
 
             app.UseSession();
 
@@ -208,6 +214,8 @@ public static class IApplicationBuilderExtensions
                 app.UseRewriter(rewriteOptions);
             }
 
+            UsePluginStaticFiles(app);
+
             var localizationOptions = RequestLocalizationHelper.SetForumCultures(new RequestLocalizationOptions());
 
             app.UseWhen(
@@ -276,6 +284,27 @@ public static class IApplicationBuilderExtensions
     /// Sets the static configuration of the forum.
     /// </summary>
     /// <param name="boardConfiguration">The board configuration.</param>
+    /// <summary>
+    /// Serves the static files of the plugins: the wwwroot folder next to a plugin assembly at /plugins/{name}/.
+    /// </summary>
+    /// <param name="app">The application builder.</param>
+    private static void UsePluginStaticFiles(IApplicationBuilder app)
+    {
+        foreach (var plugin in ForumPlugins.Plugins.Where(p => Directory.Exists(p.WebRootFolder)))
+        {
+            app.UseStaticFiles(
+                new StaticFileOptions
+                {
+                    FileProvider = new PhysicalFileProvider(plugin.WebRootFolder),
+                    RequestPath = $"/plugins/{plugin.Name}",
+                    OnPrepareResponse = ctx => ctx.Context.Response.Headers.CacheControl =
+                                                   ctx.Context.Request.Query.ContainsKey("v")
+                                                       ? "public, max-age=31536000, immutable"
+                                                       : "public, max-age=604800"
+                });
+        }
+    }
+
     private static void SetConfig(BoardConfiguration boardConfiguration)
     {
         // Database Connection String

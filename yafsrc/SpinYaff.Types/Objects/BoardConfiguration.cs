@@ -292,4 +292,14 @@ public class BoardConfiguration
     /// ** Defaults to: Lucene  **
     /// </summary>
     public SearchProvider SearchProvider { get; set; } = SearchProvider.Lucene;
+
+    /// <summary>
+    /// The folder of the plugins: class libraries (dll) with forum extensions (IForumExtension) that are loaded when
+    /// the application starts. A relative path is relative to the application folder. One sub folder per plugin
+    /// keeps the dependencies of the plugins apart.
+    ///
+    /// ** Defaults to: 'Plugins'  **
+    /// </summary>
+    /// <value>The plugins folder.</value>
+    public string PluginsFolder { get; set; } = "Plugins";
 }
