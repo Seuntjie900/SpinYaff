@@ -77,6 +77,15 @@ internal static class YafModel
         modelBuilder.ApplyConfiguration(new GroupPageAccessConfiguration(names));
         modelBuilder.ApplyConfiguration(new ExternalLinkConfiguration(names));
         modelBuilder.ApplyConfiguration(new UserNotificationPreferenceConfiguration(names));
+        modelBuilder.ApplyConfiguration(new MailQueueConfiguration(names));
+        modelBuilder.ApplyConfiguration(new TopicEventConfiguration(names));
+        modelBuilder.ApplyConfiguration(new EventAttendeeConfiguration(names));
+        modelBuilder.ApplyConfiguration(new ScheduledTopicConfiguration(names));
+        modelBuilder.ApplyConfiguration(new CannedReplyConfiguration(names));
+        modelBuilder.ApplyConfiguration(new DraftConfiguration(names));
+        modelBuilder.ApplyConfiguration(new BookmarkConfiguration(names));
+        modelBuilder.ApplyConfiguration(new UserWarningConfiguration(names));
+        modelBuilder.ApplyConfiguration(new UserNoteConfiguration(names));
         modelBuilder.ApplyConfiguration(new UserForumConfiguration(names));
         modelBuilder.ApplyConfiguration(new PrivateMessageConfiguration(names));
         modelBuilder.ApplyConfiguration(new ReplaceWordsConfiguration(names));
@@ -102,6 +111,7 @@ internal static class YafModel
         modelBuilder.ApplyConfiguration(new AspNetRolesConfiguration(names));
         modelBuilder.ApplyConfiguration(new AspNetUserClaimsConfiguration(names));
         modelBuilder.ApplyConfiguration(new AspNetUserLoginsConfiguration(names));
+        modelBuilder.ApplyConfiguration(new AspNetUserPasskeysConfiguration(names));
         modelBuilder.ApplyConfiguration(new AspNetUserRolesConfiguration(names));
         modelBuilder.ApplyConfiguration(new VAccessConfiguration(names));
         modelBuilder.ApplyConfiguration(new VaccessGroupConfiguration(names));

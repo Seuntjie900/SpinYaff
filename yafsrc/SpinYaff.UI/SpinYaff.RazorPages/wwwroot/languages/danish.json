@@ -759,6 +759,10 @@
             "#text": "Viser/redigerer e-mails"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Viser mailkøen"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Viser/redigerer medaljer"
           },
@@ -879,6 +883,10 @@
             "#text": "Redigerer sine ignorerede brugere og blokeringsindstillinger"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Ser kalenderen"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Ændrer adgangskode"
           },
@@ -979,12 +987,20 @@
             "#text": "Viser medlemslisten"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Fletter et emne"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Viser private beskeder"
           },
           {
             "@tag": "MESSAGEHISTORY",
             "#text": "Viser historikken for et indlæg"
+          },
+          {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Administrerer standardsvarene"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1017,6 +1033,14 @@
           {
             "@tag": "MYACHIEVEMENTS",
             "#text": "Ser sine præstationer"
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Ser sine kladder"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Ser sine bogmærker"
           },
           {
             "@tag": "MYTOPICS",
@@ -1087,6 +1111,10 @@
             "#text": "Bruger søgning"
           },
           {
+            "@tag": "SPLITTOPIC",
+            "#text": "Opdeler et emne"
+          },
+          {
             "@tag": "SUBSCRIPTIONS",
             "#text": "Viser notifikationsindstillinger"
           },
@@ -1105,6 +1133,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Viser info om tak"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Advarer et medlem"
           }
         ]
       },
@@ -1315,6 +1347,18 @@
             "#text": " aktive anmodninger fra denne IP-adresse"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Indlæg"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Indlæg de sidste 30 dage"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Nye emner"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Godkend bruger"
           },
@@ -1395,6 +1439,18 @@
             "#text": "Statistik for"
           },
           {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-mail(s) kunne ikke sendes."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Mailserveren begrænser afsendelsen, de ventende e-mails sendes efter {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Vis mailkøen"
+          },
+          {
             "@tag": "MSG_MESSAGE_SEND",
             "#text": "Bekræftelsesmail blev sendt igen til brugeren."
           },
@@ -1457,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Emner pr. dag:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Ingen indlæg de sidste 30 dage."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Mest aktive fora (30 dage)"
           },
           {
             "@tag": "UP_TO_DATE",
@@ -2524,6 +2588,18 @@
             "#text": "1 uge"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Opret favicon og app-ikoner ud fra dette logo"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Baggrund"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Erstatter favicon, ikonerne for den installerede app og dens startskærme i mappen assets. De bruges af hele webstedet (alle boards)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Tillad afsendelse af sammendrag via e-mail til brugere:"
           },
@@ -2656,6 +2732,14 @@
             "#text": "Fjern copyright-oplysningerne og linket tilbage til YAF fra sidefoden i hele dit forumdomæne."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Opret app-ikoner"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Opretter favicon, ikonerne for den installerede app og dens startskærme i mappen assets ud fra boardets nuværende logo. De bruges af hele webstedet (alle boards)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Udvidet"
           },
@@ -2674,6 +2758,34 @@
           {
             "@tag": "MSG_DIGEST_HOURS",
             "#text": "Antallet af timer mellem afsendelse af sammendraget skal være mindst 1."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon og app-ikonerne blev oprettet ud fra det."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon og app-ikonerne blev oprettet ud fra det nuværende logo."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Favicon og app-ikonerne kunne ikke oprettes, se hændelsesloggen."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Filen er ikke et billede, som forummet kan bruge. Vælg et PNG-, JPG-, GIF-, WebP- eller SVG-billede."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Det nuværende logo er ikke et PNG-, JPG-, GIF- eller WebP-billede, ikonerne kan ikke oprettes ud fra det. Upload først logoet som et sådant billede."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Billedet er for stort, højst {0} MB og {1} × {1} pixels er tilladt."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logoet blev uploadet og er nu boardets logo."
           },
           {
             "@tag": "MSG_SAVED",
@@ -2710,6 +2822,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Skal en bruger modtage en e-mail, når brugeren tildeles en medalje."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Upload logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logobillede"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Et PNG-, JPG-, GIF-, WebP- eller SVG-billede, højst {0} MB og {1} × {1} pixels. Det gemmes i mappen images/Logos og bliver boardets logo."
           }
         ]
       },
@@ -3095,6 +3219,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Rediger profildefinition"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Synlig for"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Hvem der ser værdien i profilen og i brugeroplysningerne ved indlæggene. Medlemmet og administratorerne ser den altid."
           }
         ]
       },
@@ -3412,6 +3544,26 @@
       {
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
+          {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Lås emner efter dage uden indlæg"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Emner uden nyt indlæg i dette antal dage låses automatisk (kontrolleres hver time). Fastgjorte emner og meddelelser forbliver åbne. Tom eller 0: aldrig."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Aldrig"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Lås løste emner efter dage"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "Emner med et markeret svar låses automatisk dette antal dage efter deres seneste indlæg. Tom eller 0: aldrig."
+          },
           {
             "@tag": "CATEGORY",
             "#text": "Kategori:"
@@ -5122,6 +5274,46 @@
             "#text": "Maksimal størrelse for avatarer i bytes."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar for brugere uden avatar:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Initialer"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (GitHub-stil)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixel"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmor"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Ringe"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Solnedgang"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Ansigt"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Billedet af brugere, der ikke har deres egen avatar (uploadet eller fra galleriet). Hver bruger får altid det samme billede."
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Tillad upload af brugeravatar:"
           },
@@ -5463,7 +5655,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Forbudt"
+            "#text": "Kun administratorer"
           },
           {
             "@tag": "FORCE_SEARCHINDED",
@@ -5554,6 +5746,10 @@
             "#text": "Indstillinger for beskednotifikationer"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Nye medlemmer"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Indstillinger for adgangskodestyrke"
           },
@@ -5592,6 +5788,10 @@
           {
             "@tag": "HEADER_SYNDICATION",
             "#text": "Syndikeringsfeedindstillinger"
+          },
+          {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Advarsler"
           },
           {
             "@tag": "HOST_ADVERTS",
@@ -5922,6 +6122,66 @@
             "#text": "Maks. tilladt længde for brugernavn eller visningsnavn."
           },
           {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Begrænsninger for nye medlemmer mod spambots og spammere. Administratorer og moderatorer er aldrig nye. Med 0 for indlæg og dage er ingen nye, og begrænsningerne er slået fra."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Ny i antal dage:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Et medlem er nyt i så mange dage efter registreringen (0: dage tæller ikke)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Vis begrænsningerne:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Nye medlemmer ser øverst på siderne deres begrænsninger, og hvornår de slutter (de kan skjule beskeden indtil næste besøg)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Ingen links:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Nye medlemmer kan ikke poste links eller billeder fra andre sider (i indlæg og signaturen)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Ingen private beskeder:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Nye medlemmer kan ikke sende private beskeder."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Ingen upload:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Nye medlemmer kan ikke uploade vedhæftede filer."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Ny indtil antal indlæg:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Et medlem er nyt, så længe det har færre indlæg end dette (0: indlæg tæller ikke)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Indlæg pr. dag:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Det højeste antal emner og svar, et nyt medlem kan skrive på 24 timer (0: ingen grænse)."
+          },
+          {
             "@tag": "NOFOLLOW_LINKTAGS",
             "#text": "Brug \"NoFollow\"-tag i links:"
           },
@@ -6230,6 +6490,14 @@
             "#text": "Indtast en positiv eller en negativ værdi i minutter mellem -720 og 720, hvis serverens UTC-tidsværdi er forkert:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Vis kalender:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Hvem der ser kalenderlinket i sidehovedet og kalenderen med emnernes begivenheder."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Vis aktive diskussioner:"
           },
@@ -6395,7 +6663,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Hvis markeret, bruges klientbiblioteket \"Time Ago\" til at vise \"relative tider\" for brugere i stedet for UTC og/eller upræcise servertider."
+            "#text": "Hvis markeret, vises datoer som relative tider (f.eks. \"5 minutter siden\"), der opdateres i browseren uden at genindlæse siden, ellers som dato og klokkeslæt."
           },
           {
             "@tag": "SHOW_RENDERTIME",
@@ -6698,6 +6966,30 @@
             "#text": "Tillad visning af andre brugeres profiler for:"
           },
           {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Dage en advarsels point tæller"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderatoren kan ændre det for hver advarsel. 0: pointene tæller altid."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Dage for suspenderingen"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Antal dage et medlem suspenderes, når advarselspointene er nået."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Advarselspoint der suspenderer et medlem"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Når de aktive point fra et medlems advarsler når dette tal, bliver medlemmet suspenderet. 0: advarsler suspenderer aldrig."
+          },
+          {
             "@tag": "WELCOME_NOTIFICATION",
             "#text": "Send velkomstbesked til nye brugere:"
           },
@@ -6846,6 +7138,127 @@
           {
             "@tag": "MSG_NO_RECIPIENTS",
             "#text": "Ingen modtog e-mailen, den valgte rolle har ingen brugere med en e-mailadresse."
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Slet denne e-mail? Den bliver ikke sendt."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Slet alle mislykkede e-mails? De bliver ikke sendt."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Sat i kø"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Slet mislykkede e-mails"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ingen e-mails"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Der er ingen e-mails på denne liste."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Hver e-mail fra forummet gemmes først her og sendes i baggrunden. En e-mail, som mailserveren ikke kan modtage nu, sendes igen senere (i 3 dage), en e-mail, som mailserveren afviser (f.eks. en ukendt adresse), mislykkes med det samme. Sendte e-mails gemmes i 2 dage uden indhold, mislykkede i 30 dage."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Seneste fejl"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} af {1} e-mails sendt i den seneste time (MaxMailsPerHour i mailkonfigurationen)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "E-mailen er slettet."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} mislykkede e-mail(s) slettet."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "E-mailen kan ikke sendes igen, den er allerede sendt eller slettet."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "E-mailen bliver sendt."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-mail(s) bliver sendt."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Næste forsøg"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Mailserveren begrænser afsendelsen (f.eks. hostens grænse pr. time): de ventende e-mails sendes efter {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Send nu"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Send alle nu"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Sender de ventende og de mislykkede e-mails nu (f.eks. efter at mailindstillingerne er rettet)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Sendt"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Statusser"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Alle"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Mislykkede"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Venter"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Sendt"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mailkø"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Til"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Forsøg"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} forsøg"
           }
         ]
       },
@@ -8234,6 +8647,10 @@
             "#text": "Mail"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Mailkø"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Medaljer"
           },
@@ -8746,6 +9163,59 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Bogmærk dette indlæg"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Indlægget blev bogmærket."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Bogmærket"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ingen bogmærker endnu"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Du har ingen bogmærker. Klik på bogmærkeikonet ved siden af et indlægs nummer for at gemme indlægget her."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Note"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Tilføj en note (valgfrit)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Noten blev gemt."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Fjern bogmærke"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Bogmærket blev fjernet."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Gem note"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mine bogmærker"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -8996,6 +9466,127 @@
         ]
       },
       {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Tilføj begivenhed"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Emnets dato (et møde, en udgivelse, ...): den vises over indlæggene og i kalenderen, medlemmer kan melde, at de kommer."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Føj til kalender"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Hele dagen (kun datoerne)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "og {0} mere"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Du er på listen over medlemmer, der kommer."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Du er ikke længere på listen over medlemmer, der kommer."
+          },
+          {
+            "@tag": "END",
+            "#text": "Slut (valgfri)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Begivenhedens slutning er før dens start."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Tom: begivenheden har kun en start."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Afsluttet"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Begivenhed"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Begivenheder denne måned"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} kommer:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Jeg kommer"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Sted (valgfri)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "En adresse eller et link (f.eks. et onlinemøde)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Angiv venligst begivenhedens start."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Næste måned"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Der er ingen begivenheder i denne måned."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Ingen kommer endnu."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Ingen kom."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Jeg kommer ikke"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Forrige måned"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Et planlagt emne får sin begivenhed, når det er udgivet: rediger da det første indlæg."
+          },
+          {
+            "@tag": "START",
+            "#text": "Start"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "I dag"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} kom:"
+          }
+        ]
+      },
+      {
         "@name": "CALENDER",
         "Resource": [
           {
@@ -9045,6 +9636,63 @@
           {
             "@tag": "9",
             "#text": "september"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Standardsvar"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Svar, som moderatorerne ofte bruger. På svarsiden indsætter knappen \"Standardsvar\" dem i beskeden."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Titel"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Tekst"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Svarets tekst (BB-kode)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Tilføj standardsvar"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Gem"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Slet"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Standardsvar gemt."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Standardsvar slettet."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Slet standardsvaret {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Et standardsvar skal have en titel og en tekst."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Et forum kan højst have {0} standardsvar."
           }
         ]
       },
@@ -11035,6 +11683,91 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Slet denne kladde?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Slet dette planlagte emne?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Udgiv dette emne nu?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Skriv videre"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Slet"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Kladden blev slettet."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Rediger"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Tilbage til siden for nyt emne (som forummets kladde): ret emnet og vælg tidspunktet igen"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ingen kladder"
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nyt emne i"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Du har ingen kladder. Et nyt emne eller et svar gemmes som kladde, mens du skriver det, indtil du sender det."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(intet emne)"
+          },
+          {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Udgives"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Emnet kunne ikke udgives: du kan ikke længere skrive i forummet."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Udgiv nu"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Svar på"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Gemt"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Det planlagte emne blev slettet."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Planlagte emner"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mine kladder"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -11365,6 +12098,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Dine data"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Hent mine data"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Hent en kopi af de data, forummet gemmer om dig: din konto og profil, dine emner og indlæg, private beskeder, bogmærker, kladder, abonnementer, venner og de filer, du har uploadet. Du får en ZIP-fil med dataene som JSON og dine filer."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Deaktiver totrinsgodkendelse"
           },
@@ -11383,6 +12128,66 @@
           {
             "@tag": "INFO",
             "#text": "<li>Åbn din Authenticator-app, og tilføj en ny konto</li><li>Scan QR-koden, eller indtast opsætningskoden manuelt</li><li>Indtast valideringskoden fra din Authenticator</li><li>Klik for at <i>Slå totrinsgodkendelse til</i></li>"
+          },
+          {
+            "@tag": "PASSKEY",
+            "#text": "Adgangsnøgle"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Adgangsnøgler"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Log ind uden adgangskode: med fingeraftryk, ansigt eller PIN-kode på din enhed eller med en sikkerhedsnøgle. Adgangsnøglen bliver på enheden, forummet gemmer kun dens offentlige nøgle."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Tilføj en adgangsnøgle"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Adgangsnøglen er tilføjet. Du kan nu logge ind med den."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Tilføjet:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Adgangsnøglen kunne ikke tilføjes. Prøv igen."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Sidst brugt:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Du kan højst have {0} adgangsnøgler. Fjern en først."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Navn på den nye adgangsnøgle"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "f.eks. Min telefon"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "aldrig"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Fjern"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Adgangsnøglen er fjernet."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Denne browser understøtter ikke adgangsnøgler."
           },
           {
             "@tag": "SETTINGS_SAVED",
@@ -12093,7 +12898,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Nogle emner er vigtigere end andre:</p>\r\n<ul>\r\n<li><strong>Fastgjorte emner</strong> bliver øverst i emnelisten i deres forum, f.eks. forummets regler eller ofte stillede spørgsmål.</li>\r\n<li><strong>Meddelelser</strong> er vigtig information, de vises også øverst i emnelisten og er markeret med et mærke.</li>\r\n</ul>\r\n<p>Hvem der må oprette dem, fastlægger administratoren (som regel moderatorerne og administratorerne). De vælger det med <strong>[[POSTMESSAGE.PRIORITY]]</strong>, når de skriver eller redigerer emnet. Du kan svare på fastgjorte emner og meddelelser som på ethvert andet emne, medmindre emnet er låst.</p>\r\n<h3 class=\"h6 mt-3\">Meddelelser for hele forummet</h3>\r\n<p>Administratoren kan også vise en meddelelse på hver side i forummet, f.eks. om planlagt vedligeholdelse. Du kan lukke den med knappen til højre for den.</p>"
+            "#text": "<p>Nogle emner er vigtigere end andre:</p>\r\n<ul>\r\n<li><strong>Fastgjorte emner</strong> bliver øverst i emnelisten i deres forum, f.eks. forummets regler eller ofte stillede spørgsmål.</li>\r\n<li><strong>Meddelelser</strong> er vigtig information, de vises også øverst i emnelisten og er markeret med et mærke.</li>\r\n</ul>\r\n<p>Hvem der må oprette dem, fastlægger administratoren (som regel moderatorerne og administratorerne). De vælger det med <strong>[[POSTMESSAGE.PRIORITY]]</strong>, når de skriver eller redigerer emnet. Du kan svare på fastgjorte emner og meddelelser som på ethvert andet emne, medmindre emnet er låst.</p><p>Med <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> bliver emnet et normalt emne igen på det tidspunkt. Med <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (i indstillingerne for et nyt emne) skriver de emnet nu, og det udgives på det valgte tidspunkt; indtil da står det i <strong>[[TOOLBAR.MYDRAFTS]]</strong>, hvor det kan udgives med det samme, redigeres eller slettes.</p>\r\n<h3 class=\"h6 mt-3\">Meddelelser for hele forummet</h3>\r\n<p>Administratoren kan også vise en meddelelse på hver side i forummet, f.eks. om planlagt vedligeholdelse. Du kan lukke den med knappen til højre for den.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12149,7 +12954,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Du kan redigere og slette dine egne indlæg, hvis forummet tillader det. Åbn indlæggets menu (de tre prikker øverst til højre), og vælg <strong>[[BUTTON.BUTTON_EDIT]]</strong> eller <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Det er ikke muligt i låste emner, og administratoren kan begrænse det til et antal dage efter, at indlægget er skrevet.</p>\r\n<h3 class=\"h6 mt-3\">Redigering</h3>\r\n<p>Redigeringssiden er som siden for et nyt indlæg. Hvis du har oprettet emnet, kan du også ændre dets emnelinje, beskrivelse og tags. Indtast en <strong>[[POSTMESSAGE.EDITREASON]]</strong> for at fortælle læserne, hvad du har ændret.</p>\r\n<p>Hvis du redigerer et indlæg et stykke tid efter, at du skrev det, viser indlægget, hvem der redigerede det, hvornår og hvorfor. De tidligere versioner gemmes, se <a href=\"[[help:history]]\">Beskedhistorik</a>. Moderatorer kan også redigere dine indlæg, indlægget viser så, at det er redigeret af en moderator.</p>\r\n<h3 class=\"h6 mt-3\">Sletning</h3>\r\n<p>Indtast en <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong>, og klik på <strong>[[DELETEMESSAGE.DELETE]]</strong>. Indlægget bliver ikke fjernet helt: dets plads i emnet viser, at det er slettet. Du kan gendanne det med <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> i samme menu, medmindre en moderator har slettet det.</p>\r\n<p>Kun moderatorer kan slette hele emner, og kun administratorer kan fjerne indlæg permanent.</p>"
+            "#text": "<p>Du kan redigere og slette dine egne indlæg, hvis forummet tillader det. Åbn indlæggets menu (de tre prikker øverst til højre), og vælg <strong>[[BUTTON.BUTTON_EDIT]]</strong> eller <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Det er ikke muligt i låste emner, og administratoren kan begrænse det til et antal dage efter, at indlægget er skrevet.</p>\r\n<h3 class=\"h6 mt-3\">Redigering</h3>\r\n<p>Redigeringssiden er som siden for et nyt indlæg. Hvis du har oprettet emnet, kan du også ændre dets emnelinje, beskrivelse og tags. Indtast en <strong>[[POSTMESSAGE.EDITREASON]]</strong> for at fortælle læserne, hvad du har ændret.</p>\r\n<p>Hvis du redigerer et indlæg et stykke tid efter, at du skrev det, viser indlægget, hvem der redigerede det, hvornår og hvorfor. De tidligere versioner gemmes, se <a href=\"[[help:history]]\">Beskedhistorik</a>. Moderatorer kan også redigere dine indlæg, indlægget viser så, at det er redigeret af en moderator.</p><h3 class=\"h6 mt-3\">Wiki-indlæg</h3><p>Med <strong>[[POSTS.WIKI_MAKE]]</strong> i menuen for dit indlæg (moderatorer: for ethvert indlæg) kan alle medlemmer, der kan svare i forummet, redigere indlægget, f.eks. en liste med links eller en vejledning, som medlemmerne holder opdateret. Indlægget viser mærket <strong>[[POSTS.WIKI]]</strong> og navnet på det medlem, der sidst redigerede det; alle versioner gemmes i beskedhistorikken. Emnets titel og tags forbliver hos emnets opretter og moderatorerne.</p>\r\n<h3 class=\"h6 mt-3\">Sletning</h3>\r\n<p>Indtast en <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong>, og klik på <strong>[[DELETEMESSAGE.DELETE]]</strong>. Indlægget bliver ikke fjernet helt: dets plads i emnet viser, at det er slettet. Du kan gendanne det med <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> i samme menu, medmindre en moderator har slettet det.</p>\r\n<p>Kun moderatorer kan slette hele emner, og kun administratorer kan fjerne indlæg permanent.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12165,7 +12970,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Åbn <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> i brugermenuen (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Indtast den nye adresse og din <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forummet sender et link til den nye adresse, adressen ændres, når du klikker på det. Din e-mailadresse vises aldrig for andre medlemmer.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du vises ikke på listen over medlemmer, der er online (hvis forummet tillader det).</li>\r\n<li>Aktivitetsstrømmen - dine notifikationer om omtaler, citater og reaktioner, se <a href=\"[[help:popups]]\">Notifikationer</a>.</li>\r\n<li>Din tidszone, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> og (hvis forummet tillader det) temaet og sproget, se <a href=\"[[help:appearance]]\">Udseende og sprog</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Totrinsgodkendelse</h3>\r\n<p>Slå totrinsgodkendelse til eller fra, se <a href=\"[[help:login]]\">Login og kontosikkerhed</a>.</p>"
+            "#text": "<p>Åbn <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> i brugermenuen (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Indtast den nye adresse og din <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forummet sender et link til den nye adresse, adressen ændres, når du klikker på det. Din e-mailadresse vises aldrig for andre medlemmer.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du vises ikke på listen over medlemmer, der er online (hvis forummet tillader det).</li>\r\n<li>Aktivitetsstrømmen - dine notifikationer om omtaler, citater og reaktioner, se <a href=\"[[help:popups]]\">Notifikationer</a>.</li>\r\n<li>Din tidszone, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> og (hvis forummet tillader det) temaet og sproget, se <a href=\"[[help:appearance]]\">Udseende og sprog</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Totrinsgodkendelse</h3>\r\n<p>Slå totrinsgodkendelse til eller fra, se <a href=\"[[help:login]]\">Login og kontosikkerhed</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> giver dig en kopi af alle data, forummet gemmer om dig, f.eks. for at gemme dem eller tage dem med til en anden tjeneste. ZIP-filen indeholder data.json med din konto, profil, emner, indlæg, private beskeder og indstillinger samt de filer, du har uploadet.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12197,7 +13002,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klik på <strong>[[TOOLBAR.LOGIN]]</strong> i sidehovedet, og indtast dit brugernavn eller din e-mailadresse og din adgangskode.</p>\r\n<p>Hvis du sætter flueben ved <strong>[[LOGIN.AUTO]]</strong>, forbliver du logget ind i en måned på denne computer, også efter at du har lukket browseren. Brug det ikke på en computer, som andre også bruger. Uden det bliver du logget ud, når du lukker browseren. For at logge ud skal du åbne brugermenuen øverst til højre og klikke på <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Totrinsgodkendelse</h3>\r\n<p>Totrinsgodkendelse beskytter din konto, selv hvis nogen kender din adgangskode: når du logger ind, beder forummet også om en kode fra en godkendelsesapp på din telefon.</p>\r\n<ol>\r\n<li>Åbn <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (brugermenuen, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klik på <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Tilføj en ny konto i din godkendelsesapp (f.eks. Microsoft Authenticator, Google Authenticator) ved at scanne QR-koden eller indtaste <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Indtast den kode, appen viser, for at bekræfte.</li>\r\n</ol>\r\n<p>Fremover beder login om appens kode efter adgangskoden (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Du kan slå det fra på samme side med <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hold din konto sikker</h3>\r\n<ul>\r\n<li>Brug en adgangskode, som du ikke bruger andre steder. Du kan ændre den med <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forummet beder aldrig om din adgangskode pr. e-mail eller privat besked.</li>\r\n<li>Hvis du har glemt din adgangskode, se <a href=\"[[help:recover]]\">Gendan en glemt adgangskode</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Efter flere forkerte adgangskoder bliver kontoen låst i nogle minutter.</p>"
+            "#text": "<p>Klik på <strong>[[TOOLBAR.LOGIN]]</strong> i sidehovedet, og indtast dit brugernavn eller din e-mailadresse og din adgangskode.</p>\r\n<p>Hvis du sætter flueben ved <strong>[[LOGIN.AUTO]]</strong>, forbliver du logget ind i en måned på denne computer, også efter at du har lukket browseren. Brug det ikke på en computer, som andre også bruger. Uden det bliver du logget ud, når du lukker browseren. For at logge ud skal du åbne brugermenuen øverst til højre og klikke på <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Totrinsgodkendelse</h3>\r\n<p>Totrinsgodkendelse beskytter din konto, selv hvis nogen kender din adgangskode: når du logger ind, beder forummet også om en kode fra en godkendelsesapp på din telefon.</p>\r\n<ol>\r\n<li>Åbn <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (brugermenuen, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klik på <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Tilføj en ny konto i din godkendelsesapp (f.eks. Microsoft Authenticator, Google Authenticator) ved at scanne QR-koden eller indtaste <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Indtast den kode, appen viser, for at bekræfte.</li>\r\n</ol>\r\n<p>Fremover beder login om appens kode efter adgangskoden (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Du kan slå det fra på samme side med <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>En adgangsnøgle logger dig ind uden adgangskode: med fingeraftryk, ansigt eller PIN-kode på din telefon eller computer eller med en sikkerhedsnøgle. Tilføj en i <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> med <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (din adgangskode bliver spurgt om én gang), og klik derefter på <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> på login-siden. En adgangsnøgle kan ikke gættes eller phishes, så forummet spørger ikke efter en tofaktorkode bagefter. Fjern adgangsnøglen fra en mistet enhed på samme side.</p>\n<h3 class=\"h6 mt-3\">Hold din konto sikker</h3>\r\n<ul>\r\n<li>Brug en adgangskode, som du ikke bruger andre steder. Du kan ændre den med <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forummet beder aldrig om din adgangskode pr. e-mail eller privat besked.</li>\r\n<li>Hvis du har glemt din adgangskode, se <a href=\"[[help:recover]]\">Gendan en glemt adgangskode</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Efter flere forkerte adgangskoder bliver kontoen låst i nogle minutter.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -12241,7 +13046,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidehovedet. Siden viser de fora, du modererer, med antallet af <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> og <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererede fora (og for medlemmer, hvis indlæg skal kontrolleres) vises nye indlæg først, når en moderator har godkendt dem. Kontroller indlægget, og klik på <strong>[[MODERATE_FORUM.APPROVE]]</strong>, eller slet det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listen viser de anmeldte indlæg med begrundelserne og hvem der har anmeldt dem. Læs indlægget (og dets historik, hvis det er redigeret), grib ind om nødvendigt (rediger eller slet indlægget, tal med forfatteren), og klik på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Administrer emner</h3>\r\n<ul>\r\n<li>I et emne tilbyder <strong>[[POSTS.MANAGE_TOPIC]]</strong> mulighederne <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> og <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Et flyttet emne kan efterlade et link i det gamle forum i nogle dage.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> viser alle emner i et forum: vælg flere, og lås, flyt eller slet dem på én gang.</li>\r\n<li>Fastgjorte emner og meddelelser indstilles med <strong>[[POSTMESSAGE.PRIORITY]]</strong>, når du redigerer det første indlæg, permanente emner (de fjernes ikke ved den automatiske oprydning) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Administrer indlæg</h3>\r\n<ul>\r\n<li>Du kan redigere og slette andre medlemmers indlæg. Når du sletter et indlæg, sletter <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> også svarene på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i menuen ved et indlæg flytter det til et andet emne eller udskiller det til et nyt emne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">beskedhistorikken</a> kan du gendanne en tidligere version af et indlæg.</li>\r\n<li>Du kan svare og redigere i låste emner, og dine indlæg kontrolleres ikke for spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Afhængigt af indstillingerne ser moderatorer også indlæggenes IP-adresser. Medlemmer redigeres, suspenderes og udelukkes af administratorerne.</p>"
+            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidehovedet. Siden viser de fora, du modererer, med antallet af <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> og <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererede fora (og for medlemmer, hvis indlæg skal kontrolleres) vises nye indlæg først, når en moderator har godkendt dem. Kontroller indlægget, og klik på <strong>[[MODERATE_FORUM.APPROVE]]</strong>, eller slet det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listen viser de anmeldte indlæg med begrundelserne og hvem der har anmeldt dem. Læs indlægget (og dets historik, hvis det er redigeret), grib ind om nødvendigt (rediger eller slet indlægget, tal med forfatteren), og klik på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Administrer emner</h3>\r\n<ul>\r\n<li>I et emne tilbyder <strong>[[POSTS.MANAGE_TOPIC]]</strong> mulighederne <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> og <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Et flyttet emne kan efterlade et link i det gamle forum i nogle dage.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flytter alle indlæg i emnet til et andet emne (sorteret efter dato), <strong>[[SPLITTOPIC.TITLE]]</strong> flytter valgte indlæg til et nyt eller andet emne. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menuen for et indlæg vælger dette indlæg og de følgende indlæg.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> viser alle emner i et forum: vælg flere, og lås, flyt eller slet dem på én gang.</li>\r\n<li>Fastgjorte emner og meddelelser indstilles med <strong>[[POSTMESSAGE.PRIORITY]]</strong>, når du redigerer det første indlæg, permanente emner (de fjernes ikke ved den automatiske oprydning) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Administrer indlæg</h3>\r\n<ul>\r\n<li>Du kan redigere og slette andre medlemmers indlæg. Når du sletter et indlæg, sletter <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> også svarene på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i menuen ved et indlæg flytter det til et andet emne eller udskiller det til et nyt emne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">beskedhistorikken</a> kan du gendanne en tidligere version af et indlæg.</li>\r\n<li>Du kan svare og redigere i låste emner, og dine indlæg kontrolleres ikke for spam.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> i menuen for et indlæg advarer forfatteren med en begrundelse og point; advarslen vises under indlægget for moderatorerne og forfatteren. Pointene tæller, indtil advarslen udløber, og når de når forummets grænse, bliver medlemmet suspenderet.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Afhængigt af indstillingerne ser moderatorer også indlæggenes IP-adresser. Medlemmer redigeres, suspenderes og udelukkes af administratorerne.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -12305,7 +13110,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Medlemmer finder de nye indlæg i alle fora under <strong>[[TOOLBAR.MYTOPICS]]</strong> i brugermenuen. Siden har fire faner:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - emnerne med nye indlæg siden dit sidste besøg.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - emnerne, der endnu ikke har fået svar.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - emnerne, du holder øje med.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - emnerne, du har oprettet.</li>\r\n</ul>\r\n<p>Med tidsfilteret vælger du perioden, f.eks. den seneste time, den seneste uge eller alle emner. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markerer alle emner som læst.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> på forsiden viser de seneste indlæg i alle fora, også for gæster.</p>"
+            "#text": "<p>Medlemmer finder de nye indlæg i alle fora under <strong>[[TOOLBAR.MYTOPICS]]</strong> i brugermenuen. Siden har fem faner:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - emnerne med nye indlæg siden dit sidste besøg.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - emnerne med indlæg, du ikke har læst endnu (fra den seneste måned, vælg en anden periode med filteret); knappen <strong>[[MYTOPICS.UNREADTOPICS]]</strong> på forsiden åbner denne liste. Et emne åbnes ved det første ulæste indlæg.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - emnerne, der endnu ikke har fået svar.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - emnerne, du holder øje med.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - emnerne, du har oprettet.</li>\r\n</ul>\r\n<p>Med tidsfilteret vælger du perioden, f.eks. den seneste time, den seneste uge eller alle emner. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markerer alle emner som læst.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> på forsiden viser de seneste indlæg i alle fora, også for gæster.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -12341,7 +13146,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Åbn det forum, emnet hører til, og klik på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Hvis du ikke ser knappen, har du ikke lov til at oprette emner i dette forum (eller du er ikke logget ind).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - emnets titel, den er påkrævet. Mens du skriver, viser forummet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, måske er dit spørgsmål allerede besvaret.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valgfri kort beskrivelse.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valgfrie nøgleord, andre medlemmer kan finde emner via deres tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - kun for medlemmer med denne rettighed, se <a href=\"[[help:anounce]]\">Meddelelser og fastgjorte emner</a>.</li>\r\n<li>Selve beskeden, i editoren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du tilføje en afstemning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Afstemninger</a>) og holde øje med emnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik på <strong>[[POSTMESSAGE.PREVIEW]]</strong> for at kontrollere dit indlæg og på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> for at offentliggøre det.</p>\r\n<h3 class=\"h6 mt-3\">Editoren</h3>\r\n<p>Afhængigt af forummet viser editoren formateringen, mens du skriver, eller BB-koderne (korte tags som <code>[b]fed[/b]</code>). Knapperne på værktøjslinjen formaterer teksten: marker teksten, og klik på knappen, f.eks. for fed tekst, et link, et citat eller en liste. Alle BB-koder og deres resultat er vist i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> og et navn for at nævne et medlem, se <a href=\"[[help:mentions]]\">Omtaler og tags</a>.</li>\r\n<li>Filer og billeder tilføjes med knappen til vedhæftede filer, se <a href=\"[[help:attachments]]\">Vedhæftede filer og billeder</a>.</li>\r\n<li>I BB-kode-editoren formaterer Ctrl+B, Ctrl+I og Ctrl+U den markerede tekst, Ctrl+Enter sender indlægget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Godt at vide</h3>\r\n<ul>\r\n<li>Gæster (hvis de må skrive) indtaster et navn i <strong>[[POSTMESSAGE.FROM]]</strong>, det må ikke være et medlems navn.</li>\r\n<li>For at forhindre spam skal du vente nogle sekunder mellem to indlæg, og et indlæg har en maksimal længde.</li>\r\n<li>I nogle fora bliver indlæg først kontrolleret af en moderator. Dit indlæg vises, når det er godkendt.</li>\r\n</ul>"
+            "#text": "<p>Åbn det forum, emnet hører til, og klik på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Hvis du ikke ser knappen, har du ikke lov til at oprette emner i dette forum (eller du er ikke logget ind).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - emnets titel, den er påkrævet. Mens du skriver, viser forummet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, måske er dit spørgsmål allerede besvaret.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valgfri kort beskrivelse.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valgfrie nøgleord, andre medlemmer kan finde emner via deres tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - kun for medlemmer med denne rettighed, se <a href=\"[[help:anounce]]\">Meddelelser og fastgjorte emner</a>.</li>\r\n<li>Selve beskeden, i editoren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du tilføje en afstemning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Afstemninger</a>) og holde øje med emnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik på <strong>[[POSTMESSAGE.PREVIEW]]</strong> for at kontrollere dit indlæg og på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> for at offentliggøre det.</p>\r\n<h3 class=\"h6 mt-3\">Editoren</h3>\r\n<p>Afhængigt af forummet viser editoren formateringen, mens du skriver, eller BB-koderne (korte tags som <code>[b]fed[/b]</code>). Knapperne på værktøjslinjen formaterer teksten: marker teksten, og klik på knappen, f.eks. for fed tekst, et link, et citat eller en liste. Alle BB-koder og deres resultat er vist i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> og et navn for at nævne et medlem, se <a href=\"[[help:mentions]]\">Omtaler og tags</a>.</li>\r\n<li>Filer og billeder tilføjes med knappen til vedhæftede filer, se <a href=\"[[help:attachments]]\">Vedhæftede filer og billeder</a>.</li>\r\n<li>I BB-kode-editoren formaterer Ctrl+B, Ctrl+I og Ctrl+U den markerede tekst, Ctrl+Enter sender indlægget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Begivenheder og kalenderen</h3>\n<p>Med <strong>[[CALENDAR.ADD_EVENT]]</strong> i indstillingerne under editoren får et nyt emne en dato, f.eks. et møde eller en udgivelse: start, en valgfri slutning, <strong>[[CALENDAR.ALL_DAY]]</strong> og et sted (en adresse eller et link). Begivenheden vises over indlæggene i din tidszone; medlemmer melder, at de kommer, med <strong>[[CALENDAR.IM_GOING]]</strong>, og <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> henter den til din kalenderapp. <strong>[[TOOLBAR.CALENDAR]]</strong> i sidehovedet viser begivenhederne i alle fora, du kan læse, pr. måned. Emnets opretter og moderatorerne ændrer eller fjerner begivenheden, når de redigerer det første indlæg.</p>\n<h3 class=\"h6 mt-3\">Godt at vide</h3>\r\n<ul><li>Mens du skriver et emne eller et svar, gemmes det som kladde (ikke for gæster). Når du åbner siden igen, gendannes kladden; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> under editoren fjerner den. <strong>[[TOOLBAR.MYDRAFTS]]</strong> i din brugermenu viser alle dine kladder.</li>\r\n<li>Gæster (hvis de må skrive) indtaster et navn i <strong>[[POSTMESSAGE.FROM]]</strong>, det må ikke være et medlems navn.</li>\r\n<li>For at forhindre spam skal du vente nogle sekunder mellem to indlæg, og et indlæg har en maksimal længde.</li>\r\n<li>I nogle fora bliver indlæg først kontrolleret af en moderator. Dit indlæg vises, når det er godkendt.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -12393,7 +13198,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>For at svare på et emne skal du klikke på <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> over eller under indlæggene, eller på <strong>[[BUTTON.BUTTON_REPLY]]</strong> under et indlæg. Svarsiden viser <strong>[[POSTMESSAGE.LAST10]]</strong> i emnet under editoren, så du kan læse dem, mens du skriver.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Til et kort svar kan du bruge feltet til hurtigt svar under indlæggene eller knappen <strong>[[POSTS.QUICKREPLY]]</strong> ved et indlæg. Skriv din tekst, og klik på <strong>[[COMMON.POST]]</strong>. For at få den fulde editor (f.eks. for at vedhæfte filer) skal du klikke på <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citater</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> under et indlæg starter et svar med teksten fra dette indlæg som citat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> samler flere indlæg, også på andre sider i emnet. Klik derefter på <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> ved et af dem, svaret citerer alle de samlede indlæg.</li>\r\n<li>For kun at citere en del skal du markere teksten i indlægget, højreklikke på den og vælge <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Over et citat står der, hvem der har skrevet det, og ikonet ved siden af navnet åbner det citerede indlæg. Et citat i et citat i et citat er foldet sammen: klik på dets titel for at vise det.</li>\r\n</ul>\r\n<p>Forkort lange citater til den del, du svarer på. Det citerede medlem får besked.</p>\r\n<p>Du kan kun svare, hvis du har lov til det i dette forum, og ikke i et låst emne. Gæster kan kun svare, hvis forummet tillader det.</p>"
+            "#text": "<p>For at svare på et emne skal du klikke på <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> over eller under indlæggene, eller på <strong>[[BUTTON.BUTTON_REPLY]]</strong> under et indlæg. Svarsiden viser <strong>[[POSTMESSAGE.LAST10]]</strong> i emnet under editoren, så du kan læse dem, mens du skriver.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Til et kort svar kan du bruge feltet til hurtigt svar under indlæggene eller knappen <strong>[[POSTS.QUICKREPLY]]</strong> ved et indlæg. Skriv din tekst, og klik på <strong>[[COMMON.POST]]</strong>. For at få den fulde editor (f.eks. for at vedhæfte filer) skal du klikke på <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citater</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> under et indlæg starter et svar med teksten fra dette indlæg som citat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> samler flere indlæg, også på andre sider i emnet. Klik derefter på <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> ved et af dem, svaret citerer alle de samlede indlæg.</li>\r\n<li>For kun at citere en del skal du markere teksten i indlægget, højreklikke på den og vælge <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Over et citat står der, hvem der har skrevet det, og ikonet ved siden af navnet åbner det citerede indlæg. Et citat i et citat i et citat er foldet sammen: klik på dets titel for at vise det.</li>\r\n</ul>\r\n<p>Forkort lange citater til den del, du svarer på. Det citerede medlem får besked.</p>\r\n<p>Du kan kun svare, hvis du har lov til det i dette forum, og ikke i et låst emne. Gæster kan kun svare, hvis forummet tillader det. Nogle fora låser automatisk deres emner efter nogle dage uden nyt indlæg eller nogle dage efter, at de er løst.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -12461,7 +13266,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Bjælken under titlen på et emne indeholder emnets værktøjer:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sender et link til emnet til nogen pr. e-mail (kun for medlemmer).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierer emnets adresse, f.eks. for at linke til det på en anden hjemmeside.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du får besked om nye svar, se <a href=\"[[help:subscriptions]]\">Hold øje med emner og fora</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - viser emnet i en udskriftsvenlig version.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - emnets feed, hvis forummet tilbyder feeds, se <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul>\r\n<p>Moderatorer ser også <strong>[[POSTS.MANAGE_TOPIC]]</strong> til at flytte, låse eller slette emnet, se <a href=\"[[help:moderating]]\">Vejledning for moderatorer</a>.</p>"
+            "#text": "<p>Bjælken under titlen på et emne indeholder emnets værktøjer:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sender et link til emnet til nogen pr. e-mail (kun for medlemmer).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierer emnets adresse, f.eks. for at linke til det på en anden hjemmeside.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du får besked om nye svar, se <a href=\"[[help:subscriptions]]\">Hold øje med emner og fora</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - viser emnet i en udskriftsvenlig version.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - emnets feed, hvis forummet tilbyder feeds, se <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>For at gemme et enkelt indlæg til senere skal du klikke på bogmærkeikonet ved siden af indlæggets nummer (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> i din brugermenu viser de bogmærkede indlæg; der kan du tilføje en note til hvert af dem eller fjerne dem.</p>\r\n<p>Moderatorer ser også <strong>[[POSTS.MANAGE_TOPIC]]</strong> til at flytte, låse eller slette emnet, se <a href=\"[[help:moderating]]\">Vejledning for moderatorer</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -12890,6 +13695,18 @@
             "#text": "Har du ikke en konto endnu?"
           },
           {
+            "@tag": "OR",
+            "#text": "eller"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Login med adgangsnøglen mislykkedes. Prøv igen, eller brug din adgangskode."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Log ind med en adgangsnøgle"
+          },
+          {
             "@tag": "PASSWORD",
             "#text": "Adgangskode:"
           },
@@ -13029,6 +13846,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Navn Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Flet dette emne ind i det valgte emne? Det kan ikke fortrydes."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Alle indlæg i dette emne flyttes til det emne, du vælger, og sorteres efter dato. Overvågere, tags og svarkladder følger med, afstemningen og svaret også, hvis det andet emne ikke har nogen."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Efterlad et link til det andet emne i dette forum"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Flet emner"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Emnet blev flettet."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Vælg det emne, der skal flettes ind i."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Antal dage linket bevares:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} indlæg"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum for det andet emne:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Flet ind i emne:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Flet emne"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Flet dette emne ind i et andet emne"
           }
         ]
       },
@@ -13349,12 +14219,32 @@
             "#text": "Indlæg godkendt."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} indlæg godkendt."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Godkend"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Slet dette indlæg?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "medlem siden {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} indlæg"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Slet dette indlæg i emnet {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Slet de valgte indlæg?"
           },
           {
             "@tag": "COPYOVER",
@@ -13369,12 +14259,32 @@
             "#text": "Indlæg slettet."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} indlæg slettet."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Slet"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Historik"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Indlæg er blevet ændret!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nyt medlem"
+          },
+          {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} note(r)"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Du skal vælge mindst ét indlæg."
           },
           {
             "@tag": "NUMBERREPORTED",
@@ -13532,6 +14442,10 @@
             "#text": "Ingen emner"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Du har læst alle emner i den valgte periode."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "sidste dag"
           },
@@ -13616,12 +14530,93 @@
             "#text": "Ubesvarede emner"
           },
           {
+            "@tag": "UNREADTOPICS",
+            "#text": "Ulæste emner"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Emner med indlæg, du ikke har læst endnu"
+          },
+          {
             "@tag": "VIEWS",
             "#text": "Visninger"
           },
           {
             "@tag": "WATCHTOPICS",
             "#text": "Overvågede emner"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Som nyt medlem kan du endnu ikke poste links eller billeder fra andre sider. Fjern dem venligst."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Skjul indtil næste besøg"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Begrænsningerne slutter, når du har {0} indlæg (du har {1}), men ikke før {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Begrænsningerne slutter den {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Begrænsningerne slutter, når du har {0} indlæg (du har {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Nyt medlem"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Lad være med at poste links eller billeder fra andre sider endnu, et indlæg med et link bliver afvist. Det gælder også din signatur."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Ingen links endnu"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Dette er ikke en advarsel, og du har ikke gjort noget forkert. Alle nye medlemmer ser denne besked."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Du kan sende private beskeder til andre medlemmer, når du ikke længere er ny."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Ingen private beskeder endnu"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Du kan skrive {0} emner og svar på 24 timer. Lige nu har du {1} tilbage."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} indlæg om dagen"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Velkommen, {0}! Så længe du er ny, gælder der nogle få begrænsninger"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Du kan uploade filer til dine indlæg, når du ikke længere er ny."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Ingen vedhæftede filer endnu"
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Som nyt medlem kan du skrive {0} indlæg på 24 timer. Prøv igen senere."
           }
         ]
       },
@@ -13852,6 +14847,22 @@
             "#text": "Beskrivelse:"
           },
           {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Kassér kladde"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Kladden blev kasseret."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Din kladde fra {0} blev gendannet."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Kladde gemt kl. {0}"
+          },
+          {
             "@tag": "EDIT",
             "#text": "Rediger indlæg"
           },
@@ -13922,6 +14933,14 @@
           {
             "@tag": "PRIORITY",
             "#text": "Prioritet:"
+          },
+          {
+            "@tag": "PRIORITY_END",
+            "#text": "Fastgjort indtil"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Valgfrit (i din tidszone): derefter er emnet et normalt emne igen."
           },
           {
             "@tag": "REPLY",
@@ -14015,6 +15034,10 @@
           {
             "@tag": "CONFIRM_REPORTPOST",
             "#text": "Er du sikker på, at du vil anmelde dette indlæg?"
+          },
+          {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "af {0}"
           },
           {
             "@tag": "EDIT_REASON",
@@ -14137,6 +15160,10 @@
             "#text": "Administrer emne"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Emnet er markeret som ulæst."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Markér som svar"
           },
@@ -14151,6 +15178,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Markér dette indlæg som svar"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Markér emne som ulæst"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Markér som ulæst herfra"
           },
           {
             "@tag": "MESSAGE_ANSWER",
@@ -14363,6 +15398,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Hold øje med dette emne"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki-indlæg: alle medlemmer, der kan svare i dette forum, kan redigere det"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Indlægget er nu et wiki-indlæg: alle medlemmer, der kan svare i dette forum, kan redigere det."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Gør til wiki-indlæg"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Fjern wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Indlægget er et normalt indlæg igen."
           }
         ]
       },
@@ -14372,6 +15431,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Indlæg:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Udgiv senere"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Valgfrit (i din tidszone): emnet udgives på dette tidspunkt, indtil da står det i Mine kladder."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Tidspunktet for udgivelse skal ligge i fremtiden."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Emnet udgives {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",
@@ -14506,6 +15581,38 @@
           {
             "@tag": "MONTH",
             "#text": "måned"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Kun moderatorer og administratorer ser disse noter, medlemmet gør ikke."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Moderatornoter"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Tilføj note"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Note tilføjet."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Note slettet."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Slet denne note?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "En note om dette medlem til de andre moderatorer"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Slettet bruger"
           },
           {
             "@tag": "NUMPOSTS",
@@ -15493,6 +16600,83 @@
         ]
       },
       {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Opret emne"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "slettet"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Første indlæg, bliver i emnet"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Opdel emnet herfra"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vælg de indlæg, der skal flyttes. Det første indlæg bliver i dette emne."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Flyt indlæg"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Til et nyt emne"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Vælg mindst ét indlæg."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Angiv emnet for det nye emne."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Vælg det emne, indlæggene skal flyttes til."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Til et andet emne"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum for det nye eller andet emne:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Vælg emnet:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} indlæg valgt"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} indlæg blev flyttet."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Overskrift for det nye emne:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Opdel emne"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Flyt indlæg fra dette emne til et nyt eller andet emne"
+          }
+        ]
+      },
+      {
         "@name": "SUBSCRIPTIONS",
         "Resource": [
           {
@@ -15829,6 +17013,14 @@
             "#text": "({0} venter)"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Viser emnernes begivenheder i en kalender."
+          },
+          {
             "@tag": "DISABLED_REGISTER",
             "#text": " Nye registreringer er deaktiveret."
           },
@@ -15915,6 +17107,22 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Viser albumsiden, som viser alle dine album."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Mine kladder"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "De nye emner og svar, du endnu ikke har sendt"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Mine bogmærker"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "De indlæg, du har gemt til senere"
           },
           {
             "@tag": "MYNOTIFY_TITLE",
@@ -16136,6 +17344,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]I går[/b] klokken {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} aktive advarselspoint"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Fjern denne advarsel? Dens point tæller ikke længere."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Udløbet"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Udløber"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Point tæller i (dage)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: pointene tæller altid."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Medlemmets advarsler"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Pointene tæller i {0} dage."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Pointene udløber ikke."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Du har fået en advarsel for dit indlæg i {0}.\n\nBegrundelse: {1}\nPoint: {2}. {3}\n\nDu har nu {4} aktive advarselspoint."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Udløber aldrig"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Angiv begrundelsen for advarslen."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Medlemmet har ingen advarsler."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Point"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} point"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Advarsel for dette indlæg: {0} ({1} point)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Du har fået en advarsel for dette indlæg: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Begrundelse"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Fjern"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Advarslen blev fjernet."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Giv medlemmet besked i en privat besked"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Ved {0} aktive point bliver medlemmet suspenderet i {1} dage."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} advarselspoint"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Medlemmet blev advaret og nåede {0} advarselspoint, medlemmet er suspenderet indtil {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Indlæg"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Advar bruger"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Advar"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Medlemmet blev advaret."
           }
         ]
       }

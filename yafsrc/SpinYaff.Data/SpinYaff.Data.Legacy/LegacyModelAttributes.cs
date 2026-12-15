@@ -514,6 +514,16 @@ internal static class LegacyModelAttributes
             new global::ServiceStack.DataAnnotations.DefaultAttribute(0));
         Property(typeof(global::SpinYaff.Types.Models.Forum), "ForumFlags").AddAttributes(
             new global::ServiceStack.DataAnnotations.IgnoreAttribute());
+
+        // the view permission of the custom profile fields is added by the EF migration ProfileFieldVisibility
+        Property(typeof(global::SpinYaff.Types.Models.ProfileDefinition), "ViewPermission").AddAttributes(
+            new global::ServiceStack.DataAnnotations.IgnoreAttribute());
+        // the auto-lock columns are added by the EF migration AutoLock after the legacy upgrade (upstream fixed the
+        // same failure in 7953d72c16: the old upgrade steps read the forums before the columns existed)
+        Property(typeof(global::SpinYaff.Types.Models.Forum), "AutoLockDays").AddAttributes(
+            new global::ServiceStack.DataAnnotations.IgnoreAttribute());
+        Property(typeof(global::SpinYaff.Types.Models.Forum), "AutoLockSolvedDays").AddAttributes(
+            new global::ServiceStack.DataAnnotations.IgnoreAttribute());
         Property(typeof(global::SpinYaff.Types.Models.Forum), "ThemeURL").AddAttributes(
             new global::ServiceStack.DataAnnotations.StringLengthAttribute(50));
         Property(typeof(global::SpinYaff.Types.Models.Forum), "ImageURL").AddAttributes(
@@ -1089,6 +1099,11 @@ internal static class LegacyModelAttributes
         Property(typeof(global::SpinYaff.Types.Models.Topic), "NumPosts").AddAttributes(
             new global::ServiceStack.DataAnnotations.RequiredAttribute());
         Property(typeof(global::SpinYaff.Types.Models.Topic), "TopicFlags").AddAttributes(
+            new global::ServiceStack.DataAnnotations.IgnoreAttribute());
+
+        // the column PriorityEnd is added by the EF migration ScheduledTopics after the legacy upgrade (like the
+        // auto-lock columns of the forums)
+        Property(typeof(global::SpinYaff.Types.Models.Topic), "PriorityEnd").AddAttributes(
             new global::ServiceStack.DataAnnotations.IgnoreAttribute());
         Property(typeof(global::SpinYaff.Types.Models.Topic), "Flags").AddAttributes(
             new global::ServiceStack.DataAnnotations.RequiredAttribute(),

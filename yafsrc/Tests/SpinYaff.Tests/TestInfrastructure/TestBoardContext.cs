@@ -159,9 +159,26 @@ public sealed class TestBoardContext : IDisposable
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Profiles.MemberQueryService>().As<IMemberQueryService>()
                 .InstancePerLifetimeScope();
+
+            // the drafts of new topics and replies (the posting service deletes the draft of a posted message)
+            builder.RegisterType<Core.Services.Posting.DraftService>().As<IDraftService>().InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Posting.TopicEventService>().As<ITopicEventService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Posting.ScheduledTopicService>().As<IScheduledTopicService>()
+                .InstancePerLifetimeScope();
+            // the bookmarked posts of the members
+            builder.RegisterType<Core.Services.Profiles.BookmarkService>().As<IBookmarkService>().InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Queries.BoardStatisticsService>().As<IBoardStatisticsService>()
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Profiles.SubscriptionService>().As<ISubscriptionService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Moderation.TopicMergeService>().As<ITopicMergeService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Moderation.UserWarningService>().As<IUserWarningService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Moderation.UserNoteService>().As<IUserNoteService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Moderation.CannedReplyService>().As<ICannedReplyService>()
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Social.UserNotificationService>().As<IUserNotificationService>()
                 .InstancePerLifetimeScope();

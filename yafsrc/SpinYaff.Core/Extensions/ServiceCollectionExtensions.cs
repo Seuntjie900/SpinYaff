@@ -36,6 +36,7 @@ using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
 using OEmbed.Core.Extensions;
@@ -44,6 +45,7 @@ using UAParser.Extensions;
 
 using WebEssentials.AspNetCore.Pwa;
 
+using SpinYaff.Core.Extensibility;
 using SpinYaff.Core.Hubs;
 using SpinYaff.Core.Security.Authorization;
 using SpinYaff.Core.Telemetry;
@@ -196,6 +198,9 @@ public static class ServiceCollectionExtensionsExtensions
 
             services.AddControllers();
 
+            // the dates of the date fields of the browser are gregorian (the persian culture read them as persian dates)
+            services.Configure<MvcOptions>(options => options.ModelBinderProviders.Insert(0, new HtmlDateTimeModelBinderProvider()));
+
             // the hub methods of a long polling connection get the http context of the connection
             services.AddSignalR(options => options.AddFilter<HubHttpContextFilter>());
 
@@ -310,6 +315,14 @@ public static class ServiceCollectionExtensionsExtensions
             services.AddYafTelemetry(configuration);
 
             services.AddOptions();
+
+            // the plugins folder: the extensions of the class libraries in the folder (upstream YAF.NET ff0d0bc077)
+            ForumPlugins.Load(ForumPlugins.GetFolder(configuration[HostDefaults.ContentRootKey], boardConfig?.PluginsFolder));
+
+            foreach (var extension in ForumPlugins.CreateExtensions())
+            {
+                services.AddForumExtension(extension);
+            }
 
             return services;
         }

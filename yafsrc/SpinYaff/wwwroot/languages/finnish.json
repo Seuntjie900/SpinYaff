@@ -759,6 +759,10 @@
             "#text": "Katselee/muokkaa sähköposteja"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Katselee sähköpostijonoa"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Katselee/muokkaa mitaleja"
           },
@@ -879,6 +883,10 @@
             "#text": "Muokkaa sivuutettuja käyttäjiä ja estoasetuksia"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Katselee kalenteria"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Muuttaa salasanaa"
           },
@@ -979,12 +987,20 @@
             "#text": "Katselee jäsenluetteloa"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Yhdistää aihetta"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Katselee yksityisviestejä"
           },
           {
             "@tag": "MESSAGEHISTORY",
             "#text": "Katselee viestin muokkaushistoriaa"
+          },
+          {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Hallitsee valmisvastauksia"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1017,6 +1033,14 @@
           {
             "@tag": "MYACHIEVEMENTS",
             "#text": "Katselee saavutuksiaan"
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Katselee luonnoksiaan"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Katselee kirjanmerkkejään"
           },
           {
             "@tag": "MYTOPICS",
@@ -1087,6 +1111,10 @@
             "#text": "Käyttää hakua"
           },
           {
+            "@tag": "SPLITTOPIC",
+            "#text": "Jakaa aihetta"
+          },
+          {
             "@tag": "SUBSCRIPTIONS",
             "#text": "Katselee ilmoitusasetuksia"
           },
@@ -1105,6 +1133,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Katselee kiitostietoja"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Varoittaa jäsentä"
           }
         ]
       },
@@ -1315,6 +1347,18 @@
             "#text": " aktiivista pyyntöä tästä IP-osoitteesta"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Viestit"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Viestit viimeisten 30 päivän aikana"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Uudet aiheet"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Hyväksy käyttäjä"
           },
@@ -1395,6 +1439,18 @@
             "#text": "Tilastot"
           },
           {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} sähköpostia ei voitu lähettää."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Postipalvelin rajoittaa lähettämistä, odottavat sähköpostit lähetetään {0} jälkeen."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Näytä sähköpostijono"
+          },
+          {
             "@tag": "MSG_MESSAGE_SEND",
             "#text": "Vahvistussähköposti lähetettiin käyttäjälle uudelleen."
           },
@@ -1457,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Aiheita päivässä:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Ei viestejä viimeisten 30 päivän aikana."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Aktiivisimmat foorumit (30 päivää)"
           },
           {
             "@tag": "UP_TO_DATE",
@@ -2524,6 +2588,18 @@
             "#text": "1 viikko"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Luo favicon ja sovelluskuvakkeet tästä logosta"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Tausta"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Korvaa faviconin, asennetun sovelluksen kuvakkeet ja sen aloitusnäytöt kansiossa assets. Niitä käyttää koko sivusto (kaikki foorumit)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Salli koosteen lähettäminen käyttäjille sähköpostilla:"
           },
@@ -2656,6 +2732,14 @@
             "#text": "Poista tekijänoikeustiedot ja linkki YAF:iin koko foorumin verkkotunnuksen alatunnisteesta."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Luo sovelluskuvakkeet"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Luo faviconin, asennetun sovelluksen kuvakkeet ja sen aloitusnäytöt kansioon assets foorumin nykyisestä logosta. Niitä käyttää koko sivusto (kaikki foorumit)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Laajennettu"
           },
@@ -2674,6 +2758,34 @@
           {
             "@tag": "MSG_DIGEST_HOURS",
             "#text": "Koosteen lähetysten välisten tuntien on oltava vähintään 1."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon ja sovelluskuvakkeet luotiin siitä."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon ja sovelluskuvakkeet luotiin nykyisestä logosta."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Faviconia ja sovelluskuvakkeita ei voitu luoda, katso tapahtumaloki."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Tiedosto ei ole kuva, jota foorumi voi käyttää. Valitse PNG-, JPG-, GIF-, WebP- tai SVG-kuva."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Nykyinen logo ei ole PNG-, JPG-, GIF- tai WebP-kuva, kuvakkeita ei voi luoda siitä. Lataa logo ensin tällaisena kuvana."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Kuva on liian suuri, enintään {0} Mt ja {1} × {1} pikseliä on sallittu."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logo ladattiin ja on nyt foorumin logo."
           },
           {
             "@tag": "MSG_SAVED",
@@ -2710,6 +2822,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Saako käyttäjä sähköpostin, kun hänelle myönnetään mitali."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Lataa logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logokuva"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "PNG-, JPG-, GIF-, WebP- tai SVG-kuva, enintään {0} Mt ja {1} × {1} pikseliä. Se tallennetaan kansioon images/Logos ja siitä tulee foorumin logo."
           }
         ]
       },
@@ -3095,6 +3219,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Muokkaa profiilikenttää"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Näkyy"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Kuka näkee arvon profiilissa ja viestien käyttäjätiedoissa. Jäsen ja ylläpitäjät näkevät sen aina."
           }
         ]
       },
@@ -3412,6 +3544,26 @@
       {
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
+          {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Lukitse aiheet päivien jälkeen ilman viestiä"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Aiheet, joihin ei ole tullut uutta viestiä näin moneen päivään, lukitaan automaattisesti (tarkistetaan tunneittain). Kiinnitetyt aiheet ja tiedotteet pysyvät avoimina. Tyhjä tai 0: ei koskaan."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Ei koskaan"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Lukitse ratkaistut aiheet päivien jälkeen"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "Aiheet, joissa on merkitty vastaus, lukitaan automaattisesti näin monen päivän kuluttua viimeisestä viestistä. Tyhjä tai 0: ei koskaan."
+          },
           {
             "@tag": "CATEGORY",
             "#text": "Kategoria:"
@@ -5122,6 +5274,46 @@
             "#text": "Avatarien enimmäiskoko tavuina."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar käyttäjille, joilla ei ole avataria:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Nimikirjaimet"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (GitHub-tyyli)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pikselit"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmori"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Renkaat"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Auringonlasku"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Kasvot"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Kuva käyttäjille, joilla ei ole omaa avataria (ladattu tai galleriasta). Jokainen käyttäjä saa aina saman kuvan."
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Salli avatarien lähettäminen:"
           },
@@ -5463,7 +5655,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Kielletty"
+            "#text": "Vain ylläpitäjät"
           },
           {
             "@tag": "FORCE_SEARCHINDED",
@@ -5554,6 +5746,10 @@
             "#text": "Ilmoitusasetukset"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Uudet jäsenet"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Salasanan vahvuusasetukset"
           },
@@ -5592,6 +5788,10 @@
           {
             "@tag": "HEADER_SYNDICATION",
             "#text": "Syötteiden asetukset"
+          },
+          {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Varoitukset"
           },
           {
             "@tag": "HOST_ADVERTS",
@@ -5922,6 +6122,66 @@
             "#text": "Käyttäjänimen tai näyttönimen suurin sallittu pituus."
           },
           {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Rajoitukset uusille jäsenille roskapostibotteja ja -lähettäjiä vastaan. Ylläpitäjät ja moderaattorit eivät ole koskaan uusia. Kun viestien ja päivien arvo on 0, kukaan ei ole uusi ja rajoitukset ovat pois päältä."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Uusi päivien ajan:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Jäsen on uusi näin monta päivää rekisteröitymisen jälkeen (0: päiviä ei lasketa)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Näytä rajoitukset:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Uudet jäsenet näkevät sivujen yläosassa rajoituksensa ja milloin ne päättyvät (he voivat piilottaa ilmoituksen seuraavaan käyntiin asti)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Ei linkkejä:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Uudet jäsenet eivät voi lähettää linkkejä tai muiden sivustojen kuvia (viesteissä ja allekirjoituksessa)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Ei yksityisviestejä:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Uudet jäsenet eivät voi lähettää yksityisviestejä."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Ei latauksia:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Uudet jäsenet eivät voi ladata liitteitä."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Uusi kunnes viestejä:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Jäsen on uusi niin kauan kuin hänellä on vähemmän viestejä kuin tämä (0: viestejä ei lasketa)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Viestejä päivässä:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Enimmäismäärä aiheita ja vastauksia, jotka uusi jäsen voi kirjoittaa 24 tunnissa (0: ei rajaa)."
+          },
+          {
             "@tag": "NOFOLLOW_LINKTAGS",
             "#text": "Käytä \"NoFollow\"-tagia linkeissä:"
           },
@@ -6230,6 +6490,14 @@
             "#text": "Anna positiivinen tai negatiivinen arvo minuutteina -720 ja 720 välillä, jos palvelimen UTC-aika on virheellinen:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Näytä kalenteri:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Ketkä näkevät kalenterilinkin ylätunnisteessa ja kalenterin aiheiden tapahtumineen."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Näytä aktiiviset keskustelut:"
           },
@@ -6395,7 +6663,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Jos valittu, selaimessa toimivaa \"Time Ago\" -kirjastoa käytetään näyttämään käyttäjille suhteellisia aikoja UTC-aikojen tai epätarkkojen palvelinaikojen sijaan."
+            "#text": "Jos valittu, päivämäärät näytetään suhteellisina aikoina (esim. \"5 minuuttia sitten\"), jotka päivittyvät selaimessa ilman sivun uudelleenlatausta, muuten päivämääränä ja kellonaikana."
           },
           {
             "@tag": "SHOW_RENDERTIME",
@@ -6698,6 +6966,30 @@
             "#text": "Salli muiden käyttäjien profiilien katselu ryhmälle:"
           },
           {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Päivät, jotka varoituksen pisteet ovat voimassa"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Valvoja voi muuttaa tätä jokaiselle varoitukselle. 0: pisteet ovat aina voimassa."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Jäädytyksen päivät"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Päivät, joiksi varoituspisteet saavuttaneen jäsenen käyttöoikeus jäädytetään."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Varoituspisteet, jotka jäädyttävät jäsenen"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Kun jäsenen varoitusten aktiiviset pisteet saavuttavat tämän määrän, jäsenen käyttöoikeus jäädytetään. 0: varoitukset eivät koskaan jäädytä."
+          },
+          {
             "@tag": "WELCOME_NOTIFICATION",
             "#text": "Lähetä käyttäjälle tervetuloviesti:"
           },
@@ -6846,6 +7138,127 @@
           {
             "@tag": "MSG_NO_RECIPIENTS",
             "#text": "Kukaan ei saanut sähköpostia, valitulla roolilla ei ole käyttäjiä, joilla on sähköpostiosoite."
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Poistetaanko tämä sähköposti? Sitä ei lähetetä."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Poistetaanko kaikki epäonnistuneet sähköpostit? Niitä ei lähetetä."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Jonossa"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Poista epäonnistuneet sähköpostit"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ei sähköposteja"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Tässä luettelossa ei ole sähköposteja."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Jokainen foorumin sähköposti tallennetaan ensin tänne ja lähetetään taustalla. Sähköposti, jota postipalvelin ei voi nyt vastaanottaa, lähetetään myöhemmin uudelleen (3 päivän ajan), sähköposti, jonka palvelin hylkää (esim. tuntematon osoite), epäonnistuu heti. Lähetetyt sähköpostit säilytetään 2 päivää ilman sisältöä, epäonnistuneet 30 päivää."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Viimeisin virhe"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0}/{1} sähköpostia lähetetty viimeisen tunnin aikana (sähköpostiasetusten MaxMailsPerHour)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Sähköposti poistettiin."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} epäonnistunutta sähköpostia poistettiin."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "Sähköpostia ei voi lähettää uudelleen, se on jo lähetetty tai poistettu."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "Sähköpostia lähetetään."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} sähköpostia lähetetään."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Seuraava yritys"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Postipalvelin rajoittaa lähettämistä (esim. palveluntarjoajan tuntiraja): odottavat sähköpostit lähetetään {0} jälkeen."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Lähetä nyt"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Lähetä kaikki nyt"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Lähettää odottavat ja epäonnistuneet sähköpostit nyt (esim. kun sähköpostiasetukset on korjattu)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Lähetetty"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Tilat"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Kaikki"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Epäonnistuneet"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Odottavat"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Lähetetyt"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Sähköpostijono"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Vastaanottaja"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Yritykset"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} yritystä"
           }
         ]
       },
@@ -8234,6 +8647,10 @@
             "#text": "Sähköposti"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Sähköpostijono"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Mitalit"
           },
@@ -8746,6 +9163,59 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Lisää viesti kirjanmerkkeihin"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Viesti lisättiin kirjanmerkkeihin."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Lisätty kirjanmerkkeihin"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ei vielä kirjanmerkkejä"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Sinulla ei ole kirjanmerkkejä. Tallenna viesti tänne napsauttamalla viestin numeron vieressä olevaa kirjanmerkkikuvaketta."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Muistiinpano"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Lisää muistiinpano (valinnainen)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Muistiinpano tallennettiin."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Poista kirjanmerkki"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Kirjanmerkki poistettiin."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Tallenna muistiinpano"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kirjanmerkkini"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -8996,6 +9466,127 @@
         ]
       },
       {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Lisää tapahtuma"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Aiheen päivämäärä (tapaaminen, julkaisu, ...): se näytetään viestien yläpuolella ja kalenterissa, jäsenet voivat ilmoittaa osallistuvansa."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Lisää kalenteriin"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Koko päivä (vain päivämäärät)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "ja {0} muuta"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Olet osallistujien listalla."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Et ole enää osallistujien listalla."
+          },
+          {
+            "@tag": "END",
+            "#text": "Loppu (valinnainen)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Tapahtuman loppu on ennen sen alkua."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Tyhjä: tapahtumalla on vain alku."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Päättynyt"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Tapahtuma"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Tämän kuun tapahtumat"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} osallistuu:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Osallistun"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Paikka (valinnainen)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Osoite tai linkki (esim. verkkotapaaminen)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Anna tapahtuman alku."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Seuraava kuukausi"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Tässä kuussa ei ole tapahtumia."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Kukaan ei ole vielä osallistumassa."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Kukaan ei osallistunut."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "En osallistu"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Edellinen kuukausi"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Ajastettu aihe saa tapahtumansa julkaisun jälkeen: muokkaa silloin ensimmäistä viestiä."
+          },
+          {
+            "@tag": "START",
+            "#text": "Alku"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalenteri"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Tänään"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} osallistui:"
+          }
+        ]
+      },
+      {
         "@name": "CALENDER",
         "Resource": [
           {
@@ -9045,6 +9636,63 @@
           {
             "@tag": "9",
             "#text": "syyskuu"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Valmisvastaukset"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vastauksia, joita valvojat käyttävät usein. Vastaussivulla painike \"Valmisvastaukset\" lisää ne viestiin."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Otsikko"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Teksti"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Vastauksen teksti (BB-koodi)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Lisää valmisvastaus"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Tallenna"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Poista"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Valmisvastaus tallennettu."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Valmisvastaus poistettu."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Poistetaanko valmisvastaus {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Valmisvastaus tarvitsee otsikon ja tekstin."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Foorumilla voi olla enintään {0} valmisvastausta."
           }
         ]
       },
@@ -11035,6 +11683,91 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Poistetaanko tämä luonnos?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Poistetaanko tämä ajastettu aihe?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Julkaistaanko tämä aihe nyt?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Jatka kirjoittamista"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Poista"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Luonnos poistettiin."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Muokkaa"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Takaisin uuden aiheen sivulle (alueen luonnoksena): muokkaa aihetta ja valitse aika uudelleen"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Ei luonnoksia"
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Uusi aihe alueella"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Sinulla ei ole luonnoksia. Uusi aihe tai vastaus tallennetaan luonnokseksi kirjoittaessasi, kunnes lähetät sen."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(ei aihetta)"
+          },
+          {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Julkaistaan"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Aihetta ei voitu julkaista: et voi enää kirjoittaa alueelle."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Julkaise nyt"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Vastaus aiheeseen"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Tallennettu"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Ajastettu aihe poistettiin."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Ajastetut aiheet"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Luonnokseni"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -11365,6 +12098,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Tietosi"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Lataa tietoni"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Lataa kopio tiedoista, joita foorumi säilyttää sinusta: tilisi ja profiilisi, aiheesi ja viestisi, yksityisviestit, kirjanmerkit, luonnokset, tilaukset, ystävät ja lataamasi tiedostot. Saat ZIP-tiedoston, jossa on tiedot JSON-muodossa ja tiedostosi."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Poista kaksivaiheinen tunnistautuminen käytöstä"
           },
@@ -11383,6 +12128,66 @@
           {
             "@tag": "INFO",
             "#text": "<li>Avaa todennussovellus ja lisää uusi tili</li><li>Skannaa QR-koodi tai anna määrityskoodi käsin</li><li>Anna todennussovelluksen vahvistuskoodi</li><li>Napsauta <i>Ota kaksivaiheinen tunnistautuminen käyttöön</i></li>"
+          },
+          {
+            "@tag": "PASSKEY",
+            "#text": "Pääsyavain"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Pääsyavaimet"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Kirjaudu ilman salasanaa: laitteesi sormenjäljellä, kasvoilla tai PIN-koodilla tai suojausavaimella. Pääsyavain pysyy laitteessa, foorumi tallentaa vain sen julkisen avaimen."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Lisää pääsyavain"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Pääsyavain lisättiin. Voit nyt kirjautua sillä."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Lisätty:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Pääsyavainta ei voitu lisätä. Yritä uudelleen."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Viimeksi käytetty:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Sinulla voi olla enintään {0} pääsyavainta. Poista ensin yksi."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Uuden pääsyavaimen nimi"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "esim. Puhelimeni"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "ei koskaan"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Poista"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Pääsyavain poistettiin."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Tämä selain ei tue pääsyavaimia."
           },
           {
             "@tag": "SETTINGS_SAVED",
@@ -12093,7 +12898,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Jotkin aiheet ovat muita tärkeämpiä:</p>\r\n<ul>\r\n<li><strong>Kiinnitetyt aiheet</strong> pysyvät alueensa aiheluettelon kärjessä, esim. alueen säännöt tai usein kysytyt kysymykset.</li>\r\n<li><strong>Tiedotteet</strong> ovat tärkeää tietoa, ja nekin näytetään aiheluettelon kärjessä merkillä varustettuina.</li>\r\n</ul>\r\n<p>Ylläpitäjä määrää, kuka voi luoda niitä (yleensä moderaattorit ja ylläpitäjät). He valitsevat sen kohdasta <strong>[[POSTMESSAGE.PRIORITY]]</strong>, kun he kirjoittavat tai muokkaavat aihetta. Kiinnitettyihin aiheisiin ja tiedotteisiin voi vastata kuten mihin tahansa muuhun aiheeseen, ellei aihe ole lukittu.</p>\r\n<h3 class=\"h6 mt-3\">Foorumin tiedotteet</h3>\r\n<p>Ylläpitäjä voi myös näyttää tiedotteen foorumin jokaisella sivulla, esim. suunnitellusta huoltokatkosta. Voit sulkea sen sen oikealla puolella olevalla painikkeella.</p>"
+            "#text": "<p>Jotkin aiheet ovat muita tärkeämpiä:</p>\r\n<ul>\r\n<li><strong>Kiinnitetyt aiheet</strong> pysyvät alueensa aiheluettelon kärjessä, esim. alueen säännöt tai usein kysytyt kysymykset.</li>\r\n<li><strong>Tiedotteet</strong> ovat tärkeää tietoa, ja nekin näytetään aiheluettelon kärjessä merkillä varustettuina.</li>\r\n</ul>\r\n<p>Ylläpitäjä määrää, kuka voi luoda niitä (yleensä moderaattorit ja ylläpitäjät). He valitsevat sen kohdasta <strong>[[POSTMESSAGE.PRIORITY]]</strong>, kun he kirjoittavat tai muokkaavat aihetta. Kiinnitettyihin aiheisiin ja tiedotteisiin voi vastata kuten mihin tahansa muuhun aiheeseen, ellei aihe ole lukittu.</p><p>Kohdalla <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> aihe muuttuu tuolloin taas tavalliseksi aiheeksi. Kohdalla <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (uuden aiheen asetuksissa) he kirjoittavat aiheen nyt ja se julkaistaan valittuna aikana; siihen asti se on kohdassa <strong>[[TOOLBAR.MYDRAFTS]]</strong>, jossa sen voi julkaista heti, muokata tai poistaa.</p>\r\n<h3 class=\"h6 mt-3\">Foorumin tiedotteet</h3>\r\n<p>Ylläpitäjä voi myös näyttää tiedotteen foorumin jokaisella sivulla, esim. suunnitellusta huoltokatkosta. Voit sulkea sen sen oikealla puolella olevalla painikkeella.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12149,7 +12954,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Voit muokata ja poistaa omia viestejäsi, jos foorumi sallii sen. Avaa viestin valikko (kolme pistettä sen oikeassa yläkulmassa) ja valitse <strong>[[BUTTON.BUTTON_EDIT]]</strong> tai <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Se ei ole mahdollista lukituissa aiheissa, ja ylläpitäjä voi rajoittaa sen tiettyyn määrään päiviä kirjoittamisen jälkeen.</p>\r\n<h3 class=\"h6 mt-3\">Muokkaaminen</h3>\r\n<p>Muokkaussivu on kuin uuden viestin sivu. Jos aloitit aiheen, voit muuttaa myös sen otsikkoa, kuvausta ja tunnisteita. Kerro lukijoille kentässä <strong>[[POSTMESSAGE.EDITREASON]]</strong>, mitä muutit.</p>\r\n<p>Jos muokkaat viestiä jonkin aikaa sen kirjoittamisen jälkeen, viestissä näkyy, kuka sitä muokkasi, milloin ja miksi. Aiemmat versiot säilytetään, katso <a href=\"[[help:history]]\">Viestihistoria</a>. Myös moderaattorit voivat muokata viestejäsi, jolloin viestissä kerrotaan moderaattorin muokanneen sitä.</p>\r\n<h3 class=\"h6 mt-3\">Poistaminen</h3>\r\n<p>Kirjoita <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ja napsauta <strong>[[DELETEMESSAGE.DELETE]]</strong>. Viestiä ei hävitetä: sen paikalla aiheessa näkyy, että se on poistettu. Voit palauttaa sen samasta valikosta valinnalla <strong>[[BUTTON.BUTTON_UNDELETE]]</strong>, ellei moderaattori poistanut sitä.</p>\r\n<p>Vain moderaattorit voivat poistaa kokonaisia aiheita, ja vain ylläpitäjät voivat hävittää viestejä pysyvästi.</p>"
+            "#text": "<p>Voit muokata ja poistaa omia viestejäsi, jos foorumi sallii sen. Avaa viestin valikko (kolme pistettä sen oikeassa yläkulmassa) ja valitse <strong>[[BUTTON.BUTTON_EDIT]]</strong> tai <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Se ei ole mahdollista lukituissa aiheissa, ja ylläpitäjä voi rajoittaa sen tiettyyn määrään päiviä kirjoittamisen jälkeen.</p>\r\n<h3 class=\"h6 mt-3\">Muokkaaminen</h3>\r\n<p>Muokkaussivu on kuin uuden viestin sivu. Jos aloitit aiheen, voit muuttaa myös sen otsikkoa, kuvausta ja tunnisteita. Kerro lukijoille kentässä <strong>[[POSTMESSAGE.EDITREASON]]</strong>, mitä muutit.</p>\r\n<p>Jos muokkaat viestiä jonkin aikaa sen kirjoittamisen jälkeen, viestissä näkyy, kuka sitä muokkasi, milloin ja miksi. Aiemmat versiot säilytetään, katso <a href=\"[[help:history]]\">Viestihistoria</a>. Myös moderaattorit voivat muokata viestejäsi, jolloin viestissä kerrotaan moderaattorin muokanneen sitä.</p><h3 class=\"h6 mt-3\">Wiki-viestit</h3><p>Valinnalla <strong>[[POSTS.WIKI_MAKE]]</strong> viestisi valikossa (valvojat: minkä tahansa viestin) jokainen jäsen, joka voi vastata alueella, voi muokata viestiä, esim. linkkiluetteloa tai ohjetta, jota jäsenet pitävät ajan tasalla. Viestissä näkyy merkki <strong>[[POSTS.WIKI]]</strong> ja viimeksi muokanneen jäsenen nimi; kaikki versiot säilyvät viestihistoriassa. Aiheen otsikko ja tunnisteet jäävät aiheen aloittajalle ja valvojille.</p>\r\n<h3 class=\"h6 mt-3\">Poistaminen</h3>\r\n<p>Kirjoita <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ja napsauta <strong>[[DELETEMESSAGE.DELETE]]</strong>. Viestiä ei hävitetä: sen paikalla aiheessa näkyy, että se on poistettu. Voit palauttaa sen samasta valikosta valinnalla <strong>[[BUTTON.BUTTON_UNDELETE]]</strong>, ellei moderaattori poistanut sitä.</p>\r\n<p>Vain moderaattorit voivat poistaa kokonaisia aiheita, ja vain ylläpitäjät voivat hävittää viestejä pysyvästi.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12165,7 +12970,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Avaa käyttäjävalikosta (<strong>[[TOOLBAR.MYSETTINGS]]</strong>) sivu <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Anna uusi osoite ja <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Foorumi lähettää linkin uuteen osoitteeseen, ja osoite vaihtuu, kun napsautat linkkiä. Sähköpostiosoitettasi ei koskaan näytetä muille jäsenille.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - sinua ei näytetä paikalla olevien jäsenten luettelossa (jos foorumi sallii sen).</li>\r\n<li>Toimintavirta - ilmoituksesi maininnoista, lainauksista ja reaktioista, katso <a href=\"[[help:popups]]\">Ilmoitukset</a>.</li>\r\n<li>Aikavyöhykkeesi, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> sekä (jos foorumi sallii sen) teema ja kieli, katso <a href=\"[[help:appearance]]\">Ulkoasu ja kieli</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Kaksivaiheinen tunnistautuminen</h3>\r\n<p>Ota kaksivaiheinen tunnistautuminen käyttöön tai poista se käytöstä, katso <a href=\"[[help:login]]\">Kirjautuminen ja tilin turvallisuus</a>.</p>"
+            "#text": "<p>Avaa käyttäjävalikosta (<strong>[[TOOLBAR.MYSETTINGS]]</strong>) sivu <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Anna uusi osoite ja <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Foorumi lähettää linkin uuteen osoitteeseen, ja osoite vaihtuu, kun napsautat linkkiä. Sähköpostiosoitettasi ei koskaan näytetä muille jäsenille.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - sinua ei näytetä paikalla olevien jäsenten luettelossa (jos foorumi sallii sen).</li>\r\n<li>Toimintavirta - ilmoituksesi maininnoista, lainauksista ja reaktioista, katso <a href=\"[[help:popups]]\">Ilmoitukset</a>.</li>\r\n<li>Aikavyöhykkeesi, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> sekä (jos foorumi sallii sen) teema ja kieli, katso <a href=\"[[help:appearance]]\">Ulkoasu ja kieli</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Kaksivaiheinen tunnistautuminen</h3>\r\n<p>Ota kaksivaiheinen tunnistautuminen käyttöön tai poista se käytöstä, katso <a href=\"[[help:login]]\">Kirjautuminen ja tilin turvallisuus</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> antaa sinulle kopion kaikista tiedoista, joita foorumi säilyttää sinusta, esim. säilytettäväksi tai siirrettäväksi toiseen palveluun. ZIP-tiedosto sisältää data.json-tiedoston tilistäsi, profiilistasi, aiheistasi, viesteistäsi, yksityisviesteistäsi ja asetuksistasi sekä lataamasi tiedostot.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12197,7 +13002,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Napsauta otsakkeessa kohtaa <strong>[[TOOLBAR.LOGIN]]</strong> ja anna käyttäjänimesi tai sähköpostiosoitteesi sekä salasanasi.</p>\r\n<p>Jos valitset kohdan <strong>[[LOGIN.AUTO]]</strong>, pysyt kirjautuneena tällä tietokoneella kuukauden ajan, myös selaimen sulkemisen jälkeen. Älä käytä sitä tietokoneella, jota muutkin käyttävät. Ilman sitä sinut kirjataan ulos, kun suljet selaimen. Kirjautuaksesi ulos avaa käyttäjävalikko oikeasta yläkulmasta ja napsauta <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Kaksivaiheinen tunnistautuminen</h3>\r\n<p>Kaksivaiheinen tunnistautuminen suojaa tiliäsi, vaikka joku tietäisi salasanasi: kirjautuessasi foorumi kysyy lisäksi koodia puhelimesi todennussovelluksesta.</p>\r\n<ol>\r\n<li>Avaa sivu <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (käyttäjävalikko, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Napsauta <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lisää todennussovellukseesi (esim. Microsoft Authenticator, Google Authenticator) uusi tili skannaamalla QR-koodi tai syöttämällä <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Vahvista antamalla sovelluksen näyttämä koodi.</li>\r\n</ol>\r\n<p>Tästä lähtien kirjautuminen kysyy salasanan jälkeen sovelluksen koodia (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Voit poistaa sen käytöstä samalla sivulla valinnalla <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tilin pitäminen turvassa</h3>\r\n<ul>\r\n<li>Käytä salasanaa, jota et käytä missään muualla. Voit vaihtaa sen kohdassa <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Foorumi ei koskaan kysy salasanaasi sähköpostilla tai yksityisviestillä.</li>\r\n<li>Jos olet unohtanut salasanasi, katso <a href=\"[[help:recover]]\">Unohtuneen salasanan palauttaminen</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Useiden väärien salasanayritysten jälkeen tili lukitaan muutamaksi minuutiksi.</p>"
+            "#text": "<p>Napsauta otsakkeessa kohtaa <strong>[[TOOLBAR.LOGIN]]</strong> ja anna käyttäjänimesi tai sähköpostiosoitteesi sekä salasanasi.</p>\r\n<p>Jos valitset kohdan <strong>[[LOGIN.AUTO]]</strong>, pysyt kirjautuneena tällä tietokoneella kuukauden ajan, myös selaimen sulkemisen jälkeen. Älä käytä sitä tietokoneella, jota muutkin käyttävät. Ilman sitä sinut kirjataan ulos, kun suljet selaimen. Kirjautuaksesi ulos avaa käyttäjävalikko oikeasta yläkulmasta ja napsauta <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Kaksivaiheinen tunnistautuminen</h3>\r\n<p>Kaksivaiheinen tunnistautuminen suojaa tiliäsi, vaikka joku tietäisi salasanasi: kirjautuessasi foorumi kysyy lisäksi koodia puhelimesi todennussovelluksesta.</p>\r\n<ol>\r\n<li>Avaa sivu <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (käyttäjävalikko, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Napsauta <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lisää todennussovellukseesi (esim. Microsoft Authenticator, Google Authenticator) uusi tili skannaamalla QR-koodi tai syöttämällä <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Vahvista antamalla sovelluksen näyttämä koodi.</li>\r\n</ol>\r\n<p>Tästä lähtien kirjautuminen kysyy salasanan jälkeen sovelluksen koodia (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Voit poistaa sen käytöstä samalla sivulla valinnalla <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Pääsyavain kirjaa sinut sisään ilman salasanaa: puhelimesi tai tietokoneesi sormenjäljellä, kasvoilla tai PIN-koodilla tai suojausavaimella. Lisää avain sivulla <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> valinnalla <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (salasana kysytään kerran) ja napsauta sitten kirjautumissivulla <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>. Pääsyavainta ei voi arvata eikä kalastella, joten foorumi ei kysy sen jälkeen kaksivaiheisen tunnistautumisen koodia. Poista kadonneen laitteen pääsyavain samalla sivulla.</p>\n<h3 class=\"h6 mt-3\">Tilin pitäminen turvassa</h3>\r\n<ul>\r\n<li>Käytä salasanaa, jota et käytä missään muualla. Voit vaihtaa sen kohdassa <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Foorumi ei koskaan kysy salasanaasi sähköpostilla tai yksityisviestillä.</li>\r\n<li>Jos olet unohtanut salasanasi, katso <a href=\"[[help:recover]]\">Unohtuneen salasanan palauttaminen</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Useiden väärien salasanayritysten jälkeen tili lukitaan muutamaksi minuutiksi.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -12241,7 +13046,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderaattorit näkevät otsakkeessa kohdan <strong>[[TOOLBAR.MODERATE]]</strong>. Sivulla luetellaan alueet, joita moderoit, sekä kohtien <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> määrät.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderoiduilla alueilla (ja jäsenillä, joiden viestit on tarkistettava) uudet viestit näytetään vasta, kun moderaattori on hyväksynyt ne. Tarkista viesti ja napsauta <strong>[[MODERATE_FORUM.APPROVE]]</strong> tai poista se.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Luettelossa näkyvät raportoidut viestit syineen ja raportoijineen. Lue viesti (ja sen historia, jos sitä on muokattu), ryhdy tarvittaessa toimiin (muokkaa tai poista viesti, keskustele kirjoittajan kanssa) ja napsauta <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Aiheiden hallinta</h3>\r\n<ul>\r\n<li>Aiheessa valikko <strong>[[POSTS.MANAGE_TOPIC]]</strong> tarjoaa valinnat <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Siirretty aihe voi jättää vanhalle alueelle linkin muutamaksi päiväksi.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> luettelee alueen kaikki aiheet: valitse useita ja lukitse, siirrä tai poista ne kerralla.</li>\r\n<li>Kiinnitetyt aiheet ja tiedotteet asetetaan kohdassa <strong>[[POSTMESSAGE.PRIORITY]]</strong>, kun muokkaat ensimmäistä viestiä, pysyvät aiheet (automaattinen siivous ei poista niitä) kohdassa <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Viestien hallinta</h3>\r\n<ul>\r\n<li>Voit muokata ja poistaa muiden jäsenten viestejä. Kun poistat viestin, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> poistaa myös siihen kirjoitetut vastaukset.</li>\r\n<li>Viestin valikon <strong>[[BUTTON.BUTTON_MOVE]]</strong> siirtää viestin toiseen aiheeseen tai erottaa sen uudeksi aiheeksi (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Viestihistoriassa</a> voit palauttaa viestin aiemman version.</li>\r\n<li>Voit vastata ja muokata lukituissa aiheissa, eikä viesteistäsi tarkisteta roskapostia.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Asetuksista riippuen moderaattorit näkevät myös viestien IP-osoitteet. Jäsenten tietojen muokkaamisesta, jäsenten jäädyttämisestä ja porttikielloista huolehtivat ylläpitäjät.</p>"
+            "#text": "<p>Moderaattorit näkevät otsakkeessa kohdan <strong>[[TOOLBAR.MODERATE]]</strong>. Sivulla luetellaan alueet, joita moderoit, sekä kohtien <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> määrät.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderoiduilla alueilla (ja jäsenillä, joiden viestit on tarkistettava) uudet viestit näytetään vasta, kun moderaattori on hyväksynyt ne. Tarkista viesti ja napsauta <strong>[[MODERATE_FORUM.APPROVE]]</strong> tai poista se.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Luettelossa näkyvät raportoidut viestit syineen ja raportoijineen. Lue viesti (ja sen historia, jos sitä on muokattu), ryhdy tarvittaessa toimiin (muokkaa tai poista viesti, keskustele kirjoittajan kanssa) ja napsauta <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Aiheiden hallinta</h3>\r\n<ul>\r\n<li>Aiheessa valikko <strong>[[POSTS.MANAGE_TOPIC]]</strong> tarjoaa valinnat <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Siirretty aihe voi jättää vanhalle alueelle linkin muutamaksi päiväksi.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> siirtää kaikki aiheen viestit toiseen aiheeseen (päivämäärän mukaan lajiteltuina), <strong>[[SPLITTOPIC.TITLE]]</strong> siirtää valitut viestit uuteen tai toiseen aiheeseen. Viestin valikon <strong>[[SPLITTOPIC.FROM_HERE]]</strong> valitsee kyseisen viestin ja sitä seuraavat viestit.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> luettelee alueen kaikki aiheet: valitse useita ja lukitse, siirrä tai poista ne kerralla.</li>\r\n<li>Kiinnitetyt aiheet ja tiedotteet asetetaan kohdassa <strong>[[POSTMESSAGE.PRIORITY]]</strong>, kun muokkaat ensimmäistä viestiä, pysyvät aiheet (automaattinen siivous ei poista niitä) kohdassa <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Viestien hallinta</h3>\r\n<ul>\r\n<li>Voit muokata ja poistaa muiden jäsenten viestejä. Kun poistat viestin, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> poistaa myös siihen kirjoitetut vastaukset.</li>\r\n<li>Viestin valikon <strong>[[BUTTON.BUTTON_MOVE]]</strong> siirtää viestin toiseen aiheeseen tai erottaa sen uudeksi aiheeksi (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Viestihistoriassa</a> voit palauttaa viestin aiemman version.</li>\r\n<li>Voit vastata ja muokata lukituissa aiheissa, eikä viesteistäsi tarkisteta roskapostia.</li>\r\n<li>Viestin valikon <strong>[[WARNUSER.TITLE]]</strong> varoittaa sen kirjoittajaa syyn ja pisteiden kanssa; varoitus näkyy viestin alla valvojille ja kirjoittajalle. Pisteet ovat voimassa varoituksen vanhenemiseen asti, ja kun ne saavuttavat foorumin rajan, jäsenen käyttöoikeus jäädytetään.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Asetuksista riippuen moderaattorit näkevät myös viestien IP-osoitteet. Jäsenten tietojen muokkaamisesta, jäsenten jäädyttämisestä ja porttikielloista huolehtivat ylläpitäjät.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -12305,7 +13110,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Jäsenet löytävät kaikkien alueiden uudet viestit käyttäjävalikon kohdasta <strong>[[TOOLBAR.MYTOPICS]]</strong>. Sivulla on neljä välilehteä:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - aiheet, joissa on uusia viestejä edellisen käyntisi jälkeen.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - aiheet, joihin ei ole vielä vastattu.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - aiheet, joita seuraat.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - aiheet, jotka olet aloittanut.</li>\r\n</ul>\r\n<p>Aikasuodattimella valitset ajanjakson, esim. viimeisen tunnin, viimeisen viikon tai kaikki aiheet. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> merkitsee kaikki aiheet luetuiksi.</p>\r\n<p>Etusivun <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> näyttävät kaikkien alueiden uusimmat viestit, myös vieraille.</p>"
+            "#text": "<p>Jäsenet löytävät kaikkien alueiden uudet viestit käyttäjävalikon kohdasta <strong>[[TOOLBAR.MYTOPICS]]</strong>. Sivulla on viisi välilehteä:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - aiheet, joissa on uusia viestejä edellisen käyntisi jälkeen.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - aiheet, joissa on viestejä, joita et ole vielä lukenut (viimeisen kuukauden ajalta, valitse muu aika suodattimella); etusivun painike <strong>[[MYTOPICS.UNREADTOPICS]]</strong> avaa tämän luettelon. Aihe avautuu ensimmäisestä lukemattomasta viestistä.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - aiheet, joihin ei ole vielä vastattu.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - aiheet, joita seuraat.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - aiheet, jotka olet aloittanut.</li>\r\n</ul>\r\n<p>Aikasuodattimella valitset ajanjakson, esim. viimeisen tunnin, viimeisen viikon tai kaikki aiheet. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> merkitsee kaikki aiheet luetuiksi.</p>\r\n<p>Etusivun <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> näyttävät kaikkien alueiden uusimmat viestit, myös vieraille.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -12341,7 +13146,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Avaa alue, johon aihe kuuluu, ja napsauta <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jos et näe painiketta, sinulla ei ole oikeutta aloittaa aiheita tällä alueella (tai et ole kirjautunut sisään).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - aiheen otsikko, se on pakollinen. Kirjoittaessasi foorumi näyttää kohdan <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, ehkä kysymykseesi on jo vastattu.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - vapaaehtoinen lyhyt kuvaus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - vapaaehtoiset avainsanat, joiden avulla muut jäsenet löytävät aiheita.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - vain jäsenille, joilla on tämä oikeus, katso <a href=\"[[help:anounce]]\">Tiedotteet ja kiinnitetyt aiheet</a>.</li>\r\n<li>Itse viesti editorissa.</li>\r\n</ul>\r\n<p>Kohdassa <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> voit lisätä kyselyn (<strong>[[POLLEDIT.POLLADD]]</strong>, katso <a href=\"[[help:polls]]\">Kyselyt</a>) ja ryhtyä seuraamaan aihetta (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Napsauta <strong>[[POSTMESSAGE.PREVIEW]]</strong> tarkistaaksesi viestisi ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> julkaistaksesi sen.</p>\r\n<h3 class=\"h6 mt-3\">Editori</h3>\r\n<p>Foorumista riippuen editori näyttää muotoilut jo kirjoittaessasi tai BB-koodit (lyhyet tunnisteet, kuten <code>[b]lihavoitu[/b]</code>). Työkalupalkin painikkeet muotoilevat tekstin: valitse teksti ja napsauta painiketta, esim. lihavointia, linkkiä, lainausta tai luetteloa varten. Kaikki BB-koodit ja niiden tulos on lueteltu ohjeessa <a href=\"[[help:bbcodes]]\">BB-koodit</a>.</p>\r\n<ul>\r\n<li>Kirjoita <code>@</code> ja nimi mainitaksesi jäsenen, katso <a href=\"[[help:mentions]]\">Maininnat ja tunnisteet</a>.</li>\r\n<li>Tiedostot ja kuvat lisätään liitepainikkeella, katso <a href=\"[[help:attachments]]\">Liitteet ja kuvat</a>.</li>\r\n<li>BB-koodieditorissa Ctrl+B, Ctrl+I ja Ctrl+U muotoilevat valitun tekstin, Ctrl+Enter lähettää viestin.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hyvä tietää</h3>\r\n<ul>\r\n<li>Vieraat (jos he saavat kirjoittaa) antavat nimen kenttään <strong>[[POSTMESSAGE.FROM]]</strong>, eikä se saa olla jonkin jäsenen nimi.</li>\r\n<li>Roskapostin estämiseksi kahden viestin välillä on odotettava muutama sekunti, ja viestillä on enimmäispituus.</li>\r\n<li>Joillakin alueilla moderaattori tarkistaa viestit ensin. Viestisi näytetään, kun se on hyväksytty.</li>\r\n</ul>"
+            "#text": "<p>Avaa alue, johon aihe kuuluu, ja napsauta <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Jos et näe painiketta, sinulla ei ole oikeutta aloittaa aiheita tällä alueella (tai et ole kirjautunut sisään).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - aiheen otsikko, se on pakollinen. Kirjoittaessasi foorumi näyttää kohdan <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, ehkä kysymykseesi on jo vastattu.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - vapaaehtoinen lyhyt kuvaus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - vapaaehtoiset avainsanat, joiden avulla muut jäsenet löytävät aiheita.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - vain jäsenille, joilla on tämä oikeus, katso <a href=\"[[help:anounce]]\">Tiedotteet ja kiinnitetyt aiheet</a>.</li>\r\n<li>Itse viesti editorissa.</li>\r\n</ul>\r\n<p>Kohdassa <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> voit lisätä kyselyn (<strong>[[POLLEDIT.POLLADD]]</strong>, katso <a href=\"[[help:polls]]\">Kyselyt</a>) ja ryhtyä seuraamaan aihetta (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Napsauta <strong>[[POSTMESSAGE.PREVIEW]]</strong> tarkistaaksesi viestisi ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> julkaistaksesi sen.</p>\r\n<h3 class=\"h6 mt-3\">Editori</h3>\r\n<p>Foorumista riippuen editori näyttää muotoilut jo kirjoittaessasi tai BB-koodit (lyhyet tunnisteet, kuten <code>[b]lihavoitu[/b]</code>). Työkalupalkin painikkeet muotoilevat tekstin: valitse teksti ja napsauta painiketta, esim. lihavointia, linkkiä, lainausta tai luetteloa varten. Kaikki BB-koodit ja niiden tulos on lueteltu ohjeessa <a href=\"[[help:bbcodes]]\">BB-koodit</a>.</p>\r\n<ul>\r\n<li>Kirjoita <code>@</code> ja nimi mainitaksesi jäsenen, katso <a href=\"[[help:mentions]]\">Maininnat ja tunnisteet</a>.</li>\r\n<li>Tiedostot ja kuvat lisätään liitepainikkeella, katso <a href=\"[[help:attachments]]\">Liitteet ja kuvat</a>.</li>\r\n<li>BB-koodieditorissa Ctrl+B, Ctrl+I ja Ctrl+U muotoilevat valitun tekstin, Ctrl+Enter lähettää viestin.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tapahtumat ja kalenteri</h3>\n<p>Valinnalla <strong>[[CALENDAR.ADD_EVENT]]</strong> editorin alla olevissa asetuksissa uusi aihe saa päivämäärän, esim. tapaamisen tai julkaisun: alun, valinnaisen lopun, <strong>[[CALENDAR.ALL_DAY]]</strong> ja paikan (osoitteen tai linkin). Tapahtuma näytetään viestien yläpuolella omalla aikavyöhykkeelläsi; jäsenet ilmoittavat osallistumisestaan valinnalla <strong>[[CALENDAR.IM_GOING]]</strong>, ja <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> lataa sen kalenterisovellukseesi. Ylätunnisteen <strong>[[TOOLBAR.CALENDAR]]</strong> näyttää kuukausittain kaikkien lukemiesi alueiden tapahtumat. Aiheen aloittaja ja valvojat muuttavat tai poistavat tapahtuman muokatessaan ensimmäistä viestiä.</p>\n<h3 class=\"h6 mt-3\">Hyvä tietää</h3>\r\n<ul><li>Kun kirjoitat aihetta tai vastausta, se tallennetaan luonnokseksi (ei vieraille). Kun avaat sivun uudelleen, luonnos palautetaan; editorin alla oleva <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> poistaa sen. Käyttäjävalikon <strong>[[TOOLBAR.MYDRAFTS]]</strong> näyttää kaikki luonnoksesi.</li>\r\n<li>Vieraat (jos he saavat kirjoittaa) antavat nimen kenttään <strong>[[POSTMESSAGE.FROM]]</strong>, eikä se saa olla jonkin jäsenen nimi.</li>\r\n<li>Roskapostin estämiseksi kahden viestin välillä on odotettava muutama sekunti, ja viestillä on enimmäispituus.</li>\r\n<li>Joillakin alueilla moderaattori tarkistaa viestit ensin. Viestisi näytetään, kun se on hyväksytty.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -12393,7 +13198,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Vastataksesi aiheeseen napsauta viestien ylä- tai alapuolella olevaa painiketta <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> tai viestin alla olevaa painiketta <strong>[[BUTTON.BUTTON_REPLY]]</strong>. Vastaussivulla näkyvät editorin alla aiheen <strong>[[POSTMESSAGE.LAST10]]</strong>, joten voit lukea niitä kirjoittaessasi.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Lyhyeen vastaukseen käytä viestien alla olevaa pikavastausruutua tai viestin painiketta <strong>[[POSTS.QUICKREPLY]]</strong>. Kirjoita tekstisi ja napsauta <strong>[[COMMON.POST]]</strong>. Saat koko editorin (esim. tiedostojen liittämistä varten) napsauttamalla <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Lainaaminen</h3>\r\n<ul>\r\n<li>Viestin alla oleva <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> aloittaa vastauksen, jossa tämän viestin teksti on lainauksena.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> kerää useita viestejä, myös aiheen muilta sivuilta. Napsauta sitten jonkin niistä painiketta <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, niin vastaus lainaa kaikkia kerättyjä viestejä.</li>\r\n<li>Lainataksesi vain osan valitse teksti viestistä, napsauta sitä hiiren oikealla painikkeella ja valitse <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Lainauksen yläpuolella näkyy, kuka sen kirjoitti, ja nimen vieressä oleva kuvake avaa lainatun viestin. Lainauksen sisällä olevan lainauksen sisällä oleva lainaus on suljettu: näytä se napsauttamalla sen otsikkoa.</li>\r\n</ul>\r\n<p>Lyhennä pitkät lainaukset siihen osaan, johon vastaat. Lainattu jäsen saa ilmoituksen.</p>\r\n<p>Voit vastata vain, jos sinulla on siihen oikeus tällä alueella, etkä lukitussa aiheessa. Vieraat voivat vastata vain, jos alue sallii sen.</p>"
+            "#text": "<p>Vastataksesi aiheeseen napsauta viestien ylä- tai alapuolella olevaa painiketta <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> tai viestin alla olevaa painiketta <strong>[[BUTTON.BUTTON_REPLY]]</strong>. Vastaussivulla näkyvät editorin alla aiheen <strong>[[POSTMESSAGE.LAST10]]</strong>, joten voit lukea niitä kirjoittaessasi.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Lyhyeen vastaukseen käytä viestien alla olevaa pikavastausruutua tai viestin painiketta <strong>[[POSTS.QUICKREPLY]]</strong>. Kirjoita tekstisi ja napsauta <strong>[[COMMON.POST]]</strong>. Saat koko editorin (esim. tiedostojen liittämistä varten) napsauttamalla <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Lainaaminen</h3>\r\n<ul>\r\n<li>Viestin alla oleva <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> aloittaa vastauksen, jossa tämän viestin teksti on lainauksena.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> kerää useita viestejä, myös aiheen muilta sivuilta. Napsauta sitten jonkin niistä painiketta <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, niin vastaus lainaa kaikkia kerättyjä viestejä.</li>\r\n<li>Lainataksesi vain osan valitse teksti viestistä, napsauta sitä hiiren oikealla painikkeella ja valitse <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Lainauksen yläpuolella näkyy, kuka sen kirjoitti, ja nimen vieressä oleva kuvake avaa lainatun viestin. Lainauksen sisällä olevan lainauksen sisällä oleva lainaus on suljettu: näytä se napsauttamalla sen otsikkoa.</li>\r\n</ul>\r\n<p>Lyhennä pitkät lainaukset siihen osaan, johon vastaat. Lainattu jäsen saa ilmoituksen.</p>\r\n<p>Voit vastata vain, jos sinulla on siihen oikeus tällä alueella, etkä lukitussa aiheessa. Vieraat voivat vastata vain, jos alue sallii sen. Jotkin alueet lukitsevat aiheensa automaattisesti muutaman päivän jälkeen ilman uutta viestiä tai muutama päivä ratkaisemisen jälkeen.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -12461,7 +13266,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Aiheen otsikon alla olevassa palkissa ovat aiheen työkalut:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - lähettää linkin aiheeseen jollekulle sähköpostilla (vain jäsenille).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopioi aiheen osoitteen, esim. linkittämistä varten toisella verkkosivustolla.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - saat ilmoituksen uusista vastauksista, katso <a href=\"[[help:subscriptions]]\">Aiheiden ja alueiden seuraaminen</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - näyttää aiheen tulostettavana versiona.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - aiheen syöte, jos foorumi tarjoaa syötteitä, katso <a href=\"[[help:rss]]\">Syötteet</a>.</li>\r\n</ul>\r\n<p>Moderaattorit näkevät lisäksi valikon <strong>[[POSTS.MANAGE_TOPIC]]</strong>, josta aiheen voi siirtää, lukita tai poistaa, katso <a href=\"[[help:moderating]]\">Moderaattorin opas</a>.</p>"
+            "#text": "<p>Aiheen otsikon alla olevassa palkissa ovat aiheen työkalut:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - lähettää linkin aiheeseen jollekulle sähköpostilla (vain jäsenille).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopioi aiheen osoitteen, esim. linkittämistä varten toisella verkkosivustolla.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - saat ilmoituksen uusista vastauksista, katso <a href=\"[[help:subscriptions]]\">Aiheiden ja alueiden seuraaminen</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - näyttää aiheen tulostettavana versiona.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - aiheen syöte, jos foorumi tarjoaa syötteitä, katso <a href=\"[[help:rss]]\">Syötteet</a>.</li>\r\n</ul><p>Voit tallentaa yksittäisen viestin myöhempää varten napsauttamalla viestin numeron vieressä olevaa kirjanmerkkikuvaketta (<strong>[[BOOKMARKS.ADD]]</strong>). Käyttäjävalikon <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> näyttää kirjanmerkityt viestit; siellä voit lisätä kuhunkin muistiinpanon tai poistaa sen.</p>\r\n<p>Moderaattorit näkevät lisäksi valikon <strong>[[POSTS.MANAGE_TOPIC]]</strong>, josta aiheen voi siirtää, lukita tai poistaa, katso <a href=\"[[help:moderating]]\">Moderaattorin opas</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -12890,6 +13695,18 @@
             "#text": "Eikö sinulla ole vielä tiliä?"
           },
           {
+            "@tag": "OR",
+            "#text": "tai"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Kirjautuminen pääsyavaimella epäonnistui. Yritä uudelleen tai käytä salasanaa."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Kirjaudu sisään pääsyavaimella"
+          },
+          {
             "@tag": "PASSWORD",
             "#text": "Salasana:"
           },
@@ -13029,6 +13846,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Nimi Ö-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Yhdistetäänkö tämä aihe valittuun aiheeseen? Toimintoa ei voi perua."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Kaikki tämän aiheen viestit siirretään valitsemaasi aiheeseen ja lajitellaan päivämäärän mukaan. Seuraajat, tunnisteet ja vastausluonnokset siirtyvät mukana, samoin kysely ja vastaus, jos toisella aiheella ei ole niitä."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Jätä tähän foorumiin linkki toiseen aiheeseen"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Yhdistä aiheet"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Aihe yhdistettiin."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Valitse aihe, johon yhdistetään."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Linkin säilytyspäivät:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} viestiä"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Toisen aiheen foorumi:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Yhdistä aiheeseen:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Yhdistä aihe"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Yhdistä tämä aihe toiseen aiheeseen"
           }
         ]
       },
@@ -13349,12 +14219,32 @@
             "#text": "Viesti hyväksytty."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} viestiä hyväksytty."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Hyväksy"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Poistetaanko tämä viesti?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "liittynyt {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} viestiä"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Poistetaanko tämä viesti aiheesta {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Poistetaanko valitut viestit?"
           },
           {
             "@tag": "COPYOVER",
@@ -13369,12 +14259,32 @@
             "#text": "Viesti poistettu."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} viestiä poistettu."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Poista"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Historia"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Viesti on muutettu!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Uusi jäsen"
+          },
+          {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} muistiinpanoa"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Valitse vähintään yksi viesti."
           },
           {
             "@tag": "NUMBERREPORTED",
@@ -13532,6 +14442,10 @@
             "#text": "Ei aiheita"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Olet lukenut kaikki valitun ajan aiheet."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "viimeinen vuorokausi"
           },
@@ -13616,12 +14530,93 @@
             "#text": "Vastaamattomat aiheet"
           },
           {
+            "@tag": "UNREADTOPICS",
+            "#text": "Lukemattomat aiheet"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Aiheet, joissa on viestejä, joita et ole vielä lukenut"
+          },
+          {
             "@tag": "VIEWS",
             "#text": "Katselut"
           },
           {
             "@tag": "WATCHTOPICS",
             "#text": "Seuratut aiheet"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Uutena jäsenenä et voi vielä lähettää linkkejä tai muiden sivustojen kuvia. Poista ne."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Piilota seuraavaan käyntiin asti"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Rajoitukset päättyvät, kun sinulla on {0} viestiä (sinulla on {1}), mutta ei ennen {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Rajoitukset päättyvät {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Rajoitukset päättyvät, kun sinulla on {0} viestiä (sinulla on {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Uusi jäsen"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Älä vielä lähetä linkkejä tai kuvia muilta sivustoilta, linkin sisältävä viesti hylätään. Tämä koskee myös allekirjoitustasi."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Ei vielä linkkejä"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Tämä ei ole varoitus, etkä ole tehnyt mitään väärin. Jokainen uusi jäsen näkee tämän ilmoituksen."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Voit lähettää yksityisviestejä muille jäsenille, kun et ole enää uusi."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Ei vielä yksityisviestejä"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Voit kirjoittaa {0} aihetta ja vastausta 24 tunnissa. Juuri nyt jäljellä on {1}."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} viestiä päivässä"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Tervetuloa, {0}! Uutena jäsenenä sinua koskevat muutamat rajoitukset"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Voit ladata tiedostoja viesteihisi, kun et ole enää uusi."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Ei vielä liitteitä"
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Uutena jäsenenä voit kirjoittaa {0} viestiä 24 tunnissa. Yritä myöhemmin uudelleen."
           }
         ]
       },
@@ -13852,6 +14847,22 @@
             "#text": "Kuvaus:"
           },
           {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Hylkää luonnos"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Luonnos hylättiin."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Luonnoksesi ajalta {0} palautettiin."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Luonnos tallennettu {0}"
+          },
+          {
             "@tag": "EDIT",
             "#text": "Muokkaa viestiä"
           },
@@ -13922,6 +14933,14 @@
           {
             "@tag": "PRIORITY",
             "#text": "Tärkeys:"
+          },
+          {
+            "@tag": "PRIORITY_END",
+            "#text": "Kiinnitetty asti"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Valinnainen (aikavyöhykkeelläsi): sen jälkeen aihe on taas tavallinen aihe."
           },
           {
             "@tag": "REPLY",
@@ -14015,6 +15034,10 @@
           {
             "@tag": "CONFIRM_REPORTPOST",
             "#text": "Haluatko varmasti raportoida tämän viestin?"
+          },
+          {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "käyttäjältä {0}"
           },
           {
             "@tag": "EDIT_REASON",
@@ -14137,6 +15160,10 @@
             "#text": "Hallitse aihetta"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Aihe on merkitty lukemattomaksi."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Merkitse vastaukseksi"
           },
@@ -14151,6 +15178,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Merkitse tämä viesti vastaukseksi"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Merkitse aihe lukemattomaksi"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Merkitse lukemattomaksi tästä alkaen"
           },
           {
             "@tag": "MESSAGE_ANSWER",
@@ -14363,6 +15398,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Seuraa tätä aihetta"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki-viesti: jokainen jäsen, joka voi vastata tällä alueella, voi muokata sitä"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Viesti on nyt wiki-viesti: jokainen jäsen, joka voi vastata tällä alueella, voi muokata sitä."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Tee wiki-viesti"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Poista wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Viesti on taas tavallinen viesti."
           }
         ]
       },
@@ -14372,6 +15431,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Viesti:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Julkaise myöhemmin"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Valinnainen (aikavyöhykkeelläsi): aihe julkaistaan tähän aikaan, siihen asti se on Omissa luonnoksissa."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Julkaisuajan on oltava tulevaisuudessa."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Aihe julkaistaan {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",
@@ -14506,6 +15581,38 @@
           {
             "@tag": "MONTH",
             "#text": "kuukausi"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Vain valvojat ja ylläpitäjät näkevät nämä muistiinpanot, jäsen ei näe niitä."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Valvojien muistiinpanot"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Lisää muistiinpano"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Muistiinpano lisätty."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Muistiinpano poistettu."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Poistetaanko tämä muistiinpano?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Muistiinpano tästä jäsenestä muille valvojille"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Poistettu käyttäjä"
           },
           {
             "@tag": "NUMPOSTS",
@@ -15493,6 +16600,83 @@
         ]
       },
       {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Luo aihe"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "poistettu"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Ensimmäinen viesti, jää aiheeseen"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Jaa aihe tästä"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Valitse siirrettävät viestit. Ensimmäinen viesti jää tähän aiheeseen."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Siirrä viestit"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Uuteen aiheeseen"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Valitse vähintään yksi viesti."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Anna uuden aiheen otsikko."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Valitse aihe, johon viestit siirretään."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Toiseen aiheeseen"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Uuden tai toisen aiheen foorumi:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Valitse aihe:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} viestiä valittu"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} viestiä siirrettiin."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Uuden aiheen otsikko:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Jaa aihe"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Siirrä tämän aiheen viestejä uuteen tai toiseen aiheeseen"
+          }
+        ]
+      },
+      {
         "@name": "SUBSCRIPTIONS",
         "Resource": [
           {
@@ -15829,6 +17013,14 @@
             "#text": "({0} odottaa)"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Kalenteri"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Näyttää aiheiden tapahtumat kalenterissa."
+          },
+          {
             "@tag": "DISABLED_REGISTER",
             "#text": " Uudet rekisteröinnit on poistettu käytöstä."
           },
@@ -15915,6 +17107,22 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Näyttää Albumit-sivun, jossa näkyvät kaikki albumisi."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Luonnokseni"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Uudet aiheet ja vastaukset, joita et ole vielä lähettänyt"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Kirjanmerkkini"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Viestit, jotka tallensit myöhempää varten"
           },
           {
             "@tag": "MYNOTIFY_TITLE",
@@ -16136,6 +17344,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Eilen[/b] klo {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "Aktiivisia varoituspisteitä: {0}"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Poistetaanko tämä varoitus? Sen pisteet eivät enää ole voimassa."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Vanhentunut"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Vanhenee"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Pisteet voimassa (päivää)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: pisteet ovat aina voimassa."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Jäsenen varoitukset"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Pisteet ovat voimassa {0} päivää."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Pisteet eivät vanhene."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Sait varoituksen viestistäsi aiheessa {0}.\n\nSyy: {1}\nPisteet: {2}. {3}\n\nSinulla on nyt aktiivisia varoituspisteitä: {4}."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Ei vanhene koskaan"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Anna varoituksen syy."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Jäsenellä ei ole varoituksia."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Pisteet"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "Pisteet: {0}"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Varoitus tästä viestistä: {0} (pisteet: {1})"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Sait varoituksen tästä viestistä: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Syy"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Poista"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Varoitus poistettiin."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Ilmoita jäsenelle yksityisviestillä"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Kun aktiivisia pisteitä on {0}, jäsenen käyttöoikeus jäädytetään {1} päiväksi."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "Varoituspisteitä: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Jäsentä varoitettiin ja hän saavutti {0} varoituspistettä, käyttöoikeus on jäädytetty {1} asti."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Viesti"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Varoita käyttäjää"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Varoita"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Jäsentä varoitettiin."
           }
         ]
       }

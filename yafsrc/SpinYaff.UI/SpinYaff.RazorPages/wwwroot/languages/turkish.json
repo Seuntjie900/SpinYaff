@@ -759,6 +759,10 @@
             "#text": "E-postaları görüntüleme/düzenleme"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "E-posta kuyruğunu görüntüleme"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Madalyaları görüntüleme/düzenleme"
           },
@@ -879,6 +883,10 @@
             "#text": "Yoksayılan kullanıcıları ve engelleme seçeneğini düzenler"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Takvimi görüntülüyor"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Şifreyi Değiştir"
           },
@@ -979,12 +987,20 @@
             "#text": "Üye Listesini Görüntüle"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Bir konuyu birleştiriyor"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Özel mesajları görüntüle"
           },
           {
             "@tag": "MESSAGEHISTORY",
             "#text": "Mesaj geçmişini görüntüle"
+          },
+          {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Hazır yanıtları yönetiyor"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1017,6 +1033,14 @@
           {
             "@tag": "MYACHIEVEMENTS",
             "#text": "Başarımlarını görüntülüyor"
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Taslaklarını görüntülüyor"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Yer imlerini görüntülüyor"
           },
           {
             "@tag": "MYTOPICS",
@@ -1087,6 +1111,10 @@
             "#text": "Arama"
           },
           {
+            "@tag": "SPLITTOPIC",
+            "#text": "Bir konuyu bölüyor"
+          },
+          {
             "@tag": "SUBSCRIPTIONS",
             "#text": "Bildirim tercihlerini görüntülüyor"
           },
@@ -1105,6 +1133,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Teşekkür bilgisini göster"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Bir üyeyi uyarıyor"
           }
         ]
       },
@@ -1315,6 +1347,18 @@
             "#text": " aktif istek (bu IP adresi için)"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "İletiler"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Son 30 gündeki iletiler"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Yeni konular"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Kullanıcıyı onayla"
           },
@@ -1395,6 +1439,18 @@
             "#text": "İstatistikler:"
           },
           {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-posta gönderilemedi."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Posta sunucusu gönderimi kısıtlıyor, bekleyen e-postalar {0} sonrasında gönderilecek."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "E-posta kuyruğunu göster"
+          },
+          {
             "@tag": "MSG_MESSAGE_SEND",
             "#text": "Doğrulama e-postası kullanıcıya tekrar gönderildi."
           },
@@ -1457,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Günlük konu sayısı:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Son 30 günde ileti yok."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "En etkin forumlar (30 gün)"
           },
           {
             "@tag": "UP_TO_DATE",
@@ -2524,6 +2588,18 @@
             "#text": "1 hafta"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Bu logodan favicon ve uygulama simgelerini oluştur"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Arka plan"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "assets klasöründeki favicon'u, yüklü uygulamanın simgelerini ve açılış ekranlarını değiştirir. Bunlar tüm site (tüm forumlar) tarafından kullanılır."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Kullanıcılar İçin Özet E-posta Gönderimine İzin Ver:"
           },
@@ -2656,6 +2732,14 @@
             "#text": "Tüm forum alan adınızın alt bilgisinden telif hakkı bilgisini ve YAF'a geri bağlantıyı kaldırır."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Uygulama simgelerini oluştur"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Forumun mevcut logosundan assets klasöründe favicon'u, yüklü uygulamanın simgelerini ve açılış ekranlarını oluşturur. Bunlar tüm site (tüm forumlar) tarafından kullanılır."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Genişletilmiş"
           },
@@ -2674,6 +2758,34 @@
           {
             "@tag": "MSG_DIGEST_HOURS",
             "#text": "Özet gönderimleri arasındaki saat en az 1 olmalıdır."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon ve uygulama simgeleri bundan oluşturuldu."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon ve uygulama simgeleri mevcut logodan oluşturuldu."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Favicon ve uygulama simgeleri oluşturulamadı, olay günlüğüne bakın."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Dosya, forumun kullanabileceği bir resim değil. Lütfen bir PNG, JPG, GIF, WebP veya SVG resmi seçin."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Mevcut logo bir PNG, JPG, GIF veya WebP resmi değil, simgeler ondan oluşturulamaz. Önce logoyu böyle bir resim olarak yükleyin."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Resim çok büyük, en fazla {0} MB ve {1} × {1} piksel izin verilir."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logo yüklendi ve artık forumun logosu."
           },
           {
             "@tag": "MSG_SAVED",
@@ -2710,6 +2822,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Kullanıcıya bir madalya verildiğinde e-posta gönderilsin mi."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Logo yükle"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logo resmi"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Bir PNG, JPG, GIF, WebP veya SVG resmi, en fazla {0} MB ve {1} × {1} piksel. images/Logos klasörüne kaydedilir ve forumun logosu olur."
           }
         ]
       },
@@ -3095,6 +3219,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Profil Tanımını Düzenle"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Görebilenler"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Değeri profilde ve gönderilerdeki kullanıcı bilgisinde kimin göreceği. Üye ve yöneticiler her zaman görür."
           }
         ]
       },
@@ -3412,6 +3544,26 @@
       {
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
+          {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Gönderisiz geçen günlerden sonra konuları kilitle"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Bu kadar gün boyunca yeni ileti almayan konular otomatik olarak kilitlenir (her saat kontrol edilir). Sabit konular ve duyurular açık kalır. Boş veya 0: asla."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Asla"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Çözülen konuları günler sonra kilitle"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "İşaretli bir cevabı olan konular, son iletilerinden bu kadar gün sonra otomatik olarak kilitlenir. Boş veya 0: asla."
+          },
           {
             "@tag": "CATEGORY",
             "#text": "Kategori:"
@@ -5122,6 +5274,46 @@
             "#text": "Bayt cinsinden avatarlar için maksimum boyut."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatarı olmayan kullanıcıların avatarı:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Baş harfler"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (GitHub tarzı)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Piksel"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Mermer"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Halkalar"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Gün batımı"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Yüz"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Kendi avatarı (yüklenmiş veya galeriden) olmayan kullanıcıların resmi. Her kullanıcı her zaman aynı resmi alır."
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Kullanıcı Avatarının yüklenmesine izin ver:"
           },
@@ -5463,7 +5655,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Yasak"
+            "#text": "Yalnızca yöneticiler"
           },
           {
             "@tag": "FORCE_SEARCHINDED",
@@ -5554,6 +5746,10 @@
             "#text": "Mesaj Bildirim Ayarları"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Yeni üyeler"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Parola Gücü Ayarları"
           },
@@ -5592,6 +5788,10 @@
           {
             "@tag": "HEADER_SYNDICATION",
             "#text": "Yayın (Feed) Ayarları"
+          },
+          {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Uyarılar"
           },
           {
             "@tag": "HOST_ADVERTS",
@@ -5922,6 +6122,66 @@
             "#text": "Kullanıcı adı veya görünen ad için izin verilen maksimum uzunluk."
           },
           {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Spam botlarına ve spam gönderenlere karşı yeni üyeler için sınırlar. Yöneticiler ve moderatörler hiçbir zaman yeni değildir. İletiler ve günler için 0 olduğunda kimse yeni değildir ve sınırlar kapalıdır."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Gün boyunca yeni:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Bir üye kayıttan sonra bu kadar gün yenidir (0: günler sayılmaz)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Sınırları göster:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Yeni üyeler sayfaların üstünde sınırlarını ve ne zaman sona erdiklerini görür (bildirimi bir sonraki ziyaretlerine kadar gizleyebilirler)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Bağlantı yok:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Yeni üyeler başka sitelerden bağlantı veya resim paylaşamaz (iletilerde ve imzada)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Özel mesaj yok:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Yeni üyeler özel mesaj gönderemez."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Yükleme yok:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Yeni üyeler ek yükleyemez."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "İleti sayısına kadar yeni:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Bir üye bu sayıdan az iletisi olduğu sürece yenidir (0: iletiler sayılmaz)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Günlük ileti:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Yeni bir üyenin 24 saatte yazabileceği en fazla konu ve yanıt sayısı (0: sınır yok)."
+          },
+          {
             "@tag": "NOFOLLOW_LINKTAGS",
             "#text": "Bağlantılarda \"NoFollow\" Etiketi Kullanın:"
           },
@@ -6230,6 +6490,14 @@
             "#text": "Sunucu UTC zaman değeri yanlışsa, -720 ile 720 arasında dakika cinsinden pozitif veya negatif bir değer girin:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Takvimi göster:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Başlıktaki Takvim bağlantısını ve konuların etkinliklerini içeren takvimi kimlerin göreceği."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Aktif Tartışmaları Göster:"
           },
@@ -6395,7 +6663,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "İşaretlenirse, kullanıcılara UTC veya kusurlu sunucu tarafı zamanları yerine \"göreceli zamanları\" göstermek için istemci tarafı \"Time Ago\" kütüphanesi kullanılacaktır."
+            "#text": "İşaretlenirse, tarihler sayfa yeniden yüklenmeden tarayıcıda güncellenen göreceli zamanlar (ör. \"5 dakika önce\") olarak, aksi takdirde tarih ve saat olarak gösterilir."
           },
           {
             "@tag": "SHOW_RENDERTIME",
@@ -6698,6 +6966,30 @@
             "#text": "Diğer kullanıcıların profillerinin görüntülenmesine izin verin:"
           },
           {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Bir uyarının puanlarının sayıldığı günler"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderatör bunu her uyarı için değiştirebilir. 0: puanlar her zaman sayılır."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Askıya alma günleri"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Uyarı puanlarına ulaşan bir üyenin askıya alındığı gün sayısı."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Bir üyeyi askıya alan uyarı puanı"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Bir üyenin uyarılarının etkin puanları bu sayıya ulaştığında üye askıya alınır. 0: uyarılar hiçbir zaman askıya almaz."
+          },
+          {
             "@tag": "WELCOME_NOTIFICATION",
             "#text": "Kullanıcı Hoş Geldiniz Bildirimi Gönderin:"
           },
@@ -6846,6 +7138,127 @@
           {
             "@tag": "MSG_NO_RECIPIENTS",
             "#text": "E-postayı kimse almadı, seçilen rolün e-posta adresi olan kullanıcısı yok."
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Bu e-posta silinsin mi? Gönderilmeyecek."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Başarısız tüm e-postalar silinsin mi? Gönderilmeyecekler."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Kuyruğa alındı"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Başarısız e-postaları sil"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "E-posta yok"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Bu listede e-posta yok."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Forumun her e-postası önce burada kaydedilir ve arka planda gönderilir. Posta sunucusunun şu anda kabul edemediği bir e-posta daha sonra yeniden gönderilir (3 gün boyunca), sunucunun reddettiği bir e-posta (ör. bilinmeyen bir adres) hemen başarısız olur. Gönderilen e-postalar içerikleri olmadan 2 gün, başarısız olanlar 30 gün saklanır."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Son hata"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "Son bir saatte {1} e-postanın {0} tanesi gönderildi (posta yapılandırmasındaki MaxMailsPerHour)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "E-posta silindi."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} başarısız e-posta silindi."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "E-posta yeniden gönderilemiyor, zaten gönderilmiş veya silinmiş."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "E-posta gönderiliyor."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-posta gönderiliyor."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Sonraki deneme"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Posta sunucusu gönderimi kısıtlıyor (ör. barındırma sağlayıcısının saatlik sınırı): bekleyen e-postalar {0} sonrasında gönderilecek."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Şimdi gönder"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Tümünü şimdi gönder"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Bekleyen ve başarısız e-postaları şimdi gönderir (ör. posta ayarları düzeltildikten sonra)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Gönderildi"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Durumlar"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Tümü"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Başarısız"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Bekleyen"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Gönderilen"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "E-posta kuyruğu"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Alıcı"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Denemeler"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} deneme"
           }
         ]
       },
@@ -8234,6 +8647,10 @@
             "#text": "E-posta"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "E-posta kuyruğu"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Madalyalar"
           },
@@ -8746,6 +9163,59 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Bu iletiyi yer imlerine ekle"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "İleti yer imlerine eklendi."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Yer imlerine eklendi"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Henüz yer imi yok"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Yer iminiz yok. Bir iletiyi buraya kaydetmek için ileti numarasının yanındaki yer imi simgesine tıklayın."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Not"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Not ekleyin (isteğe bağlı)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Not kaydedildi."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Yer imini kaldır"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Yer imi kaldırıldı."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Notu kaydet"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Yer imlerim"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -8996,6 +9466,127 @@
         ]
       },
       {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Etkinlik ekle"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Konunun tarihi (bir toplantı, bir sürüm, ...): iletilerin üstünde ve takvimde gösterilir, üyeler katılacaklarını bildirebilir."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Takvime ekle"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Tüm gün (yalnızca tarihler)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "ve {0} kişi daha"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Katılan üyeler listesindesiniz."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Artık katılan üyeler listesinde değilsiniz."
+          },
+          {
+            "@tag": "END",
+            "#text": "Bitiş (isteğe bağlı)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Etkinliğin bitişi başlangıcından önce."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Boş: etkinliğin yalnızca başlangıcı var."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Sona erdi"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Etkinlik"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Bu ayın etkinlikleri"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} kişi katılıyor:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Katılıyorum"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Yer (isteğe bağlı)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Bir adres veya bağlantı (ör. çevrimiçi toplantı)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Lütfen etkinliğin başlangıcını girin."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Sonraki ay"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Bu ay etkinlik yok."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Henüz kimse katılmıyor."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Kimse katılmadı."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Katılmıyorum"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Önceki ay"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Zamanlanmış bir konu etkinliğini yayımlandıktan sonra alır: o zaman ilk iletiyi düzenleyin."
+          },
+          {
+            "@tag": "START",
+            "#text": "Başlangıç"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Takvim"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Bugün"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} kişi katıldı:"
+          }
+        ]
+      },
+      {
         "@name": "CALENDER",
         "Resource": [
           {
@@ -9045,6 +9636,63 @@
           {
             "@tag": "9",
             "#text": "Eylül"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Hazır yanıtlar"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Moderatörlerin sık kullandığı yanıtlar. Yanıt sayfasında \"Hazır yanıtlar\" düğmesi bunları iletiye ekler."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Başlık"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Metin"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Yanıtın metni (BB kodu)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Hazır yanıt ekle"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Kaydet"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Sil"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Hazır yanıt kaydedildi."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Hazır yanıt silindi."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "{0} hazır yanıtı silinsin mi?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Hazır yanıtın bir başlığı ve metni olmalıdır."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Bir forumda en fazla {0} hazır yanıt olabilir."
           }
         ]
       },
@@ -11035,6 +11683,91 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Bu taslak silinsin mi?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Bu zamanlanmış konu silinsin mi?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Bu konu şimdi yayımlansın mı?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Yazmaya devam et"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Sil"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Taslak silindi."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Düzenle"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Yeni konu sayfasına dön (forumun taslağı olarak): konuyu değiştirin ve zamanı yeniden seçin"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Taslak yok"
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Yeni konu:"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Taslağınız yok. Yeni bir konu veya cevap, siz yazarken gönderene kadar taslak olarak kaydedilir."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(konu yok)"
+          },
+          {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Yayımlanacağı tarih"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Konu yayımlanamadı: artık bu forumda yazamazsınız."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Şimdi yayımla"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Cevap:"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Kaydedildi"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Zamanlanmış konu silindi."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Zamanlanmış konular"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Taslaklarım"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -11365,6 +12098,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Verileriniz"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Verilerimi indir"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Forumun sizinle ilgili sakladığı verilerin bir kopyasını indirin: hesabınız ve profiliniz, konularınız ve iletileriniz, özel mesajlar, yer imleri, taslaklar, abonelikler, arkadaşlar ve yüklediğiniz dosyalar. Verilerin JSON olarak ve dosyalarınızın bulunduğu bir ZIP dosyası alırsınız."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "İki faktörlü kimlik doğrulamayı kapat"
           },
@@ -11383,6 +12128,66 @@
           {
             "@tag": "INFO",
             "#text": "<li>Kimlik doğrulama (Authenticator) uygulamanızı açın ve yeni bir hesap ekleyin</li><li>QR kodunu tarayın veya kurulum kodunu elle girin</li><li>Kimlik doğrulama uygulamanızdaki doğrulama kodunu girin</li><li><i>İki faktörlü kimlik doğrulamayı aç</i> düğmesine tıklayın</li>"
+          },
+          {
+            "@tag": "PASSKEY",
+            "#text": "Geçiş anahtarı"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Geçiş anahtarları"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Şifresiz giriş: cihazınızın parmak izi, yüzü veya PIN kodu ile ya da bir güvenlik anahtarıyla. Geçiş anahtarı cihazda kalır, forum yalnızca ortak anahtarını saklar."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Geçiş anahtarı ekle"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Geçiş anahtarı eklendi. Artık onunla giriş yapabilirsiniz."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Eklendi:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Geçiş anahtarı eklenemedi. Lütfen tekrar deneyin."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Son kullanım:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "En fazla {0} geçiş anahtarınız olabilir. Önce birini kaldırın."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Yeni geçiş anahtarının adı"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "ör. Telefonum"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "hiç"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Kaldır"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Geçiş anahtarı kaldırıldı."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Bu tarayıcı geçiş anahtarlarını desteklemiyor."
           },
           {
             "@tag": "SETTINGS_SAVED",
@@ -12093,7 +12898,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Bazı konular diğerlerinden daha önemlidir:</p>\r\n<ul>\r\n<li><strong>Sabit konular</strong> forumlarının konu listesinin en üstünde kalır, ör. forumun kuralları veya sıkça sorulan sorular.</li>\r\n<li><strong>Duyurular</strong> önemli bilgilerdir; bunlar da konu listesinin en üstünde gösterilir ve bir rozetle işaretlenir.</li>\r\n</ul>\r\n<p>Bunları kimin oluşturabileceğini yönetici belirler (genellikle moderatörler ve yöneticiler). Konuyu yazarken veya düzenlerken bunu <strong>[[POSTMESSAGE.PRIORITY]]</strong> ile seçerler. Konu kilitli olmadığı sürece sabit konulara ve duyurulara diğer konular gibi cevap verebilirsiniz.</p>\r\n<h3 class=\"h6 mt-3\">Forum duyuruları</h3>\r\n<p>Yönetici ayrıca forumun her sayfasında bir duyuru gösterebilir, ör. planlı bir bakım için. Duyuruyu sağındaki düğmeyle kapatabilirsiniz.</p>"
+            "#text": "<p>Bazı konular diğerlerinden daha önemlidir:</p>\r\n<ul>\r\n<li><strong>Sabit konular</strong> forumlarının konu listesinin en üstünde kalır, ör. forumun kuralları veya sıkça sorulan sorular.</li>\r\n<li><strong>Duyurular</strong> önemli bilgilerdir; bunlar da konu listesinin en üstünde gösterilir ve bir rozetle işaretlenir.</li>\r\n</ul>\r\n<p>Bunları kimin oluşturabileceğini yönetici belirler (genellikle moderatörler ve yöneticiler). Konuyu yazarken veya düzenlerken bunu <strong>[[POSTMESSAGE.PRIORITY]]</strong> ile seçerler. Konu kilitli olmadığı sürece sabit konulara ve duyurulara diğer konular gibi cevap verebilirsiniz.</p><p><strong>[[POSTMESSAGE.PRIORITY_END]]</strong> ile konu o saatte yeniden normal bir konu olur. <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> ile (yeni konunun seçeneklerinde) konuyu şimdi yazarlar ve seçilen saatte yayımlanır; o zamana kadar <strong>[[TOOLBAR.MYDRAFTS]]</strong> içinde listelenir, oradan hemen yayımlanabilir, düzenlenebilir veya silinebilir.</p>\r\n<h3 class=\"h6 mt-3\">Forum duyuruları</h3>\r\n<p>Yönetici ayrıca forumun her sayfasında bir duyuru gösterebilir, ör. planlı bir bakım için. Duyuruyu sağındaki düğmeyle kapatabilirsiniz.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12149,7 +12954,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Forum izin veriyorsa kendi mesajlarınızı düzenleyebilir ve silebilirsiniz. Mesajın menüsünü (sağ üstündeki üç nokta) açın ve <strong>[[BUTTON.BUTTON_EDIT]]</strong> veya <strong>[[BUTTON.BUTTON_DELETE]]</strong> seçin. Bu, kilitli konularda mümkün değildir ve yönetici bunu mesajın yazılmasından sonraki belirli bir gün sayısıyla sınırlayabilir.</p>\r\n<h3 class=\"h6 mt-3\">Düzenleme</h3>\r\n<p>Düzenleme sayfası yeni bir mesajın sayfası gibidir. Konuyu siz açtıysanız, konunun başlığını, açıklamasını ve etiketlerini de değiştirebilirsiniz. Okuyuculara neyi değiştirdiğinizi söylemek için bir <strong>[[POSTMESSAGE.EDITREASON]]</strong> girin.</p>\r\n<p>Bir mesajı yazdıktan bir süre sonra düzenlerseniz, mesaj kimin, ne zaman ve neden düzenlediğini gösterir. Önceki sürümler saklanır, bkz. <a href=\"[[help:history]]\">Mesaj Geçmişi</a>. Moderatörler de mesajlarınızı düzenleyebilir; bu durumda mesaj bir moderatör tarafından düzenlendiğini belirtir.</p>\r\n<h3 class=\"h6 mt-3\">Silme</h3>\r\n<p>Bir <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> girin ve <strong>[[DELETEMESSAGE.DELETE]]</strong> düğmesine tıklayın. Mesaj tamamen kaldırılmaz: konudaki yeri silindiğini gösterir. Bir moderatör silmediyse, aynı menüdeki <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> ile geri yükleyebilirsiniz.</p>\r\n<p>Yalnızca moderatörler konuların tamamını silebilir ve yalnızca yöneticiler mesajları kalıcı olarak kaldırabilir.</p>"
+            "#text": "<p>Forum izin veriyorsa kendi mesajlarınızı düzenleyebilir ve silebilirsiniz. Mesajın menüsünü (sağ üstündeki üç nokta) açın ve <strong>[[BUTTON.BUTTON_EDIT]]</strong> veya <strong>[[BUTTON.BUTTON_DELETE]]</strong> seçin. Bu, kilitli konularda mümkün değildir ve yönetici bunu mesajın yazılmasından sonraki belirli bir gün sayısıyla sınırlayabilir.</p>\r\n<h3 class=\"h6 mt-3\">Düzenleme</h3>\r\n<p>Düzenleme sayfası yeni bir mesajın sayfası gibidir. Konuyu siz açtıysanız, konunun başlığını, açıklamasını ve etiketlerini de değiştirebilirsiniz. Okuyuculara neyi değiştirdiğinizi söylemek için bir <strong>[[POSTMESSAGE.EDITREASON]]</strong> girin.</p>\r\n<p>Bir mesajı yazdıktan bir süre sonra düzenlerseniz, mesaj kimin, ne zaman ve neden düzenlediğini gösterir. Önceki sürümler saklanır, bkz. <a href=\"[[help:history]]\">Mesaj Geçmişi</a>. Moderatörler de mesajlarınızı düzenleyebilir; bu durumda mesaj bir moderatör tarafından düzenlendiğini belirtir.</p><h3 class=\"h6 mt-3\">Wiki iletileri</h3><p>İletinizin menüsündeki <strong>[[POSTS.WIKI_MAKE]]</strong> ile (moderatörler: her iletinin) forumda cevap yazabilen her üye iletiyi düzenleyebilir; örneğin üyelerin güncel tuttuğu bir bağlantı listesi veya rehber. İleti <strong>[[POSTS.WIKI]]</strong> rozetini ve onu en son düzenleyen üyenin adını gösterir; tüm sürümler ileti geçmişinde saklanır. Konunun başlığı ve etiketleri konuyu açan kişide ve moderatörlerde kalır.</p>\r\n<h3 class=\"h6 mt-3\">Silme</h3>\r\n<p>Bir <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> girin ve <strong>[[DELETEMESSAGE.DELETE]]</strong> düğmesine tıklayın. Mesaj tamamen kaldırılmaz: konudaki yeri silindiğini gösterir. Bir moderatör silmediyse, aynı menüdeki <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> ile geri yükleyebilirsiniz.</p>\r\n<p>Yalnızca moderatörler konuların tamamını silebilir ve yalnızca yöneticiler mesajları kalıcı olarak kaldırabilir.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12165,7 +12970,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Kullanıcı menüsünde <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> sayfasını açın (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Yeni adresi ve <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> bilgisini girin. Forum yeni adrese bir bağlantı gönderir; bağlantıya tıkladığınızda adres değiştirilir. E-posta adresiniz diğer üyelere asla gösterilmez.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - çevrimiçi üyeler listesinde gösterilmezsiniz (forum izin veriyorsa).</li>\r\n<li>Etkinlik akışı - bahsetmeler, alıntılar ve tepkiler hakkındaki bildirimleriniz, bkz. <a href=\"[[help:popups]]\">Bildirimler</a>.</li>\r\n<li>Saat diliminiz, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> ve (forum izin veriyorsa) tema ve dil, bkz. <a href=\"[[help:appearance]]\">Görünüm ve Dil</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">İki faktörlü kimlik doğrulama</h3>\r\n<p>İki faktörlü kimlik doğrulamayı açın veya kapatın, bkz. <a href=\"[[help:login]]\">Giriş ve Hesap Güvenliği</a>.</p>"
+            "#text": "<p>Kullanıcı menüsünde <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> sayfasını açın (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Yeni adresi ve <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> bilgisini girin. Forum yeni adrese bir bağlantı gönderir; bağlantıya tıkladığınızda adres değiştirilir. E-posta adresiniz diğer üyelere asla gösterilmez.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - çevrimiçi üyeler listesinde gösterilmezsiniz (forum izin veriyorsa).</li>\r\n<li>Etkinlik akışı - bahsetmeler, alıntılar ve tepkiler hakkındaki bildirimleriniz, bkz. <a href=\"[[help:popups]]\">Bildirimler</a>.</li>\r\n<li>Saat diliminiz, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> ve (forum izin veriyorsa) tema ve dil, bkz. <a href=\"[[help:appearance]]\">Görünüm ve Dil</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">İki faktörlü kimlik doğrulama</h3>\r\n<p>İki faktörlü kimlik doğrulamayı açın veya kapatın, bkz. <a href=\"[[help:login]]\">Giriş ve Hesap Güvenliği</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong>, forumun sizinle ilgili sakladığı tüm verilerin bir kopyasını verir; örneğin saklamak veya başka bir hizmete taşımak için. ZIP dosyası hesabınız, profiliniz, konularınız, iletileriniz, özel mesajlarınız ve ayarlarınızla data.json dosyasını ve yüklediğiniz dosyaları içerir.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12197,7 +13002,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Başlıktaki <strong>[[TOOLBAR.LOGIN]]</strong> öğesine tıklayın ve kullanıcı adınızı veya e-posta adresinizi ve parolanızı girin.</p>\r\n<p><strong>[[LOGIN.AUTO]]</strong> seçeneğini işaretlerseniz, tarayıcıyı kapattıktan sonra bile bu bilgisayarda bir ay boyunca oturumunuz açık kalır. Başka kişilerin kullandığı bir bilgisayarda bunu kullanmayın. Bu seçenek olmadan tarayıcıyı kapattığınızda oturumunuz kapanır. Çıkış yapmak için sağ üstteki kullanıcı menüsünü açın ve <strong>[[TOOLBAR.LOGOUT]]</strong> öğesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">İki faktörlü kimlik doğrulama</h3>\r\n<p>İki faktörlü kimlik doğrulama, biri parolanızı bilse bile hesabınızı korur: giriş yaptığınızda forum ayrıca telefonunuzdaki bir doğrulama uygulamasından bir kod ister.</p>\r\n<ol>\r\n<li><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> sayfasını açın (kullanıcı menüsü, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li><strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong> öğesine tıklayın.</li>\r\n<li>QR kodunu tarayarak veya <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong> girerek doğrulama uygulamanıza (ör. Microsoft Authenticator, Google Authenticator) yeni bir hesap ekleyin.</li>\r\n<li>Onaylamak için uygulamanın gösterdiği kodu girin.</li>\r\n</ol>\r\n<p>Bundan sonra giriş, paroladan sonra uygulamanın kodunu ister (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Aynı sayfada <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong> ile kapatabilirsiniz.</p>\r\n<h3 class=\"h6 mt-3\">Hesabınızı güvende tutma</h3>\r\n<ul>\r\n<li>Başka hiçbir yerde kullanmadığınız bir parola kullanın. Parolanızı <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> ile değiştirebilirsiniz.</li>\r\n<li>Forum parolanızı asla e-postayla veya özel mesajla istemez.</li>\r\n<li>Parolanızı unuttuysanız bkz. <a href=\"[[help:recover]]\">Kayıp Parolayı Kurtarma</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Birkaç yanlış paroladan sonra hesap birkaç dakikalığına kilitlenir.</p>"
+            "#text": "<p>Başlıktaki <strong>[[TOOLBAR.LOGIN]]</strong> öğesine tıklayın ve kullanıcı adınızı veya e-posta adresinizi ve parolanızı girin.</p>\r\n<p><strong>[[LOGIN.AUTO]]</strong> seçeneğini işaretlerseniz, tarayıcıyı kapattıktan sonra bile bu bilgisayarda bir ay boyunca oturumunuz açık kalır. Başka kişilerin kullandığı bir bilgisayarda bunu kullanmayın. Bu seçenek olmadan tarayıcıyı kapattığınızda oturumunuz kapanır. Çıkış yapmak için sağ üstteki kullanıcı menüsünü açın ve <strong>[[TOOLBAR.LOGOUT]]</strong> öğesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">İki faktörlü kimlik doğrulama</h3>\r\n<p>İki faktörlü kimlik doğrulama, biri parolanızı bilse bile hesabınızı korur: giriş yaptığınızda forum ayrıca telefonunuzdaki bir doğrulama uygulamasından bir kod ister.</p>\r\n<ol>\r\n<li><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> sayfasını açın (kullanıcı menüsü, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li><strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong> öğesine tıklayın.</li>\r\n<li>QR kodunu tarayarak veya <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong> girerek doğrulama uygulamanıza (ör. Microsoft Authenticator, Google Authenticator) yeni bir hesap ekleyin.</li>\r\n<li>Onaylamak için uygulamanın gösterdiği kodu girin.</li>\r\n</ol>\r\n<p>Bundan sonra giriş, paroladan sonra uygulamanın kodunu ister (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Aynı sayfada <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong> ile kapatabilirsiniz.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Geçiş anahtarı sizi şifresiz giriş yaptırır: telefonunuzun veya bilgisayarınızın parmak izi, yüzü veya PIN kodu ile ya da bir güvenlik anahtarıyla. <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> sayfasında <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> ile bir tane ekleyin (şifreniz bir kez sorulur), ardından giriş sayfasında <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> öğesine tıklayın. Geçiş anahtarı tahmin edilemez veya oltalama ile çalınamaz, bu yüzden forum ondan sonra iki faktörlü kod istemez. Kaybolan bir cihazın geçiş anahtarını aynı sayfada kaldırın.</p>\n<h3 class=\"h6 mt-3\">Hesabınızı güvende tutma</h3>\r\n<ul>\r\n<li>Başka hiçbir yerde kullanmadığınız bir parola kullanın. Parolanızı <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> ile değiştirebilirsiniz.</li>\r\n<li>Forum parolanızı asla e-postayla veya özel mesajla istemez.</li>\r\n<li>Parolanızı unuttuysanız bkz. <a href=\"[[help:recover]]\">Kayıp Parolayı Kurtarma</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Birkaç yanlış paroladan sonra hesap birkaç dakikalığına kilitlenir.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -12241,7 +13046,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatörler başlıkta <strong>[[TOOLBAR.MODERATE]]</strong> öğesini görür. Sayfa, moderatörlüğünü yaptığınız forumları <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ve <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> sayısıyla birlikte listeler.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderasyonlu forumlarda (ve mesajlarının kontrol edilmesi gereken üyeler için) yeni mesajlar yalnızca bir moderatör onayladıktan sonra gösterilir. Mesajı kontrol edin ve <strong>[[MODERATE_FORUM.APPROVE]]</strong> düğmesine tıklayın veya mesajı silin.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Liste bildirilen mesajları nedenleri ve bildirenlerle birlikte gösterir. Mesajı (ve düzenlendiyse geçmişini) okuyun, gerekirse önlem alın (mesajı düzenleyin veya silin, yazarla konuşun) ve <strong>[[MODERATE_FORUM.RESOLVED]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Konuları yönetme</h3>\r\n<ul>\r\n<li>Bir konuda <strong>[[POSTS.MANAGE_TOPIC]]</strong>, <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ve <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong> seçeneklerini sunar. Taşınan bir konu, eski forumda birkaç gün boyunca bir bağlantı bırakabilir.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> bir forumun tüm konularını listeler: birkaçını seçin ve tek seferde kilitleyin, taşıyın veya silin.</li>\r\n<li>Sabit konular ve duyurular ilk mesajı düzenlerken <strong>[[POSTMESSAGE.PRIORITY]]</strong> ile, kalıcı konular (otomatik temizlikte kaldırılmazlar) <strong>[[POSTMESSAGE.PERSISTENCY]]</strong> ile ayarlanır.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Mesajları yönetme</h3>\r\n<ul>\r\n<li>Diğer üyelerin mesajlarını düzenleyebilir ve silebilirsiniz. Bir mesajı silerken <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ona verilen cevapları da siler.</li>\r\n<li>Bir mesajın menüsündeki <strong>[[BUTTON.BUTTON_MOVE]]</strong> mesajı başka bir konuya taşır veya yeni bir konuya ayırır (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Mesaj geçmişinde</a> bir mesajın önceki bir sürümünü geri yükleyebilirsiniz.</li>\r\n<li>Kilitli konularda cevap verebilir ve düzenleme yapabilirsiniz; mesajlarınız istenmeyen içerik açısından kontrol edilmez.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Ayarlara bağlı olarak moderatörler mesajların IP adreslerini de görür. Üyeler yöneticiler tarafından düzenlenir, askıya alınır ve yasaklanır.</p>"
+            "#text": "<p>Moderatörler başlıkta <strong>[[TOOLBAR.MODERATE]]</strong> öğesini görür. Sayfa, moderatörlüğünü yaptığınız forumları <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ve <strong>[[MODERATE_DEFAULT.REPORTED]]</strong> sayısıyla birlikte listeler.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Moderasyonlu forumlarda (ve mesajlarının kontrol edilmesi gereken üyeler için) yeni mesajlar yalnızca bir moderatör onayladıktan sonra gösterilir. Mesajı kontrol edin ve <strong>[[MODERATE_FORUM.APPROVE]]</strong> düğmesine tıklayın veya mesajı silin.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Liste bildirilen mesajları nedenleri ve bildirenlerle birlikte gösterir. Mesajı (ve düzenlendiyse geçmişini) okuyun, gerekirse önlem alın (mesajı düzenleyin veya silin, yazarla konuşun) ve <strong>[[MODERATE_FORUM.RESOLVED]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Konuları yönetme</h3>\r\n<ul>\r\n<li>Bir konuda <strong>[[POSTS.MANAGE_TOPIC]]</strong>, <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ve <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong> seçeneklerini sunar. Taşınan bir konu, eski forumda birkaç gün boyunca bir bağlantı bırakabilir.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> konunun tüm iletilerini başka bir konuya taşır (tarihlerine göre sıralı), <strong>[[SPLITTOPIC.TITLE]]</strong> seçilen iletileri yeni veya başka bir konuya taşır. Bir iletinin menüsündeki <strong>[[SPLITTOPIC.FROM_HERE]]</strong> o iletiyi ve sonraki iletileri seçer.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> bir forumun tüm konularını listeler: birkaçını seçin ve tek seferde kilitleyin, taşıyın veya silin.</li>\r\n<li>Sabit konular ve duyurular ilk mesajı düzenlerken <strong>[[POSTMESSAGE.PRIORITY]]</strong> ile, kalıcı konular (otomatik temizlikte kaldırılmazlar) <strong>[[POSTMESSAGE.PERSISTENCY]]</strong> ile ayarlanır.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Mesajları yönetme</h3>\r\n<ul>\r\n<li>Diğer üyelerin mesajlarını düzenleyebilir ve silebilirsiniz. Bir mesajı silerken <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ona verilen cevapları da siler.</li>\r\n<li>Bir mesajın menüsündeki <strong>[[BUTTON.BUTTON_MOVE]]</strong> mesajı başka bir konuya taşır veya yeni bir konuya ayırır (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Mesaj geçmişinde</a> bir mesajın önceki bir sürümünü geri yükleyebilirsiniz.</li>\r\n<li>Kilitli konularda cevap verebilir ve düzenleme yapabilirsiniz; mesajlarınız istenmeyen içerik açısından kontrol edilmez.</li>\r\n<li>Bir iletinin menüsündeki <strong>[[WARNUSER.TITLE]]</strong>, yazarını bir neden ve puanla uyarır; uyarı, iletinin altında moderatörlere ve yazara gösterilir. Puanlar uyarının süresi dolana kadar sayılır, forumun sınırına ulaştığında üye askıya alınır.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Ayarlara bağlı olarak moderatörler mesajların IP adreslerini de görür. Üyeler yöneticiler tarafından düzenlenir, askıya alınır ve yasaklanır.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -12305,7 +13110,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Üyeler tüm forumların yeni mesajlarını kullanıcı menüsündeki <strong>[[TOOLBAR.MYTOPICS]]</strong> sayfasında bulur. Sayfanın dört sekmesi vardır:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - son ziyaretinizden beri yeni mesajı olan konular.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - henüz cevap almamış konular.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - izlediğiniz konular.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - açtığınız konular.</li>\r\n</ul>\r\n<p>Zaman filtresiyle dönemi seçersiniz, ör. son saat, son hafta veya tüm konular. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> tüm konuları okundu olarak işaretler.</p>\r\n<p>Başlangıç sayfasındaki <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> tüm forumların en son mesajlarını ziyaretçilere de gösterir.</p>"
+            "#text": "<p>Üyeler tüm forumların yeni mesajlarını kullanıcı menüsündeki <strong>[[TOOLBAR.MYTOPICS]]</strong> sayfasında bulur. Sayfanın beş sekmesi vardır:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - son ziyaretinizden beri yeni mesajı olan konular.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - henüz okumadığınız iletileri olan konular (son ay, filtreyle başka bir süre seçin); başlangıç sayfasındaki <strong>[[MYTOPICS.UNREADTOPICS]]</strong> düğmesi bu listeyi açar. Bir konu ilk okunmamış iletide açılır.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - henüz cevap almamış konular.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - izlediğiniz konular.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - açtığınız konular.</li>\r\n</ul>\r\n<p>Zaman filtresiyle dönemi seçersiniz, ör. son saat, son hafta veya tüm konular. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> tüm konuları okundu olarak işaretler.</p>\r\n<p>Başlangıç sayfasındaki <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> tüm forumların en son mesajlarını ziyaretçilere de gösterir.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -12341,7 +13146,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Konunun ait olduğu forumu açın ve <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong> düğmesine tıklayın. Düğmeyi görmüyorsanız, bu forumda konu açmanıza izin verilmiyordur (veya giriş yapmamışsınızdır).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - konunun başlığı, zorunludur. Siz yazarken forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong> gösterir; belki sorunuz zaten cevaplanmıştır.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - isteğe bağlı kısa bir açıklama.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - isteğe bağlı anahtar kelimeler; diğer üyeler konuları etiketleriyle bulabilir.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - yalnızca bu yetkiye sahip üyeler için, bkz. <a href=\"[[help:anounce]]\">Duyurular ve Sabit Konular</a>.</li>\r\n<li>Düzenleyicide mesajın kendisi.</li>\r\n</ul>\r\n<p><strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> bölümünde bir anket ekleyebilir (<strong>[[POLLEDIT.POLLADD]]</strong>, bkz. <a href=\"[[help:polls]]\">Anketler</a>) ve konuyu izleyebilirsiniz (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Mesajınızı kontrol etmek için <strong>[[POSTMESSAGE.PREVIEW]]</strong>, yayınlamak için <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Düzenleyici</h3>\r\n<p>Foruma bağlı olarak düzenleyici, siz yazarken biçimlendirmeyi veya BB kodlarını (<code>[b]kalın[/b]</code> gibi kısa etiketler) gösterir. Araç çubuğunun düğmeleri metni biçimlendirir: metni seçin ve düğmeye tıklayın, ör. kalın metin, bağlantı, alıntı veya liste için. Tüm BB kodları ve sonuçları <a href=\"[[help:bbcodes]]\">BB Kodları</a> bölümünde listelenmiştir.</p>\r\n<ul>\r\n<li>Bir üyeden bahsetmek için <code>@</code> ve bir ad yazın, bkz. <a href=\"[[help:mentions]]\">Bahsetmeler ve Etiketler</a>.</li>\r\n<li>Dosyalar ve resimler ek düğmesiyle eklenir, bkz. <a href=\"[[help:attachments]]\">Ekler ve Resimler</a>.</li>\r\n<li>BB kodu düzenleyicisinde Ctrl+B, Ctrl+I ve Ctrl+U seçili metni biçimlendirir, Ctrl+Enter mesajı gönderir.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bilmekte fayda var</h3>\r\n<ul>\r\n<li>Ziyaretçiler (mesaj yazmalarına izin veriliyorsa) <strong>[[POSTMESSAGE.FROM]]</strong> alanına bir ad girer; bu ad bir üyenin adı olmamalıdır.</li>\r\n<li>İstenmeyen mesajları önlemek için iki mesaj arasında birkaç saniye beklemeniz gerekir ve bir mesajın azami bir uzunluğu vardır.</li>\r\n<li>Bazı forumlarda mesajlar önce bir moderatör tarafından kontrol edilir. Mesajınız onaylandıktan sonra gösterilir.</li>\r\n</ul>"
+            "#text": "<p>Konunun ait olduğu forumu açın ve <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong> düğmesine tıklayın. Düğmeyi görmüyorsanız, bu forumda konu açmanıza izin verilmiyordur (veya giriş yapmamışsınızdır).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - konunun başlığı, zorunludur. Siz yazarken forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong> gösterir; belki sorunuz zaten cevaplanmıştır.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - isteğe bağlı kısa bir açıklama.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - isteğe bağlı anahtar kelimeler; diğer üyeler konuları etiketleriyle bulabilir.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - yalnızca bu yetkiye sahip üyeler için, bkz. <a href=\"[[help:anounce]]\">Duyurular ve Sabit Konular</a>.</li>\r\n<li>Düzenleyicide mesajın kendisi.</li>\r\n</ul>\r\n<p><strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> bölümünde bir anket ekleyebilir (<strong>[[POLLEDIT.POLLADD]]</strong>, bkz. <a href=\"[[help:polls]]\">Anketler</a>) ve konuyu izleyebilirsiniz (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Mesajınızı kontrol etmek için <strong>[[POSTMESSAGE.PREVIEW]]</strong>, yayınlamak için <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> düğmesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Düzenleyici</h3>\r\n<p>Foruma bağlı olarak düzenleyici, siz yazarken biçimlendirmeyi veya BB kodlarını (<code>[b]kalın[/b]</code> gibi kısa etiketler) gösterir. Araç çubuğunun düğmeleri metni biçimlendirir: metni seçin ve düğmeye tıklayın, ör. kalın metin, bağlantı, alıntı veya liste için. Tüm BB kodları ve sonuçları <a href=\"[[help:bbcodes]]\">BB Kodları</a> bölümünde listelenmiştir.</p>\r\n<ul>\r\n<li>Bir üyeden bahsetmek için <code>@</code> ve bir ad yazın, bkz. <a href=\"[[help:mentions]]\">Bahsetmeler ve Etiketler</a>.</li>\r\n<li>Dosyalar ve resimler ek düğmesiyle eklenir, bkz. <a href=\"[[help:attachments]]\">Ekler ve Resimler</a>.</li>\r\n<li>BB kodu düzenleyicisinde Ctrl+B, Ctrl+I ve Ctrl+U seçili metni biçimlendirir, Ctrl+Enter mesajı gönderir.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Etkinlikler ve takvim</h3>\n<p>Düzenleyicinin altındaki seçeneklerde <strong>[[CALENDAR.ADD_EVENT]]</strong> ile yeni bir konu bir tarih alır, ör. bir toplantı veya sürüm: başlangıç, isteğe bağlı bitiş, <strong>[[CALENDAR.ALL_DAY]]</strong> ve bir yer (adres veya bağlantı). Etkinlik iletilerin üstünde sizin saat diliminizde gösterilir; üyeler <strong>[[CALENDAR.IM_GOING]]</strong> ile katılacaklarını bildirir, <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> ise etkinliği takvim uygulamanız için indirir. Başlıktaki <strong>[[TOOLBAR.CALENDAR]]</strong>, okuyabildiğiniz tüm forumların etkinliklerini aylara göre gösterir. Konuyu başlatan ve moderatörler ilk iletiyi düzenlerken etkinliği değiştirir veya kaldırır.</p>\n<h3 class=\"h6 mt-3\">Bilmekte fayda var</h3>\r\n<ul><li>Bir konu veya cevap yazarken metin taslak olarak kaydedilir (misafirler için değil). Sayfayı yeniden açtığınızda taslak geri yüklenir; düzenleyicinin altındaki <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> onu kaldırır. Kullanıcı menünüzdeki <strong>[[TOOLBAR.MYDRAFTS]]</strong> tüm taslaklarınızı listeler.</li>\r\n<li>Ziyaretçiler (mesaj yazmalarına izin veriliyorsa) <strong>[[POSTMESSAGE.FROM]]</strong> alanına bir ad girer; bu ad bir üyenin adı olmamalıdır.</li>\r\n<li>İstenmeyen mesajları önlemek için iki mesaj arasında birkaç saniye beklemeniz gerekir ve bir mesajın azami bir uzunluğu vardır.</li>\r\n<li>Bazı forumlarda mesajlar önce bir moderatör tarafından kontrol edilir. Mesajınız onaylandıktan sonra gösterilir.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -12393,7 +13198,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Bir konuya cevap vermek için mesajların üstündeki veya altındaki <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> düğmesine ya da bir mesajın altındaki <strong>[[BUTTON.BUTTON_REPLY]]</strong> düğmesine tıklayın. Cevap sayfası, yazarken okuyabilmeniz için düzenleyicinin altında konunun <strong>[[POSTMESSAGE.LAST10]]</strong> listesini gösterir.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Kısa bir cevap için mesajların altındaki hızlı cevap kutusunu veya bir mesajın <strong>[[POSTS.QUICKREPLY]]</strong> düğmesini kullanın. Metninizi yazın ve <strong>[[COMMON.POST]]</strong> düğmesine tıklayın. Tam düzenleyici için (ör. dosya eklemek için) <strong>[[COMMON.TT_EDITOR]]</strong> öğesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Alıntı yapma</h3>\r\n<ul>\r\n<li>Bir mesajın altındaki <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, bu mesajın metnini alıntı olarak içeren bir cevap başlatır.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> konunun diğer sayfalarındakiler de dahil olmak üzere birkaç mesajı toplar. Ardından bunlardan birinde <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> öğesine tıklayın; cevap toplanan tüm mesajlardan alıntı yapar.</li>\r\n<li>Yalnızca bir kısmından alıntı yapmak için mesajdaki metni seçin, üzerine sağ tıklayın ve <strong>[[COMMON.SELECTED_QUOTE]]</strong> seçin.</li>\r\n<li>Bir alıntının üstünde onu kimin yazdığı gösterilir, adın yanındaki simge alıntılanan mesajı açar. Alıntı içindeki bir alıntının içindeki alıntı daraltılmıştır: göstermek için başlığına tıklayın.</li>\r\n</ul>\r\n<p>Uzun alıntıları cevap verdiğiniz kısma kadar kısaltın. Alıntı yapılan üye bilgilendirilir.</p>\r\n<p>Yalnızca bu forumda izniniz varsa ve kilitli olmayan bir konuda cevap verebilirsiniz. Ziyaretçiler yalnızca forum izin veriyorsa cevap verebilir.</p>"
+            "#text": "<p>Bir konuya cevap vermek için mesajların üstündeki veya altındaki <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> düğmesine ya da bir mesajın altındaki <strong>[[BUTTON.BUTTON_REPLY]]</strong> düğmesine tıklayın. Cevap sayfası, yazarken okuyabilmeniz için düzenleyicinin altında konunun <strong>[[POSTMESSAGE.LAST10]]</strong> listesini gösterir.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Kısa bir cevap için mesajların altındaki hızlı cevap kutusunu veya bir mesajın <strong>[[POSTS.QUICKREPLY]]</strong> düğmesini kullanın. Metninizi yazın ve <strong>[[COMMON.POST]]</strong> düğmesine tıklayın. Tam düzenleyici için (ör. dosya eklemek için) <strong>[[COMMON.TT_EDITOR]]</strong> öğesine tıklayın.</p>\r\n<h3 class=\"h6 mt-3\">Alıntı yapma</h3>\r\n<ul>\r\n<li>Bir mesajın altındaki <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, bu mesajın metnini alıntı olarak içeren bir cevap başlatır.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> konunun diğer sayfalarındakiler de dahil olmak üzere birkaç mesajı toplar. Ardından bunlardan birinde <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> öğesine tıklayın; cevap toplanan tüm mesajlardan alıntı yapar.</li>\r\n<li>Yalnızca bir kısmından alıntı yapmak için mesajdaki metni seçin, üzerine sağ tıklayın ve <strong>[[COMMON.SELECTED_QUOTE]]</strong> seçin.</li>\r\n<li>Bir alıntının üstünde onu kimin yazdığı gösterilir, adın yanındaki simge alıntılanan mesajı açar. Alıntı içindeki bir alıntının içindeki alıntı daraltılmıştır: göstermek için başlığına tıklayın.</li>\r\n</ul>\r\n<p>Uzun alıntıları cevap verdiğiniz kısma kadar kısaltın. Alıntı yapılan üye bilgilendirilir.</p>\r\n<p>Yalnızca bu forumda izniniz varsa ve kilitli olmayan bir konuda cevap verebilirsiniz. Ziyaretçiler yalnızca forum izin veriyorsa cevap verebilir. Bazı forumlar konularını birkaç gün yeni ileti gelmediğinde veya çözüldükten birkaç gün sonra otomatik olarak kilitler.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -12461,7 +13266,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Bir konunun başlığının altındaki çubuk konunun araçlarını içerir:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - konunun bağlantısını birine e-postayla gönderir (yalnızca üyeler).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - konunun adresini kopyalar, ör. başka bir web sitesinde bağlantı vermek için.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - yeni cevaplardan haberdar edilirsiniz, bkz. <a href=\"[[help:subscriptions]]\">Konuları ve Forumları İzleme</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - konuyu yazdırmaya uygun bir sürümde gösterir.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - forum besleme sunuyorsa konunun beslemesi, bkz. <a href=\"[[help:rss]]\">Beslemeler</a>.</li>\r\n</ul>\r\n<p>Moderatörler ayrıca konuyu taşımak, kilitlemek veya silmek için <strong>[[POSTS.MANAGE_TOPIC]]</strong> öğesini görür, bkz. <a href=\"[[help:moderating]]\">Moderatör Rehberi</a>.</p>"
+            "#text": "<p>Bir konunun başlığının altındaki çubuk konunun araçlarını içerir:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - konunun bağlantısını birine e-postayla gönderir (yalnızca üyeler).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - konunun adresini kopyalar, ör. başka bir web sitesinde bağlantı vermek için.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - yeni cevaplardan haberdar edilirsiniz, bkz. <a href=\"[[help:subscriptions]]\">Konuları ve Forumları İzleme</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - konuyu yazdırmaya uygun bir sürümde gösterir.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - forum besleme sunuyorsa konunun beslemesi, bkz. <a href=\"[[help:rss]]\">Beslemeler</a>.</li>\r\n</ul><p>Tek bir iletiyi daha sonrası için kaydetmek için ileti numarasının yanındaki yer imi simgesine tıklayın (<strong>[[BOOKMARKS.ADD]]</strong>). Kullanıcı menünüzdeki <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> yer imlerine eklenen iletileri listeler; orada her birine not ekleyebilir veya kaldırabilirsiniz.</p>\r\n<p>Moderatörler ayrıca konuyu taşımak, kilitlemek veya silmek için <strong>[[POSTS.MANAGE_TOPIC]]</strong> öğesini görür, bkz. <a href=\"[[help:moderating]]\">Moderatör Rehberi</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -12890,6 +13695,18 @@
             "#text": "Henüz bir hesabınız yok mu?"
           },
           {
+            "@tag": "OR",
+            "#text": "veya"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Geçiş anahtarıyla giriş başarısız oldu. Lütfen tekrar deneyin veya şifrenizi kullanın."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Geçiş anahtarıyla giriş yap"
+          },
+          {
             "@tag": "PASSWORD",
             "#text": "Şifre:"
           },
@@ -13029,6 +13846,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "İsim Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Bu konu seçilen konuyla birleştirilsin mi? Bu işlem geri alınamaz."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Bu konunun tüm iletileri seçtiğiniz konuya taşınır ve tarihlerine göre sıralanır. Takipçiler, etiketler ve cevap taslakları da onlarla birlikte taşınır; diğer konuda yoksa anket ve cevap da taşınır."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Bu forumda diğer konuya bir bağlantı bırak"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Konuları birleştir"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Konu birleştirildi."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Lütfen birleştirilecek konuyu seçin."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Bağlantının tutulacağı gün sayısı:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} ileti"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Diğer konunun forumu:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Birleştirilecek konu:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Konuyu birleştir"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Bu konuyu başka bir konuyla birleştir"
           }
         ]
       },
@@ -13349,12 +14219,32 @@
             "#text": "Mesaj onaylandı."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} ileti onaylandı."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Onayla"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Bu mesaj silinsin mi?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "{0} tarihinde katıldı"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} ileti"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "{0} konusundaki bu mesaj silinsin mi?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Seçili iletiler silinsin mi?"
           },
           {
             "@tag": "COPYOVER",
@@ -13369,12 +14259,32 @@
             "#text": "Mesaj silindi."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} ileti silindi."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Sil"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Geçmiş"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Mesaj değiştirildi!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Yeni üye"
+          },
+          {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} not"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "En az bir ileti seçmelisiniz."
           },
           {
             "@tag": "NUMBERREPORTED",
@@ -13532,6 +14442,10 @@
             "#text": "Konu yok"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Seçilen süredeki tüm konuları okudunuz."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "son gün"
           },
@@ -13616,12 +14530,93 @@
             "#text": "Cevaplanmamış Konular"
           },
           {
+            "@tag": "UNREADTOPICS",
+            "#text": "Okunmamış konular"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Henüz okumadığınız iletileri olan konular"
+          },
+          {
             "@tag": "VIEWS",
             "#text": "Görüntülenme"
           },
           {
             "@tag": "WATCHTOPICS",
             "#text": "İzlenen Konular"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Yeni bir üye olarak henüz başka sitelerden bağlantı veya resim paylaşamazsınız. Lütfen bunları kaldırın."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Bir sonraki ziyarete kadar gizle"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Sınırlar {0} mesajın olduğunda sona erer (şu an {1}), ancak {2} tarihinden önce değil."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Sınırlar {0} tarihinde sona erer."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Sınırlar {0} mesajın olduğunda sona erer (şu an {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Yeni üye"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Lütfen henüz başka sitelerden bağlantı veya resim paylaşma, bağlantı içeren bir mesaj reddedilir. Bu imzan için de geçerlidir."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Henüz bağlantı yok"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Bu bir uyarı değil ve yanlış bir şey yapmadın. Her yeni üye bu bildirimi görür."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Artık yeni olmadığında diğer üyelere özel mesaj gönderebilirsin."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Henüz özel mesaj yok"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "24 saatte {0} konu ve cevap yazabilirsin. Şu anda {1} hakkın kaldı."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "Günde {0} mesaj"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Hoş geldin, {0}! Yeni olduğun sürece birkaç sınır geçerli"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Artık yeni olmadığında mesajlarına dosya yükleyebilirsin."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Henüz ek yok"
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Yeni bir üye olarak 24 saatte {0} ileti yazabilirsiniz. Lütfen daha sonra tekrar deneyin."
           }
         ]
       },
@@ -13852,6 +14847,22 @@
             "#text": "Açıklama:"
           },
           {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Taslağı at"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Taslak atıldı."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "{0} tarihli taslağınız geri yüklendi."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Taslak {0} saatinde kaydedildi"
+          },
+          {
             "@tag": "EDIT",
             "#text": "Mesajı Düzenle"
           },
@@ -13922,6 +14933,14 @@
           {
             "@tag": "PRIORITY",
             "#text": "Öncelik:"
+          },
+          {
+            "@tag": "PRIORITY_END",
+            "#text": "Şu tarihe kadar sabit"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "İsteğe bağlı (kendi saat diliminizde): ardından konu yeniden normal bir konu olur."
           },
           {
             "@tag": "REPLY",
@@ -14015,6 +15034,10 @@
           {
             "@tag": "CONFIRM_REPORTPOST",
             "#text": "Bu mesajı bildirmek istediğinizden emin misiniz?"
+          },
+          {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "{0} tarafından"
           },
           {
             "@tag": "EDIT_REASON",
@@ -14137,6 +15160,10 @@
             "#text": "Konuyu Yönet"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Konu okunmadı olarak işaretlendi."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Cevap Olarak İşaretle"
           },
@@ -14151,6 +15178,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Bu Mesajı cevap olarak işaretle"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Konuyu okunmadı olarak işaretle"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Buradan itibaren okunmadı olarak işaretle"
           },
           {
             "@tag": "MESSAGE_ANSWER",
@@ -14363,6 +15398,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Bu Konuyu İzle"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki iletisi: bu forumda cevap yazabilen her üye düzenleyebilir"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "İleti artık bir wiki iletisi: bu forumda cevap yazabilen her üye düzenleyebilir."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Wiki iletisi yap"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Wikiyi kaldır"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "İleti yeniden normal bir ileti."
           }
         ]
       },
@@ -14372,6 +15431,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Mesaj:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Daha sonra yayımla"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "İsteğe bağlı (kendi saat diliminizde): konu bu saatte yayımlanır, o zamana kadar Taslaklarım içinde listelenir."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Yayımlama zamanı gelecekte olmalıdır."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Konu {0} tarihinde yayımlanacak."
           },
           {
             "@tag": "TAG_PLACEHOLDER",
@@ -14506,6 +15581,38 @@
           {
             "@tag": "MONTH",
             "#text": "ay"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Bu notları yalnızca moderatörler ve yöneticiler görür, üye görmez."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Moderatör notları"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Not ekle"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Not eklendi."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Not silindi."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Bu not silinsin mi?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Diğer moderatörler için bu üye hakkında bir not"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Silinmiş kullanıcı"
           },
           {
             "@tag": "NUMPOSTS",
@@ -15493,6 +16600,83 @@
         ]
       },
       {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Konu oluştur"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "silinmiş"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "İlk ileti, konuda kalır"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Konuyu buradan böl"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Taşınacak iletileri seçin. İlk ileti bu konuda kalır."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "İletileri taşı"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Yeni bir konuya"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Lütfen en az bir ileti seçin."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Lütfen yeni konunun başlığını girin."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Lütfen iletilerin taşınacağı konuyu seçin."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Başka bir konuya"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Yeni veya diğer konunun forumu:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Konuyu seçin:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} ileti seçildi"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} ileti taşındı."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Yeni konunun başlığı:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Konuyu böl"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Bu konunun iletilerini yeni veya başka bir konuya taşı"
+          }
+        ]
+      },
+      {
         "@name": "SUBSCRIPTIONS",
         "Resource": [
           {
@@ -15829,6 +17013,14 @@
             "#text": "({0} bekliyor)"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Takvim"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Konuların etkinliklerini bir takvimde gösterir."
+          },
+          {
             "@tag": "DISABLED_REGISTER",
             "#text": " Yeni kayıtlar devre dışı bırakıldı."
           },
@@ -15915,6 +17107,22 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Tüm albümlerinizi gösteren Albümler Sayfasını gösterir."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Taslaklarım"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Henüz göndermediğiniz yeni konular ve cevaplar"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Yer imlerim"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Daha sonra okumak için kaydettiğiniz iletiler"
           },
           {
             "@tag": "MYNOTIFY_TITLE",
@@ -16136,6 +17344,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Dün[/b] {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} etkin uyarı puanı"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Bu uyarı kaldırılsın mı? Puanları artık sayılmaz."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Süresi doldu"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Bitiş"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Puanların geçerli olduğu süre (gün)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: puanlar her zaman sayılır."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Üyenin uyarıları"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Puanlar {0} gün sayılır."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Puanların süresi dolmaz."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "{0} içindeki iletiniz nedeniyle bir uyarı aldınız.\n\nNeden: {1}\nPuan: {2}. {3}\n\nŞu anda {4} etkin uyarı puanınız var."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Süresi hiç dolmaz"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Lütfen uyarının nedenini girin."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Üyenin hiç uyarısı yok."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Puan"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} puan"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Bu ileti için uyarı: {0} ({1} puan)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Bu ileti için bir uyarı aldınız: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Neden"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Kaldır"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Uyarı kaldırıldı."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Üyeyi özel mesajla bilgilendir"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "{0} etkin puanda üye {1} gün askıya alınır."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} uyarı puanı"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Üye uyarıldı ve {0} uyarı puanına ulaştı, üye {1} tarihine kadar askıya alındı."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "İleti"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kullanıcıyı uyar"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Uyar"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Üye uyarıldı."
           }
         ]
       }

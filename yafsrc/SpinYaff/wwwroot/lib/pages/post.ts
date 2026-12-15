@@ -3,6 +3,9 @@ import * as Attachments from '../forum/attachments';
 import * as Albums from '../forum/albums';
 import * as Utilities from '../forum/utilities';
 import '../forum/similarTitles';
+import { initDrafts } from '../forum/drafts';
+import { initBookmarks } from '../forum/bookmarks';
+import '../forum/cannedReplies';
 import Lightbox from '@w8tcha/bs5-lightbox';
 import * as bootstrap from 'bootstrap';
 import { fetchHtml, highlight, onPostPublished, toElements, withParams } from '../forum/liveUpdates';
@@ -160,6 +163,9 @@ document.addEventListener('DOMContentLoaded', () => {
 	_global.Prism.highlightAll();
 
 	initLivePosts();
+
+	initDrafts();
+	initBookmarks();
 
 	const postAttachmentListPlaceholder = document.getElementById('PostAttachmentListPlaceholder');
 	if (postAttachmentListPlaceholder !== null) {

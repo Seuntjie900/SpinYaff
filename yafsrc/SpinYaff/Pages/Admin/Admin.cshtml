@@ -45,6 +45,31 @@
 	</alert>
 }
 
+@* mails that could not be sent, or the mail server throttles the sending (host admin) *@
+@if (Model.FailedMails > 0 || Model.MailsPausedUntil.HasValue)
+{
+	<alert type="warning" id="DashboardMailQueue">
+		<div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+			<div>
+				@Html.Icon("paper-plane")
+				@if (Model.FailedMails > 0)
+				{
+					<span>@Model.GetTextFormatted("MAILQUEUE_FAILED", Model.FailedMails)</span>
+				}
+				@if (Model.MailsPausedUntil.HasValue)
+				{
+					<span>@Model.GetTextFormatted("MAILQUEUE_PAUSED", Model.Get<IDateTimeService>().FormatDateTimeShort(Model.MailsPausedUntil.Value))</span>
+				}
+			</div>
+			<a button-style="Warning"
+			   button-size="Small"
+			   Icon="paper-plane"
+			   text-localized-page="ADMIN_ADMIN" text-localized-tag="MAILQUEUE_SHOW"
+			   href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.Admin_MailQueue, new { s = Model.FailedMails > 0 ? (int)MailQueueStatus.Failed : (int)MailQueueStatus.Pending }))"></a>
+		</div>
+	</alert>
+}
+
 <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-3">
 	<h2 class="h4 mb-0">
 		@Html.IconHeader("tachometer-alt", "ADMIN_ADMIN", "HEADER3")
@@ -204,7 +229,8 @@
 			</div>
 			@if (!Model.Tasks.NullOrEmpty())
 			{
-				<ul class="list-group list-group-flush task-list"
+				@* scrolls when there are many tasks: the keyboard can focus it to scroll *@
+				<ul class="list-group list-group-flush task-list" tabindex="0" aria-label="@Model.GetText("ADMIN_TASKMANAGER", "TITLE")"
 				    data-server-now="@AdminModel.StartedTimestamp(DateTime.UtcNow)">
 					@foreach (var task in Model.Tasks)
 					{
@@ -244,6 +270,38 @@
 					</p>
 				</div>
 			}
+		</div>
+	</div>
+</div>
+
+@* the posts and new topics of the last 30 days, the most active forums *@
+<div class="row g-3 mb-3">
+	<div class="col-xl-8">
+		<div class="card h-100">
+			<div class="card-header">
+				@Html.IconHeader("chart-bar", "ADMIN_ADMIN", "ACTIVITY_TITLE")
+			</div>
+			<div class="card-body">
+				<div class="chart-container chart-container-wide">
+					<canvas id="chart-activity"
+					        data-label-posts="@(Model.GetText("ADMIN_ADMIN", "ACTIVITY_POSTS"))"
+					        data-label-topics="@(Model.GetText("ADMIN_ADMIN", "ACTIVITY_TOPICS"))"></canvas>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-xl-4">
+		<div class="card h-100">
+			<div class="card-header">
+				@Html.IconHeader("ranking-star", "ADMIN_ADMIN", "TOP_FORUMS_TITLE")
+			</div>
+			<div class="card-body">
+				<div class="chart-container chart-container-wide">
+					<canvas id="chart-top-forums"
+					        data-label="@(Model.GetText("ADMIN_ADMIN", "ACTIVITY_POSTS"))"
+					        data-empty="@(Model.GetText("ADMIN_ADMIN", "TOP_FORUMS_EMPTY"))"></canvas>
+				</div>
+			</div>
 		</div>
 	</div>
 </div>

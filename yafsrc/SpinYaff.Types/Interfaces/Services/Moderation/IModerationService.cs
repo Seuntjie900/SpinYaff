@@ -73,6 +73,34 @@ public interface IModerationService
     Task<ServiceResult> RejectMessageAsync(IForumActor actor, int forumId, int messageId);
 
     /// <summary>
+    /// Approves the selected posts of a forum that wait for the approval (at most 500); each is approved like
+    /// <see cref="ApproveMessageAsync"/>.
+    /// </summary>
+    /// <param name="actor">The moderator.</param>
+    /// <param name="forumId">The forum of the posts.</param>
+    /// <param name="messageIds">The selected posts.</param>
+    /// <returns>The number of approved posts; fails when none of them waits for the approval in the forum.</returns>
+    Task<ServiceResult<int>> ApproveMessagesAsync(IForumActor actor, int forumId, IEnumerable<int> messageIds);
+
+    /// <summary>
+    /// Deletes (erases) the selected posts of a forum that wait for the approval (at most 500).
+    /// </summary>
+    /// <param name="actor">The moderator.</param>
+    /// <param name="forumId">The forum of the posts.</param>
+    /// <param name="messageIds">The selected posts.</param>
+    /// <returns>The number of deleted posts; fails when none of them waits for the approval in the forum.</returns>
+    Task<ServiceResult<int>> RejectMessagesAsync(IForumActor actor, int forumId, IEnumerable<int> messageIds);
+
+    /// <summary>
+    /// Gets the authors of posts in the queue of a forum (the reported posts list only their ids).
+    /// </summary>
+    /// <param name="actor">The moderator.</param>
+    /// <param name="forumId">The forum.</param>
+    /// <param name="userIds">The authors.</param>
+    /// <returns>The authors by id; empty when the actor does not moderate the forum.</returns>
+    Task<Dictionary<int, User>> GetAuthorsAsync(IForumActor actor, int forumId, IEnumerable<int> userIds);
+
+    /// <summary>
     /// Gets the reported posts of a forum.
     /// </summary>
     /// <param name="actor">The moderator.</param>

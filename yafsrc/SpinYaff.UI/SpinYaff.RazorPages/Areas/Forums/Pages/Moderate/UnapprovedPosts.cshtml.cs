@@ -25,6 +25,7 @@
 namespace SpinYaff.Pages.Moderate;
 
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 using SpinYaff.Core.Extensions;
@@ -48,6 +49,11 @@ public class UnapprovedPostsModel : ModerateForumPage
     /// Gets or sets the messages.
     /// </summary>
     public List<Tuple<Topic, Message, User>> Messages { get; set; }
+
+    /// <summary>
+    /// Gets or sets the number of moderator notes about the authors (only authors with notes).
+    /// </summary>
+    public Dictionary<int, int> NoteCounts { get; set; } = [];
 
     /// <summary>
     /// Only moderators of the forum and admins, and the forum must exist (the page failed without a forum).
@@ -116,8 +122,8 @@ public class UnapprovedPostsModel : ModerateForumPage
         // tell user message was deleted
         this.PageBoardContext.SessionNotify(this.GetText("DELETED"), MessageTypes.info);
 
-        // bind data
-        return await this.BindDataAsync(this.PageBoardContext.PageForumID);
+        // redirect: the notice shows at once and a reload does not send the form again
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
     }
 
     /// <summary>
@@ -142,14 +148,14 @@ public class UnapprovedPostsModel : ModerateForumPage
         // approved once (by another moderator, the button sent twice): nothing is done again
         if (!result.Value)
         {
-            return await this.BindDataAsync(this.PageBoardContext.PageForumID);
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
         }
 
         // tell user message was approved
         this.PageBoardContext.SessionNotify(this.GetText("APPROVED"), MessageTypes.success);
 
-        // bind data
-        return await this.BindDataAsync(this.PageBoardContext.PageForumID);
+        // redirect: the notice shows at once and a reload does not send the form again
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
     }
 
     /// <summary>
@@ -161,6 +167,49 @@ public class UnapprovedPostsModel : ModerateForumPage
     /// <returns>
     /// Formatted string with escaped HTML markup and formatted.
     /// </returns>
+    /// <summary>
+    /// Gets a value indicating whether the IP addresses of the posts are shown (admins, moderators if allowed).
+    /// </summary>
+    public bool ShowIPs => this.PageBoardContext.IsAdmin || this.PageBoardContext.BoardSettings.AllowModeratorsViewIPs;
+
+    /// <summary>
+    /// Approves the selected posts.
+    /// </summary>
+    /// <param name="selected">The selected posts.</param>
+    /// <returns>The queue.</returns>
+    public async Task<IActionResult> OnPostApproveSelectedAsync(int[] selected)
+    {
+        var result = await this.Get<IModerationService>().ApproveMessagesAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageForumID,
+                         selected);
+
+        this.PageBoardContext.SessionNotify(
+            result.Succeeded ? this.GetTextFormatted("APPROVED_COUNT", result.Value) : this.GetText("NOTHING_SELECTED"),
+            result.Succeeded ? MessageTypes.success : MessageTypes.warning);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
+    }
+
+    /// <summary>
+    /// Deletes the selected posts.
+    /// </summary>
+    /// <param name="selected">The selected posts.</param>
+    /// <returns>The queue.</returns>
+    public async Task<IActionResult> OnPostDeleteSelectedAsync(int[] selected)
+    {
+        var result = await this.Get<IModerationService>().RejectMessagesAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageForumID,
+                         selected);
+
+        this.PageBoardContext.SessionNotify(
+            result.Succeeded ? this.GetTextFormatted("DELETED_COUNT", result.Value) : this.GetText("NOTHING_SELECTED"),
+            result.Succeeded ? MessageTypes.info : MessageTypes.warning);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_UnapprovedPosts, new { f = this.PageBoardContext.PageForumID });
+    }
+
     public async Task<string> FormatMessageAsync(Tuple<Topic, Message, User> item)
     {
         if (item.Item2.MessageFlags.NotFormatted)
@@ -195,6 +244,10 @@ public class UnapprovedPostsModel : ModerateForumPage
         }
 
         this.Messages = messages;
+
+        this.NoteCounts = await this.Get<IUserNoteService>().GetNoteCountsAsync(
+            this.Get<ICurrentForumUser>(),
+            messages.Select(m => m.Item2.UserID));
 
         return this.Page();
     }

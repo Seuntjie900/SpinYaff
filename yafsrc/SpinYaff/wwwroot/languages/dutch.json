@@ -759,6 +759,10 @@
             "#text": "Bekijkt/bewerkt e-mails"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Bekijkt de e-mailwachtrij"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Bekijkt/bewerkt medailles"
           },
@@ -879,6 +883,10 @@
             "#text": "Bewerkt zijn genegeerde gebruikers en blokkeeropties"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Bekijkt de kalender"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Wijzigt wachtwoord"
           },
@@ -979,12 +987,20 @@
             "#text": "Bekijkt de ledenlijst"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Voegt een topic samen"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Bekijkt privéberichten"
           },
           {
             "@tag": "MESSAGEHISTORY",
             "#text": "Bekijkt een bewerkingsgeschiedenis"
+          },
+          {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Beheert de standaardantwoorden"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1017,6 +1033,14 @@
           {
             "@tag": "MYACHIEVEMENTS",
             "#text": "Bekijkt zijn prestaties"
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Bekijkt zijn concepten"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Bekijkt zijn bladwijzers"
           },
           {
             "@tag": "MYTOPICS",
@@ -1087,6 +1111,10 @@
             "#text": "Gebruikt de zoekfunctie"
           },
           {
+            "@tag": "SPLITTOPIC",
+            "#text": "Splitst een topic"
+          },
+          {
             "@tag": "SUBSCRIPTIONS",
             "#text": "Bekijkt gevolgde items"
           },
@@ -1105,6 +1133,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Bekijkt bedankjes"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Waarschuwt een lid"
           }
         ]
       },
@@ -1315,6 +1347,18 @@
             "#text": " actieve verzoeken voor dit IP-adres"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Berichten"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Berichten in de laatste 30 dagen"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Nieuwe onderwerpen"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Gebruiker goedkeuren"
           },
@@ -1395,6 +1439,18 @@
             "#text": "Statistieken voor"
           },
           {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-mail(s) konden niet worden verzonden."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "De mailserver beperkt het verzenden, de wachtende e-mails worden na {0} verzonden."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "E-mailwachtrij tonen"
+          },
+          {
             "@tag": "MSG_MESSAGE_SEND",
             "#text": "Verificatiemail is opnieuw naar de gebruiker verzonden."
           },
@@ -1457,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Topics per dag:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Geen berichten in de laatste 30 dagen."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Meest actieve forums (30 dagen)"
           },
           {
             "@tag": "UP_TO_DATE",
@@ -2524,6 +2588,18 @@
             "#text": "1 week"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Favicon en app-pictogrammen van dit logo maken"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Achtergrond"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Vervangt de favicon, de pictogrammen van de geïnstalleerde app en de startschermen in de map assets. Ze worden door de hele site gebruikt (alle boards)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Verzenden van de e-mailsamenvatting naar gebruikers toestaan:"
           },
@@ -2656,6 +2732,14 @@
             "#text": "Verwijder de copyrightinformatie en de link naar YAF uit de voettekst van je hele forumdomein."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "App-pictogrammen maken"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Maakt de favicon, de pictogrammen van de geïnstalleerde app en de startschermen in de map assets van het huidige logo van het board. Ze worden door de hele site gebruikt (alle boards)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Uitgevouwen"
           },
@@ -2674,6 +2758,34 @@
           {
             "@tag": "MSG_DIGEST_HOURS",
             "#text": "Het aantal uren tussen het verzenden van de samenvatting moet minstens 1 zijn."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "De favicon en de app-pictogrammen zijn ervan gemaakt."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "De favicon en de app-pictogrammen zijn van het huidige logo gemaakt."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "De favicon en de app-pictogrammen konden niet worden gemaakt, zie het gebeurtenissenlogboek."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Het bestand is geen afbeelding die het forum kan gebruiken. Kies een PNG-, JPG-, GIF-, WebP- of SVG-afbeelding."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Het huidige logo is geen PNG-, JPG-, GIF- of WebP-afbeelding, de pictogrammen kunnen er niet van worden gemaakt. Upload het logo eerst als zo'n afbeelding."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "De afbeelding is te groot, maximaal {0} MB en {1} × {1} pixels zijn toegestaan."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Het logo is geüpload en is nu het logo van het board."
           },
           {
             "@tag": "MSG_SAVED",
@@ -2710,6 +2822,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Moet een gebruiker een e-mail krijgen wanneer hem een medaille wordt toegekend."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Logo uploaden"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logo-afbeelding"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Een PNG-, JPG-, GIF-, WebP- of SVG-afbeelding, maximaal {0} MB en {1} × {1} pixels. Ze wordt opgeslagen in de map images/Logos en wordt het logo van het board."
           }
         ]
       },
@@ -3095,6 +3219,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Profieldefinitie bewerken"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Zichtbaar voor"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Wie de waarde ziet in het profiel en in de gebruikersinformatie bij de berichten. Het lid en de beheerders zien deze altijd."
           }
         ]
       },
@@ -3412,6 +3544,26 @@
       {
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
+          {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Topics sluiten na dagen zonder bericht"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Topics zonder nieuw bericht gedurende dit aantal dagen worden automatisch gesloten (elk uur gecontroleerd). Vastgezette topics en mededelingen blijven open. Leeg of 0: nooit."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Nooit"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Opgeloste topics sluiten na dagen"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "Topics met een gemarkeerd antwoord worden automatisch gesloten dit aantal dagen na hun laatste bericht. Leeg of 0: nooit."
+          },
           {
             "@tag": "CATEGORY",
             "#text": "Categorie:"
@@ -5122,6 +5274,46 @@
             "#text": "Maximale grootte voor avatars in bytes."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar van gebruikers zonder avatar:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Initialen"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (GitHub-stijl)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixels"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmer"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Ringen"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Zonsondergang"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Gezicht"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "De afbeelding van gebruikers die geen eigen avatar hebben (geüpload of uit de galerij). Elke gebruiker krijgt altijd dezelfde afbeelding."
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Uploaden van avatars toestaan:"
           },
@@ -5463,7 +5655,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Verboden"
+            "#text": "Alleen beheerders"
           },
           {
             "@tag": "FORCE_SEARCHINDED",
@@ -5554,6 +5746,10 @@
             "#text": "Instellingen voor berichtmeldingen"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Nieuwe leden"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Instellingen voor wachtwoordsterkte"
           },
@@ -5592,6 +5788,10 @@
           {
             "@tag": "HEADER_SYNDICATION",
             "#text": "Instellingen voor syndicatiefeeds"
+          },
+          {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Waarschuwingen"
           },
           {
             "@tag": "HOST_ADVERTS",
@@ -5922,6 +6122,66 @@
             "#text": "Maximaal toegestane lengte van de gebruikersnaam of weergavenaam."
           },
           {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Beperkingen voor nieuwe leden tegen spambots en spammers. Beheerders en moderators zijn nooit nieuw. Met 0 voor de berichten en de dagen is niemand nieuw en staan de beperkingen uit."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Nieuw gedurende dagen:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Een lid is zoveel dagen na de registratie nieuw (0: dagen tellen niet)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Beperkingen tonen:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Nieuwe leden zien bovenaan de pagina's hun beperkingen en wanneer die eindigen (ze kunnen de melding verbergen tot hun volgende bezoek)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Geen links:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Nieuwe leden kunnen geen links of afbeeldingen van andere sites plaatsen (in berichten en de handtekening)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Geen privéberichten:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Nieuwe leden kunnen geen privéberichten sturen."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Geen uploads:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Nieuwe leden kunnen geen bijlagen uploaden."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Nieuw tot aantal berichten:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Een lid is nieuw zolang het minder berichten heeft dan dit (0: berichten tellen niet)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Berichten per dag:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Het hoogste aantal topics en antwoorden dat een nieuw lid in 24 uur kan schrijven (0: geen limiet)."
+          },
+          {
             "@tag": "NOFOLLOW_LINKTAGS",
             "#text": "\"NoFollow\"-tag in links gebruiken:"
           },
@@ -6230,6 +6490,14 @@
             "#text": "Vul een positieve of negatieve waarde in minuten in tussen -720 en 720, als de UTC-tijd van de server niet klopt: "
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Kalender tonen:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Wie de kalenderlink in de kop en de kalender met de evenementen van de onderwerpen ziet."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Actieve discussies tonen:"
           },
@@ -6395,7 +6663,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Indien aangevinkt, wordt de bibliotheek \"Time Ago\" in de browser gebruikt om gebruikers \"relatieve tijden\" te tonen in plaats van UTC- of onnauwkeurige servertijden."
+            "#text": "Indien aangevinkt, worden datums getoond als relatieve tijden (bijv. \"5 minuten geleden\") die in de browser worden bijgewerkt zonder de pagina opnieuw te laden, anders als datum en tijd."
           },
           {
             "@tag": "SHOW_RENDERTIME",
@@ -6698,6 +6966,30 @@
             "#text": "Bekijken van de profielen van andere gebruikers toestaan voor:"
           },
           {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Dagen dat de punten van een waarschuwing tellen"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "De moderator kan dit per waarschuwing wijzigen. 0: de punten tellen altijd."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Dagen van de schorsing"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Het aantal dagen dat een lid wordt geschorst dat de waarschuwingspunten heeft bereikt."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Waarschuwingspunten die een lid schorsen"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Als de actieve punten van de waarschuwingen van een lid dit aantal bereiken, wordt het lid geschorst. 0: waarschuwingen schorsen nooit."
+          },
+          {
             "@tag": "WELCOME_NOTIFICATION",
             "#text": "Welkomstbericht naar gebruikers sturen:"
           },
@@ -6846,6 +7138,127 @@
           {
             "@tag": "MSG_NO_RECIPIENTS",
             "#text": "Niemand heeft de e-mail ontvangen, de gekozen rol heeft geen gebruikers met een e-mailadres."
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Deze e-mail verwijderen? Hij wordt niet verzonden."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Alle mislukte e-mails verwijderen? Ze worden niet verzonden."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "In wachtrij"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Mislukte e-mails verwijderen"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Geen e-mails"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Er staan geen e-mails in deze lijst."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Elke e-mail van het forum wordt eerst hier opgeslagen en op de achtergrond verzonden. Een e-mail die de mailserver nu niet kan aannemen, wordt later opnieuw verzonden (3 dagen lang), een e-mail die de mailserver weigert (bijv. een onbekend adres) mislukt meteen. Verzonden e-mails worden 2 dagen zonder inhoud bewaard, mislukte e-mails 30 dagen."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Laatste fout"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} van {1} e-mails verzonden in het afgelopen uur (MaxMailsPerHour van de mailconfiguratie)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "De e-mail is verwijderd."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} mislukte e-mail(s) verwijderd."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "De e-mail kan niet opnieuw worden verzonden, hij is al verzonden of verwijderd."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "De e-mail wordt verzonden."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-mail(s) worden verzonden."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Volgende poging"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "De mailserver beperkt het verzenden (bijv. de uurlimiet van de hoster): de wachtende e-mails worden na {0} verzonden."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Nu verzenden"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Alles nu verzenden"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Verzendt de wachtende en de mislukte e-mails nu (bijv. nadat de mailinstellingen zijn gecorrigeerd)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Verzonden"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Statussen"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Alle"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Mislukt"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Wachtend"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Verzonden"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "E-mailwachtrij"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Aan"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Pogingen"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} poging(en)"
           }
         ]
       },
@@ -8234,6 +8647,10 @@
             "#text": "E-mail"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "E-mailwachtrij"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Medailles"
           },
@@ -8746,6 +9163,59 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Dit bericht als bladwijzer opslaan"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Het bericht is als bladwijzer opgeslagen."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Bladwijzer sinds"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Nog geen bladwijzers"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Je hebt geen bladwijzers. Klik op het bladwijzerpictogram naast het nummer van een bericht om het hier op te slaan."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Notitie"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Voeg een notitie toe (optioneel)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "De notitie is opgeslagen."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Bladwijzer verwijderen"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "De bladwijzer is verwijderd."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Notitie opslaan"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mijn bladwijzers"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -8996,6 +9466,127 @@
         ]
       },
       {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Evenement toevoegen"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "De datum van het onderwerp (een bijeenkomst, een release, ...): wordt getoond boven de berichten en in de kalender, leden kunnen aangeven dat ze komen."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Aan agenda toevoegen"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Hele dag (alleen de datums)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "en nog {0}"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Je staat op de lijst van leden die komen."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Je staat niet meer op de lijst van leden die komen."
+          },
+          {
+            "@tag": "END",
+            "#text": "Einde (optioneel)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Het einde van het evenement ligt voor het begin."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Leeg: het evenement heeft alleen een begin."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Afgelopen"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Evenement"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Evenementen deze maand"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} komen:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Ik kom"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Locatie (optioneel)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Een adres of een link (bijv. een online bijeenkomst)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Voer het begin van het evenement in."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Volgende maand"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Er zijn geen evenementen in deze maand."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Nog niemand komt."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Niemand kwam."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Ik kom niet"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Vorige maand"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Een gepland onderwerp krijgt zijn evenement nadat het is gepubliceerd: bewerk dan het eerste bericht."
+          },
+          {
+            "@tag": "START",
+            "#text": "Begin"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Vandaag"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} kwamen:"
+          }
+        ]
+      },
+      {
         "@name": "CALENDER",
         "Resource": [
           {
@@ -9045,6 +9636,63 @@
           {
             "@tag": "9",
             "#text": "september"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Standaardantwoorden"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Antwoorden die de moderators vaak gebruiken. Op de antwoordpagina voegt de knop \"Standaardantwoorden\" ze in het bericht in."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Titel"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Tekst"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "De tekst van het antwoord (BB-code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Standaardantwoord toevoegen"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Opslaan"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Verwijderen"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Standaardantwoord opgeslagen."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Standaardantwoord verwijderd."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Het standaardantwoord {0} verwijderen?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Een standaardantwoord heeft een titel en een tekst nodig."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Een forum kan maximaal {0} standaardantwoorden hebben."
           }
         ]
       },
@@ -11035,6 +11683,91 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Dit concept verwijderen?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Dit geplande topic verwijderen?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Dit topic nu publiceren?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Verder schrijven"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Verwijderen"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Het concept is verwijderd."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Bewerken"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Terug naar de pagina voor een nieuw topic (als concept van het forum): pas het topic aan en kies opnieuw het tijdstip"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Geen concepten"
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nieuw topic in"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Je hebt geen concepten. Een nieuw topic of een reactie wordt tijdens het schrijven als concept opgeslagen, tot je het plaatst."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(geen onderwerp)"
+          },
+          {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Wordt gepubliceerd op"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Het topic kon niet worden gepubliceerd: je kunt niet meer in het forum posten."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Nu publiceren"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Reactie op"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Opgeslagen"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Het geplande topic is verwijderd."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Geplande topics"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mijn concepten"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -11365,6 +12098,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Je gegevens"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Mijn gegevens downloaden"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Download een kopie van de gegevens die het forum over je bewaart: je account en profiel, je onderwerpen en berichten, privéberichten, bladwijzers, concepten, abonnementen, vrienden en de bestanden die je hebt geüpload. Je krijgt een ZIP-bestand met de gegevens als JSON en je bestanden."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Tweestapsverificatie uitschakelen"
           },
@@ -11383,6 +12128,66 @@
           {
             "@tag": "INFO",
             "#text": "<li>Open je authenticator-app en voeg een nieuw account toe</li><li>Scan de QR-code of voer de instelcode handmatig in</li><li>Voer de validatiecode uit je authenticator in</li><li>Klik op <i>Tweestapsverificatie inschakelen</i></li>"
+          },
+          {
+            "@tag": "PASSKEY",
+            "#text": "Passkey"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Passkeys"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Inloggen zonder wachtwoord: met de vingerafdruk, het gezicht of de pincode van je apparaat of met een beveiligingssleutel. De passkey blijft op het apparaat, het forum bewaart alleen de openbare sleutel."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Passkey toevoegen"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "De passkey is toegevoegd. Je kunt er nu mee inloggen."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Toegevoegd:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "De passkey kon niet worden toegevoegd. Probeer het opnieuw."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Laatst gebruikt:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Je kunt maximaal {0} passkeys hebben. Verwijder er eerst een."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Naam van de nieuwe passkey"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "bijv. Mijn telefoon"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "nooit"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Verwijderen"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "De passkey is verwijderd."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Deze browser ondersteunt geen passkeys."
           },
           {
             "@tag": "SETTINGS_SAVED",
@@ -12093,7 +12898,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Sommige topics zijn belangrijker dan andere:</p>\r\n<ul>\r\n<li><strong>Vastgezette topics</strong> blijven bovenaan de topiclijst van hun forum staan, bijv. de regels of veelgestelde vragen van het forum.</li>\r\n<li><strong>Mededelingen</strong> zijn belangrijke informatie, ze worden ook bovenaan de topiclijst getoond en met een badge gemarkeerd.</li>\r\n</ul>\r\n<p>Wie ze mag aanmaken, stelt de beheerder in (meestal de moderators en beheerders). Zij kiezen dit met <strong>[[POSTMESSAGE.PRIORITY]]</strong> als ze het topic schrijven of bewerken. Je kunt op vastgezette topics en mededelingen antwoorden zoals op elk ander topic, tenzij het topic gesloten is.</p>\r\n<h3 class=\"h6 mt-3\">Forumbrede mededelingen</h3>\r\n<p>De beheerder kan ook op elke pagina van het forum een mededeling tonen, bijv. voor gepland onderhoud. Je kunt die sluiten met de knop rechts ervan.</p>"
+            "#text": "<p>Sommige topics zijn belangrijker dan andere:</p>\r\n<ul>\r\n<li><strong>Vastgezette topics</strong> blijven bovenaan de topiclijst van hun forum staan, bijv. de regels of veelgestelde vragen van het forum.</li>\r\n<li><strong>Mededelingen</strong> zijn belangrijke informatie, ze worden ook bovenaan de topiclijst getoond en met een badge gemarkeerd.</li>\r\n</ul>\r\n<p>Wie ze mag aanmaken, stelt de beheerder in (meestal de moderators en beheerders). Zij kiezen dit met <strong>[[POSTMESSAGE.PRIORITY]]</strong> als ze het topic schrijven of bewerken. Je kunt op vastgezette topics en mededelingen antwoorden zoals op elk ander topic, tenzij het topic gesloten is.</p><p>Met <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> wordt het topic op dat tijdstip weer een normaal topic. Met <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (in de opties van een nieuw topic) schrijven ze het topic nu en wordt het op het gekozen tijdstip gepubliceerd; tot dan staat het bij <strong>[[TOOLBAR.MYDRAFTS]]</strong>, waar het meteen gepubliceerd, bewerkt of verwijderd kan worden.</p>\r\n<h3 class=\"h6 mt-3\">Forumbrede mededelingen</h3>\r\n<p>De beheerder kan ook op elke pagina van het forum een mededeling tonen, bijv. voor gepland onderhoud. Je kunt die sluiten met de knop rechts ervan.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12149,7 +12954,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Je kunt je eigen berichten bewerken en verwijderen als het forum het toestaat. Open het menu van het bericht (de drie puntjes rechtsboven) en kies <strong>[[BUTTON.BUTTON_EDIT]]</strong> of <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Dit kan niet in gesloten topics, en de beheerder kan het beperken tot een aantal dagen na het plaatsen.</p>\r\n<h3 class=\"h6 mt-3\">Bewerken</h3>\r\n<p>De bewerkpagina is zoals de pagina van een nieuw bericht. Als je het topic hebt gestart, kun je ook het onderwerp, de beschrijving en de tags wijzigen. Voer een <strong>[[POSTMESSAGE.EDITREASON]]</strong> in om de lezers te vertellen wat je hebt gewijzigd.</p>\r\n<p>Als je een bericht enige tijd na het plaatsen bewerkt, toont het bericht wie het heeft bewerkt, wanneer en waarom. De eerdere versies worden bewaard, zie <a href=\"[[help:history]]\">Berichtgeschiedenis</a>. Moderators kunnen je berichten ook bewerken, het bericht vermeldt dan dat het door een moderator is bewerkt.</p>\r\n<h3 class=\"h6 mt-3\">Verwijderen</h3>\r\n<p>Voer een <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> in en klik op <strong>[[DELETEMESSAGE.DELETE]]</strong>. Het bericht wordt niet gewist: op zijn plaats in het topic staat dat het is verwijderd. Je kunt het herstellen met <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> in hetzelfde menu, tenzij een moderator het heeft verwijderd.</p>\r\n<p>Alleen moderators kunnen hele topics verwijderen, en alleen beheerders kunnen berichten definitief wissen.</p>"
+            "#text": "<p>Je kunt je eigen berichten bewerken en verwijderen als het forum het toestaat. Open het menu van het bericht (de drie puntjes rechtsboven) en kies <strong>[[BUTTON.BUTTON_EDIT]]</strong> of <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Dit kan niet in gesloten topics, en de beheerder kan het beperken tot een aantal dagen na het plaatsen.</p>\r\n<h3 class=\"h6 mt-3\">Bewerken</h3>\r\n<p>De bewerkpagina is zoals de pagina van een nieuw bericht. Als je het topic hebt gestart, kun je ook het onderwerp, de beschrijving en de tags wijzigen. Voer een <strong>[[POSTMESSAGE.EDITREASON]]</strong> in om de lezers te vertellen wat je hebt gewijzigd.</p>\r\n<p>Als je een bericht enige tijd na het plaatsen bewerkt, toont het bericht wie het heeft bewerkt, wanneer en waarom. De eerdere versies worden bewaard, zie <a href=\"[[help:history]]\">Berichtgeschiedenis</a>. Moderators kunnen je berichten ook bewerken, het bericht vermeldt dan dat het door een moderator is bewerkt.</p><h3 class=\"h6 mt-3\">Wiki-berichten</h3><p>Met <strong>[[POSTS.WIKI_MAKE]]</strong> in het menu van je bericht (moderators: van elk bericht) kan elk lid dat in het forum kan reageren het bericht bewerken, bijvoorbeeld een lijst met links of een handleiding die de leden actueel houden. Het bericht toont de badge <strong>[[POSTS.WIKI]]</strong> en de naam van het lid dat het als laatste bewerkte; alle versies blijven bewaard in de berichtgeschiedenis. Het onderwerp en de tags van het topic blijven bij de starter van het topic en de moderators.</p>\r\n<h3 class=\"h6 mt-3\">Verwijderen</h3>\r\n<p>Voer een <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> in en klik op <strong>[[DELETEMESSAGE.DELETE]]</strong>. Het bericht wordt niet gewist: op zijn plaats in het topic staat dat het is verwijderd. Je kunt het herstellen met <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> in hetzelfde menu, tenzij een moderator het heeft verwijderd.</p>\r\n<p>Alleen moderators kunnen hele topics verwijderen, en alleen beheerders kunnen berichten definitief wissen.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12165,7 +12970,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> in het gebruikersmenu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Voer het nieuwe adres en je <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> in. Het forum stuurt een link naar het nieuwe adres, het adres wordt gewijzigd als je erop klikt. Je e-mailadres wordt nooit aan andere leden getoond.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - je wordt niet getoond in de lijst van leden die online zijn (als het forum het toestaat).</li>\r\n<li>De activiteitenstroom - je meldingen over vermeldingen, citaten en reacties, zie <a href=\"[[help:popups]]\">Meldingen</a>.</li>\r\n<li>Je tijdzone, de <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> en (als het forum het toestaat) het thema en de taal, zie <a href=\"[[help:appearance]]\">Weergave en taal</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tweestapsverificatie</h3>\r\n<p>Zet tweestapsverificatie aan of uit, zie <a href=\"[[help:login]]\">Inloggen en accountbeveiliging</a>.</p>"
+            "#text": "<p>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> in het gebruikersmenu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Voer het nieuwe adres en je <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> in. Het forum stuurt een link naar het nieuwe adres, het adres wordt gewijzigd als je erop klikt. Je e-mailadres wordt nooit aan andere leden getoond.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - je wordt niet getoond in de lijst van leden die online zijn (als het forum het toestaat).</li>\r\n<li>De activiteitenstroom - je meldingen over vermeldingen, citaten en reacties, zie <a href=\"[[help:popups]]\">Meldingen</a>.</li>\r\n<li>Je tijdzone, de <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> en (als het forum het toestaat) het thema en de taal, zie <a href=\"[[help:appearance]]\">Weergave en taal</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tweestapsverificatie</h3>\r\n<p>Zet tweestapsverificatie aan of uit, zie <a href=\"[[help:login]]\">Inloggen en accountbeveiliging</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> geeft je een kopie van alle gegevens die het forum over je bewaart, bijv. om te bewaren of mee te nemen naar een andere dienst. Het ZIP-bestand bevat data.json met je account, profiel, onderwerpen, berichten, privéberichten en instellingen, en de bestanden die je hebt geüpload.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12197,7 +13002,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klik op <strong>[[TOOLBAR.LOGIN]]</strong> in de kopbalk en voer je gebruikersnaam of je e-mailadres en je wachtwoord in.</p>\r\n<p>Als je <strong>[[LOGIN.AUTO]]</strong> aanvinkt, blijf je op deze computer een maand ingelogd, ook nadat je de browser hebt gesloten. Gebruik dit niet op een computer die ook door anderen wordt gebruikt. Zonder deze optie word je uitgelogd als je de browser sluit. Om uit te loggen open je rechtsboven het gebruikersmenu en klik je op <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tweestapsverificatie</h3>\r\n<p>Tweestapsverificatie beschermt je account, zelfs als iemand je wachtwoord kent: bij het inloggen vraagt het forum ook om een code uit een authenticator-app op je telefoon.</p>\r\n<ol>\r\n<li>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (gebruikersmenu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klik op <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Voeg in je authenticator-app (bijv. Microsoft Authenticator, Google Authenticator) een nieuw account toe door de QR-code te scannen of de <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong> in te voeren.</li>\r\n<li>Voer ter bevestiging de code in die de app toont.</li>\r\n</ol>\r\n<p>Vanaf nu vraagt het inloggen na het wachtwoord om de code van de app (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Je kunt het op dezelfde pagina uitschakelen met <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Je account veilig houden</h3>\r\n<ul>\r\n<li>Gebruik een wachtwoord dat je nergens anders gebruikt. Je kunt het wijzigen met <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Het forum vraagt nooit per e-mail of privébericht om je wachtwoord.</li>\r\n<li>Ben je je wachtwoord vergeten, zie dan <a href=\"[[help:recover]]\">Een vergeten wachtwoord herstellen</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Na meerdere verkeerde wachtwoorden wordt het account een paar minuten geblokkeerd.</p>"
+            "#text": "<p>Klik op <strong>[[TOOLBAR.LOGIN]]</strong> in de kopbalk en voer je gebruikersnaam of je e-mailadres en je wachtwoord in.</p>\r\n<p>Als je <strong>[[LOGIN.AUTO]]</strong> aanvinkt, blijf je op deze computer een maand ingelogd, ook nadat je de browser hebt gesloten. Gebruik dit niet op een computer die ook door anderen wordt gebruikt. Zonder deze optie word je uitgelogd als je de browser sluit. Om uit te loggen open je rechtsboven het gebruikersmenu en klik je op <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tweestapsverificatie</h3>\r\n<p>Tweestapsverificatie beschermt je account, zelfs als iemand je wachtwoord kent: bij het inloggen vraagt het forum ook om een code uit een authenticator-app op je telefoon.</p>\r\n<ol>\r\n<li>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (gebruikersmenu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klik op <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Voeg in je authenticator-app (bijv. Microsoft Authenticator, Google Authenticator) een nieuw account toe door de QR-code te scannen of de <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong> in te voeren.</li>\r\n<li>Voer ter bevestiging de code in die de app toont.</li>\r\n</ol>\r\n<p>Vanaf nu vraagt het inloggen na het wachtwoord om de code van de app (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Je kunt het op dezelfde pagina uitschakelen met <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Een passkey logt je in zonder wachtwoord: met de vingerafdruk, het gezicht of de pincode van je telefoon of computer, of met een beveiligingssleutel. Voeg er een toe in <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> met <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (je wachtwoord wordt één keer gevraagd) en klik dan op <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> op de inlogpagina. Een passkey kan niet worden geraden of gephisht, daarom vraagt het forum daarna geen tweestapscode. Verwijder de passkey van een verloren apparaat op dezelfde pagina.</p>\n<h3 class=\"h6 mt-3\">Je account veilig houden</h3>\r\n<ul>\r\n<li>Gebruik een wachtwoord dat je nergens anders gebruikt. Je kunt het wijzigen met <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Het forum vraagt nooit per e-mail of privébericht om je wachtwoord.</li>\r\n<li>Ben je je wachtwoord vergeten, zie dan <a href=\"[[help:recover]]\">Een vergeten wachtwoord herstellen</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Na meerdere verkeerde wachtwoorden wordt het account een paar minuten geblokkeerd.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -12241,7 +13046,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderators zien <strong>[[TOOLBAR.MODERATE]]</strong> in de kopbalk. De pagina toont de forums die je modereert met het aantal <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> en <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In gemodereerde forums (en voor leden van wie de berichten moeten worden gecontroleerd) worden nieuwe berichten pas getoond nadat een moderator ze heeft goedgekeurd. Controleer het bericht en klik op <strong>[[MODERATE_FORUM.APPROVE]]</strong> of verwijder het.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>De lijst toont de gemelde berichten met de redenen en wie ze heeft gemeld. Lees het bericht (en de geschiedenis, als het is bewerkt), onderneem zo nodig actie (het bericht bewerken of verwijderen, met de auteur praten) en klik op <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Topics beheren</h3>\r\n<ul>\r\n<li>In een topic biedt <strong>[[POSTS.MANAGE_TOPIC]]</strong> de opties <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> en <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Een verplaatst topic kan enkele dagen een link in het oude forum achterlaten.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> toont alle topics van een forum: selecteer er meerdere en sluit, verplaats of verwijder ze in één keer.</li>\r\n<li>Vastgezette topics en mededelingen stel je in met <strong>[[POSTMESSAGE.PRIORITY]]</strong> als je het eerste bericht bewerkt, permanente topics (ze worden niet verwijderd door de automatische opschoning) met <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Berichten beheren</h3>\r\n<ul>\r\n<li>Je kunt de berichten van andere leden bewerken en verwijderen. Als je een bericht verwijdert, verwijdert <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ook de antwoorden erop.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in het menu van een bericht verplaatst het naar een ander topic of splitst het af naar een nieuw topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In de <a href=\"[[help:history]]\">berichtgeschiedenis</a> kun je een eerdere versie van een bericht herstellen.</li>\r\n<li>Je kunt antwoorden en bewerken in gesloten topics, en je berichten worden niet op spam gecontroleerd.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Afhankelijk van de instellingen zien moderators ook de IP-adressen van berichten. Leden worden bewerkt, geschorst en verbannen door de beheerders.</p>"
+            "#text": "<p>Moderators zien <strong>[[TOOLBAR.MODERATE]]</strong> in de kopbalk. De pagina toont de forums die je modereert met het aantal <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> en <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In gemodereerde forums (en voor leden van wie de berichten moeten worden gecontroleerd) worden nieuwe berichten pas getoond nadat een moderator ze heeft goedgekeurd. Controleer het bericht en klik op <strong>[[MODERATE_FORUM.APPROVE]]</strong> of verwijder het.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>De lijst toont de gemelde berichten met de redenen en wie ze heeft gemeld. Lees het bericht (en de geschiedenis, als het is bewerkt), onderneem zo nodig actie (het bericht bewerken of verwijderen, met de auteur praten) en klik op <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Topics beheren</h3>\r\n<ul>\r\n<li>In een topic biedt <strong>[[POSTS.MANAGE_TOPIC]]</strong> de opties <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> en <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Een verplaatst topic kan enkele dagen een link in het oude forum achterlaten.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> verplaatst alle berichten van het topic naar een ander topic (gesorteerd op datum), <strong>[[SPLITTOPIC.TITLE]]</strong> verplaatst geselecteerde berichten naar een nieuw of ander topic. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in het menu van een bericht selecteert dat bericht en de volgende berichten.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> toont alle topics van een forum: selecteer er meerdere en sluit, verplaats of verwijder ze in één keer.</li>\r\n<li>Vastgezette topics en mededelingen stel je in met <strong>[[POSTMESSAGE.PRIORITY]]</strong> als je het eerste bericht bewerkt, permanente topics (ze worden niet verwijderd door de automatische opschoning) met <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Berichten beheren</h3>\r\n<ul>\r\n<li>Je kunt de berichten van andere leden bewerken en verwijderen. Als je een bericht verwijdert, verwijdert <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ook de antwoorden erop.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in het menu van een bericht verplaatst het naar een ander topic of splitst het af naar een nieuw topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In de <a href=\"[[help:history]]\">berichtgeschiedenis</a> kun je een eerdere versie van een bericht herstellen.</li>\r\n<li>Je kunt antwoorden en bewerken in gesloten topics, en je berichten worden niet op spam gecontroleerd.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> in het menu van een bericht waarschuwt de auteur met een reden en punten; de waarschuwing staat onder het bericht voor de moderators en de auteur. De punten tellen tot de waarschuwing verloopt, als ze de limiet van het forum bereiken wordt het lid geschorst.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Afhankelijk van de instellingen zien moderators ook de IP-adressen van berichten. Leden worden bewerkt, geschorst en verbannen door de beheerders.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -12305,7 +13110,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Leden vinden de nieuwe berichten van alle forums onder <strong>[[TOOLBAR.MYTOPICS]]</strong> in het gebruikersmenu. De pagina heeft vier tabbladen:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - de topics met nieuwe berichten sinds je laatste bezoek.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - de topics waarop nog niemand heeft geantwoord.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - de topics die je volgt.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - de topics die je zelf hebt gestart.</li>\r\n</ul>\r\n<p>Met het tijdfilter kies je de periode, bijv. het laatste uur, de laatste week of alle topics. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markeert alle topics als gelezen.</p>\r\n<p>De <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> op de startpagina tonen de nieuwste berichten van alle forums, ook voor gasten.</p>"
+            "#text": "<p>Leden vinden de nieuwe berichten van alle forums onder <strong>[[TOOLBAR.MYTOPICS]]</strong> in het gebruikersmenu. De pagina heeft vijf tabbladen:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - de topics met nieuwe berichten sinds je laatste bezoek.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - de topics met berichten die je nog niet hebt gelezen (van de laatste maand, kies een andere periode met het filter); de knop <strong>[[MYTOPICS.UNREADTOPICS]]</strong> op de startpagina opent deze lijst. Een topic opent bij het eerste ongelezen bericht.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - de topics waarop nog niemand heeft geantwoord.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - de topics die je volgt.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - de topics die je zelf hebt gestart.</li>\r\n</ul>\r\n<p>Met het tijdfilter kies je de periode, bijv. het laatste uur, de laatste week of alle topics. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markeert alle topics als gelezen.</p>\r\n<p>De <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> op de startpagina tonen de nieuwste berichten van alle forums, ook voor gasten.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -12341,7 +13146,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Open het forum waar het topic thuishoort en klik op <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Zie je de knop niet, dan mag je in dit forum geen topics starten (of je bent niet ingelogd).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - de titel van het topic, deze is verplicht. Terwijl je typt, toont het forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, misschien is je vraag al beantwoord.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - een optionele korte beschrijving.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionele trefwoorden, andere leden kunnen topics vinden via hun tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - alleen voor leden met dit recht, zie <a href=\"[[help:anounce]]\">Mededelingen en vastgezette topics</a>.</li>\r\n<li>Het bericht zelf, in de editor.</li>\r\n</ul>\r\n<p>Onder <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kun je een peiling toevoegen (<strong>[[POLLEDIT.POLLADD]]</strong>, zie <a href=\"[[help:polls]]\">Peilingen</a>) en het topic volgen (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik op <strong>[[POSTMESSAGE.PREVIEW]]</strong> om je bericht te controleren, en op <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> om het te publiceren.</p>\r\n<h3 class=\"h6 mt-3\">De editor</h3>\r\n<p>Afhankelijk van het forum toont de editor de opmaak terwijl je typt, of de BB-codes (korte tags zoals <code>[b]vet[/b]</code>). De knoppen van de werkbalk maken de tekst op: selecteer de tekst en klik op de knop, bijv. voor vette tekst, een link, een citaat of een lijst. Alle BB-codes en hun resultaat staan in <a href=\"[[help:bbcodes]]\">BB-codes</a>.</p>\r\n<ul>\r\n<li>Typ <code>@</code> en een naam om een lid te vermelden, zie <a href=\"[[help:mentions]]\">Vermeldingen en tags</a>.</li>\r\n<li>Bestanden en afbeeldingen voeg je toe met de bijlageknop, zie <a href=\"[[help:attachments]]\">Bijlagen en afbeeldingen</a>.</li>\r\n<li>In de BB-code-editor maken Ctrl+B, Ctrl+I en Ctrl+U de geselecteerde tekst op, Ctrl+Enter verstuurt het bericht.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Goed om te weten</h3>\r\n<ul>\r\n<li>Gasten (als ze mogen schrijven) voeren een naam in bij <strong>[[POSTMESSAGE.FROM]]</strong>, dit mag niet de naam van een lid zijn.</li>\r\n<li>Om spam te voorkomen moet je tussen twee berichten een paar seconden wachten, en een bericht heeft een maximale lengte.</li>\r\n<li>In sommige forums worden berichten eerst door een moderator gecontroleerd. Je bericht wordt getoond nadat het is goedgekeurd.</li>\r\n</ul>"
+            "#text": "<p>Open het forum waar het topic thuishoort en klik op <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Zie je de knop niet, dan mag je in dit forum geen topics starten (of je bent niet ingelogd).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - de titel van het topic, deze is verplicht. Terwijl je typt, toont het forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, misschien is je vraag al beantwoord.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - een optionele korte beschrijving.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionele trefwoorden, andere leden kunnen topics vinden via hun tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - alleen voor leden met dit recht, zie <a href=\"[[help:anounce]]\">Mededelingen en vastgezette topics</a>.</li>\r\n<li>Het bericht zelf, in de editor.</li>\r\n</ul>\r\n<p>Onder <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kun je een peiling toevoegen (<strong>[[POLLEDIT.POLLADD]]</strong>, zie <a href=\"[[help:polls]]\">Peilingen</a>) en het topic volgen (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klik op <strong>[[POSTMESSAGE.PREVIEW]]</strong> om je bericht te controleren, en op <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> om het te publiceren.</p>\r\n<h3 class=\"h6 mt-3\">De editor</h3>\r\n<p>Afhankelijk van het forum toont de editor de opmaak terwijl je typt, of de BB-codes (korte tags zoals <code>[b]vet[/b]</code>). De knoppen van de werkbalk maken de tekst op: selecteer de tekst en klik op de knop, bijv. voor vette tekst, een link, een citaat of een lijst. Alle BB-codes en hun resultaat staan in <a href=\"[[help:bbcodes]]\">BB-codes</a>.</p>\r\n<ul>\r\n<li>Typ <code>@</code> en een naam om een lid te vermelden, zie <a href=\"[[help:mentions]]\">Vermeldingen en tags</a>.</li>\r\n<li>Bestanden en afbeeldingen voeg je toe met de bijlageknop, zie <a href=\"[[help:attachments]]\">Bijlagen en afbeeldingen</a>.</li>\r\n<li>In de BB-code-editor maken Ctrl+B, Ctrl+I en Ctrl+U de geselecteerde tekst op, Ctrl+Enter verstuurt het bericht.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Evenementen en de kalender</h3>\n<p>Met <strong>[[CALENDAR.ADD_EVENT]]</strong> in de opties onder de editor krijgt een nieuw onderwerp een datum, bijv. een bijeenkomst of een release: het begin, een optioneel einde, <strong>[[CALENDAR.ALL_DAY]]</strong> en een locatie (een adres of een link). Het evenement wordt boven de berichten getoond in je tijdzone; leden geven met <strong>[[CALENDAR.IM_GOING]]</strong> aan dat ze komen, en <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> downloadt het voor je agenda-app. <strong>[[TOOLBAR.CALENDAR]]</strong> in de kop toont per maand de evenementen van alle forums die je kunt lezen. De starter van het onderwerp en de moderators wijzigen of verwijderen het evenement wanneer ze het eerste bericht bewerken.</p>\n<h3 class=\"h6 mt-3\">Goed om te weten</h3>\r\n<ul><li>Terwijl je een topic of reactie schrijft, wordt die als concept opgeslagen (niet voor gasten). Als je de pagina opnieuw opent, wordt het concept hersteld; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> onder de editor verwijdert het. <strong>[[TOOLBAR.MYDRAFTS]]</strong> in je gebruikersmenu toont al je concepten.</li>\r\n<li>Gasten (als ze mogen schrijven) voeren een naam in bij <strong>[[POSTMESSAGE.FROM]]</strong>, dit mag niet de naam van een lid zijn.</li>\r\n<li>Om spam te voorkomen moet je tussen twee berichten een paar seconden wachten, en een bericht heeft een maximale lengte.</li>\r\n<li>In sommige forums worden berichten eerst door een moderator gecontroleerd. Je bericht wordt getoond nadat het is goedgekeurd.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -12393,7 +13198,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Om op een topic te antwoorden, klik je boven of onder de berichten op <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong>, of onder een bericht op <strong>[[BUTTON.BUTTON_REPLY]]</strong>. De antwoordpagina toont onder de editor de <strong>[[POSTMESSAGE.LAST10]]</strong> van het topic, zodat je ze kunt lezen terwijl je schrijft.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Gebruik voor een kort antwoord het vak voor snel antwoorden onder de berichten, of de knop <strong>[[POSTS.QUICKREPLY]]</strong> van een bericht. Schrijf je tekst en klik op <strong>[[COMMON.POST]]</strong>. Voor de volledige editor (bijv. om bestanden toe te voegen) klik je op <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citeren</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> onder een bericht start een antwoord met de tekst van dit bericht als citaat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> verzamelt meerdere berichten, ook op andere pagina’s van het topic. Klik dan bij een van die berichten op <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, het antwoord citeert alle verzamelde berichten.</li>\r\n<li>Om maar een deel te citeren, selecteer je de tekst in het bericht, klik je er met de rechtermuisknop op en kies je <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Boven een citaat staat wie het geschreven heeft, het pictogram naast de naam opent het geciteerde bericht. Een citaat in een citaat in een citaat is ingeklapt: klik op de titel om het te tonen.</li>\r\n</ul>\r\n<p>Kort lange citaten in tot het deel waarop je antwoordt. Het geciteerde lid krijgt een melding.</p>\r\n<p>Je kunt alleen antwoorden als je dat in dit forum mag, en niet in een gesloten topic. Gasten kunnen alleen antwoorden als het forum het toestaat.</p>"
+            "#text": "<p>Om op een topic te antwoorden, klik je boven of onder de berichten op <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong>, of onder een bericht op <strong>[[BUTTON.BUTTON_REPLY]]</strong>. De antwoordpagina toont onder de editor de <strong>[[POSTMESSAGE.LAST10]]</strong> van het topic, zodat je ze kunt lezen terwijl je schrijft.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Gebruik voor een kort antwoord het vak voor snel antwoorden onder de berichten, of de knop <strong>[[POSTS.QUICKREPLY]]</strong> van een bericht. Schrijf je tekst en klik op <strong>[[COMMON.POST]]</strong>. Voor de volledige editor (bijv. om bestanden toe te voegen) klik je op <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citeren</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> onder een bericht start een antwoord met de tekst van dit bericht als citaat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> verzamelt meerdere berichten, ook op andere pagina’s van het topic. Klik dan bij een van die berichten op <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, het antwoord citeert alle verzamelde berichten.</li>\r\n<li>Om maar een deel te citeren, selecteer je de tekst in het bericht, klik je er met de rechtermuisknop op en kies je <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Boven een citaat staat wie het geschreven heeft, het pictogram naast de naam opent het geciteerde bericht. Een citaat in een citaat in een citaat is ingeklapt: klik op de titel om het te tonen.</li>\r\n</ul>\r\n<p>Kort lange citaten in tot het deel waarop je antwoordt. Het geciteerde lid krijgt een melding.</p>\r\n<p>Je kunt alleen antwoorden als je dat in dit forum mag, en niet in een gesloten topic. Gasten kunnen alleen antwoorden als het forum het toestaat. Sommige forums sluiten hun topics automatisch na enkele dagen zonder nieuw bericht, of enkele dagen nadat ze zijn opgelost.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -12461,7 +13266,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>De balk onder de titel van een topic bevat de hulpmiddelen van het topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - stuurt iemand per e-mail een link naar het topic (alleen voor leden).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopieert het adres van het topic, bijv. om ernaar te linken op een andere website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - je krijgt een melding bij nieuwe antwoorden, zie <a href=\"[[help:subscriptions]]\">Topics en forums volgen</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - toont het topic in een afdrukversie.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - de feed van het topic, als het forum feeds aanbiedt, zie <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul>\r\n<p>Moderators zien ook <strong>[[POSTS.MANAGE_TOPIC]]</strong> om het topic te verplaatsen, te sluiten of te verwijderen, zie <a href=\"[[help:moderating]]\">Handleiding voor moderators</a>.</p>"
+            "#text": "<p>De balk onder de titel van een topic bevat de hulpmiddelen van het topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - stuurt iemand per e-mail een link naar het topic (alleen voor leden).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopieert het adres van het topic, bijv. om ernaar te linken op een andere website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - je krijgt een melding bij nieuwe antwoorden, zie <a href=\"[[help:subscriptions]]\">Topics en forums volgen</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - toont het topic in een afdrukversie.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - de feed van het topic, als het forum feeds aanbiedt, zie <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Om één bericht voor later te bewaren, klik je op het bladwijzerpictogram naast het nummer van het bericht (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> in je gebruikersmenu toont de bewaarde berichten; daar kun je bij elk bericht een notitie toevoegen of het verwijderen.</p>\r\n<p>Moderators zien ook <strong>[[POSTS.MANAGE_TOPIC]]</strong> om het topic te verplaatsen, te sluiten of te verwijderen, zie <a href=\"[[help:moderating]]\">Handleiding voor moderators</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -12890,6 +13695,18 @@
             "#text": "Heb je nog geen account?"
           },
           {
+            "@tag": "OR",
+            "#text": "of"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Inloggen met de passkey is mislukt. Probeer het opnieuw of gebruik je wachtwoord."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Inloggen met een passkey"
+          },
+          {
             "@tag": "PASSWORD",
             "#text": "Wachtwoord:"
           },
@@ -13029,6 +13846,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Naam Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Dit topic samenvoegen met het geselecteerde topic? Dit kan niet ongedaan worden gemaakt."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Alle berichten van dit topic worden naar het gekozen topic verplaatst en op datum gesorteerd. Volgers, tags en conceptreacties gaan mee, de peiling en het antwoord ook als het andere topic die niet heeft."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Een link naar het andere topic in dit forum achterlaten"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Topics samenvoegen"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Het topic is samengevoegd."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Selecteer het topic om mee samen te voegen."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Aantal dagen dat de link blijft:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} berichten"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum van het andere topic:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Samenvoegen met topic:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Topic samenvoegen"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Dit topic samenvoegen met een ander topic"
           }
         ]
       },
@@ -13349,12 +14219,32 @@
             "#text": "Bericht goedgekeurd."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} bericht(en) goedgekeurd."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Goedkeuren"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Dit bericht verwijderen?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "lid sinds {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} berichten"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Dit bericht van het topic {0} verwijderen?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "De geselecteerde berichten verwijderen?"
           },
           {
             "@tag": "COPYOVER",
@@ -13369,12 +14259,32 @@
             "#text": "Bericht verwijderd."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} bericht(en) verwijderd."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Verwijderen"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Geschiedenis"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Bericht is gewijzigd!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nieuw lid"
+          },
+          {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} notitie(s)"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Je moet minstens één bericht selecteren."
           },
           {
             "@tag": "NUMBERREPORTED",
@@ -13532,6 +14442,10 @@
             "#text": "Geen topics"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Je hebt alle topics van de gekozen periode gelezen."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "afgelopen dag"
           },
@@ -13616,12 +14530,93 @@
             "#text": "Onbeantwoorde topics"
           },
           {
+            "@tag": "UNREADTOPICS",
+            "#text": "Ongelezen topics"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Topics met berichten die je nog niet hebt gelezen"
+          },
+          {
             "@tag": "VIEWS",
             "#text": "Bekeken"
           },
           {
             "@tag": "WATCHTOPICS",
             "#text": "Gevolgde topics"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Als nieuw lid kun je nog geen links of afbeeldingen van andere sites plaatsen. Verwijder ze alsjeblieft."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Verbergen tot het volgende bezoek"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "De beperkingen eindigen als je {0} berichten hebt (je hebt er {1}), maar niet vóór {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "De beperkingen eindigen op {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "De beperkingen eindigen als je {0} berichten hebt (je hebt er {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Nieuw lid"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Plaats nog geen links of afbeeldingen van andere sites, een bericht met een link wordt geweigerd. Dat geldt ook voor je handtekening."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Nog geen links"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Dit is geen waarschuwing en je hebt niets verkeerd gedaan. Elk nieuw lid ziet deze melding."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Je kunt andere leden privéberichten sturen zodra je niet meer nieuw bent."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Nog geen privéberichten"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Je kunt {0} onderwerpen en reacties in 24 uur schrijven. Op dit moment heb je er nog {1} over."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} berichten per dag"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Welkom, {0}! Zolang je nieuw bent, gelden er een paar beperkingen"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Je kunt bestanden bij je berichten uploaden zodra je niet meer nieuw bent."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Nog geen bijlagen"
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Als nieuw lid kun je {0} berichten in 24 uur schrijven. Probeer het later opnieuw."
           }
         ]
       },
@@ -13852,6 +14847,22 @@
             "#text": "Beschrijving:"
           },
           {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Concept verwijderen"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Het concept is verwijderd."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Je concept van {0} is hersteld."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Concept opgeslagen om {0}"
+          },
+          {
             "@tag": "EDIT",
             "#text": "Bericht bewerken"
           },
@@ -13922,6 +14933,14 @@
           {
             "@tag": "PRIORITY",
             "#text": "Prioriteit:"
+          },
+          {
+            "@tag": "PRIORITY_END",
+            "#text": "Vastgezet tot"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Optioneel (in je tijdzone): daarna is het topic weer een normaal topic."
           },
           {
             "@tag": "REPLY",
@@ -14015,6 +15034,10 @@
           {
             "@tag": "CONFIRM_REPORTPOST",
             "#text": "Weet je zeker dat je dit bericht wilt melden?"
+          },
+          {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "door {0}"
           },
           {
             "@tag": "EDIT_REASON",
@@ -14137,6 +15160,10 @@
             "#text": "Topic beheren"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Het onderwerp is als ongelezen gemarkeerd."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Markeer als antwoord"
           },
@@ -14151,6 +15178,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Markeer dit bericht als antwoord"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Onderwerp als ongelezen markeren"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Vanaf hier als ongelezen markeren"
           },
           {
             "@tag": "MESSAGE_ANSWER",
@@ -14363,6 +15398,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Topic volgen"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki-bericht: elk lid dat in dit forum kan reageren, kan het bewerken"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Het bericht is nu een wiki-bericht: elk lid dat in dit forum kan reageren, kan het bewerken."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Wiki-bericht maken"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Wiki verwijderen"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Het bericht is weer een normaal bericht."
           }
         ]
       },
@@ -14372,6 +15431,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Bericht:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Later publiceren"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Optioneel (in je tijdzone): het topic wordt op dit tijdstip gepubliceerd, tot dan staat het bij Mijn concepten."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Het tijdstip van publiceren moet in de toekomst liggen."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Het topic wordt gepubliceerd op {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",
@@ -14506,6 +15581,38 @@
           {
             "@tag": "MONTH",
             "#text": "maand"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Alleen moderators en beheerders zien deze notities, het lid niet."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Moderatornotities"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Notitie toevoegen"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Notitie toegevoegd."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Notitie verwijderd."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Deze notitie verwijderen?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Een notitie over dit lid voor de andere moderators"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Verwijderde gebruiker"
           },
           {
             "@tag": "NUMPOSTS",
@@ -15493,6 +16600,83 @@
         ]
       },
       {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Topic aanmaken"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "verwijderd"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Eerste bericht, blijft in het topic"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Topic vanaf hier splitsen"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Selecteer de berichten die je wilt verplaatsen. Het eerste bericht blijft in dit topic."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Berichten verplaatsen"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Naar een nieuw topic"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Selecteer ten minste één bericht."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Voer het onderwerp van het nieuwe topic in."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Selecteer het topic waarnaar de berichten worden verplaatst."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Naar een ander topic"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum van het nieuwe of andere topic:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Selecteer het topic:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} berichten geselecteerd"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} berichten zijn verplaatst."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Onderwerp van het nieuwe topic:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Topic splitsen"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Berichten van dit topic naar een nieuw of ander topic verplaatsen"
+          }
+        ]
+      },
+      {
         "@name": "SUBSCRIPTIONS",
         "Resource": [
           {
@@ -15829,6 +17013,14 @@
             "#text": "({0} openstaand)"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Toont de evenementen van de onderwerpen in een kalender."
+          },
+          {
             "@tag": "DISABLED_REGISTER",
             "#text": " Nieuwe registraties zijn uitgeschakeld."
           },
@@ -15915,6 +17107,22 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Toont de albumpagina met al je albums."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Mijn concepten"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "De nieuwe topics en reacties die je nog niet hebt geplaatst"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Mijn bladwijzers"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "De berichten die je voor later hebt bewaard"
           },
           {
             "@tag": "MYNOTIFY_TITLE",
@@ -16136,6 +17344,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Gisteren[/b] om {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} actieve waarschuwingspunten"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Deze waarschuwing verwijderen? De punten tellen dan niet meer."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Verlopen"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Verloopt"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Punten tellen (dagen)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: de punten tellen altijd."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Waarschuwingen van het lid"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "De punten tellen {0} dagen."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "De punten verlopen niet."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Je hebt een waarschuwing gekregen voor je bericht in {0}.\n\nReden: {1}\nPunten: {2}. {3}\n\nJe hebt nu {4} actieve waarschuwingspunten."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Verloopt nooit"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Voer de reden van de waarschuwing in."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Het lid heeft geen waarschuwingen."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Punten"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} punten"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Waarschuwing voor dit bericht: {0} ({1} punten)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Je hebt een waarschuwing gekregen voor dit bericht: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Reden"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Verwijderen"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "De waarschuwing is verwijderd."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Het lid informeren met een privébericht"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Bij {0} actieve punten wordt het lid {1} dagen geschorst."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} waarschuwingspunten"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Het lid is gewaarschuwd en heeft {0} waarschuwingspunten bereikt, het lid is geschorst tot {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Bericht"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Gebruiker waarschuwen"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Waarschuwen"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Het lid is gewaarschuwd."
           }
         ]
       }

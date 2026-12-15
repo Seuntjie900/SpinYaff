@@ -115,6 +115,16 @@ public class AdminModel : AdminPage
     public IList<IBackgroundTask> Tasks { get; set; }
 
     /// <summary>
+    /// Gets or sets the number of failed mails of the mail queue (only for a host admin).
+    /// </summary>
+    public int FailedMails { get; set; }
+
+    /// <summary>
+    /// Gets or sets the end of the pause of the sending when the mail server throttles it (only for a host admin).
+    /// </summary>
+    public DateTime? MailsPausedUntil { get; set; }
+
+    /// <summary>
     /// Gets the number of the running background tasks.
     /// </summary>
     public int RunningTaskCount => this.Tasks?.Count(t => t.IsRunning) ?? 0;
@@ -489,6 +499,10 @@ public class AdminModel : AdminPage
 
         this.Tasks = [.. this.Get<ITaskModuleManager>().TaskManagerSnapshot.Values
                           .OrderByDescending(t => t.IsRunning).ThenBy(t => t.TaskName)];
+
+        // the mail queue (the mails of all boards) is a host page
+        (this.FailedMails, this.MailsPausedUntil) =
+            await this.Get<IMailQueueAdminService>().GetWarningsAsync(this.Get<ICurrentForumUser>());
     }
 
     /// <summary>

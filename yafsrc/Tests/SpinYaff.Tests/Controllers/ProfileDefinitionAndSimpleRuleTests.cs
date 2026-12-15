@@ -33,6 +33,7 @@ using SpinYaff.Core.BBCode.ReplaceRules;
 using SpinYaff.Core.Controllers.Modals;
 using SpinYaff.Core.Extensions;
 using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
 using SpinYaff.Types.Interfaces;
 using SpinYaff.Types.Interfaces.Data;
 using SpinYaff.Types.Modals;
@@ -75,12 +76,23 @@ public class ProfileDefinitionAndSimpleRuleTests
         added.DataType.Should().Be("Text");
         added.Length.Should().Be(50);
         added.ShowInUserInfo.Should().BeTrue();
+        added.ViewPermission.Should().Be((int)ViewPermissions.Everyone, "everyone sees a new field");
 
-        (await controller.Edit(Modal(added.ID, "Hobbies", required: true))).Should().BeOfType<OkResult>();
+        var modal = Modal(added.ID, "Hobbies", required: true);
+        modal.ViewPermission = (int)ViewPermissions.Nobody;
+
+        (await controller.Edit(modal)).Should().BeOfType<OkResult>();
 
         var edited = await this.Definitions.GetByIdAsync(added.ID);
         edited.Name.Should().Be("Hobbies");
         edited.Required.Should().BeTrue();
+        edited.ViewPermission.Should().Be((int)ViewPermissions.Nobody, "only the administrators see the field");
+
+        modal.ViewPermission = 7;
+
+        (await controller.Edit(modal)).Should().BeOfType<OkResult>();
+
+        (await this.Definitions.GetByIdAsync(added.ID)).ViewPermission.Should().Be((int)ViewPermissions.Everyone, "an unknown value is everyone");
         (await this.Definitions.CountAsync(_ => true)).Should().Be(1);
     }
 

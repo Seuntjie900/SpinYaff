@@ -25,6 +25,9 @@
 namespace SpinYaff.Core.Helpers;
 
 using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Net;
 using System.Text.RegularExpressions;
 
 using SpinYaff.Core.Context;
@@ -58,6 +61,27 @@ public static partial class DateTimeHelper
     /// The month.
     /// </summary>
     private const int Month = 30 * Day;
+
+    /// <summary>
+    /// Converts the time of a date field (datetime-local, the time of the zone of the user) to UTC; a time skipped by
+    /// the change to daylight saving time is taken an hour later (upstream YAF.NET 5f1fe5b0c6).
+    /// </summary>
+    /// <param name="userTime">The time of the user.</param>
+    /// <param name="timeZone">The time zone of the user, <c>null</c> for UTC.</param>
+    /// <returns>The time in UTC.</returns>
+    public static DateTime UserTimeToUtc(DateTime userTime, TimeZoneInfo timeZone)
+    {
+        var unspecified = DateTime.SpecifyKind(userTime, DateTimeKind.Unspecified);
+
+        try
+        {
+            return TimeZoneInfo.ConvertTimeToUtc(unspecified, timeZone ?? TimeZoneInfo.Utc);
+        }
+        catch (ArgumentException)
+        {
+            return TimeZoneInfo.ConvertTimeToUtc(unspecified.AddHours(1), timeZone ?? TimeZoneInfo.Utc);
+        }
+    }
 
     /// <summary>
     /// the SQL compatible DateTime Min Value
@@ -184,6 +208,57 @@ public static partial class DateTimeHelper
         };
 
         return Text(isFuture ? "FUTURE" : "PAST", text);
+    }
+
+    /// <summary>
+    /// Formats the date (UTC) as ISO 8601 UTC time for the browser, e.g. <c>2026-12-10T14:03:00.000Z</c>.
+    /// </summary>
+    /// <param name="dateTime">The date (UTC; a local time is converted).</param>
+    /// <returns>The ISO 8601 time.</returns>
+    public static string ToIsoUtc(this DateTime dateTime)
+    {
+        var utc = dateTime.Kind == DateTimeKind.Local ? dateTime.ToUniversalTime() : dateTime;
+
+        return utc.ToString("yyyy-MM-dd'T'HH:mm:ss.fff'Z'", CultureInfo.InvariantCulture);
+    }
+
+    /// <summary>
+    /// Renders the date as <c>&lt;abbr class="timeago"&gt;</c> with the formatted date in the tooltip and the time
+    /// (UTC) in <c>data-time</c>; the text is the relative time (e.g. <c>5 minutes ago</c>) if
+    /// <paramref name="relative"/> is set, otherwise the formatted date. The browser updates relative times
+    /// (relativeTime.ts) without reloading the page.
+    /// </summary>
+    /// <param name="dateTime">The date (UTC).</param>
+    /// <param name="formatted">The formatted date (html).</param>
+    /// <param name="relative">Whether the text is the relative time.</param>
+    /// <returns>The <c>abbr</c> tag.</returns>
+    public static string ToTimeAgoHtml(this DateTime dateTime, string formatted, bool relative)
+    {
+        var text = relative ? dateTime.ToRelativeTime() : formatted;
+
+        return $"""<abbr class="timeago" data-time="{dateTime.ToIsoUtc()}" title="{WebUtility.HtmlEncode(formatted)}" data-bs-toggle="tooltip" data-bs-html="true">{text}</abbr>""";
+    }
+
+    /// <summary>
+    /// Gets the texts of the relative times (<c>RELATIVE_TIME</c>) for the browser (relativeTime.ts), with the
+    /// current server time, the browser calculates the times with it (its clock can be wrong).
+    /// </summary>
+    /// <returns>The texts and the server time as JSON.</returns>
+    public static string GetRelativeTimeTextsJson()
+    {
+        var localizer = BoardContext.Current.Get<ILocalization>();
+
+        var texts = new Dictionary<string, string>
+                        {
+                            ["now"] = DateTime.UtcNow.ToIsoUtc()
+                        };
+
+        foreach (var tag in (string[])["NOW", "PAST", "FUTURE", "S", "SS", "M", "MM", "H", "HH", "D", "DD", "MO", "MOMO", "Y", "YY"])
+        {
+            texts[tag] = localizer.GetText("RELATIVE_TIME", tag);
+        }
+
+        return System.Text.Json.JsonSerializer.Serialize(texts);
     }
 
     [GeneratedRegex(@"^[\-?\+?\d]*$")]

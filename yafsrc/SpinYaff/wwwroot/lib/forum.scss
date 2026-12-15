@@ -9,6 +9,7 @@
 @use "forum/dropdowns.scss";
 @use "forum/cookie-alert.scss";
 @use "forum/button-scroll.scss";
+@use "forum/board-logo.scss";
 @use "forum/reactions.scss";
 @use "forum/live-updates.scss";
 @use "forum/achievements.scss";
@@ -17,6 +18,7 @@
 @use "forum/quick-reply.scss";
 @use "forum/similar-topics.scss";
 @use "forum/bbcode-attach.scss";
+@use "forum/new-member-notice.scss";
 
 @use "pages/user-profile.scss";
 @use "pages/forum-index.scss";
@@ -29,6 +31,9 @@
 @use "pages/my-messages.scss";
 @use "pages/albums.scss";
 @use "pages/my-friends.scss";
+@use "pages/my-drafts.scss";
+@use "pages/my-bookmarks.scss";
+@use "pages/events.scss";
 @use "pages/post-message.scss";
 @use "pages/notification.scss";
 @use "pages/moderate.scss";

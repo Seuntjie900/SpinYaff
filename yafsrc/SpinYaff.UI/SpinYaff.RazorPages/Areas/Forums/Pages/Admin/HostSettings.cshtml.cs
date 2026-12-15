@@ -28,8 +28,10 @@ using System.Collections.Generic;
 using System.Linq;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.OutputCaching;
 
 using SpinYaff.Configuration;
+using SpinYaff.Core.Controllers;
 using SpinYaff.Core.Extensions;
 using SpinYaff.Core.Services;
 using SpinYaff.Types.Extensions;
@@ -168,11 +170,22 @@ public class HostSettingsModel : AdminPage
     public List<SelectListItem> ShowShareTopicToList { get; set; }
 
     /// <summary>
+    /// Gets or sets who sees the Calendar page.
+    /// </summary>
+    public List<SelectListItem> ShowCalendarToList { get; set; }
+
+    /// <summary>
     /// Gets or sets the editor enter mode list.
     /// </summary>
     /// <value>The editor enter mode list.</value>
     [BindProperty]
     public List<SelectListItem> EditorEnterModeList { get; set; }
+
+    /// <summary>
+    /// Gets or sets the list of the generated avatar styles.
+    /// </summary>
+    /// <value>The avatar style list.</value>
+    public List<SelectListItem> AvatarStyleList { get; set; }
 
     /// <summary>
     /// Gets a value indicating whether a re-index of the search is waiting for the search index task.
@@ -314,6 +327,7 @@ public class HostSettingsModel : AdminPage
     public async Task<IActionResult> OnPostSaveAsync()
     {
         // write all the settings back to the settings class
+        var oldAvatarStyle = this.PageBoardContext.BoardSettings.AvatarStyle;
 
         // load Board Setting collection information...
         var settingCollection = new BoardSettingCollection(this.PageBoardContext.BoardSettings);
@@ -404,8 +418,16 @@ public class HostSettingsModel : AdminPage
 
         this.PageBoardContext.BoardSettings.EditorEnterMode = this.Input.EditorEnterMode.ToEnum<EnterMode>();
 
+        // the generated avatars of the old style are cached (one hour), a new style is shown at once
+        var avatarStyleChanged = this.PageBoardContext.BoardSettings.AvatarStyle != oldAvatarStyle;
+
         // save the settings to the database
         this.Get<BoardSettingsService>().SaveRegistry(this.PageBoardContext.BoardSettings);
+
+        if (avatarStyleChanged && this.HttpContext.RequestServices.GetService(typeof(IOutputCacheStore)) is IOutputCacheStore outputCache)
+        {
+            await outputCache.EvictByTagAsync(AvatarController.CacheTag, this.HttpContext.RequestAborted);
+        }
 
         // the cached user data only contains the counts of the enabled features (private messages, friends, albums)
         this.Get<IDataCache>().RemoveOf<object>(
@@ -443,6 +465,7 @@ public class HostSettingsModel : AdminPage
         this.ShowHelpToList = dropDownLists;
         this.ShowTeamToList = dropDownLists;
         this.ShowShareTopicToList = dropDownLists;
+        this.ShowCalendarToList = dropDownLists;
 
         this.SpamServiceTypeList = [
             new SelectListItem(this.GetText("ADMIN_COMMON", "DISABLED"), "0"),
@@ -557,6 +580,11 @@ public class HostSettingsModel : AdminPage
                     "ENTER_MODE_1"),
                 "1")
         ];
+
+        this.AvatarStyleList = [.. Enum.GetValues<AvatarStyle>().Select(
+            style => new SelectListItem(
+                this.GetText("ADMIN_HOSTSETTINGS", $"AVATAR_STYLE_{style.ToInt()}"),
+                style.ToInt().ToString()))];
     }
 
 

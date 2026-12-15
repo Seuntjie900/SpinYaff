@@ -1,0 +1,37 @@
+@using SpinYaff.Configuration
+@using SpinYaff.Core.Context
+@using SpinYaff.Core.Extensions
+@using SpinYaff.Core.Helpers
+@using SpinYaff.Types.Constants
+@using SpinYaff.Types.Extensions
+@using SpinYaff.Types.Interfaces
+@using SpinYaff.Types.Interfaces.Services
+@using SpinYaff.Types.Models
+@using SpinYaff.Web.HtmlHelpers
+@model (User User, string IP, int Notes)
+@inject BoardContext Current
+
+@* what a moderator wants to know about the author of a post in the queue: posts, member since, IP, new member, the moderator notes *@
+@if (Model.User is { } author && !author.UserFlags.IsGuest)
+{
+    <div class="small text-body-secondary moderate-author-info">
+        @Html.Icon("comment")@(string.Format(Current.Get<ILocalization>().GetText("MODERATE_FORUM", "AUTHOR_POSTS"), author.NumPosts))
+        &middot;
+        @Html.Icon("calendar")@(string.Format(Current.Get<ILocalization>().GetText("MODERATE_FORUM", "AUTHOR_JOINED"), Current.Get<IDateTimeService>().FormatDateShort(author.Joined)))
+        @if (Model.IP.IsSet())
+        {
+            <text>&middot; @Html.Icon("network-wired")@Model.IP</text>
+        }
+        @if (NewMemberHelper.IsNewMember(author, Current.Get<BoardSettings>()))
+        {
+            <span class="badge text-bg-info ms-1">@Html.LocalizedText("MODERATE_FORUM", "NEW_MEMBER")</span>
+        }
+        @if (Model.Notes > 0)
+        {
+            <a class="badge text-bg-warning ms-1 text-decoration-none"
+               href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.UserProfile, new { u = author.ID, name = author.DisplayOrUserName() }))#UserNotes">
+                @Html.Icon("note-sticky")@(string.Format(Current.Get<ILocalization>().GetText("MODERATE_FORUM", "NOTES_COUNT"), Model.Notes))
+            </a>
+        }
+    </div>
+}

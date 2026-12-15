@@ -96,20 +96,58 @@
 
     if (!postData.IsGuest)
     {
-        customProfile = [.. Current.Get<IMemberQueryService>().GetCustomProfile(postData.UserId).Where(x => x.Item2.ShowInUserInfo && x.Item1.Value.IsSet())];
+        customProfile = [.. Current.Get<IMemberQueryService>().GetCustomProfile(postData.UserId).Where(x => x.Item2.ShowInUserInfo && x.Item1.Value.IsSet() && Current.Get<IPermissions>().CanViewProfileField(x.Item2, postData.UserId))];
     }
 
     // the author of a deleted post can undelete it (the edit, delete and move items are hidden then)
-    var manageVisible = editVisible || deleteVisible || moveVisible || unDeleteVisible;
+    // the author or a moderator makes the post a wiki post (the members who can reply can edit it)
+    var wikiVisible = postData.CanChangeWiki && !postData.IsLocked && Model.MessageID > 0;
+
+    var manageVisible = editVisible || deleteVisible || moveVisible || unDeleteVisible || wikiVisible;
 
     // the items about the author: their posts, edit user, ignore and friend
     var searchUserVisible = !postData.IsGuest && Current.Get<IPermissions>().Check(Current.BoardSettings.SearchPermissions);
     var ignoreVisible = !postData.IsGuest && !Current.IsGuest && Current.PageUserID != postData.UserId;
+
+    // the bookmarks of the user in this topic (loaded once for all posts of the page)
+    var bookmarkVisible = !Current.IsGuest && Model.MessageID > 0;
+    var isBookmarked = false;
+
+    if (bookmarkVisible)
+    {
+        if (Context.Items["TopicBookmarks"] is not HashSet<int> topicBookmarks)
+        {
+            topicBookmarks = Current.Get<IBookmarkService>().GetTopicBookmarks(Current.Get<ICurrentForumUser>(), Model.TopicID);
+            Context.Items["TopicBookmarks"] = topicBookmarks;
+        }
+
+        isBookmarked = topicBookmarks.Contains(Model.MessageID);
+    }
+
+    var bookmarkText = Current.Get<ILocalization>().GetText("BOOKMARKS", isBookmarked ? "REMOVE" : "ADD");
     var buddyVisible = ignoreVisible && Current.BoardSettings.EnableBuddyList && !new UserBlockFlags(Model.BlockFlags).BlockFriendRequests;
     var editUserVisible = Current.IsAdmin && !postData.IsGuest;
-    var userItemsVisible = searchUserVisible || ignoreVisible || editUserVisible;
+    var warnVisible = Current.ForumModeratorAccess && !postData.IsGuest && Current.PageUserID != postData.UserId && Model.MessageID > 0;
+    var userItemsVisible = searchUserVisible || ignoreVisible || editUserVisible || warnVisible;
 
-    var toolsVisible = reportVisible || markAsAnswer || manageVisible || userItemsVisible;
+    // the warnings of the post: the moderators and the author see them (loaded once for all posts of the page)
+    List<UserWarning> postWarnings = null;
+
+    if (Model.MessageID > 0 && (Current.ForumModeratorAccess || !Current.IsGuest && Current.PageUserID == postData.UserId))
+    {
+        if (Context.Items["TopicWarnings"] is not Dictionary<int, List<UserWarning>> topicWarnings)
+        {
+            topicWarnings = await Current.Get<IUserWarningService>().GetTopicWarningsAsync(Current.Get<ICurrentForumUser>(), Model.TopicID);
+            Context.Items["TopicWarnings"] = topicWarnings;
+        }
+
+        postWarnings = topicWarnings.GetValueOrDefault(Model.MessageID);
+    }
+
+    // a member marks the topic as unread from this post on (not a deleted post, not the preview)
+    var markUnreadVisible = !Current.IsGuest && Model.MessageID > 0 && !postData.PostDeleted;
+
+    var toolsVisible = reportVisible || markAsAnswer || manageVisible || userItemsVisible || markUnreadVisible;
 
     var ipVisible = Current.IsAdmin || (Current.BoardSettings.AllowModeratorsViewIPs && Current.ForumModeratorAccess);
 
@@ -228,6 +266,31 @@
                    text-localized-tag="BUTTON_MOVE"
                    class="dropdown-item"
                    href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.MoveMessage, new { m = postData.MessageId }))"></a>
+
+                if (Model.Position > 0)
+                {
+                    <a button-style="None"
+                       Icon="cut"
+                       text-localized-page="SPLITTOPIC"
+                       text-localized-tag="FROM_HERE"
+                       class="dropdown-item"
+                       href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.SplitTopic, new { t = Model.TopicID, m = postData.MessageId }))"></a>
+                }
+            }
+
+            if (wikiVisible)
+            {
+                <button button-style="None"
+                        text-localized-page="POSTS"
+                        text-localized-tag="@(postData.PostIsWiki ? "WIKI_REMOVE" : "WIKI_MAKE")"
+                        title-localized-page="POSTS"
+                        title-localized-tag="WIKI_HELP"
+                        Icon="book-open"
+                        asp-controller="Posts"
+                        asp-action="ToggleWiki"
+                        asp-route-t="@Model.TopicID"
+                        asp-route-m="@postData.MessageId"
+                        class="dropdown-item post-wiki-toggle"></button>
             }
 
             if (deleteVisible)
@@ -270,6 +333,14 @@
                    text-localized-page="POSTS" text-localized-tag="EDITUSER"
                    class="dropdown-item"
                    href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.Admin_EditUser, new { u = postData.UserId }))"></a>
+            }
+
+            if (warnVisible)
+            {
+                <a button-style="None" icon="exclamation-triangle"
+                   text-localized-page="WARNUSER" text-localized-tag="TITLE"
+                   class="dropdown-item"
+                   href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.WarnUser, new { m = postData.MessageId }))"></a>
             }
 
             if (ignoreVisible)
@@ -327,6 +398,19 @@
             <div class="dropdown-divider"></div>
         }
 
+        if (markUnreadVisible)
+        {
+            <button button-style="None"
+                    text-localized-page="POSTS"
+                    text-localized-tag="MARK_UNREAD"
+                    Icon="envelope"
+                    asp-controller="Posts"
+                    asp-action="MarkUnread"
+                    asp-route-t="@Model.TopicID"
+                    asp-route-m="@postData.MessageId"
+                    class="dropdown-item"></button>
+        }
+
         if (reportVisible)
         {
             <a button-style="None"
@@ -378,6 +462,14 @@
                             <span class="badge post-badge post-badge-starter"
                                   title="@(Current.Get<ILocalization>().GetText("POSTS", "TOPIC_STARTER_HELP"))">
                                 @Html.LocalizedText("POSTS", "TOPIC_STARTER")
+                            </span>
+                        }
+
+                        @if (postData.PostIsWiki)
+                        {
+                            <span class="badge post-badge post-badge-wiki"
+                                  title="@(Current.Get<ILocalization>().GetText("POSTS", "WIKI_HELP"))">
+                                @Html.Icon("book-open")@Html.LocalizedText("POSTS", "WIKI")
                             </span>
                         }
 
@@ -490,6 +582,17 @@
                         @Html.Icon("clock", "", "far")
                         @Html.DisplayDateTime(DateTimeFormat.Both, Model.Posted)
                     </span>
+                    @if (bookmarkVisible)
+                    {
+                        <button type="button"
+                                class="btn btn-link post-bookmark@(isBookmarked ? " active" : string.Empty)"
+                                data-bookmark-url="@Url.Action("Toggle", "Bookmark", new { messageId = Model.MessageID })"
+                                aria-pressed="@(isBookmarked ? "true" : "false")"
+                                aria-label="@bookmarkText"
+                                title="@bookmarkText">
+                            @Html.Icon("bookmark", string.Empty, isBookmarked ? "fas" : "far", marginEnd: false)
+                        </button>
+                    }
                     <a id="@($"post{Model.MessageID}")"
                        class="post-number"
                        title="@(Current.Get<ILocalization>().GetText("POSTS", "POST_LINK"))"
@@ -515,6 +618,21 @@
                                      show-answer-message-link="true"
                                      paged-message="@Model">
                     </messagePostData>
+
+                    @if (postWarnings is { Count: > 0 })
+                    {
+                        foreach (var warning in postWarnings)
+                        {
+                            var reason = Html.Encode(warning.Reason);
+
+                            <div class="post-warning" role="note">
+                                @Html.Icon("exclamation-triangle", "text-warning")
+                                @Html.Raw(Current.ForumModeratorAccess
+                                              ? string.Format(Current.Get<ILocalization>().GetText("WARNUSER", "POST_WARNING"), reason, warning.Points)
+                                              : string.Format(Current.Get<ILocalization>().GetText("WARNUSER", "POST_WARNING_OWN"), reason))
+                            </div>
+                        }
+                    }
 
                     @if (Current.BoardSettings.UseCustomContextMenu)
                     {

@@ -258,6 +258,9 @@ public class EditForumModel : AdminPage
 
         this.Input.ModerateNewTopicOnly = forum.IsModeratedNewTopicOnly;
 
+        this.Input.AutoLockDays = forum.AutoLockDays;
+        this.Input.AutoLockSolvedDays = forum.AutoLockSolvedDays;
+
         this.Input.Styles = forum.Styles;
 
         this.Input.CategoryID = forum.CategoryID;
@@ -360,7 +363,11 @@ public class EditForumModel : AdminPage
                 this.Input.ThemeURL,
                 imageUrl,
                 this.Input.Styles,
-                this.AccessList));
+                this.AccessList)
+                {
+                    AutoLockDays = this.Input.AutoLockDays,
+                    AutoLockSolvedDays = this.Input.AutoLockSolvedDays
+                });
 
         return result.Succeeded
                    ? this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Forums)

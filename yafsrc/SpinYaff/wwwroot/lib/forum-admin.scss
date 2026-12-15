@@ -9,6 +9,7 @@
 @use "forum/dropdowns.scss";
 @use "forum/cookie-alert.scss";
 @use "forum/button-scroll.scss";
+@use "forum/board-logo.scss";
 @use "forum/achievements.scss";
 
 // Main
@@ -407,7 +408,8 @@
 }
 
 // Admin groups
-.admin-board-settings {
+.admin-board-settings,
+.admin-logo-upload {
     .board-logo-preview {
         padding: .75rem;
         border: var(--bs-border-width) solid var(--bs-border-color);
@@ -418,6 +420,25 @@
         img {
             max-width: 100%;
             max-height: 6rem;
+        }
+    }
+
+    // the logo on the background of the app icons, like an icon of the home screen
+    .app-icon-preview {
+        display: flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 4.5rem;
+        height: 4.5rem;
+        padding: .5rem;
+        border: var(--bs-border-width) solid var(--bs-border-color);
+        border-radius: 22%;
+        overflow: hidden;
+
+        img {
+            max-width: 100%;
+            max-height: 100%;
         }
     }
 }
@@ -926,6 +947,43 @@
     .event-details pre {
         max-height: 24rem;
         white-space: pre-wrap;
+    }
+}
+
+// Admin mail queue
+.admin-mail-queue {
+    .mail-state .badge {
+        font-weight: 500;
+    }
+
+    .mail-row {
+        &:hover {
+            background-color: var(--bs-tertiary-bg);
+        }
+    }
+
+    .mail-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: .5rem 1rem;
+    }
+
+    .mail-icon {
+        @extend %maintenance-icon;
+    }
+
+    .mail-main {
+        flex: 1 1 18rem;
+        min-width: 0;
+    }
+
+    .mail-subject {
+        font-weight: 600;
+    }
+
+    .mail-meta {
+        @extend %maintenance-meta;
     }
 }
 

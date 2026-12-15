@@ -143,6 +143,19 @@ internal interface ITopicStore
     List<PagedTopic> ListActivePaged(int pageUserId, DateTime sinceDate, DateTime toDate, int pageIndex, int pageSize, bool findLastRead);
 
     /// <summary>
+    /// Gets the topics with posts the user has not read yet: the active topics whose last post is newer than the
+    /// read tracking of the topic and of its forum in the database (upstream YAF.NET a43673c6bb).
+    /// </summary>
+    /// <param name="pageUserId">The user.</param>
+    /// <param name="sinceDate">The topics with a post since.</param>
+    /// <param name="toDate">The topics with a post until.</param>
+    /// <param name="pageIndex">The page index.</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <param name="findLastRead">Read the last access dates of the user.</param>
+    /// <returns>The unread topics.</returns>
+    List<PagedTopic> ListUnreadPaged(int pageUserId, DateTime sinceDate, DateTime toDate, int pageIndex, int pageSize, bool findLastRead);
+
+    /// <summary>
     /// List all Topics Watched by a user
     /// </summary>
     /// <param name="userId">

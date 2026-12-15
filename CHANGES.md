@@ -3,6 +3,10 @@ SpinYaff Changelog
 
 SpinYaff 5.0.0 is the first release of the fork. The versions before it are the releases of YAF.NET (YetAnotherForum.NET).
 
+# SpinYaff v5.0.2
+## 🛠️ Improvements
+* Runs on .NET 11: the application and the NuGet packages target net11.0 (they targeted .NET 10 and rolled forward to .NET 11), .NET 10 is no longer enough; ASP.NET Core and EF Core 11.0.1, Npgsql and its EF Core provider 11.0.0. The MySQL provider (MySql.EntityFrameworkCore) is 11.0.0-preview, Oracle's only version for EF Core 11
+
 # SpinYaff v5.0.1
 ## 🛠️ Improvements
 * Release: tools/set-version.ps1 sets the version in every file that holds it (package.json, the Directory.Build.props, the nuspecs and their SpinYaff.* dependencies, the RazorPages and Chat projects) and adds the section of the version to CHANGES.md; BUILDING.md describes how a release works

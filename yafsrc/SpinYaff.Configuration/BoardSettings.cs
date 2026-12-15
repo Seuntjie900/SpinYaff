@@ -653,6 +653,16 @@ public class BoardSettings
     }
 
     /// <summary>
+    ///  Gets or sets who sees the calendar of the events (a ViewPermissions value, default: everyone).
+    /// </summary>
+    public int ShowCalendarTo
+    {
+        get => this.Registry.GetValue("ShowCalendarTo", 2);
+
+        set => this.Registry.SetValue("ShowCalendarTo", value);
+    }
+
+    /// <summary>
     ///  Gets or sets a value indicating whether Show Team Page To or not.
     /// </summary>
     public int ShowTeamTo
@@ -751,6 +761,17 @@ public class BoardSettings
         get => this.Registry.GetValue("AvatarHeight", 100);
 
         set => this.Registry.SetValue("AvatarHeight", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the generated avatar of users without an own avatar (<see cref="Types.Constants.AvatarStyle"/>,
+    /// 0: the initials of the name).
+    /// </summary>
+    public int AvatarStyle
+    {
+        get => this.Registry.GetValue("AvatarStyle", 0);
+
+        set => this.Registry.SetValue("AvatarStyle", value);
     }
 
     /// <summary>
@@ -1857,6 +1878,106 @@ public class BoardSettings
         get => this.Registry.GetValue("ReputationMinDownVoting", 100);
 
         set => this.Registry.SetValue("ReputationMinDownVoting", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the posts a member needs to be no longer new (0: the post count does not make a member new).
+    /// </summary>
+    public int NewMemberPosts
+    {
+        get => this.Registry.GetValue("NewMemberPosts", 0);
+
+        set => this.Registry.SetValue("NewMemberPosts", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the days a member is new after the registration (0: the age of the account does not make a member new).
+    /// </summary>
+    public int NewMemberDays
+    {
+        get => this.Registry.GetValue("NewMemberDays", 0);
+
+        set => this.Registry.SetValue("NewMemberDays", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the most posts (topics and replies) of a new member in 24 hours (0: no limit).
+    /// </summary>
+    public int NewMemberPostsPerDay
+    {
+        get => this.Registry.GetValue("NewMemberPostsPerDay", 0);
+
+        set => this.Registry.SetValue("NewMemberPostsPerDay", value);
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members can not post links (in posts and the signature).
+    /// </summary>
+    public bool NewMemberNoLinks
+    {
+        get => this.Registry.GetValue("NewMemberNoLinks", false);
+
+        set => this.Registry.SetValue("NewMemberNoLinks", value);
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members can not send private messages.
+    /// </summary>
+    public bool NewMemberNoPrivateMessages
+    {
+        get => this.Registry.GetValue("NewMemberNoPrivateMessages", false);
+
+        set => this.Registry.SetValue("NewMemberNoPrivateMessages", value);
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members can not upload attachments.
+    /// </summary>
+    public bool NewMemberNoUploads
+    {
+        get => this.Registry.GetValue("NewMemberNoUploads", false);
+
+        set => this.Registry.SetValue("NewMemberNoUploads", value);
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members see a notice with their limits at the top of the pages.
+    /// </summary>
+    public bool NewMemberShowNotice
+    {
+        get => this.Registry.GetValue("NewMemberShowNotice", true);
+
+        set => this.Registry.SetValue("NewMemberShowNotice", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the warning points that suspend a user (0: warnings never suspend).
+    /// </summary>
+    public int WarningSuspendPoints
+    {
+        get => this.Registry.GetValue("WarningSuspendPoints", 10);
+
+        set => this.Registry.SetValue("WarningSuspendPoints", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the days a user is suspended who reached the warning points.
+    /// </summary>
+    public int WarningSuspendDays
+    {
+        get => this.Registry.GetValue("WarningSuspendDays", 7);
+
+        set => this.Registry.SetValue("WarningSuspendDays", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the days the points of a warning count (the moderator can change it, 0: always).
+    /// </summary>
+    public int WarningExpireDays
+    {
+        get => this.Registry.GetValue("WarningExpireDays", 30);
+
+        set => this.Registry.SetValue("WarningExpireDays", value);
     }
 
     /// <summary>

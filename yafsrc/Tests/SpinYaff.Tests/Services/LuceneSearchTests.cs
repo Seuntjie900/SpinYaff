@@ -586,6 +586,7 @@ public class LuceneSearchTests
         var hit = results.Single();
         hit.MessageId.Should().Be(1);
         hit.Posted.Should().Be("some day");
+        hit.PostedTime.Should().BeNull();
     }
 
     [Test]
@@ -599,6 +600,41 @@ public class LuceneSearchTests
         this.Index(2, 11, this.forumA, "second", "the second fox");
 
         (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(2);
+    }
+
+    [Test]
+    [Description("Instances (of requests and background tasks) writing to the index at the same time don't remove each other's write lock: every post is indexed, no error is logged")]
+    public async Task Concurrent_Writers_Test()
+    {
+        // created up front, the list of the searches to dispose is not thread safe
+        var searches = Enumerable.Range(0, 4).Select(_ => this.NewSearch()).ToList();
+
+        await Task.WhenAll(
+            searches.Select(
+                (search, s) => Task.Run(
+                    async () =>
+                    {
+                        for (var i = 1; i <= 10; i++)
+                        {
+                            var message = this.Message(s * 10 + i, 10 + s, this.forumA, "concurrent", "concurrent fox");
+
+                            if (s % 2 == 0)
+                            {
+                                search.UpdateSearchIndexItem(message, true);
+                            }
+                            else
+                            {
+                                await search.AddSearchIndexAsync([message]);
+                            }
+                        }
+                    })));
+
+        (await this.NewSearch().SearchPagedAsync(0, "concurrent", 0, 100)).Item2.Should().Be(40);
+
+        this.searchLogger.ReceivedCalls()
+            .SelectMany(call => call.GetArguments())
+            .OfType<SpinYaff.Types.Models.EventLog>()
+            .Should().BeEmpty();
     }
 
     [Test]
@@ -691,6 +727,7 @@ public class LuceneSearchTests
             var hit = (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item1.Single();
 
             hit.Posted.Should().Be("2026-11-28T10:38:35.0000000Z");
+            hit.PostedTime.Should().Be("2026-11-28T10:38:35.000Z", "the browser updates the relative time with it");
         }
         finally
         {

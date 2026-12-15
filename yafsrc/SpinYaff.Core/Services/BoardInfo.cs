@@ -52,7 +52,7 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
     /// <summary>
     /// Gets the Current YAF Database Version
     /// </summary>
-    public int AppVersion { get; set; } = 1012;
+    public int AppVersion { get; set; } = 1024;
 
     /// <summary>
     /// Gets the Current YAF Build Date
@@ -87,7 +87,7 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
 
         var number = version.ReleaseNumber >= 1
                          ? version.ReleaseNumber.ToString()
-                         : this.Get<BoardInfo>().AppVersionDate.ToString("yyyyMMddHHmm");
+                         : this.Get<BoardInfo>().AppVersionDate.ToString("yyyyMMddHHmm", CultureInfo.InvariantCulture);
 
         versionString.Append($" {version.ReleaseType.ToString().ToUpper()} {number}");
 

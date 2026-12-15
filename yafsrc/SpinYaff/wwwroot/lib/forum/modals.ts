@@ -98,6 +98,9 @@ function loadModal(modal: any, placeholderElement: HTMLDivElement) {
 
 	modal.show();
 
+	// the draft of a quick reply dialog (the script of the post pages)
+	_global.initDrafts?.(placeholderElement);
+
 	modal._element.addEventListener('shown.bs.modal', (event: Event) => {
 		const target = event.target as HTMLElement;
 
@@ -214,6 +217,13 @@ function loadModal(modal: any, placeholderElement: HTMLDivElement) {
 
 				if (fileInput.files) {
 					formData.append('file', fileInput.files[0]);
+
+					// the other fields of the dialog (e.g. the options of the logo upload)
+					new FormData(form).forEach((value, key) => {
+						if (key !== fileInput.name && key !== 'IsValid' && typeof value === 'string') {
+							formData.append(key, value);
+						}
+					});
 
 					fetch(actionUrl,
 							{

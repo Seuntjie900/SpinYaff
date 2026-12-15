@@ -941,6 +941,97 @@
 	</div>
 		</div>
 	</div>
+	<div class="card mb-3 host-section" id="Section_newmembers">
+		<div class="card-header">
+			@Html.Icon("user-clock")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_NEW_MEMBERS")
+		</div>
+		<div class="card-body">
+	<p class="small text-body-secondary">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "NEW_MEMBERS_INFO")</p>
+	<div class="row">
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.NewMemberPosts"
+			       localized-tag="NEW_MEMBER_POSTS"></label>
+			<input type="number" class="form-control" min="0" asp-for="Input.NewMemberPosts"/>
+		</div>
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.NewMemberDays"
+			       localized-tag="NEW_MEMBER_DAYS"></label>
+			<input type="number" class="form-control" min="0" asp-for="Input.NewMemberDays"/>
+		</div>
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.NewMemberPostsPerDay"
+			       localized-tag="NEW_MEMBER_POSTS_PER_DAY"></label>
+			<input type="number" class="form-control" min="0" asp-for="Input.NewMemberPostsPerDay"/>
+		</div>
+	</div>
+	<div class="row">
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.NewMemberNoLinks"
+			       localized-tag="NEW_MEMBER_NO_LINKS"></label>
+			<div class="form-check form-switch">
+				<input type="checkbox" class="form-check-input" asp-for="Input.NewMemberNoLinks"/>
+			</div>
+		</div>
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.NewMemberNoPrivateMessages"
+			       localized-tag="NEW_MEMBER_NO_PM"></label>
+			<div class="form-check form-switch">
+				<input type="checkbox" class="form-check-input" asp-for="Input.NewMemberNoPrivateMessages"/>
+			</div>
+		</div>
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.NewMemberNoUploads"
+			       localized-tag="NEW_MEMBER_NO_UPLOADS"></label>
+			<div class="form-check form-switch">
+				<input type="checkbox" class="form-check-input" asp-for="Input.NewMemberNoUploads"/>
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.NewMemberShowNotice"
+			       localized-tag="NEW_MEMBER_NOTICE"></label>
+			<div class="form-check form-switch">
+				<input type="checkbox" class="form-check-input" asp-for="Input.NewMemberShowNotice"/>
+			</div>
+		</div>
+	</div>
+		</div>
+	</div>
+	<div class="card mb-3 host-section" id="Section_warnings">
+		<div class="card-header">
+			@Html.Icon("exclamation-triangle")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_WARNINGS")
+		</div>
+		<div class="card-body">
+	<div class="row">
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.WarningSuspendPoints"
+			       localized-tag="WARNING_SUSPEND_POINTS"></label>
+			<input type="number" class="form-control" min="0" max="1000" asp-for="Input.WarningSuspendPoints"/>
+		</div>
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.WarningSuspendDays"
+			       localized-tag="WARNING_SUSPEND_DAYS"></label>
+			<input type="number" class="form-control" min="1" max="3650" asp-for="Input.WarningSuspendDays"/>
+		</div>
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.WarningExpireDays"
+			       localized-tag="WARNING_EXPIRE_DAYS"></label>
+			<input type="number" class="form-control" min="0" max="3650" asp-for="Input.WarningExpireDays"/>
+		</div>
+	</div>
+		</div>
+	</div>
 	<div class="card mb-3 host-section" id="Section_notification">
 		<div class="card-header">
 			@Html.Icon("bell")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_MESSAGE_NOTIFICATION")
@@ -1179,6 +1270,15 @@
 		       asp-for="Input.ShowTeamTo"
 		       localized-tag="SHOWTEAM"></label>
 		<select class="form-select" asp-for="Input.ShowTeamTo" asp-items="Model.ShowTeamToList">
+		</select>
+	</div>
+</div>
+<div class="row">
+	<div class="mb-3 col-md-6">
+		<label class="form-label" info-button="true"
+		       asp-for="Input.ShowCalendarTo"
+		       localized-tag="SHOWCALENDAR"></label>
+		<select class="form-select" asp-for="Input.ShowCalendarTo" asp-items="Model.ShowCalendarToList">
 		</select>
 	</div>
 </div>
@@ -1424,6 +1524,25 @@
 					       asp-for="Input.AvatarHeight"
 					       localized-tag="AVATAR_HEIGHT"></label>
 					<input type="number" class="form-control" asp-for="Input.AvatarHeight"/>
+				</div>
+			</div>
+			<div class="mb-3">
+				<label class="form-label" info-button="true"
+				       asp-for="Input.AvatarStyle"
+				       localized-tag="AVATAR_STYLE"></label>
+				<select class="form-select" asp-for="Input.AvatarStyle" asp-items="Model.AvatarStyleList">
+				</select>
+				@* the avatar of the current user in every style *@
+				<div class="d-flex flex-wrap gap-3 mt-2 avatar-style-preview">
+					@foreach (var item in Model.AvatarStyleList)
+					{
+						<figure class="text-center mb-0">
+							<img src="@Url.Action("GetTextAvatar", "Avatar", new { userId = Model.PageBoardContext.PageUserID, style = item.Value })"
+							     alt="@item.Text" width="48" height="48" loading="lazy"
+							     class="rounded-circle object-fit-cover" />
+							<figcaption class="small text-body-secondary mt-1">@item.Text</figcaption>
+						</figure>
+					}
 				</div>
 			</div>
 		</div>

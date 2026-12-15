@@ -364,6 +364,19 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
     }
 
     /// <inheritdoc />
+    public List<PagedTopic> ListUnreadPaged(int pageUserId, DateTime sinceDate, DateTime toDate, int pageIndex, int pageSize, bool findLastRead)
+    {
+        return this.ListTopicsPaged(
+            pageUserId,
+            pageIndex,
+            pageSize,
+            findLastRead,
+            (t, x, c) => x.UserID == pageUserId && x.ReadAccess &&
+                         (t.Flags & 8) != 8 && t.TopicMovedID == null && t.LastPosted != null && t.LastPosted > sinceDate && t.LastPosted < toDate,
+            true);
+    }
+
+    /// <inheritdoc />
     public List<PagedTopic> ListPaged(int forumId, int userId, DateTime? sinceDate, int pageIndex, int pageSize, bool findLastRead)
     {
         return repository.ListPaged(
@@ -377,6 +390,28 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
 
     /// <inheritdoc />
     public List<PagedTopic> ListPaged(int userId, int pageIndex, int pageSize, bool findLastRead, Expression<Func<Topic, ActiveAccess, Category, bool>> whereCriteria)
+    {
+        return this.ListTopicsPaged(userId, pageIndex, pageSize, findLastRead, whereCriteria, false);
+    }
+
+    /// <summary>
+    /// The topic list of the criteria, optionally only the topics with posts the user has not read yet: the last
+    /// post is newer than the read tracking of the topic and of its forum (upstream YAF.NET a43673c6bb).
+    /// </summary>
+    /// <param name="userId">The user.</param>
+    /// <param name="pageIndex">The page index.</param>
+    /// <param name="pageSize">The page size.</param>
+    /// <param name="findLastRead">Read the last access dates of the user.</param>
+    /// <param name="whereCriteria">The criteria.</param>
+    /// <param name="onlyUnread">Only the unread topics of the user.</param>
+    /// <returns>The topics.</returns>
+    private List<PagedTopic> ListTopicsPaged(
+        int userId,
+        int pageIndex,
+        int pageSize,
+        bool findLastRead,
+        Expression<Func<Topic, ActiveAccess, Category, bool>> whereCriteria,
+        bool onlyUnread)
     {
         using var context = factory.CreateDbContext();
 
@@ -393,6 +428,21 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
                      join x in context.Set<ActiveAccess>() on f.ID equals x.ForumID
                      join cat in context.Set<Category>() on f.CategoryID equals cat.ID
                      select new { t, x, cat }).WhereJoined(whereCriteria, q => q.t, q => q.x, q => q.cat);
+
+        if (onlyUnread)
+        {
+            topics = topics.Where(
+                q => !context.Set<TopicReadTracking>()
+                         .Any(r => r.TopicID == q.c.ID && r.UserID == userId && r.LastAccessDate >= q.c.LastPosted)
+                     && !context.Set<ForumReadTracking>()
+                         .Any(r => r.ForumID == q.c.ForumID && r.UserID == userId && r.LastAccessDate >= q.c.LastPosted));
+
+            total = total.Where(
+                q => !context.Set<TopicReadTracking>()
+                         .Any(r => r.TopicID == q.t.ID && r.UserID == userId && r.LastAccessDate >= q.t.LastPosted)
+                     && !context.Set<ForumReadTracking>()
+                         .Any(r => r.ForumID == q.t.ForumID && r.UserID == userId && r.LastAccessDate >= q.t.LastPosted));
+        }
 
         // the OrmLite version also reads the first message of each topic, which PagedTopic has no property for
         return
@@ -658,8 +708,20 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
 
             await BoardContext.Current.GetRepository<TopicTag>().DeleteAsync(x => x.TopicID == topicId);
             await BoardContext.Current.GetRepository<Activity>().DeleteAsync(x => x.TopicID == topicId);
+            await BoardContext.Current.GetRepository<Draft>().DeleteAsync(x => x.TopicID == topicId);
             await BoardContext.Current.GetRepository<WatchTopic>().DeleteAsync(x => x.TopicID == topicId);
             await BoardContext.Current.GetRepository<TopicReadTracking>().DeleteAsync(x => x.TopicID == topicId);
+
+            // the event of the topic with its attendees
+            var eventIds = (await BoardContext.Current.GetRepository<TopicEvent>().GetAsync(x => x.TopicID == topicId))
+                .Select(x => x.ID).ToList();
+
+            if (eventIds.Count > 0)
+            {
+                await BoardContext.Current.GetRepository<EventAttendee>().DeleteAsync(x => eventIds.Contains(x.TopicEventID));
+                await BoardContext.Current.GetRepository<TopicEvent>().DeleteAsync(x => x.TopicID == topicId);
+            }
+
             await BoardContext.Current.GetRepository<Topic>().DeleteAsync(x => x.TopicMovedID == topicId);
             await BoardContext.Current.GetRepository<Topic>().DeleteAsync(x => x.ID == topicId);
         }

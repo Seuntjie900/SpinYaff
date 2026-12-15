@@ -48,6 +48,11 @@ public class PostMessageModel : ForumPage
     public PostMessageInputModel Input { get; set; }
 
     /// <summary>
+    /// Gets or sets the time of the draft that is shown in the editor (or null).
+    /// </summary>
+    public DateTime? DraftRestored { get; set; }
+
+    /// <summary>
     /// The edit or quoted message.
     /// </summary>
     private Message quotedMessage;
@@ -173,6 +178,15 @@ public class PostMessageModel : ForumPage
                                     && await this.Get<ITopicService>().IsWatchingAsync(
                                            this.Get<ICurrentForumUser>(),
                                            this.PageBoardContext.PageTopicID);
+
+            // the draft the user saved for this topic (a quote is added below it)
+            var draft = this.Get<IDraftService>().GetReplyDraft(this.Get<ICurrentForumUser>(), this.PageBoardContext.PageTopicID);
+
+            if (draft is not null)
+            {
+                this.Input.Editor = draft.MessageText.IsSet() ? $"{draft.MessageText.TrimEnd()}\r\n" : null;
+                this.DraftRestored = draft.Updated;
+            }
         }
 
         if (this.quotedMessage != null && q.HasValue)

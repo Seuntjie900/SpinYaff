@@ -153,6 +153,7 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
                     Flags = q.m.Flags,
                     EditReason = q.m.EditReason,
                     IsModeratorChanged = q.m.IsModeratorChanged ?? false,
+                    EditedBy = q.m.EditedBy,
                     IsDeleted = (q.m.Flags & 8) == 8,
                     Position = q.m.Position,
                     DeleteReason = q.m.DeleteReason,
@@ -244,6 +245,7 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
                             Flags = m.Flags,
                             EditReason = m.EditReason,
                             IsModeratorChanged = m.IsModeratorChanged ?? false,
+                            EditedBy = m.EditedBy,
                             IsDeleted = (m.Flags & 8) == 8,
                             Position = m.Position,
                             DeleteReason = m.DeleteReason,
@@ -634,15 +636,16 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
             position = 0;
         }
 
-        // Add points to Users total reputation points
-        if (!BoardContext.Current.IsGuest)
+        // Add points to Users total reputation points (the user who posts: also a scheduled topic, the task has no
+        // page user; upstream YAF.NET 5f1fe5b0c6)
+        if (!user.UserFlags.IsGuest)
         {
             await BoardContext.Current.GetRepository<User>().UpdateAddAsync(
                 () => new User { Points = 3 },
                 u => u.ID == user.ID);
         }
 
-        var replaceName = BoardContext.Current.IsGuest ? guestUserName : BoardContext.Current.PageUser.DisplayName;
+        var replaceName = user.UserFlags.IsGuest ? guestUserName : user.DisplayName;
 
         var newMessage = new Message
         {
@@ -1143,6 +1146,12 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
             await BoardContext.Current.GetRepository<MessageReported>().DeleteAsync(x => x.ID == message.ID);
             await BoardContext.Current.GetRepository<Thanks>().DeleteAsync(x => x.MessageID == message.ID);
             await BoardContext.Current.GetRepository<MessageHistory>().DeleteAsync(x => x.MessageID == message.ID);
+            await BoardContext.Current.GetRepository<Bookmark>().DeleteAsync(x => x.MessageID == message.ID);
+
+            // the warning stays (its points count), without the post
+            await BoardContext.Current.GetRepository<UserWarning>().UpdateOnlyAsync(
+                () => new UserWarning { MessageID = null },
+                x => x.MessageID == message.ID);
 
             // -- update message positions inside the topic
             if (!isTopicDeleteAction)
@@ -1448,5 +1457,33 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
                       join f in context.Set<Forum>() on t.ForumID equals f.ID
                       where m.UserID == userId && (m.Flags & 8) != 8 && (m.Flags & 16) == 16 && (f.Flags & 4) != 4
                       select m.ID).CountAsync();
+    }
+
+    /// <inheritdoc />
+    public async Task<DateTime?> GetPostedTimeAsync(int topicId, DateTime? before)
+    {
+        await using var context = factory.CreateDbContext();
+
+        var posts = context.Set<Message>().Where(m => m.TopicID == topicId);
+
+        return before is { } time
+                   ? await posts.Where(m => m.Posted < time).MaxAsync(m => (DateTime?)m.Posted)
+                   : await posts.MinAsync(m => (DateTime?)m.Posted);
+    }
+
+    /// <inheritdoc />
+    public async Task<List<(DateTime Posted, int ForumId, bool IsFirst)>> GetPostActivityAsync(int boardId, DateTime since)
+    {
+        await using var context = factory.CreateDbContext();
+
+        var posts = await (from message in context.Set<Message>()
+                           join topic in context.Set<Topic>() on message.TopicID equals topic.ID
+                           join forum in context.Set<Forum>() on topic.ForumID equals forum.ID
+                           join category in context.Set<Category>() on forum.CategoryID equals category.ID
+                           where category.BoardID == boardId && message.Posted >= since && (message.Flags & 16) == 16 &&
+                                 (message.Flags & 8) != 8
+                           select new { message.Posted, topic.ForumID, message.Position }).ToListAsync();
+
+        return [.. posts.Select(p => (p.Posted, p.ForumID, p.Position == 0))];
     }
 }

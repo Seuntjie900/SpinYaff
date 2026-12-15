@@ -759,6 +759,10 @@
                     "#text": "Views/edits mails"
                 },
                 {
+                    "@tag": "ADMIN_MAILQUEUE",
+                    "#text": "Views the mail queue"
+                },
+                {
                     "@tag": "ADMIN_MEDALS",
                     "#text": "Views/edits medals"
                 },
@@ -879,6 +883,10 @@
                     "#text": "Edits his ignored users and block options"
                 },
                 {
+                    "@tag": "CALENDAR",
+                    "#text": "Views the calendar"
+                },
+                {
                     "@tag": "CHANGE_PASSWORD",
                     "#text": "Changes password"
                 },
@@ -979,12 +987,20 @@
                     "#text": "Views members list"
                 },
                 {
+                    "@tag": "MERGETOPIC",
+                    "#text": "Merges a topic"
+                },
+                {
                     "@tag": "MESSAGE",
                     "#text": "Views Private Messages"
                 },
                 {
                     "@tag": "MESSAGEHISTORY",
                     "#text": "Views a message history"
+                },
+                {
+                    "@tag": "MODERATE_CANNEDREPLIES",
+                    "#text": "Manages the canned replies"
                 },
                 {
                     "@tag": "MOD_FORUMUSER",
@@ -1017,6 +1033,14 @@
                 {
                     "@tag": "MYACHIEVEMENTS",
                     "#text": "Views his achievements"
+                },
+                {
+                    "@tag": "MYDRAFTS",
+                    "#text": "Views his drafts"
+                },
+                {
+                    "@tag": "MYBOOKMARKS",
+                    "#text": "Views his bookmarks"
                 },
                 {
                     "@tag": "MYTOPICS",
@@ -1087,6 +1111,10 @@
                     "#text": "Uses search"
                 },
                 {
+                    "@tag": "SPLITTOPIC",
+                    "#text": "Splits a topic"
+                },
+                {
                     "@tag": "SUBSCRIPTIONS",
                     "#text": "Views subscriptions"
                 },
@@ -1105,6 +1133,10 @@
                 {
                     "@tag": "VIEWTHANKS",
                     "#text": "Views thanks info"
+                },
+                {
+                    "@tag": "WARNUSER",
+                    "#text": "Warns a member"
                 }
             ]
         },
@@ -1315,12 +1347,36 @@
                     "#text": " active Requests for this IP Address"
                 },
                 {
+                    "@tag": "ACTIVITY_POSTS",
+                    "#text": "Posts"
+                },
+                {
+                    "@tag": "ACTIVITY_TITLE",
+                    "#text": "Posts in the last 30 days"
+                },
+                {
+                    "@tag": "ACTIVITY_TOPICS",
+                    "#text": "New topics"
+                },
+                {
                     "@tag": "ADMIN_APPROVE",
                     "#text": "Approve user"
                 },
                 {
                     "@tag": "COUNTRY",
                     "#text": "Country"
+                },
+                {
+                    "@tag": "MAILQUEUE_FAILED",
+                    "#text": "{0} mail(s) could not be sent."
+                },
+                {
+                    "@tag": "MAILQUEUE_PAUSED",
+                    "#text": "The mail server throttles the sending, the waiting mails are sent after {0}."
+                },
+                {
+                    "@tag": "MAILQUEUE_SHOW",
+                    "#text": "Show the mail queue"
                 },
                 {
                     "@tag": "STATS_TITLE",
@@ -1457,6 +1513,14 @@
                 {
                     "@tag": "TOPICS_DAY",
                     "#text": "Topics per day:"
+                },
+                {
+                    "@tag": "TOP_FORUMS_EMPTY",
+                    "#text": "No posts in the last 30 days."
+                },
+                {
+                    "@tag": "TOP_FORUMS_TITLE",
+                    "#text": "Most active forums (30 days)"
                 },
                 {
                     "@tag": "UP_TO_DATE",
@@ -2524,6 +2588,18 @@
                     "#text": "1 week"
                 },
                 {
+                    "@tag": "APP_ICONS",
+                    "#text": "Create the favicon and the app icons from this logo"
+                },
+                {
+                    "@tag": "APP_ICONS_BACKGROUND",
+                    "#text": "Background"
+                },
+                {
+                    "@tag": "APP_ICONS_HELP",
+                    "#text": "Replaces the favicon, the icons of the installed app and its start screens in the folder assets. They are used by the whole site (all boards)."
+                },
+                {
                     "@tag": "BOARD_ALLOW_DIGEST",
                     "#text": "Allow Digest Email Sending for Users:"
                 },
@@ -2656,6 +2732,14 @@
                     "#text": "Remove the copyright information and link back to YAF from the footer of your entire forum domain."
                 },
                 {
+                    "@tag": "CREATE_ICONS",
+                    "#text": "Create app icons"
+                },
+                {
+                    "@tag": "CREATE_ICONS_HELP",
+                    "#text": "Creates the favicon, the icons of the installed app and its start screens in the folder assets from the current logo of the board. They are used by the whole site (all boards)."
+                },
+                {
                     "@tag": "EXPANDED",
                     "#text": "Expanded"
                 },
@@ -2674,6 +2758,34 @@
                 {
                     "@tag": "MSG_DIGEST_HOURS",
                     "#text": "The hours between digest sending must be at least 1."
+                },
+                {
+                    "@tag": "MSG_ICONS_CREATED",
+                    "#text": "The favicon and the app icons were created from it."
+                },
+                {
+                    "@tag": "MSG_ICONS_CREATED_CURRENT",
+                    "#text": "The favicon and the app icons were created from the current logo."
+                },
+                {
+                    "@tag": "MSG_ICONS_FAILED",
+                    "#text": "The favicon and the app icons could not be created, see the event log."
+                },
+                {
+                    "@tag": "MSG_LOGO_INVALID",
+                    "#text": "The file is not an image the forum can use. Please choose a PNG, JPG, GIF, WebP or SVG image."
+                },
+                {
+                    "@tag": "MSG_LOGO_NO_ICONS",
+                    "#text": "The current logo is not a PNG, JPG, GIF or WebP image, the icons cannot be created from it. Upload the logo as such an image first."
+                },
+                {
+                    "@tag": "MSG_LOGO_TOO_BIG",
+                    "#text": "The image is too big, at most {0} MB and {1} × {1} pixels are allowed."
+                },
+                {
+                    "@tag": "MSG_LOGO_UPLOADED",
+                    "#text": "The logo was uploaded and is now the logo of the board."
                 },
                 {
                     "@tag": "MSG_SAVED",
@@ -2710,6 +2822,18 @@
                 {
                     "@tag": "BOARD_EMAIL_MEDAL_HELP",
                     "#text": "Should a user get an email when a medal is awarded to the user."
+                },
+                {
+                    "@tag": "UPLOAD_LOGO",
+                    "#text": "Upload logo"
+                },
+                {
+                    "@tag": "UPLOAD_LOGO_FILE",
+                    "#text": "Logo image"
+                },
+                {
+                    "@tag": "UPLOAD_LOGO_FILE_HELP",
+                    "#text": "A PNG, JPG, GIF, WebP or SVG image, at most {0} MB and {1} × {1} pixels. It is saved in the folder images/Logos and becomes the logo of the board."
                 }
             ]
         },
@@ -3095,6 +3219,14 @@
                 {
                     "@tag": "TITLE_EDIT",
                     "#text": "Edit Profile Definition"
+                },
+                {
+                    "@tag": "VIEW_PERMISSION",
+                    "#text": "Visible to"
+                },
+                {
+                    "@tag": "VIEW_PERMISSION_HELP",
+                    "#text": "Who sees the value in the profile and in the user info of the posts. The member and the administrators always see it."
                 }
             ]
         },
@@ -3412,6 +3544,26 @@
         {
             "@name": "ADMIN_EDITFORUM",
             "Resource": [
+                {
+                    "@tag": "AUTOLOCK_DAYS",
+                    "#text": "Lock topics after days without a post"
+                },
+                {
+                    "@tag": "AUTOLOCK_DAYS_HELP",
+                    "#text": "Topics without a new post for this number of days are locked automatically (checked every hour). Sticky topics and announcements stay open. Empty or 0: never."
+                },
+                {
+                    "@tag": "AUTOLOCK_NEVER",
+                    "#text": "Never"
+                },
+                {
+                    "@tag": "AUTOLOCK_SOLVED_DAYS",
+                    "#text": "Lock solved topics after days"
+                },
+                {
+                    "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+                    "#text": "Topics with a marked answer are locked automatically this number of days after their last post. Empty or 0: never."
+                },
                 {
                     "@tag": "CATEGORY",
                     "#text": "Category:"
@@ -5122,6 +5274,46 @@
                     "#text": "Maximum size for avatars in bytes."
                 },
                 {
+                    "@tag": "AVATAR_STYLE",
+                    "#text": "Avatar of users without an avatar:"
+                },
+                {
+                    "@tag": "AVATAR_STYLE_0",
+                    "#text": "Initials"
+                },
+                {
+                    "@tag": "AVATAR_STYLE_1",
+                    "#text": "Identicon (GitHub style)"
+                },
+                {
+                    "@tag": "AVATAR_STYLE_2",
+                    "#text": "Pixel"
+                },
+                {
+                    "@tag": "AVATAR_STYLE_3",
+                    "#text": "Marble"
+                },
+                {
+                    "@tag": "AVATAR_STYLE_4",
+                    "#text": "Bauhaus"
+                },
+                {
+                    "@tag": "AVATAR_STYLE_5",
+                    "#text": "Rings"
+                },
+                {
+                    "@tag": "AVATAR_STYLE_6",
+                    "#text": "Sunset"
+                },
+                {
+                    "@tag": "AVATAR_STYLE_7",
+                    "#text": "Face"
+                },
+                {
+                    "@tag": "AVATAR_STYLE_HELP",
+                    "#text": "The picture of the users who have no avatar of their own (uploaded or from the gallery). Each user always gets the same picture."
+                },
+                {
                     "@tag": "AVATAR_UPLOAD",
                     "#text": "Allow User Avatar uploading:"
                 },
@@ -5455,7 +5647,7 @@
                 },
                 {
                     "@tag": "FORBIDDEN",
-                    "#text": "Forbidden"
+                    "#text": "Administrators only"
                 },
                 {
                     "@tag": "FORCE_SEARCHINDED",
@@ -5546,6 +5738,10 @@
                     "#text": "Message Notification Settings"
                 },
                 {
+                    "@tag": "HEADER_NEW_MEMBERS",
+                    "#text": "New Members"
+                },
+                {
                     "@tag": "HEADER_PASSWORD",
                     "#text": "Password Strength Settings"
                 },
@@ -5584,6 +5780,10 @@
                 {
                     "@tag": "HEADER_SYNDICATION",
                     "#text": "Syndication Feed Settings"
+                },
+                {
+                    "@tag": "HEADER_WARNINGS",
+                    "#text": "Warnings"
                 },
                 {
                     "@tag": "HOST_ADVERTS",
@@ -5922,6 +6122,66 @@
                     "#text": "Max Allowed User Name or User Display Name Max Length."
                 },
                 {
+                    "@tag": "NEW_MEMBERS_INFO",
+                    "#text": "Limits for new members against spam bots and spammers. Admins and moderators are never new. With 0 for the posts and the days nobody is new and the limits are off."
+                },
+                {
+                    "@tag": "NEW_MEMBER_DAYS",
+                    "#text": "New for days:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_DAYS_HELP",
+                    "#text": "A member is new for this many days after the registration (0: the days do not count)."
+                },
+                {
+                    "@tag": "NEW_MEMBER_NOTICE",
+                    "#text": "Show the limits:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_NOTICE_HELP",
+                    "#text": "New members see their limits and when they end at the top of the pages (they can hide the notice until their next visit)."
+                },
+                {
+                    "@tag": "NEW_MEMBER_NO_LINKS",
+                    "#text": "No links:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+                    "#text": "New members can not post links or images from other sites (in posts and the signature)."
+                },
+                {
+                    "@tag": "NEW_MEMBER_NO_PM",
+                    "#text": "No private messages:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_NO_PM_HELP",
+                    "#text": "New members can not send private messages."
+                },
+                {
+                    "@tag": "NEW_MEMBER_NO_UPLOADS",
+                    "#text": "No uploads:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+                    "#text": "New members can not upload attachments."
+                },
+                {
+                    "@tag": "NEW_MEMBER_POSTS",
+                    "#text": "New until posts:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_POSTS_HELP",
+                    "#text": "A member is new while having fewer posts than this (0: the posts do not count)."
+                },
+                {
+                    "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+                    "#text": "Posts per day:"
+                },
+                {
+                    "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+                    "#text": "The most topics and replies a new member can write in 24 hours (0: no limit)."
+                },
+                {
                     "@tag": "NOFOLLOW_LINKTAGS",
                     "#text": "Use \"NoFollow\" Tag in Links:"
                 },
@@ -6222,6 +6482,14 @@
                     "#text": "Enter a positive or a negative value in minutes between -720 and 720, if the server UTC time value is incorrect: "
                 },
                 {
+                    "@tag": "SHOWCALENDAR",
+                    "#text": "Show Calendar:"
+                },
+                {
+                    "@tag": "SHOWCALENDAR_HELP",
+                    "#text": "Who sees the Calendar link in the header and the calendar with the events of the topics."
+                },
+                {
                     "@tag": "SHOW_ACTIVE_DISCUSSION",
                     "#text": "Show Active Discussions:"
                 },
@@ -6387,7 +6655,7 @@
                 },
                 {
                     "@tag": "SHOW_RELATIVE_TIME_HELP",
-                    "#text": "If checked, client-side \"Time Ago\" library will be used to show \"relative times\" to users instead of UTC and or imperfect server-side times."
+                    "#text": "If checked, dates are shown as relative times (e.g. \"5 minutes ago\") that are updated in the browser without reloading the page, otherwise as date and time."
                 },
                 {
                     "@tag": "SHOW_RENDERTIME",
@@ -6706,6 +6974,30 @@
                     "#text": "Allow viewing of other users' profiles to:"
                 },
                 {
+                    "@tag": "WARNING_EXPIRE_DAYS",
+                    "#text": "Days the points of a warning count"
+                },
+                {
+                    "@tag": "WARNING_EXPIRE_DAYS_HELP",
+                    "#text": "The moderator can change it for each warning. 0: the points always count."
+                },
+                {
+                    "@tag": "WARNING_SUSPEND_DAYS",
+                    "#text": "Days of the suspension"
+                },
+                {
+                    "@tag": "WARNING_SUSPEND_DAYS_HELP",
+                    "#text": "The days a member is suspended who reached the warning points."
+                },
+                {
+                    "@tag": "WARNING_SUSPEND_POINTS",
+                    "#text": "Warning points that suspend a member"
+                },
+                {
+                    "@tag": "WARNING_SUSPEND_POINTS_HELP",
+                    "#text": "When the active points of the warnings of a member reach this number, the member is suspended. 0: warnings never suspend."
+                },
+                {
                     "@tag": "WELCOME_NOTIFICATION",
                     "#text": "Send User Welcome Notification:"
                 },
@@ -6854,6 +7146,127 @@
                 {
                     "@tag": "MSG_NO_RECIPIENTS",
                     "#text": "Nobody received the mail, the selected role has no users with an email address."
+                }
+            ]
+        },
+        {
+            "@name": "ADMIN_MAILQUEUE",
+            "Resource": [
+                {
+                    "@tag": "CONFIRM_DELETE",
+                    "#text": "Delete this mail? It will not be sent."
+                },
+                {
+                    "@tag": "CONFIRM_DELETE_FAILED",
+                    "#text": "Delete all failed mails? They will not be sent."
+                },
+                {
+                    "@tag": "CREATED",
+                    "#text": "Queued"
+                },
+                {
+                    "@tag": "DELETE_FAILED",
+                    "#text": "Delete failed mails"
+                },
+                {
+                    "@tag": "EMPTY_HEADER",
+                    "#text": "No mails"
+                },
+                {
+                    "@tag": "EMPTY_MESSAGE",
+                    "#text": "There are no mails in this list."
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "Every mail of the forum is saved here first and sent in the background. A mail the mail server can't take now is sent again later (for 3 days), a mail the mail server refuses (e.g. an unknown address) fails at once. Sent mails are kept for 2 days without their content, failed mails for 30 days."
+                },
+                {
+                    "@tag": "LAST_ERROR",
+                    "#text": "Last error"
+                },
+                {
+                    "@tag": "LIMIT",
+                    "#text": "{0} of {1} mails sent in the last hour (MaxMailsPerHour of the mail configuration)."
+                },
+                {
+                    "@tag": "MSG_DELETED",
+                    "#text": "The mail was deleted."
+                },
+                {
+                    "@tag": "MSG_DELETED_FAILED",
+                    "#text": "{0} failed mail(s) deleted."
+                },
+                {
+                    "@tag": "MSG_NOT_FOUND",
+                    "#text": "The mail can't be sent again, it was already sent or deleted."
+                },
+                {
+                    "@tag": "MSG_RETRY",
+                    "#text": "The mail is being sent."
+                },
+                {
+                    "@tag": "MSG_RETRY_ALL",
+                    "#text": "{0} mail(s) are being sent."
+                },
+                {
+                    "@tag": "NEXT_ATTEMPT",
+                    "#text": "Next attempt"
+                },
+                {
+                    "@tag": "PAUSED",
+                    "#text": "The mail server throttles the sending (e.g. the hourly limit of the hoster): the waiting mails are sent after {0}."
+                },
+                {
+                    "@tag": "RETRY",
+                    "#text": "Send now"
+                },
+                {
+                    "@tag": "RETRY_ALL",
+                    "#text": "Send all now"
+                },
+                {
+                    "@tag": "RETRY_ALL_HELP",
+                    "#text": "Sends the waiting and the failed mails now (e.g. after the mail settings were fixed)"
+                },
+                {
+                    "@tag": "SENT_ON",
+                    "#text": "Sent"
+                },
+                {
+                    "@tag": "STATES",
+                    "#text": "States"
+                },
+                {
+                    "@tag": "STATUS_ALL",
+                    "#text": "All"
+                },
+                {
+                    "@tag": "STATUS_FAILED",
+                    "#text": "Failed"
+                },
+                {
+                    "@tag": "STATUS_PENDING",
+                    "#text": "Waiting"
+                },
+                {
+                    "@tag": "STATUS_SENT",
+                    "#text": "Sent"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Mail Queue"
+                },
+                {
+                    "@tag": "TO",
+                    "#text": "To"
+                },
+                {
+                    "@tag": "TRIES",
+                    "#text": "Attempts"
+                },
+                {
+                    "@tag": "TRIES_COUNT",
+                    "#text": "{0} attempt(s)"
                 }
             ]
         },
@@ -8242,6 +8655,10 @@
                     "#text": "Mail"
                 },
                 {
+                    "@tag": "ADMIN_MAILQUEUE",
+                    "#text": "Mail Queue"
+                },
+                {
                     "@tag": "ADMIN_MEDALS",
                     "#text": "Medals"
                 },
@@ -8754,6 +9171,59 @@
             ]
         },
         {
+            "@name": "BOOKMARKS",
+            "Resource": [
+                {
+                    "@tag": "ADD",
+                    "#text": "Bookmark this post"
+                },
+                {
+                    "@tag": "ADDED",
+                    "#text": "The post was bookmarked."
+                },
+                {
+                    "@tag": "BOOKMARKED",
+                    "#text": "Bookmarked"
+                },
+                {
+                    "@tag": "EMPTY_HEADER",
+                    "#text": "No bookmarks yet"
+                },
+                {
+                    "@tag": "NO_BOOKMARKS",
+                    "#text": "You have no bookmarks. Click the bookmark icon next to the number of a post to save the post here."
+                },
+                {
+                    "@tag": "NOTE",
+                    "#text": "Note"
+                },
+                {
+                    "@tag": "NOTE_PLACEHOLDER",
+                    "#text": "Add a note (optional)"
+                },
+                {
+                    "@tag": "NOTE_SAVED",
+                    "#text": "The note was saved."
+                },
+                {
+                    "@tag": "REMOVE",
+                    "#text": "Remove bookmark"
+                },
+                {
+                    "@tag": "REMOVED",
+                    "#text": "The bookmark was removed."
+                },
+                {
+                    "@tag": "SAVE_NOTE",
+                    "#text": "Save note"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "My Bookmarks"
+                }
+            ]
+        },
+        {
             "@name": "BUDDY",
             "Resource": [
                 {
@@ -9000,6 +9470,184 @@
                 {
                     "@tag": "BUTTON_UNLOCKTOPIC_TT",
                     "#text": "Unlock this topic"
+                }
+            ]
+        },
+        {
+            "@name": "CALENDAR",
+            "Resource": [
+                {
+                    "@tag": "ADD_EVENT",
+                    "#text": "Add an event"
+                },
+                {
+                    "@tag": "ADD_EVENT_HELP",
+                    "#text": "The date of the topic (a meeting, a release, ...): it is shown above the posts and in the calendar, members can say they are going."
+                },
+                {
+                    "@tag": "ADD_TO_CALENDAR",
+                    "#text": "Add to calendar"
+                },
+                {
+                    "@tag": "ALL_DAY",
+                    "#text": "All day (only the dates)"
+                },
+                {
+                    "@tag": "AND_MORE",
+                    "#text": "and {0} more"
+                },
+                {
+                    "@tag": "ATTENDING_ADDED",
+                    "#text": "You are on the list of the members who are going."
+                },
+                {
+                    "@tag": "ATTENDING_REMOVED",
+                    "#text": "You are no longer on the list of the members who are going."
+                },
+                {
+                    "@tag": "END",
+                    "#text": "End (optional)"
+                },
+                {
+                    "@tag": "END_BEFORE_START",
+                    "#text": "The end of the event is before its start."
+                },
+                {
+                    "@tag": "END_HELP",
+                    "#text": "Empty: the event has only a start."
+                },
+                {
+                    "@tag": "ENDED",
+                    "#text": "Ended"
+                },
+                {
+                    "@tag": "EVENT",
+                    "#text": "Event"
+                },
+                {
+                    "@tag": "EVENTS_OF_MONTH",
+                    "#text": "Events this month"
+                },
+                {
+                    "@tag": "GOING",
+                    "#text": "{0} going:"
+                },
+                {
+                    "@tag": "IM_GOING",
+                    "#text": "I'm going"
+                },
+                {
+                    "@tag": "LOCATION",
+                    "#text": "Location (optional)"
+                },
+                {
+                    "@tag": "LOCATION_HELP",
+                    "#text": "An address or a link (e.g. an online meeting)."
+                },
+                {
+                    "@tag": "NEED_START",
+                    "#text": "Please enter the start of the event."
+                },
+                {
+                    "@tag": "NEXT_MONTH",
+                    "#text": "Next month"
+                },
+                {
+                    "@tag": "NO_EVENTS",
+                    "#text": "There are no events in this month."
+                },
+                {
+                    "@tag": "NOBODY_GOING",
+                    "#text": "Nobody is going yet."
+                },
+                {
+                    "@tag": "NOBODY_WENT",
+                    "#text": "Nobody went."
+                },
+                {
+                    "@tag": "NOT_GOING",
+                    "#text": "I'm not going"
+                },
+                {
+                    "@tag": "PREVIOUS_MONTH",
+                    "#text": "Previous month"
+                },
+                {
+                    "@tag": "SCHEDULED_EVENT",
+                    "#text": "A scheduled topic gets its event after it is published: edit the first post then."
+                },
+                {
+                    "@tag": "START",
+                    "#text": "Start"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Calendar"
+                },
+                {
+                    "@tag": "TODAY",
+                    "#text": "Today"
+                },
+                {
+                    "@tag": "WENT",
+                    "#text": "{0} went:"
+                }
+            ]
+        },
+        {
+            "@name": "CANNED_REPLIES",
+            "Resource": [
+                {
+                    "@tag": "TITLE",
+                    "#text": "Canned Replies"
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "Answers the moderators use often. On the reply page the button \"Canned Replies\" inserts them into the message."
+                },
+                {
+                    "@tag": "NAME",
+                    "#text": "Title"
+                },
+                {
+                    "@tag": "TEXT",
+                    "#text": "Text"
+                },
+                {
+                    "@tag": "TEXT_PLACEHOLDER",
+                    "#text": "The text of the reply (BB code)"
+                },
+                {
+                    "@tag": "ADD",
+                    "#text": "Add canned reply"
+                },
+                {
+                    "@tag": "SAVE",
+                    "#text": "Save"
+                },
+                {
+                    "@tag": "DELETE",
+                    "#text": "Delete"
+                },
+                {
+                    "@tag": "SAVED",
+                    "#text": "Canned reply saved."
+                },
+                {
+                    "@tag": "DELETED",
+                    "#text": "Canned reply deleted."
+                },
+                {
+                    "@tag": "CONFIRM_DELETE",
+                    "#text": "Delete the canned reply {0}?"
+                },
+                {
+                    "@tag": "MISSING",
+                    "#text": "A canned reply needs a title and a text."
+                },
+                {
+                    "@tag": "TOO_MANY",
+                    "#text": "A forum can have {0} canned replies at most."
                 }
             ]
         },
@@ -11043,6 +11691,91 @@
             ]
         },
         {
+            "@name": "DRAFTS",
+            "Resource": [
+                {
+                    "@tag": "CONFIRM_DELETE",
+                    "#text": "Delete this draft?"
+                },
+                {
+                    "@tag": "CONFIRM_DELETE_SCHEDULED",
+                    "#text": "Delete this scheduled topic?"
+                },
+                {
+                    "@tag": "CONFIRM_PUBLISH",
+                    "#text": "Publish this topic now?"
+                },
+                {
+                    "@tag": "CONTINUE",
+                    "#text": "Continue writing"
+                },
+                {
+                    "@tag": "DELETE",
+                    "#text": "Delete"
+                },
+                {
+                    "@tag": "DELETED",
+                    "#text": "The draft was deleted."
+                },
+                {
+                    "@tag": "EDIT_SCHEDULED",
+                    "#text": "Edit"
+                },
+                {
+                    "@tag": "EDIT_SCHEDULED_TITLE",
+                    "#text": "Back to the new topic page (as the draft of the forum): change the topic and choose the time again"
+                },
+                {
+                    "@tag": "EMPTY_HEADER",
+                    "#text": "No drafts"
+                },
+                {
+                    "@tag": "NEW_TOPIC_IN",
+                    "#text": "New topic in"
+                },
+                {
+                    "@tag": "NO_DRAFTS",
+                    "#text": "You have no drafts. A new topic or a reply is saved as a draft while you write it, until you post it."
+                },
+                {
+                    "@tag": "NO_SUBJECT",
+                    "#text": "(no subject)"
+                },
+                {
+                    "@tag": "PUBLISHED_ON",
+                    "#text": "Will be published on"
+                },
+                {
+                    "@tag": "PUBLISH_FAILED",
+                    "#text": "The topic could not be published: you can no longer post in the forum."
+                },
+                {
+                    "@tag": "PUBLISH_NOW",
+                    "#text": "Publish now"
+                },
+                {
+                    "@tag": "REPLY_TO",
+                    "#text": "Reply to"
+                },
+                {
+                    "@tag": "SAVED",
+                    "#text": "Saved"
+                },
+                {
+                    "@tag": "SCHEDULED_DELETED",
+                    "#text": "The scheduled topic was deleted."
+                },
+                {
+                    "@tag": "SCHEDULED_TOPICS",
+                    "#text": "Scheduled Topics"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "My Drafts"
+                }
+            ]
+        },
+        {
             "@name": "EDIT_ALBUMIMAGES",
             "Resource": [
                 {
@@ -11373,12 +12106,84 @@
             "@name": "EDIT_SETTINGS",
             "Resource": [
                 {
+                    "@tag": "DATA_EXPORT",
+                    "#text": "Your data"
+                },
+                {
+                    "@tag": "DATA_EXPORT_BUTTON",
+                    "#text": "Download my data"
+                },
+                {
+                    "@tag": "DATA_EXPORT_HELP",
+                    "#text": "Download a copy of the data the forum keeps about you: your account and profile, your topics and posts, private messages, bookmarks, drafts, subscriptions, friends and the files you uploaded. You get a ZIP file with the data as JSON and your files."
+                },
+                {
                     "@tag": "EMAIL_INFO",
                     "#text": "A confirmation link is sent to the new address, the address is changed after it is confirmed."
                 },
                 {
                     "@tag": "ENABLE_2FA",
                     "#text": "Turn on Two Factor Authentication"
+                },
+                {
+                    "@tag": "PASSKEY",
+                    "#text": "Passkey"
+                },
+                {
+                    "@tag": "PASSKEYS",
+                    "#text": "Passkeys"
+                },
+                {
+                    "@tag": "PASSKEYS_HELP",
+                    "#text": "Sign in without a password: with the fingerprint, the face or the PIN of your device or with a security key. The passkey stays on the device, the forum keeps only its public key."
+                },
+                {
+                    "@tag": "PASSKEY_ADD",
+                    "#text": "Add a passkey"
+                },
+                {
+                    "@tag": "PASSKEY_ADDED",
+                    "#text": "The passkey was added. You can sign in with it now."
+                },
+                {
+                    "@tag": "PASSKEY_CREATED",
+                    "#text": "Added:"
+                },
+                {
+                    "@tag": "PASSKEY_FAILED",
+                    "#text": "The passkey could not be added. Please try again."
+                },
+                {
+                    "@tag": "PASSKEY_LAST_USED",
+                    "#text": "Last used:"
+                },
+                {
+                    "@tag": "PASSKEY_LIMIT",
+                    "#text": "You can have at most {0} passkeys. Remove one first."
+                },
+                {
+                    "@tag": "PASSKEY_NAME",
+                    "#text": "Name of the new passkey"
+                },
+                {
+                    "@tag": "PASSKEY_NAME_PLACEHOLDER",
+                    "#text": "e.g. My phone"
+                },
+                {
+                    "@tag": "PASSKEY_NEVER_USED",
+                    "#text": "never"
+                },
+                {
+                    "@tag": "PASSKEY_REMOVE",
+                    "#text": "Remove"
+                },
+                {
+                    "@tag": "PASSKEY_REMOVED",
+                    "#text": "The passkey was removed."
+                },
+                {
+                    "@tag": "PASSKEY_UNSUPPORTED",
+                    "#text": "This browser does not support passkeys."
                 },
                 {
                     "@tag": "SETTINGS_SAVED",
@@ -12101,7 +12906,7 @@
                 },
                 {
                     "@tag": "ANOUNCECONTENT",
-                    "#text": "<p>Some topics are more important than others:</p>\r\n<ul>\r\n<li><strong>Sticky topics</strong> stay at the top of the topic list of their forum, e.g. the rules or frequently asked questions of the forum.</li>\r\n<li><strong>Announcements</strong> are important information, they are shown at the top of the topic list too, marked with a badge.</li>\r\n</ul>\r\n<p>Who can create them is set by the administrator (usually the moderators and administrators). They choose it with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when they write or edit the topic. You can reply to sticky topics and announcements like to any other topic, unless the topic is locked.</p>\r\n<h3 class=\"h6 mt-3\">Board announcements</h3>\r\n<p>The administrator can also show an announcement on every page of the forum, e.g. for a planned maintenance. You can close it with the button on its right.</p>"
+                    "#text": "<p>Some topics are more important than others:</p>\r\n<ul>\r\n<li><strong>Sticky topics</strong> stay at the top of the topic list of their forum, e.g. the rules or frequently asked questions of the forum.</li>\r\n<li><strong>Announcements</strong> are important information, they are shown at the top of the topic list too, marked with a badge.</li>\r\n</ul>\r\n<p>Who can create them is set by the administrator (usually the moderators and administrators). They choose it with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when they write or edit the topic. You can reply to sticky topics and announcements like to any other topic, unless the topic is locked.</p><p>With <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> the topic becomes a normal topic again at that time. With <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (in the options of a new topic) they write the topic now and it is published at the chosen time; until then it is listed in <strong>[[TOOLBAR.MYDRAFTS]]</strong>, where it can be published at once, edited or deleted.</p>\r\n<h3 class=\"h6 mt-3\">Board announcements</h3>\r\n<p>The administrator can also show an announcement on every page of the forum, e.g. for a planned maintenance. You can close it with the button on its right.</p>"
                 },
                 {
                     "@tag": "ANOUNCETITLE",
@@ -12157,7 +12962,7 @@
                 },
                 {
                     "@tag": "EDITDELETECONTENT",
-                    "#text": "<p>You can edit and delete your own posts if the forum allows it. Open the menu of the post (the three dots at its top right) and choose <strong>[[BUTTON.BUTTON_EDIT]]</strong> or <strong>[[BUTTON.BUTTON_DELETE]]</strong>. This is not possible in locked topics, and the administrator can limit it to a number of days after posting.</p>\r\n<h3 class=\"h6 mt-3\">Editing</h3>\r\n<p>The edit page is like the page of a new post. If you started the topic, you can also change its subject, description and tags. Enter a <strong>[[POSTMESSAGE.EDITREASON]]</strong> to tell the readers what you changed.</p>\r\n<p>If you edit a post some time after you posted it, the post shows who edited it, when and why. The earlier versions are kept, see <a href=\"[[help:history]]\">Message History</a>. Moderators can edit your posts too, the post then says it was edited by a moderator.</p>\r\n<h3 class=\"h6 mt-3\">Deleting</h3>\r\n<p>Enter a <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> and click <strong>[[DELETEMESSAGE.DELETE]]</strong>. The post is not erased: its place in the topic shows that it was deleted. You can restore it with <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> in the same menu, unless a moderator deleted it.</p>\r\n<p>Only moderators can delete whole topics, and only administrators can erase posts permanently.</p>"
+                    "#text": "<p>You can edit and delete your own posts if the forum allows it. Open the menu of the post (the three dots at its top right) and choose <strong>[[BUTTON.BUTTON_EDIT]]</strong> or <strong>[[BUTTON.BUTTON_DELETE]]</strong>. This is not possible in locked topics, and the administrator can limit it to a number of days after posting.</p>\r\n<h3 class=\"h6 mt-3\">Editing</h3>\r\n<p>The edit page is like the page of a new post. If you started the topic, you can also change its subject, description and tags. Enter a <strong>[[POSTMESSAGE.EDITREASON]]</strong> to tell the readers what you changed.</p>\r\n<p>If you edit a post some time after you posted it, the post shows who edited it, when and why. The earlier versions are kept, see <a href=\"[[help:history]]\">Message History</a>. Moderators can edit your posts too, the post then says it was edited by a moderator.</p><h3 class=\"h6 mt-3\">Wiki posts</h3><p>With <strong>[[POSTS.WIKI_MAKE]]</strong> in the menu of your post (moderators: of any post) every member who can reply in the forum can edit the post, e.g. a list of links or a guide that the members keep up to date. The post shows the badge <strong>[[POSTS.WIKI]]</strong> and the name of the member who edited it last; all versions are kept in the message history. The subject and the tags of the topic stay with the topic starter and the moderators.</p>\r\n<h3 class=\"h6 mt-3\">Deleting</h3>\r\n<p>Enter a <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> and click <strong>[[DELETEMESSAGE.DELETE]]</strong>. The post is not erased: its place in the topic shows that it was deleted. You can restore it with <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> in the same menu, unless a moderator deleted it.</p>\r\n<p>Only moderators can delete whole topics, and only administrators can erase posts permanently.</p>"
                 },
                 {
                     "@tag": "EDITDELETETITLE",
@@ -12173,7 +12978,7 @@
                 },
                 {
                     "@tag": "EDITSETTINGSCONTENT",
-                    "#text": "<p>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> in the user menu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Enter the new address and your <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. The forum sends a link to the new address, the address is changed when you click it. Your e-mail address is never shown to other members.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - you are not shown in the list of online members (if the forum allows it).</li>\r\n<li>The activity stream - your notifications about mentions, quotes and reactions, see <a href=\"[[help:popups]]\">Notifications</a>.</li>\r\n<li>Your time zone, the <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>, and (if the forum allows it) the theme and the language, see <a href=\"[[help:appearance]]\">Appearance and Language</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Two-factor authentication</h3>\r\n<p>Turn two-factor authentication on or off, see <a href=\"[[help:login]]\">Logging In and Account Security</a>.</p>"
+                    "#text": "<p>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> in the user menu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Enter the new address and your <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. The forum sends a link to the new address, the address is changed when you click it. Your e-mail address is never shown to other members.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - you are not shown in the list of online members (if the forum allows it).</li>\r\n<li>The activity stream - your notifications about mentions, quotes and reactions, see <a href=\"[[help:popups]]\">Notifications</a>.</li>\r\n<li>Your time zone, the <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>, and (if the forum allows it) the theme and the language, see <a href=\"[[help:appearance]]\">Appearance and Language</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Two-factor authentication</h3>\r\n<p>Turn two-factor authentication on or off, see <a href=\"[[help:login]]\">Logging In and Account Security</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> gives you a copy of all data the forum keeps about you, e.g. to keep it or to take it to another service. The ZIP file contains data.json with your account, profile, topics, posts, private messages and settings, and the files you uploaded.</p>"
                 },
                 {
                     "@tag": "EDITSETTINGSTITLE",
@@ -12205,7 +13010,7 @@
                 },
                 {
                     "@tag": "LOGINCONTENT",
-                    "#text": "<p>Click <strong>[[TOOLBAR.LOGIN]]</strong> in the header and enter your user name or your e-mail address and your password.</p>\r\n<p>If you check <strong>[[LOGIN.AUTO]]</strong>, you stay logged in for a month on this computer, even after you closed the browser. Do not use it on a computer other people use. Without it, you are logged out when you close the browser. To log out, open the user menu at the top right and click <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Two-factor authentication</h3>\r\n<p>Two-factor authentication protects your account even if someone knows your password: when you log in, the forum also asks for a code from an authenticator app on your phone.</p>\r\n<ol>\r\n<li>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (user menu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Click <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Add a new account in your authenticator app (e.g. Microsoft Authenticator, Google Authenticator) by scanning the QR code or entering the <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Enter the code the app shows to confirm.</li>\r\n</ol>\r\n<p>From now on the login asks for the code of the app after the password (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). You can turn it off on the same page with <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Keeping your account safe</h3>\r\n<ul>\r\n<li>Use a password you do not use anywhere else. You can change it with <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>The forum never asks for your password by e-mail or private message.</li>\r\n<li>If you forgot your password, see <a href=\"[[help:recover]]\">Recover a Lost Password</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">After several wrong passwords, the account is locked for a few minutes.</p>"
+                    "#text": "<p>Click <strong>[[TOOLBAR.LOGIN]]</strong> in the header and enter your user name or your e-mail address and your password.</p>\r\n<p>If you check <strong>[[LOGIN.AUTO]]</strong>, you stay logged in for a month on this computer, even after you closed the browser. Do not use it on a computer other people use. Without it, you are logged out when you close the browser. To log out, open the user menu at the top right and click <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Two-factor authentication</h3>\r\n<p>Two-factor authentication protects your account even if someone knows your password: when you log in, the forum also asks for a code from an authenticator app on your phone.</p>\r\n<ol>\r\n<li>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (user menu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Click <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Add a new account in your authenticator app (e.g. Microsoft Authenticator, Google Authenticator) by scanning the QR code or entering the <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Enter the code the app shows to confirm.</li>\r\n</ol>\r\n<p>From now on the login asks for the code of the app after the password (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). You can turn it off on the same page with <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>A passkey signs you in without a password: with the fingerprint, the face or the PIN of your phone or computer, or with a security key. Add one in <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> with <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (your password is asked once), then click <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> on the login page. A passkey can not be guessed or phished, so the forum asks for no two-factor code after it. Remove the passkey of a lost device on the same page.</p>\n<h3 class=\"h6 mt-3\">Keeping your account safe</h3>\r\n<ul>\r\n<li>Use a password you do not use anywhere else. You can change it with <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>The forum never asks for your password by e-mail or private message.</li>\r\n<li>If you forgot your password, see <a href=\"[[help:recover]]\">Recover a Lost Password</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">After several wrong passwords, the account is locked for a few minutes.</p>"
                 },
                 {
                     "@tag": "LOGINTITLE",
@@ -12249,7 +13054,7 @@
                 },
                 {
                     "@tag": "MODERATINGCONTENT",
-                    "#text": "<p>Moderators see <strong>[[TOOLBAR.MODERATE]]</strong> in the header. The page lists the forums you moderate with the number of <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> and <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderated forums (and for members whose posts must be checked) new posts are only shown after a moderator approved them. Check the post and click <strong>[[MODERATE_FORUM.APPROVE]]</strong> or delete it.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>The list shows the reported posts with the reasons and who reported them. Read the post (and its history, if it was edited), take action if needed (edit or delete the post, talk to the author) and click <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Managing topics</h3>\r\n<ul>\r\n<li>In a topic, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offers <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> and <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. A moved topic can leave a link in the old forum for some days.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> lists all topics of a forum: select several and lock, move or delete them at once.</li>\r\n<li>Sticky topics and announcements are set with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when you edit the first post, persistent topics (they are not removed by the automatic cleanup) with <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Managing posts</h3>\r\n<ul>\r\n<li>You can edit and delete the posts of other members. When you delete a post, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> also deletes the replies to it.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in the menu of a post moves it to another topic or splits it into a new topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In the <a href=\"[[help:history]]\">message history</a> you can restore an earlier version of a post.</li>\r\n<li>You can reply and edit in locked topics, and your posts are not checked for spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Depending on the settings, moderators also see the IP addresses of posts. Members are edited, suspended and banned by the administrators.</p>"
+                    "#text": "<p>Moderators see <strong>[[TOOLBAR.MODERATE]]</strong> in the header. The page lists the forums you moderate with the number of <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> and <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderated forums (and for members whose posts must be checked) new posts are only shown after a moderator approved them. Check the post and click <strong>[[MODERATE_FORUM.APPROVE]]</strong> or delete it.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>The list shows the reported posts with the reasons and who reported them. Read the post (and its history, if it was edited), take action if needed (edit or delete the post, talk to the author) and click <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Managing topics</h3>\r\n<ul>\r\n<li>In a topic, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offers <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> and <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. A moved topic can leave a link in the old forum for some days.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> moves all posts of the topic into another topic (sorted by their dates), <strong>[[SPLITTOPIC.TITLE]]</strong> moves selected posts to a new or another topic. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in the menu of a post selects that post and the following posts.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> lists all topics of a forum: select several and lock, move or delete them at once.</li>\r\n<li>Sticky topics and announcements are set with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when you edit the first post, persistent topics (they are not removed by the automatic cleanup) with <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Managing posts</h3>\r\n<ul>\r\n<li>You can edit and delete the posts of other members. When you delete a post, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> also deletes the replies to it.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in the menu of a post moves it to another topic or splits it into a new topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In the <a href=\"[[help:history]]\">message history</a> you can restore an earlier version of a post.</li>\r\n<li>You can reply and edit in locked topics, and your posts are not checked for spam.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> in the menu of a post warns its author with a reason and points; the warning is shown below the post to the moderators and the author. The points count until the warning expires, when they reach the limit of the board the member is suspended.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Depending on the settings, moderators also see the IP addresses of posts. Members are edited, suspended and banned by the administrators.</p>"
                 },
                 {
                     "@tag": "MODERATINGTITLE",
@@ -12313,7 +13118,7 @@
                 },
                 {
                     "@tag": "NEWPOSTSCONTENT",
-                    "#text": "<p>Members find the new posts of all forums in <strong>[[TOOLBAR.MYTOPICS]]</strong> in the user menu. The page has four tabs:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - the topics with new posts since your last visit.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - the topics without a reply yet.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - the topics you watch.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - the topics you started.</li>\r\n</ul>\r\n<p>With the time filter you choose the period, e.g. the last hour, the last week or all topics. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marks all topics as read.</p>\r\n<p>The <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> on the start page show the latest posts of all forums, for guests too.</p>"
+                    "#text": "<p>Members find the new posts of all forums in <strong>[[TOOLBAR.MYTOPICS]]</strong> in the user menu. The page has five tabs:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - the topics with new posts since your last visit.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - the topics with posts you have not read yet (of the last month, choose another time with the filter); the button <strong>[[MYTOPICS.UNREADTOPICS]]</strong> on the start page opens this list. A topic opens at its first unread post.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - the topics without a reply yet.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - the topics you watch.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - the topics you started.</li>\r\n</ul>\r\n<p>With the time filter you choose the period, e.g. the last hour, the last week or all topics. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marks all topics as read.</p>\r\n<p>The <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> on the start page show the latest posts of all forums, for guests too.</p>"
                 },
                 {
                     "@tag": "NEWPOSTSTITLE",
@@ -12349,7 +13154,7 @@
                 },
                 {
                     "@tag": "POSTINGCONTENT",
-                    "#text": "<p>Open the forum the topic belongs to and click <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. If you do not see the button, you are not allowed to start topics in this forum (or you are not logged in).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - the title of the topic, it is required. While you type, the forum shows <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, maybe your question was already answered.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - an optional short description.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optional keywords, other members can find topics by their tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - only for members with this right, see <a href=\"[[help:anounce]]\">Announcements and Sticky Topics</a>.</li>\r\n<li>The message itself, in the editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> you can add a poll (<strong>[[POLLEDIT.POLLADD]]</strong>, see <a href=\"[[help:polls]]\">Polls</a>) and watch the topic (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Click <strong>[[POSTMESSAGE.PREVIEW]]</strong> to check your post, and <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> to publish it.</p>\r\n<h3 class=\"h6 mt-3\">The editor</h3>\r\n<p>Depending on the forum, the editor shows the formatting while you type, or the BB codes (short tags like <code>[b]bold[/b]</code>). The buttons of the toolbar format the text: select the text and click the button, e.g. for bold text, a link, a quote or a list. All BB codes and their result are listed in <a href=\"[[help:bbcodes]]\">BB Codes</a>.</p>\r\n<ul>\r\n<li>Type <code>@</code> and a name to mention a member, see <a href=\"[[help:mentions]]\">Mentions and Tags</a>.</li>\r\n<li>Files and images are added with the attachment button, see <a href=\"[[help:attachments]]\">Attachments and Images</a>.</li>\r\n<li>In the BB code editor, Ctrl+B, Ctrl+I and Ctrl+U format the selected text, Ctrl+Enter sends the post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Good to know</h3>\r\n<ul>\r\n<li>Guests (if they are allowed to post) enter a name in <strong>[[POSTMESSAGE.FROM]]</strong>, it must not be the name of a member.</li>\r\n<li>To prevent spam, you have to wait a few seconds between two posts, and a post has a maximum length.</li>\r\n<li>In some forums, posts are checked by a moderator first. Your post is shown after it was approved.</li>\r\n</ul>"
+                    "#text": "<p>Open the forum the topic belongs to and click <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. If you do not see the button, you are not allowed to start topics in this forum (or you are not logged in).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - the title of the topic, it is required. While you type, the forum shows <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, maybe your question was already answered.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - an optional short description.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optional keywords, other members can find topics by their tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - only for members with this right, see <a href=\"[[help:anounce]]\">Announcements and Sticky Topics</a>.</li>\r\n<li>The message itself, in the editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> you can add a poll (<strong>[[POLLEDIT.POLLADD]]</strong>, see <a href=\"[[help:polls]]\">Polls</a>) and watch the topic (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Click <strong>[[POSTMESSAGE.PREVIEW]]</strong> to check your post, and <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> to publish it.</p>\r\n<h3 class=\"h6 mt-3\">The editor</h3>\r\n<p>Depending on the forum, the editor shows the formatting while you type, or the BB codes (short tags like <code>[b]bold[/b]</code>). The buttons of the toolbar format the text: select the text and click the button, e.g. for bold text, a link, a quote or a list. All BB codes and their result are listed in <a href=\"[[help:bbcodes]]\">BB Codes</a>.</p>\r\n<ul>\r\n<li>Type <code>@</code> and a name to mention a member, see <a href=\"[[help:mentions]]\">Mentions and Tags</a>.</li>\r\n<li>Files and images are added with the attachment button, see <a href=\"[[help:attachments]]\">Attachments and Images</a>.</li>\r\n<li>In the BB code editor, Ctrl+B, Ctrl+I and Ctrl+U format the selected text, Ctrl+Enter sends the post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Events and the calendar</h3>\n<p>With <strong>[[CALENDAR.ADD_EVENT]]</strong> in the options below the editor a new topic gets a date, e.g. a meeting or a release: the start, an optional end, <strong>[[CALENDAR.ALL_DAY]]</strong> and a location (an address or a link). The event is shown above the posts in your time zone; members say they come with <strong>[[CALENDAR.IM_GOING]]</strong>, and <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> downloads it for your calendar app. <strong>[[TOOLBAR.CALENDAR]]</strong> in the header shows the events of all forums you can read by month. The topic starter and the moderators change or remove the event when they edit the first post.</p>\n<h3 class=\"h6 mt-3\">Good to know</h3>\r\n<ul><li>While you write a topic or a reply, it is saved as a draft (not for guests). When you open the page again, the draft is restored; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> below the editor removes it. <strong>[[TOOLBAR.MYDRAFTS]]</strong> in your user menu lists all your drafts.</li>\r\n<li>Guests (if they are allowed to post) enter a name in <strong>[[POSTMESSAGE.FROM]]</strong>, it must not be the name of a member.</li>\r\n<li>To prevent spam, you have to wait a few seconds between two posts, and a post has a maximum length.</li>\r\n<li>In some forums, posts are checked by a moderator first. Your post is shown after it was approved.</li>\r\n</ul>"
                 },
                 {
                     "@tag": "POSTINGTITLE",
@@ -12401,7 +13206,7 @@
                 },
                 {
                     "@tag": "REPLYINGCONTENT",
-                    "#text": "<p>To reply to a topic, click <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> above or below the posts, or <strong>[[BUTTON.BUTTON_REPLY]]</strong> below a post. The reply page shows the <strong>[[POSTMESSAGE.LAST10]]</strong> of the topic below the editor, so you can read them while you write.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>For a short answer use the quick reply box below the posts, or the <strong>[[POSTS.QUICKREPLY]]</strong> button of a post. Write your text and click <strong>[[COMMON.POST]]</strong>. For the full editor (e.g. to attach files) click <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Quoting</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> below a post starts a reply with the text of this post as a quote.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> collects several posts, also on other pages of the topic. Then click <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> on one of them, the reply quotes all collected posts.</li>\r\n<li>To quote only a part, select the text in the post, right-click it and choose <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>A quote shows who wrote it above the text, the icon next to the name opens the quoted post. A quote in a quote in a quote is folded: click its title to show it.</li>\r\n</ul>\r\n<p>Shorten long quotes to the part you answer to. The quoted member is notified.</p>\r\n<p>You can only reply if you are allowed to in this forum, and not in a locked topic. Guests can reply only if the forum allows it.</p>"
+                    "#text": "<p>To reply to a topic, click <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> above or below the posts, or <strong>[[BUTTON.BUTTON_REPLY]]</strong> below a post. The reply page shows the <strong>[[POSTMESSAGE.LAST10]]</strong> of the topic below the editor, so you can read them while you write.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>For a short answer use the quick reply box below the posts, or the <strong>[[POSTS.QUICKREPLY]]</strong> button of a post. Write your text and click <strong>[[COMMON.POST]]</strong>. For the full editor (e.g. to attach files) click <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Quoting</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> below a post starts a reply with the text of this post as a quote.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> collects several posts, also on other pages of the topic. Then click <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> on one of them, the reply quotes all collected posts.</li>\r\n<li>To quote only a part, select the text in the post, right-click it and choose <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>A quote shows who wrote it above the text, the icon next to the name opens the quoted post. A quote in a quote in a quote is folded: click its title to show it.</li>\r\n</ul>\r\n<p>Shorten long quotes to the part you answer to. The quoted member is notified.</p>\r\n<p>You can only reply if you are allowed to in this forum, and not in a locked topic. Guests can reply only if the forum allows it. Some forums lock their topics automatically after some days without a new post, or some days after they were solved.</p>"
                 },
                 {
                     "@tag": "REPLYINGTITLE",
@@ -12469,7 +13274,7 @@
                 },
                 {
                     "@tag": "THREADOPTCONTENT",
-                    "#text": "<p>The bar below the title of a topic contains the tools of the topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sends a link to the topic to someone by e-mail (members only).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copies the address of the topic, e.g. to link it on another website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - you are notified about new replies, see <a href=\"[[help:subscriptions]]\">Watching Topics and Forums</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - shows the topic in a version for printing.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - the feed of the topic, if the forum offers feeds, see <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul>\r\n<p>Moderators also see <strong>[[POSTS.MANAGE_TOPIC]]</strong> to move, lock or delete the topic, see <a href=\"[[help:moderating]]\">Moderator Guide</a>.</p>"
+                    "#text": "<p>The bar below the title of a topic contains the tools of the topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sends a link to the topic to someone by e-mail (members only).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copies the address of the topic, e.g. to link it on another website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - you are notified about new replies, see <a href=\"[[help:subscriptions]]\">Watching Topics and Forums</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - shows the topic in a version for printing.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - the feed of the topic, if the forum offers feeds, see <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>To save a single post for later, click the bookmark icon next to the number of the post (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> in your user menu lists the bookmarked posts; you can add a note to each one or remove it there.</p>\r\n<p>Moderators also see <strong>[[POSTS.MANAGE_TOPIC]]</strong> to move, lock or delete the topic, see <a href=\"[[help:moderating]]\">Moderator Guide</a>.</p>"
                 },
                 {
                     "@tag": "THREADOPTTITLE",
@@ -12902,6 +13707,18 @@
                     "#text": "Don't have an account yet?"
                 },
                 {
+                    "@tag": "OR",
+                    "#text": "or"
+                },
+                {
+                    "@tag": "PASSKEY_FAILED",
+                    "#text": "The sign-in with the passkey failed. Please try again or use your password."
+                },
+                {
+                    "@tag": "PASSKEY_SIGNIN",
+                    "#text": "Sign in with a passkey"
+                },
+                {
                     "@tag": "PASSWORD",
                     "#text": "Password:"
                 },
@@ -13041,6 +13858,59 @@
                 {
                     "@tag": "USERNAME_DESC",
                     "#text": "Name Z-A"
+                }
+            ]
+        },
+        {
+            "@name": "MERGETOPIC",
+            "Resource": [
+                {
+                    "@tag": "CONFIRM",
+                    "#text": "Merge this topic into the selected topic? This cannot be undone."
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "All posts of this topic are moved into the topic you select and sorted by their dates. Watchers, tags and reply drafts go with them, the poll and the answer too if the other topic has none."
+                },
+                {
+                    "@tag": "LEAVE_POINTER",
+                    "#text": "Leave a link to the other topic in this forum"
+                },
+                {
+                    "@tag": "MERGE",
+                    "#text": "Merge Topics"
+                },
+                {
+                    "@tag": "MERGED",
+                    "#text": "The topic was merged."
+                },
+                {
+                    "@tag": "NO_TOPIC",
+                    "#text": "Please select the topic to merge into."
+                },
+                {
+                    "@tag": "POINTER_DAYS",
+                    "#text": "Days to keep the link:"
+                },
+                {
+                    "@tag": "POSTS",
+                    "#text": "{0} posts"
+                },
+                {
+                    "@tag": "SELECT_FORUM",
+                    "#text": "Forum of the other topic:"
+                },
+                {
+                    "@tag": "SELECT_TOPIC",
+                    "#text": "Merge into topic:"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Merge Topic"
+                },
+                {
+                    "@tag": "TITLE_TT",
+                    "#text": "Merge this topic into another topic"
                 }
             ]
         },
@@ -13361,12 +14231,32 @@
                     "#text": "Post approved."
                 },
                 {
+                    "@tag": "APPROVED_COUNT",
+                    "#text": "{0} post(s) approved."
+                },
+                {
+                    "@tag": "APPROVE_SELECTED",
+                    "#text": "Approve"
+                },
+                {
                     "@tag": "ASK_DELETE",
                     "#text": "Delete this post?"
                 },
                 {
+                    "@tag": "AUTHOR_JOINED",
+                    "#text": "joined {0}"
+                },
+                {
+                    "@tag": "AUTHOR_POSTS",
+                    "#text": "{0} posts"
+                },
+                {
                     "@tag": "CONFIRM_DELETE_POST",
                     "#text": "Delete this post of the topic {0}?"
+                },
+                {
+                    "@tag": "CONFIRM_DELETE_SELECTED",
+                    "#text": "Delete the selected posts?"
                 },
                 {
                     "@tag": "COPYOVER",
@@ -13381,12 +14271,32 @@
                     "#text": "Post deleted."
                 },
                 {
+                    "@tag": "DELETED_COUNT",
+                    "#text": "{0} post(s) deleted."
+                },
+                {
+                    "@tag": "DELETE_SELECTED",
+                    "#text": "Delete"
+                },
+                {
                     "@tag": "HISTORY",
                     "#text": "History"
                 },
                 {
                     "@tag": "MODIFIED",
                     "#text": "Post has been changed!"
+                },
+                {
+                    "@tag": "NEW_MEMBER",
+                    "#text": "New member"
+                },
+                {
+                    "@tag": "NOTES_COUNT",
+                    "#text": "{0} note(s)"
+                },
+                {
+                    "@tag": "NOTHING_SELECTED",
+                    "#text": "You need to select at least one post."
                 },
                 {
                     "@tag": "NUMBERREPORTED",
@@ -13544,6 +14454,10 @@
                     "#text": "No topics"
                 },
                 {
+                    "@tag": "EMPTY_UNREAD",
+                    "#text": "You have read all topics of the selected time."
+                },
+                {
                     "@tag": "LAST_DAY",
                     "#text": "last day"
                 },
@@ -13628,12 +14542,170 @@
                     "#text": "Unanswered Topics"
                 },
                 {
+                    "@tag": "UNREADTOPICS",
+                    "#text": "Unread Topics"
+                },
+                {
+                    "@tag": "UNREADTOPICS_TITLE",
+                    "#text": "Topics with posts you have not read yet"
+                },
+                {
                     "@tag": "VIEWS",
                     "#text": "Views"
                 },
                 {
                     "@tag": "WATCHTOPICS",
                     "#text": "Watch Topics"
+                }
+            ]
+        },
+        {
+            "@name": "NEW_MEMBER",
+            "Resource": [
+                {
+                    "@tag": "NO_LINKS",
+                    "#text": "As a new member you can not post links or images from other sites yet. Please remove them."
+                },
+                {
+                    "@tag": "NOTICE_CLOSE",
+                    "#text": "Hide until the next visit"
+                },
+                {
+                    "@tag": "NOTICE_ENDS_BOTH",
+                    "#text": "The limits end when you have {0} posts (you have {1}), but not before {2}."
+                },
+                {
+                    "@tag": "NOTICE_ENDS_DAYS",
+                    "#text": "The limits end on {0}."
+                },
+                {
+                    "@tag": "NOTICE_ENDS_POSTS",
+                    "#text": "The limits end when you have {0} posts (you have {1})."
+                },
+                {
+                    "@tag": "NOTICE_KICKER",
+                    "#text": "New member"
+                },
+                {
+                    "@tag": "NOTICE_LINKS",
+                    "#text": "Please don't post links or images from other sites yet, a post with one is refused. That also goes for your signature."
+                },
+                {
+                    "@tag": "NOTICE_LINKS_TITLE",
+                    "#text": "No links yet"
+                },
+                {
+                    "@tag": "NOTICE_NO_WARNING",
+                    "#text": "This isn't a warning, and you didn't do anything wrong. Every new member sees this."
+                },
+                {
+                    "@tag": "NOTICE_PM",
+                    "#text": "You can send private messages to other members once you are no longer new."
+                },
+                {
+                    "@tag": "NOTICE_PM_TITLE",
+                    "#text": "No private messages yet"
+                },
+                {
+                    "@tag": "NOTICE_POSTS",
+                    "#text": "You can write {0} topics and replies in 24 hours. Right now {1} are left."
+                },
+                {
+                    "@tag": "NOTICE_POSTS_TITLE",
+                    "#text": "{0} posts a day"
+                },
+                {
+                    "@tag": "NOTICE_TITLE",
+                    "#text": "Welcome, {0}! A few limits apply while you are new"
+                },
+                {
+                    "@tag": "NOTICE_UPLOADS",
+                    "#text": "You can upload files to your posts once you are no longer new."
+                },
+                {
+                    "@tag": "NOTICE_UPLOADS_TITLE",
+                    "#text": "No attachments yet"
+                },
+                {
+                    "@tag": "POSTS_PER_DAY",
+                    "#text": "As a new member you can write {0} posts in 24 hours. Please try again later."
+                }
+            ]
+        },
+        {
+            "@name": "SPLITTOPIC",
+            "Resource": [
+                {
+                    "@tag": "CREATE",
+                    "#text": "Create Topic"
+                },
+                {
+                    "@tag": "DELETED",
+                    "#text": "deleted"
+                },
+                {
+                    "@tag": "FIRST_POST",
+                    "#text": "First post, stays in the topic"
+                },
+                {
+                    "@tag": "FROM_HERE",
+                    "#text": "Split topic from here"
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "Select the posts to move. The first post stays in this topic."
+                },
+                {
+                    "@tag": "MOVE",
+                    "#text": "Move Posts"
+                },
+                {
+                    "@tag": "NEW_TOPIC",
+                    "#text": "Into a new topic"
+                },
+                {
+                    "@tag": "NO_POSTS",
+                    "#text": "Please select at least one post."
+                },
+                {
+                    "@tag": "NO_SUBJECT",
+                    "#text": "Please enter the subject of the new topic."
+                },
+                {
+                    "@tag": "NO_TOPIC",
+                    "#text": "Please select the topic to move the posts to."
+                },
+                {
+                    "@tag": "OTHER_TOPIC",
+                    "#text": "Into another topic"
+                },
+                {
+                    "@tag": "SELECT_FORUM",
+                    "#text": "Forum of the new or other topic:"
+                },
+                {
+                    "@tag": "SELECT_TOPIC",
+                    "#text": "Select the topic:"
+                },
+                {
+                    "@tag": "SELECTED",
+                    "#text": "{0} posts selected"
+                },
+                {
+                    "@tag": "SPLIT_DONE",
+                    "#text": "{0} posts were moved."
+                },
+                {
+                    "@tag": "SUBJECT",
+                    "#text": "Subject of the new topic:"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Split Topic"
+                },
+                {
+                    "@tag": "TITLE_TT",
+                    "#text": "Move posts of this topic to a new or another topic"
                 }
             ]
         },
@@ -13852,6 +14924,22 @@
                     "#text": "Description:"
                 },
                 {
+                    "@tag": "DRAFT_DISCARD",
+                    "#text": "Discard draft"
+                },
+                {
+                    "@tag": "DRAFT_DISCARDED",
+                    "#text": "The draft was discarded."
+                },
+                {
+                    "@tag": "DRAFT_RESTORED",
+                    "#text": "Your draft from {0} was restored."
+                },
+                {
+                    "@tag": "DRAFT_SAVED",
+                    "#text": "Draft saved at {0}"
+                },
+                {
                     "@tag": "EDIT",
                     "#text": "Edit post"
                 },
@@ -13924,6 +15012,14 @@
                     "#text": "Priority:"
                 },
                 {
+                    "@tag": "PRIORITY_END",
+                    "#text": "Pinned until"
+                },
+                {
+                    "@tag": "PRIORITY_END_HELP",
+                    "#text": "Optional (in your time zone): then the topic is a normal topic again."
+                },
+                {
                     "@tag": "REPLY",
                     "#text": "Post a reply"
                 },
@@ -13971,6 +15067,10 @@
                 {
                     "@tag": "AD_SIGNATURE",
                     "#text": "Ads"
+                },
+                {
+                    "@tag": "EDITED_BY_NAME",
+                    "#text": "by {0}"
                 },
                 {
                     "@tag": "EXTERNAL_BACKLINK",
@@ -14141,6 +15241,10 @@
                     "#text": "Manage Topic"
                 },
                 {
+                    "@tag": "MARKED_UNREAD",
+                    "#text": "The topic is marked as unread."
+                },
+                {
                     "@tag": "MARK_ANSWER",
                     "#text": "Mark As Answer"
                 },
@@ -14155,6 +15259,14 @@
                 {
                     "@tag": "MARK_ANSWER_TITLE",
                     "#text": "Mark this Message as answer"
+                },
+                {
+                    "@tag": "MARK_TOPIC_UNREAD",
+                    "#text": "Mark topic as unread"
+                },
+                {
+                    "@tag": "MARK_UNREAD",
+                    "#text": "Mark as unread from here"
                 },
                 {
                     "@tag": "MESSAGE_ANSWER",
@@ -14367,6 +15479,30 @@
                 {
                     "@tag": "WATCHTOPIC",
                     "#text": "Watch this topic"
+                },
+                {
+                    "@tag": "WIKI",
+                    "#text": "Wiki"
+                },
+                {
+                    "@tag": "WIKI_HELP",
+                    "#text": "Wiki post: every member who can reply in this forum can edit it"
+                },
+                {
+                    "@tag": "WIKI_MADE",
+                    "#text": "The post is a wiki post now: every member who can reply in this forum can edit it."
+                },
+                {
+                    "@tag": "WIKI_MAKE",
+                    "#text": "Make Wiki Post"
+                },
+                {
+                    "@tag": "WIKI_REMOVE",
+                    "#text": "Remove Wiki"
+                },
+                {
+                    "@tag": "WIKI_REMOVED",
+                    "#text": "The post is a normal post again."
                 }
             ]
         },
@@ -14376,6 +15512,22 @@
                 {
                     "@tag": "MESSAGE",
                     "#text": "Message:"
+                },
+                {
+                    "@tag": "PUBLISH_AT",
+                    "#text": "Publish later"
+                },
+                {
+                    "@tag": "PUBLISH_AT_HELP",
+                    "#text": "Optional (in your time zone): the topic is published at this time, until then it is listed in My Drafts."
+                },
+                {
+                    "@tag": "PUBLISH_AT_PAST",
+                    "#text": "The time of publishing must be in the future."
+                },
+                {
+                    "@tag": "SCHEDULED",
+                    "#text": "The topic will be published on {0}."
                 },
                 {
                     "@tag": "TAGS",
@@ -14510,6 +15662,38 @@
                 {
                     "@tag": "MONTH",
                     "#text": "month"
+                },
+                {
+                    "@tag": "NOTES_INFO",
+                    "#text": "Only moderators and admins see these notes, the member does not."
+                },
+                {
+                    "@tag": "NOTES_TITLE",
+                    "#text": "Moderator notes"
+                },
+                {
+                    "@tag": "NOTE_ADD",
+                    "#text": "Add note"
+                },
+                {
+                    "@tag": "NOTE_ADDED",
+                    "#text": "Note added."
+                },
+                {
+                    "@tag": "NOTE_DELETED",
+                    "#text": "Note deleted."
+                },
+                {
+                    "@tag": "NOTE_DELETE_CONFIRM",
+                    "#text": "Delete this note?"
+                },
+                {
+                    "@tag": "NOTE_PLACEHOLDER",
+                    "#text": "A note about this member for the other moderators"
+                },
+                {
+                    "@tag": "NOTE_UNKNOWN_AUTHOR",
+                    "#text": "Deleted user"
                 },
                 {
                     "@tag": "NUMPOSTS",
@@ -15949,6 +17133,14 @@
                     "#text": "({0} pending)"
                 },
                 {
+                    "@tag": "CALENDAR",
+                    "#text": "Calendar"
+                },
+                {
+                    "@tag": "CALENDAR_TITLE",
+                    "#text": "Shows the events of the topics in a calendar."
+                },
+                {
                     "@tag": "DISABLED_REGISTER",
                     "#text": " New Registrations are disabled."
                 },
@@ -16035,6 +17227,22 @@
                 {
                     "@tag": "MYALBUMS_TITLE",
                     "#text": "Shows the Albums Page which shows all your albums."
+                },
+                {
+                    "@tag": "MYDRAFTS",
+                    "#text": "My Drafts"
+                },
+                {
+                    "@tag": "MYDRAFTS_TITLE",
+                    "#text": "The new topics and replies you have not posted yet"
+                },
+                {
+                    "@tag": "MYBOOKMARKS",
+                    "#text": "My Bookmarks"
+                },
+                {
+                    "@tag": "MYBOOKMARKS_TITLE",
+                    "#text": "The posts you saved for later"
                 },
                 {
                     "@tag": "MYNOTIFY_TITLE",
@@ -16256,6 +17464,123 @@
                 {
                     "@tag": "YESTERDAYAT",
                     "#text": "[b]Yesterday[/b] at {0:T}"
+                }
+            ]
+        },
+        {
+            "@name": "WARNUSER",
+            "Resource": [
+                {
+                    "@tag": "ACTIVE_POINTS",
+                    "#text": "{0} active warning points"
+                },
+                {
+                    "@tag": "CONFIRM_REMOVE",
+                    "#text": "Remove this warning? Its points do not count anymore."
+                },
+                {
+                    "@tag": "EXPIRED",
+                    "#text": "Expired"
+                },
+                {
+                    "@tag": "EXPIRES_ON",
+                    "#text": "Expires"
+                },
+                {
+                    "@tag": "EXPIRE_DAYS",
+                    "#text": "Points count for (days)"
+                },
+                {
+                    "@tag": "EXPIRE_DAYS_HELP",
+                    "#text": "0: the points always count."
+                },
+                {
+                    "@tag": "HISTORY",
+                    "#text": "Warnings of the member"
+                },
+                {
+                    "@tag": "MESSAGE_EXPIRES",
+                    "#text": "The points count for {0} days."
+                },
+                {
+                    "@tag": "MESSAGE_NEVER_EXPIRES",
+                    "#text": "The points do not expire."
+                },
+                {
+                    "@tag": "MESSAGE_TEXT",
+                    "#text": "You received a warning for your post in {0}.\n\nReason: {1}\nPoints: {2}. {3}\n\nYou now have {4} active warning points."
+                },
+                {
+                    "@tag": "NEVER_EXPIRES",
+                    "#text": "Never expires"
+                },
+                {
+                    "@tag": "NO_REASON",
+                    "#text": "Please enter the reason of the warning."
+                },
+                {
+                    "@tag": "NO_WARNINGS",
+                    "#text": "The member has no warnings."
+                },
+                {
+                    "@tag": "POINTS",
+                    "#text": "Points"
+                },
+                {
+                    "@tag": "POINTS_BADGE",
+                    "#text": "{0} points"
+                },
+                {
+                    "@tag": "POST_WARNING",
+                    "#text": "Warning for this post: {0} ({1} points)"
+                },
+                {
+                    "@tag": "POST_WARNING_OWN",
+                    "#text": "You received a warning for this post: {0}"
+                },
+                {
+                    "@tag": "REASON",
+                    "#text": "Reason"
+                },
+                {
+                    "@tag": "REMOVE",
+                    "#text": "Remove"
+                },
+                {
+                    "@tag": "REMOVED",
+                    "#text": "The warning was removed."
+                },
+                {
+                    "@tag": "SEND_MESSAGE",
+                    "#text": "Tell the member in a private message"
+                },
+                {
+                    "@tag": "SUSPEND_INFO",
+                    "#text": "At {0} active points the member is suspended for {1} days."
+                },
+                {
+                    "@tag": "SUSPEND_REASON",
+                    "#text": "{0} warning points"
+                },
+                {
+                    "@tag": "SUSPENDED",
+                    "#text": "The member was warned and reached {0} warning points, the member is suspended until {1}."
+                },
+                {
+                    "@tag": "THE_POST",
+                    "#text": "Post"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Warn User"
+                },
+                {
+                    "@tag": "WARN",
+                    "#text": "Warn"
+                },
+                {
+                    "@tag": "WARNED",
+                    "#text": "The member was warned."
                 }
             ]
         }

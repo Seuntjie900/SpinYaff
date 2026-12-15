@@ -89,7 +89,7 @@ public interface ISearchIndexer
     /// The message.
     /// </param>
     /// <param name="dispose">
-    /// Dispose IndexWriter after updating?
+    /// Dispose IndexWriter after updating? (The Lucene search always commits the change and closes its writer.)
     /// </param>
     void UpdateSearchIndexItem(SearchMessage message, bool dispose = false);
 

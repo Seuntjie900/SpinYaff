@@ -50,6 +50,7 @@ internal sealed class ProfileDefinitionConfiguration(YafDbNames names) : IEntity
         builder.Property(x => x.Length);
         builder.Property(x => x.ShowInUserInfo).HasDefaultValue(false);
         builder.Property(x => x.ShowOnRegisterPage).HasDefaultValue(false);
+        builder.Property(x => x.ViewPermission).HasDefaultValue(2);
         builder.Ignore(x => x.Value);
 
         builder.HasOne<Board>().WithMany().HasForeignKey(x => x.BoardID)

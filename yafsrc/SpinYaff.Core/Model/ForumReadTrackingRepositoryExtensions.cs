@@ -69,17 +69,27 @@ public static class ForumReadTrackingRepositoryExtensions
         }
 
         /// <summary>
-        /// The last read.
+        /// Sets the time the user read the forum last (mark as unread: an earlier time).
         /// </summary>
-        /// <param name="userId">
-        /// The user id.
-        /// </param>
-        /// <param name="forumId">
-        /// The forum id.
-        /// </param>
-        /// <returns>
-        /// The <see cref="DateTime"/>.
-        /// </returns>
+        /// <param name="userId">The user.</param>
+        /// <param name="forumId">The forum.</param>
+        /// <param name="readTime">The time.</param>
+        public void SetLastRead(int userId, int forumId, DateTime readTime)
+        {
+            if (repository.UpdateOnly(
+                    () => new ForumReadTracking { LastAccessDate = readTime },
+                    x => x.ForumID == forumId && x.UserID == userId) == 0)
+            {
+                repository.Insert(new ForumReadTracking { UserID = userId, ForumID = forumId, LastAccessDate = readTime });
+            }
+        }
+
+        /// <summary>
+        /// Gets the time the user read the forum last.
+        /// </summary>
+        /// <param name="userId">The user.</param>
+        /// <param name="forumId">The forum.</param>
+        /// <returns>The time, or <c>null</c>.</returns>
         public DateTime? LastRead(int userId, int forumId)
         {
             return repository.Stores.Get<IForumReadTrackingStore>().LastRead(userId, forumId);

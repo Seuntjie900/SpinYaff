@@ -526,6 +526,11 @@ public class HostSettingsInputModel
     public int ShowTeamTo { get; set; }
 
     /// <summary>
+    /// Gets or sets who can see the calendar of the events (a <see cref="SpinYaff.Types.Constants.ViewPermissions"/> value).
+    /// </summary>
+    public int ShowCalendarTo { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether [scroll to post].
     /// </summary>
     /// <value><c>true</c> if [scroll to post]; otherwise, <c>false</c>.</value>
@@ -923,6 +928,62 @@ public class HostSettingsInputModel
     public int ReputationMinDownVoting { get; set; }
 
     /// <summary>
+    /// Gets or sets the posts a member needs to be no longer new (0: the post count does not make a member new).
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 100000)]
+    public int NewMemberPosts { get; set; }
+
+    /// <summary>
+    /// Gets or sets the days a member is new after the registration (0: the age of the account does not make a member new).
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 100000)]
+    public int NewMemberDays { get; set; }
+
+    /// <summary>
+    /// Gets or sets the most posts (topics and replies) of a new member in 24 hours (0: no limit).
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 100000)]
+    public int NewMemberPostsPerDay { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members can not post links (in posts and the signature).
+    /// </summary>
+    public bool NewMemberNoLinks { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members can not send private messages.
+    /// </summary>
+    public bool NewMemberNoPrivateMessages { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members can not upload attachments.
+    /// </summary>
+    public bool NewMemberNoUploads { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether new members see a notice with their limits at the top of the pages.
+    /// </summary>
+    public bool NewMemberShowNotice { get; set; }
+
+    /// <summary>
+    /// Gets or sets the warning points that suspend a user.
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 1000)]
+    public int WarningSuspendPoints { get; set; }
+
+    /// <summary>
+    /// Gets or sets the days a user is suspended who reached the warning points.
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(1, 3650)]
+    public int WarningSuspendDays { get; set; }
+
+    /// <summary>
+    /// Gets or sets the days the points of a warning count.
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 3650)]
+    public int WarningExpireDays { get; set; }
+
+    /// <summary>
     /// Gets or sets the duration of the message notifcation.
     /// </summary>
     /// <value>The duration of the message notifcation.</value>
@@ -1017,6 +1078,12 @@ public class HostSettingsInputModel
     /// </summary>
     /// <value>The height of the avatar.</value>
     public int AvatarHeight { get; set; }
+
+    /// <summary>
+    /// Gets or sets the generated avatar of users without an own avatar.
+    /// </summary>
+    /// <value>The avatar style.</value>
+    public int AvatarStyle { get; set; }
 
     /// <summary>
     /// Gets or sets the editor enter mode.

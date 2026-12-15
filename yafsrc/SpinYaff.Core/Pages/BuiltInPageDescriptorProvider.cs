@@ -44,7 +44,8 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
     [
         ForumPages.EditAlbumImages, ForumPages.MessageHistory, ForumPages.MoveMessage, ForumPages.MyAccount,
         ForumPages.MyAchievements, ForumPages.MyFriends, ForumPages.MyMessages, ForumPages.MyTopics,
-        ForumPages.Notification
+        ForumPages.Notification, ForumPages.MyDrafts, ForumPages.MyBookmarks, ForumPages.MergeTopic,
+        ForumPages.SplitTopic, ForumPages.WarnUser
     ];
 
     /// <summary>
@@ -72,7 +73,8 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.UserProfile, "ProfileViewPermissions" },
         { ForumPages.Albums, "ProfileViewPermissions" },
         { ForumPages.Album, "ProfileViewPermissions" },
-        { ForumPages.Search, "SearchPermissions" }
+        { ForumPages.Search, "SearchPermissions" },
+        { ForumPages.Calendar, "ShowCalendarTo" }
     };
 
     /// <summary>
@@ -173,6 +175,8 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.Moderate_Forums, "MODERATING" },
         { ForumPages.Moderate_ReportedPosts, "MODERATE_FORUM" },
         { ForumPages.Moderate_UnapprovedPosts, "MODERATE_FORUM" },
+        { ForumPages.Moderate_CannedReplies, "CANNED_REPLIES" },
+        { ForumPages.Calendar, "CALENDAR" },
         { ForumPages.Email, "IM_EMAIL" },
         { ForumPages.PollEdit, "POLLEDIT" },
         { ForumPages.Help, "HELP_INDEX" },
@@ -234,6 +238,7 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.Admin_Digest, "ADMIN_DIGEST" },
         { ForumPages.Admin_Attachments, "ADMIN_ATTACHMENTS" },
         { ForumPages.Admin_Tags, "ADMIN_TAGS" },
+        { ForumPages.Admin_MailQueue, "ADMIN_MAILQUEUE" },
         { ForumPages.Profile_Attachments, "ATTACHMENTS" },
         { ForumPages.Profile_BlockOptions, "BLOCK_OPTIONS" },
         { ForumPages.Profile_ChangePassword, "CHANGE_PASSWORD" },
@@ -247,6 +252,11 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.MyTopics, "MYTOPICS" },
         { ForumPages.Profile_Subscriptions, "SUBSCRIPTIONS" },
         { ForumPages.MyAchievements, "ACHIEVEMENTS" },
+        { ForumPages.MyDrafts, "DRAFTS" },
+        { ForumPages.MyBookmarks, "BOOKMARKS" },
+        { ForumPages.MergeTopic, "MERGETOPIC" },
+        { ForumPages.SplitTopic, "SPLITTOPIC" },
+        { ForumPages.WarnUser, "WARNUSER" },
         { ForumPages.Admin_Achievements, "ADMIN_ACHIEVEMENTS" },
         { ForumPages.Admin_EditAchievement, "ADMIN_EDITACHIEVEMENT" }
     };

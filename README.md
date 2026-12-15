@@ -66,7 +66,7 @@ Release notes are in [CHANGES.md](CHANGES.md).
 
 | Version | Platform | Branch | Status |
 |---|---|---|---|
-| SpinYaff 5.x | ASP.NET Core / .NET 10 or 11 | [`master`](https://github.com/Seuntjie900/SpinYaff) | in development |
+| SpinYaff 5.x | ASP.NET Core / .NET 11 | [`master`](https://github.com/Seuntjie900/SpinYaff) | in development |
 
 Databases:
 

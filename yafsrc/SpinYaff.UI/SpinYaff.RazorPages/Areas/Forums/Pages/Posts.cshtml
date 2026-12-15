@@ -36,6 +36,7 @@
 	    : string.Empty;
 }
 
+@await Html.PartialAsync("_TopicEvent")
 @await Html.TopicBacklinkAsync(Model.PageBoardContext.PageTopicID)
 
 @if (Model.PageBoardContext.PageTopic.PollID.HasValue)
@@ -66,6 +67,18 @@
                             bs-target-url="@Url.Page("Posts", "MoveTopic", new { name = Request.GetQueryOrRouteValue<string>("name"), t = Request.GetQueryOrRouteValue<int>("t"), p =  Request.GetQueryOrRouteValue<string>("p"), m = Request.Query["m"]})"
                             text-localized-tag="BUTTON_MOVETOPIC" title-localized-tag="BUTTON_MOVETOPIC_TT"
                             Icon="arrows-alt"></button>
+                    <a class="dropdown-item"
+                       button-style="None"
+                       href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.MergeTopic, new { t = Model.PageBoardContext.PageTopicID }))"
+                       text-localized-page="MERGETOPIC" text-localized-tag="TITLE"
+                       title-localized-page="MERGETOPIC" title-localized-tag="TITLE_TT"
+                       Icon="object-group"></a>
+                    <a class="dropdown-item"
+                       button-style="None"
+                       href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.SplitTopic, new { t = Model.PageBoardContext.PageTopicID }))"
+                       text-localized-page="SPLITTOPIC" text-localized-tag="TITLE"
+                       title-localized-page="SPLITTOPIC" title-localized-tag="TITLE_TT"
+                       Icon="cut"></a>
 
                     @if (Model.PageBoardContext.PageTopic.TopicFlags.IsLocked)
                     {
@@ -268,6 +281,15 @@
                                     asp-route-p="@(Request.GetQueryOrRouteValue<string>("p"))"
                                     asp-route-m="@Request.Query["m"]"></button>
                         }
+
+                        <button text-localized-tag="MARK_TOPIC_UNREAD"
+                                text-localized-page="POSTS"
+                                icon="envelope"
+                                button-style="None"
+                                class="dropdown-item"
+                                asp-controller="Posts"
+                                asp-action="MarkUnread"
+                                asp-route-t="@Model.PageBoardContext.PageTopicID"></button>
                     }
 
                     <a text-localized-tag="PRINTTOPIC" text-localized-page="POSTS"

@@ -24,6 +24,7 @@
 
 namespace SpinYaff.Pages;
 
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
@@ -46,6 +47,11 @@ public class PostTopicModel : ForumPage
     /// </summary>
     [BindProperty]
     public PostTopicInputModel Input { get; set; }
+
+    /// <summary>
+    /// Gets or sets the time of the draft that is shown in the editor (or null).
+    /// </summary>
+    public DateTime? DraftRestored { get; set; }
 
     /// <summary>
     /// Gets or sets the Topic Priorities.
@@ -149,6 +155,17 @@ public class PostTopicModel : ForumPage
             this.Input.TopicWatch = this.PageBoardContext.PageUser.AutoWatchTopics;
         }
 
+        // the draft the user saved in this forum
+        var draft = this.Get<IDraftService>().GetTopicDraft(this.Get<ICurrentForumUser>(), this.PageBoardContext.PageForumID);
+
+        if (draft is not null)
+        {
+            this.Input.TopicSubject = draft.Subject;
+            this.Input.TopicDescription = draft.Description;
+            this.Input.Editor = draft.MessageText;
+            this.DraftRestored = draft.Updated;
+        }
+
         return this.Page();
     }
 
@@ -182,6 +199,18 @@ public class PostTopicModel : ForumPage
             return this.Page();
         }
 
+        // the event of the topic (members only, the fields are not shown to guests)
+        if (this.EventError() is { } eventError)
+        {
+            return this.PageBoardContext.Notify(this.GetText("CALENDAR", eventError), MessageTypes.warning);
+        }
+
+        // a topic that is published later (the time between two posts does not apply)
+        if (this.CanSchedule && this.Input.PublishAt.HasValue)
+        {
+            return await this.ScheduleAsync(command);
+        }
+
         var result = await posting.CreateTopicAsync(actor, command with { GuestName = validation.GuestName });
 
         if (!result.Succeeded)
@@ -191,6 +220,22 @@ public class PostTopicModel : ForumPage
         }
 
         var newMessage = result.Value.Message;
+
+        // the event of the topic (members only, the fields are not shown to guests)
+        if (!this.PageBoardContext.IsGuest && this.Input.Event is { AddEvent: true })
+        {
+            await this.Get<ITopicEventService>().SaveAsync(
+                actor,
+                newMessage.TopicID,
+                TopicEventHelper.ToCommand(this.Input.Event),
+                this.PageBoardContext.PageUser.TimeZoneInfo);
+        }
+
+        // the end of the priority (sticky or announcement)
+        if (this.GetPriorityEnd() is { } priorityEnd)
+        {
+            await this.Get<IScheduledTopicService>().SetPriorityEndAsync(actor, newMessage.TopicID, priorityEnd);
+        }
 
         // vzrus^ the poll access controls are enabled and this is a new topic - we add the variables
         var attachPollParameter = this.PageBoardContext.ForumPollAccess;
@@ -234,5 +279,69 @@ public class PostTopicModel : ForumPage
         this.Input.PreviewMessage = this.Input.Editor;
 
         return this.Page();
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the user publishes the topic later: admins, moderators and members with the
+    /// priority access (the service checks it again).
+    /// </summary>
+    public bool CanSchedule =>
+        !this.PageBoardContext.IsGuest && (this.PageBoardContext.IsAdmin || this.PageBoardContext.ForumModeratorAccess
+                                                                       || this.PageBoardContext.ForumPriorityAccess);
+
+    /// <summary>
+    /// The error of the event fields (a text of CALENDAR), or <c>null</c>: a scheduled topic gets its event when it
+    /// is published (edit the first post), upstream YAF.NET 84ebda62ac.
+    /// </summary>
+    /// <returns>The error, or <c>null</c>.</returns>
+    private string EventError()
+    {
+        if (this.PageBoardContext.IsGuest || this.Input.Event is not { AddEvent: true })
+        {
+            return null;
+        }
+
+        return this.CanSchedule && this.Input.PublishAt.HasValue ? "SCHEDULED_EVENT" : TopicEventHelper.Validate(this.Input.Event);
+    }
+
+    /// <summary>
+    /// The end of the priority of a sticky topic or announcement (UTC), from the time of the user.
+    /// </summary>
+    /// <returns>The time, or <c>null</c>.</returns>
+    private DateTime? GetPriorityEnd()
+    {
+        if (this.Input.Priority == 0 || !this.PageBoardContext.ForumPriorityAccess || !this.Input.PriorityEnd.HasValue)
+        {
+            return null;
+        }
+
+        return DateTimeHelper.UserTimeToUtc(this.Input.PriorityEnd.Value, this.PageBoardContext.PageUser.TimeZoneInfo);
+    }
+
+    /// <summary>
+    /// Schedules the topic: My Drafts lists it until it is published.
+    /// </summary>
+    /// <param name="command">The new topic.</param>
+    /// <returns>My Drafts.</returns>
+    private async Task<IActionResult> ScheduleAsync(NewTopicCommand command)
+    {
+        var publishAt = DateTimeHelper.UserTimeToUtc(this.Input.PublishAt!.Value, this.PageBoardContext.PageUser.TimeZoneInfo);
+
+        var result = await this.Get<IScheduledTopicService>().ScheduleAsync(
+                         this.Get<ICurrentForumUser>(),
+                         command,
+                         publishAt,
+                         this.GetPriorityEnd());
+
+        if (!result.Succeeded)
+        {
+            return this.FailureResult(result);
+        }
+
+        this.PageBoardContext.SessionNotify(
+            this.GetTextFormatted("SCHEDULED", this.Get<IDateTimeService>().FormatDateTime(publishAt)),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.MyDrafts);
     }
 }

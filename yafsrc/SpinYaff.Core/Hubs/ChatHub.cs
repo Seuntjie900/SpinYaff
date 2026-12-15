@@ -33,6 +33,7 @@ using System.Web;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.SignalR;
 
+using SpinYaff.Core.Helpers;
 using SpinYaff.Core.Model;
 using SpinYaff.Types.Models;
 using SpinYaff.Types.Objects;
@@ -281,6 +282,12 @@ public class ChatHub : Hub, IHaveServiceLocator
         if (BoardContext.Current.IsAdmin)
         {
             return true;
+        }
+
+        // a new member can not send private messages (when the forum says so; upstream YAF.NET 63f1b9ead1)
+        if (NewMemberHelper.PrivateMessagesBlocked(BoardContext.Current))
+        {
+            return false;
         }
 
         if (toUser.Block.BlockPMs

@@ -75,4 +75,15 @@ public record SaveForumCommand(
     string ThemeUrl,
     string ImageUrl,
     string Styles,
-    IReadOnlyList<GroupAccessMask> Access);
+    IReadOnlyList<GroupAccessMask> Access)
+{
+    /// <summary>
+    /// Gets the days without a new post after which a topic of the forum is locked (null or 0: never).
+    /// </summary>
+    public int? AutoLockDays { get; init; }
+
+    /// <summary>
+    /// Gets the days after the last post after which a solved topic of the forum is locked (null or 0: never).
+    /// </summary>
+    public int? AutoLockSolvedDays { get; init; }
+}

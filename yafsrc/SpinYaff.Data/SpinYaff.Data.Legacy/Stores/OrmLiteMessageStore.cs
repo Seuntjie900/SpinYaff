@@ -1504,4 +1504,34 @@ internal class OrmLiteMessageStore : IMessageStore
             () => new Topic { NumPosts = numPosts },
             x => x.ID == topicId);
     }
+
+    /// <inheritdoc />
+    public Task<DateTime?> GetPostedTimeAsync(int topicId, DateTime? before)
+    {
+        return before is { } time
+                   ? repository.DbAccess.ExecuteAsync(
+                       db => db.ScalarAsync<Message, DateTime?>(x => Sql.Max(x.Posted), x => x.TopicID == topicId && x.Posted < time))
+                   : repository.DbAccess.ExecuteAsync(
+                       db => db.ScalarAsync<Message, DateTime?>(x => Sql.Min(x.Posted), x => x.TopicID == topicId));
+    }
+
+    /// <inheritdoc />
+    public async Task<List<(DateTime Posted, int ForumId, bool IsFirst)>> GetPostActivityAsync(int boardId, DateTime since)
+    {
+        var posts = await repository.DbAccess.ExecuteAsync(
+                        db =>
+                        {
+                            var expression = db.From<Message>()
+                                .Join<Topic>((m, t) => t.ID == m.TopicID)
+                                .Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
+                                .Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
+                                .Where<Message, Category>(
+                                    (m, c) => c.BoardID == boardId && m.Posted >= since && (m.Flags & 16) == 16 &&
+                                              (m.Flags & 8) != 8);
+
+                            return db.SelectMultiAsync<Message, Topic>(expression);
+                        });
+
+        return [.. posts.Select(p => (p.Item1.Posted, p.Item2.ForumID, p.Item1.Position == 0))];
+    }
 }

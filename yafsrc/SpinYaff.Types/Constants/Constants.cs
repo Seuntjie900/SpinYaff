@@ -95,6 +95,11 @@ public static class Constants
         public const string BoardUserStats = "BoardUserStats";
 
         /// <summary>
+        /// The posts of the last days (the activity charts of the admin dashboard), followed by the board id.
+        /// </summary>
+        public const string PostActivity = "PostActivity";
+
+        /// <summary>
         ///   The board user members.
         /// </summary>
         public const string BoardMembers = "BoardMembers";

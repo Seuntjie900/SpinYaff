@@ -432,6 +432,92 @@ public class PostingServiceTests : ServiceTestBase
     }
 
     [Test]
+    [Description("The author (with the edit access) or a moderator makes a post a wiki post and a normal post again; other members and guests do not")]
+    public async Task Toggle_Wiki_Test()
+    {
+        this.Database.AddForumAccess(this.Actors.MemberId, this.Actors.ForumId, AccessFlags.Flags.EditAccess);
+        var messageId = this.Board.Current.GetRepository<Message>().GetSingle(m => m.TopicID == this.topicId).ID;
+        var other = this.WikiEditor();
+
+        (await this.Service.ToggleWikiAsync(other, messageId)).Failure.Should().Be(ServiceFailure.AccessDenied);
+        (await this.Service.ToggleWikiAsync(this.Actors.Guest, messageId)).Failure.Should().Be(ServiceFailure.AccessDenied);
+
+        (await this.Service.ToggleWikiAsync(this.Actors.Member, messageId)).Value.Should().BeTrue();
+        (await this.Board.Current.GetRepository<Message>().GetByIdAsync(messageId)).MessageFlags.IsWiki.Should().BeTrue();
+
+        (await this.Service.ToggleWikiAsync(this.Actors.Moderator, messageId)).Value.Should().BeFalse();
+        (await this.Board.Current.GetRepository<Message>().GetByIdAsync(messageId)).MessageFlags.IsWiki.Should().BeFalse();
+    }
+
+    [Test]
+    [Description("A member with the reply and edit access edits a wiki post: not a moderator change, the subject of the topic stays; not in a locked topic")]
+    public async Task Edit_Wiki_Post_Test()
+    {
+        var messageId = this.Board.Current.GetRepository<Message>().GetSingle(m => m.TopicID == this.topicId).ID;
+        var other = this.WikiEditor();
+
+        (await this.Service.CanEditAsync(other, messageId)).Should().BeFalse("not a wiki post yet");
+
+        await this.Service.ToggleWikiAsync(this.Actors.Moderator, messageId);
+
+        (await this.Service.CanEditAsync(other, messageId)).Should().BeTrue();
+
+        var result = await this.Service.EditAsync(other, Edit(messageId, "Subject of the wiki editor"));
+
+        result.Succeeded.Should().BeTrue();
+
+        var message = await this.Board.Current.GetRepository<Message>().GetByIdAsync(messageId);
+
+        message.MessageText.Should().Be("Edited text");
+        message.IsModeratorChanged.Should().BeFalse();
+        message.EditedBy.Should().Be(other.UserId);
+        message.MessageFlags.IsWiki.Should().BeTrue();
+
+        (await this.Board.Current.GetRepository<Topic>().GetByIdAsync(this.topicId)).TopicName.Should()
+            .Be("Existing topic", "only the topic starter and the moderators change the subject");
+
+        await this.Board.Current.GetRepository<Topic>().UpdateOnlyAsync(
+            () => new Topic { Flags = (int)TopicFlags.Flags.IsLocked },
+            t => t.ID == this.topicId);
+
+        (await this.Service.CanEditAsync(other, messageId)).Should().BeFalse("the topic is locked");
+    }
+
+    [Test]
+    [Description("A new member posts no links (also not by editing) and only the posts a day of the board; moderators are never new")]
+    public async Task New_Member_Limits_Test()
+    {
+        this.Board.BoardSettings.NewMemberPosts = 10;
+        this.Board.BoardSettings.NewMemberNoLinks = true;
+        this.Board.BoardSettings.NewMemberPostsPerDay = 1;
+
+        var withLink = new ReplyCommand(this.topicId, null, "see https://example.com", false, false, null);
+
+        var refused = await this.Service.ReplyAsync(this.Actors.Member, withLink);
+
+        refused.Succeeded.Should().BeFalse();
+        refused.Error.Tag.Should().Be("NO_LINKS");
+
+        (await this.Service.ReplyAsync(this.Actors.Moderator, withLink)).Succeeded.Should().BeTrue("moderators are never new members");
+
+        // the member wrote the first post of the topic today: the posts a day are used up
+        var perDay = await this.Service.ReplyAsync(this.Actors.Member, this.Reply());
+
+        perDay.Succeeded.Should().BeFalse();
+        perDay.Error.Tag.Should().Be("POSTS_PER_DAY");
+
+        this.Database.AddForumAccess(this.Actors.MemberId, this.Actors.ForumId, AccessFlags.Flags.EditAccess);
+        var messageId = this.Board.Current.GetRepository<Message>().GetSingle(m => m.TopicID == this.topicId && m.UserID == this.Actors.MemberId).ID;
+
+        var edit = await this.Service.EditAsync(
+                       this.Actors.Member,
+                       new EditMessageCommand(messageId, "Existing topic", null, null, "now with www.example.com", 0, "typo", false, false, null, null));
+
+        edit.Succeeded.Should().BeFalse();
+        edit.Error.Tag.Should().Be("NO_LINKS");
+    }
+
+    [Test]
     public async Task Edit_Needs_The_Edit_Access()
     {
         var messageId = this.Board.Current.GetRepository<Message>().GetSingle(m => m.TopicID == this.topicId).ID;
@@ -504,6 +590,15 @@ public class PostingServiceTests : ServiceTestBase
     private ReplyCommand Reply(bool watch = false)
     {
         return new ReplyCommand(this.topicId, null, "Some text", false, watch, null);
+    }
+
+    private IForumActor WikiEditor()
+    {
+        var userId = this.Database.AddUser("Wiki editor");
+
+        this.Database.AddForumAccess(userId, this.Actors.ForumId, TestDatabase.MemberAccess | AccessFlags.Flags.EditAccess);
+
+        return this.Resolve<IForumActorFactory>().ForUser(userId);
     }
 
     private static EditMessageCommand Edit(int messageId, string subject = "Existing topic")

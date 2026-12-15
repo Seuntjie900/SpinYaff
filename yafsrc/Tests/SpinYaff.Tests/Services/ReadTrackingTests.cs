@@ -24,6 +24,10 @@
 
 namespace SpinYaff.Tests.Services;
 
+using System;
+using System.Linq;
+using System.Threading.Tasks;
+
 using Autofac;
 
 
@@ -212,5 +216,65 @@ public class ReadTrackingTests
     {
         using var connection = this.board.Database.Open();
         connection.Insert(entity);
+    }
+
+    [Test]
+    [Description("Mark as unread from a post: the posts before it stay read, all posts: the topic is unread")]
+    public async Task Mark_Topic_Unread_Test()
+    {
+        var (forum, topic, posts) = this.AddTopicWithPosts();
+
+        this.readTrack.SetTopicRead(topic);
+
+        (await this.readTrack.MarkTopicUnreadAsync(forum, topic, posts[1].ID)).Should().BeTrue();
+        this.readTrack.GetTopicRead(topic, null).Should().BeCloseTo(posts[0].Posted, TimeSpan.FromSeconds(1));
+
+        (await this.readTrack.MarkTopicUnreadAsync(forum, topic, null)).Should().BeTrue();
+        this.readTrack.GetTopicRead(topic, null).Should().BeCloseTo(posts[0].Posted.AddSeconds(-1), TimeSpan.FromSeconds(1));
+    }
+
+    [Test]
+    [Description("A post of another topic is refused")]
+    public async Task Mark_Unread_Other_Topic_Post_Test()
+    {
+        var (forum, topic, _) = this.AddTopicWithPosts();
+        var (_, _, otherPosts) = this.AddTopicWithPosts();
+
+        (await this.readTrack.MarkTopicUnreadAsync(forum, topic, otherPosts[0].ID)).Should().BeFalse();
+    }
+
+    [Test]
+    [Description("When the forum was marked read later, the other topics with posts since stay read")]
+    public async Task Mark_Unread_After_Forum_Read_Test()
+    {
+        var (forum, topic, posts) = this.AddTopicWithPosts();
+
+        var other = this.board.Database.AddTopic(forum, this.alice, "Other", t => t.LastPosted = posts[2].Posted);
+
+        this.readTrack.SetForumRead(forum);
+
+        (await this.readTrack.MarkTopicUnreadAsync(forum, topic, null)).Should().BeTrue();
+
+        var readTime = posts[0].Posted.AddSeconds(-1);
+
+        this.readTrack.GetForumRead(forum, null).Should().BeCloseTo(readTime, TimeSpan.FromSeconds(1));
+        this.readTrack.GetTopicRead(topic, null).Should().BeCloseTo(readTime, TimeSpan.FromSeconds(1));
+        this.readTrack.GetTopicRead(other, null).Should().BeCloseTo(DateTime.UtcNow, TimeSpan.FromMinutes(1), "it was read with the forum");
+    }
+
+    private (int Forum, int Topic, Message[] Posts) AddTopicWithPosts()
+    {
+        var forum = this.board.Database.AddForum();
+        var start = DateTime.UtcNow.AddHours(-3);
+        var topic = this.board.Database.AddTopic(forum, this.alice, $"Topic {Guid.NewGuid():N}", t => t.LastPosted = start.AddHours(2));
+
+        var ids = new[]
+                      {
+                          this.board.Database.AddMessage(topic, this.alice, "one", start),
+                          this.board.Database.AddMessage(topic, this.alice, "two", start.AddHours(1)),
+                          this.board.Database.AddMessage(topic, this.alice, "three", start.AddHours(2))
+                      };
+
+        return (forum, topic, ids.Select(id => this.Repository<Message>().GetById(id)).ToArray());
     }
 }

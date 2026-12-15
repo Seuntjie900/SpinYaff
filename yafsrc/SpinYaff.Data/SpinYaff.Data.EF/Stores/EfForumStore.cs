@@ -446,6 +446,8 @@ internal class EfForumStore(IRepository<Forum> repository, IYafDbContextFactory 
         await BoardContext.Current.GetRepository<Active>().DeleteAsync(x => x.ForumID == forumId);
 
         await BoardContext.Current.GetRepository<WatchForum>().DeleteAsync(x => x.ForumID == forumId);
+        await BoardContext.Current.GetRepository<Draft>().DeleteAsync(x => x.ForumID == forumId);
+        await BoardContext.Current.GetRepository<ScheduledTopic>().DeleteAsync(x => x.ForumID == forumId);
         await BoardContext.Current.GetRepository<ForumReadTracking>().DeleteAsync(x => x.ForumID == forumId);
 
         // --- Delete topics, messages and attachments
@@ -481,6 +483,16 @@ internal class EfForumStore(IRepository<Forum> repository, IYafDbContextFactory 
             f => f.ForumID == oldForumId);
 
         await BoardContext.Current.GetRepository<WatchForum>().DeleteAsync(x => x.ForumID == oldForumId);
+
+        // the drafts of new topics in the old forum are drafts of the new forum
+        await BoardContext.Current.GetRepository<Draft>().UpdateOnlyAsync(
+            () => new Draft { ForumID = newForumId },
+            x => x.ForumID == oldForumId);
+
+        // the scheduled topics of the old forum are published in the new forum
+        await BoardContext.Current.GetRepository<ScheduledTopic>().UpdateOnlyAsync(
+            () => new ScheduledTopic { ForumID = newForumId },
+            x => x.ForumID == oldForumId);
         await BoardContext.Current.GetRepository<ForumReadTracking>().DeleteAsync(x => x.ForumID == oldForumId);
 
         // -- the links of moved topics to topics of the new forum are removed (they were shown next to the topic)

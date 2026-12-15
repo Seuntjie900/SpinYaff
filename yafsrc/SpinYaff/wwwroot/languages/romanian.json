@@ -759,6 +759,10 @@
             "#text": "Vizualizează/editează e-mailuri"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Vizualizează coada de e-mailuri"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Vizualizează/editează medalii"
           },
@@ -879,6 +883,10 @@
             "#text": "Editează utilizatorii ignorați și opțiunea de blocare"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Vizualizează calendarul"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Schimbă parola"
           },
@@ -979,12 +987,20 @@
             "#text": "Vizualizează lista membrilor"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Unește un subiect"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Vizualizează mesajele private"
           },
           {
             "@tag": "MESSAGEHISTORY",
             "#text": "Vizualizează istoricul unei postări"
+          },
+          {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Gestionează răspunsurile predefinite"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1017,6 +1033,14 @@
           {
             "@tag": "MYACHIEVEMENTS",
             "#text": "Își vizualizează realizările"
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Își vizualizează ciornele"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Își vizualizează marcajele"
           },
           {
             "@tag": "MYTOPICS",
@@ -1087,6 +1111,10 @@
             "#text": "Folosește căutarea"
           },
           {
+            "@tag": "SPLITTOPIC",
+            "#text": "Împarte un subiect"
+          },
+          {
             "@tag": "SUBSCRIPTIONS",
             "#text": "Vizualizează preferințele de notificare"
           },
@@ -1105,6 +1133,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Vizualizează informațiile despre mulțumiri"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Avertizează un membru"
           }
         ]
       },
@@ -1315,6 +1347,18 @@
             "#text": " cereri active pentru această adresă IP"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Mesaje"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Mesaje în ultimele 30 de zile"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Subiecte noi"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Aprobați utilizatorul"
           },
@@ -1395,6 +1439,18 @@
             "#text": "Statistici pentru"
           },
           {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-mail(uri) nu au putut fi trimise."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Serverul de e-mail limitează trimiterea, e-mailurile în așteptare vor fi trimise după {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Afișează coada de e-mailuri"
+          },
+          {
             "@tag": "MSG_MESSAGE_SEND",
             "#text": "E-mailul de verificare a fost retrimis utilizatorului."
           },
@@ -1457,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Subiecte pe zi:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Niciun mesaj în ultimele 30 de zile."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Cele mai active forumuri (30 de zile)"
           },
           {
             "@tag": "UP_TO_DATE",
@@ -2524,6 +2588,18 @@
             "#text": "1 săptămână"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Creează favicon-ul și pictogramele aplicației din acest logo"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Fundal"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Înlocuiește favicon-ul, pictogramele aplicației instalate și ecranele ei de pornire din dosarul assets. Sunt folosite de tot site-ul (toate forumurile)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Permiteți trimiterea rezumatului prin e-mail către utilizatori:"
           },
@@ -2656,6 +2732,14 @@
             "#text": "Elimină informațiile despre drepturile de autor și linkul către YAF din subsolul întregului domeniu al forumului."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Creează pictogramele aplicației"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Creează favicon-ul, pictogramele aplicației instalate și ecranele ei de pornire în dosarul assets din logo-ul actual al forumului. Sunt folosite de tot site-ul (toate forumurile)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Extinse"
           },
@@ -2674,6 +2758,34 @@
           {
             "@tag": "MSG_DIGEST_HOURS",
             "#text": "Numărul de ore dintre trimiterile rezumatului trebuie să fie cel puțin 1."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon-ul și pictogramele aplicației au fost create din el."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon-ul și pictogramele aplicației au fost create din logo-ul actual."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Favicon-ul și pictogramele aplicației nu au putut fi create, vezi jurnalul de evenimente."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Fișierul nu este o imagine pe care forumul o poate folosi. Alege o imagine PNG, JPG, GIF, WebP sau SVG."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Logo-ul actual nu este o imagine PNG, JPG, GIF sau WebP, pictogramele nu pot fi create din el. Încarcă mai întâi logo-ul ca o astfel de imagine."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Imaginea este prea mare, sunt permise cel mult {0} MB și {1} × {1} pixeli."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logo-ul a fost încărcat și este acum logo-ul forumului."
           },
           {
             "@tag": "MSG_SAVED",
@@ -2710,6 +2822,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Primește un utilizator un e-mail când i se acordă o medalie."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Încarcă logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Imaginea logo-ului"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "O imagine PNG, JPG, GIF, WebP sau SVG, cel mult {0} MB și {1} × {1} pixeli. Este salvată în dosarul images/Logos și devine logo-ul forumului."
           }
         ]
       },
@@ -3095,6 +3219,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Editați definiția profilului"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Vizibil pentru"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Cine vede valoarea în profil și în informațiile utilizatorului din mesaje. Membrul și administratorii o văd întotdeauna."
           }
         ]
       },
@@ -3412,6 +3544,26 @@
       {
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
+          {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Blocare subiecte după zile fără mesaj"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Subiectele fără mesaj nou în acest număr de zile sunt blocate automat (verificare în fiecare oră). Subiectele fixate și anunțurile rămân deschise. Gol sau 0: niciodată."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Niciodată"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Blocare subiecte rezolvate după zile"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "Subiectele cu un răspuns marcat sunt blocate automat la acest număr de zile după ultimul mesaj. Gol sau 0: niciodată."
+          },
           {
             "@tag": "CATEGORY",
             "#text": "Categorie:"
@@ -5122,6 +5274,46 @@
             "#text": "Dimensiunea maximă a avatarelor în octeți."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatarul utilizatorilor fără avatar:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Inițiale"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (stil GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixeli"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmură"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Inele"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Apus de soare"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Față"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Imaginea utilizatorilor care nu au un avatar propriu (încărcat sau din galerie). Fiecare utilizator primește mereu aceeași imagine."
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Permiteți încărcarea avatarelor:"
           },
@@ -5463,7 +5655,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Interzis"
+            "#text": "Doar administratorii"
           },
           {
             "@tag": "FORCE_SEARCHINDED",
@@ -5554,6 +5746,10 @@
             "#text": "Setări pentru notificările de sistem"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Membri noi"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Setări privind complexitatea parolei"
           },
@@ -5592,6 +5788,10 @@
           {
             "@tag": "HEADER_SYNDICATION",
             "#text": "Setări pentru fluxurile de sindicalizare"
+          },
+          {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Avertismente"
           },
           {
             "@tag": "HOST_ADVERTS",
@@ -5922,6 +6122,66 @@
             "#text": "Lungimea maximă permisă a numelui de utilizator sau a numelui afișat."
           },
           {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Limite pentru membrii noi împotriva roboților și a spammerilor. Administratorii și moderatorii nu sunt niciodată noi. Cu 0 pentru mesaje și zile nimeni nu este nou și limitele sunt oprite."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Nou timp de zile:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Un membru este nou atâtea zile după înregistrare (0: zilele nu contează)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Afișează limitele:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Membrii noi își văd limitele și când se încheie în partea de sus a paginilor (pot ascunde mesajul până la următoarea vizită)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Fără linkuri:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Membrii noi nu pot publica linkuri sau imagini de pe alte site-uri (în mesaje și semnătură)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Fără mesaje private:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Membrii noi nu pot trimite mesaje private."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Fără încărcări:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Membrii noi nu pot încărca atașamente."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Nou până la mesaje:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Un membru este nou cât timp are mai puține mesaje decât acest număr (0: mesajele nu contează)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Mesaje pe zi:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Cele mai multe subiecte și răspunsuri pe care un membru nou le poate scrie în 24 de ore (0: fără limită)."
+          },
+          {
             "@tag": "NOFOLLOW_LINKTAGS",
             "#text": "Utilizați eticheta \"NoFollow\" în linkuri:"
           },
@@ -6230,6 +6490,14 @@
             "#text": "Introduceți o valoare pozitivă sau negativă în minute între -720 și 720, dacă valoarea timpului UTC a serverului este incorectă:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Afișează calendarul:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Cine vede linkul Calendar în antet și calendarul cu evenimentele subiectelor."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Afișați discuțiile active:"
           },
@@ -6395,7 +6663,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Dacă este bifat, biblioteca „Time Ago” din browser va afișa utilizatorilor timpul relativ în locul orei UTC și/sau al orei imperfecte de pe server."
+            "#text": "Dacă este bifat, datele sunt afișate ca timp relativ (de ex. „acum 5 minute”), actualizat în browser fără reîncărcarea paginii, altfel ca dată și oră."
           },
           {
             "@tag": "SHOW_RENDERTIME",
@@ -6698,6 +6966,30 @@
             "#text": "Permiteți vizualizarea profilurilor altor utilizatori pentru:"
           },
           {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Zile în care contează punctele unui avertisment"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderatorul îl poate schimba la fiecare avertisment. 0: punctele contează mereu."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Zile de suspendare"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Zilele în care este suspendat un membru care a atins punctele de avertisment."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Puncte de avertisment care suspendă un membru"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Când punctele active ale avertismentelor unui membru ating acest număr, membrul este suspendat. 0: avertismentele nu suspendă niciodată."
+          },
+          {
             "@tag": "WELCOME_NOTIFICATION",
             "#text": "Trimiteți utilizatorului un mesaj de bun venit:"
           },
@@ -6846,6 +7138,127 @@
           {
             "@tag": "MSG_NO_RECIPIENTS",
             "#text": "Nimeni nu a primit e-mailul, rolul ales nu are utilizatori cu o adresă de e-mail."
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ștergeți acest e-mail? Nu va fi trimis."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Ștergeți toate e-mailurile eșuate? Nu vor fi trimise."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Pus în coadă"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Șterge e-mailurile eșuate"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Niciun e-mail"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Nu există e-mailuri în această listă."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Fiecare e-mail al forumului este salvat mai întâi aici și trimis în fundal. Un e-mail pe care serverul de e-mail nu îl poate prelua acum este retrimis mai târziu (timp de 3 zile), un e-mail pe care serverul îl refuză (de ex. o adresă necunoscută) eșuează imediat. E-mailurile trimise sunt păstrate 2 zile fără conținut, cele eșuate 30 de zile."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Ultima eroare"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} din {1} e-mailuri trimise în ultima oră (MaxMailsPerHour din configurația de e-mail)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "E-mailul a fost șters."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} e-mail(uri) eșuat(e) șters(e)."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "E-mailul nu poate fi retrimis, a fost deja trimis sau șters."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "E-mailul este în curs de trimitere."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-mail(uri) sunt în curs de trimitere."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Următoarea încercare"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Serverul de e-mail limitează trimiterea (de ex. limita pe oră a furnizorului): e-mailurile în așteptare vor fi trimise după {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Trimite acum"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Trimite toate acum"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Trimite acum e-mailurile în așteptare și pe cele eșuate (de ex. după corectarea setărilor de e-mail)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Trimis"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Stări"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Toate"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Eșuate"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "În așteptare"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Trimise"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Coada de e-mailuri"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Către"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Încercări"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} încercare/încercări"
           }
         ]
       },
@@ -8234,6 +8647,10 @@
             "#text": "E-mail"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Coada de e-mailuri"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Medalii"
           },
@@ -8746,6 +9163,59 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Adăugați mesajul la marcaje"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Mesajul a fost adăugat la marcaje."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Adăugat la marcaje"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Încă niciun marcaj"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Nu aveți marcaje. Faceți clic pe pictograma de marcaj de lângă numărul unui mesaj pentru a-l salva aici."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Notă"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Adăugați o notă (opțional)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Nota a fost salvată."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Eliminați marcajul"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Marcajul a fost eliminat."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Salvați nota"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Marcajele mele"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -8996,6 +9466,127 @@
         ]
       },
       {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Adaugă eveniment"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Data subiectului (o întâlnire, o lansare, ...): este afișată deasupra mesajelor și în calendar, membrii pot anunța că participă."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Adaugă în calendar"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Toată ziua (doar datele)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "și încă {0}"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Ești pe lista membrilor care participă."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Nu mai ești pe lista membrilor care participă."
+          },
+          {
+            "@tag": "END",
+            "#text": "Sfârșit (opțional)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Sfârșitul evenimentului este înaintea începutului."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Gol: evenimentul are doar un început."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Încheiat"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Eveniment"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Evenimentele lunii"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} participă:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Particip"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Locație (opțional)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "O adresă sau un link (de ex. o întâlnire online)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Introdu începutul evenimentului."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Luna următoare"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Nu există evenimente în această lună."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Încă nu participă nimeni."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Nu a participat nimeni."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Nu particip"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Luna anterioară"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Un subiect programat primește evenimentul după publicare: editează atunci primul mesaj."
+          },
+          {
+            "@tag": "START",
+            "#text": "Început"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Calendar"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Astăzi"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} au participat:"
+          }
+        ]
+      },
+      {
         "@name": "CALENDER",
         "Resource": [
           {
@@ -9045,6 +9636,63 @@
           {
             "@tag": "9",
             "#text": "septembrie"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Răspunsuri predefinite"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Răspunsuri pe care moderatorii le folosesc des. Pe pagina de răspuns, butonul \"Răspunsuri predefinite\" le inserează în mesaj."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Titlu"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Text"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Textul răspunsului (BB code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Adaugă răspuns predefinit"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Salvează"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Șterge"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Răspunsul predefinit a fost salvat."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Răspunsul predefinit a fost șters."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ștergeți răspunsul predefinit {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Un răspuns predefinit are nevoie de un titlu și de un text."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Un forum poate avea cel mult {0} răspunsuri predefinite."
           }
         ]
       },
@@ -11035,6 +11683,91 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ștergeți această ciornă?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Ștergeți acest subiect programat?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Publicați acest subiect acum?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Continuați să scrieți"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Ștergeți"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Ciorna a fost ștearsă."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Editare"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Înapoi la pagina de subiect nou (ca ciornă a forumului): modificați subiectul și alegeți din nou ora"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Nicio ciornă"
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Subiect nou în"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Nu aveți ciorne. Un subiect nou sau un răspuns este salvat ca ciornă în timp ce îl scrieți, până îl publicați."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(fără subiect)"
+          },
+          {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Va fi publicat pe"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Subiectul nu a putut fi publicat: nu mai puteți scrie în forum."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Publicați acum"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Răspuns la"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Salvată"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Subiectul programat a fost șters."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Subiecte programate"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Ciornele mele"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -11365,6 +12098,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Datele dumneavoastră"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Descarcă datele mele"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Descărcați o copie a datelor pe care forumul le păstrează despre dumneavoastră: contul și profilul, subiectele și mesajele, mesajele private, marcajele, ciornele, abonamentele, prietenii și fișierele încărcate. Primiți un fișier ZIP cu datele în format JSON și fișierele dumneavoastră."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Dezactivați autentificarea cu doi factori"
           },
@@ -11383,6 +12128,66 @@
           {
             "@tag": "INFO",
             "#text": "<li>Deschideți aplicația de autentificare și adăugați un cont nou</li><li>Scanați codul QR sau introduceți manual codul de configurare</li><li>Introduceți codul de validare din aplicația de autentificare</li><li>Faceți clic pe <i>Porniți autentificarea cu doi factori</i></li>"
+          },
+          {
+            "@tag": "PASSKEY",
+            "#text": "Cheie de acces"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Chei de acces"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Autentificare fără parolă: cu amprenta, fața sau PIN-ul dispozitivului sau cu o cheie de securitate. Cheia de acces rămâne pe dispozitiv, forumul păstrează doar cheia sa publică."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Adăugați o cheie de acces"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Cheia de acces a fost adăugată. Acum vă puteți autentifica cu ea."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Adăugată:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Cheia de acces nu a putut fi adăugată. Încercați din nou."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Ultima utilizare:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Puteți avea cel mult {0} chei de acces. Eliminați mai întâi una."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Numele noii chei de acces"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "de ex. Telefonul meu"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "niciodată"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Eliminare"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Cheia de acces a fost eliminată."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Acest browser nu acceptă chei de acces."
           },
           {
             "@tag": "SETTINGS_SAVED",
@@ -12093,7 +12898,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Unele subiecte sunt mai importante decât altele:</p>\r\n<ul>\r\n<li><strong>Subiectele fixate</strong> rămân în partea de sus a listei de subiecte a forumului lor, de ex. regulile sau întrebările frecvente ale forumului.</li>\r\n<li><strong>Anunțurile</strong> sunt informații importante, sunt afișate tot în partea de sus a listei de subiecte, marcate cu o insignă.</li>\r\n</ul>\r\n<p>Cine le poate crea stabilește administratorul (de obicei moderatorii și administratorii). Aceștia aleg acest lucru cu <strong>[[POSTMESSAGE.PRIORITY]]</strong> când scriu sau editează subiectul. Puteți răspunde la subiectele fixate și la anunțuri ca la orice alt subiect, cu excepția cazului în care subiectul este blocat.</p>\r\n<h3 class=\"h6 mt-3\">Anunțuri ale forumului</h3>\r\n<p>Administratorul poate afișa și un anunț pe fiecare pagină a forumului, de ex. pentru o lucrare de mentenanță planificată. Îl puteți închide cu butonul din dreapta lui.</p>"
+            "#text": "<p>Unele subiecte sunt mai importante decât altele:</p>\r\n<ul>\r\n<li><strong>Subiectele fixate</strong> rămân în partea de sus a listei de subiecte a forumului lor, de ex. regulile sau întrebările frecvente ale forumului.</li>\r\n<li><strong>Anunțurile</strong> sunt informații importante, sunt afișate tot în partea de sus a listei de subiecte, marcate cu o insignă.</li>\r\n</ul>\r\n<p>Cine le poate crea stabilește administratorul (de obicei moderatorii și administratorii). Aceștia aleg acest lucru cu <strong>[[POSTMESSAGE.PRIORITY]]</strong> când scriu sau editează subiectul. Puteți răspunde la subiectele fixate și la anunțuri ca la orice alt subiect, cu excepția cazului în care subiectul este blocat.</p><p>Cu <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> subiectul devine din nou un subiect normal la acea oră. Cu <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (în opțiunile unui subiect nou) scriu subiectul acum și acesta este publicat la ora aleasă; până atunci apare în <strong>[[TOOLBAR.MYDRAFTS]]</strong>, unde poate fi publicat imediat, editat sau șters.</p>\r\n<h3 class=\"h6 mt-3\">Anunțuri ale forumului</h3>\r\n<p>Administratorul poate afișa și un anunț pe fiecare pagină a forumului, de ex. pentru o lucrare de mentenanță planificată. Îl puteți închide cu butonul din dreapta lui.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12149,7 +12954,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Vă puteți edita și șterge propriile postări dacă forumul permite. Deschideți meniul postării (cele trei puncte din dreapta sus) și alegeți <strong>[[BUTTON.BUTTON_EDIT]]</strong> sau <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Acest lucru nu este posibil în subiectele blocate, iar administratorul îl poate limita la un număr de zile după publicare.</p>\r\n<h3 class=\"h6 mt-3\">Editarea</h3>\r\n<p>Pagina de editare este la fel ca pagina unei postări noi. Dacă ați deschis subiectul, îi puteți schimba și titlul, descrierea și etichetele. Introduceți un <strong>[[POSTMESSAGE.EDITREASON]]</strong> pentru a le spune cititorilor ce ați schimbat.</p>\r\n<p>Dacă editați o postare la ceva timp după ce ați publicat-o, postarea arată cine a editat-o, când și de ce. Versiunile anterioare sunt păstrate, consultați <a href=\"[[help:history]]\">Istoricul postării</a>. Și moderatorii vă pot edita postările, caz în care postarea arată că a fost editată de un moderator.</p>\r\n<h3 class=\"h6 mt-3\">Ștergerea</h3>\r\n<p>Introduceți un <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> și faceți clic pe <strong>[[DELETEMESSAGE.DELETE]]</strong>. Postarea nu este eliminată definitiv: locul ei din subiect arată că a fost ștearsă. O puteți restaura cu <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> din același meniu, cu excepția cazului în care a fost ștearsă de un moderator.</p>\r\n<p>Doar moderatorii pot șterge subiecte întregi și doar administratorii pot elimina definitiv postări.</p>"
+            "#text": "<p>Vă puteți edita și șterge propriile postări dacă forumul permite. Deschideți meniul postării (cele trei puncte din dreapta sus) și alegeți <strong>[[BUTTON.BUTTON_EDIT]]</strong> sau <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Acest lucru nu este posibil în subiectele blocate, iar administratorul îl poate limita la un număr de zile după publicare.</p>\r\n<h3 class=\"h6 mt-3\">Editarea</h3>\r\n<p>Pagina de editare este la fel ca pagina unei postări noi. Dacă ați deschis subiectul, îi puteți schimba și titlul, descrierea și etichetele. Introduceți un <strong>[[POSTMESSAGE.EDITREASON]]</strong> pentru a le spune cititorilor ce ați schimbat.</p>\r\n<p>Dacă editați o postare la ceva timp după ce ați publicat-o, postarea arată cine a editat-o, când și de ce. Versiunile anterioare sunt păstrate, consultați <a href=\"[[help:history]]\">Istoricul postării</a>. Și moderatorii vă pot edita postările, caz în care postarea arată că a fost editată de un moderator.</p><h3 class=\"h6 mt-3\">Mesaje wiki</h3><p>Cu <strong>[[POSTS.WIKI_MAKE]]</strong> în meniul mesajului dvs. (moderatorii: al oricărui mesaj) orice membru care poate răspunde în forum poate edita mesajul, de ex. o listă de linkuri sau un ghid pe care membrii îl țin la zi. Mesajul afișează insigna <strong>[[POSTS.WIKI]]</strong> și numele membrului care l-a editat ultimul; toate versiunile se păstrează în istoricul mesajului. Titlul și etichetele subiectului rămân la autorul subiectului și la moderatori.</p>\r\n<h3 class=\"h6 mt-3\">Ștergerea</h3>\r\n<p>Introduceți un <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> și faceți clic pe <strong>[[DELETEMESSAGE.DELETE]]</strong>. Postarea nu este eliminată definitiv: locul ei din subiect arată că a fost ștearsă. O puteți restaura cu <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> din același meniu, cu excepția cazului în care a fost ștearsă de un moderator.</p>\r\n<p>Doar moderatorii pot șterge subiecte întregi și doar administratorii pot elimina definitiv postări.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12165,7 +12970,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Deschideți <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> din meniul utilizatorului (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Introduceți noua adresă și <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumul trimite un link la noua adresă, iar adresa este schimbată când faceți clic pe el. Adresa dumneavoastră de e-mail nu este niciodată afișată altor membri.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - nu apăreți în lista membrilor online (dacă forumul permite).</li>\r\n<li>Fluxul de activitate - notificările dumneavoastră despre mențiuni, citate și reacții, consultați <a href=\"[[help:popups]]\">Notificări</a>.</li>\r\n<li>Fusul orar, opțiunea <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> și (dacă forumul permite) tema și limba, consultați <a href=\"[[help:appearance]]\">Aspect și limbă</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Autentificarea cu doi factori</h3>\r\n<p>Activați sau dezactivați autentificarea cu doi factori, consultați <a href=\"[[help:login]]\">Autentificare și securitatea contului</a>.</p>"
+            "#text": "<p>Deschideți <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> din meniul utilizatorului (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Introduceți noua adresă și <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumul trimite un link la noua adresă, iar adresa este schimbată când faceți clic pe el. Adresa dumneavoastră de e-mail nu este niciodată afișată altor membri.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - nu apăreți în lista membrilor online (dacă forumul permite).</li>\r\n<li>Fluxul de activitate - notificările dumneavoastră despre mențiuni, citate și reacții, consultați <a href=\"[[help:popups]]\">Notificări</a>.</li>\r\n<li>Fusul orar, opțiunea <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> și (dacă forumul permite) tema și limba, consultați <a href=\"[[help:appearance]]\">Aspect și limbă</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Autentificarea cu doi factori</h3>\r\n<p>Activați sau dezactivați autentificarea cu doi factori, consultați <a href=\"[[help:login]]\">Autentificare și securitatea contului</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> vă oferă o copie a tuturor datelor pe care forumul le păstrează despre dumneavoastră, de ex. pentru a le păstra sau a le muta la alt serviciu. Fișierul ZIP conține data.json cu contul, profilul, subiectele, mesajele, mesajele private și setările dumneavoastră, precum și fișierele încărcate.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12197,7 +13002,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Faceți clic pe <strong>[[TOOLBAR.LOGIN]]</strong> în antet și introduceți numele de utilizator sau adresa de e-mail și parola.</p>\r\n<p>Dacă bifați <strong>[[LOGIN.AUTO]]</strong>, rămâneți autentificat timp de o lună pe acest computer, chiar și după ce închideți browserul. Nu folosiți această opțiune pe un computer folosit și de alte persoane. Fără ea, sunteți deconectat când închideți browserul. Pentru a vă deconecta, deschideți meniul utilizatorului din dreapta sus și faceți clic pe <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Autentificarea cu doi factori</h3>\r\n<p>Autentificarea cu doi factori vă protejează contul chiar dacă cineva vă cunoaște parola: la autentificare, forumul cere și un cod dintr-o aplicație de autentificare de pe telefonul dumneavoastră.</p>\r\n<ol>\r\n<li>Deschideți <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (meniul utilizatorului, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Faceți clic pe <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Adăugați un cont nou în aplicația de autentificare (de ex. Microsoft Authenticator, Google Authenticator) scanând codul QR sau introducând <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Introduceți codul afișat de aplicație pentru confirmare.</li>\r\n</ol>\r\n<p>De acum înainte, autentificarea cere codul din aplicație după parolă (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). O puteți dezactiva pe aceeași pagină cu <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Siguranța contului</h3>\r\n<ul>\r\n<li>Folosiți o parolă pe care nu o folosiți în altă parte. O puteți schimba cu <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumul nu vă cere niciodată parola prin e-mail sau prin mesaj privat.</li>\r\n<li>Dacă v-ați uitat parola, consultați <a href=\"[[help:recover]]\">Recuperarea parolei pierdute</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">După mai multe parole greșite, contul este blocat pentru câteva minute.</p>"
+            "#text": "<p>Faceți clic pe <strong>[[TOOLBAR.LOGIN]]</strong> în antet și introduceți numele de utilizator sau adresa de e-mail și parola.</p>\r\n<p>Dacă bifați <strong>[[LOGIN.AUTO]]</strong>, rămâneți autentificat timp de o lună pe acest computer, chiar și după ce închideți browserul. Nu folosiți această opțiune pe un computer folosit și de alte persoane. Fără ea, sunteți deconectat când închideți browserul. Pentru a vă deconecta, deschideți meniul utilizatorului din dreapta sus și faceți clic pe <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Autentificarea cu doi factori</h3>\r\n<p>Autentificarea cu doi factori vă protejează contul chiar dacă cineva vă cunoaște parola: la autentificare, forumul cere și un cod dintr-o aplicație de autentificare de pe telefonul dumneavoastră.</p>\r\n<ol>\r\n<li>Deschideți <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (meniul utilizatorului, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Faceți clic pe <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Adăugați un cont nou în aplicația de autentificare (de ex. Microsoft Authenticator, Google Authenticator) scanând codul QR sau introducând <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Introduceți codul afișat de aplicație pentru confirmare.</li>\r\n</ol>\r\n<p>De acum înainte, autentificarea cere codul din aplicație după parolă (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). O puteți dezactiva pe aceeași pagină cu <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>O cheie de acces vă autentifică fără parolă: cu amprenta, fața sau PIN-ul telefonului sau calculatorului, ori cu o cheie de securitate. Adăugați una în <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> cu <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (parola este cerută o dată), apoi faceți clic pe <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> pe pagina de autentificare. O cheie de acces nu poate fi ghicită sau furată prin phishing, așa că forumul nu cere după ea un cod de autentificare în doi pași. Eliminați cheia de acces a unui dispozitiv pierdut pe aceeași pagină.</p>\n<h3 class=\"h6 mt-3\">Siguranța contului</h3>\r\n<ul>\r\n<li>Folosiți o parolă pe care nu o folosiți în altă parte. O puteți schimba cu <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumul nu vă cere niciodată parola prin e-mail sau prin mesaj privat.</li>\r\n<li>Dacă v-ați uitat parola, consultați <a href=\"[[help:recover]]\">Recuperarea parolei pierdute</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">După mai multe parole greșite, contul este blocat pentru câteva minute.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -12241,7 +13046,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorii văd <strong>[[TOOLBAR.MODERATE]]</strong> în antet. Pagina enumeră forumurile pe care le moderați, cu numărul de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> și <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>În forumurile moderate (și pentru membrii ale căror postări trebuie verificate), postările noi sunt afișate doar după ce un moderator le-a aprobat. Verificați postarea și faceți clic pe <strong>[[MODERATE_FORUM.APPROVE]]</strong> sau ștergeți-o.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista afișează postările raportate, cu motivele și cu cine le-a raportat. Citiți postarea (și istoricul ei, dacă a fost editată), luați măsuri dacă este nevoie (editați sau ștergeți postarea, discutați cu autorul) și faceți clic pe <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionarea subiectelor</h3>\r\n<ul>\r\n<li>Într-un subiect, <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferă <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> și <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un subiect mutat poate lăsa un link în forumul vechi timp de câteva zile.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumeră toate subiectele unui forum: selectați mai multe și blocați-le, mutați-le sau ștergeți-le deodată.</li>\r\n<li>Subiectele fixate și anunțurile se setează cu <strong>[[POSTMESSAGE.PRIORITY]]</strong> când editați prima postare, subiectele persistente (nu sunt eliminate de curățarea automată) cu <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionarea postărilor</h3>\r\n<ul>\r\n<li>Puteți edita și șterge postările altor membri. Când ștergeți o postare, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> șterge și răspunsurile la aceasta.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> din meniul unei postări o mută în alt subiect sau o separă într-un subiect nou (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>În <a href=\"[[help:history]]\">istoricul postării</a> puteți restaura o versiune anterioară a unei postări.</li>\r\n<li>Puteți răspunde și edita în subiectele blocate, iar postările dumneavoastră nu sunt verificate pentru spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">În funcție de setări, moderatorii văd și adresele IP ale postărilor. Membrii sunt editați, suspendați și interziși de administratori.</p>"
+            "#text": "<p>Moderatorii văd <strong>[[TOOLBAR.MODERATE]]</strong> în antet. Pagina enumeră forumurile pe care le moderați, cu numărul de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> și <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>În forumurile moderate (și pentru membrii ale căror postări trebuie verificate), postările noi sunt afișate doar după ce un moderator le-a aprobat. Verificați postarea și faceți clic pe <strong>[[MODERATE_FORUM.APPROVE]]</strong> sau ștergeți-o.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Lista afișează postările raportate, cu motivele și cu cine le-a raportat. Citiți postarea (și istoricul ei, dacă a fost editată), luați măsuri dacă este nevoie (editați sau ștergeți postarea, discutați cu autorul) și faceți clic pe <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionarea subiectelor</h3>\r\n<ul>\r\n<li>Într-un subiect, <strong>[[POSTS.MANAGE_TOPIC]]</strong> oferă <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> și <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un subiect mutat poate lăsa un link în forumul vechi timp de câteva zile.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> mută toate mesajele subiectului în alt subiect (sortate după dată), <strong>[[SPLITTOPIC.TITLE]]</strong> mută mesajele selectate într-un subiect nou sau în altul. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> din meniul unui mesaj selectează acel mesaj și pe cele următoare.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumeră toate subiectele unui forum: selectați mai multe și blocați-le, mutați-le sau ștergeți-le deodată.</li>\r\n<li>Subiectele fixate și anunțurile se setează cu <strong>[[POSTMESSAGE.PRIORITY]]</strong> când editați prima postare, subiectele persistente (nu sunt eliminate de curățarea automată) cu <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionarea postărilor</h3>\r\n<ul>\r\n<li>Puteți edita și șterge postările altor membri. Când ștergeți o postare, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> șterge și răspunsurile la aceasta.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> din meniul unei postări o mută în alt subiect sau o separă într-un subiect nou (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>În <a href=\"[[help:history]]\">istoricul postării</a> puteți restaura o versiune anterioară a unei postări.</li>\r\n<li>Puteți răspunde și edita în subiectele blocate, iar postările dumneavoastră nu sunt verificate pentru spam.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> din meniul unui mesaj avertizează autorul cu un motiv și puncte; avertismentul este afișat sub mesaj pentru moderatori și autor. Punctele contează până la expirarea avertismentului, iar când ating limita forumului membrul este suspendat.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">În funcție de setări, moderatorii văd și adresele IP ale postărilor. Membrii sunt editați, suspendați și interziși de administratori.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -12305,7 +13110,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Membrii găsesc postările noi din toate forumurile în <strong>[[TOOLBAR.MYTOPICS]]</strong> din meniul utilizatorului. Pagina are patru file:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - subiectele cu postări noi de la ultima dumneavoastră vizită.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - subiectele care nu au încă niciun răspuns.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - subiectele pe care le urmăriți.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - subiectele pe care le-ați deschis.</li>\r\n</ul>\r\n<p>Cu filtrul de timp alegeți perioada, de ex. ultima oră, ultima săptămână sau toate subiectele. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marchează toate subiectele ca citite.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> de pe pagina de start afișează cele mai recente postări din toate forumurile, și pentru vizitatori.</p>"
+            "#text": "<p>Membrii găsesc postările noi din toate forumurile în <strong>[[TOOLBAR.MYTOPICS]]</strong> din meniul utilizatorului. Pagina are cinci file:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - subiectele cu postări noi de la ultima dumneavoastră vizită.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - subiectele cu mesaje pe care nu le-ați citit încă (din ultima lună, alegeți altă perioadă cu filtrul); butonul <strong>[[MYTOPICS.UNREADTOPICS]]</strong> de pe pagina de start deschide această listă. Un subiect se deschide la primul mesaj necitit.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - subiectele care nu au încă niciun răspuns.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - subiectele pe care le urmăriți.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - subiectele pe care le-ați deschis.</li>\r\n</ul>\r\n<p>Cu filtrul de timp alegeți perioada, de ex. ultima oră, ultima săptămână sau toate subiectele. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marchează toate subiectele ca citite.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> de pe pagina de start afișează cele mai recente postări din toate forumurile, și pentru vizitatori.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -12341,7 +13146,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Deschideți forumul căruia îi aparține subiectul și faceți clic pe <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Dacă nu vedeți butonul, nu aveți dreptul să deschideți subiecte în acest forum (sau nu sunteți autentificat).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - titlul subiectului, este obligatoriu. În timp ce scrieți, forumul afișează <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, poate că întrebarea dumneavoastră a primit deja răspuns.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - o descriere scurtă opțională.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - cuvinte-cheie opționale, ceilalți membri pot găsi subiectele după etichetele lor.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - doar pentru membrii care au acest drept, consultați <a href=\"[[help:anounce]]\">Anunțuri și subiecte fixate</a>.</li>\r\n<li>Mesajul propriu-zis, în editor.</li>\r\n</ul>\r\n<p>În <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puteți adăuga un sondaj (<strong>[[POLLEDIT.POLLADD]]</strong>, consultați <a href=\"[[help:polls]]\">Sondaje</a>) și puteți urmări subiectul (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Faceți clic pe <strong>[[POSTMESSAGE.PREVIEW]]</strong> pentru a verifica postarea și pe <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pentru a o publica.</p>\r\n<h3 class=\"h6 mt-3\">Editorul</h3>\r\n<p>În funcție de forum, editorul afișează formatarea în timp ce scrieți, sau codurile BB (etichete scurte precum <code>[b]aldin[/b]</code>). Butoanele barei de instrumente formatează textul: selectați textul și faceți clic pe buton, de ex. pentru text aldin, un link, un citat sau o listă. Toate codurile BB și rezultatul lor sunt enumerate în <a href=\"[[help:bbcodes]]\">Coduri BB</a>.</p>\r\n<ul>\r\n<li>Tastați <code>@</code> și un nume pentru a menționa un membru, consultați <a href=\"[[help:mentions]]\">Mențiuni și etichete</a>.</li>\r\n<li>Fișierele și imaginile se adaugă cu butonul de atașare, consultați <a href=\"[[help:attachments]]\">Atașamente și imagini</a>.</li>\r\n<li>În editorul de coduri BB, Ctrl+B, Ctrl+I și Ctrl+U formatează textul selectat, Ctrl+Enter trimite postarea.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bine de știut</h3>\r\n<ul>\r\n<li>Vizitatorii (dacă au voie să posteze) introduc un nume în <strong>[[POSTMESSAGE.FROM]]</strong>, care nu poate fi numele unui membru.</li>\r\n<li>Pentru a preveni spamul, trebuie să așteptați câteva secunde între două postări, iar o postare are o lungime maximă.</li>\r\n<li>În unele forumuri, postările sunt verificate mai întâi de un moderator. Postarea dumneavoastră este afișată după ce a fost aprobată.</li>\r\n</ul>"
+            "#text": "<p>Deschideți forumul căruia îi aparține subiectul și faceți clic pe <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Dacă nu vedeți butonul, nu aveți dreptul să deschideți subiecte în acest forum (sau nu sunteți autentificat).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - titlul subiectului, este obligatoriu. În timp ce scrieți, forumul afișează <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, poate că întrebarea dumneavoastră a primit deja răspuns.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - o descriere scurtă opțională.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - cuvinte-cheie opționale, ceilalți membri pot găsi subiectele după etichetele lor.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - doar pentru membrii care au acest drept, consultați <a href=\"[[help:anounce]]\">Anunțuri și subiecte fixate</a>.</li>\r\n<li>Mesajul propriu-zis, în editor.</li>\r\n</ul>\r\n<p>În <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puteți adăuga un sondaj (<strong>[[POLLEDIT.POLLADD]]</strong>, consultați <a href=\"[[help:polls]]\">Sondaje</a>) și puteți urmări subiectul (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Faceți clic pe <strong>[[POSTMESSAGE.PREVIEW]]</strong> pentru a verifica postarea și pe <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pentru a o publica.</p>\r\n<h3 class=\"h6 mt-3\">Editorul</h3>\r\n<p>În funcție de forum, editorul afișează formatarea în timp ce scrieți, sau codurile BB (etichete scurte precum <code>[b]aldin[/b]</code>). Butoanele barei de instrumente formatează textul: selectați textul și faceți clic pe buton, de ex. pentru text aldin, un link, un citat sau o listă. Toate codurile BB și rezultatul lor sunt enumerate în <a href=\"[[help:bbcodes]]\">Coduri BB</a>.</p>\r\n<ul>\r\n<li>Tastați <code>@</code> și un nume pentru a menționa un membru, consultați <a href=\"[[help:mentions]]\">Mențiuni și etichete</a>.</li>\r\n<li>Fișierele și imaginile se adaugă cu butonul de atașare, consultați <a href=\"[[help:attachments]]\">Atașamente și imagini</a>.</li>\r\n<li>În editorul de coduri BB, Ctrl+B, Ctrl+I și Ctrl+U formatează textul selectat, Ctrl+Enter trimite postarea.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Evenimente și calendarul</h3>\n<p>Cu <strong>[[CALENDAR.ADD_EVENT]]</strong> în opțiunile de sub editor un subiect nou primește o dată, de ex. o întâlnire sau o lansare: începutul, un sfârșit opțional, <strong>[[CALENDAR.ALL_DAY]]</strong> și o locație (o adresă sau un link). Evenimentul este afișat deasupra mesajelor în fusul tău orar; membrii anunță că participă cu <strong>[[CALENDAR.IM_GOING]]</strong>, iar <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> îl descarcă pentru aplicația ta de calendar. <strong>[[TOOLBAR.CALENDAR]]</strong> din antet afișează pe luni evenimentele tuturor forumurilor pe care le poți citi. Autorul subiectului și moderatorii modifică sau elimină evenimentul când editează primul mesaj.</p>\n<h3 class=\"h6 mt-3\">Bine de știut</h3>\r\n<ul><li>În timp ce scrieți un subiect sau un răspuns, acesta este salvat ca ciornă (nu pentru vizitatori). Când deschideți din nou pagina, ciorna este restaurată; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> de sub editor o elimină. <strong>[[TOOLBAR.MYDRAFTS]]</strong> din meniul de utilizator afișează toate ciornele dvs.</li>\r\n<li>Vizitatorii (dacă au voie să posteze) introduc un nume în <strong>[[POSTMESSAGE.FROM]]</strong>, care nu poate fi numele unui membru.</li>\r\n<li>Pentru a preveni spamul, trebuie să așteptați câteva secunde între două postări, iar o postare are o lungime maximă.</li>\r\n<li>În unele forumuri, postările sunt verificate mai întâi de un moderator. Postarea dumneavoastră este afișată după ce a fost aprobată.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -12393,7 +13198,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Pentru a răspunde la un subiect, faceți clic pe <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> deasupra sau dedesubtul postărilor, sau pe <strong>[[BUTTON.BUTTON_REPLY]]</strong> sub o postare. Pagina de răspuns afișează sub editor <strong>[[POSTMESSAGE.LAST10]]</strong> din subiect, ca să le puteți citi în timp ce scrieți.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Pentru un răspuns scurt folosiți caseta de răspuns rapid de sub postări, sau butonul <strong>[[POSTS.QUICKREPLY]]</strong> al unei postări. Scrieți textul și faceți clic pe <strong>[[COMMON.POST]]</strong>. Pentru editorul complet (de ex. pentru a atașa fișiere) faceți clic pe <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citarea</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> sub o postare începe un răspuns cu textul acestei postări ca citat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> adună mai multe postări, și de pe alte pagini ale subiectului. Apoi faceți clic pe <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> la una dintre ele, iar răspunsul citează toate postările adunate.</li>\r\n<li>Pentru a cita doar o parte, selectați textul din postare, faceți clic dreapta pe el și alegeți <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Deasupra unui citat apare cine l-a scris, iar pictograma de lângă nume deschide postarea citată. Un citat într-un citat într-un citat este restrâns: faceți clic pe titlul său pentru a-l afișa.</li>\r\n</ul>\r\n<p>Scurtați citatele lungi la partea la care răspundeți. Membrul citat este notificat.</p>\r\n<p>Puteți răspunde doar dacă aveți dreptul în acest forum, și nu într-un subiect blocat. Vizitatorii pot răspunde doar dacă forumul permite.</p>"
+            "#text": "<p>Pentru a răspunde la un subiect, faceți clic pe <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> deasupra sau dedesubtul postărilor, sau pe <strong>[[BUTTON.BUTTON_REPLY]]</strong> sub o postare. Pagina de răspuns afișează sub editor <strong>[[POSTMESSAGE.LAST10]]</strong> din subiect, ca să le puteți citi în timp ce scrieți.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Pentru un răspuns scurt folosiți caseta de răspuns rapid de sub postări, sau butonul <strong>[[POSTS.QUICKREPLY]]</strong> al unei postări. Scrieți textul și faceți clic pe <strong>[[COMMON.POST]]</strong>. Pentru editorul complet (de ex. pentru a atașa fișiere) faceți clic pe <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citarea</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> sub o postare începe un răspuns cu textul acestei postări ca citat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> adună mai multe postări, și de pe alte pagini ale subiectului. Apoi faceți clic pe <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> la una dintre ele, iar răspunsul citează toate postările adunate.</li>\r\n<li>Pentru a cita doar o parte, selectați textul din postare, faceți clic dreapta pe el și alegeți <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Deasupra unui citat apare cine l-a scris, iar pictograma de lângă nume deschide postarea citată. Un citat într-un citat într-un citat este restrâns: faceți clic pe titlul său pentru a-l afișa.</li>\r\n</ul>\r\n<p>Scurtați citatele lungi la partea la care răspundeți. Membrul citat este notificat.</p>\r\n<p>Puteți răspunde doar dacă aveți dreptul în acest forum, și nu într-un subiect blocat. Vizitatorii pot răspunde doar dacă forumul permite. Unele forumuri își blochează automat subiectele după câteva zile fără mesaj nou sau la câteva zile după ce au fost rezolvate.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -12461,7 +13266,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Bara de sub titlul unui subiect conține instrumentele subiectului:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - trimite cuiva prin e-mail un link către subiect (doar membrii).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copiază adresa subiectului, de ex. pentru a pune un link către el pe alt site.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - sunteți notificat despre răspunsurile noi, consultați <a href=\"[[help:subscriptions]]\">Urmărirea subiectelor și forumurilor</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - afișează subiectul într-o versiune pentru imprimare.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - fluxul subiectului, dacă forumul oferă fluxuri, consultați <a href=\"[[help:rss]]\">Fluxuri</a>.</li>\r\n</ul>\r\n<p>Moderatorii văd și <strong>[[POSTS.MANAGE_TOPIC]]</strong> pentru a muta, bloca sau șterge subiectul, consultați <a href=\"[[help:moderating]]\">Ghidul moderatorului</a>.</p>"
+            "#text": "<p>Bara de sub titlul unui subiect conține instrumentele subiectului:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - trimite cuiva prin e-mail un link către subiect (doar membrii).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copiază adresa subiectului, de ex. pentru a pune un link către el pe alt site.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - sunteți notificat despre răspunsurile noi, consultați <a href=\"[[help:subscriptions]]\">Urmărirea subiectelor și forumurilor</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - afișează subiectul într-o versiune pentru imprimare.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - fluxul subiectului, dacă forumul oferă fluxuri, consultați <a href=\"[[help:rss]]\">Fluxuri</a>.</li>\r\n</ul><p>Pentru a salva un singur mesaj pentru mai târziu, faceți clic pe pictograma de marcaj de lângă numărul mesajului (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> din meniul de utilizator afișează mesajele marcate; acolo puteți adăuga o notă fiecăruia sau îl puteți elimina.</p>\r\n<p>Moderatorii văd și <strong>[[POSTS.MANAGE_TOPIC]]</strong> pentru a muta, bloca sau șterge subiectul, consultați <a href=\"[[help:moderating]]\">Ghidul moderatorului</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -12890,6 +13695,18 @@
             "#text": "Nu aveți încă un cont?"
           },
           {
+            "@tag": "OR",
+            "#text": "sau"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Autentificarea cu cheia de acces a eșuat. Încercați din nou sau folosiți parola."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Autentificare cu o cheie de acces"
+          },
+          {
             "@tag": "PASSWORD",
             "#text": "Parola:"
           },
@@ -13029,6 +13846,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Nume Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Uniți acest subiect cu subiectul selectat? Acțiunea nu poate fi anulată."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Toate mesajele acestui subiect sunt mutate în subiectul ales și sortate după dată. Urmăritorii, etichetele și ciornele de răspuns se mută odată cu ele, la fel sondajul și răspunsul dacă celălalt subiect nu are."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Lăsați în acest forum un link către celălalt subiect"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Uniți subiectele"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Subiectul a fost unit."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Selectați subiectul cu care se unește."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Zile de păstrare a linkului:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} mesaje"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forumul celuilalt subiect:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Uniți cu subiectul:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Uniți subiectul"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Uniți acest subiect cu alt subiect"
           }
         ]
       },
@@ -13349,12 +14219,32 @@
             "#text": "Postare aprobată."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} mesaj(e) aprobat(e)."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Aprobă"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Ștergeți această postare?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "membru din {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} mesaje"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Ștergeți această postare din subiectul {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Ștergeți mesajele selectate?"
           },
           {
             "@tag": "COPYOVER",
@@ -13369,12 +14259,32 @@
             "#text": "Postare ștearsă."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} mesaj(e) șters(e)."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Șterge"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Istoric"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Postarea a fost modificată!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Membru nou"
+          },
+          {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} notă/note"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Trebuie să selectați cel puțin un mesaj."
           },
           {
             "@tag": "NUMBERREPORTED",
@@ -13532,6 +14442,10 @@
             "#text": "Niciun subiect"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Ați citit toate subiectele din perioada aleasă."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "ultima zi"
           },
@@ -13616,12 +14530,93 @@
             "#text": "Subiecte fără răspuns"
           },
           {
+            "@tag": "UNREADTOPICS",
+            "#text": "Subiecte necitite"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Subiecte cu mesaje pe care nu le-ați citit încă"
+          },
+          {
             "@tag": "VIEWS",
             "#text": "Vizualizări"
           },
           {
             "@tag": "WATCHTOPICS",
             "#text": "Subiecte urmărite"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Ca membru nou nu puteți încă publica linkuri sau imagini de pe alte site-uri. Vă rugăm să le eliminați."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Ascunde până la următoarea vizită"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Limitele se încheie când ai {0} mesaje (ai {1}), dar nu înainte de {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Limitele se încheie pe {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Limitele se încheie când ai {0} mesaje (ai {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Membru nou"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Te rugăm să nu publici încă linkuri sau imagini de pe alte site-uri, un mesaj cu un link este respins. Asta se aplică și semnăturii tale."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Încă fără linkuri"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Acesta nu este un avertisment și nu ai greșit cu nimic. Fiecare membru nou vede acest mesaj."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Poți trimite mesaje private altor membri după ce nu mai ești nou."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Încă fără mesaje private"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Poți scrie {0} subiecte și răspunsuri în 24 de ore. Acum mai ai {1}."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} mesaje pe zi"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Bun venit, {0}! Cât timp ești nou, se aplică câteva limite"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Poți încărca fișiere la mesajele tale după ce nu mai ești nou."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Încă fără atașamente"
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Ca membru nou puteți scrie {0} mesaje în 24 de ore. Încercați din nou mai târziu."
           }
         ]
       },
@@ -13852,6 +14847,22 @@
             "#text": "Descriere:"
           },
           {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Renunțați la ciornă"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "S-a renunțat la ciornă."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Ciorna dvs. din {0} a fost restaurată."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Ciornă salvată la {0}"
+          },
+          {
             "@tag": "EDIT",
             "#text": "Editați postarea"
           },
@@ -13922,6 +14933,14 @@
           {
             "@tag": "PRIORITY",
             "#text": "Prioritate:"
+          },
+          {
+            "@tag": "PRIORITY_END",
+            "#text": "Fixat până la"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Opțional (în fusul dvs. orar): apoi subiectul devine din nou un subiect normal."
           },
           {
             "@tag": "REPLY",
@@ -14015,6 +15034,10 @@
           {
             "@tag": "CONFIRM_REPORTPOST",
             "#text": "Sigur doriți să raportați această postare?"
+          },
+          {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "de {0}"
           },
           {
             "@tag": "EDIT_REASON",
@@ -14137,6 +15160,10 @@
             "#text": "Gestionați subiectul"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Subiectul este marcat ca necitit."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Marcați ca răspuns"
           },
@@ -14151,6 +15178,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Marcați această postare ca răspuns"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Marchează subiectul ca necitit"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Marchează ca necitit de aici"
           },
           {
             "@tag": "MESSAGE_ANSWER",
@@ -14363,6 +15398,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Urmăriți acest subiect"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Mesaj wiki: orice membru care poate răspunde în acest forum îl poate edita"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Mesajul este acum un mesaj wiki: orice membru care poate răspunde în acest forum îl poate edita."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Transformă în mesaj wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Elimină wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Mesajul este din nou un mesaj normal."
           }
         ]
       },
@@ -14372,6 +15431,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Mesaj:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Publicare mai târziu"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Opțional (în fusul dvs. orar): subiectul este publicat la această oră, până atunci apare în Ciornele mele."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Ora publicării trebuie să fie în viitor."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Subiectul va fi publicat pe {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",
@@ -14506,6 +15581,38 @@
           {
             "@tag": "MONTH",
             "#text": "lună"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Doar moderatorii și administratorii văd aceste note, membrul nu."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Notele moderatorilor"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Adaugă notă"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Nota a fost adăugată."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Nota a fost ștearsă."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Ștergeți această notă?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "O notă despre acest membru pentru ceilalți moderatori"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Utilizator șters"
           },
           {
             "@tag": "NUMPOSTS",
@@ -15493,6 +16600,83 @@
         ]
       },
       {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Creați subiectul"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "șters"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Primul mesaj, rămâne în subiect"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Împărțiți subiectul de aici"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Selectați mesajele de mutat. Primul mesaj rămâne în acest subiect."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Mutați mesajele"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Într-un subiect nou"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Selectați cel puțin un mesaj."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Introduceți titlul noului subiect."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Selectați subiectul în care se mută mesajele."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "În alt subiect"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forumul subiectului nou sau al celuilalt subiect:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Selectați subiectul:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} mesaje selectate"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} mesaje au fost mutate."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Titlul noului subiect:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Împărțiți subiectul"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Mutați mesaje din acest subiect într-un subiect nou sau în altul"
+          }
+        ]
+      },
+      {
         "@name": "SUBSCRIPTIONS",
         "Resource": [
           {
@@ -15829,6 +17013,14 @@
             "#text": "({0} în așteptare)"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Calendar"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Afișează evenimentele subiectelor într-un calendar."
+          },
+          {
             "@tag": "DISABLED_REGISTER",
             "#text": " Înregistrările noi sunt dezactivate."
           },
@@ -15915,6 +17107,22 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Afișează pagina cu toate albumele dumneavoastră."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Ciornele mele"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Subiectele și răspunsurile noi pe care nu le-ați publicat încă"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Marcajele mele"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Mesajele pe care le-ați salvat pentru mai târziu"
           },
           {
             "@tag": "MYNOTIFY_TITLE",
@@ -16136,6 +17344,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Ieri[/b] la {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} puncte de avertisment active"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Eliminați acest avertisment? Punctele sale nu mai contează."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Expirat"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Expiră"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Punctele contează timp de (zile)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: punctele contează mereu."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Avertismentele membrului"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Punctele contează timp de {0} zile."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Punctele nu expiră."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Ați primit un avertisment pentru mesajul dvs. din {0}.\n\nMotiv: {1}\nPuncte: {2}. {3}\n\nAveți acum {4} puncte de avertisment active."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Nu expiră niciodată"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Introduceți motivul avertismentului."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Membrul nu are avertismente."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Puncte"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} puncte"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Avertisment pentru acest mesaj: {0} ({1} puncte)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Ați primit un avertisment pentru acest mesaj: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Motiv"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Eliminați"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Avertismentul a fost eliminat."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Informați membrul printr-un mesaj privat"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "La {0} puncte active membrul este suspendat timp de {1} zile."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} puncte de avertisment"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Membrul a fost avertizat și a atins {0} puncte de avertisment, este suspendat până la {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Mesaj"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Avertizați utilizatorul"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Avertizați"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Membrul a fost avertizat."
           }
         ]
       }

@@ -9,10 +9,14 @@
     var mode = Model.Input.TopicModeValue.ToEnum<TopicListMode>();
     var totalTopics = Model.TopicList.NullOrEmpty() ? 0 : Model.TopicList.FirstOrDefault().TotalRows;
 
+    // the avatars of the last posters, with one query
+    var lastPosterAvatars = TopicContainerHtmlHelper.GetLastPosterAvatars(Model.TopicList);
+
     // the tabs of the lists (the text of the tab and the title of the page)
     var modes = new[]
     {
         (Mode: TopicListMode.Active, Tag: "ACTIVETOPICS"),
+        (Mode: TopicListMode.Unread, Tag: "UNREADTOPICS"),
         (Mode: TopicListMode.Unanswered, Tag: "UNANSWEREDTOPICS"),
         (Mode: TopicListMode.Watch, Tag: "WATCHTOPICS"),
         (Mode: TopicListMode.User, Tag: "MEMBERTITLE")
@@ -94,17 +98,18 @@
             {
                 @foreach (var topic in Model.TopicList)
                 {
-                    @Html.TopicContainer(topic, false)
+                    @Html.TopicContainer(topic, false, lastPosterAvatars)
                 }
             }
             else
             {
                 var filtered = Model.Input.SinceValue != 9999;
+                var emptyTag = mode == TopicListMode.Unread ? "EMPTY_UNREAD" : filtered ? "EMPTY_FILTERED" : "EMPTY_ALL";
 
                 <div class="my-topics-empty text-center">
                     <empty icon="comment"
                            header-text-page="MYTOPICS" header-text-tag="EMPTY_HEADER"
-                           message-text-page="MYTOPICS" message-text-tag="@(filtered ? "EMPTY_FILTERED" : "EMPTY_ALL")">
+                           message-text-page="MYTOPICS" message-text-tag="@emptyTag">
                     </empty>
                     @if (filtered)
                     {

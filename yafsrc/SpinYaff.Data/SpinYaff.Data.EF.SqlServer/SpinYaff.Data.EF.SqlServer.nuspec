@@ -4,7 +4,7 @@
     <id>SpinYaff.Data.EF.SqlServer</id>
     <title>SpinYaff.Data.EF.SqlServer</title>
     <copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
-    <version>5.0.1</version>
+    <version>5.0.2</version>
     <authors>Ingo Herbote</authors>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <readme>README.md</readme>
@@ -15,21 +15,21 @@
     <tags>forums spinyaff yaf yaf.net forum</tags>
     <repository type="git" url="https://github.com/Seuntjie900/SpinYaff" />
     <dependencies>
-      <group targetFramework="net10.0">
-        <dependency id="SpinYaff.Data.EF" version="[5.0.1]" exclude="Build,Analyzers" />
+      <group targetFramework="net11.0">
+        <dependency id="SpinYaff.Data.EF" version="[5.0.2]" exclude="Build,Analyzers" />
         <dependency id="Autofac" version="9.3.4" exclude="Build,Analyzers" />
-        <dependency id="Microsoft.EntityFrameworkCore.SqlServer" version="10.0.15" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.EntityFrameworkCore.SqlServer" version="11.0.1" exclude="Build,Analyzers" />
         <dependency id="Microsoft.Data.SqlClient" version="8.0.0" exclude="Build,Analyzers" />
       </group>
     </dependencies>
     <frameworkReferences>
-      <group targetFramework="net10.0">
+      <group targetFramework="net11.0">
         <frameworkReference name="Microsoft.AspNetCore.App" />
       </group>
     </frameworkReferences>
   </metadata>
   <files>
-    <file src="bin\Release\net10.0\SpinYaff.Data.EF.SqlServer.dll" target="lib\net10.0\"/>
+    <file src="bin\Release\net11.0\SpinYaff.Data.EF.SqlServer.dll" target="lib\net11.0\"/>
     <file src="..\..\..\LICENSE.md" target=""/>
     <file src="..\..\NuGet\README.md" target=""/>
     <file src="..\..\spinyaff.png" target=""/>

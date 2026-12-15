@@ -172,6 +172,12 @@ public static class TopicRepositoryExtensions
             return repository.Stores.Get<ITopicStore>().ListActivePaged(pageUserId, sinceDate, toDate, pageIndex, pageSize, findLastRead);
         }
 
+        /// <inheritdoc cref="ITopicStore.ListUnreadPaged"/>
+        public List<PagedTopic> ListUnreadPaged(int pageUserId, DateTime sinceDate, DateTime toDate, int pageIndex, int pageSize, bool findLastRead)
+        {
+            return repository.Stores.Get<ITopicStore>().ListUnreadPaged(pageUserId, sinceDate, toDate, pageIndex, pageSize, findLastRead);
+        }
+
         /// <summary>
         /// List all Topics Watched by a user
         /// </summary>

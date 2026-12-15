@@ -26,6 +26,7 @@ namespace SpinYaff.Core.Services.Queries;
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 using SpinYaff.Configuration;
@@ -119,5 +120,51 @@ internal class BoardStatisticsService : IBoardStatisticsService, IHaveServiceLoc
                 DateTime.UtcNow.AddDays(-7),
                 10),
             TimeSpan.FromMinutes(5));
+    }
+
+    /// <inheritdoc />
+    public Task<PostActivity> GetPostActivityAsync(IForumActor actor, int days)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+        ArgumentOutOfRangeException.ThrowIfLessThan(days, 1);
+
+        var boardId = actor.BoardId;
+
+        // a busy board has many posts
+        return this.Get<IDataCache>().GetOrSetAsync(
+            $"{Constants.Cache.PostActivity}{boardId}{days}",
+            async () =>
+            {
+                var firstDay = DateTime.UtcNow.Date.AddDays(-(days - 1));
+
+                var posts = await this.GetRepository<Message>().GetPostActivityAsync(boardId, firstDay);
+
+                List<int> ByDay(IEnumerable<DateTime> times)
+                {
+                    var counts = times.GroupBy(t => t.Date).ToDictionary(g => g.Key, g => g.Count());
+
+                    return [.. Enumerable.Range(0, days).Select(i => counts.GetValueOrDefault(firstDay.AddDays(i)))];
+                }
+
+                var top = posts.GroupBy(p => p.ForumId)
+                    .Select(g => (ForumId: g.Key, Posts: g.Count()))
+                    .OrderByDescending(f => f.Posts)
+                    .Take(10)
+                    .ToList();
+
+                var ids = top.Select(f => f.ForumId).ToList();
+
+                var names = ids.Count == 0
+                                ? []
+                                : (await this.GetRepository<Forum>().GetAsync(f => ids.Contains(f.ID)))
+                                .ToDictionary(f => f.ID, f => f.Name);
+
+                return new PostActivity(
+                    firstDay,
+                    ByDay(posts.Select(p => p.Posted)),
+                    ByDay(posts.Where(p => p.IsFirst).Select(p => p.Posted)),
+                    [.. top.Where(f => names.ContainsKey(f.ForumId)).Select(f => new StatsData { Label = names[f.ForumId], Data = f.Posts })]);
+            },
+            TimeSpan.FromMinutes(10));
     }
 }

@@ -57,4 +57,10 @@ public class QuickReplyModal
     /// embeds the discussion). Not a field of the form: the reply action gets it from the query.
     /// </summary>
     public string ReturnUrl { get; set; }
+
+    /// <summary>
+    /// Gets or sets the date of the draft that is shown in the editor (or null).
+    /// </summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public DateTime? DraftRestored { get; set; }
 }

@@ -60,13 +60,18 @@ public class TopicDiscussionViewComponent : ViewComponent
     /// <returns>The quick reply box.</returns>
     public static async Task<QuickReplyModal> CreateQuickReplyAsync(BoardContext boardContext, int topicId)
     {
+        // the draft the user saved for this topic (also on the reply page)
+        var draft = boardContext.Get<IDraftService>().GetReplyDraft(boardContext.Get<ICurrentForumUser>(), topicId);
+
         return new QuickReplyModal
                {
                    TopicWatch = !boardContext.IsGuest
                                 && (boardContext.PageUser.AutoWatchTopics
                                     || await boardContext.Get<ITopicService>().IsWatchingAsync(
                                         boardContext.Get<ICurrentForumUser>(),
-                                        topicId))
+                                        topicId)),
+                   QuickReplyEditor = draft?.MessageText,
+                   DraftRestored = draft?.Updated
                };
     }
 

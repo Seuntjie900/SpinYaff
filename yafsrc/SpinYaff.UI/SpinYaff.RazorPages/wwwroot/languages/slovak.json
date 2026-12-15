@@ -759,6 +759,10 @@
             "#text": "Prezerá/upravuje e-maily"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Prezerá front e-mailov"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Prezerá/upravuje medaily"
           },
@@ -879,6 +883,10 @@
             "#text": "Upravuje ignorovaných používateľov a možnosti blokovania"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Prezerá kalendár"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Mení heslo"
           },
@@ -979,12 +987,20 @@
             "#text": "Prezerá zoznam členov"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Zlučuje tému"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Prezerá súkromné správy"
           },
           {
             "@tag": "MESSAGEHISTORY",
             "#text": "Prezerá históriu úprav príspevku"
+          },
+          {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Spravuje pripravené odpovede"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1017,6 +1033,14 @@
           {
             "@tag": "MYACHIEVEMENTS",
             "#text": "Prezerá si svoje úspechy"
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Prezerá si svoje koncepty"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Prezerá si svoje záložky"
           },
           {
             "@tag": "MYTOPICS",
@@ -1087,6 +1111,10 @@
             "#text": "Používa vyhľadávanie"
           },
           {
+            "@tag": "SPLITTOPIC",
+            "#text": "Rozdeľuje tému"
+          },
+          {
             "@tag": "SUBSCRIPTIONS",
             "#text": "Prezerá sledovania"
           },
@@ -1105,6 +1133,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Prezerá poďakovania"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Upozorňuje používateľa"
           }
         ]
       },
@@ -1315,6 +1347,18 @@
             "#text": " aktívnych požiadaviek z tejto IP adresy"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Príspevky"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Príspevky za posledných 30 dní"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Nové témy"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Schváliť používateľa"
           },
@@ -1395,6 +1439,18 @@
             "#text": "Štatistiky pre"
           },
           {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "Nepodarilo sa odoslať e-maily: {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Poštový server obmedzuje odosielanie, čakajúce e-maily budú odoslané po {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Zobraziť front e-mailov"
+          },
+          {
             "@tag": "MSG_MESSAGE_SEND",
             "#text": "Overovací e-mail bol používateľovi znova odoslaný."
           },
@@ -1457,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Tém za deň:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Za posledných 30 dní žiadne príspevky."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Najaktívnejšie fóra (30 dní)"
           },
           {
             "@tag": "UP_TO_DATE",
@@ -2524,6 +2588,18 @@
             "#text": "1 týždeň"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Vytvoriť z tohto loga favicon a ikony aplikácie"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Pozadie"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Nahradí favicon, ikony nainštalovanej aplikácie a jej úvodné obrazovky v priečinku assets. Používa ich celý web (všetky fóra)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Povoliť používateľom zasielanie prehľadu e-mailom:"
           },
@@ -2656,6 +2732,14 @@
             "#text": "Odstráni informácie o autorských právach a odkaz na YAF z päty celej domény vášho fóra."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Vytvoriť ikony aplikácie"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Vytvorí z aktuálneho loga fóra favicon, ikony nainštalovanej aplikácie a jej úvodné obrazovky v priečinku assets. Používa ich celý web (všetky fóra)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Rozbalené"
           },
@@ -2674,6 +2758,34 @@
           {
             "@tag": "MSG_DIGEST_HOURS",
             "#text": "Počet hodín medzi odosielaním prehľadu musí byť aspoň 1."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon a ikony aplikácie boli z neho vytvorené."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon a ikony aplikácie boli vytvorené z aktuálneho loga."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Favicon a ikony aplikácie sa nepodarilo vytvoriť, pozrite protokol udalostí."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Súbor nie je obrázok, ktorý môže fórum použiť. Vyberte obrázok PNG, JPG, GIF, WebP alebo SVG."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Aktuálne logo nie je obrázok PNG, JPG, GIF ani WebP, ikony z neho nemožno vytvoriť. Najprv nahrajte logo ako taký obrázok."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Obrázok je príliš veľký, povolené je najviac {0} MB a {1} × {1} pixelov."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logo bolo nahrané a je teraz logom fóra."
           },
           {
             "@tag": "MSG_SAVED",
@@ -2710,6 +2822,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Má používateľ dostať e-mail, keď mu je udelená medaila."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Nahrať logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Obrázok loga"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Obrázok PNG, JPG, GIF, WebP alebo SVG, najviac {0} MB a {1} × {1} pixelov. Uloží sa do priečinka images/Logos a stane sa logom fóra."
           }
         ]
       },
@@ -3095,6 +3219,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Upraviť definíciu profilu"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Viditeľné pre"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Kto vidí hodnotu v profile a v informáciách o používateľovi pri príspevkoch. Člen a administrátori ju vidia vždy."
           }
         ]
       },
@@ -3412,6 +3544,26 @@
       {
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
+          {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Zamknúť témy po dňoch bez príspevku"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Témy bez nového príspevku počas tohto počtu dní sa automaticky zamknú (kontroluje sa každú hodinu). Pripnuté témy a oznámenia zostanú otvorené. Prázdne alebo 0: nikdy."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Nikdy"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Zamknúť vyriešené témy po dňoch"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "Témy s označenou odpoveďou sa automaticky zamknú tento počet dní po poslednom príspevku. Prázdne alebo 0: nikdy."
+          },
           {
             "@tag": "CATEGORY",
             "#text": "Kategória:"
@@ -5122,6 +5274,46 @@
             "#text": "Maximálna veľkosť avatarov v bajtoch."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar používateľov bez avatara:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Iniciály"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (štýl GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixely"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Mramor"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Kruhy"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Západ slnka"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Tvár"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Obrázok používateľov, ktorí nemajú vlastný avatar (nahraný alebo z galérie). Každý používateľ dostane vždy rovnaký obrázok."
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Povoliť nahrávanie avatarov:"
           },
@@ -5463,7 +5655,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Zakázané"
+            "#text": "Iba administrátori"
           },
           {
             "@tag": "FORCE_SEARCHINDED",
@@ -5554,6 +5746,10 @@
             "#text": "Nastavenia upozornení na príspevky"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Noví členovia"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Nastavenia sily hesla"
           },
@@ -5592,6 +5788,10 @@
           {
             "@tag": "HEADER_SYNDICATION",
             "#text": "Nastavenia kanálov"
+          },
+          {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Upozornenia"
           },
           {
             "@tag": "HOST_ADVERTS",
@@ -5922,6 +6122,66 @@
             "#text": "Maximálna povolená dĺžka používateľského alebo zobrazovaného mena."
           },
           {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Obmedzenia pre nových členov proti spamovým botom a spamerom. Administrátori a moderátori nikdy nie sú noví. S 0 pre príspevky aj dni nie je nikto nový a obmedzenia sú vypnuté."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Nový počas dní:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Člen je nový toľko dní po registrácii (0: dni sa nepočítajú)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Zobraziť obmedzenia:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Noví členovia vidia v hornej časti stránok svoje obmedzenia a kedy skončia (upozornenie môžu skryť do ďalšej návštevy)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Bez odkazov:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Noví členovia nemôžu uverejňovať odkazy ani obrázky z iných webov (v príspevkoch a podpise)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Bez súkromných správ:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Noví členovia nemôžu posielať súkromné správy."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Bez nahrávania:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Noví členovia nemôžu nahrávať prílohy."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Nový do počtu príspevkov:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Člen je nový, kým má menej príspevkov ako tento počet (0: príspevky sa nepočítajú)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Príspevkov za deň:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Najvyšší počet tém a odpovedí, ktoré nový člen môže napísať za 24 hodín (0: bez obmedzenia)."
+          },
+          {
             "@tag": "NOFOLLOW_LINKTAGS",
             "#text": "Používať značku „NoFollow“ v odkazoch:"
           },
@@ -6230,6 +6490,14 @@
             "#text": "Zadajte kladnú alebo zápornú hodnotu v minútach medzi -720 a 720, ak je hodnota času UTC servera nesprávna:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Zobraziť kalendár:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Kto vidí odkaz na kalendár v hlavičke a kalendár s udalosťami tém."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Zobraziť aktívne diskusie:"
           },
@@ -6395,7 +6663,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Ak je začiarknuté, na strane klienta sa použije knižnica „Time Ago“ na zobrazenie relatívnych časov namiesto UTC alebo nepresných časov servera."
+            "#text": "Ak je začiarknuté, dátumy sa zobrazujú ako relatívne časy (napr. „pred 5 minútami“), ktoré sa v prehliadači aktualizujú bez opätovného načítania stránky, inak ako dátum a čas."
           },
           {
             "@tag": "SHOW_RENDERTIME",
@@ -6698,6 +6966,30 @@
             "#text": "Povoliť zobrazenie profilov ostatných používateľov pre:"
           },
           {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Dni, počas ktorých platia body upozornenia"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderátor to môže zmeniť pri každom upozornení. 0: body platia vždy."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Dni pozastavenia"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Počet dní, na ktoré je pozastavený používateľ, ktorý dosiahol trestné body."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Trestné body, ktoré pozastavia používateľa"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Keď aktívne body z upozornení používateľa dosiahnu tento počet, používateľ je pozastavený. 0: upozornenia nikdy nepozastavia."
+          },
+          {
             "@tag": "WELCOME_NOTIFICATION",
             "#text": "Posielať používateľovi uvítaciu správu:"
           },
@@ -6846,6 +7138,127 @@
           {
             "@tag": "MSG_NO_RECIPIENTS",
             "#text": "E-mail nikto nedostal, zvolená rola nemá žiadnych používateľov s e-mailovou adresou."
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Odstrániť tento e-mail? Nebude odoslaný."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Odstrániť všetky neúspešné e-maily? Nebudú odoslané."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Zaradené"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Odstrániť neúspešné e-maily"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Žiadne e-maily"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "V tomto zozname nie sú žiadne e-maily."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Každý e-mail fóra sa najprv uloží sem a odošle sa na pozadí. E-mail, ktorý poštový server teraz nemôže prijať, sa neskôr odošle znova (počas 3 dní), e-mail, ktorý server odmietne (napr. neznáma adresa), okamžite zlyhá. Odoslané e-maily sa uchovávajú 2 dni bez obsahu, neúspešné 30 dní."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Posledná chyba"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "Za poslednú hodinu odoslaných {0} z {1} e-mailov (MaxMailsPerHour v konfigurácii pošty)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "E-mail bol odstránený."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "Odstránené neúspešné e-maily: {0}."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "E-mail nemožno znova odoslať, už bol odoslaný alebo odstránený."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "E-mail sa odosiela."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "Odosielané e-maily: {0}."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Ďalší pokus"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Poštový server obmedzuje odosielanie (napr. hodinový limit poskytovateľa): čakajúce e-maily budú odoslané po {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Odoslať teraz"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Odoslať všetko teraz"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Odošle teraz čakajúce a neúspešné e-maily (napr. po oprave nastavení pošty)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Odoslané"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Stavy"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Všetky"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Neúspešné"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Čakajúce"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Odoslané"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Front e-mailov"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Komu"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Pokusy"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "Pokusy: {0}"
           }
         ]
       },
@@ -8234,6 +8647,10 @@
             "#text": "E-mail"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Front e-mailov"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Medaily"
           },
@@ -8746,6 +9163,59 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Pridať príspevok do záložiek"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Príspevok bol pridaný do záložiek."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Pridané do záložiek"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Zatiaľ žiadne záložky"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Nemáte žiadne záložky. Kliknite na ikonu záložky vedľa čísla príspevku a príspevok sa uloží sem."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Poznámka"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Pridať poznámku (voliteľné)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Poznámka bola uložená."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Odstrániť záložku"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Záložka bola odstránená."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Uložiť poznámku"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Moje záložky"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -8996,6 +9466,127 @@
         ]
       },
       {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Pridať udalosť"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Dátum témy (stretnutie, vydanie, ...): zobrazí sa nad príspevkami a v kalendári, členovia môžu oznámiť, že prídu."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Pridať do kalendára"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Celý deň (len dátumy)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "a ďalší {0}"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Ste v zozname členov, ktorí prídu."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Už nie ste v zozname členov, ktorí prídu."
+          },
+          {
+            "@tag": "END",
+            "#text": "Koniec (voliteľné)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Koniec udalosti je pred jej začiatkom."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Prázdne: udalosť má len začiatok."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Skončené"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Udalosť"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Udalosti tohto mesiaca"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} príde:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Prídem"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Miesto (voliteľné)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Adresa alebo odkaz (napr. online stretnutie)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Zadajte prosím začiatok udalosti."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Ďalší mesiac"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "V tomto mesiaci nie sú žiadne udalosti."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Zatiaľ nikto nepríde."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Nikto neprišiel."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Neprídem"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Predchádzajúci mesiac"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Naplánovaná téma dostane svoju udalosť po zverejnení: potom upravte prvý príspevok."
+          },
+          {
+            "@tag": "START",
+            "#text": "Začiatok"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalendár"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Dnes"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} prišlo:"
+          }
+        ]
+      },
+      {
         "@name": "CALENDER",
         "Resource": [
           {
@@ -9045,6 +9636,63 @@
           {
             "@tag": "9",
             "#text": "September"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Pripravené odpovede"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Odpovede, ktoré moderátori často používajú. Na stránke odpovede ich tlačidlo \"Pripravené odpovede\" vloží do správy."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Názov"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Text"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Text odpovede (BB kód)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Pridať pripravenú odpoveď"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Uložiť"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Odstrániť"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Pripravená odpoveď uložená."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Pripravená odpoveď odstránená."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Odstrániť pripravenú odpoveď {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Pripravená odpoveď potrebuje názov a text."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Fórum môže mať najviac {0} pripravených odpovedí."
           }
         ]
       },
@@ -11035,6 +11683,91 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Odstrániť tento koncept?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Odstrániť túto naplánovanú tému?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Publikovať túto tému teraz?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Pokračovať v písaní"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Odstrániť"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Koncept bol odstránený."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Upraviť"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Späť na stránku novej témy (ako koncept fóra): upravte tému a znova zvoľte čas"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Žiadne koncepty"
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nová téma v"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Nemáte žiadne koncepty. Nová téma alebo odpoveď sa pri písaní ukladá ako koncept, kým ju neodošlete."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(bez predmetu)"
+          },
+          {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Bude publikovaná"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Tému nebolo možné publikovať: vo fóre už nemôžete prispievať."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Publikovať teraz"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Odpoveď na"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Uložené"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Naplánovaná téma bola odstránená."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Naplánované témy"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Moje koncepty"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -11365,6 +12098,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Vaše údaje"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Stiahnuť moje údaje"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Stiahnite si kópiu údajov, ktoré o vás fórum uchováva: účet a profil, témy a príspevky, súkromné správy, záložky, koncepty, odbery, priateľov a súbory, ktoré ste nahrali. Dostanete súbor ZIP s údajmi vo formáte JSON a vašimi súbormi."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Vypnúť dvojfaktorové overenie"
           },
@@ -11383,6 +12128,66 @@
           {
             "@tag": "INFO",
             "#text": "<li>Otvorte aplikáciu Authenticator a pridajte nový účet</li><li>Naskenujte QR kód alebo ručne zadajte kód na nastavenie</li><li>Zadajte overovací kód z aplikácie Authenticator</li><li>Kliknite na <i>Zapnúť dvojfaktorové overenie</i></li>"
+          },
+          {
+            "@tag": "PASSKEY",
+            "#text": "Prístupový kľúč"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Prístupové kľúče"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Prihlásenie bez hesla: odtlačkom prsta, tvárou alebo PIN kódom vášho zariadenia alebo bezpečnostným kľúčom. Prístupový kľúč zostáva v zariadení, fórum uchováva len jeho verejný kľúč."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Pridať prístupový kľúč"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Prístupový kľúč bol pridaný. Teraz sa ním môžete prihlásiť."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Pridaný:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Prístupový kľúč sa nepodarilo pridať. Skúste to znova."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Naposledy použitý:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Môžete mať najviac {0} prístupových kľúčov. Najprv jeden odstráňte."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Názov nového prístupového kľúča"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "napr. Môj telefón"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "nikdy"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Odstrániť"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Prístupový kľúč bol odstránený."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Tento prehliadač nepodporuje prístupové kľúče."
           },
           {
             "@tag": "SETTINGS_SAVED",
@@ -12093,7 +12898,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Niektoré témy sú dôležitejšie ako iné:</p>\r\n<ul>\r\n<li><strong>Pripnuté témy</strong> zostávajú na začiatku zoznamu tém svojho fóra, napr. pravidlá alebo časté otázky fóra.</li>\r\n<li><strong>Oznámenia</strong> sú dôležité informácie, aj ony sa zobrazujú na začiatku zoznamu tém a sú označené odznakom.</li>\r\n</ul>\r\n<p>Kto ich môže vytvárať, určuje administrátor (zvyčajne moderátori a administrátori). Zvolia to pomocou <strong>[[POSTMESSAGE.PRIORITY]]</strong> pri písaní alebo úprave témy. Na pripnuté témy a oznámenia môžete odpovedať ako na každú inú tému, pokiaľ téma nie je zamknutá.</p>\r\n<h3 class=\"h6 mt-3\">Oznámenia fóra</h3>\r\n<p>Administrátor môže zobraziť oznámenie aj na každej stránke fóra, napr. o plánovanej údržbe. Môžete ho zavrieť tlačidlom vpravo.</p>"
+            "#text": "<p>Niektoré témy sú dôležitejšie ako iné:</p>\r\n<ul>\r\n<li><strong>Pripnuté témy</strong> zostávajú na začiatku zoznamu tém svojho fóra, napr. pravidlá alebo časté otázky fóra.</li>\r\n<li><strong>Oznámenia</strong> sú dôležité informácie, aj ony sa zobrazujú na začiatku zoznamu tém a sú označené odznakom.</li>\r\n</ul>\r\n<p>Kto ich môže vytvárať, určuje administrátor (zvyčajne moderátori a administrátori). Zvolia to pomocou <strong>[[POSTMESSAGE.PRIORITY]]</strong> pri písaní alebo úprave témy. Na pripnuté témy a oznámenia môžete odpovedať ako na každú inú tému, pokiaľ téma nie je zamknutá.</p><p>Pomocou <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> sa téma v daný čas opäť stane bežnou témou. Pomocou <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (v možnostiach novej témy) napíšu tému hneď a publikuje sa vo zvolený čas; dovtedy je v <strong>[[TOOLBAR.MYDRAFTS]]</strong>, kde ju možno ihneď publikovať, upraviť alebo odstrániť.</p>\r\n<h3 class=\"h6 mt-3\">Oznámenia fóra</h3>\r\n<p>Administrátor môže zobraziť oznámenie aj na každej stránke fóra, napr. o plánovanej údržbe. Môžete ho zavrieť tlačidlom vpravo.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12149,7 +12954,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Svoje príspevky môžete upravovať a mazať, ak to fórum povoľuje. Otvorte menu príspevku (tri bodky vpravo hore) a zvoľte <strong>[[BUTTON.BUTTON_EDIT]]</strong> alebo <strong>[[BUTTON.BUTTON_DELETE]]</strong>. V zamknutých témach to nie je možné a administrátor to môže obmedziť na určitý počet dní po zverejnení.</p>\r\n<h3 class=\"h6 mt-3\">Úprava</h3>\r\n<p>Stránka úpravy je ako stránka nového príspevku. Ak ste tému založili, môžete zmeniť aj jej predmet, popis a štítky. Zadajte <strong>[[POSTMESSAGE.EDITREASON]]</strong>, aby čitatelia vedeli, čo ste zmenili.</p>\r\n<p>Ak príspevok upravíte nejaký čas po jeho zverejnení, príspevok zobrazí, kto ho upravil, kedy a prečo. Predchádzajúce verzie sa uchovávajú, pozrite <a href=\"[[help:history]]\">História príspevku</a>. Vaše príspevky môžu upravovať aj moderátori, príspevok potom uvádza, že ho upravil moderátor.</p>\r\n<h3 class=\"h6 mt-3\">Vymazanie</h3>\r\n<p>Zadajte <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> a kliknite na <strong>[[DELETEMESSAGE.DELETE]]</strong>. Príspevok sa neodstráni úplne: na jeho mieste v téme je uvedené, že bol vymazaný. Obnoviť ho môžete pomocou <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> v tom istom menu, pokiaľ ho nevymazal moderátor.</p>\r\n<p>Celé témy môžu mazať iba moderátori a natrvalo odstrániť príspevky môžu iba administrátori.</p>"
+            "#text": "<p>Svoje príspevky môžete upravovať a mazať, ak to fórum povoľuje. Otvorte menu príspevku (tri bodky vpravo hore) a zvoľte <strong>[[BUTTON.BUTTON_EDIT]]</strong> alebo <strong>[[BUTTON.BUTTON_DELETE]]</strong>. V zamknutých témach to nie je možné a administrátor to môže obmedziť na určitý počet dní po zverejnení.</p>\r\n<h3 class=\"h6 mt-3\">Úprava</h3>\r\n<p>Stránka úpravy je ako stránka nového príspevku. Ak ste tému založili, môžete zmeniť aj jej predmet, popis a štítky. Zadajte <strong>[[POSTMESSAGE.EDITREASON]]</strong>, aby čitatelia vedeli, čo ste zmenili.</p>\r\n<p>Ak príspevok upravíte nejaký čas po jeho zverejnení, príspevok zobrazí, kto ho upravil, kedy a prečo. Predchádzajúce verzie sa uchovávajú, pozrite <a href=\"[[help:history]]\">História príspevku</a>. Vaše príspevky môžu upravovať aj moderátori, príspevok potom uvádza, že ho upravil moderátor.</p><h3 class=\"h6 mt-3\">Wiki príspevky</h3><p>Pomocou <strong>[[POSTS.WIKI_MAKE]]</strong> v ponuke vášho príspevku (moderátori: ľubovoľného príspevku) môže príspevok upraviť každý člen, ktorý môže vo fóre odpovedať, napr. zoznam odkazov alebo návod, ktorý členovia udržiavajú aktuálny. Príspevok zobrazuje odznak <strong>[[POSTS.WIKI]]</strong> a meno člena, ktorý ho upravil naposledy; všetky verzie zostávajú v histórii správy. Predmet a štítky témy zostávajú autorovi témy a moderátorom.</p>\r\n<h3 class=\"h6 mt-3\">Vymazanie</h3>\r\n<p>Zadajte <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> a kliknite na <strong>[[DELETEMESSAGE.DELETE]]</strong>. Príspevok sa neodstráni úplne: na jeho mieste v téme je uvedené, že bol vymazaný. Obnoviť ho môžete pomocou <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> v tom istom menu, pokiaľ ho nevymazal moderátor.</p>\r\n<p>Celé témy môžu mazať iba moderátori a natrvalo odstrániť príspevky môžu iba administrátori.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12165,7 +12970,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Otvorte <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> v používateľskom menu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Zadajte novú adresu a svoje <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Fórum pošle odkaz na novú adresu, adresa sa zmení, keď naň kliknete. Vaša e-mailová adresa sa iným členom nikdy nezobrazuje.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – nebudete sa zobrazovať v zozname členov online (ak to fórum povoľuje).</li>\r\n<li>Prehľad aktivity – vaše upozornenia na zmienky, citácie a reakcie, pozrite <a href=\"[[help:popups]]\">Upozornenia</a>.</li>\r\n<li>Vaše časové pásmo, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> a (ak to fórum povoľuje) motív a jazyk, pozrite <a href=\"[[help:appearance]]\">Vzhľad a jazyk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dvojfaktorové overenie</h3>\r\n<p>Zapnite alebo vypnite dvojfaktorové overenie, pozrite <a href=\"[[help:login]]\">Prihlásenie a bezpečnosť účtu</a>.</p>"
+            "#text": "<p>Otvorte <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> v používateľskom menu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Zadajte novú adresu a svoje <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Fórum pošle odkaz na novú adresu, adresa sa zmení, keď naň kliknete. Vaša e-mailová adresa sa iným členom nikdy nezobrazuje.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – nebudete sa zobrazovať v zozname členov online (ak to fórum povoľuje).</li>\r\n<li>Prehľad aktivity – vaše upozornenia na zmienky, citácie a reakcie, pozrite <a href=\"[[help:popups]]\">Upozornenia</a>.</li>\r\n<li>Vaše časové pásmo, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> a (ak to fórum povoľuje) motív a jazyk, pozrite <a href=\"[[help:appearance]]\">Vzhľad a jazyk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dvojfaktorové overenie</h3>\r\n<p>Zapnite alebo vypnite dvojfaktorové overenie, pozrite <a href=\"[[help:login]]\">Prihlásenie a bezpečnosť účtu</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> vám dá kópiu všetkých údajov, ktoré o vás fórum uchováva, napr. na archiváciu alebo prenos do inej služby. Súbor ZIP obsahuje data.json s vaším účtom, profilom, témami, príspevkami, súkromnými správami a nastaveniami a súbory, ktoré ste nahrali.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12197,7 +13002,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Kliknite v hlavičke na <strong>[[TOOLBAR.LOGIN]]</strong> a zadajte svoje používateľské meno alebo e-mailovú adresu a heslo.</p>\r\n<p>Ak zaškrtnete <strong>[[LOGIN.AUTO]]</strong>, zostanete na tomto počítači prihlásení mesiac, aj keď zatvoríte prehliadač. Nepoužívajte to na počítači, ktorý používajú aj iní ľudia. Bez tejto voľby budete po zatvorení prehliadača odhlásení. Ak sa chcete odhlásiť, otvorte používateľské menu vpravo hore a kliknite na <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Dvojfaktorové overenie</h3>\r\n<p>Dvojfaktorové overenie chráni váš účet, aj keď niekto pozná vaše heslo: pri prihlásení si fórum vyžiada aj kód z overovacej aplikácie vo vašom telefóne.</p>\r\n<ol>\r\n<li>Otvorte <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (používateľské menu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Kliknite na <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Pridajte nový účet do overovacej aplikácie (napr. Microsoft Authenticator, Google Authenticator) naskenovaním QR kódu alebo zadaním <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Na potvrdenie zadajte kód, ktorý zobrazí aplikácia.</li>\r\n</ol>\r\n<p>Odteraz si prihlásenie po hesle vyžiada aj kód z aplikácie (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Vypnúť ho môžete na tej istej stránke pomocou <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Ochrana účtu</h3>\r\n<ul>\r\n<li>Používajte heslo, ktoré nepoužívate nikde inde. Zmeniť ho môžete pomocou <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Fórum od vás nikdy nežiada heslo e-mailom ani súkromnou správou.</li>\r\n<li>Ak ste zabudli heslo, pozrite <a href=\"[[help:recover]]\">Obnovenie zabudnutého hesla</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Po niekoľkých nesprávnych heslách sa účet na niekoľko minút zablokuje.</p>"
+            "#text": "<p>Kliknite v hlavičke na <strong>[[TOOLBAR.LOGIN]]</strong> a zadajte svoje používateľské meno alebo e-mailovú adresu a heslo.</p>\r\n<p>Ak zaškrtnete <strong>[[LOGIN.AUTO]]</strong>, zostanete na tomto počítači prihlásení mesiac, aj keď zatvoríte prehliadač. Nepoužívajte to na počítači, ktorý používajú aj iní ľudia. Bez tejto voľby budete po zatvorení prehliadača odhlásení. Ak sa chcete odhlásiť, otvorte používateľské menu vpravo hore a kliknite na <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Dvojfaktorové overenie</h3>\r\n<p>Dvojfaktorové overenie chráni váš účet, aj keď niekto pozná vaše heslo: pri prihlásení si fórum vyžiada aj kód z overovacej aplikácie vo vašom telefóne.</p>\r\n<ol>\r\n<li>Otvorte <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (používateľské menu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Kliknite na <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Pridajte nový účet do overovacej aplikácie (napr. Microsoft Authenticator, Google Authenticator) naskenovaním QR kódu alebo zadaním <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Na potvrdenie zadajte kód, ktorý zobrazí aplikácia.</li>\r\n</ol>\r\n<p>Odteraz si prihlásenie po hesle vyžiada aj kód z aplikácie (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Vypnúť ho môžete na tej istej stránke pomocou <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Prístupový kľúč vás prihlási bez hesla: odtlačkom prsta, tvárou alebo PIN kódom telefónu či počítača, alebo bezpečnostným kľúčom. Pridajte ho v <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> pomocou <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (heslo sa zadáva raz) a potom na prihlasovacej stránke kliknite na <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>. Prístupový kľúč nemožno uhádnuť ani vylákať phishingom, preto fórum po ňom nežiada dvojfaktorový kód. Kľúč strateného zariadenia odstránite na tej istej stránke.</p>\n<h3 class=\"h6 mt-3\">Ochrana účtu</h3>\r\n<ul>\r\n<li>Používajte heslo, ktoré nepoužívate nikde inde. Zmeniť ho môžete pomocou <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Fórum od vás nikdy nežiada heslo e-mailom ani súkromnou správou.</li>\r\n<li>Ak ste zabudli heslo, pozrite <a href=\"[[help:recover]]\">Obnovenie zabudnutého hesla</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Po niekoľkých nesprávnych heslách sa účet na niekoľko minút zablokuje.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -12241,7 +13046,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderátori vidia v hlavičke <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádza fóra, ktoré moderujete, s počtom <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórach (a pri členoch, ktorých príspevky sa musia kontrolovať) sa nové príspevky zobrazia až po schválení moderátorom. Skontrolujte príspevok a kliknite na <strong>[[MODERATE_FORUM.APPROVE]]</strong> alebo ho vymažte.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Zoznam zobrazuje nahlásené príspevky s dôvodmi a s tým, kto ich nahlásil. Prečítajte si príspevok (a jeho históriu, ak bol upravený), v prípade potreby zakročte (upravte alebo vymažte príspevok, porozprávajte sa s autorom) a kliknite na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa tém</h3>\r\n<ul>\r\n<li>V téme ponúka <strong>[[POSTS.MANAGE_TOPIC]]</strong> možnosti <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Presunutá téma môže na niekoľko dní zanechať odkaz v pôvodnom fóre.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všetky témy fóra: označte niekoľko z nich a naraz ich zamknite, presuňte alebo vymažte.</li>\r\n<li>Pripnuté témy a oznámenia sa nastavujú pomocou <strong>[[POSTMESSAGE.PRIORITY]]</strong> pri úprave prvého príspevku, trvalé témy (automatické čistenie ich neodstráni) pomocou <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa príspevkov</h3>\r\n<ul>\r\n<li>Môžete upravovať a mazať príspevky iných členov. Keď vymažete príspevok, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> vymaže aj odpovede naň.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v menu príspevku ho presunie do inej témy alebo ho oddelí do novej témy (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>V <a href=\"[[help:history]]\">histórii príspevku</a> môžete obnoviť predchádzajúcu verziu príspevku.</li>\r\n<li>Môžete odpovedať a upravovať aj v zamknutých témach a vaše príspevky sa nekontrolujú na spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Podľa nastavení vidia moderátori aj IP adresy príspevkov. Členov upravujú, pozastavujú a zakazujú administrátori.</p>"
+            "#text": "<p>Moderátori vidia v hlavičke <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádza fóra, ktoré moderujete, s počtom <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórach (a pri členoch, ktorých príspevky sa musia kontrolovať) sa nové príspevky zobrazia až po schválení moderátorom. Skontrolujte príspevok a kliknite na <strong>[[MODERATE_FORUM.APPROVE]]</strong> alebo ho vymažte.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Zoznam zobrazuje nahlásené príspevky s dôvodmi a s tým, kto ich nahlásil. Prečítajte si príspevok (a jeho históriu, ak bol upravený), v prípade potreby zakročte (upravte alebo vymažte príspevok, porozprávajte sa s autorom) a kliknite na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa tém</h3>\r\n<ul>\r\n<li>V téme ponúka <strong>[[POSTS.MANAGE_TOPIC]]</strong> možnosti <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Presunutá téma môže na niekoľko dní zanechať odkaz v pôvodnom fóre.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> presunie všetky príspevky témy do inej témy (zoradené podľa dátumu), <strong>[[SPLITTOPIC.TITLE]]</strong> presunie vybrané príspevky do novej alebo inej témy. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> v ponuke príspevku vyberie tento príspevok a všetky nasledujúce.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všetky témy fóra: označte niekoľko z nich a naraz ich zamknite, presuňte alebo vymažte.</li>\r\n<li>Pripnuté témy a oznámenia sa nastavujú pomocou <strong>[[POSTMESSAGE.PRIORITY]]</strong> pri úprave prvého príspevku, trvalé témy (automatické čistenie ich neodstráni) pomocou <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa príspevkov</h3>\r\n<ul>\r\n<li>Môžete upravovať a mazať príspevky iných členov. Keď vymažete príspevok, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> vymaže aj odpovede naň.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v menu príspevku ho presunie do inej témy alebo ho oddelí do novej témy (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>V <a href=\"[[help:history]]\">histórii príspevku</a> môžete obnoviť predchádzajúcu verziu príspevku.</li>\r\n<li>Môžete odpovedať a upravovať aj v zamknutých témach a vaše príspevky sa nekontrolujú na spam.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> v ponuke príspevku upozorní jeho autora s dôvodom a bodmi; upozornenie sa zobrazí pod príspevkom moderátorom a autorovi. Body platia, kým upozornenie nevyprší, a keď dosiahnu limit fóra, používateľ je pozastavený.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Podľa nastavení vidia moderátori aj IP adresy príspevkov. Členov upravujú, pozastavujú a zakazujú administrátori.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -12305,7 +13110,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Členovia nájdu nové príspevky zo všetkých fór v <strong>[[TOOLBAR.MYTOPICS]]</strong> v používateľskom menu. Stránka má štyri karty:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – témy s novými príspevkami od vašej poslednej návštevy.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – témy, na ktoré ešte nikto neodpovedal.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – témy, ktoré sledujete.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – témy, ktoré ste založili.</li>\r\n</ul>\r\n<p>Časovým filtrom zvolíte obdobie, napr. poslednú hodinu, posledný týždeň alebo všetky témy. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> označí všetky témy ako prečítané.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> na úvodnej stránke zobrazujú najnovšie príspevky zo všetkých fór, aj pre hostí.</p>"
+            "#text": "<p>Členovia nájdu nové príspevky zo všetkých fór v <strong>[[TOOLBAR.MYTOPICS]]</strong> v používateľskom menu. Stránka má päť kariet:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – témy s novými príspevkami od vašej poslednej návštevy.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - témy s príspevkami, ktoré ste ešte nečítali (za posledný mesiac, iné obdobie zvolíte filtrom); tlačidlo <strong>[[MYTOPICS.UNREADTOPICS]]</strong> na úvodnej stránke otvorí tento zoznam. Téma sa otvorí na prvom neprečítanom príspevku.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – témy, na ktoré ešte nikto neodpovedal.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – témy, ktoré sledujete.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – témy, ktoré ste založili.</li>\r\n</ul>\r\n<p>Časovým filtrom zvolíte obdobie, napr. poslednú hodinu, posledný týždeň alebo všetky témy. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> označí všetky témy ako prečítané.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> na úvodnej stránke zobrazujú najnovšie príspevky zo všetkých fór, aj pre hostí.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -12341,7 +13146,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Otvorte fórum, do ktorého téma patrí, a kliknite na <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Ak tlačidlo nevidíte, v tomto fóre nemáte oprávnenie zakladať témy (alebo nie ste prihlásení).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – názov témy, je povinný. Počas písania fórum zobrazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, možno už niekto na vašu otázku odpovedal.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – nepovinný krátky popis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – nepovinné kľúčové slová, podľa štítkov môžu ostatní členovia témy nájsť.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – iba pre členov s týmto oprávnením, pozrite <a href=\"[[help:anounce]]\">Oznámenia a pripnuté témy</a>.</li>\r\n<li>Samotná správa v editore.</li>\r\n</ul>\r\n<p>V <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> môžete pridať anketu (<strong>[[POLLEDIT.POLLADD]]</strong>, pozrite <a href=\"[[help:polls]]\">Ankety</a>) a sledovať tému (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Kliknutím na <strong>[[POSTMESSAGE.PREVIEW]]</strong> si príspevok skontrolujete a kliknutím na <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> ho zverejníte.</p>\r\n<h3 class=\"h6 mt-3\">Editor</h3>\r\n<p>Podľa fóra editor zobrazuje formátovanie už počas písania alebo BB kódy (krátke značky ako <code>[b]tučné[/b]</code>). Tlačidlá panela nástrojov formátujú text: označte text a kliknite na tlačidlo, napr. pre tučný text, odkaz, citát alebo zoznam. Všetky BB kódy a ich výsledok nájdete v časti <a href=\"[[help:bbcodes]]\">BB kódy</a>.</p>\r\n<ul>\r\n<li>Napíšte <code>@</code> a meno, ak chcete spomenúť člena, pozrite <a href=\"[[help:mentions]]\">Zmienky a štítky</a>.</li>\r\n<li>Súbory a obrázky pridáte tlačidlom príloh, pozrite <a href=\"[[help:attachments]]\">Prílohy a obrázky</a>.</li>\r\n<li>V editore BB kódov formátujú Ctrl+B, Ctrl+I a Ctrl+U označený text, Ctrl+Enter odošle príspevok.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dobré vedieť</h3>\r\n<ul>\r\n<li>Hostia (ak môžu prispievať) zadajú meno do <strong>[[POSTMESSAGE.FROM]]</strong>, nesmie to byť meno člena.</li>\r\n<li>Na ochranu pred spamom musíte medzi dvoma príspevkami počkať niekoľko sekúnd a príspevok má maximálnu dĺžku.</li>\r\n<li>V niektorých fórach príspevky najprv kontroluje moderátor. Váš príspevok sa zobrazí po jeho schválení.</li>\r\n</ul>"
+            "#text": "<p>Otvorte fórum, do ktorého téma patrí, a kliknite na <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Ak tlačidlo nevidíte, v tomto fóre nemáte oprávnenie zakladať témy (alebo nie ste prihlásení).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – názov témy, je povinný. Počas písania fórum zobrazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, možno už niekto na vašu otázku odpovedal.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – nepovinný krátky popis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – nepovinné kľúčové slová, podľa štítkov môžu ostatní členovia témy nájsť.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – iba pre členov s týmto oprávnením, pozrite <a href=\"[[help:anounce]]\">Oznámenia a pripnuté témy</a>.</li>\r\n<li>Samotná správa v editore.</li>\r\n</ul>\r\n<p>V <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> môžete pridať anketu (<strong>[[POLLEDIT.POLLADD]]</strong>, pozrite <a href=\"[[help:polls]]\">Ankety</a>) a sledovať tému (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Kliknutím na <strong>[[POSTMESSAGE.PREVIEW]]</strong> si príspevok skontrolujete a kliknutím na <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> ho zverejníte.</p>\r\n<h3 class=\"h6 mt-3\">Editor</h3>\r\n<p>Podľa fóra editor zobrazuje formátovanie už počas písania alebo BB kódy (krátke značky ako <code>[b]tučné[/b]</code>). Tlačidlá panela nástrojov formátujú text: označte text a kliknite na tlačidlo, napr. pre tučný text, odkaz, citát alebo zoznam. Všetky BB kódy a ich výsledok nájdete v časti <a href=\"[[help:bbcodes]]\">BB kódy</a>.</p>\r\n<ul>\r\n<li>Napíšte <code>@</code> a meno, ak chcete spomenúť člena, pozrite <a href=\"[[help:mentions]]\">Zmienky a štítky</a>.</li>\r\n<li>Súbory a obrázky pridáte tlačidlom príloh, pozrite <a href=\"[[help:attachments]]\">Prílohy a obrázky</a>.</li>\r\n<li>V editore BB kódov formátujú Ctrl+B, Ctrl+I a Ctrl+U označený text, Ctrl+Enter odošle príspevok.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Udalosti a kalendár</h3>\n<p>Pomocou <strong>[[CALENDAR.ADD_EVENT]]</strong> v možnostiach pod editorom dostane nová téma dátum, napr. stretnutie alebo vydanie: začiatok, voliteľný koniec, <strong>[[CALENDAR.ALL_DAY]]</strong> a miesto (adresu alebo odkaz). Udalosť sa zobrazuje nad príspevkami vo vašom časovom pásme; členovia oznámia účasť pomocou <strong>[[CALENDAR.IM_GOING]]</strong> a <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> ju stiahne do vašej kalendárovej aplikácie. <strong>[[TOOLBAR.CALENDAR]]</strong> v hlavičke zobrazuje po mesiacoch udalosti všetkých fór, ktoré môžete čítať. Autor témy a moderátori udalosť zmenia alebo odstránia pri úprave prvého príspevku.</p>\n<h3 class=\"h6 mt-3\">Dobré vedieť</h3>\r\n<ul><li>Počas písania témy alebo odpovede sa text ukladá ako koncept (nie pre hostí). Keď stránku znova otvoríte, koncept sa obnoví; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> pod editorom ho odstráni. <strong>[[TOOLBAR.MYDRAFTS]]</strong> v používateľskej ponuke zobrazí všetky vaše koncepty.</li>\r\n<li>Hostia (ak môžu prispievať) zadajú meno do <strong>[[POSTMESSAGE.FROM]]</strong>, nesmie to byť meno člena.</li>\r\n<li>Na ochranu pred spamom musíte medzi dvoma príspevkami počkať niekoľko sekúnd a príspevok má maximálnu dĺžku.</li>\r\n<li>V niektorých fórach príspevky najprv kontroluje moderátor. Váš príspevok sa zobrazí po jeho schválení.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -12393,7 +13198,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Ak chcete odpovedať v téme, kliknite na <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> nad alebo pod príspevkami, alebo na <strong>[[BUTTON.BUTTON_REPLY]]</strong> pod príspevkom. Stránka odpovede zobrazuje pod editorom <strong>[[POSTMESSAGE.LAST10]]</strong> témy, takže si ich môžete prečítať počas písania.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Na krátku odpoveď použite pole rýchlej odpovede pod príspevkami alebo tlačidlo <strong>[[POSTS.QUICKREPLY]]</strong> pri príspevku. Napíšte text a kliknite na <strong>[[COMMON.POST]]</strong>. Pre úplný editor (napr. na priloženie súborov) kliknite na <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citovanie</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> pod príspevkom začne odpoveď s textom tohto príspevku ako citátom.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> zhromaždí viac príspevkov, aj na iných stránkach témy. Potom pri jednom z nich kliknite na <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, odpoveď bude citovať všetky zhromaždené príspevky.</li>\r\n<li>Ak chcete citovať iba časť, označte text v príspevku, kliknite naň pravým tlačidlom myši a zvoľte <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Nad citátom je uvedené, kto ho napísal, ikona vedľa mena otvorí citovaný príspevok. Citát v citáte v citáte je zbalený: kliknutím na jeho názov ho zobrazíte.</li>\r\n</ul>\r\n<p>Dlhé citáty skráťte na časť, na ktorú odpovedáte. Citovaný člen dostane upozornenie.</p>\r\n<p>Odpovedať môžete iba vtedy, ak na to v tomto fóre máte oprávnenie, a nie v zamknutej téme. Hostia môžu odpovedať iba vtedy, ak to fórum povoľuje.</p>"
+            "#text": "<p>Ak chcete odpovedať v téme, kliknite na <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> nad alebo pod príspevkami, alebo na <strong>[[BUTTON.BUTTON_REPLY]]</strong> pod príspevkom. Stránka odpovede zobrazuje pod editorom <strong>[[POSTMESSAGE.LAST10]]</strong> témy, takže si ich môžete prečítať počas písania.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Na krátku odpoveď použite pole rýchlej odpovede pod príspevkami alebo tlačidlo <strong>[[POSTS.QUICKREPLY]]</strong> pri príspevku. Napíšte text a kliknite na <strong>[[COMMON.POST]]</strong>. Pre úplný editor (napr. na priloženie súborov) kliknite na <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citovanie</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> pod príspevkom začne odpoveď s textom tohto príspevku ako citátom.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> zhromaždí viac príspevkov, aj na iných stránkach témy. Potom pri jednom z nich kliknite na <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, odpoveď bude citovať všetky zhromaždené príspevky.</li>\r\n<li>Ak chcete citovať iba časť, označte text v príspevku, kliknite naň pravým tlačidlom myši a zvoľte <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Nad citátom je uvedené, kto ho napísal, ikona vedľa mena otvorí citovaný príspevok. Citát v citáte v citáte je zbalený: kliknutím na jeho názov ho zobrazíte.</li>\r\n</ul>\r\n<p>Dlhé citáty skráťte na časť, na ktorú odpovedáte. Citovaný člen dostane upozornenie.</p>\r\n<p>Odpovedať môžete iba vtedy, ak na to v tomto fóre máte oprávnenie, a nie v zamknutej téme. Hostia môžu odpovedať iba vtedy, ak to fórum povoľuje. Niektoré fóra svoje témy automaticky zamykajú po niekoľkých dňoch bez nového príspevku alebo niekoľko dní po ich vyriešení.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -12461,7 +13266,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Lišta pod názvom témy obsahuje nástroje témy:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – pošle niekomu e-mailom odkaz na tému (iba pre členov).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – skopíruje adresu témy, napr. na prepojenie z inej webovej stránky.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – budete upozornení na nové odpovede, pozrite <a href=\"[[help:subscriptions]]\">Sledovanie tém a fór</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – zobrazí tému vo verzii na tlač.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – kanál témy, ak fórum ponúka kanály, pozrite <a href=\"[[help:rss]]\">Kanály</a>.</li>\r\n</ul>\r\n<p>Moderátori vidia aj <strong>[[POSTS.MANAGE_TOPIC]]</strong> na presunutie, zamknutie alebo vymazanie témy, pozrite <a href=\"[[help:moderating]]\">Príručka moderátora</a>.</p>"
+            "#text": "<p>Lišta pod názvom témy obsahuje nástroje témy:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – pošle niekomu e-mailom odkaz na tému (iba pre členov).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – skopíruje adresu témy, napr. na prepojenie z inej webovej stránky.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – budete upozornení na nové odpovede, pozrite <a href=\"[[help:subscriptions]]\">Sledovanie tém a fór</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – zobrazí tému vo verzii na tlač.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – kanál témy, ak fórum ponúka kanály, pozrite <a href=\"[[help:rss]]\">Kanály</a>.</li>\r\n</ul><p>Ak si chcete jednotlivý príspevok uložiť na neskôr, kliknite na ikonu záložky vedľa čísla príspevku (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> v používateľskej ponuke zobrazí príspevky v záložkách; môžete k nim tam pridať poznámku alebo ich odstrániť.</p>\r\n<p>Moderátori vidia aj <strong>[[POSTS.MANAGE_TOPIC]]</strong> na presunutie, zamknutie alebo vymazanie témy, pozrite <a href=\"[[help:moderating]]\">Príručka moderátora</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -12890,6 +13695,18 @@
             "#text": "Ešte nemáte účet?"
           },
           {
+            "@tag": "OR",
+            "#text": "alebo"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Prihlásenie prístupovým kľúčom zlyhalo. Skúste to znova alebo použite heslo."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Prihlásiť sa prístupovým kľúčom"
+          },
+          {
             "@tag": "PASSWORD",
             "#text": "Heslo:"
           },
@@ -13029,6 +13846,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Meno Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Zlúčiť túto tému s vybranou témou? Túto akciu nemožno vrátiť."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Všetky príspevky tejto témy sa presunú do vybranej témy a zoradia sa podľa dátumu. Sledujúci, štítky a koncepty odpovedí sa presunú s nimi, anketa a odpoveď tiež, ak ich druhá téma nemá."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Ponechať v tomto fóre odkaz na druhú tému"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Zlúčiť témy"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Téma bola zlúčená."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Vyberte tému, do ktorej sa má zlúčiť."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Počet dní, počas ktorých zostane odkaz:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "Príspevky: {0}"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Fórum druhej témy:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Zlúčiť do témy:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Zlúčiť tému"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Zlúčiť túto tému s inou témou"
           }
         ]
       },
@@ -13349,12 +14219,32 @@
             "#text": "Príspevok schválený."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "Schválené príspevky: {0}."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Schváliť"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Odstrániť tento príspevok?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "členom od {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} príspevkov"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Odstrániť tento príspevok témy {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Odstrániť vybrané príspevky?"
           },
           {
             "@tag": "COPYOVER",
@@ -13369,12 +14259,32 @@
             "#text": "Príspevok bol odstránený."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "Odstránené príspevky: {0}."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Odstrániť"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "História"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Príspevok bol zmenený!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nový člen"
+          },
+          {
+            "@tag": "NOTES_COUNT",
+            "#text": "Poznámky: {0}"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Musíte vybrať aspoň jeden príspevok."
           },
           {
             "@tag": "NUMBERREPORTED",
@@ -13532,6 +14442,10 @@
             "#text": "Žiadne témy"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Prečítali ste všetky témy za zvolené obdobie."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "posledný deň"
           },
@@ -13616,12 +14530,93 @@
             "#text": "Nezodpovedané témy"
           },
           {
+            "@tag": "UNREADTOPICS",
+            "#text": "Neprečítané témy"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Témy s príspevkami, ktoré ste ešte nečítali"
+          },
+          {
             "@tag": "VIEWS",
             "#text": "Zobrazenia"
           },
           {
             "@tag": "WATCHTOPICS",
             "#text": "Sledované témy"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Ako nový člen zatiaľ nemôžete uverejňovať odkazy ani obrázky z iných webov. Odstráňte ich, prosím."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Skryť do ďalšej návštevy"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Obmedzenia skončia, keď budete mať {0} príspevkov (máte {1}), ale nie skôr ako {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Obmedzenia skončia {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Obmedzenia skončia, keď budete mať {0} príspevkov (máte {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Nový člen"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Zatiaľ prosím nepridávajte odkazy ani obrázky z iných stránok, príspevok s odkazom bude odmietnutý. Platí to aj pre váš podpis."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Zatiaľ bez odkazov"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Toto nie je varovanie a nič ste neurobili zle. Toto upozornenie vidí každý nový člen."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Súkromné správy ostatným členom budete môcť posielať, keď už nebudete nový."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Zatiaľ bez súkromných správ"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Za 24 hodín môžete napísať {0} tém a odpovedí. Práve teraz vám zostáva {1}."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} príspevkov denne"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Vitajte, {0}! Kým ste nový, platí niekoľko obmedzení"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Súbory k svojim príspevkom budete môcť nahrávať, keď už nebudete nový."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Zatiaľ bez príloh"
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Ako nový člen môžete za 24 hodín napísať {0} príspevkov. Skúste to prosím neskôr."
           }
         ]
       },
@@ -13852,6 +14847,22 @@
             "#text": "Popis:"
           },
           {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Zahodiť koncept"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Koncept bol zahodený."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Váš koncept z {0} bol obnovený."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Koncept uložený o {0}"
+          },
+          {
             "@tag": "EDIT",
             "#text": "Upraviť príspevok"
           },
@@ -13922,6 +14933,14 @@
           {
             "@tag": "PRIORITY",
             "#text": "Priorita:"
+          },
+          {
+            "@tag": "PRIORITY_END",
+            "#text": "Pripnuté do"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Voliteľné (vo vašom časovom pásme): potom je téma opäť bežná téma."
           },
           {
             "@tag": "REPLY",
@@ -14015,6 +15034,10 @@
           {
             "@tag": "CONFIRM_REPORTPOST",
             "#text": "Naozaj chcete nahlásiť tento príspevok?"
+          },
+          {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "používateľom {0}"
           },
           {
             "@tag": "EDIT_REASON",
@@ -14137,6 +15160,10 @@
             "#text": "Správa témy"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Téma je označená ako neprečítaná."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Označiť ako odpoveď"
           },
@@ -14151,6 +15178,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Označiť tento príspevok ako odpoveď"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Označiť tému ako neprečítanú"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Označiť ako neprečítané odtiaľto"
           },
           {
             "@tag": "MESSAGE_ANSWER",
@@ -14363,6 +15398,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Sledovať túto tému"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki príspevok: môže ho upraviť každý člen, ktorý môže v tomto fóre odpovedať"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Príspevok je teraz wiki príspevok: môže ho upraviť každý člen, ktorý môže v tomto fóre odpovedať."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Urobiť wiki príspevok"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Zrušiť wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Príspevok je opäť bežný príspevok."
           }
         ]
       },
@@ -14372,6 +15431,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Príspevok:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Publikovať neskôr"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Voliteľné (vo vašom časovom pásme): téma sa publikuje v tento čas, dovtedy je v Mojich konceptoch."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Čas publikovania musí byť v budúcnosti."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Téma bude publikovaná {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",
@@ -14506,6 +15581,38 @@
           {
             "@tag": "MONTH",
             "#text": "mesiac"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Tieto poznámky vidia len moderátori a správcovia, člen ich nevidí."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Poznámky moderátorov"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Pridať poznámku"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Poznámka pridaná."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Poznámka odstránená."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Odstrániť túto poznámku?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Poznámka o tomto členovi pre ostatných moderátorov"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Odstránený používateľ"
           },
           {
             "@tag": "NUMPOSTS",
@@ -15493,6 +16600,83 @@
         ]
       },
       {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Vytvoriť tému"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "odstránený"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Prvý príspevok, zostáva v téme"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Rozdeliť tému odtiaľto"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vyberte príspevky na presun. Prvý príspevok zostáva v tejto téme."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Presunúť príspevky"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Do novej témy"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Vyberte aspoň jeden príspevok."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Zadajte predmet novej témy."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Vyberte tému, do ktorej sa majú príspevky presunúť."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Do inej témy"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Fórum novej alebo inej témy:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Vyberte tému:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "Vybrané príspevky: {0}"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "Presunuté príspevky: {0}."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Predmet novej témy:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Rozdeliť tému"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Presunúť príspevky tejto témy do novej alebo inej témy"
+          }
+        ]
+      },
+      {
         "@name": "SUBSCRIPTIONS",
         "Resource": [
           {
@@ -15829,6 +17013,14 @@
             "#text": "(čaká: {0})"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Kalendár"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Zobrazí udalosti tém v kalendári."
+          },
+          {
             "@tag": "DISABLED_REGISTER",
             "#text": " Nové registrácie sú zakázané."
           },
@@ -15915,6 +17107,22 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Zobrazí stránku so všetkými vašimi albumami."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Moje koncepty"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Nové témy a odpovede, ktoré ste ešte neodoslali"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Moje záložky"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Príspevky, ktoré ste si uložili na neskôr"
           },
           {
             "@tag": "MYNOTIFY_TITLE",
@@ -16136,6 +17344,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Včera[/b] o {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "Aktívne trestné body: {0}"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Odstrániť toto upozornenie? Jeho body sa už nebudú počítať."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Vypršalo"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Vyprší"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Body platia (dni)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: body platia vždy."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Upozornenia používateľa"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Body platia {0} dní."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Body nevypršia."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Dostali ste upozornenie za svoj príspevok v {0}.\n\nDôvod: {1}\nBody: {2}. {3}\n\nTeraz máte aktívne trestné body: {4}."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Nikdy nevyprší"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Zadajte dôvod upozornenia."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Používateľ nemá žiadne upozornenia."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Body"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "Body: {0}"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Upozornenie za tento príspevok: {0} (body: {1})"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Za tento príspevok ste dostali upozornenie: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Dôvod"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Odstrániť"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Upozornenie bolo odstránené."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Informovať používateľa súkromnou správou"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Pri {0} aktívnych bodoch je používateľ pozastavený na {1} dní."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "Trestné body: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Používateľ bol upozornený a dosiahol {0} trestných bodov, je pozastavený do {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Príspevok"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Upozorniť používateľa"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Upozorniť"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Používateľ bol upozornený."
           }
         ]
       }

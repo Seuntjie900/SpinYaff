@@ -759,6 +759,10 @@
             "#text": "Xem / chỉnh sửa thư"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Xem hàng đợi thư"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Xem / chỉnh sửa huy chương"
           },
@@ -879,6 +883,10 @@
             "#text": "Chỉnh sửa những người dùng bị Bỏ qua và tùy chọn chặn"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Đang xem lịch"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Thay đổi mật khẩu"
           },
@@ -979,12 +987,20 @@
             "#text": "Xem danh sách thành viên"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Đang gộp một chủ đề"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Xem tin nhắn riêng"
           },
           {
             "@tag": "MESSAGEHISTORY",
             "#text": "Xem lịch sử chỉnh sửa bài viết"
+          },
+          {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Quản lý các trả lời mẫu"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1017,6 +1033,14 @@
           {
             "@tag": "MYACHIEVEMENTS",
             "#text": "Đang xem thành tựu của mình"
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Đang xem bản nháp của mình"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Đang xem dấu trang của mình"
           },
           {
             "@tag": "MYTOPICS",
@@ -1087,6 +1111,10 @@
             "#text": "Sử dụng tìm kiếm"
           },
           {
+            "@tag": "SPLITTOPIC",
+            "#text": "Đang tách một chủ đề"
+          },
+          {
             "@tag": "SUBSCRIPTIONS",
             "#text": "Xem tùy chọn thông báo"
           },
@@ -1105,6 +1133,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Xem thông tin cảm ơn"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Đang cảnh cáo một thành viên"
           }
         ]
       },
@@ -1315,6 +1347,18 @@
             "#text": " yêu cầu đang hoạt động cho địa chỉ IP này"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Bài viết"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Bài viết trong 30 ngày qua"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Chủ đề mới"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Duyệt người dùng"
           },
@@ -1395,6 +1439,18 @@
             "#text": "Thống kê cho"
           },
           {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "Không thể gửi {0} thư."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Máy chủ thư đang giới hạn việc gửi, các thư đang chờ sẽ được gửi sau {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Xem hàng đợi thư"
+          },
+          {
             "@tag": "MSG_MESSAGE_SEND",
             "#text": "Thư xác minh đã được gửi lại cho người dùng."
           },
@@ -1457,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Chủ đề mỗi ngày:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Không có bài viết nào trong 30 ngày qua."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Diễn đàn sôi nổi nhất (30 ngày)"
           },
           {
             "@tag": "UP_TO_DATE",
@@ -2524,6 +2588,18 @@
             "#text": "1 tuần"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Tạo favicon và biểu tượng ứng dụng từ logo này"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Nền"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Thay thế favicon, các biểu tượng của ứng dụng đã cài đặt và các màn hình khởi động của nó trong thư mục assets. Chúng được dùng cho toàn bộ trang (tất cả diễn đàn)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Cho phép gửi email tóm tắt cho người dùng:"
           },
@@ -2656,6 +2732,14 @@
             "#text": "Xóa thông tin bản quyền và liên kết đến YAF khỏi chân trang của toàn bộ tên miền diễn đàn."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Tạo biểu tượng ứng dụng"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Tạo favicon, các biểu tượng của ứng dụng đã cài đặt và các màn hình khởi động của nó trong thư mục assets từ logo hiện tại của diễn đàn. Chúng được dùng cho toàn bộ trang (tất cả diễn đàn)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Đã mở rộng"
           },
@@ -2674,6 +2758,34 @@
           {
             "@tag": "MSG_DIGEST_HOURS",
             "#text": "Số giờ giữa các lần gửi bản tóm tắt phải ít nhất là 1."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon và các biểu tượng ứng dụng đã được tạo từ nó."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon và các biểu tượng ứng dụng đã được tạo từ logo hiện tại."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Không thể tạo favicon và các biểu tượng ứng dụng, xem nhật ký sự kiện."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Tệp không phải là hình ảnh mà diễn đàn có thể sử dụng. Vui lòng chọn hình PNG, JPG, GIF, WebP hoặc SVG."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Logo hiện tại không phải là hình PNG, JPG, GIF hoặc WebP, không thể tạo biểu tượng từ nó. Hãy tải logo lên dưới dạng hình như vậy trước."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Hình ảnh quá lớn, chỉ cho phép tối đa {0} MB và {1} × {1} điểm ảnh."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logo đã được tải lên và hiện là logo của diễn đàn."
           },
           {
             "@tag": "MSG_SAVED",
@@ -2710,6 +2822,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Người dùng có nhận email khi được trao huy chương hay không."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Tải logo lên"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Hình logo"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Một hình PNG, JPG, GIF, WebP hoặc SVG, tối đa {0} MB và {1} × {1} điểm ảnh. Hình được lưu trong thư mục images/Logos và trở thành logo của diễn đàn."
           }
         ]
       },
@@ -3095,6 +3219,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Chỉnh sửa định nghĩa hồ sơ"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Hiển thị cho"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Ai thấy giá trị trong hồ sơ và trong thông tin người dùng của bài viết. Thành viên và quản trị viên luôn thấy."
           }
         ]
       },
@@ -3412,6 +3544,26 @@
       {
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
+          {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Khóa chủ đề sau số ngày không có bài viết"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Các chủ đề không có bài viết mới trong số ngày này sẽ tự động bị khóa (kiểm tra mỗi giờ). Chủ đề ghim và thông báo vẫn mở. Để trống hoặc 0: không bao giờ."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Không bao giờ"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Khóa chủ đề đã giải quyết sau số ngày"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "Các chủ đề có câu trả lời được đánh dấu sẽ tự động bị khóa sau số ngày này kể từ bài viết cuối cùng. Để trống hoặc 0: không bao giờ."
+          },
           {
             "@tag": "CATEGORY",
             "#text": "Chuyên mục:"
@@ -5122,6 +5274,46 @@
             "#text": "Kích thước tối đa cho hình đại diện tính bằng byte."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Ảnh đại diện của người dùng không có ảnh đại diện:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Chữ cái đầu"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (kiểu GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Điểm ảnh"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Đá cẩm thạch"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Vòng tròn"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Hoàng hôn"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Khuôn mặt"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Hình ảnh của những người dùng không có ảnh đại diện riêng (đã tải lên hoặc từ thư viện). Mỗi người dùng luôn nhận được cùng một hình ảnh."
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Cho phép tải lên Hình đại diện của người dùng:"
           },
@@ -5463,7 +5655,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Cấm"
+            "#text": "Chỉ quản trị viên"
           },
           {
             "@tag": "FORCE_SEARCHINDED",
@@ -5554,6 +5746,10 @@
             "#text": "Cài đặt thông báo bài viết"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Thành viên mới"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Cài đặt độ mạnh mật khẩu"
           },
@@ -5592,6 +5788,10 @@
           {
             "@tag": "HEADER_SYNDICATION",
             "#text": "Cài đặt nguồn cấp (feed)"
+          },
+          {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Cảnh cáo"
           },
           {
             "@tag": "HOST_ADVERTS",
@@ -5922,6 +6122,66 @@
             "#text": "Độ dài tối đa được phép của tên người dùng hoặc tên hiển thị."
           },
           {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Giới hạn cho thành viên mới để chống bot và kẻ gửi thư rác. Quản trị viên và người điều hành không bao giờ là thành viên mới. Với 0 cho bài viết và số ngày thì không ai là thành viên mới và các giới hạn bị tắt."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Mới trong số ngày:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Thành viên là mới trong số ngày này sau khi đăng ký (0: không tính số ngày)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Hiển thị các giới hạn:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Thành viên mới thấy các giới hạn của mình và thời điểm kết thúc ở đầu các trang (họ có thể ẩn thông báo đến lần truy cập sau)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Không liên kết:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Thành viên mới không thể đăng liên kết hoặc hình ảnh từ trang khác (trong bài viết và chữ ký)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Không tin nhắn riêng:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Thành viên mới không thể gửi tin nhắn riêng."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Không tải lên:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Thành viên mới không thể tải lên tệp đính kèm."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Mới cho đến số bài viết:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Thành viên là mới khi có ít bài viết hơn số này (0: không tính bài viết)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Bài viết mỗi ngày:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Số chủ đề và trả lời nhiều nhất mà thành viên mới có thể viết trong 24 giờ (0: không giới hạn)."
+          },
+          {
             "@tag": "NOFOLLOW_LINKTAGS",
             "#text": "Dùng thẻ \"NoFollow\" trong liên kết:"
           },
@@ -6230,6 +6490,14 @@
             "#text": "Nhập giá trị dương hoặc âm tính bằng phút từ -720 đến 720, nếu giá trị thời gian UTC của máy chủ không chính xác:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Hiển thị lịch:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Ai thấy liên kết Lịch ở đầu trang và lịch với các sự kiện của chủ đề."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Hiển thị các cuộc thảo luận đang hoạt động:"
           },
@@ -6395,7 +6663,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Nếu chọn, thư viện \"Time Ago\" phía máy khách sẽ được dùng để hiển thị \"thời gian tương đối\" cho người dùng thay vì thời gian UTC hoặc thời gian không chính xác từ máy chủ."
+            "#text": "Nếu chọn, ngày giờ được hiển thị dưới dạng thời gian tương đối (ví dụ \"5 phút trước\") và được cập nhật trong trình duyệt mà không cần tải lại trang, nếu không thì hiển thị dưới dạng ngày và giờ."
           },
           {
             "@tag": "SHOW_RENDERTIME",
@@ -6698,6 +6966,30 @@
             "#text": "Cho phép xem hồ sơ của người dùng khác:"
           },
           {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Số ngày tính điểm của một cảnh cáo"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Điều hành viên có thể thay đổi cho từng cảnh cáo. 0: điểm luôn được tính."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Số ngày đình chỉ"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Số ngày đình chỉ thành viên đã đạt điểm cảnh cáo."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Điểm cảnh cáo khiến thành viên bị đình chỉ"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Khi điểm còn hiệu lực từ các cảnh cáo của một thành viên đạt đến số này, thành viên bị đình chỉ. 0: cảnh cáo không bao giờ dẫn đến đình chỉ."
+          },
+          {
             "@tag": "WELCOME_NOTIFICATION",
             "#text": "Gửi thông báo chào mừng người dùng:"
           },
@@ -6846,6 +7138,127 @@
           {
             "@tag": "MSG_NO_RECIPIENTS",
             "#text": "Không ai nhận được thư, vai trò đã chọn không có người dùng nào có địa chỉ email."
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Xóa thư này? Thư sẽ không được gửi."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Xóa tất cả thư gửi lỗi? Chúng sẽ không được gửi."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Đã xếp hàng"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Xóa thư gửi lỗi"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Không có thư"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Danh sách này không có thư nào."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Mỗi thư của diễn đàn được lưu ở đây trước rồi gửi trong nền. Thư mà máy chủ thư chưa nhận được lúc này sẽ được gửi lại sau (trong 3 ngày), thư bị máy chủ từ chối (ví dụ địa chỉ không tồn tại) sẽ lỗi ngay. Thư đã gửi được giữ 2 ngày không kèm nội dung, thư lỗi được giữ 30 ngày."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Lỗi gần nhất"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "Đã gửi {0} trên {1} thư trong giờ qua (MaxMailsPerHour của cấu hình thư)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Đã xóa thư."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "Đã xóa {0} thư gửi lỗi."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "Không thể gửi lại thư, thư đã được gửi hoặc đã bị xóa."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "Thư đang được gửi."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "Đang gửi {0} thư."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Lần thử tiếp theo"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Máy chủ thư đang giới hạn việc gửi (ví dụ giới hạn mỗi giờ của nhà cung cấp hosting): các thư đang chờ sẽ được gửi sau {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Gửi ngay"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Gửi tất cả ngay"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Gửi ngay các thư đang chờ và thư gửi lỗi (ví dụ sau khi đã sửa cài đặt thư)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Đã gửi"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Trạng thái"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Tất cả"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Lỗi"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Đang chờ"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Đã gửi"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Hàng đợi thư"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Đến"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Số lần thử"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} lần thử"
           }
         ]
       },
@@ -8234,6 +8647,10 @@
             "#text": "Email"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Hàng đợi thư"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Huy chương"
           },
@@ -8746,6 +9163,59 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Đánh dấu bài viết này"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Đã đánh dấu bài viết."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Đã đánh dấu"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Chưa có dấu trang"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Bạn chưa có dấu trang nào. Nhấp vào biểu tượng dấu trang bên cạnh số của bài viết để lưu bài viết vào đây."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Ghi chú"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Thêm ghi chú (không bắt buộc)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Đã lưu ghi chú."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Bỏ dấu trang"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Đã bỏ dấu trang."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Lưu ghi chú"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Dấu trang của tôi"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -8996,6 +9466,127 @@
         ]
       },
       {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Thêm sự kiện"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Ngày của chủ đề (một cuộc họp, một bản phát hành, ...): hiển thị phía trên các bài viết và trong lịch, thành viên có thể cho biết họ sẽ tham gia."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Thêm vào lịch"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Cả ngày (chỉ ngày)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "và {0} người khác"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Bạn đã có trong danh sách thành viên tham gia."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Bạn không còn trong danh sách thành viên tham gia."
+          },
+          {
+            "@tag": "END",
+            "#text": "Kết thúc (tùy chọn)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Thời điểm kết thúc của sự kiện trước thời điểm bắt đầu."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Để trống: sự kiện chỉ có thời điểm bắt đầu."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Đã kết thúc"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Sự kiện"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Sự kiện trong tháng này"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} người tham gia:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Tôi sẽ tham gia"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Địa điểm (tùy chọn)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Một địa chỉ hoặc một liên kết (ví dụ cuộc họp trực tuyến)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Vui lòng nhập thời điểm bắt đầu của sự kiện."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Tháng sau"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Không có sự kiện nào trong tháng này."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Chưa có ai tham gia."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Không ai tham gia."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Tôi không tham gia"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Tháng trước"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Chủ đề hẹn giờ nhận sự kiện sau khi được đăng: khi đó hãy sửa bài viết đầu tiên."
+          },
+          {
+            "@tag": "START",
+            "#text": "Bắt đầu"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Lịch"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Hôm nay"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} người đã tham gia:"
+          }
+        ]
+      },
+      {
         "@name": "CALENDER",
         "Resource": [
           {
@@ -9045,6 +9636,63 @@
           {
             "@tag": "9",
             "#text": "Tháng Chín"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Trả lời mẫu"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Các câu trả lời mà điều hành viên thường dùng. Trên trang trả lời, nút \"Trả lời mẫu\" chèn chúng vào tin nhắn."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Tiêu đề"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Nội dung"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Nội dung câu trả lời (BB code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Thêm trả lời mẫu"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Lưu"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Xóa"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Đã lưu trả lời mẫu."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Đã xóa trả lời mẫu."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Xóa trả lời mẫu {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Trả lời mẫu cần có tiêu đề và nội dung."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Một diễn đàn có thể có tối đa {0} trả lời mẫu."
           }
         ]
       },
@@ -11035,6 +11683,91 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Xóa bản nháp này?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Xóa chủ đề đã lên lịch này?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Đăng chủ đề này ngay bây giờ?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Tiếp tục viết"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Xóa"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Đã xóa bản nháp."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Sửa"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Quay lại trang chủ đề mới (làm bản nháp của diễn đàn): sửa chủ đề và chọn lại thời điểm"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Không có bản nháp"
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Chủ đề mới trong"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Bạn không có bản nháp nào. Chủ đề hoặc trả lời mới được lưu thành bản nháp khi bạn viết, cho đến khi bạn đăng."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(không có tiêu đề)"
+          },
+          {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Sẽ được đăng vào"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Không thể đăng chủ đề: bạn không còn được viết trong diễn đàn này."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Đăng ngay"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Trả lời"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Đã lưu"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Đã xóa chủ đề đã lên lịch."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Chủ đề đã lên lịch"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Bản nháp của tôi"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -11365,6 +12098,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Dữ liệu của bạn"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Tải xuống dữ liệu của tôi"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Tải xuống bản sao dữ liệu mà diễn đàn lưu về bạn: tài khoản và hồ sơ, chủ đề và bài viết, tin nhắn riêng, dấu trang, bản nháp, đăng ký theo dõi, bạn bè và các tệp bạn đã tải lên. Bạn nhận được một tệp ZIP chứa dữ liệu dạng JSON và các tệp của bạn."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Tắt xác thực hai yếu tố"
           },
@@ -11383,6 +12128,66 @@
           {
             "@tag": "INFO",
             "#text": "<li>Mở ứng dụng xác thực (Authenticator) và thêm tài khoản mới</li><li>Quét mã QR hoặc nhập mã thiết lập thủ công</li><li>Nhập mã xác thực từ ứng dụng xác thực</li><li>Nhấp vào <i>Bật xác thực hai yếu tố</i></li>"
+          },
+          {
+            "@tag": "PASSKEY",
+            "#text": "Khóa truy cập"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Khóa truy cập"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Đăng nhập không cần mật khẩu: bằng vân tay, khuôn mặt hoặc mã PIN của thiết bị hoặc bằng khóa bảo mật. Khóa truy cập ở lại trên thiết bị, diễn đàn chỉ lưu khóa công khai của nó."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Thêm khóa truy cập"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Đã thêm khóa truy cập. Bây giờ bạn có thể đăng nhập bằng nó."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Đã thêm:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Không thể thêm khóa truy cập. Vui lòng thử lại."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Lần dùng cuối:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Bạn có thể có tối đa {0} khóa truy cập. Hãy xóa một khóa trước."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Tên của khóa truy cập mới"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "ví dụ: Điện thoại của tôi"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "chưa bao giờ"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Xóa"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Đã xóa khóa truy cập."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Trình duyệt này không hỗ trợ khóa truy cập."
           },
           {
             "@tag": "SETTINGS_SAVED",
@@ -12093,7 +12898,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Một số chủ đề quan trọng hơn những chủ đề khác:</p>\r\n<ul>\r\n<li><strong>Chủ đề ghim</strong> luôn nằm ở đầu danh sách chủ đề của diễn đàn, ví dụ nội quy hoặc các câu hỏi thường gặp của diễn đàn.</li>\r\n<li><strong>Chủ đề thông báo</strong> là những thông tin quan trọng, chúng cũng được hiển thị ở đầu danh sách chủ đề và được đánh dấu bằng một huy hiệu.</li>\r\n</ul>\r\n<p>Ai có thể tạo chúng là do quản trị viên quy định (thường là người điều hành và quản trị viên). Họ chọn điều này bằng <strong>[[POSTMESSAGE.PRIORITY]]</strong> khi viết hoặc sửa chủ đề. Bạn có thể trả lời chủ đề ghim và chủ đề thông báo như bất kỳ chủ đề nào khác, trừ khi chủ đề bị khóa.</p>\r\n<h3 class=\"h6 mt-3\">Thông báo của diễn đàn</h3>\r\n<p>Quản trị viên cũng có thể hiển thị một thông báo trên mọi trang của diễn đàn, ví dụ về một đợt bảo trì theo kế hoạch. Bạn có thể đóng nó bằng nút ở bên phải.</p>"
+            "#text": "<p>Một số chủ đề quan trọng hơn những chủ đề khác:</p>\r\n<ul>\r\n<li><strong>Chủ đề ghim</strong> luôn nằm ở đầu danh sách chủ đề của diễn đàn, ví dụ nội quy hoặc các câu hỏi thường gặp của diễn đàn.</li>\r\n<li><strong>Chủ đề thông báo</strong> là những thông tin quan trọng, chúng cũng được hiển thị ở đầu danh sách chủ đề và được đánh dấu bằng một huy hiệu.</li>\r\n</ul>\r\n<p>Ai có thể tạo chúng là do quản trị viên quy định (thường là người điều hành và quản trị viên). Họ chọn điều này bằng <strong>[[POSTMESSAGE.PRIORITY]]</strong> khi viết hoặc sửa chủ đề. Bạn có thể trả lời chủ đề ghim và chủ đề thông báo như bất kỳ chủ đề nào khác, trừ khi chủ đề bị khóa.</p><p>Với <strong>[[POSTMESSAGE.PRIORITY_END]]</strong>, chủ đề trở lại là chủ đề thường vào thời điểm đó. Với <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (trong tùy chọn của chủ đề mới), họ viết chủ đề ngay bây giờ và chủ đề được đăng vào thời điểm đã chọn; trước đó nó nằm trong <strong>[[TOOLBAR.MYDRAFTS]]</strong>, nơi có thể đăng ngay, sửa hoặc xóa.</p>\r\n<h3 class=\"h6 mt-3\">Thông báo của diễn đàn</h3>\r\n<p>Quản trị viên cũng có thể hiển thị một thông báo trên mọi trang của diễn đàn, ví dụ về một đợt bảo trì theo kế hoạch. Bạn có thể đóng nó bằng nút ở bên phải.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12149,7 +12954,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Bạn có thể sửa và xóa bài viết của chính mình nếu diễn đàn cho phép. Mở menu của bài viết (ba dấu chấm ở góc trên bên phải) và chọn <strong>[[BUTTON.BUTTON_EDIT]]</strong> hoặc <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Điều này không thể thực hiện trong các chủ đề bị khóa, và quản trị viên có thể giới hạn trong một số ngày sau khi đăng.</p>\r\n<h3 class=\"h6 mt-3\">Sửa bài</h3>\r\n<p>Trang sửa bài giống như trang viết bài mới. Nếu bạn là người tạo chủ đề, bạn cũng có thể thay đổi tiêu đề, mô tả và thẻ của chủ đề. Hãy nhập <strong>[[POSTMESSAGE.EDITREASON]]</strong> để cho người đọc biết bạn đã thay đổi gì.</p>\r\n<p>Nếu bạn sửa một bài viết một thời gian sau khi đăng, bài viết sẽ hiển thị ai đã sửa, khi nào và vì sao. Các phiên bản trước được lưu lại, xem <a href=\"[[help:history]]\">Lịch sử bài viết</a>. Người điều hành cũng có thể sửa bài viết của bạn, khi đó bài viết sẽ ghi rằng nó đã được người điều hành sửa.</p>\r\n<h3 class=\"h6 mt-3\">Xóa bài</h3>\r\n<p>Nhập <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> và nhấp vào <strong>[[DELETEMESSAGE.DELETE]]</strong>. Bài viết không bị xóa hẳn: vị trí của nó trong chủ đề cho biết bài viết đã bị xóa. Bạn có thể khôi phục bằng <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> trong cùng menu, trừ khi người điều hành đã xóa bài viết đó.</p>\r\n<p>Chỉ người điều hành mới có thể xóa toàn bộ chủ đề, và chỉ quản trị viên mới có thể xóa vĩnh viễn bài viết.</p>"
+            "#text": "<p>Bạn có thể sửa và xóa bài viết của chính mình nếu diễn đàn cho phép. Mở menu của bài viết (ba dấu chấm ở góc trên bên phải) và chọn <strong>[[BUTTON.BUTTON_EDIT]]</strong> hoặc <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Điều này không thể thực hiện trong các chủ đề bị khóa, và quản trị viên có thể giới hạn trong một số ngày sau khi đăng.</p>\r\n<h3 class=\"h6 mt-3\">Sửa bài</h3>\r\n<p>Trang sửa bài giống như trang viết bài mới. Nếu bạn là người tạo chủ đề, bạn cũng có thể thay đổi tiêu đề, mô tả và thẻ của chủ đề. Hãy nhập <strong>[[POSTMESSAGE.EDITREASON]]</strong> để cho người đọc biết bạn đã thay đổi gì.</p>\r\n<p>Nếu bạn sửa một bài viết một thời gian sau khi đăng, bài viết sẽ hiển thị ai đã sửa, khi nào và vì sao. Các phiên bản trước được lưu lại, xem <a href=\"[[help:history]]\">Lịch sử bài viết</a>. Người điều hành cũng có thể sửa bài viết của bạn, khi đó bài viết sẽ ghi rằng nó đã được người điều hành sửa.</p><h3 class=\"h6 mt-3\">Bài viết wiki</h3><p>Với <strong>[[POSTS.WIKI_MAKE]]</strong> trong menu bài viết của bạn (điều hành viên: của bất kỳ bài viết nào), mọi thành viên có thể trả lời trong diễn đàn đều có thể sửa bài viết, ví dụ danh sách liên kết hoặc hướng dẫn mà các thành viên cùng cập nhật. Bài viết hiển thị huy hiệu <strong>[[POSTS.WIKI]]</strong> và tên thành viên sửa cuối cùng; mọi phiên bản được giữ trong lịch sử tin nhắn. Tiêu đề và thẻ của chủ đề vẫn do người tạo chủ đề và điều hành viên quản lý.</p>\r\n<h3 class=\"h6 mt-3\">Xóa bài</h3>\r\n<p>Nhập <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> và nhấp vào <strong>[[DELETEMESSAGE.DELETE]]</strong>. Bài viết không bị xóa hẳn: vị trí của nó trong chủ đề cho biết bài viết đã bị xóa. Bạn có thể khôi phục bằng <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> trong cùng menu, trừ khi người điều hành đã xóa bài viết đó.</p>\r\n<p>Chỉ người điều hành mới có thể xóa toàn bộ chủ đề, và chỉ quản trị viên mới có thể xóa vĩnh viễn bài viết.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12165,7 +12970,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Mở <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> trong menu người dùng (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Nhập địa chỉ mới và <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> của bạn. Diễn đàn gửi một liên kết đến địa chỉ mới, địa chỉ sẽ được thay đổi khi bạn nhấp vào liên kết đó. Địa chỉ email của bạn không bao giờ được hiển thị cho các thành viên khác.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - bạn không được hiển thị trong danh sách thành viên trực tuyến (nếu diễn đàn cho phép).</li>\r\n<li>Luồng hoạt động - các thông báo của bạn về việc được nhắc đến, được trích dẫn và cảm xúc, xem <a href=\"[[help:popups]]\">Thông báo</a>.</li>\r\n<li>Múi giờ của bạn, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>, và (nếu diễn đàn cho phép) giao diện và ngôn ngữ, xem <a href=\"[[help:appearance]]\">Giao diện và ngôn ngữ</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Xác thực hai yếu tố</h3>\r\n<p>Bật hoặc tắt xác thực hai yếu tố, xem <a href=\"[[help:login]]\">Đăng nhập và bảo mật tài khoản</a>.</p>"
+            "#text": "<p>Mở <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> trong menu người dùng (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Nhập địa chỉ mới và <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> của bạn. Diễn đàn gửi một liên kết đến địa chỉ mới, địa chỉ sẽ được thay đổi khi bạn nhấp vào liên kết đó. Địa chỉ email của bạn không bao giờ được hiển thị cho các thành viên khác.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - bạn không được hiển thị trong danh sách thành viên trực tuyến (nếu diễn đàn cho phép).</li>\r\n<li>Luồng hoạt động - các thông báo của bạn về việc được nhắc đến, được trích dẫn và cảm xúc, xem <a href=\"[[help:popups]]\">Thông báo</a>.</li>\r\n<li>Múi giờ của bạn, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>, và (nếu diễn đàn cho phép) giao diện và ngôn ngữ, xem <a href=\"[[help:appearance]]\">Giao diện và ngôn ngữ</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Xác thực hai yếu tố</h3>\r\n<p>Bật hoặc tắt xác thực hai yếu tố, xem <a href=\"[[help:login]]\">Đăng nhập và bảo mật tài khoản</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> cung cấp cho bạn bản sao toàn bộ dữ liệu diễn đàn lưu về bạn, ví dụ để lưu giữ hoặc chuyển sang dịch vụ khác. Tệp ZIP chứa data.json với tài khoản, hồ sơ, chủ đề, bài viết, tin nhắn riêng và cài đặt của bạn, cùng các tệp bạn đã tải lên.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12197,7 +13002,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Nhấp vào <strong>[[TOOLBAR.LOGIN]]</strong> ở phần đầu trang và nhập tên người dùng hoặc địa chỉ email cùng mật khẩu của bạn.</p>\r\n<p>Nếu bạn chọn <strong>[[LOGIN.AUTO]]</strong>, bạn sẽ được duy trì đăng nhập trong một tháng trên máy tính này, kể cả sau khi đóng trình duyệt. Đừng dùng tùy chọn này trên máy tính mà người khác cũng sử dụng. Nếu không chọn, bạn sẽ bị đăng xuất khi đóng trình duyệt. Để đăng xuất, hãy mở menu người dùng ở góc trên bên phải và nhấp vào <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Xác thực hai yếu tố</h3>\r\n<p>Xác thực hai yếu tố bảo vệ tài khoản của bạn ngay cả khi ai đó biết mật khẩu của bạn: khi bạn đăng nhập, diễn đàn còn yêu cầu một mã từ ứng dụng xác thực trên điện thoại của bạn.</p>\r\n<ol>\r\n<li>Mở <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menu người dùng, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Nhấp vào <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Thêm một tài khoản mới vào ứng dụng xác thực của bạn (ví dụ Microsoft Authenticator, Google Authenticator) bằng cách quét mã QR hoặc nhập <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Nhập mã mà ứng dụng hiển thị để xác nhận.</li>\r\n</ol>\r\n<p>Từ nay, sau mật khẩu, trang đăng nhập sẽ yêu cầu mã từ ứng dụng (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Bạn có thể tắt tính năng này trên cùng trang bằng <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Giữ an toàn cho tài khoản</h3>\r\n<ul>\r\n<li>Dùng một mật khẩu mà bạn không dùng ở bất kỳ nơi nào khác. Bạn có thể đổi mật khẩu bằng <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Diễn đàn không bao giờ hỏi mật khẩu của bạn qua email hoặc tin nhắn riêng.</li>\r\n<li>Nếu bạn quên mật khẩu, xem <a href=\"[[help:recover]]\">Khôi phục mật khẩu đã quên</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Sau nhiều lần nhập sai mật khẩu, tài khoản sẽ bị khóa trong vài phút.</p>"
+            "#text": "<p>Nhấp vào <strong>[[TOOLBAR.LOGIN]]</strong> ở phần đầu trang và nhập tên người dùng hoặc địa chỉ email cùng mật khẩu của bạn.</p>\r\n<p>Nếu bạn chọn <strong>[[LOGIN.AUTO]]</strong>, bạn sẽ được duy trì đăng nhập trong một tháng trên máy tính này, kể cả sau khi đóng trình duyệt. Đừng dùng tùy chọn này trên máy tính mà người khác cũng sử dụng. Nếu không chọn, bạn sẽ bị đăng xuất khi đóng trình duyệt. Để đăng xuất, hãy mở menu người dùng ở góc trên bên phải và nhấp vào <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Xác thực hai yếu tố</h3>\r\n<p>Xác thực hai yếu tố bảo vệ tài khoản của bạn ngay cả khi ai đó biết mật khẩu của bạn: khi bạn đăng nhập, diễn đàn còn yêu cầu một mã từ ứng dụng xác thực trên điện thoại của bạn.</p>\r\n<ol>\r\n<li>Mở <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menu người dùng, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Nhấp vào <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Thêm một tài khoản mới vào ứng dụng xác thực của bạn (ví dụ Microsoft Authenticator, Google Authenticator) bằng cách quét mã QR hoặc nhập <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Nhập mã mà ứng dụng hiển thị để xác nhận.</li>\r\n</ol>\r\n<p>Từ nay, sau mật khẩu, trang đăng nhập sẽ yêu cầu mã từ ứng dụng (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Bạn có thể tắt tính năng này trên cùng trang bằng <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Khóa truy cập cho phép bạn đăng nhập không cần mật khẩu: bằng vân tay, khuôn mặt hoặc mã PIN của điện thoại hay máy tính, hoặc bằng khóa bảo mật. Thêm một khóa trong <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> bằng <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (mật khẩu được hỏi một lần), sau đó nhấp <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> trên trang đăng nhập. Khóa truy cập không thể bị đoán hay lừa đảo lấy cắp, vì vậy diễn đàn không hỏi mã xác thực hai yếu tố sau đó. Xóa khóa truy cập của thiết bị bị mất trên cùng trang.</p>\n<h3 class=\"h6 mt-3\">Giữ an toàn cho tài khoản</h3>\r\n<ul>\r\n<li>Dùng một mật khẩu mà bạn không dùng ở bất kỳ nơi nào khác. Bạn có thể đổi mật khẩu bằng <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Diễn đàn không bao giờ hỏi mật khẩu của bạn qua email hoặc tin nhắn riêng.</li>\r\n<li>Nếu bạn quên mật khẩu, xem <a href=\"[[help:recover]]\">Khôi phục mật khẩu đã quên</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Sau nhiều lần nhập sai mật khẩu, tài khoản sẽ bị khóa trong vài phút.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -12241,7 +13046,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Người điều hành thấy <strong>[[TOOLBAR.MODERATE]]</strong> ở phần đầu trang. Trang này liệt kê các diễn đàn bạn điều hành cùng với số <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> và <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Trong các diễn đàn có kiểm duyệt (và với những thành viên có bài viết phải được kiểm tra), bài viết mới chỉ được hiển thị sau khi người điều hành phê duyệt. Hãy kiểm tra bài viết và nhấp vào <strong>[[MODERATE_FORUM.APPROVE]]</strong> hoặc xóa nó.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Danh sách hiển thị các bài viết bị báo cáo kèm lý do và người báo cáo. Hãy đọc bài viết (và lịch sử của nó, nếu đã được sửa), xử lý nếu cần (sửa hoặc xóa bài viết, trao đổi với tác giả) và nhấp vào <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Quản lý chủ đề</h3>\r\n<ul>\r\n<li>Trong một chủ đề, <strong>[[POSTS.MANAGE_TOPIC]]</strong> cung cấp <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> và <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Một chủ đề đã di chuyển có thể để lại liên kết trong diễn đàn cũ trong vài ngày.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> liệt kê tất cả chủ đề của một diễn đàn: chọn nhiều chủ đề và khóa, di chuyển hoặc xóa chúng cùng lúc.</li>\r\n<li>Chủ đề ghim và chủ đề thông báo được thiết lập bằng <strong>[[POSTMESSAGE.PRIORITY]]</strong> khi bạn sửa bài viết đầu tiên, chủ đề lâu dài (không bị xóa bởi tính năng dọn dẹp tự động) bằng <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Quản lý bài viết</h3>\r\n<ul>\r\n<li>Bạn có thể sửa và xóa bài viết của các thành viên khác. Khi bạn xóa một bài viết, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> cũng xóa các câu trả lời cho bài viết đó.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> trong menu của một bài viết di chuyển bài viết sang chủ đề khác hoặc tách nó thành một chủ đề mới (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Trong <a href=\"[[help:history]]\">lịch sử bài viết</a>, bạn có thể khôi phục một phiên bản trước của bài viết.</li>\r\n<li>Bạn có thể trả lời và sửa bài trong các chủ đề bị khóa, và bài viết của bạn không bị kiểm tra thư rác.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Tùy theo cài đặt, người điều hành cũng thấy địa chỉ IP của các bài viết. Việc chỉnh sửa, tạm ngưng và cấm thành viên do quản trị viên thực hiện.</p>"
+            "#text": "<p>Người điều hành thấy <strong>[[TOOLBAR.MODERATE]]</strong> ở phần đầu trang. Trang này liệt kê các diễn đàn bạn điều hành cùng với số <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> và <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Trong các diễn đàn có kiểm duyệt (và với những thành viên có bài viết phải được kiểm tra), bài viết mới chỉ được hiển thị sau khi người điều hành phê duyệt. Hãy kiểm tra bài viết và nhấp vào <strong>[[MODERATE_FORUM.APPROVE]]</strong> hoặc xóa nó.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Danh sách hiển thị các bài viết bị báo cáo kèm lý do và người báo cáo. Hãy đọc bài viết (và lịch sử của nó, nếu đã được sửa), xử lý nếu cần (sửa hoặc xóa bài viết, trao đổi với tác giả) và nhấp vào <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Quản lý chủ đề</h3>\r\n<ul>\r\n<li>Trong một chủ đề, <strong>[[POSTS.MANAGE_TOPIC]]</strong> cung cấp <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> và <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Một chủ đề đã di chuyển có thể để lại liên kết trong diễn đàn cũ trong vài ngày.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> chuyển tất cả bài viết của chủ đề sang chủ đề khác (sắp xếp theo ngày), <strong>[[SPLITTOPIC.TITLE]]</strong> chuyển các bài viết đã chọn sang chủ đề mới hoặc chủ đề khác. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> trong menu của một bài viết sẽ chọn bài viết đó và các bài viết sau nó.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> liệt kê tất cả chủ đề của một diễn đàn: chọn nhiều chủ đề và khóa, di chuyển hoặc xóa chúng cùng lúc.</li>\r\n<li>Chủ đề ghim và chủ đề thông báo được thiết lập bằng <strong>[[POSTMESSAGE.PRIORITY]]</strong> khi bạn sửa bài viết đầu tiên, chủ đề lâu dài (không bị xóa bởi tính năng dọn dẹp tự động) bằng <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Quản lý bài viết</h3>\r\n<ul>\r\n<li>Bạn có thể sửa và xóa bài viết của các thành viên khác. Khi bạn xóa một bài viết, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> cũng xóa các câu trả lời cho bài viết đó.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> trong menu của một bài viết di chuyển bài viết sang chủ đề khác hoặc tách nó thành một chủ đề mới (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Trong <a href=\"[[help:history]]\">lịch sử bài viết</a>, bạn có thể khôi phục một phiên bản trước của bài viết.</li>\r\n<li>Bạn có thể trả lời và sửa bài trong các chủ đề bị khóa, và bài viết của bạn không bị kiểm tra thư rác.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> trong menu của một bài viết sẽ cảnh cáo tác giả kèm lý do và điểm; cảnh cáo hiển thị bên dưới bài viết cho điều hành viên và tác giả. Điểm được tính cho đến khi cảnh cáo hết hạn, khi đạt giới hạn của diễn đàn thành viên sẽ bị đình chỉ.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Tùy theo cài đặt, người điều hành cũng thấy địa chỉ IP của các bài viết. Việc chỉnh sửa, tạm ngưng và cấm thành viên do quản trị viên thực hiện.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -12305,7 +13110,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Thành viên tìm thấy các bài viết mới của tất cả diễn đàn trong <strong>[[TOOLBAR.MYTOPICS]]</strong> ở menu người dùng. Trang này có bốn thẻ:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - các chủ đề có bài viết mới kể từ lần truy cập trước của bạn.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - các chủ đề chưa có câu trả lời.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - các chủ đề bạn đang theo dõi.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - các chủ đề bạn đã tạo.</li>\r\n</ul>\r\n<p>Với bộ lọc thời gian, bạn chọn khoảng thời gian, ví dụ giờ gần nhất, tuần gần nhất hoặc tất cả chủ đề. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> đánh dấu tất cả chủ đề là đã đọc.</p>\r\n<p>Mục <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> trên trang chủ hiển thị các bài viết mới nhất của tất cả diễn đàn, cả cho khách.</p>"
+            "#text": "<p>Thành viên tìm thấy các bài viết mới của tất cả diễn đàn trong <strong>[[TOOLBAR.MYTOPICS]]</strong> ở menu người dùng. Trang này có năm thẻ:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - các chủ đề có bài viết mới kể từ lần truy cập trước của bạn.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - các chủ đề có bài viết bạn chưa đọc (trong tháng gần nhất, chọn khoảng thời gian khác bằng bộ lọc); nút <strong>[[MYTOPICS.UNREADTOPICS]]</strong> ở trang chủ mở danh sách này. Chủ đề sẽ mở tại bài viết chưa đọc đầu tiên.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - các chủ đề chưa có câu trả lời.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - các chủ đề bạn đang theo dõi.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - các chủ đề bạn đã tạo.</li>\r\n</ul>\r\n<p>Với bộ lọc thời gian, bạn chọn khoảng thời gian, ví dụ giờ gần nhất, tuần gần nhất hoặc tất cả chủ đề. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> đánh dấu tất cả chủ đề là đã đọc.</p>\r\n<p>Mục <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> trên trang chủ hiển thị các bài viết mới nhất của tất cả diễn đàn, cả cho khách.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -12341,7 +13146,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Mở diễn đàn mà chủ đề thuộc về và nhấp vào <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Nếu bạn không thấy nút này, bạn không được phép tạo chủ đề trong diễn đàn này (hoặc bạn chưa đăng nhập).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tiêu đề của chủ đề, bắt buộc phải có. Trong khi bạn gõ, diễn đàn hiển thị <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, có thể câu hỏi của bạn đã được trả lời.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - một mô tả ngắn không bắt buộc.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - từ khóa không bắt buộc, các thành viên khác có thể tìm chủ đề theo thẻ.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - chỉ dành cho thành viên có quyền này, xem <a href=\"[[help:anounce]]\">Chủ đề thông báo và chủ đề ghim</a>.</li>\r\n<li>Nội dung bài viết, trong trình soạn thảo.</li>\r\n</ul>\r\n<p>Trong <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>, bạn có thể thêm một cuộc bình chọn (<strong>[[POLLEDIT.POLLADD]]</strong>, xem <a href=\"[[help:polls]]\">Bình chọn</a>) và theo dõi chủ đề (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Nhấp vào <strong>[[POSTMESSAGE.PREVIEW]]</strong> để kiểm tra bài viết, và <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> để đăng bài.</p>\r\n<h3 class=\"h6 mt-3\">Trình soạn thảo</h3>\r\n<p>Tùy theo diễn đàn, trình soạn thảo hiển thị định dạng trong khi bạn gõ, hoặc hiển thị mã BB (các thẻ ngắn như <code>[b]đậm[/b]</code>). Các nút trên thanh công cụ dùng để định dạng văn bản: chọn văn bản và nhấp vào nút, ví dụ để in đậm, chèn liên kết, trích dẫn hoặc danh sách. Tất cả mã BB và kết quả của chúng được liệt kê trong <a href=\"[[help:bbcodes]]\">Mã BB</a>.</p>\r\n<ul>\r\n<li>Gõ <code>@</code> và một tên để nhắc đến một thành viên, xem <a href=\"[[help:mentions]]\">Nhắc đến và thẻ</a>.</li>\r\n<li>Tệp và hình ảnh được thêm bằng nút đính kèm, xem <a href=\"[[help:attachments]]\">Tệp đính kèm và hình ảnh</a>.</li>\r\n<li>Trong trình soạn thảo mã BB, Ctrl+B, Ctrl+I và Ctrl+U định dạng văn bản đã chọn, Ctrl+Enter gửi bài viết.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Điều nên biết</h3>\r\n<ul>\r\n<li>Khách (nếu được phép viết bài) nhập tên vào <strong>[[POSTMESSAGE.FROM]]</strong>, tên này không được trùng với tên của một thành viên.</li>\r\n<li>Để ngăn thư rác, bạn phải chờ vài giây giữa hai bài viết, và một bài viết có độ dài tối đa.</li>\r\n<li>Ở một số diễn đàn, bài viết được người điều hành kiểm tra trước. Bài viết của bạn sẽ được hiển thị sau khi được phê duyệt.</li>\r\n</ul>"
+            "#text": "<p>Mở diễn đàn mà chủ đề thuộc về và nhấp vào <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Nếu bạn không thấy nút này, bạn không được phép tạo chủ đề trong diễn đàn này (hoặc bạn chưa đăng nhập).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - tiêu đề của chủ đề, bắt buộc phải có. Trong khi bạn gõ, diễn đàn hiển thị <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, có thể câu hỏi của bạn đã được trả lời.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - một mô tả ngắn không bắt buộc.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - từ khóa không bắt buộc, các thành viên khác có thể tìm chủ đề theo thẻ.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - chỉ dành cho thành viên có quyền này, xem <a href=\"[[help:anounce]]\">Chủ đề thông báo và chủ đề ghim</a>.</li>\r\n<li>Nội dung bài viết, trong trình soạn thảo.</li>\r\n</ul>\r\n<p>Trong <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>, bạn có thể thêm một cuộc bình chọn (<strong>[[POLLEDIT.POLLADD]]</strong>, xem <a href=\"[[help:polls]]\">Bình chọn</a>) và theo dõi chủ đề (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Nhấp vào <strong>[[POSTMESSAGE.PREVIEW]]</strong> để kiểm tra bài viết, và <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> để đăng bài.</p>\r\n<h3 class=\"h6 mt-3\">Trình soạn thảo</h3>\r\n<p>Tùy theo diễn đàn, trình soạn thảo hiển thị định dạng trong khi bạn gõ, hoặc hiển thị mã BB (các thẻ ngắn như <code>[b]đậm[/b]</code>). Các nút trên thanh công cụ dùng để định dạng văn bản: chọn văn bản và nhấp vào nút, ví dụ để in đậm, chèn liên kết, trích dẫn hoặc danh sách. Tất cả mã BB và kết quả của chúng được liệt kê trong <a href=\"[[help:bbcodes]]\">Mã BB</a>.</p>\r\n<ul>\r\n<li>Gõ <code>@</code> và một tên để nhắc đến một thành viên, xem <a href=\"[[help:mentions]]\">Nhắc đến và thẻ</a>.</li>\r\n<li>Tệp và hình ảnh được thêm bằng nút đính kèm, xem <a href=\"[[help:attachments]]\">Tệp đính kèm và hình ảnh</a>.</li>\r\n<li>Trong trình soạn thảo mã BB, Ctrl+B, Ctrl+I và Ctrl+U định dạng văn bản đã chọn, Ctrl+Enter gửi bài viết.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Sự kiện và lịch</h3>\n<p>Với <strong>[[CALENDAR.ADD_EVENT]]</strong> trong các tùy chọn bên dưới trình soạn thảo, chủ đề mới có một ngày, ví dụ một cuộc họp hoặc một bản phát hành: thời điểm bắt đầu, thời điểm kết thúc tùy chọn, <strong>[[CALENDAR.ALL_DAY]]</strong> và địa điểm (địa chỉ hoặc liên kết). Sự kiện được hiển thị phía trên các bài viết theo múi giờ của bạn; thành viên cho biết họ tham gia bằng <strong>[[CALENDAR.IM_GOING]]</strong>, và <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> tải sự kiện về ứng dụng lịch của bạn. <strong>[[TOOLBAR.CALENDAR]]</strong> ở đầu trang hiển thị theo tháng các sự kiện của mọi diễn đàn bạn có thể đọc. Người tạo chủ đề và điều hành viên thay đổi hoặc xóa sự kiện khi sửa bài viết đầu tiên.</p>\n<h3 class=\"h6 mt-3\">Điều nên biết</h3>\r\n<ul><li>Khi bạn viết chủ đề hoặc trả lời, nội dung được lưu thành bản nháp (không áp dụng cho khách). Khi bạn mở lại trang, bản nháp được khôi phục; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> bên dưới trình soạn thảo sẽ xóa nó. <strong>[[TOOLBAR.MYDRAFTS]]</strong> trong menu người dùng liệt kê tất cả bản nháp của bạn.</li>\r\n<li>Khách (nếu được phép viết bài) nhập tên vào <strong>[[POSTMESSAGE.FROM]]</strong>, tên này không được trùng với tên của một thành viên.</li>\r\n<li>Để ngăn thư rác, bạn phải chờ vài giây giữa hai bài viết, và một bài viết có độ dài tối đa.</li>\r\n<li>Ở một số diễn đàn, bài viết được người điều hành kiểm tra trước. Bài viết của bạn sẽ được hiển thị sau khi được phê duyệt.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -12393,7 +13198,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Để trả lời một chủ đề, hãy nhấp vào <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> phía trên hoặc bên dưới các bài viết, hoặc <strong>[[BUTTON.BUTTON_REPLY]]</strong> bên dưới một bài viết. Trang trả lời hiển thị <strong>[[POSTMESSAGE.LAST10]]</strong> của chủ đề bên dưới trình soạn thảo, để bạn có thể đọc trong khi viết.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Với câu trả lời ngắn, hãy dùng ô trả lời nhanh bên dưới các bài viết hoặc nút <strong>[[POSTS.QUICKREPLY]]</strong> của một bài viết. Viết nội dung và nhấp vào <strong>[[COMMON.POST]]</strong>. Để dùng trình soạn thảo đầy đủ (ví dụ để đính kèm tệp), hãy nhấp vào <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Trích dẫn</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> bên dưới một bài viết bắt đầu một câu trả lời có nội dung của bài viết đó dưới dạng trích dẫn.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> thu thập nhiều bài viết, kể cả trên các trang khác của chủ đề. Sau đó nhấp vào <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> ở một trong số đó, câu trả lời sẽ trích dẫn tất cả bài viết đã thu thập.</li>\r\n<li>Để chỉ trích dẫn một phần, hãy chọn văn bản trong bài viết, nhấp chuột phải vào đó và chọn <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Phía trên trích dẫn hiển thị người đã viết nó, biểu tượng bên cạnh tên sẽ mở bài viết được trích dẫn. Trích dẫn nằm trong trích dẫn của một trích dẫn khác được thu gọn: nhấp vào tiêu đề của nó để hiển thị.</li>\r\n</ul>\r\n<p>Hãy rút gọn các trích dẫn dài, chỉ giữ phần bạn trả lời. Thành viên được trích dẫn sẽ được thông báo.</p>\r\n<p>Bạn chỉ có thể trả lời nếu được phép trong diễn đàn này, và không thể trả lời trong chủ đề bị khóa. Khách chỉ có thể trả lời nếu diễn đàn cho phép.</p>"
+            "#text": "<p>Để trả lời một chủ đề, hãy nhấp vào <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> phía trên hoặc bên dưới các bài viết, hoặc <strong>[[BUTTON.BUTTON_REPLY]]</strong> bên dưới một bài viết. Trang trả lời hiển thị <strong>[[POSTMESSAGE.LAST10]]</strong> của chủ đề bên dưới trình soạn thảo, để bạn có thể đọc trong khi viết.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Với câu trả lời ngắn, hãy dùng ô trả lời nhanh bên dưới các bài viết hoặc nút <strong>[[POSTS.QUICKREPLY]]</strong> của một bài viết. Viết nội dung và nhấp vào <strong>[[COMMON.POST]]</strong>. Để dùng trình soạn thảo đầy đủ (ví dụ để đính kèm tệp), hãy nhấp vào <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Trích dẫn</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> bên dưới một bài viết bắt đầu một câu trả lời có nội dung của bài viết đó dưới dạng trích dẫn.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> thu thập nhiều bài viết, kể cả trên các trang khác của chủ đề. Sau đó nhấp vào <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> ở một trong số đó, câu trả lời sẽ trích dẫn tất cả bài viết đã thu thập.</li>\r\n<li>Để chỉ trích dẫn một phần, hãy chọn văn bản trong bài viết, nhấp chuột phải vào đó và chọn <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Phía trên trích dẫn hiển thị người đã viết nó, biểu tượng bên cạnh tên sẽ mở bài viết được trích dẫn. Trích dẫn nằm trong trích dẫn của một trích dẫn khác được thu gọn: nhấp vào tiêu đề của nó để hiển thị.</li>\r\n</ul>\r\n<p>Hãy rút gọn các trích dẫn dài, chỉ giữ phần bạn trả lời. Thành viên được trích dẫn sẽ được thông báo.</p>\r\n<p>Bạn chỉ có thể trả lời nếu được phép trong diễn đàn này, và không thể trả lời trong chủ đề bị khóa. Khách chỉ có thể trả lời nếu diễn đàn cho phép. Một số diễn đàn tự động khóa chủ đề sau vài ngày không có bài viết mới, hoặc vài ngày sau khi chủ đề được giải quyết.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -12461,7 +13266,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Thanh bên dưới tiêu đề của một chủ đề chứa các công cụ của chủ đề:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - gửi liên kết đến chủ đề cho ai đó qua email (chỉ dành cho thành viên).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - sao chép địa chỉ của chủ đề, ví dụ để đặt liên kết trên một trang web khác.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - bạn được thông báo về các câu trả lời mới, xem <a href=\"[[help:subscriptions]]\">Theo dõi chủ đề và diễn đàn</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - hiển thị chủ đề ở dạng phù hợp để in.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - nguồn cấp dữ liệu của chủ đề, nếu diễn đàn có cung cấp, xem <a href=\"[[help:rss]]\">Nguồn cấp dữ liệu</a>.</li>\r\n</ul>\r\n<p>Người điều hành còn thấy <strong>[[POSTS.MANAGE_TOPIC]]</strong> để di chuyển, khóa hoặc xóa chủ đề, xem <a href=\"[[help:moderating]]\">Hướng dẫn cho người điều hành</a>.</p>"
+            "#text": "<p>Thanh bên dưới tiêu đề của một chủ đề chứa các công cụ của chủ đề:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - gửi liên kết đến chủ đề cho ai đó qua email (chỉ dành cho thành viên).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - sao chép địa chỉ của chủ đề, ví dụ để đặt liên kết trên một trang web khác.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - bạn được thông báo về các câu trả lời mới, xem <a href=\"[[help:subscriptions]]\">Theo dõi chủ đề và diễn đàn</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - hiển thị chủ đề ở dạng phù hợp để in.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - nguồn cấp dữ liệu của chủ đề, nếu diễn đàn có cung cấp, xem <a href=\"[[help:rss]]\">Nguồn cấp dữ liệu</a>.</li>\r\n</ul><p>Để lưu một bài viết để đọc sau, hãy nhấp vào biểu tượng dấu trang bên cạnh số của bài viết (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> trong menu người dùng liệt kê các bài viết đã đánh dấu; tại đó bạn có thể thêm ghi chú cho từng bài hoặc bỏ đánh dấu.</p>\r\n<p>Người điều hành còn thấy <strong>[[POSTS.MANAGE_TOPIC]]</strong> để di chuyển, khóa hoặc xóa chủ đề, xem <a href=\"[[help:moderating]]\">Hướng dẫn cho người điều hành</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -12890,6 +13695,18 @@
             "#text": "Bạn chưa có tài khoản?"
           },
           {
+            "@tag": "OR",
+            "#text": "hoặc"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Đăng nhập bằng khóa truy cập không thành công. Vui lòng thử lại hoặc dùng mật khẩu."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Đăng nhập bằng khóa truy cập"
+          },
+          {
             "@tag": "PASSWORD",
             "#text": "Mật khẩu:"
           },
@@ -13029,6 +13846,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Tên Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Gộp chủ đề này vào chủ đề đã chọn? Không thể hoàn tác thao tác này."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Tất cả bài viết của chủ đề này được chuyển vào chủ đề bạn chọn và sắp xếp theo ngày. Người theo dõi, thẻ và bản nháp trả lời được chuyển theo, cả bình chọn và câu trả lời nếu chủ đề kia chưa có."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Để lại liên kết đến chủ đề kia trong diễn đàn này"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Gộp chủ đề"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Đã gộp chủ đề."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Vui lòng chọn chủ đề để gộp vào."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Số ngày giữ liên kết:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} bài viết"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Diễn đàn của chủ đề kia:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Gộp vào chủ đề:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Gộp chủ đề"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Gộp chủ đề này vào một chủ đề khác"
           }
         ]
       },
@@ -13349,12 +14219,32 @@
             "#text": "Đã duyệt bài viết."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "Đã duyệt {0} bài viết."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Duyệt"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Xóa bài viết này?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "tham gia {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} bài viết"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Xóa bài viết này của chủ đề {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Xóa các bài viết đã chọn?"
           },
           {
             "@tag": "COPYOVER",
@@ -13369,12 +14259,32 @@
             "#text": "Đã xóa bài viết."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "Đã xóa {0} bài viết."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Xóa"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Lịch sử"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Bài đã được thay đổi!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Thành viên mới"
+          },
+          {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} ghi chú"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Bạn cần chọn ít nhất một bài viết."
           },
           {
             "@tag": "NUMBERREPORTED",
@@ -13532,6 +14442,10 @@
             "#text": "Không có chủ đề"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Bạn đã đọc tất cả chủ đề trong khoảng thời gian đã chọn."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "1 ngày qua"
           },
@@ -13616,12 +14530,93 @@
             "#text": "Chủ đề chưa được trả lời"
           },
           {
+            "@tag": "UNREADTOPICS",
+            "#text": "Chủ đề chưa đọc"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Chủ đề có bài viết bạn chưa đọc"
+          },
+          {
             "@tag": "VIEWS",
             "#text": "Lượt xem"
           },
           {
             "@tag": "WATCHTOPICS",
             "#text": "Chủ đề đang theo dõi"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Là thành viên mới, bạn chưa thể đăng liên kết hoặc hình ảnh từ trang khác. Vui lòng xóa chúng."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Ẩn đến lần truy cập sau"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Các giới hạn kết thúc khi bạn có {0} bài viết (bạn có {1}), nhưng không trước {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Các giới hạn kết thúc vào {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Các giới hạn kết thúc khi bạn có {0} bài viết (bạn có {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Thành viên mới"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Vui lòng chưa đăng liên kết hoặc hình ảnh từ trang khác, bài viết có liên kết sẽ bị từ chối. Điều này cũng áp dụng cho chữ ký của bạn."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Chưa được đăng liên kết"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Đây không phải là cảnh cáo và bạn không làm gì sai. Mọi thành viên mới đều thấy thông báo này."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Bạn có thể gửi tin nhắn riêng cho thành viên khác khi không còn là thành viên mới."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Chưa được gửi tin nhắn riêng"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Bạn có thể viết {0} chủ đề và trả lời trong 24 giờ. Hiện tại còn {1}."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} bài viết mỗi ngày"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Chào mừng, {0}! Khi bạn còn là thành viên mới, có một vài giới hạn"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Bạn có thể tải tệp lên bài viết khi không còn là thành viên mới."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Chưa được đính kèm tệp"
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Là thành viên mới, bạn có thể viết {0} bài viết trong 24 giờ. Vui lòng thử lại sau."
           }
         ]
       },
@@ -13852,6 +14847,22 @@
             "#text": "Mô tả:"
           },
           {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Hủy bản nháp"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Đã hủy bản nháp."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Đã khôi phục bản nháp của bạn lúc {0}."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Đã lưu bản nháp lúc {0}"
+          },
+          {
             "@tag": "EDIT",
             "#text": "Sửa bài"
           },
@@ -13922,6 +14933,14 @@
           {
             "@tag": "PRIORITY",
             "#text": "Mức ưu tiên:"
+          },
+          {
+            "@tag": "PRIORITY_END",
+            "#text": "Ghim đến"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Tùy chọn (theo múi giờ của bạn): sau đó chủ đề trở lại là chủ đề thường."
           },
           {
             "@tag": "REPLY",
@@ -14015,6 +15034,10 @@
           {
             "@tag": "CONFIRM_REPORTPOST",
             "#text": "Bạn có chắc chắn muốn báo cáo bài viết này không?"
+          },
+          {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "bởi {0}"
           },
           {
             "@tag": "EDIT_REASON",
@@ -14137,6 +15160,10 @@
             "#text": "Quản lý chủ đề"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Chủ đề đã được đánh dấu là chưa đọc."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Đánh dấu là câu trả lời"
           },
@@ -14151,6 +15178,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Đánh dấu bài viết này là câu trả lời"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Đánh dấu chủ đề là chưa đọc"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Đánh dấu chưa đọc từ đây"
           },
           {
             "@tag": "MESSAGE_ANSWER",
@@ -14363,6 +15398,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Theo dõi chủ đề này"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Bài viết wiki: mọi thành viên có thể trả lời trong diễn đàn này đều có thể sửa"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Bài viết giờ là bài viết wiki: mọi thành viên có thể trả lời trong diễn đàn này đều có thể sửa."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Chuyển thành bài viết wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Bỏ wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Bài viết đã trở lại là bài viết thường."
           }
         ]
       },
@@ -14372,6 +15431,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Nội dung:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Đăng sau"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Tùy chọn (theo múi giờ của bạn): chủ đề được đăng vào thời điểm này, trước đó nó nằm trong Bản nháp của tôi."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Thời điểm đăng phải ở tương lai."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Chủ đề sẽ được đăng vào {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",
@@ -14506,6 +15581,38 @@
           {
             "@tag": "MONTH",
             "#text": "tháng"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Chỉ điều hành viên và quản trị viên thấy các ghi chú này, thành viên không thấy."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Ghi chú của điều hành viên"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Thêm ghi chú"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Đã thêm ghi chú."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Đã xóa ghi chú."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Xóa ghi chú này?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Ghi chú về thành viên này cho các điều hành viên khác"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Người dùng đã bị xóa"
           },
           {
             "@tag": "NUMPOSTS",
@@ -15493,6 +16600,83 @@
         ]
       },
       {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Tạo chủ đề"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "đã xóa"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Bài viết đầu tiên, ở lại trong chủ đề"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Tách chủ đề từ đây"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Chọn các bài viết cần chuyển. Bài viết đầu tiên ở lại trong chủ đề này."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Chuyển bài viết"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Sang chủ đề mới"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Vui lòng chọn ít nhất một bài viết."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Vui lòng nhập tiêu đề của chủ đề mới."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Vui lòng chọn chủ đề để chuyển bài viết đến."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Sang chủ đề khác"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Diễn đàn của chủ đề mới hoặc chủ đề khác:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Chọn chủ đề:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "Đã chọn {0} bài viết"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "Đã chuyển {0} bài viết."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Tiêu đề của chủ đề mới:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Tách chủ đề"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Chuyển bài viết của chủ đề này sang chủ đề mới hoặc chủ đề khác"
+          }
+        ]
+      },
+      {
         "@name": "SUBSCRIPTIONS",
         "Resource": [
           {
@@ -15829,6 +17013,14 @@
             "#text": "({0} đang chờ)"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Lịch"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Hiển thị các sự kiện của chủ đề trong một lịch."
+          },
+          {
             "@tag": "DISABLED_REGISTER",
             "#text": " Đăng ký mới đã bị tắt."
           },
@@ -15915,6 +17107,22 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Hiển thị trang album với tất cả album của bạn."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Bản nháp của tôi"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Các chủ đề và trả lời mới bạn chưa đăng"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Dấu trang của tôi"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Các bài viết bạn đã lưu để đọc sau"
           },
           {
             "@tag": "MYNOTIFY_TITLE",
@@ -16136,6 +17344,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Hôm qua[/b] lúc {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} điểm cảnh cáo còn hiệu lực"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Xóa cảnh cáo này? Điểm của nó sẽ không còn được tính."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Đã hết hạn"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Hết hạn"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Điểm được tính trong (ngày)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: điểm luôn được tính."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Các cảnh cáo của thành viên"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Điểm được tính trong {0} ngày."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Điểm không hết hạn."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Bạn đã nhận một cảnh cáo cho bài viết của bạn trong {0}.\n\nLý do: {1}\nĐiểm: {2}. {3}\n\nHiện bạn có {4} điểm cảnh cáo còn hiệu lực."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Không bao giờ hết hạn"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Vui lòng nhập lý do cảnh cáo."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Thành viên chưa có cảnh cáo nào."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Điểm"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} điểm"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Cảnh cáo cho bài viết này: {0} ({1} điểm)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Bạn đã nhận cảnh cáo cho bài viết này: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Lý do"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Xóa"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Đã xóa cảnh cáo."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Báo cho thành viên bằng tin nhắn riêng"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Khi đạt {0} điểm còn hiệu lực, thành viên bị đình chỉ {1} ngày."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} điểm cảnh cáo"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Thành viên đã bị cảnh cáo và đạt {0} điểm cảnh cáo, thành viên bị đình chỉ đến {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Bài viết"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Cảnh cáo người dùng"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Cảnh cáo"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Đã cảnh cáo thành viên."
           }
         ]
       }

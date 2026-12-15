@@ -25,6 +25,7 @@
 namespace SpinYaff.Data.Legacy.Stores;
 
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Threading.Tasks;
@@ -123,6 +124,22 @@ internal class OrmLiteTopicStore : ITopicStore
             findLastRead,
             (t, x, c) => x.UserID == pageUserId && x.ReadAccess &&
                          (t.Flags & 8) != 8 && t.TopicMovedID == null && t.LastPosted != null && t.LastPosted > sinceDate && t.LastPosted < toDate);
+    }
+
+    /// <inheritdoc />
+    public List<PagedTopic> ListUnreadPaged(int pageUserId, DateTime sinceDate, DateTime toDate, int pageIndex, int pageSize, bool findLastRead)
+    {
+        // the legacy store only runs during the upgrade: the active topics with their read tracking, filtered here
+        var unread = this.ListActivePaged(pageUserId, sinceDate, toDate, 0, 1000, true)
+            .Where(
+                topic => !(topic.LastTopicAccess >= topic.LastPosted) && !(topic.LastForumAccess >= topic.LastPosted))
+            .ToList();
+
+        var page = unread.Skip(pageIndex * pageSize).Take(pageSize).ToList();
+
+        page.ForEach(topic => topic.TotalRows = unread.Count);
+
+        return page;
     }
 
     /// <inheritdoc />

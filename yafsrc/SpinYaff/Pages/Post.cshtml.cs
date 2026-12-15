@@ -177,13 +177,18 @@ public class PostModel : ForumPage
     /// <returns>Returns the quick reply dialog.</returns>
     public async Task<QuickReplyModal> CreateQuickReplyAsync()
     {
+        // the draft the user saved for this topic (also on the reply page)
+        var draft = this.Get<IDraftService>().GetReplyDraft(this.Get<ICurrentForumUser>(), this.PageBoardContext.PageTopicID);
+
         return new QuickReplyModal
         {
             TopicWatch = !this.PageBoardContext.IsGuest
                          && (this.PageBoardContext.PageUser.AutoWatchTopics
                              || await this.Get<ITopicService>().IsWatchingAsync(
                                  this.Get<ICurrentForumUser>(),
-                                 this.PageBoardContext.PageTopicID))
+                                 this.PageBoardContext.PageTopicID)),
+            QuickReplyEditor = draft?.MessageText,
+            DraftRestored = draft?.Updated
         };
     }
 

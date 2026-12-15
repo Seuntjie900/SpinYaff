@@ -759,6 +759,10 @@
             "#text": "Betrachtet/bearbeitet E-Mails"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Betrachtet die E-Mail-Warteschlange"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Betrachtet/bearbeitet Medaillen"
           },
@@ -879,6 +883,10 @@
             "#text": "Bearbeitet seine ignorierten Benutzer und Blockieroptionen"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Sieht sich den Kalender an"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Ändert sein Passwort"
           },
@@ -979,12 +987,20 @@
             "#text": "Betrachtet Mitgliederliste"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Führt ein Thema zusammen"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Betrachtet private Nachrichten"
           },
           {
             "@tag": "MESSAGEHISTORY",
             "#text": "Betrachtet einen Bearbeitungsverlauf"
+          },
+          {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Verwaltet die Textbausteine"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1017,6 +1033,14 @@
           {
             "@tag": "MYACHIEVEMENTS",
             "#text": "Sieht sich seine Erfolge an"
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Sieht sich seine Entwürfe an"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Sieht sich seine Lesezeichen an"
           },
           {
             "@tag": "MYTOPICS",
@@ -1087,6 +1111,10 @@
             "#text": "Benutzt die Suche"
           },
           {
+            "@tag": "SPLITTOPIC",
+            "#text": "Teilt ein Thema"
+          },
+          {
             "@tag": "SUBSCRIPTIONS",
             "#text": "Betrachtet Abonnements"
           },
@@ -1105,6 +1133,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Betrachtet Danksagungen"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Verwarnt ein Mitglied"
           }
         ]
       },
@@ -1315,6 +1347,18 @@
             "#text": " aktive Anfragen für diese IP-Adresse"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Beiträge"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Beiträge der letzten 30 Tage"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Neue Themen"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Benutzer freischalten"
           },
@@ -1395,6 +1439,18 @@
             "#text": "Statistik für"
           },
           {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} E-Mail(s) konnten nicht gesendet werden."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "Der Mailserver drosselt den Versand, die wartenden E-Mails werden nach {0} gesendet."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "E-Mail-Warteschlange anzeigen"
+          },
+          {
             "@tag": "MSG_MESSAGE_SEND",
             "#text": "Die Verifizierungsmail wurde erneut an den Benutzer gesendet."
           },
@@ -1457,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Themen pro Tag:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Keine Beiträge in den letzten 30 Tagen."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Aktivste Foren (30 Tage)"
           },
           {
             "@tag": "UP_TO_DATE",
@@ -2524,6 +2588,18 @@
             "#text": "1 Woche"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Favicon und App-Symbole aus diesem Logo erstellen"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Hintergrund"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Ersetzt das Favicon, die Symbole der installierten App und ihre Startbildschirme im Ordner assets. Sie gelten für die ganze Seite (alle Boards)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Versand der E-Mail-Zusammenfassung an Benutzer erlauben:"
           },
@@ -2656,6 +2732,14 @@
             "#text": "Entfernt die Copyright-Informationen und den Link zu YAF aus der Fußzeile deiner gesamten Forum-Domain."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "App-Symbole erstellen"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Erstellt das Favicon, die Symbole der installierten App und ihre Startbildschirme im Ordner assets aus dem aktuellen Logo des Boards. Sie gelten für die ganze Seite (alle Boards)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Ausgeklappt"
           },
@@ -2674,6 +2758,34 @@
           {
             "@tag": "MSG_DIGEST_HOURS",
             "#text": "Die Stunden zwischen dem Versand der Zusammenfassung müssen mindestens 1 sein."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Das Favicon und die App-Symbole wurden daraus erstellt."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Das Favicon und die App-Symbole wurden aus dem aktuellen Logo erstellt."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Das Favicon und die App-Symbole konnten nicht erstellt werden, siehe Ereignisprotokoll."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Die Datei ist kein Bild, das das Forum verwenden kann. Bitte wähle ein PNG-, JPG-, GIF-, WebP- oder SVG-Bild."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Das aktuelle Logo ist kein PNG-, JPG-, GIF- oder WebP-Bild, die Symbole können nicht daraus erstellt werden. Lade das Logo zuerst als solches Bild hoch."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Das Bild ist zu groß, erlaubt sind höchstens {0} MB und {1} × {1} Pixel."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Das Logo wurde hochgeladen und ist jetzt das Logo des Boards."
           },
           {
             "@tag": "MSG_SAVED",
@@ -2710,6 +2822,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Soll ein Benutzer eine E-Mail erhalten, wenn ihm eine Medaille verliehen wird."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Logo hochladen"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logo-Bild"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "Ein PNG-, JPG-, GIF-, WebP- oder SVG-Bild, höchstens {0} MB und {1} × {1} Pixel. Es wird im Ordner images/Logos gespeichert und wird das Logo des Boards."
           }
         ]
       },
@@ -3095,6 +3219,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Profildefinition bearbeiten"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Sichtbar für"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Wer den Wert im Profil und in den Benutzerinfos der Beiträge sieht. Das Mitglied und die Administratoren sehen ihn immer."
           }
         ]
       },
@@ -3412,6 +3544,26 @@
       {
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
+          {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Themen nach Tagen ohne Beitrag sperren"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Themen ohne neuen Beitrag in dieser Anzahl von Tagen werden automatisch gesperrt (stündlich geprüft). Angeheftete Themen und Ankündigungen bleiben offen. Leer oder 0: nie."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Nie"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Gelöste Themen nach Tagen sperren"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "Themen mit einer markierten Antwort werden diese Anzahl von Tagen nach ihrem letzten Beitrag automatisch gesperrt. Leer oder 0: nie."
+          },
           {
             "@tag": "CATEGORY",
             "#text": "Kategorie:"
@@ -5122,6 +5274,46 @@
             "#text": "Maximale Dateigröße für Avatare in Bytes."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar für Benutzer ohne Avatar:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Initialen"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (wie GitHub)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixel"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmor"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Ringe"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Sonnenuntergang"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Gesicht"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Das Bild der Benutzer, die keinen eigenen Avatar (hochgeladen oder aus der Galerie) haben. Jeder Benutzer bekommt immer dasselbe Bild."
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Hochladen von Avataren erlauben:"
           },
@@ -5455,7 +5647,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Verboten"
+            "#text": "Nur Administratoren"
           },
           {
             "@tag": "FORCE_SEARCHINDED",
@@ -5546,6 +5738,10 @@
             "#text": "Einstellungen für Benachrichtigungen"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Neue Mitglieder"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Einstellungen zur Passwortstärke"
           },
@@ -5584,6 +5780,10 @@
           {
             "@tag": "HEADER_SYNDICATION",
             "#text": "Einstellungen für Syndication-Feeds"
+          },
+          {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Verwarnungen"
           },
           {
             "@tag": "HOST_ADVERTS",
@@ -5914,6 +6114,66 @@
             "#text": "Maximal erlaubte Länge des Benutzernamens oder Anzeigenamens."
           },
           {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Einschränkungen für neue Mitglieder gegen Spam-Bots und Spammer. Administratoren und Moderatoren sind nie neu. Mit 0 für die Beiträge und die Tage ist niemand neu und die Einschränkungen sind aus."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Neu für Tage:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Ein Mitglied ist so viele Tage nach der Registrierung neu (0: die Tage zählen nicht)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Grenzen anzeigen:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Neue Mitglieder sehen oben auf den Seiten ihre Grenzen und wann sie enden (sie können den Hinweis bis zum nächsten Besuch ausblenden)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Keine Links:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Neue Mitglieder können keine Links oder Bilder von anderen Seiten posten (in Beiträgen und der Signatur)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Keine privaten Nachrichten:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Neue Mitglieder können keine privaten Nachrichten senden."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Keine Uploads:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Neue Mitglieder können keine Anhänge hochladen."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Neu bis Beiträge:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Ein Mitglied ist neu, solange es weniger Beiträge als diese hat (0: die Beiträge zählen nicht)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Beiträge pro Tag:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Die meisten Themen und Antworten, die ein neues Mitglied in 24 Stunden schreiben kann (0: keine Grenze)."
+          },
+          {
             "@tag": "NOFOLLOW_LINKTAGS",
             "#text": "\"NoFollow\"-Tag in Links verwenden:"
           },
@@ -6222,6 +6482,14 @@
             "#text": "Gib einen positiven oder negativen Wert in Minuten zwischen -720 und 720 ein, wenn die UTC-Zeit des Servers falsch ist: "
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Kalender anzeigen:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Wer den Kalender-Link in der Kopfzeile und den Kalender mit den Terminen der Themen sieht."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Aktive Diskussionen anzeigen:"
           },
@@ -6387,7 +6655,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Wenn aktiviert, wird die Bibliothek \"Time Ago\" im Browser verwendet, um Benutzern \"relative Zeiten\" statt UTC- oder ungenauer Serverzeiten anzuzeigen."
+            "#text": "Wenn aktiviert, werden Daten als relative Zeiten (z. B. \"vor 5 Minuten\") angezeigt, die im Browser ohne Neuladen der Seite aktualisiert werden, sonst als Datum und Uhrzeit."
           },
           {
             "@tag": "SHOW_RENDERTIME",
@@ -6690,6 +6958,30 @@
             "#text": "Ansehen der Profile anderer Benutzer erlauben für:"
           },
           {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Tage, die die Punkte einer Verwarnung zählen"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Der Moderator kann es bei jeder Verwarnung ändern. 0: die Punkte zählen immer."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Tage der Sperre"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Die Tage, für die ein Mitglied gesperrt wird, das die Verwarnungspunkte erreicht hat."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Verwarnungspunkte, die ein Mitglied sperren"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "Wenn die aktiven Punkte der Verwarnungen eines Mitglieds diese Zahl erreichen, wird das Mitglied gesperrt. 0: Verwarnungen sperren nie."
+          },
+          {
             "@tag": "WELCOME_NOTIFICATION",
             "#text": "Willkommensnachricht an Benutzer senden:"
           },
@@ -6846,6 +7138,127 @@
           {
             "@tag": "MSG_NO_RECIPIENTS",
             "#text": "Niemand hat die E-Mail erhalten, die gewählte Rolle hat keine Benutzer mit einer E-Mail-Adresse."
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Diese E-Mail löschen? Sie wird nicht gesendet."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Alle fehlgeschlagenen E-Mails löschen? Sie werden nicht gesendet."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Eingereiht"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Fehlgeschlagene E-Mails löschen"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Keine E-Mails"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "In dieser Liste sind keine E-Mails."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Jede E-Mail des Forums wird zuerst hier gespeichert und im Hintergrund gesendet. Eine E-Mail, die der Mailserver gerade nicht annehmen kann, wird später erneut gesendet (3 Tage lang), eine E-Mail, die der Mailserver ablehnt (z. B. eine unbekannte Adresse), schlägt sofort fehl. Gesendete E-Mails bleiben 2 Tage ohne Inhalt erhalten, fehlgeschlagene 30 Tage."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Letzter Fehler"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} von {1} E-Mails in der letzten Stunde gesendet (MaxMailsPerHour der Mail-Konfiguration)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "Die E-Mail wurde gelöscht."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} fehlgeschlagene E-Mail(s) gelöscht."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "Die E-Mail kann nicht erneut gesendet werden, sie wurde bereits gesendet oder gelöscht."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "Die E-Mail wird gesendet."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} E-Mail(s) werden gesendet."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Nächster Versuch"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "Der Mailserver drosselt den Versand (z. B. das Stundenlimit des Hosters): Die wartenden E-Mails werden nach {0} gesendet."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Jetzt senden"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Alle jetzt senden"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Sendet die wartenden und die fehlgeschlagenen E-Mails jetzt (z. B. nachdem die Mail-Einstellungen korrigiert wurden)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Gesendet"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Status"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Alle"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Fehlgeschlagen"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Wartend"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Gesendet"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "E-Mail-Warteschlange"
+          },
+          {
+            "@tag": "TO",
+            "#text": "An"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Versuche"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} Versuch(e)"
           }
         ]
       },
@@ -8234,6 +8647,10 @@
             "#text": "E-Mail"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "E-Mail-Warteschlange"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Medaillen"
           },
@@ -8746,6 +9163,59 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Diesen Beitrag merken"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Der Beitrag wurde gemerkt."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Gemerkt"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Noch keine Lesezeichen"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Du hast keine Lesezeichen. Klicke auf das Lesezeichen-Symbol neben der Nummer eines Beitrags, um ihn hier zu speichern."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Notiz"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Notiz hinzufügen (optional)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Die Notiz wurde gespeichert."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Lesezeichen entfernen"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Das Lesezeichen wurde entfernt."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Notiz speichern"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Meine Lesezeichen"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -8996,6 +9466,127 @@
         ]
       },
       {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Termin hinzufügen"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Das Datum des Themas (ein Treffen, eine Veröffentlichung, ...): es wird über den Beiträgen und im Kalender angezeigt, Mitglieder können zusagen."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Zum Kalender hinzufügen"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Ganztägig (nur die Daten)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "und {0} weitere"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Du stehst auf der Liste der Mitglieder, die kommen."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Du stehst nicht mehr auf der Liste der Mitglieder, die kommen."
+          },
+          {
+            "@tag": "END",
+            "#text": "Ende (optional)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Das Ende des Termins liegt vor seinem Beginn."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Leer: der Termin hat nur einen Beginn."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Vorbei"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Termin"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Termine in diesem Monat"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} kommen:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Ich komme"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Ort (optional)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "Eine Adresse oder ein Link (z. B. ein Online-Treffen)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Bitte gib den Beginn des Termins ein."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Nächster Monat"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "In diesem Monat gibt es keine Termine."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Noch kommt niemand."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Niemand kam."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Ich komme nicht"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Vorheriger Monat"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Ein geplantes Thema bekommt seinen Termin, wenn es veröffentlicht ist: bearbeite dann den ersten Beitrag."
+          },
+          {
+            "@tag": "START",
+            "#text": "Beginn"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Heute"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} kamen:"
+          }
+        ]
+      },
+      {
         "@name": "CALENDER",
         "Resource": [
           {
@@ -9045,6 +9636,63 @@
           {
             "@tag": "9",
             "#text": "September"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Textbausteine"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Antworten, die die Moderatoren oft verwenden. Auf der Antwortseite fügt sie der Button \"Textbausteine\" in die Nachricht ein."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Titel"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Text"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Der Text der Antwort (BB-Code)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Textbaustein hinzufügen"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Speichern"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Löschen"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Textbaustein gespeichert."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Textbaustein gelöscht."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Den Textbaustein {0} löschen?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Ein Textbaustein braucht einen Titel und einen Text."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Ein Forum kann höchstens {0} Textbausteine haben."
           }
         ]
       },
@@ -11035,6 +11683,91 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Diesen Entwurf löschen?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Dieses geplante Thema löschen?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Dieses Thema jetzt veröffentlichen?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Weiterschreiben"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Löschen"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Der Entwurf wurde gelöscht."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Bearbeiten"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Zurück zur Seite für ein neues Thema (als Entwurf des Forums): ändere das Thema und wähle den Zeitpunkt neu"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Keine Entwürfe"
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Neues Thema in"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Du hast keine Entwürfe. Ein neues Thema oder eine Antwort wird beim Schreiben als Entwurf gespeichert, bis du es veröffentlichst."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(kein Betreff)"
+          },
+          {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Wird veröffentlicht am"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Das Thema konnte nicht veröffentlicht werden: du kannst in dem Forum nicht mehr schreiben."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Jetzt veröffentlichen"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Antwort auf"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Gespeichert"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Das geplante Thema wurde gelöscht."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Geplante Themen"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Meine Entwürfe"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -11365,6 +12098,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Deine Daten"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Meine Daten herunterladen"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Lade eine Kopie der Daten herunter, die das Forum über dich speichert: dein Konto und Profil, deine Themen und Beiträge, private Nachrichten, Lesezeichen, Entwürfe, Abonnements, Freunde und die Dateien, die du hochgeladen hast. Du bekommst eine ZIP-Datei mit den Daten als JSON und deinen Dateien."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Zwei-Faktor-Authentifizierung deaktivieren"
           },
@@ -11383,6 +12128,66 @@
           {
             "@tag": "INFO",
             "#text": "<li>Öffne deine Authenticator-App und füge ein neues Konto hinzu</li><li>Scanne den QR-Code oder gib den Einrichtungscode manuell ein</li><li>Gib den Bestätigungscode aus deinem Authenticator ein</li><li>Klicke auf <i>Zwei-Faktor-Authentifizierung einschalten</i></li>"
+          },
+          {
+            "@tag": "PASSKEY",
+            "#text": "Passkey"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Passkeys"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Anmelden ohne Passwort: mit dem Fingerabdruck, dem Gesicht oder der PIN deines Geräts oder mit einem Sicherheitsschlüssel. Der Passkey bleibt auf dem Gerät, das Forum speichert nur seinen öffentlichen Schlüssel."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Passkey hinzufügen"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Der Passkey wurde hinzugefügt. Du kannst dich jetzt damit anmelden."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Hinzugefügt:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Der Passkey konnte nicht hinzugefügt werden. Bitte versuche es erneut."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Zuletzt verwendet:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Du kannst höchstens {0} Passkeys haben. Entferne zuerst einen."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Name des neuen Passkeys"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "z. B. Mein Handy"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "nie"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Entfernen"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Der Passkey wurde entfernt."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Dieser Browser unterstützt keine Passkeys."
           },
           {
             "@tag": "SETTINGS_SAVED",
@@ -12093,7 +12898,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Manche Themen sind wichtiger als andere:</p>\r\n<ul>\r\n<li><strong>Fixierte Themen</strong> bleiben oben in der Themenliste ihres Forums, z. B. die Regeln oder häufig gestellte Fragen des Forums.</li>\r\n<li><strong>Ankündigungen</strong> sind wichtige Informationen, sie werden ebenfalls oben in der Themenliste angezeigt und mit einem Abzeichen markiert.</li>\r\n</ul>\r\n<p>Wer sie erstellen darf, legt der Administrator fest (meistens die Moderatoren und Administratoren). Sie wählen das mit <strong>[[POSTMESSAGE.PRIORITY]]</strong>, wenn sie das Thema schreiben oder bearbeiten. Auf fixierte Themen und Ankündigungen kannst du wie auf jedes andere Thema antworten, es sei denn, das Thema ist geschlossen.</p>\r\n<h3 class=\"h6 mt-3\">Forenweite Ankündigungen</h3>\r\n<p>Der Administrator kann außerdem auf jeder Seite des Forums eine Ankündigung anzeigen, z. B. für geplante Wartungsarbeiten. Du kannst sie mit der Schaltfläche rechts daneben schließen.</p>"
+            "#text": "<p>Manche Themen sind wichtiger als andere:</p>\r\n<ul>\r\n<li><strong>Fixierte Themen</strong> bleiben oben in der Themenliste ihres Forums, z. B. die Regeln oder häufig gestellte Fragen des Forums.</li>\r\n<li><strong>Ankündigungen</strong> sind wichtige Informationen, sie werden ebenfalls oben in der Themenliste angezeigt und mit einem Abzeichen markiert.</li>\r\n</ul>\r\n<p>Wer sie erstellen darf, legt der Administrator fest (meistens die Moderatoren und Administratoren). Sie wählen das mit <strong>[[POSTMESSAGE.PRIORITY]]</strong>, wenn sie das Thema schreiben oder bearbeiten. Auf fixierte Themen und Ankündigungen kannst du wie auf jedes andere Thema antworten, es sei denn, das Thema ist geschlossen.</p><p>Mit <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> wird das Thema zu diesem Zeitpunkt wieder ein normales Thema. Mit <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (in den Optionen eines neuen Themas) schreiben sie das Thema jetzt und es wird zum gewählten Zeitpunkt veröffentlicht; bis dahin steht es unter <strong>[[TOOLBAR.MYDRAFTS]]</strong>, wo es sofort veröffentlicht, bearbeitet oder gelöscht werden kann.</p>\r\n<h3 class=\"h6 mt-3\">Forenweite Ankündigungen</h3>\r\n<p>Der Administrator kann außerdem auf jeder Seite des Forums eine Ankündigung anzeigen, z. B. für geplante Wartungsarbeiten. Du kannst sie mit der Schaltfläche rechts daneben schließen.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12149,7 +12954,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Du kannst deine eigenen Beiträge bearbeiten und löschen, wenn das Forum es erlaubt. Öffne das Menü des Beitrags (die drei Punkte oben rechts) und wähle <strong>[[BUTTON.BUTTON_EDIT]]</strong> oder <strong>[[BUTTON.BUTTON_DELETE]]</strong>. In geschlossenen Themen ist das nicht möglich, und der Administrator kann es auf eine Anzahl von Tagen nach dem Schreiben begrenzen.</p>\r\n<h3 class=\"h6 mt-3\">Bearbeiten</h3>\r\n<p>Die Bearbeitungsseite ist wie die Seite eines neuen Beitrags. Wenn du das Thema erstellt hast, kannst du auch seinen Betreff, seine Beschreibung und seine Tags ändern. Gib einen <strong>[[POSTMESSAGE.EDITREASON]]</strong> ein, um den Lesern mitzuteilen, was du geändert hast.</p>\r\n<p>Wenn du einen Beitrag einige Zeit nach dem Schreiben bearbeitest, zeigt der Beitrag, wer ihn wann und warum bearbeitet hat. Die früheren Versionen bleiben erhalten, siehe <a href=\"[[help:history]]\">Nachrichtenverlauf</a>. Moderatoren können deine Beiträge ebenfalls bearbeiten, der Beitrag weist dann darauf hin, dass ein Moderator ihn bearbeitet hat.</p>\r\n<h3 class=\"h6 mt-3\">Löschen</h3>\r\n<p>Gib einen <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ein und klicke auf <strong>[[DELETEMESSAGE.DELETE]]</strong>. Der Beitrag wird nicht endgültig entfernt: An seiner Stelle im Thema steht, dass er gelöscht wurde. Du kannst ihn mit <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> im selben Menü wiederherstellen, es sei denn, ein Moderator hat ihn gelöscht.</p>\r\n<p>Nur Moderatoren können ganze Themen löschen, und nur Administratoren können Beiträge endgültig entfernen.</p>"
+            "#text": "<p>Du kannst deine eigenen Beiträge bearbeiten und löschen, wenn das Forum es erlaubt. Öffne das Menü des Beitrags (die drei Punkte oben rechts) und wähle <strong>[[BUTTON.BUTTON_EDIT]]</strong> oder <strong>[[BUTTON.BUTTON_DELETE]]</strong>. In geschlossenen Themen ist das nicht möglich, und der Administrator kann es auf eine Anzahl von Tagen nach dem Schreiben begrenzen.</p>\r\n<h3 class=\"h6 mt-3\">Bearbeiten</h3>\r\n<p>Die Bearbeitungsseite ist wie die Seite eines neuen Beitrags. Wenn du das Thema erstellt hast, kannst du auch seinen Betreff, seine Beschreibung und seine Tags ändern. Gib einen <strong>[[POSTMESSAGE.EDITREASON]]</strong> ein, um den Lesern mitzuteilen, was du geändert hast.</p>\r\n<p>Wenn du einen Beitrag einige Zeit nach dem Schreiben bearbeitest, zeigt der Beitrag, wer ihn wann und warum bearbeitet hat. Die früheren Versionen bleiben erhalten, siehe <a href=\"[[help:history]]\">Nachrichtenverlauf</a>. Moderatoren können deine Beiträge ebenfalls bearbeiten, der Beitrag weist dann darauf hin, dass ein Moderator ihn bearbeitet hat.</p><h3 class=\"h6 mt-3\">Wiki-Beiträge</h3><p>Mit <strong>[[POSTS.WIKI_MAKE]]</strong> im Menü deines Beitrags (Moderatoren: jedes Beitrags) kann jedes Mitglied, das im Forum antworten kann, den Beitrag bearbeiten, z. B. eine Linkliste oder eine Anleitung, die die Mitglieder aktuell halten. Der Beitrag zeigt das Abzeichen <strong>[[POSTS.WIKI]]</strong> und den Namen des Mitglieds, das ihn zuletzt bearbeitet hat; alle Versionen bleiben in der Beitragshistorie erhalten. Titel und Tags des Themas bleiben beim Ersteller des Themas und den Moderatoren.</p>\r\n<h3 class=\"h6 mt-3\">Löschen</h3>\r\n<p>Gib einen <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ein und klicke auf <strong>[[DELETEMESSAGE.DELETE]]</strong>. Der Beitrag wird nicht endgültig entfernt: An seiner Stelle im Thema steht, dass er gelöscht wurde. Du kannst ihn mit <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> im selben Menü wiederherstellen, es sei denn, ein Moderator hat ihn gelöscht.</p>\r\n<p>Nur Moderatoren können ganze Themen löschen, und nur Administratoren können Beiträge endgültig entfernen.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12165,7 +12970,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Öffne <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> im Benutzermenü (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Gib die neue Adresse und dein <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> ein. Das Forum schickt einen Link an die neue Adresse, die Adresse wird geändert, wenn du darauf klickst. Deine E-Mail-Adresse wird anderen Mitgliedern nie angezeigt.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du wirst nicht in der Liste der Mitglieder angezeigt, die online sind (wenn das Forum es erlaubt).</li>\r\n<li>Der Aktivitätsstream - deine Benachrichtigungen über Erwähnungen, Zitate und Reaktionen, siehe <a href=\"[[help:popups]]\">Benachrichtigungen</a>.</li>\r\n<li>Deine Zeitzone, die <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> und (wenn das Forum es erlaubt) das Design und die Sprache, siehe <a href=\"[[help:appearance]]\">Darstellung und Sprache</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Zwei-Faktor-Authentifizierung</h3>\r\n<p>Schalte die Zwei-Faktor-Authentifizierung ein oder aus, siehe <a href=\"[[help:login]]\">Anmeldung und Kontosicherheit</a>.</p>"
+            "#text": "<p>Öffne <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> im Benutzermenü (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Gib die neue Adresse und dein <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> ein. Das Forum schickt einen Link an die neue Adresse, die Adresse wird geändert, wenn du darauf klickst. Deine E-Mail-Adresse wird anderen Mitgliedern nie angezeigt.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du wirst nicht in der Liste der Mitglieder angezeigt, die online sind (wenn das Forum es erlaubt).</li>\r\n<li>Der Aktivitätsstream - deine Benachrichtigungen über Erwähnungen, Zitate und Reaktionen, siehe <a href=\"[[help:popups]]\">Benachrichtigungen</a>.</li>\r\n<li>Deine Zeitzone, die <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> und (wenn das Forum es erlaubt) das Design und die Sprache, siehe <a href=\"[[help:appearance]]\">Darstellung und Sprache</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Zwei-Faktor-Authentifizierung</h3>\r\n<p>Schalte die Zwei-Faktor-Authentifizierung ein oder aus, siehe <a href=\"[[help:login]]\">Anmeldung und Kontosicherheit</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> gibt dir eine Kopie aller Daten, die das Forum über dich speichert, z. B. zum Aufbewahren oder um sie zu einem anderen Dienst mitzunehmen. Die ZIP-Datei enthält data.json mit deinem Konto, Profil, deinen Themen, Beiträgen, privaten Nachrichten und Einstellungen sowie die Dateien, die du hochgeladen hast.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12197,7 +13002,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klicke in der Kopfzeile auf <strong>[[TOOLBAR.LOGIN]]</strong> und gib deinen Benutzernamen oder deine E-Mail-Adresse und dein Passwort ein.</p>\r\n<p>Wenn du <strong>[[LOGIN.AUTO]]</strong> ankreuzt, bleibst du auf diesem Computer einen Monat lang angemeldet, auch nachdem du den Browser geschlossen hast. Nutze das nicht auf einem Computer, den auch andere verwenden. Ohne diese Option wirst du abgemeldet, wenn du den Browser schließt. Zum Abmelden öffne oben rechts das Benutzermenü und klicke auf <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Zwei-Faktor-Authentifizierung</h3>\r\n<p>Die Zwei-Faktor-Authentifizierung schützt dein Konto, selbst wenn jemand dein Passwort kennt: Bei der Anmeldung fragt das Forum zusätzlich nach einem Code aus einer Authenticator-App auf deinem Handy.</p>\r\n<ol>\r\n<li>Öffne <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (Benutzermenü, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klicke auf <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Füge in deiner Authenticator-App (z. B. Microsoft Authenticator, Google Authenticator) ein neues Konto hinzu, indem du den QR-Code scannst oder den <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong> eingibst.</li>\r\n<li>Gib zur Bestätigung den Code ein, den die App anzeigt.</li>\r\n</ol>\r\n<p>Ab jetzt fragt die Anmeldung nach dem Passwort nach dem Code der App (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Auf derselben Seite kannst du sie mit <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong> wieder ausschalten.</p>\r\n<h3 class=\"h6 mt-3\">Dein Konto schützen</h3>\r\n<ul>\r\n<li>Verwende ein Passwort, das du nirgendwo sonst benutzt. Du kannst es mit <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> ändern.</li>\r\n<li>Das Forum fragt nie per E-Mail oder privater Nachricht nach deinem Passwort.</li>\r\n<li>Wenn du dein Passwort vergessen hast, siehe <a href=\"[[help:recover]]\">Verlorenes Passwort wiederherstellen</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Nach mehreren falschen Passwörtern wird das Konto für einige Minuten gesperrt.</p>"
+            "#text": "<p>Klicke in der Kopfzeile auf <strong>[[TOOLBAR.LOGIN]]</strong> und gib deinen Benutzernamen oder deine E-Mail-Adresse und dein Passwort ein.</p>\r\n<p>Wenn du <strong>[[LOGIN.AUTO]]</strong> ankreuzt, bleibst du auf diesem Computer einen Monat lang angemeldet, auch nachdem du den Browser geschlossen hast. Nutze das nicht auf einem Computer, den auch andere verwenden. Ohne diese Option wirst du abgemeldet, wenn du den Browser schließt. Zum Abmelden öffne oben rechts das Benutzermenü und klicke auf <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Zwei-Faktor-Authentifizierung</h3>\r\n<p>Die Zwei-Faktor-Authentifizierung schützt dein Konto, selbst wenn jemand dein Passwort kennt: Bei der Anmeldung fragt das Forum zusätzlich nach einem Code aus einer Authenticator-App auf deinem Handy.</p>\r\n<ol>\r\n<li>Öffne <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (Benutzermenü, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klicke auf <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Füge in deiner Authenticator-App (z. B. Microsoft Authenticator, Google Authenticator) ein neues Konto hinzu, indem du den QR-Code scannst oder den <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong> eingibst.</li>\r\n<li>Gib zur Bestätigung den Code ein, den die App anzeigt.</li>\r\n</ol>\r\n<p>Ab jetzt fragt die Anmeldung nach dem Passwort nach dem Code der App (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Auf derselben Seite kannst du sie mit <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong> wieder ausschalten.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Ein Passkey meldet dich ohne Passwort an: mit dem Fingerabdruck, dem Gesicht oder der PIN deines Handys oder Computers oder mit einem Sicherheitsschlüssel. Füge einen in <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> mit <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> hinzu (dein Passwort wird einmal abgefragt) und klicke dann auf der Anmeldeseite auf <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>. Ein Passkey kann nicht erraten oder per Phishing abgegriffen werden, deshalb fragt das Forum danach keinen Zwei-Faktor-Code ab. Den Passkey eines verlorenen Geräts entfernst du auf derselben Seite.</p>\n<h3 class=\"h6 mt-3\">Dein Konto schützen</h3>\r\n<ul>\r\n<li>Verwende ein Passwort, das du nirgendwo sonst benutzt. Du kannst es mit <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> ändern.</li>\r\n<li>Das Forum fragt nie per E-Mail oder privater Nachricht nach deinem Passwort.</li>\r\n<li>Wenn du dein Passwort vergessen hast, siehe <a href=\"[[help:recover]]\">Verlorenes Passwort wiederherstellen</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Nach mehreren falschen Passwörtern wird das Konto für einige Minuten gesperrt.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -12241,7 +13046,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatoren sehen in der Kopfzeile <strong>[[TOOLBAR.MODERATE]]</strong>. Die Seite listet die Foren auf, die du moderierst, mit der Anzahl der <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> und <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderierten Foren (und bei Mitgliedern, deren Beiträge geprüft werden müssen) werden neue Beiträge erst angezeigt, nachdem ein Moderator sie freigegeben hat. Prüfe den Beitrag und klicke auf <strong>[[MODERATE_FORUM.APPROVE]]</strong> oder lösche ihn.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Die Liste zeigt die gemeldeten Beiträge mit den Gründen und wer sie gemeldet hat. Lies den Beitrag (und seinen Verlauf, wenn er bearbeitet wurde), handle bei Bedarf (Beitrag bearbeiten oder löschen, mit dem Autor sprechen) und klicke auf <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Themen verwalten</h3>\r\n<ul>\r\n<li>In einem Thema bietet <strong>[[POSTS.MANAGE_TOPIC]]</strong> die Optionen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> und <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ein verschobenes Thema kann für einige Tage einen Link im alten Forum hinterlassen.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listet alle Themen eines Forums auf: Wähle mehrere aus und schließe, verschiebe oder lösche sie auf einmal.</li>\r\n<li>Fixierte Themen und Ankündigungen legst du mit <strong>[[POSTMESSAGE.PRIORITY]]</strong> fest, wenn du den ersten Beitrag bearbeitest, dauerhafte Themen (sie werden von der automatischen Bereinigung nicht entfernt) mit <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Beiträge verwalten</h3>\r\n<ul>\r\n<li>Du kannst die Beiträge anderer Mitglieder bearbeiten und löschen. Wenn du einen Beitrag löschst, löscht <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> auch die Antworten darauf.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> im Menü eines Beitrags verschiebt ihn in ein anderes Thema oder trennt ihn in ein neues Thema ab (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Im <a href=\"[[help:history]]\">Nachrichtenverlauf</a> kannst du eine frühere Version eines Beitrags wiederherstellen.</li>\r\n<li>Du kannst in geschlossenen Themen antworten und bearbeiten, und deine Beiträge werden nicht auf Spam geprüft.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Je nach Einstellungen sehen Moderatoren auch die IP-Adressen der Beiträge. Mitglieder werden von den Administratoren bearbeitet, gesperrt und verbannt.</p>"
+            "#text": "<p>Moderatoren sehen in der Kopfzeile <strong>[[TOOLBAR.MODERATE]]</strong>. Die Seite listet die Foren auf, die du moderierst, mit der Anzahl der <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> und <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderierten Foren (und bei Mitgliedern, deren Beiträge geprüft werden müssen) werden neue Beiträge erst angezeigt, nachdem ein Moderator sie freigegeben hat. Prüfe den Beitrag und klicke auf <strong>[[MODERATE_FORUM.APPROVE]]</strong> oder lösche ihn.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Die Liste zeigt die gemeldeten Beiträge mit den Gründen und wer sie gemeldet hat. Lies den Beitrag (und seinen Verlauf, wenn er bearbeitet wurde), handle bei Bedarf (Beitrag bearbeiten oder löschen, mit dem Autor sprechen) und klicke auf <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Themen verwalten</h3>\r\n<ul>\r\n<li>In einem Thema bietet <strong>[[POSTS.MANAGE_TOPIC]]</strong> die Optionen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> und <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ein verschobenes Thema kann für einige Tage einen Link im alten Forum hinterlassen.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> verschiebt alle Beiträge des Themas in ein anderes Thema (nach Datum sortiert), <strong>[[SPLITTOPIC.TITLE]]</strong> verschiebt ausgewählte Beiträge in ein neues oder anderes Thema. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> im Menü eines Beitrags wählt diesen und die folgenden Beiträge aus.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listet alle Themen eines Forums auf: Wähle mehrere aus und schließe, verschiebe oder lösche sie auf einmal.</li>\r\n<li>Fixierte Themen und Ankündigungen legst du mit <strong>[[POSTMESSAGE.PRIORITY]]</strong> fest, wenn du den ersten Beitrag bearbeitest, dauerhafte Themen (sie werden von der automatischen Bereinigung nicht entfernt) mit <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Beiträge verwalten</h3>\r\n<ul>\r\n<li>Du kannst die Beiträge anderer Mitglieder bearbeiten und löschen. Wenn du einen Beitrag löschst, löscht <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> auch die Antworten darauf.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> im Menü eines Beitrags verschiebt ihn in ein anderes Thema oder trennt ihn in ein neues Thema ab (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>Im <a href=\"[[help:history]]\">Nachrichtenverlauf</a> kannst du eine frühere Version eines Beitrags wiederherstellen.</li>\r\n<li>Du kannst in geschlossenen Themen antworten und bearbeiten, und deine Beiträge werden nicht auf Spam geprüft.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> im Menü eines Beitrags verwarnt den Autor mit einem Grund und Punkten; die Verwarnung steht für die Moderatoren und den Autor unter dem Beitrag. Die Punkte zählen, bis die Verwarnung abläuft, erreichen sie die Grenze des Forums, wird das Mitglied gesperrt.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Je nach Einstellungen sehen Moderatoren auch die IP-Adressen der Beiträge. Mitglieder werden von den Administratoren bearbeitet, gesperrt und verbannt.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -12305,7 +13110,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Mitglieder finden die neuen Beiträge aller Foren unter <strong>[[TOOLBAR.MYTOPICS]]</strong> im Benutzermenü. Die Seite hat vier Reiter:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - die Themen mit neuen Beiträgen seit deinem letzten Besuch.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - die Themen, auf die noch niemand geantwortet hat.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - die Themen, die du abonniert hast.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - die Themen, die du erstellt hast.</li>\r\n</ul>\r\n<p>Mit dem Zeitfilter wählst du den Zeitraum, z. B. die letzte Stunde, die letzte Woche oder alle Themen. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markiert alle Themen als gelesen.</p>\r\n<p>Die <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> auf der Startseite zeigen die neuesten Beiträge aller Foren, auch für Gäste.</p>"
+            "#text": "<p>Mitglieder finden die neuen Beiträge aller Foren unter <strong>[[TOOLBAR.MYTOPICS]]</strong> im Benutzermenü. Die Seite hat fünf Reiter:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - die Themen mit neuen Beiträgen seit deinem letzten Besuch.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - die Themen mit Beiträgen, die du noch nicht gelesen hast (des letzten Monats, einen anderen Zeitraum wählst du mit dem Filter); der Button <strong>[[MYTOPICS.UNREADTOPICS]]</strong> auf der Startseite öffnet diese Liste. Ein Thema öffnet sich beim ersten ungelesenen Beitrag.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - die Themen, auf die noch niemand geantwortet hat.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - die Themen, die du abonniert hast.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - die Themen, die du erstellt hast.</li>\r\n</ul>\r\n<p>Mit dem Zeitfilter wählst du den Zeitraum, z. B. die letzte Stunde, die letzte Woche oder alle Themen. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markiert alle Themen als gelesen.</p>\r\n<p>Die <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> auf der Startseite zeigen die neuesten Beiträge aller Foren, auch für Gäste.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -12341,7 +13146,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Öffne das Forum, zu dem das Thema gehört, und klicke auf <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Wenn du die Schaltfläche nicht siehst, darfst du in diesem Forum keine Themen erstellen (oder du bist nicht angemeldet).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - der Titel des Themas, er ist erforderlich. Während du tippst, zeigt das Forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong> an, vielleicht wurde deine Frage schon beantwortet.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - eine optionale kurze Beschreibung.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionale Stichwörter, über die andere Mitglieder Themen finden können.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - nur für Mitglieder mit diesem Recht, siehe <a href=\"[[help:anounce]]\">Ankündigungen und fixierte Themen</a>.</li>\r\n<li>Die eigentliche Nachricht, im Editor.</li>\r\n</ul>\r\n<p>Unter <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kannst du eine Umfrage hinzufügen (<strong>[[POLLEDIT.POLLADD]]</strong>, siehe <a href=\"[[help:polls]]\">Umfragen</a>) und das Thema abonnieren (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicke auf <strong>[[POSTMESSAGE.PREVIEW]]</strong>, um deinen Beitrag zu prüfen, und auf <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, um ihn zu veröffentlichen.</p>\r\n<h3 class=\"h6 mt-3\">Der Editor</h3>\r\n<p>Je nach Forum zeigt der Editor die Formatierung schon beim Tippen oder die BB-Codes (kurze Tags wie <code>[b]fett[/b]</code>). Die Schaltflächen der Werkzeugleiste formatieren den Text: Markiere den Text und klicke auf die Schaltfläche, z. B. für fetten Text, einen Link, ein Zitat oder eine Liste. Alle BB-Codes und ihr Ergebnis sind unter <a href=\"[[help:bbcodes]]\">BB-Codes</a> aufgelistet.</p>\r\n<ul>\r\n<li>Tippe <code>@</code> und einen Namen, um ein Mitglied zu erwähnen, siehe <a href=\"[[help:mentions]]\">Erwähnungen und Tags</a>.</li>\r\n<li>Dateien und Bilder fügst du mit der Anhang-Schaltfläche hinzu, siehe <a href=\"[[help:attachments]]\">Anhänge und Bilder</a>.</li>\r\n<li>Im BB-Code-Editor formatieren Strg+B, Strg+I und Strg+U den markierten Text, Strg+Enter sendet den Beitrag.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gut zu wissen</h3>\r\n<ul>\r\n<li>Gäste (wenn sie schreiben dürfen) geben unter <strong>[[POSTMESSAGE.FROM]]</strong> einen Namen ein, es darf nicht der Name eines Mitglieds sein.</li>\r\n<li>Um Spam zu verhindern, musst du zwischen zwei Beiträgen ein paar Sekunden warten, und ein Beitrag hat eine maximale Länge.</li>\r\n<li>In manchen Foren werden Beiträge zuerst von einem Moderator geprüft. Dein Beitrag wird angezeigt, nachdem er freigegeben wurde.</li>\r\n</ul>"
+            "#text": "<p>Öffne das Forum, zu dem das Thema gehört, und klicke auf <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Wenn du die Schaltfläche nicht siehst, darfst du in diesem Forum keine Themen erstellen (oder du bist nicht angemeldet).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - der Titel des Themas, er ist erforderlich. Während du tippst, zeigt das Forum <strong>[[POSTS.SIMILAR_TOPICS]]</strong> an, vielleicht wurde deine Frage schon beantwortet.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - eine optionale kurze Beschreibung.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optionale Stichwörter, über die andere Mitglieder Themen finden können.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - nur für Mitglieder mit diesem Recht, siehe <a href=\"[[help:anounce]]\">Ankündigungen und fixierte Themen</a>.</li>\r\n<li>Die eigentliche Nachricht, im Editor.</li>\r\n</ul>\r\n<p>Unter <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kannst du eine Umfrage hinzufügen (<strong>[[POLLEDIT.POLLADD]]</strong>, siehe <a href=\"[[help:polls]]\">Umfragen</a>) und das Thema abonnieren (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicke auf <strong>[[POSTMESSAGE.PREVIEW]]</strong>, um deinen Beitrag zu prüfen, und auf <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, um ihn zu veröffentlichen.</p>\r\n<h3 class=\"h6 mt-3\">Der Editor</h3>\r\n<p>Je nach Forum zeigt der Editor die Formatierung schon beim Tippen oder die BB-Codes (kurze Tags wie <code>[b]fett[/b]</code>). Die Schaltflächen der Werkzeugleiste formatieren den Text: Markiere den Text und klicke auf die Schaltfläche, z. B. für fetten Text, einen Link, ein Zitat oder eine Liste. Alle BB-Codes und ihr Ergebnis sind unter <a href=\"[[help:bbcodes]]\">BB-Codes</a> aufgelistet.</p>\r\n<ul>\r\n<li>Tippe <code>@</code> und einen Namen, um ein Mitglied zu erwähnen, siehe <a href=\"[[help:mentions]]\">Erwähnungen und Tags</a>.</li>\r\n<li>Dateien und Bilder fügst du mit der Anhang-Schaltfläche hinzu, siehe <a href=\"[[help:attachments]]\">Anhänge und Bilder</a>.</li>\r\n<li>Im BB-Code-Editor formatieren Strg+B, Strg+I und Strg+U den markierten Text, Strg+Enter sendet den Beitrag.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Termine und der Kalender</h3>\n<p>Mit <strong>[[CALENDAR.ADD_EVENT]]</strong> in den Optionen unter dem Editor bekommt ein neues Thema ein Datum, z. B. ein Treffen oder eine Veröffentlichung: den Beginn, ein optionales Ende, <strong>[[CALENDAR.ALL_DAY]]</strong> und einen Ort (eine Adresse oder einen Link). Der Termin wird über den Beiträgen in deiner Zeitzone angezeigt; Mitglieder sagen mit <strong>[[CALENDAR.IM_GOING]]</strong> zu, und <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> lädt ihn für deine Kalender-App herunter. <strong>[[TOOLBAR.CALENDAR]]</strong> in der Kopfzeile zeigt die Termine aller Foren, die du lesen kannst, nach Monaten. Der Ersteller des Themas und die Moderatoren ändern oder entfernen den Termin, wenn sie den ersten Beitrag bearbeiten.</p>\n<h3 class=\"h6 mt-3\">Gut zu wissen</h3>\r\n<ul><li>Während du ein Thema oder eine Antwort schreibst, wird es als Entwurf gespeichert (nicht für Gäste). Wenn du die Seite wieder öffnest, wird der Entwurf wiederhergestellt; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> unter dem Editor entfernt ihn. <strong>[[TOOLBAR.MYDRAFTS]]</strong> in deinem Benutzermenü zeigt alle deine Entwürfe.</li>\r\n<li>Gäste (wenn sie schreiben dürfen) geben unter <strong>[[POSTMESSAGE.FROM]]</strong> einen Namen ein, es darf nicht der Name eines Mitglieds sein.</li>\r\n<li>Um Spam zu verhindern, musst du zwischen zwei Beiträgen ein paar Sekunden warten, und ein Beitrag hat eine maximale Länge.</li>\r\n<li>In manchen Foren werden Beiträge zuerst von einem Moderator geprüft. Dein Beitrag wird angezeigt, nachdem er freigegeben wurde.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -12393,7 +13198,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Um auf ein Thema zu antworten, klicke über oder unter den Beiträgen auf <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> oder unter einem Beitrag auf <strong>[[BUTTON.BUTTON_REPLY]]</strong>. Die Antwortseite zeigt unter dem Editor die <strong>[[POSTMESSAGE.LAST10]]</strong> des Themas, damit du sie beim Schreiben lesen kannst.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Für eine kurze Antwort nutze das Schnellantwort-Feld unter den Beiträgen oder die Schaltfläche <strong>[[POSTS.QUICKREPLY]]</strong> eines Beitrags. Schreibe deinen Text und klicke auf <strong>[[COMMON.POST]]</strong>. Für den vollständigen Editor (z. B. um Dateien anzuhängen) klicke auf <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Zitieren</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> unter einem Beitrag beginnt eine Antwort mit dem Text dieses Beitrags als Zitat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> sammelt mehrere Beiträge, auch auf anderen Seiten des Themas. Klicke dann bei einem davon auf <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, die Antwort zitiert alle gesammelten Beiträge.</li>\r\n<li>Um nur einen Teil zu zitieren, markiere den Text im Beitrag, klicke mit der rechten Maustaste darauf und wähle <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Über einem Zitat steht, wer es geschrieben hat, das Symbol neben dem Namen öffnet den zitierten Beitrag. Ein Zitat in einem Zitat in einem Zitat ist eingeklappt: klicke auf seinen Titel, um es anzuzeigen.</li>\r\n</ul>\r\n<p>Kürze lange Zitate auf den Teil, auf den du antwortest. Das zitierte Mitglied wird benachrichtigt.</p>\r\n<p>Du kannst nur antworten, wenn du in diesem Forum die Berechtigung dazu hast, und nicht in einem geschlossenen Thema. Gäste können nur antworten, wenn das Forum es erlaubt.</p>"
+            "#text": "<p>Um auf ein Thema zu antworten, klicke über oder unter den Beiträgen auf <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> oder unter einem Beitrag auf <strong>[[BUTTON.BUTTON_REPLY]]</strong>. Die Antwortseite zeigt unter dem Editor die <strong>[[POSTMESSAGE.LAST10]]</strong> des Themas, damit du sie beim Schreiben lesen kannst.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Für eine kurze Antwort nutze das Schnellantwort-Feld unter den Beiträgen oder die Schaltfläche <strong>[[POSTS.QUICKREPLY]]</strong> eines Beitrags. Schreibe deinen Text und klicke auf <strong>[[COMMON.POST]]</strong>. Für den vollständigen Editor (z. B. um Dateien anzuhängen) klicke auf <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Zitieren</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> unter einem Beitrag beginnt eine Antwort mit dem Text dieses Beitrags als Zitat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> sammelt mehrere Beiträge, auch auf anderen Seiten des Themas. Klicke dann bei einem davon auf <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, die Antwort zitiert alle gesammelten Beiträge.</li>\r\n<li>Um nur einen Teil zu zitieren, markiere den Text im Beitrag, klicke mit der rechten Maustaste darauf und wähle <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Über einem Zitat steht, wer es geschrieben hat, das Symbol neben dem Namen öffnet den zitierten Beitrag. Ein Zitat in einem Zitat in einem Zitat ist eingeklappt: klicke auf seinen Titel, um es anzuzeigen.</li>\r\n</ul>\r\n<p>Kürze lange Zitate auf den Teil, auf den du antwortest. Das zitierte Mitglied wird benachrichtigt.</p>\r\n<p>Du kannst nur antworten, wenn du in diesem Forum die Berechtigung dazu hast, und nicht in einem geschlossenen Thema. Gäste können nur antworten, wenn das Forum es erlaubt. Manche Foren sperren ihre Themen automatisch nach einigen Tagen ohne neuen Beitrag oder einige Tage nachdem sie gelöst wurden.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -12461,7 +13266,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Die Leiste unter dem Titel eines Themas enthält die Werkzeuge des Themas:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - schickt jemandem einen Link zum Thema per E-Mail (nur für Mitglieder).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopiert die Adresse des Themas, z. B. um es auf einer anderen Website zu verlinken.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du wirst über neue Antworten benachrichtigt, siehe <a href=\"[[help:subscriptions]]\">Themen und Foren abonnieren</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - zeigt das Thema in einer Druckversion.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - der Feed des Themas, wenn das Forum Feeds anbietet, siehe <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul>\r\n<p>Moderatoren sehen außerdem <strong>[[POSTS.MANAGE_TOPIC]]</strong>, um das Thema zu verschieben, zu schließen oder zu löschen, siehe <a href=\"[[help:moderating]]\">Leitfaden für Moderatoren</a>.</p>"
+            "#text": "<p>Die Leiste unter dem Titel eines Themas enthält die Werkzeuge des Themas:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - schickt jemandem einen Link zum Thema per E-Mail (nur für Mitglieder).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopiert die Adresse des Themas, z. B. um es auf einer anderen Website zu verlinken.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du wirst über neue Antworten benachrichtigt, siehe <a href=\"[[help:subscriptions]]\">Themen und Foren abonnieren</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - zeigt das Thema in einer Druckversion.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - der Feed des Themas, wenn das Forum Feeds anbietet, siehe <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Um einen einzelnen Beitrag für später zu speichern, klicke auf das Lesezeichen-Symbol neben der Nummer des Beitrags (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> in deinem Benutzermenü zeigt die gemerkten Beiträge; dort kannst du zu jedem eine Notiz hinzufügen oder ihn entfernen.</p>\r\n<p>Moderatoren sehen außerdem <strong>[[POSTS.MANAGE_TOPIC]]</strong>, um das Thema zu verschieben, zu schließen oder zu löschen, siehe <a href=\"[[help:moderating]]\">Leitfaden für Moderatoren</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -12890,6 +13695,18 @@
             "#text": "Du hast noch kein Konto?"
           },
           {
+            "@tag": "OR",
+            "#text": "oder"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Die Anmeldung mit dem Passkey ist fehlgeschlagen. Bitte versuche es erneut oder verwende dein Passwort."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Mit einem Passkey anmelden"
+          },
+          {
             "@tag": "PASSWORD",
             "#text": "Passwort:"
           },
@@ -13029,6 +13846,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Name Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Dieses Thema mit dem ausgewählten Thema zusammenführen? Das kann nicht rückgängig gemacht werden."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Alle Beiträge dieses Themas werden in das ausgewählte Thema verschoben und nach Datum sortiert. Beobachter, Tags und Antwortentwürfe gehen mit, die Umfrage und die Antwort auch, wenn das andere Thema keine hat."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Einen Link zum anderen Thema in diesem Forum hinterlassen"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Themen zusammenführen"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Das Thema wurde zusammengeführt."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Bitte wähle das Thema aus, mit dem zusammengeführt werden soll."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Tage, die der Link bleibt:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} Beiträge"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum des anderen Themas:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Zusammenführen mit Thema:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Thema zusammenführen"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Dieses Thema mit einem anderen Thema zusammenführen"
           }
         ]
       },
@@ -13349,12 +14219,32 @@
             "#text": "Beitrag bestätigt."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} Beitrag/Beiträge freigegeben."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Freigeben"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Diesen Beitrag löschen?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "Mitglied seit {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} Beiträge"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Diesen Beitrag des Themas {0} löschen?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Die ausgewählten Beiträge löschen?"
           },
           {
             "@tag": "COPYOVER",
@@ -13369,12 +14259,32 @@
             "#text": "Beitrag gelöscht."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} Beitrag/Beiträge gelöscht."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Löschen"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Verlauf"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Beitrag wurde geändert!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Neues Mitglied"
+          },
+          {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} Notiz(en)"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Du musst mindestens einen Beitrag auswählen."
           },
           {
             "@tag": "NUMBERREPORTED",
@@ -13532,6 +14442,10 @@
             "#text": "Keine Themen"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Du hast alle Themen im gewählten Zeitraum gelesen."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "letzter Tag"
           },
@@ -13616,12 +14530,93 @@
             "#text": "Unbeantwortete Themen"
           },
           {
+            "@tag": "UNREADTOPICS",
+            "#text": "Ungelesene Themen"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Themen mit Beiträgen, die du noch nicht gelesen hast"
+          },
+          {
             "@tag": "VIEWS",
             "#text": "Aufrufe"
           },
           {
             "@tag": "WATCHTOPICS",
             "#text": "Abonnierte Themen"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Als neues Mitglied kannst du noch keine Links oder Bilder von anderen Seiten posten. Bitte entferne sie."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Bis zum nächsten Besuch ausblenden"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Die Grenzen enden, wenn du {0} Beiträge hast (du hast {1}), aber nicht vor dem {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Die Grenzen enden am {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Die Grenzen enden, wenn du {0} Beiträge hast (du hast {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Neues Mitglied"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Bitte poste noch keine Links oder Bilder von anderen Seiten, ein Beitrag damit wird abgelehnt. Das gilt auch für deine Signatur."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Noch keine Links"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Das ist keine Verwarnung, und du hast nichts falsch gemacht. Jedes neue Mitglied sieht diesen Hinweis."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Du kannst anderen Mitgliedern private Nachrichten schicken, sobald du nicht mehr neu bist."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Noch keine privaten Nachrichten"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Du kannst {0} Themen und Antworten in 24 Stunden schreiben. Gerade sind noch {1} übrig."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} Beiträge am Tag"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Willkommen, {0}! Solange du neu bist, gelten ein paar Grenzen"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Du kannst Dateien zu deinen Beiträgen hochladen, sobald du nicht mehr neu bist."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Noch keine Dateianhänge"
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Als neues Mitglied kannst du {0} Beiträge in 24 Stunden schreiben. Bitte versuche es später erneut."
           }
         ]
       },
@@ -13852,6 +14847,22 @@
             "#text": "Beschreibung:"
           },
           {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Entwurf verwerfen"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Der Entwurf wurde verworfen."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Dein Entwurf vom {0} wurde wiederhergestellt."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Entwurf um {0} gespeichert"
+          },
+          {
             "@tag": "EDIT",
             "#text": "Beitrag bearbeiten"
           },
@@ -13922,6 +14933,14 @@
           {
             "@tag": "PRIORITY",
             "#text": "Priorität:"
+          },
+          {
+            "@tag": "PRIORITY_END",
+            "#text": "Angeheftet bis"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Optional (in deiner Zeitzone): danach ist das Thema wieder ein normales Thema."
           },
           {
             "@tag": "REPLY",
@@ -14015,6 +15034,10 @@
           {
             "@tag": "CONFIRM_REPORTPOST",
             "#text": "Bist du sicher, dass du diesen Beitrag melden möchtest?"
+          },
+          {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "von {0}"
           },
           {
             "@tag": "EDIT_REASON",
@@ -14137,6 +15160,10 @@
             "#text": "Thema verwalten"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Das Thema ist als ungelesen markiert."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Als Antwort markieren"
           },
@@ -14151,6 +15178,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Diesen Beitrag als Antwort markieren"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Thema als ungelesen markieren"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Ab hier als ungelesen markieren"
           },
           {
             "@tag": "MESSAGE_ANSWER",
@@ -14363,6 +15398,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Dieses Thema abonnieren"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki-Beitrag: jedes Mitglied, das in diesem Forum antworten kann, kann ihn bearbeiten"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Der Beitrag ist jetzt ein Wiki-Beitrag: jedes Mitglied, das in diesem Forum antworten kann, kann ihn bearbeiten."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Zum Wiki-Beitrag machen"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Wiki entfernen"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Der Beitrag ist wieder ein normaler Beitrag."
           }
         ]
       },
@@ -14372,6 +15431,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Beitrag:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Später veröffentlichen"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Optional (in deiner Zeitzone): das Thema wird zu diesem Zeitpunkt veröffentlicht, bis dahin steht es unter Meine Entwürfe."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Der Zeitpunkt der Veröffentlichung muss in der Zukunft liegen."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Das Thema wird am {0} veröffentlicht."
           },
           {
             "@tag": "TAG_PLACEHOLDER",
@@ -14506,6 +15581,38 @@
           {
             "@tag": "MONTH",
             "#text": "Monat"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Nur Moderatoren und Administratoren sehen diese Notizen, das Mitglied nicht."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Moderatorennotizen"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Notiz hinzufügen"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Notiz hinzugefügt."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Notiz gelöscht."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Diese Notiz löschen?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Eine Notiz zu diesem Mitglied für die anderen Moderatoren"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Gelöschter Benutzer"
           },
           {
             "@tag": "NUMPOSTS",
@@ -15493,6 +16600,83 @@
         ]
       },
       {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Thema erstellen"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "gelöscht"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Erster Beitrag, bleibt im Thema"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Thema ab hier teilen"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Wähle die Beiträge aus, die verschoben werden. Der erste Beitrag bleibt in diesem Thema."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Beiträge verschieben"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "In ein neues Thema"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Bitte wähle mindestens einen Beitrag aus."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Bitte gib den Betreff des neuen Themas ein."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Bitte wähle das Thema aus, in das die Beiträge verschoben werden."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "In ein anderes Thema"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum des neuen oder anderen Themas:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Thema auswählen:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} Beiträge ausgewählt"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} Beiträge wurden verschoben."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Betreff des neuen Themas:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Thema teilen"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Beiträge dieses Themas in ein neues oder anderes Thema verschieben"
+          }
+        ]
+      },
+      {
         "@name": "SUBSCRIPTIONS",
         "Resource": [
           {
@@ -15829,6 +17013,14 @@
             "#text": "({0} offen)"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Zeigt die Termine der Themen in einem Kalender."
+          },
+          {
             "@tag": "DISABLED_REGISTER",
             "#text": " Neue Registrierungen sind deaktiviert."
           },
@@ -15915,6 +17107,22 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Zeigt die Seite mit all deinen Alben."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Meine Entwürfe"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "Die neuen Themen und Antworten, die du noch nicht veröffentlicht hast"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Meine Lesezeichen"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Die Beiträge, die du dir für später gemerkt hast"
           },
           {
             "@tag": "MYNOTIFY_TITLE",
@@ -16136,6 +17344,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Gestern[/b] um {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} aktive Verwarnungspunkte"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Diese Verwarnung entfernen? Ihre Punkte zählen dann nicht mehr."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Abgelaufen"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Läuft ab"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Punkte zählen (Tage)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: die Punkte zählen immer."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Verwarnungen des Mitglieds"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Die Punkte zählen {0} Tage."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Die Punkte laufen nicht ab."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Du hast für deinen Beitrag in {0} eine Verwarnung erhalten.\n\nGrund: {1}\nPunkte: {2}. {3}\n\nDu hast jetzt {4} aktive Verwarnungspunkte."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Läuft nie ab"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Bitte gib den Grund der Verwarnung ein."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Das Mitglied hat keine Verwarnungen."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Punkte"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} Punkte"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Verwarnung für diesen Beitrag: {0} ({1} Punkte)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Du hast für diesen Beitrag eine Verwarnung erhalten: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Grund"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Entfernen"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Die Verwarnung wurde entfernt."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Das Mitglied mit einer privaten Nachricht informieren"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Bei {0} aktiven Punkten wird das Mitglied für {1} Tage gesperrt."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} Verwarnungspunkte"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Das Mitglied wurde verwarnt und hat {0} Verwarnungspunkte erreicht, es ist bis {1} gesperrt."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Beitrag"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Benutzer verwarnen"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Verwarnen"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Das Mitglied wurde verwarnt."
           }
         ]
       }

@@ -104,6 +104,13 @@ internal partial class UserProfileService
             }
         }
 
+        // a new member can not add links to the own signature (upstream YAF.NET 63f1b9ead1)
+        if (actor.UserId == userId
+            && NewMemberHelper.CheckPostOf(actor, this.Get<BoardSettings>(), signature, false, () => 0) is { } newMember)
+        {
+            return ServiceResult<string>.From(newMember);
+        }
+
         return signature.Length <= rules.AllowedCharacters
                    ? ServiceResult.Ok(this.Get<IBadWordReplace>().Replace(body))
                    : Invalid<string>(EditSignaturePage, "SIGNATURE_MAX", rules.AllowedCharacters);

@@ -27,6 +27,7 @@ using Microsoft.AspNetCore.Hosting;
 namespace SpinYaff.Core.Services;
 
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -104,6 +105,20 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     private SearcherManager searcherManager;
 
     /// <summary>
+    /// The write locks of the index folders, shared by all instances of the process. The service is created per
+    /// request and per background task, so several instances can write to the same index at the same time; only one
+    /// index writer can be open on a folder, so each instance writes (opens, uses, commits and closes its writer)
+    /// while it holds the lock of the folder.
+    /// </summary>
+    private static readonly ConcurrentDictionary<string, object> IndexWriteLocks =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The write lock of the search index folder of this instance.
+    /// </summary>
+    private readonly object indexWriteLock;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="Services.Search" /> class.
     /// </summary>
     /// <param name="serviceLocator">The service locator.</param>
@@ -113,7 +128,10 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
 
         this.standardAnalyzer = new StandardAnalyzer(MatchVersion);
 
-        this.searchIndexFolder = Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, "Search_Data");
+        this.searchIndexFolder = Path.GetFullPath(
+            Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, "Search_Data"));
+
+        this.indexWriteLock = IndexWriteLocks.GetOrAdd(this.searchIndexFolder, _ => new object());
     }
 
     /// <summary>
@@ -125,7 +143,9 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     public bool HasOwnIndex => true;
 
     /// <summary>
-    /// Gets the writer.
+    /// Gets the writer, opened when it is needed. Only used while the instance holds <see cref="indexWriteLock"/>:
+    /// the writer is closed before the lock is released, so no other instance of the process has a writer open on
+    /// the folder.
     /// </summary>
     private IndexWriter Writer
     {
@@ -139,65 +159,31 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
             // without write access Lucene only reports a "Lock obtain timed out" error
             this.EnsureSearchIndexFolderIsWritable();
 
-            var lockFile = Path.Combine(this.searchIndexFolder, WriteLockFile);
-
-            if (File.Exists(lockFile))
-            {
-                try
-                {
-                    File.Delete(lockFile);
-                }
-                catch (Exception ex)
-                {
-                    this.Get<ILogger<Search>>().Log(null, this, ex);
-                }
-            }
-
             IndexWriter writer;
 
             try
             {
-                var indexConfig = new IndexWriterConfig(MatchVersion, this.standardAnalyzer);
-                writer = new IndexWriter(FSDirectory.Open(this.searchIndexFolder), indexConfig);
+                writer = this.OpenWriter();
             }
-            catch (LockObtainFailedException)
+            catch (LockObtainFailedException) when (this.RemoveStaleWriteLock())
             {
-                var directoryInfo = new DirectoryInfo(this.searchIndexFolder);
-                var directory = FSDirectory.Open(directoryInfo, new SimpleFSLockFactory(directoryInfo));
-                IndexWriter.Unlock(directory);
-
-                var indexConfig = new IndexWriterConfig(MatchVersion, this.standardAnalyzer);
-                writer = new IndexWriter(FSDirectory.Open(this.searchIndexFolder), indexConfig);
+                writer = this.OpenWriter();
             }
 
-            Thread.MemoryBarrier();
             this.indexWriter = writer;
 
-            return this.indexWriter;
+            return writer;
         }
     }
 
     /// <summary>
-    /// Optimizes the Search Index
+    /// Commits the changes to the search index and closes the writer.
     /// </summary>
     public void Optimize()
     {
-        try
+        lock (this.indexWriteLock)
         {
-            var writer = this.indexWriter;
-
-            if (writer == null || writer.IsClosed)
-            {
-                return;
-            }
-
-            writer.Flush(true, true);
-            writer.Commit();
-            this.Dispose();
-        }
-        catch (Exception)
-        {
-            this.Dispose();
+            this.CloseWriter(true);
         }
     }
 
@@ -209,21 +195,26 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     /// </returns>
     public bool ClearSearchIndex()
     {
-        try
+        lock (this.indexWriteLock)
         {
-            this.Writer.DeleteAll();
-        }
-        catch (SearchIndexNotWritableException ex)
-        {
-            this.LogNotWritable(ex);
-            return false;
-        }
-        catch (Exception)
-        {
-            return false;
-        }
+            try
+            {
+                this.Writer.DeleteAll();
+            }
+            catch (SearchIndexNotWritableException ex)
+            {
+                this.LogNotWritable(ex);
+                return false;
+            }
+            catch (Exception ex)
+            {
+                this.Get<ILogger<Search>>().Log(null, this, ex);
+                this.CloseWriter(false);
+                return false;
+            }
 
-        return true;
+            return this.CloseWriter(true);
+        }
     }
 
     /// <summary>
@@ -265,17 +256,21 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     /// </returns>
     public Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
     {
-        try
+        // all messages are written with one writer, committed once at the end
+        lock (this.indexWriteLock)
         {
-            messageList.ForEach(message => this.UpdateSearchIndexItemAsync(message));
-        }
-        catch (SearchIndexNotWritableException ex)
-        {
-            this.LogNotWritable(ex);
-        }
-        finally
-        {
-            this.Optimize();
+            try
+            {
+                messageList.ForEach(this.WriteUpdatedDocument);
+            }
+            catch (SearchIndexNotWritableException ex)
+            {
+                this.LogNotWritable(ex);
+            }
+            finally
+            {
+                this.CloseWriter(true);
+            }
         }
 
         return Task.CompletedTask;
@@ -289,27 +284,30 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     /// </param>
     public void AddSearchIndexItem(SearchMessage message)
     {
-        try
+        lock (this.indexWriteLock)
         {
-            var doc = this.CreateDocument(message);
-
             try
             {
-                this.Writer.AddDocument(doc);
+                var doc = this.CreateDocument(message);
+
+                try
+                {
+                    this.Writer.AddDocument(doc);
+                }
+                catch (OutOfMemoryException)
+                {
+                    this.CloseWriter(false);
+                    this.Writer.AddDocument(doc);
+                }
             }
-            catch (OutOfMemoryException)
+            catch (SearchIndexNotWritableException ex)
             {
-                this.DisposeWriter();
-                this.Writer.AddDocument(doc);
+                this.LogNotWritable(ex);
             }
-        }
-        catch (SearchIndexNotWritableException ex)
-        {
-            this.LogNotWritable(ex);
-        }
-        finally
-        {
-            this.Optimize();
+            finally
+            {
+                this.CloseWriter(true);
+            }
         }
     }
 
@@ -320,39 +318,24 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     /// The message.
     /// </param>
     /// <param name="dispose">
-    /// Dispose IndexWriter after updating?
+    /// Not used: the change is always committed and the writer closed, it can't stay open while other instances
+    /// write to the index.
     /// </param>
     public void UpdateSearchIndexItem(SearchMessage message, bool dispose = false)
     {
-        try
+        lock (this.indexWriteLock)
         {
-            var doc = this.CreateDocument(message);
-
             try
             {
-                this.Writer.UpdateDocument(
-                    new Term("MessageId", message.MessageId.ToString()),
-                    doc,
-                    this.standardAnalyzer);
+                this.WriteUpdatedDocument(message);
             }
-            catch (Exception ex) when (ex is not SearchIndexNotWritableException)
+            catch (SearchIndexNotWritableException ex)
             {
-                this.DisposeWriter();
-                this.Writer.UpdateDocument(
-                    new Term("MessageId", message.MessageId.ToString()),
-                    doc,
-                    this.standardAnalyzer);
+                this.LogNotWritable(ex);
             }
-        }
-        catch (SearchIndexNotWritableException ex)
-        {
-            this.LogNotWritable(ex);
-        }
-        finally
-        {
-            if (dispose)
+            finally
             {
-                this.Optimize();
+                this.CloseWriter(true);
             }
         }
     }
@@ -479,7 +462,10 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
     {
-        this.DisposeWriter();
+        lock (this.indexWriteLock)
+        {
+            this.CloseWriter(true);
+        }
 
         this.searcherManager?.Dispose();
     }
@@ -681,46 +667,31 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// The update search index item async.
+    /// Adds the document of the message to the index or replaces its document, with a new writer if the first
+    /// attempt fails. The caller holds <see cref="indexWriteLock"/> and closes the writer.
     /// </summary>
     /// <param name="message">
     ///     The message.
     /// </param>
-    /// <param name="dispose">
-    ///     The dispose.
-    /// </param>
-    /// <returns>
-    /// The <see cref="Task"/>.
-    /// </returns>
-    private void UpdateSearchIndexItemAsync(SearchMessage message, bool dispose = false)
+    private void WriteUpdatedDocument(SearchMessage message)
     {
+        var doc = this.CreateDocument(message);
+
         try
         {
-            var doc = this.CreateDocument(message);
-
-            try
-            {
-                this.Writer.UpdateDocument(
-                    new Term("MessageId", message.MessageId.ToString()),
-                    doc,
-                    this.standardAnalyzer);
-            }
-            catch (Exception ex) when (ex is not SearchIndexNotWritableException)
-            {
-                this.Get<ILogger<Search>>().Log(null, this, ex);
-                this.DisposeWriter();
-                this.Writer.UpdateDocument(
-                    new Term("MessageId", message.MessageId.ToString()),
-                    doc,
-                    this.standardAnalyzer);
-            }
+            this.Writer.UpdateDocument(
+                new Term("MessageId", message.MessageId.ToString()),
+                doc,
+                this.standardAnalyzer);
         }
-        finally
+        catch (Exception ex) when (ex is not SearchIndexNotWritableException)
         {
-            if (dispose)
-            {
-                this.Optimize();
-            }
+            this.Get<ILogger<Search>>().Log(null, this, ex);
+            this.CloseWriter(false);
+            this.Writer.UpdateDocument(
+                new Term("MessageId", message.MessageId.ToString()),
+                doc,
+                this.standardAnalyzer);
         }
     }
 
@@ -812,6 +783,7 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
         }
 
         string posted;
+        string postedTime = null;
 
         // the time is stored in the invariant culture (not the one of the browser, e.g. German could not read it)
         if (DateTime.TryParse(
@@ -823,6 +795,8 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
             posted = this.Get<BoardSettings>().ShowRelativeTime
                          ? postedDateTime.ToRelativeTime()
                          : this.Get<IDateTimeService>().Format(DateTimeFormat.BothTopic, postedDateTime);
+
+            postedTime = postedDateTime.ToIsoUtc();
         }
         else
         {
@@ -834,6 +808,7 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
             Message = message,
             Flags = flags,
             Posted = posted,
+            PostedTime = postedTime,
             UserName = HttpUtility.HtmlEncode(doc.Get("Author")),
             UserId = doc.Get("UserId").ToType<int>(),
             TopicId = doc.Get("TopicId").ToType<int>(),
@@ -1135,11 +1110,86 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// The dispose writer.
+    /// Opens a writer on the search index folder.
     /// </summary>
-    private void DisposeWriter()
+    /// <returns>Returns the writer</returns>
+    private IndexWriter OpenWriter()
     {
-        this.indexWriter?.Dispose(true);
+        var indexConfig = new IndexWriterConfig(MatchVersion, this.standardAnalyzer);
+
+        return new IndexWriter(FSDirectory.Open(this.searchIndexFolder), indexConfig);
+    }
+
+    /// <summary>
+    /// Removes the write lock of the index when it is stale: left by a process that ended without closing its writer.
+    /// The lock of a live writer (of another process: the writers of this process are closed before the
+    /// <see cref="indexWriteLock"/> is released) is kept open by it and can't be deleted.
+    /// </summary>
+    /// <returns>Returns if the writer can be opened again: the lock was stale or is gone</returns>
+    private bool RemoveStaleWriteLock()
+    {
+        var lockFile = Path.Combine(this.searchIndexFolder, WriteLockFile);
+
+        try
+        {
+            if (File.Exists(lockFile))
+            {
+                File.Delete(lockFile);
+
+                this.Get<ILogger<Search>>().Warn($"Removed the stale write lock of the search index \"{lockFile}\".");
+            }
+
+            return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // the lock is held by a writer of another process
+            return false;
+        }
+    }
+
+    /// <summary>
+    /// Closes the writer, if one is open, and releases its write lock. The caller holds <see cref="indexWriteLock"/>.
+    /// </summary>
+    /// <param name="commit">Commit the changes first.</param>
+    /// <returns>Returns if the changes were committed and the writer closed without an error</returns>
+    private bool CloseWriter(bool commit)
+    {
+        var writer = this.indexWriter;
+        this.indexWriter = null;
+
+        if (writer is not { IsClosed: false })
+        {
+            return true;
+        }
+
+        try
+        {
+            if (commit)
+            {
+                writer.Commit();
+            }
+
+            writer.Dispose(true);
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            this.Get<ILogger<Search>>().Log(null, this, ex);
+
+            try
+            {
+                // drops the changes and releases the write lock, so the next writer can be opened
+                writer.Rollback();
+            }
+            catch (Exception)
+            {
+                // the writer is closed already
+            }
+
+            return false;
+        }
     }
 
     /// <summary>
@@ -1148,16 +1198,21 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <param name="query">The query.</param>
     private void DeleteDocuments(Query query)
     {
-        try
+        lock (this.indexWriteLock)
         {
-            this.Writer.DeleteDocuments(query);
+            try
+            {
+                this.Writer.DeleteDocuments(query);
+            }
+            catch (SearchIndexNotWritableException ex)
+            {
+                this.LogNotWritable(ex);
+            }
+            finally
+            {
+                this.CloseWriter(true);
+            }
         }
-        catch (SearchIndexNotWritableException ex)
-        {
-            this.LogNotWritable(ex);
-        }
-
-        this.Optimize();
     }
 
     /// <summary>

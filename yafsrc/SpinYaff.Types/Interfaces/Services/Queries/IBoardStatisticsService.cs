@@ -77,4 +77,13 @@ public interface IBoardStatisticsService
     /// <param name="actor">The actor.</param>
     /// <returns>The users.</returns>
     Task<List<LastActive>> GetMostActiveUsersAsync(IForumActor actor);
+
+    /// <summary>
+    /// Gets the posts of the board of the actor in the last days: the posts and new topics of every day and the ten
+    /// forums with the most posts (approved and not deleted posts, cached for 10 minutes).
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="days">The number of days, today included.</param>
+    /// <returns>The posts.</returns>
+    Task<PostActivity> GetPostActivityAsync(IForumActor actor, int days);
 }

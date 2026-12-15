@@ -248,6 +248,37 @@ public class QueryServiceTests : ServiceTestBase
         this.Topics.GetTopicList(this.Actors.Member, (TopicListMode)99, DateTime.MinValue, 0, 20).Should().BeEmpty();
     }
 
+    [Test]
+    [Description("Unread Topics: the topics with a post newer than the read tracking of the topic and of its forum (database read tracking)")]
+    public async Task Unread_Topics_Test()
+    {
+        this.Board.BoardSettings.UseReadTrackingByDatabase = true;
+
+        var posted = DateTime.UtcNow.AddHours(-2);
+        var otherForum = this.Database.AddForum("Read forum");
+
+        this.Database.AddForumAccess(this.Actors.MemberId, otherForum);
+        this.Board.GrantAccess(this.Actors.MemberId, otherForum);
+
+        var unread = this.Database.AddTopic(this.Actors.ForumId, this.Actors.ModeratorId, "Unread", t => t.LastPosted = posted);
+        var readTopic = this.Database.AddTopic(this.Actors.ForumId, this.Actors.ModeratorId, "Read topic", t => t.LastPosted = posted);
+        var readAgainLater = this.Database.AddTopic(this.Actors.ForumId, this.Actors.ModeratorId, "New post since", t => t.LastPosted = posted);
+        var inReadForum = this.Database.AddTopic(otherForum, this.Actors.ModeratorId, "Forum read", t => t.LastPosted = posted);
+
+        var topicRead = this.Board.Current.GetRepository<TopicReadTracking>();
+
+        await topicRead.InsertAsync(new TopicReadTracking { UserID = this.Actors.MemberId, TopicID = readTopic, LastAccessDate = posted.AddMinutes(5) });
+        await topicRead.InsertAsync(new TopicReadTracking { UserID = this.Actors.MemberId, TopicID = readAgainLater, LastAccessDate = posted.AddMinutes(-5) });
+
+        await this.Board.Current.GetRepository<ForumReadTracking>().InsertAsync(
+            new ForumReadTracking { UserID = this.Actors.MemberId, ForumID = otherForum, LastAccessDate = posted.AddMinutes(5) });
+
+        var list = this.Topics.GetTopicList(this.Actors.Member, TopicListMode.Unread, DateTime.UtcNow.AddDays(-31), 0, 20);
+
+        list.Select(t => t.TopicID).Should().Contain([unread, readAgainLater]).And.NotContain([readTopic, inReadForum]);
+        list.Should().OnlyContain(t => t.TotalRows == list.Count);
+    }
+
     /// <inheritdoc />
     protected override void RegisterServices(ContainerBuilder builder)
     {

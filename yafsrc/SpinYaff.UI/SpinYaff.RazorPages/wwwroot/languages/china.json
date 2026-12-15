@@ -759,6 +759,10 @@
             "#text": "查看/编辑邮件"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "查看邮件队列"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "查看/编辑勋章"
           },
@@ -879,6 +883,10 @@
             "#text": "编辑忽略的用户和屏蔽选项"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "正在查看日历"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "更改密码"
           },
@@ -979,12 +987,20 @@
             "#text": "查看会员列表"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "正在合并主题"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "查看私信"
           },
           {
             "@tag": "MESSAGEHISTORY",
             "#text": "查看帖子编辑历史"
+          },
+          {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "管理预设回复"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1017,6 +1033,14 @@
           {
             "@tag": "MYACHIEVEMENTS",
             "#text": "查看自己的成就"
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "查看自己的草稿"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "查看自己的收藏"
           },
           {
             "@tag": "MYTOPICS",
@@ -1087,6 +1111,10 @@
             "#text": "使用搜索"
           },
           {
+            "@tag": "SPLITTOPIC",
+            "#text": "正在拆分主题"
+          },
+          {
             "@tag": "SUBSCRIPTIONS",
             "#text": "查看订阅"
           },
@@ -1105,6 +1133,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "查看感谢信息"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "正在警告会员"
           }
         ]
       },
@@ -1315,6 +1347,18 @@
             "#text": " 个来自此 IP 地址的活动请求"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "帖子"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "最近 30 天的帖子"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "新主题"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "批准用户"
           },
@@ -1395,6 +1439,18 @@
             "#text": "统计数据："
           },
           {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} 封邮件无法发送。"
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "邮件服务器正在限制发送，等待中的邮件将在 {0} 之后发送。"
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "查看邮件队列"
+          },
+          {
             "@tag": "MSG_MESSAGE_SEND",
             "#text": "验证邮件已再次发送给用户。"
           },
@@ -1457,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "每日主题数："
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "最近 30 天没有帖子。"
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "最活跃的版块（30 天）"
           },
           {
             "@tag": "UP_TO_DATE",
@@ -2524,6 +2588,18 @@
             "#text": "1 周"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "用此徽标生成网站图标和应用图标"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "背景"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "替换 assets 文件夹中的网站图标、已安装应用的图标及其启动画面。整个网站（所有论坛）都会使用它们。"
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "允许向用户发送摘要邮件："
           },
@@ -2656,6 +2732,14 @@
             "#text": "从整个论坛域名的页脚中移除版权信息和指向 YAF 的链接。"
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "生成应用图标"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "用论坛当前的徽标在 assets 文件夹中生成网站图标、已安装应用的图标及其启动画面。整个网站（所有论坛）都会使用它们。"
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "展开"
           },
@@ -2674,6 +2758,34 @@
           {
             "@tag": "MSG_DIGEST_HOURS",
             "#text": "摘要发送之间的小时数必须至少为 1。"
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "已用它生成网站图标和应用图标。"
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "已用当前徽标生成网站图标和应用图标。"
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "无法生成网站图标和应用图标，请查看事件日志。"
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "该文件不是论坛可以使用的图片。请选择 PNG、JPG、GIF、WebP 或 SVG 图片。"
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "当前徽标不是 PNG、JPG、GIF 或 WebP 图片，无法用它生成图标。请先以这类图片上传徽标。"
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "图片太大，最多允许 {0} MB 和 {1} × {1} 像素。"
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "徽标已上传，现在是论坛的徽标。"
           },
           {
             "@tag": "MSG_SAVED",
@@ -2710,6 +2822,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "用户被授予奖章时是否收到电子邮件。"
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "上传徽标"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "徽标图片"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "PNG、JPG、GIF、WebP 或 SVG 图片，最多 {0} MB 和 {1} × {1} 像素。它会保存在 images/Logos 文件夹中，并成为论坛的徽标。"
           }
         ]
       },
@@ -3095,6 +3219,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "编辑个人资料字段"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "可见范围"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "谁可以在个人资料和帖子的用户信息中看到该值。会员本人和管理员始终可以看到。"
           }
         ]
       },
@@ -3412,6 +3544,26 @@
       {
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
+          {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "无新帖多少天后锁定主题"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "在此天数内没有新帖的主题会被自动锁定（每小时检查一次）。置顶主题和公告保持开放。留空或 0：从不。"
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "从不"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "已解决主题多少天后锁定"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "有已标记答案的主题会在其最后一个帖子之后的这些天数自动锁定。留空或 0：从不。"
+          },
           {
             "@tag": "CATEGORY",
             "#text": "分类："
@@ -5122,6 +5274,46 @@
             "#text": "头像的最大大小（以字节为单位）。"
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "没有头像的用户的头像："
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "姓名首字母"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon（GitHub 风格）"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "像素"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "大理石"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "包豪斯"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "圆环"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "日落"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "脸"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "没有自己头像（上传的或图库中的）的用户所显示的图片。每个用户始终得到相同的图片。"
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "允许上传用户头像："
           },
@@ -5463,7 +5655,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "禁止"
+            "#text": "仅管理员"
           },
           {
             "@tag": "FORCE_SEARCHINDED",
@@ -5554,6 +5746,10 @@
             "#text": "消息通知设置"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "新会员"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "密码强度设置"
           },
@@ -5592,6 +5788,10 @@
           {
             "@tag": "HEADER_SYNDICATION",
             "#text": "订阅源设置"
+          },
+          {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "警告"
           },
           {
             "@tag": "HOST_ADVERTS",
@@ -5922,6 +6122,66 @@
             "#text": "用户名或显示名称允许的最大长度。"
           },
           {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "针对垃圾机器人和垃圾发布者的新会员限制。管理员和版主从不算新会员。帖子数和天数都为 0 时没有人是新会员，限制关闭。"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "注册天数少于："
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "会员在注册后的这些天内为新会员（0：不计天数）。"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "显示限制："
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "新成员会在页面顶部看到自己的限制以及结束时间（他们可以将提示隐藏到下次访问）。"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "禁止链接："
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "新会员不能发布链接或其他网站的图片（帖子和签名中）。"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "禁止私信："
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "新会员不能发送私信。"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "禁止上传："
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "新会员不能上传附件。"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "帖子数少于："
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "会员的帖子数少于此值时为新会员（0：不计帖子数）。"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "每日帖子数："
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "新会员在 24 小时内最多可发表的主题和回复数（0：无限制）。"
+          },
+          {
             "@tag": "NOFOLLOW_LINKTAGS",
             "#text": "在链接中使用“NoFollow”标记："
           },
@@ -6230,6 +6490,14 @@
             "#text": "如果服务器的 UTC 时间不正确，请输入一个介于 -720 和 720 之间的正值或负值（分钟）： "
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "显示日历："
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "谁可以看到页眉中的日历链接以及包含主题活动的日历。"
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "显示活跃讨论："
           },
@@ -6395,7 +6663,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "如果勾选，将使用客户端的“Time Ago”库向用户显示“相对时间”，而不是 UTC 时间和/或不准确的服务器端时间。"
+            "#text": "如果勾选，日期将显示为相对时间（例如“5 分钟前”），并在浏览器中自动更新而无需刷新页面；否则显示为日期和时间。"
           },
           {
             "@tag": "SHOW_RENDERTIME",
@@ -6698,6 +6966,30 @@
             "#text": "允许以下用户查看其他用户的个人资料："
           },
           {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "警告积分的有效天数"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "版主可以为每个警告修改此值。0：积分永久有效。"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "暂停天数"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "达到警告积分的会员被暂停的天数。"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "暂停会员的警告积分"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "当会员警告的有效积分达到此数值时，该会员将被暂停。0：警告永不导致暂停。"
+          },
+          {
             "@tag": "WELCOME_NOTIFICATION",
             "#text": "发送用户欢迎通知："
           },
@@ -6846,6 +7138,127 @@
           {
             "@tag": "MSG_NO_RECIPIENTS",
             "#text": "没有人收到邮件，所选角色中没有拥有电子邮件地址的用户。"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "删除此邮件？它将不会被发送。"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "删除所有发送失败的邮件？它们将不会被发送。"
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "加入队列"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "删除失败的邮件"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "没有邮件"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "此列表中没有邮件。"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "论坛的每封邮件都会先保存在这里，然后在后台发送。邮件服务器暂时无法接收的邮件会在稍后重新发送（持续 3 天），被邮件服务器拒绝的邮件（例如地址不存在）会立即失败。已发送的邮件保留 2 天（不含内容），失败的邮件保留 30 天。"
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "最后错误"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "最近一小时已发送 {0} / {1} 封邮件（邮件配置中的 MaxMailsPerHour）。"
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "邮件已删除。"
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "已删除 {0} 封失败的邮件。"
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "无法重新发送此邮件，它已被发送或删除。"
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "邮件正在发送。"
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "正在发送 {0} 封邮件。"
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "下次尝试"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "邮件服务器正在限制发送（例如主机商的每小时限制）：等待中的邮件将在 {0} 之后发送。"
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "立即发送"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "全部立即发送"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "立即发送等待中和失败的邮件（例如在修正邮件设置之后）"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "已发送"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "状态"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "全部"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "失败"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "等待中"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "已发送"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "邮件队列"
+          },
+          {
+            "@tag": "TO",
+            "#text": "收件人"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "尝试次数"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} 次尝试"
           }
         ]
       },
@@ -8234,6 +8647,10 @@
             "#text": "邮件"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "邮件队列"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "勋章"
           },
@@ -8746,6 +9163,59 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "收藏此帖子"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "帖子已收藏。"
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "收藏于"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "还没有收藏"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "你没有收藏。点击帖子编号旁的书签图标即可将帖子保存到这里。"
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "备注"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "添加备注（可选）"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "备注已保存。"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "取消收藏"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "已取消收藏。"
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "保存备注"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "我的收藏"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -8996,6 +9466,127 @@
         ]
       },
       {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "添加活动"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "主题的日期（会议、发布等）：显示在帖子上方和日历中，会员可以表示将参加。"
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "添加到日历"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "全天（仅日期）"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "还有 {0} 人"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "您已在参加者名单中。"
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "您已不在参加者名单中。"
+          },
+          {
+            "@tag": "END",
+            "#text": "结束（可选）"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "活动的结束时间早于开始时间。"
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "留空：活动只有开始时间。"
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "已结束"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "活动"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "本月活动"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} 人参加："
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "我要参加"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "地点（可选）"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "地址或链接（例如在线会议）。"
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "请输入活动的开始时间。"
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "下个月"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "本月没有活动。"
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "还没有人参加。"
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "没有人参加。"
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "我不参加了"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "上个月"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "定时主题在发布后才能添加活动：届时请编辑第一个帖子。"
+          },
+          {
+            "@tag": "START",
+            "#text": "开始"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "日历"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "今天"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} 人参加了："
+          }
+        ]
+      },
+      {
         "@name": "CALENDER",
         "Resource": [
           {
@@ -9045,6 +9636,63 @@
           {
             "@tag": "9",
             "#text": "九月"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "预设回复"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "版主常用的回复。在回复页面上，\"预设回复\"按钮会将其插入到消息中。"
+          },
+          {
+            "@tag": "NAME",
+            "#text": "标题"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "文本"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "回复的文本（BB 代码）"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "添加预设回复"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "保存"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "删除"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "预设回复已保存。"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "预设回复已删除。"
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "删除预设回复 {0}？"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "预设回复需要标题和文本。"
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "一个论坛最多可以有 {0} 条预设回复。"
           }
         ]
       },
@@ -11035,6 +11683,91 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "删除此草稿？"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "删除这个计划主题吗？"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "现在发布这个主题吗？"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "继续编写"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "删除"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "草稿已删除。"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "编辑"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "返回新主题页面（作为该论坛的草稿）：修改主题并重新选择时间"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "没有草稿"
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "新主题，版块："
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "你没有草稿。新主题或回复在你编写时会保存为草稿，直到你发表为止。"
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "（无标题）"
+          },
+          {
+            "@tag": "PUBLISHED_ON",
+            "#text": "将发布于"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "无法发布该主题：你已不能在该论坛发帖。"
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "立即发布"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "回复："
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "保存于"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "计划主题已删除。"
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "计划主题"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "我的草稿"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -11365,6 +12098,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "您的数据"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "下载我的数据"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "下载论坛保存的关于您的数据副本：您的账户和个人资料、主题和帖子、私信、书签、草稿、订阅、好友以及您上传的文件。您将得到一个 ZIP 文件，其中包含 JSON 格式的数据和您的文件。"
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "停用双重身份验证"
           },
@@ -11383,6 +12128,66 @@
           {
             "@tag": "INFO",
             "#text": "<li>打开你的身份验证器应用并添加新账户</li><li>扫描二维码或手动输入设置代码</li><li>输入身份验证器中的验证码</li><li>点击<i>启用双重身份验证</i></li>"
+          },
+          {
+            "@tag": "PASSKEY",
+            "#text": "通行密钥"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "通行密钥"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "无需密码登录：使用设备的指纹、面容或 PIN，或使用安全密钥。通行密钥保留在设备上，论坛只保存其公钥。"
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "添加通行密钥"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "通行密钥已添加。现在可以用它登录了。"
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "添加于："
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "无法添加通行密钥。请重试。"
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "上次使用："
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "最多可以有 {0} 个通行密钥。请先删除一个。"
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "新通行密钥的名称"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "例如：我的手机"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "从未"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "删除"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "通行密钥已删除。"
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "此浏览器不支持通行密钥。"
           },
           {
             "@tag": "SETTINGS_SAVED",
@@ -12093,7 +12898,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>有些主题比其他主题更重要：</p>\r\n<ul>\r\n<li><strong>置顶主题</strong>始终位于所在论坛主题列表的顶部，例如论坛规则或常见问题。</li>\r\n<li><strong>公告</strong>是重要信息，它们同样显示在主题列表的顶部，并带有一个标记。</li>\r\n</ul>\r\n<p>谁可以创建它们由管理员设定（通常是版主和管理员）。他们在撰写或编辑主题时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>进行选择。你可以像回复其他主题一样回复置顶主题和公告，除非该主题已被锁定。</p>\r\n<h3 class=\"h6 mt-3\">论坛公告</h3>\r\n<p>管理员还可以在论坛的每个页面上显示一条公告，例如计划中的维护通知。你可以点击其右侧的按钮将其关闭。</p>"
+            "#text": "<p>有些主题比其他主题更重要：</p>\r\n<ul>\r\n<li><strong>置顶主题</strong>始终位于所在论坛主题列表的顶部，例如论坛规则或常见问题。</li>\r\n<li><strong>公告</strong>是重要信息，它们同样显示在主题列表的顶部，并带有一个标记。</li>\r\n</ul>\r\n<p>谁可以创建它们由管理员设定（通常是版主和管理员）。他们在撰写或编辑主题时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>进行选择。你可以像回复其他主题一样回复置顶主题和公告，除非该主题已被锁定。</p><p>使用 <strong>[[POSTMESSAGE.PRIORITY_END]]</strong>，主题会在该时间恢复为普通主题。使用 <strong>[[POSTTOPIC.PUBLISH_AT]]</strong>（在新主题的选项中），可以现在撰写主题并在所选时间发布；在此之前它列在 <strong>[[TOOLBAR.MYDRAFTS]]</strong> 中，可以在那里立即发布、编辑或删除。</p>\r\n<h3 class=\"h6 mt-3\">论坛公告</h3>\r\n<p>管理员还可以在论坛的每个页面上显示一条公告，例如计划中的维护通知。你可以点击其右侧的按钮将其关闭。</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12149,7 +12954,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>如果论坛允许，你可以编辑和删除自己的帖子。打开帖子的菜单（帖子右上角的三个点），然后选择<strong>[[BUTTON.BUTTON_EDIT]]</strong>或<strong>[[BUTTON.BUTTON_DELETE]]</strong>。在已锁定的主题中无法进行这些操作，管理员还可以将其限制在发帖后的若干天内。</p>\r\n<h3 class=\"h6 mt-3\">编辑</h3>\r\n<p>编辑页面与发表新帖子的页面类似。如果主题是你发起的，你还可以修改它的标题、描述和标签。请填写<strong>[[POSTMESSAGE.EDITREASON]]</strong>，告诉读者你修改了什么。</p>\r\n<p>如果你在发帖一段时间后编辑帖子，帖子会显示是谁、在什么时间以及为什么编辑了它。以前的版本会被保留，请参阅<a href=\"[[help:history]]\">帖子历史</a>。版主也可以编辑你的帖子，此时帖子会注明它是由版主编辑的。</p>\r\n<h3 class=\"h6 mt-3\">删除</h3>\r\n<p>填写<strong>[[DELETEMESSAGE.DELETE_REASON]]</strong>，然后点击<strong>[[DELETEMESSAGE.DELETE]]</strong>。帖子并不会被彻底清除：它在主题中的位置会显示该帖子已被删除。你可以通过同一菜单中的<strong>[[BUTTON.BUTTON_UNDELETE]]</strong>将其恢复，除非它是被版主删除的。</p>\r\n<p>只有版主可以删除整个主题，只有管理员可以永久清除帖子。</p>"
+            "#text": "<p>如果论坛允许，你可以编辑和删除自己的帖子。打开帖子的菜单（帖子右上角的三个点），然后选择<strong>[[BUTTON.BUTTON_EDIT]]</strong>或<strong>[[BUTTON.BUTTON_DELETE]]</strong>。在已锁定的主题中无法进行这些操作，管理员还可以将其限制在发帖后的若干天内。</p>\r\n<h3 class=\"h6 mt-3\">编辑</h3>\r\n<p>编辑页面与发表新帖子的页面类似。如果主题是你发起的，你还可以修改它的标题、描述和标签。请填写<strong>[[POSTMESSAGE.EDITREASON]]</strong>，告诉读者你修改了什么。</p>\r\n<p>如果你在发帖一段时间后编辑帖子，帖子会显示是谁、在什么时间以及为什么编辑了它。以前的版本会被保留，请参阅<a href=\"[[help:history]]\">帖子历史</a>。版主也可以编辑你的帖子，此时帖子会注明它是由版主编辑的。</p><h3 class=\"h6 mt-3\">Wiki 帖子</h3><p>在你的帖子菜单中使用 <strong>[[POSTS.WIKI_MAKE]]</strong>（版主：任何帖子），每个能在论坛中回复的会员都可以编辑该帖子，例如由会员共同更新的链接列表或指南。帖子会显示 <strong>[[POSTS.WIKI]]</strong> 徽章和最后编辑者的名字；所有版本都保存在消息历史中。主题的标题和标签仍由主题发起人和版主管理。</p>\r\n<h3 class=\"h6 mt-3\">删除</h3>\r\n<p>填写<strong>[[DELETEMESSAGE.DELETE_REASON]]</strong>，然后点击<strong>[[DELETEMESSAGE.DELETE]]</strong>。帖子并不会被彻底清除：它在主题中的位置会显示该帖子已被删除。你可以通过同一菜单中的<strong>[[BUTTON.BUTTON_UNDELETE]]</strong>将其恢复，除非它是被版主删除的。</p>\r\n<p>只有版主可以删除整个主题，只有管理员可以永久清除帖子。</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12165,7 +12970,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>在用户菜单中打开<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>（<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>输入新地址和你的<strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>。论坛会向新地址发送一个链接，点击该链接后地址即被更改。你的电子邮件地址绝不会向其他会员显示。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong>：你不会出现在在线会员列表中（如果论坛允许）。</li>\r\n<li>动态流：你收到的关于提及、引用和表情回应的通知，请参阅<a href=\"[[help:popups]]\">通知</a>。</li>\r\n<li>你的时区、<strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>，以及（如果论坛允许）主题样式和语言，请参阅<a href=\"[[help:appearance]]\">外观与语言</a>。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">双重身份验证</h3>\r\n<p>开启或关闭双重身份验证，请参阅<a href=\"[[help:login]]\">登录与账户安全</a>。</p>"
+            "#text": "<p>在用户菜单中打开<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>（<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>输入新地址和你的<strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>。论坛会向新地址发送一个链接，点击该链接后地址即被更改。你的电子邮件地址绝不会向其他会员显示。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong>：你不会出现在在线会员列表中（如果论坛允许）。</li>\r\n<li>动态流：你收到的关于提及、引用和表情回应的通知，请参阅<a href=\"[[help:popups]]\">通知</a>。</li>\r\n<li>你的时区、<strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>，以及（如果论坛允许）主题样式和语言，请参阅<a href=\"[[help:appearance]]\">外观与语言</a>。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">双重身份验证</h3>\r\n<p>开启或关闭双重身份验证，请参阅<a href=\"[[help:login]]\">登录与账户安全</a>。</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> 为您提供论坛保存的关于您的所有数据的副本，例如用于保存或迁移到其他服务。ZIP 文件包含 data.json（您的账户、个人资料、主题、帖子、私信和设置）以及您上传的文件。</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12197,7 +13002,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>点击页头中的<strong>[[TOOLBAR.LOGIN]]</strong>，然后输入你的用户名或电子邮件地址以及密码。</p>\r\n<p>如果你勾选<strong>[[LOGIN.AUTO]]</strong>，即使关闭浏览器，你在这台电脑上也会保持登录一个月。请不要在其他人也使用的电脑上使用此选项。不勾选时，关闭浏览器后你就会退出登录。要退出登录，请打开右上角的用户菜单并点击<strong>[[TOOLBAR.LOGOUT]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">双重身份验证</h3>\r\n<p>即使有人知道你的密码，双重身份验证也能保护你的账户：登录时，论坛还会要求输入你手机上身份验证器应用生成的验证码。</p>\r\n<ol>\r\n<li>打开<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>（用户菜单，<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</li>\r\n<li>点击<strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>。</li>\r\n<li>在你的身份验证器应用（例如 Microsoft Authenticator、Google Authenticator）中添加一个新账户：扫描二维码或输入<strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>。</li>\r\n<li>输入应用显示的验证码以确认。</li>\r\n</ol>\r\n<p>从此以后，登录时在输入密码后还会要求输入应用中的验证码（<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>）。你可以在同一页面上通过<strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>将其关闭。</p>\r\n<h3 class=\"h6 mt-3\">保护你的账户安全</h3>\r\n<ul>\r\n<li>请使用一个在其他任何地方都没有用过的密码。你可以通过<strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>修改密码。</li>\r\n<li>论坛绝不会通过电子邮件或私信索要你的密码。</li>\r\n<li>如果你忘记了密码，请参阅<a href=\"[[help:recover]]\">找回丢失的密码</a>。</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">多次输入错误密码后，账户会被锁定几分钟。</p>"
+            "#text": "<p>点击页头中的<strong>[[TOOLBAR.LOGIN]]</strong>，然后输入你的用户名或电子邮件地址以及密码。</p>\r\n<p>如果你勾选<strong>[[LOGIN.AUTO]]</strong>，即使关闭浏览器，你在这台电脑上也会保持登录一个月。请不要在其他人也使用的电脑上使用此选项。不勾选时，关闭浏览器后你就会退出登录。要退出登录，请打开右上角的用户菜单并点击<strong>[[TOOLBAR.LOGOUT]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">双重身份验证</h3>\r\n<p>即使有人知道你的密码，双重身份验证也能保护你的账户：登录时，论坛还会要求输入你手机上身份验证器应用生成的验证码。</p>\r\n<ol>\r\n<li>打开<strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>（用户菜单，<strong>[[TOOLBAR.MYSETTINGS]]</strong>）。</li>\r\n<li>点击<strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>。</li>\r\n<li>在你的身份验证器应用（例如 Microsoft Authenticator、Google Authenticator）中添加一个新账户：扫描二维码或输入<strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>。</li>\r\n<li>输入应用显示的验证码以确认。</li>\r\n</ol>\r\n<p>从此以后，登录时在输入密码后还会要求输入应用中的验证码（<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>）。你可以在同一页面上通过<strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>将其关闭。</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>通行密钥让您无需密码即可登录：使用手机或电脑的指纹、面容或 PIN，或使用安全密钥。在 <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> 中通过 <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> 添加一个（只需输入一次密码），然后在登录页面点击 <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>。通行密钥无法被猜测或钓鱼窃取，因此论坛在其后不再要求双重验证码。丢失设备的通行密钥可在同一页面删除。</p>\n<h3 class=\"h6 mt-3\">保护你的账户安全</h3>\r\n<ul>\r\n<li>请使用一个在其他任何地方都没有用过的密码。你可以通过<strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>修改密码。</li>\r\n<li>论坛绝不会通过电子邮件或私信索要你的密码。</li>\r\n<li>如果你忘记了密码，请参阅<a href=\"[[help:recover]]\">找回丢失的密码</a>。</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">多次输入错误密码后，账户会被锁定几分钟。</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -12241,7 +13046,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>版主会在页头中看到<strong>[[TOOLBAR.MODERATE]]</strong>。该页面列出你所管理的论坛，以及<strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong>和<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>的数量。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>在需要审核的论坛中（以及对于帖子必须经过检查的会员），新帖子只有在版主批准后才会显示。检查帖子后，点击<strong>[[MODERATE_FORUM.APPROVE]]</strong>或将其删除。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>该列表显示被举报的帖子，以及举报原因和举报人。阅读帖子（如果帖子被编辑过，也请查看其历史），必要时采取措施（编辑或删除帖子、与作者沟通），然后点击<strong>[[MODERATE_FORUM.RESOLVED]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">管理主题</h3>\r\n<ul>\r\n<li>在主题中，<strong>[[POSTS.MANAGE_TOPIC]]</strong>提供<strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>、<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong>和<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>。被移动的主题可以在原论坛中保留一个链接若干天。</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong>列出论坛的所有主题：选中多个主题，即可一次性锁定、移动或删除它们。</li>\r\n<li>置顶主题和公告在编辑第一个帖子时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>设置，永久主题（不会被自动清理删除）则通过<strong>[[POSTMESSAGE.PERSISTENCY]]</strong>设置。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">管理帖子</h3>\r\n<ul>\r\n<li>你可以编辑和删除其他会员的帖子。删除帖子时，<strong>[[DELETEMESSAGE.DELETE_ALL]]</strong>会同时删除对该帖子的回复。</li>\r\n<li>帖子菜单中的<strong>[[BUTTON.BUTTON_MOVE]]</strong>可以将帖子移动到另一个主题，或将其拆分为一个新主题（<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>、<strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>）。</li>\r\n<li>在<a href=\"[[help:history]]\">帖子历史</a>中，你可以恢复帖子以前的版本。</li>\r\n<li>你可以在已锁定的主题中回复和编辑，并且你的帖子不会接受垃圾信息检查。</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">根据设置，版主还可以看到帖子的 IP 地址。会员的编辑、暂停和封禁由管理员负责。</p>"
+            "#text": "<p>版主会在页头中看到<strong>[[TOOLBAR.MODERATE]]</strong>。该页面列出你所管理的论坛，以及<strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong>和<strong>[[MODERATE_DEFAULT.REPORTED]]</strong>的数量。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>在需要审核的论坛中（以及对于帖子必须经过检查的会员），新帖子只有在版主批准后才会显示。检查帖子后，点击<strong>[[MODERATE_FORUM.APPROVE]]</strong>或将其删除。</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>该列表显示被举报的帖子，以及举报原因和举报人。阅读帖子（如果帖子被编辑过，也请查看其历史），必要时采取措施（编辑或删除帖子、与作者沟通），然后点击<strong>[[MODERATE_FORUM.RESOLVED]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">管理主题</h3>\r\n<ul>\r\n<li>在主题中，<strong>[[POSTS.MANAGE_TOPIC]]</strong>提供<strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>、<strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong>和<strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>。被移动的主题可以在原论坛中保留一个链接若干天。</li><li><strong>[[MERGETOPIC.TITLE]]</strong> 会将主题的所有帖子移动到另一个主题（按日期排序），<strong>[[SPLITTOPIC.TITLE]]</strong> 会将所选帖子移动到新主题或另一个主题。帖子菜单中的 <strong>[[SPLITTOPIC.FROM_HERE]]</strong> 会选择该帖子及其后的所有帖子。</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong>列出论坛的所有主题：选中多个主题，即可一次性锁定、移动或删除它们。</li>\r\n<li>置顶主题和公告在编辑第一个帖子时通过<strong>[[POSTMESSAGE.PRIORITY]]</strong>设置，永久主题（不会被自动清理删除）则通过<strong>[[POSTMESSAGE.PERSISTENCY]]</strong>设置。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">管理帖子</h3>\r\n<ul>\r\n<li>你可以编辑和删除其他会员的帖子。删除帖子时，<strong>[[DELETEMESSAGE.DELETE_ALL]]</strong>会同时删除对该帖子的回复。</li>\r\n<li>帖子菜单中的<strong>[[BUTTON.BUTTON_MOVE]]</strong>可以将帖子移动到另一个主题，或将其拆分为一个新主题（<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>、<strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>）。</li>\r\n<li>在<a href=\"[[help:history]]\">帖子历史</a>中，你可以恢复帖子以前的版本。</li>\r\n<li>你可以在已锁定的主题中回复和编辑，并且你的帖子不会接受垃圾信息检查。</li>\r\n<li>帖子菜单中的 <strong>[[WARNUSER.TITLE]]</strong> 会以原因和积分警告其作者；警告会显示在帖子下方，仅版主和作者可见。积分在警告过期前有效，达到论坛的上限时该会员将被暂停。</li>\n</ul>\r\n<p class=\"text-body-secondary small\">根据设置，版主还可以看到帖子的 IP 地址。会员的编辑、暂停和封禁由管理员负责。</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -12305,7 +13110,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>会员可以在用户菜单的<strong>[[TOOLBAR.MYTOPICS]]</strong>中找到所有论坛的新帖子。该页面有四个选项卡：</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong>：自你上次访问以来有新帖子的主题。</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong>：还没有回复的主题。</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong>：你订阅的主题。</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong>：你发起的主题。</li>\r\n</ul>\r\n<p>通过时间筛选可以选择时间范围，例如最近一小时、最近一周或全部主题。<strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong>会将所有主题标记为已读。</p>\r\n<p>首页上的<strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong>显示所有论坛的最新帖子，游客也可以看到。</p>"
+            "#text": "<p>会员可以在用户菜单的<strong>[[TOOLBAR.MYTOPICS]]</strong>中找到所有论坛的新帖子。该页面有五个选项卡：</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong>：自你上次访问以来有新帖子的主题。</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - 包含你尚未阅读帖子的主题（最近一个月，可用筛选器选择其他时间）；首页上的 <strong>[[MYTOPICS.UNREADTOPICS]]</strong> 按钮会打开此列表。主题会从第一个未读帖子处打开。</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong>：还没有回复的主题。</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong>：你订阅的主题。</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong>：你发起的主题。</li>\r\n</ul>\r\n<p>通过时间筛选可以选择时间范围，例如最近一小时、最近一周或全部主题。<strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong>会将所有主题标记为已读。</p>\r\n<p>首页上的<strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong>显示所有论坛的最新帖子，游客也可以看到。</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -12341,7 +13146,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>打开主题所属的论坛，然后点击<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>。如果你看不到这个按钮，说明你无权在此论坛发表主题（或者你尚未登录）。</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong>：主题的标题，必须填写。在你输入时，论坛会显示<strong>[[POSTS.SIMILAR_TOPICS]]</strong>，也许你的问题已经有人回答过了。</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong>：可选的简短描述。</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong>：可选的关键词，其他会员可以通过标签找到主题。</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong>：仅限拥有此权限的会员，请参阅<a href=\"[[help:anounce]]\">公告与置顶主题</a>。</li>\r\n<li>编辑器中的帖子正文。</li>\r\n</ul>\r\n<p>在<strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>中，你可以添加投票（<strong>[[POLLEDIT.POLLADD]]</strong>，请参阅<a href=\"[[help:polls]]\">投票</a>）并订阅该主题（<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>）。点击<strong>[[POSTMESSAGE.PREVIEW]]</strong>检查你的帖子，点击<strong>[[POSTMESSAGE.NEWTOPIC]]</strong>将其发布。</p>\r\n<h3 class=\"h6 mt-3\">编辑器</h3>\r\n<p>根据论坛的设置，编辑器会在你输入时直接显示格式效果，或者显示 BB 代码（类似 <code>[b]粗体[/b]</code> 这样的简短标签）。工具栏上的按钮用于设置文本格式：选中文本后点击按钮，例如设置粗体、插入链接、引用或列表。所有 BB 代码及其效果都列在<a href=\"[[help:bbcodes]]\">BB 代码</a>中。</p>\r\n<ul>\r\n<li>输入 <code>@</code> 和名字即可提及某位会员，请参阅<a href=\"[[help:mentions]]\">提及与标签</a>。</li>\r\n<li>文件和图片通过附件按钮添加，请参阅<a href=\"[[help:attachments]]\">附件与图片</a>。</li>\r\n<li>在 BB 代码编辑器中，Ctrl+B、Ctrl+I 和 Ctrl+U 可设置所选文本的格式，Ctrl+Enter 可发送帖子。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">须知</h3>\r\n<ul>\r\n<li>游客（如果允许发帖）需要在<strong>[[POSTMESSAGE.FROM]]</strong>中输入一个名字，该名字不能是某位会员的名字。</li>\r\n<li>为防止垃圾信息，两次发帖之间需要等待几秒钟，并且帖子有最大长度限制。</li>\r\n<li>在某些论坛中，帖子需要先经过版主审核。你的帖子在获得批准后才会显示。</li>\r\n</ul>"
+            "#text": "<p>打开主题所属的论坛，然后点击<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>。如果你看不到这个按钮，说明你无权在此论坛发表主题（或者你尚未登录）。</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong>：主题的标题，必须填写。在你输入时，论坛会显示<strong>[[POSTS.SIMILAR_TOPICS]]</strong>，也许你的问题已经有人回答过了。</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong>：可选的简短描述。</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong>：可选的关键词，其他会员可以通过标签找到主题。</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong>：仅限拥有此权限的会员，请参阅<a href=\"[[help:anounce]]\">公告与置顶主题</a>。</li>\r\n<li>编辑器中的帖子正文。</li>\r\n</ul>\r\n<p>在<strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong>中，你可以添加投票（<strong>[[POLLEDIT.POLLADD]]</strong>，请参阅<a href=\"[[help:polls]]\">投票</a>）并订阅该主题（<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>）。点击<strong>[[POSTMESSAGE.PREVIEW]]</strong>检查你的帖子，点击<strong>[[POSTMESSAGE.NEWTOPIC]]</strong>将其发布。</p>\r\n<h3 class=\"h6 mt-3\">编辑器</h3>\r\n<p>根据论坛的设置，编辑器会在你输入时直接显示格式效果，或者显示 BB 代码（类似 <code>[b]粗体[/b]</code> 这样的简短标签）。工具栏上的按钮用于设置文本格式：选中文本后点击按钮，例如设置粗体、插入链接、引用或列表。所有 BB 代码及其效果都列在<a href=\"[[help:bbcodes]]\">BB 代码</a>中。</p>\r\n<ul>\r\n<li>输入 <code>@</code> 和名字即可提及某位会员，请参阅<a href=\"[[help:mentions]]\">提及与标签</a>。</li>\r\n<li>文件和图片通过附件按钮添加，请参阅<a href=\"[[help:attachments]]\">附件与图片</a>。</li>\r\n<li>在 BB 代码编辑器中，Ctrl+B、Ctrl+I 和 Ctrl+U 可设置所选文本的格式，Ctrl+Enter 可发送帖子。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">活动和日历</h3>\n<p>使用编辑器下方选项中的 <strong>[[CALENDAR.ADD_EVENT]]</strong>，新主题可以有一个日期，例如会议或发布：开始时间、可选的结束时间、<strong>[[CALENDAR.ALL_DAY]]</strong> 和地点（地址或链接）。活动按您的时区显示在帖子上方；会员通过 <strong>[[CALENDAR.IM_GOING]]</strong> 表示参加，<strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> 可将其下载到您的日历应用。页眉中的 <strong>[[TOOLBAR.CALENDAR]]</strong> 按月显示您可阅读的所有论坛的活动。主题发起人和版主在编辑第一个帖子时可以更改或删除活动。</p>\n<h3 class=\"h6 mt-3\">须知</h3>\r\n<ul><li>在你编写主题或回复时，它会被保存为草稿（访客除外）。再次打开该页面时，草稿会被恢复；编辑器下方的 <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> 可将其删除。用户菜单中的 <strong>[[TOOLBAR.MYDRAFTS]]</strong> 列出你的所有草稿。</li>\r\n<li>游客（如果允许发帖）需要在<strong>[[POSTMESSAGE.FROM]]</strong>中输入一个名字，该名字不能是某位会员的名字。</li>\r\n<li>为防止垃圾信息，两次发帖之间需要等待几秒钟，并且帖子有最大长度限制。</li>\r\n<li>在某些论坛中，帖子需要先经过版主审核。你的帖子在获得批准后才会显示。</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -12393,7 +13198,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>要回复一个主题，请点击帖子上方或下方的<strong>[[BUTTON.BUTTON_POSTREPLY]]</strong>，或点击某个帖子下方的<strong>[[BUTTON.BUTTON_REPLY]]</strong>。回复页面会在编辑器下方显示该主题的<strong>[[POSTMESSAGE.LAST10]]</strong>，方便你边写边看。</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>如果只是简短回答，可以使用帖子下方的快速回复框，或者帖子上的<strong>[[POSTS.QUICKREPLY]]</strong>按钮。写好内容后点击<strong>[[COMMON.POST]]</strong>。如需使用完整编辑器（例如要添加附件），请点击<strong>[[COMMON.TT_EDITOR]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">引用</h3>\r\n<ul>\r\n<li>帖子下方的<strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>会开始一条回复，并将该帖子的内容作为引用。</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong>可以收集多个帖子，包括主题其他页面上的帖子。然后在其中一个帖子上点击<strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>，回复就会引用所有已收集的帖子。</li>\r\n<li>如果只想引用一部分，请在帖子中选中文本，右键单击并选择<strong>[[COMMON.SELECTED_QUOTE]]</strong>。</li>\r\n<li>引用的上方显示作者，名称旁的图标可打开被引用的帖子。引用中的引用中的引用会被折叠：单击其标题即可显示。</li>\r\n</ul>\r\n<p>请将较长的引用缩减为你所回复的部分。被引用的会员会收到通知。</p>\r\n<p>只有在你有权在此论坛回复时才能回复，并且不能在已锁定的主题中回复。游客只有在论坛允许时才能回复。</p>"
+            "#text": "<p>要回复一个主题，请点击帖子上方或下方的<strong>[[BUTTON.BUTTON_POSTREPLY]]</strong>，或点击某个帖子下方的<strong>[[BUTTON.BUTTON_REPLY]]</strong>。回复页面会在编辑器下方显示该主题的<strong>[[POSTMESSAGE.LAST10]]</strong>，方便你边写边看。</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>如果只是简短回答，可以使用帖子下方的快速回复框，或者帖子上的<strong>[[POSTS.QUICKREPLY]]</strong>按钮。写好内容后点击<strong>[[COMMON.POST]]</strong>。如需使用完整编辑器（例如要添加附件），请点击<strong>[[COMMON.TT_EDITOR]]</strong>。</p>\r\n<h3 class=\"h6 mt-3\">引用</h3>\r\n<ul>\r\n<li>帖子下方的<strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>会开始一条回复，并将该帖子的内容作为引用。</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong>可以收集多个帖子，包括主题其他页面上的帖子。然后在其中一个帖子上点击<strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>，回复就会引用所有已收集的帖子。</li>\r\n<li>如果只想引用一部分，请在帖子中选中文本，右键单击并选择<strong>[[COMMON.SELECTED_QUOTE]]</strong>。</li>\r\n<li>引用的上方显示作者，名称旁的图标可打开被引用的帖子。引用中的引用中的引用会被折叠：单击其标题即可显示。</li>\r\n</ul>\r\n<p>请将较长的引用缩减为你所回复的部分。被引用的会员会收到通知。</p>\r\n<p>只有在你有权在此论坛回复时才能回复，并且不能在已锁定的主题中回复。游客只有在论坛允许时才能回复。 有些论坛会在若干天没有新帖后，或在主题解决若干天后自动锁定主题。</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -12461,7 +13266,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>主题标题下方的工具栏包含该主题的工具：</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong>：通过电子邮件将主题链接发送给他人（仅限会员）。</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong>：复制主题的地址，例如用于在其他网站上添加链接。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong>：有新回复时你会收到通知，请参阅<a href=\"[[help:subscriptions]]\">订阅主题和论坛</a>。</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong>：以适合打印的版式显示主题。</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong>：主题的 Feed 源（如果论坛提供），请参阅<a href=\"[[help:rss]]\">Feed 源</a>。</li>\r\n</ul>\r\n<p>版主还会看到<strong>[[POSTS.MANAGE_TOPIC]]</strong>，用于移动、锁定或删除主题，请参阅<a href=\"[[help:moderating]]\">版主指南</a>。</p>"
+            "#text": "<p>主题标题下方的工具栏包含该主题的工具：</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong>：通过电子邮件将主题链接发送给他人（仅限会员）。</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong>：复制主题的地址，例如用于在其他网站上添加链接。</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong>：有新回复时你会收到通知，请参阅<a href=\"[[help:subscriptions]]\">订阅主题和论坛</a>。</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong>：以适合打印的版式显示主题。</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong>：主题的 Feed 源（如果论坛提供），请参阅<a href=\"[[help:rss]]\">Feed 源</a>。</li>\r\n</ul><p>要将单个帖子保存以便稍后阅读，请点击帖子编号旁的书签图标（<strong>[[BOOKMARKS.ADD]]</strong>）。用户菜单中的 <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> 列出已收藏的帖子；你可以在那里为每个帖子添加备注或将其移除。</p>\r\n<p>版主还会看到<strong>[[POSTS.MANAGE_TOPIC]]</strong>，用于移动、锁定或删除主题，请参阅<a href=\"[[help:moderating]]\">版主指南</a>。</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -12890,6 +13695,18 @@
             "#text": "还没有账户？"
           },
           {
+            "@tag": "OR",
+            "#text": "或"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "使用通行密钥登录失败。请重试或使用密码。"
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "使用通行密钥登录"
+          },
+          {
             "@tag": "PASSWORD",
             "#text": "密码："
           },
@@ -13029,6 +13846,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "名称 Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "要将此主题合并到所选主题吗？此操作无法撤消。"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "此主题的所有帖子都会移动到你选择的主题中，并按日期排序。关注者、标签和回复草稿会一起移动；如果另一个主题没有投票和答案，它们也会一起移动。"
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "在此论坛中保留指向另一个主题的链接"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "合并主题"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "主题已合并。"
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "请选择要合并到的主题。"
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "链接保留天数："
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} 个帖子"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "另一个主题所在的论坛："
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "合并到主题："
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "合并主题"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "将此主题合并到另一个主题"
           }
         ]
       },
@@ -13349,12 +14219,32 @@
             "#text": "帖子已批准。"
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "已批准 {0} 个帖子。"
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "批准"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "删除此帖子？"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "注册于 {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} 个帖子"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "删除主题 {0} 中的这个帖子？"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "删除所选帖子？"
           },
           {
             "@tag": "COPYOVER",
@@ -13369,12 +14259,32 @@
             "#text": "帖子已删除。"
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "已删除 {0} 个帖子。"
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "删除"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "历史"
           },
           {
             "@tag": "MODIFIED",
             "#text": "帖子已被修改！"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "新会员"
+          },
+          {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} 条备注"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "请至少选择一个帖子。"
           },
           {
             "@tag": "NUMBERREPORTED",
@@ -13532,6 +14442,10 @@
             "#text": "没有主题"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "你已阅读所选时间内的所有主题。"
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "最近一天"
           },
@@ -13616,12 +14530,93 @@
             "#text": "未回复主题"
           },
           {
+            "@tag": "UNREADTOPICS",
+            "#text": "未读主题"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "包含你尚未阅读帖子的主题"
+          },
+          {
             "@tag": "VIEWS",
             "#text": "浏览"
           },
           {
             "@tag": "WATCHTOPICS",
             "#text": "订阅的主题"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "作为新会员，您暂时不能发布链接或其他网站的图片。请将其删除。"
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "隐藏到下次访问"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "当你有 {0} 个帖子时限制结束（你现在有 {1} 个），但不早于 {2}。"
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "限制于 {0} 结束。"
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "当你有 {0} 个帖子时限制结束（你现在有 {1} 个）。"
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "新成员"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "请暂时不要发布其他网站的链接或图片，包含链接的帖子会被拒绝。这也适用于你的签名。"
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "暂时不能发链接"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "这不是警告，你没有做错任何事。每位新成员都会看到这条提示。"
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "当你不再是新成员后，就可以给其他成员发送私信。"
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "暂时不能发私信"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "你在 24 小时内可以发表 {0} 个主题和回复。现在还剩 {1} 个。"
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "每天 {0} 帖"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "欢迎，{0}！在你还是新成员期间，有一些限制"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "当你不再是新成员后，就可以为帖子上传文件。"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "暂时不能上传附件"
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "作为新会员，您在 24 小时内可以发表 {0} 个帖子。请稍后再试。"
           }
         ]
       },
@@ -13852,6 +14847,22 @@
             "#text": "描述："
           },
           {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "放弃草稿"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "草稿已放弃。"
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "已恢复你在 {0} 保存的草稿。"
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "草稿已于 {0} 保存"
+          },
+          {
             "@tag": "EDIT",
             "#text": "编辑帖子"
           },
@@ -13922,6 +14933,14 @@
           {
             "@tag": "PRIORITY",
             "#text": "优先级:"
+          },
+          {
+            "@tag": "PRIORITY_END",
+            "#text": "置顶截止"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "可选（按你的时区）：之后该主题将恢复为普通主题。"
           },
           {
             "@tag": "REPLY",
@@ -14015,6 +15034,10 @@
           {
             "@tag": "CONFIRM_REPORTPOST",
             "#text": "确定要举报此帖子吗？"
+          },
+          {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "由 {0}"
           },
           {
             "@tag": "EDIT_REASON",
@@ -14137,6 +15160,10 @@
             "#text": "管理主题"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "该主题已标记为未读。"
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "标记为答案"
           },
@@ -14151,6 +15178,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "将此帖子标记为答案"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "将主题标记为未读"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "从这里标记为未读"
           },
           {
             "@tag": "MESSAGE_ANSWER",
@@ -14363,6 +15398,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "订阅此主题"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wiki 帖子：每个能在此论坛回复的会员都可以编辑它"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "该帖子现在是 Wiki 帖子：每个能在此论坛回复的会员都可以编辑它。"
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "设为 Wiki 帖子"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "取消 Wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "该帖子已恢复为普通帖子。"
           }
         ]
       },
@@ -14372,6 +15431,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "内容："
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "稍后发布"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "可选（按你的时区）：主题将在此时间发布，在此之前它会列在“我的草稿”中。"
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "发布时间必须在将来。"
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "该主题将于 {0} 发布。"
           },
           {
             "@tag": "TAG_PLACEHOLDER",
@@ -14506,6 +15581,38 @@
           {
             "@tag": "MONTH",
             "#text": "月"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "只有版主和管理员能看到这些备注，会员本人看不到。"
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "版主备注"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "添加备注"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "备注已添加。"
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "备注已删除。"
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "删除此备注？"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "给其他版主的关于该会员的备注"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "已删除的用户"
           },
           {
             "@tag": "NUMPOSTS",
@@ -15493,6 +16600,83 @@
         ]
       },
       {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "创建主题"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "已删除"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "第一个帖子，保留在主题中"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "从这里拆分主题"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "选择要移动的帖子。第一个帖子保留在此主题中。"
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "移动帖子"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "到新主题"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "请至少选择一个帖子。"
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "请输入新主题的标题。"
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "请选择要将帖子移动到的主题。"
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "到另一个主题"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "新主题或另一个主题所在的论坛："
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "选择主题："
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "已选择 {0} 个帖子"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "已移动 {0} 个帖子。"
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "新主题的标题："
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "拆分主题"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "将此主题的帖子移动到新主题或另一个主题"
+          }
+        ]
+      },
+      {
         "@name": "SUBSCRIPTIONS",
         "Resource": [
           {
@@ -15829,6 +17013,14 @@
             "#text": "（{0} 个待处理）"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "日历"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "在日历中显示主题的活动。"
+          },
+          {
             "@tag": "DISABLED_REGISTER",
             "#text": " 新用户注册已禁用。"
           },
@@ -15915,6 +17107,22 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "显示相册页面，其中列出你的所有相册。"
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "我的草稿"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "你尚未发表的新主题和回复"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "我的收藏"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "你保存以便稍后阅读的帖子"
           },
           {
             "@tag": "MYNOTIFY_TITLE",
@@ -16136,6 +17344,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]昨天[/b] 于 {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} 个有效警告积分"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "要删除此警告吗？其积分将不再计算。"
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "已过期"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "过期时间"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "积分有效期（天）"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0：积分永久有效。"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "该会员的警告"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "积分在 {0} 天内有效。"
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "积分不会过期。"
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "你收到了一个警告，原因是你在 {0} 中的帖子。\n\n原因：{1}\n积分：{2}。{3}\n\n你现在有 {4} 个有效警告积分。"
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "永不过期"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "请输入警告原因。"
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "该会员没有警告。"
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "积分"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} 积分"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "此帖子的警告：{0}（{1} 积分）"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "你因此帖子收到了警告：{0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "原因"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "删除"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "警告已删除。"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "通过私信通知该会员"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "有效积分达到 {0} 时，该会员将被暂停 {1} 天。"
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} 个警告积分"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "已警告该会员，其警告积分达到 {0}，该会员被暂停至 {1}。"
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "帖子"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "警告用户"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "警告"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "已警告该会员。"
           }
         ]
       }

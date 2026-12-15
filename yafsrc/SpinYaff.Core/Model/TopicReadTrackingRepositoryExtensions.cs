@@ -25,6 +25,8 @@
 namespace SpinYaff.Core.Model;
 
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 using SpinYaff.Core.Data;
 using SpinYaff.Types.Interfaces.Data.Stores;
@@ -69,14 +71,56 @@ public static class TopicReadTrackingRepositoryExtensions
         }
 
         /// <summary>
-        /// The last read.
+        /// Sets the time the user read the topic last (mark as unread: an earlier time).
         /// </summary>
-        /// <param name="userId">
-        /// The user id.
-        /// </param>
-        /// <param name="topicId">
-        /// The topic id.
-        /// </param>
+        /// <param name="userId">The user.</param>
+        /// <param name="topicId">The topic.</param>
+        /// <param name="readTime">The time.</param>
+        public void SetLastRead(int userId, int topicId, DateTime readTime)
+        {
+            if (repository.UpdateOnly(
+                    () => new TopicReadTracking { LastAccessDate = readTime },
+                    x => x.TopicID == topicId && x.UserID == userId) == 0)
+            {
+                repository.Insert(new TopicReadTracking { UserID = userId, TopicID = topicId, LastAccessDate = readTime });
+            }
+        }
+
+        /// <summary>
+        /// Keeps topics read until a time (mark as unread: the other topics the forum was marked read with).
+        /// </summary>
+        /// <param name="userId">The user.</param>
+        /// <param name="topicIds">The topics.</param>
+        /// <param name="readTime">The time they stay read until.</param>
+        public void KeepRead(int userId, IEnumerable<int> topicIds, DateTime readTime)
+        {
+            foreach (var chunk in topicIds.Chunk(500))
+            {
+                var ids = chunk.ToList();
+
+                repository.UpdateOnly(
+                    () => new TopicReadTracking { LastAccessDate = readTime },
+                    x => x.UserID == userId && ids.Contains(x.TopicID) && x.LastAccessDate < readTime);
+
+                var tracked = repository.Get(x => x.UserID == userId && ids.Contains(x.TopicID)).Select(x => x.TopicID)
+                    .ToHashSet();
+
+                var missing = ids.Where(id => !tracked.Contains(id))
+                    .Select(id => new TopicReadTracking { UserID = userId, TopicID = id, LastAccessDate = readTime }).ToList();
+
+                if (missing.Count > 0)
+                {
+                    repository.BulkInsert(missing);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Gets the time the user read the topic last.
+        /// </summary>
+        /// <param name="userId">The user.</param>
+        /// <param name="topicId">The topic.</param>
+        /// <returns>The time, or <c>null</c>.</returns>
         public DateTime? LastRead(int userId, int topicId)
         {
             return repository.Stores.Get<ITopicReadTrackingStore>().LastRead(userId, topicId);

@@ -759,6 +759,10 @@
             "#text": "Visar/redigerar e-post"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "Visar e-postkön"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Visar/redigerar medaljer"
           },
@@ -879,6 +883,10 @@
             "#text": "Redigerar sina ignorerade användare och blockeringsalternativ"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Tittar på kalendern"
+          },
+          {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Ändrar lösenordet"
           },
@@ -979,12 +987,20 @@
             "#text": "Visar medlemslistan"
           },
           {
+            "@tag": "MERGETOPIC",
+            "#text": "Slår ihop ett ämne"
+          },
+          {
             "@tag": "MESSAGE",
             "#text": "Visar privata meddelanden"
           },
           {
             "@tag": "MESSAGEHISTORY",
             "#text": "Visar redigeringshistoriken för ett inlägg"
+          },
+          {
+            "@tag": "MODERATE_CANNEDREPLIES",
+            "#text": "Hanterar standardsvaren"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1017,6 +1033,14 @@
           {
             "@tag": "MYACHIEVEMENTS",
             "#text": "Tittar på sina prestationer"
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Tittar på sina utkast"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Tittar på sina bokmärken"
           },
           {
             "@tag": "MYTOPICS",
@@ -1087,6 +1111,10 @@
             "#text": "Använder sökning"
           },
           {
+            "@tag": "SPLITTOPIC",
+            "#text": "Delar ett ämne"
+          },
+          {
             "@tag": "SUBSCRIPTIONS",
             "#text": "Visar aviseringsinställningar"
           },
@@ -1105,6 +1133,10 @@
           {
             "@tag": "VIEWTHANKS",
             "#text": "Visar tackinformation"
+          },
+          {
+            "@tag": "WARNUSER",
+            "#text": "Varnar en medlem"
           }
         ]
       },
@@ -1315,6 +1347,18 @@
             "#text": " aktiva förfrågningar för denna IP-adress"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Inlägg"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Inlägg de senaste 30 dagarna"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Nya ämnen"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Godkänn användare"
           },
@@ -1395,6 +1439,18 @@
             "#text": "Statistik för"
           },
           {
+            "@tag": "MAILQUEUE_FAILED",
+            "#text": "{0} e-postmeddelande(n) kunde inte skickas."
+          },
+          {
+            "@tag": "MAILQUEUE_PAUSED",
+            "#text": "E-postservern begränsar utskicken, de väntande e-postmeddelandena skickas efter {0}."
+          },
+          {
+            "@tag": "MAILQUEUE_SHOW",
+            "#text": "Visa e-postkön"
+          },
+          {
             "@tag": "MSG_MESSAGE_SEND",
             "#text": "Verifieringsmail skickades igen till användaren."
           },
@@ -1457,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Ämnen per dag:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Inga inlägg de senaste 30 dagarna."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Mest aktiva forum (30 dagar)"
           },
           {
             "@tag": "UP_TO_DATE",
@@ -2524,6 +2588,18 @@
             "#text": "1 vecka"
           },
           {
+            "@tag": "APP_ICONS",
+            "#text": "Skapa favicon och appikoner från den här logotypen"
+          },
+          {
+            "@tag": "APP_ICONS_BACKGROUND",
+            "#text": "Bakgrund"
+          },
+          {
+            "@tag": "APP_ICONS_HELP",
+            "#text": "Ersätter favicon, ikonerna för den installerade appen och dess startskärmar i mappen assets. De används av hela webbplatsen (alla forum)."
+          },
+          {
             "@tag": "BOARD_ALLOW_DIGEST",
             "#text": "Tillåt utskick av sammanfattningar via e-post till användare:"
           },
@@ -2656,6 +2732,14 @@
             "#text": "Ta bort upphovsrättsinformationen och länken tillbaka till YAF från sidfoten i hela din forumdomän."
           },
           {
+            "@tag": "CREATE_ICONS",
+            "#text": "Skapa appikoner"
+          },
+          {
+            "@tag": "CREATE_ICONS_HELP",
+            "#text": "Skapar favicon, ikonerna för den installerade appen och dess startskärmar i mappen assets från forumets nuvarande logotyp. De används av hela webbplatsen (alla forum)."
+          },
+          {
             "@tag": "EXPANDED",
             "#text": "Expanderad"
           },
@@ -2674,6 +2758,34 @@
           {
             "@tag": "MSG_DIGEST_HOURS",
             "#text": "Antalet timmar mellan utskick av sammanfattningen måste vara minst 1."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED",
+            "#text": "Favicon och appikonerna skapades från den."
+          },
+          {
+            "@tag": "MSG_ICONS_CREATED_CURRENT",
+            "#text": "Favicon och appikonerna skapades från den nuvarande logotypen."
+          },
+          {
+            "@tag": "MSG_ICONS_FAILED",
+            "#text": "Favicon och appikonerna kunde inte skapas, se händelseloggen."
+          },
+          {
+            "@tag": "MSG_LOGO_INVALID",
+            "#text": "Filen är ingen bild som forumet kan använda. Välj en PNG-, JPG-, GIF-, WebP- eller SVG-bild."
+          },
+          {
+            "@tag": "MSG_LOGO_NO_ICONS",
+            "#text": "Den nuvarande logotypen är ingen PNG-, JPG-, GIF- eller WebP-bild, ikonerna kan inte skapas från den. Ladda först upp logotypen som en sådan bild."
+          },
+          {
+            "@tag": "MSG_LOGO_TOO_BIG",
+            "#text": "Bilden är för stor, högst {0} MB och {1} × {1} pixlar är tillåtet."
+          },
+          {
+            "@tag": "MSG_LOGO_UPLOADED",
+            "#text": "Logotypen har laddats upp och är nu forumets logotyp."
           },
           {
             "@tag": "MSG_SAVED",
@@ -2710,6 +2822,18 @@
           {
             "@tag": "BOARD_EMAIL_MEDAL_HELP",
             "#text": "Ska en användare få ett e-postmeddelande när en medalj tilldelas användaren."
+          },
+          {
+            "@tag": "UPLOAD_LOGO",
+            "#text": "Ladda upp logotyp"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE",
+            "#text": "Logotypbild"
+          },
+          {
+            "@tag": "UPLOAD_LOGO_FILE_HELP",
+            "#text": "En PNG-, JPG-, GIF-, WebP- eller SVG-bild, högst {0} MB och {1} × {1} pixlar. Den sparas i mappen images/Logos och blir forumets logotyp."
           }
         ]
       },
@@ -3095,6 +3219,14 @@
           {
             "@tag": "TITLE_EDIT",
             "#text": "Redigera profildefinitionen"
+          },
+          {
+            "@tag": "VIEW_PERMISSION",
+            "#text": "Synlig för"
+          },
+          {
+            "@tag": "VIEW_PERMISSION_HELP",
+            "#text": "Vem som ser värdet i profilen och i användarinformationen vid inläggen. Medlemmen och administratörerna ser det alltid."
           }
         ]
       },
@@ -3412,6 +3544,26 @@
       {
         "@name": "ADMIN_EDITFORUM",
         "Resource": [
+          {
+            "@tag": "AUTOLOCK_DAYS",
+            "#text": "Lås ämnen efter dagar utan inlägg"
+          },
+          {
+            "@tag": "AUTOLOCK_DAYS_HELP",
+            "#text": "Ämnen utan nytt inlägg under detta antal dagar låses automatiskt (kontrolleras varje timme). Fästa ämnen och meddelanden förblir öppna. Tomt eller 0: aldrig."
+          },
+          {
+            "@tag": "AUTOLOCK_NEVER",
+            "#text": "Aldrig"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS",
+            "#text": "Lås lösta ämnen efter dagar"
+          },
+          {
+            "@tag": "AUTOLOCK_SOLVED_DAYS_HELP",
+            "#text": "Ämnen med ett markerat svar låses automatiskt detta antal dagar efter det senaste inlägget. Tomt eller 0: aldrig."
+          },
           {
             "@tag": "CATEGORY",
             "#text": "Kategori:"
@@ -5122,6 +5274,46 @@
             "#text": "Maximal storlek för avatarer i byte."
           },
           {
+            "@tag": "AVATAR_STYLE",
+            "#text": "Avatar för användare utan avatar:"
+          },
+          {
+            "@tag": "AVATAR_STYLE_0",
+            "#text": "Initialer"
+          },
+          {
+            "@tag": "AVATAR_STYLE_1",
+            "#text": "Identicon (GitHub-stil)"
+          },
+          {
+            "@tag": "AVATAR_STYLE_2",
+            "#text": "Pixlar"
+          },
+          {
+            "@tag": "AVATAR_STYLE_3",
+            "#text": "Marmor"
+          },
+          {
+            "@tag": "AVATAR_STYLE_4",
+            "#text": "Bauhaus"
+          },
+          {
+            "@tag": "AVATAR_STYLE_5",
+            "#text": "Ringar"
+          },
+          {
+            "@tag": "AVATAR_STYLE_6",
+            "#text": "Solnedgång"
+          },
+          {
+            "@tag": "AVATAR_STYLE_7",
+            "#text": "Ansikte"
+          },
+          {
+            "@tag": "AVATAR_STYLE_HELP",
+            "#text": "Bilden för användare som inte har en egen avatar (uppladdad eller från galleriet). Varje användare får alltid samma bild."
+          },
+          {
             "@tag": "AVATAR_UPLOAD",
             "#text": "Tillåt uppladdning av användaravatarer:"
           },
@@ -5463,7 +5655,7 @@
           },
           {
             "@tag": "FORBIDDEN",
-            "#text": "Förbjudet"
+            "#text": "Endast administratörer"
           },
           {
             "@tag": "FORCE_SEARCHINDED",
@@ -5554,6 +5746,10 @@
             "#text": "Inställningar för meddelandeaviseringar"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Nya medlemmar"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Inställningar för lösenordsstyrka"
           },
@@ -5592,6 +5788,10 @@
           {
             "@tag": "HEADER_SYNDICATION",
             "#text": "Inställningar för syndikering av flöde"
+          },
+          {
+            "@tag": "HEADER_WARNINGS",
+            "#text": "Varningar"
           },
           {
             "@tag": "HOST_ADVERTS",
@@ -5922,6 +6122,66 @@
             "#text": "Max tillåten längd för användarnamn eller visningsnamn."
           },
           {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Begränsningar för nya medlemmar mot spamrobotar och spammare. Administratörer och moderatorer är aldrig nya. Med 0 för inlägg och dagar är ingen ny och begränsningarna är avstängda."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Ny i antal dagar:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "En medlem är ny så många dagar efter registreringen (0: dagar räknas inte)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Visa begränsningarna:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Nya medlemmar ser sina begränsningar och när de upphör högst upp på sidorna (de kan dölja meddelandet till nästa besök)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Inga länkar:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Nya medlemmar kan inte lägga upp länkar eller bilder från andra webbplatser (i inlägg och signaturen)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Inga privata meddelanden:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Nya medlemmar kan inte skicka privata meddelanden."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Inga uppladdningar:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Nya medlemmar kan inte ladda upp bilagor."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Ny till antal inlägg:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "En medlem är ny så länge den har färre inlägg än detta (0: inlägg räknas inte)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Inlägg per dag:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Det högsta antalet ämnen och svar en ny medlem kan skriva på 24 timmar (0: ingen gräns)."
+          },
+          {
             "@tag": "NOFOLLOW_LINKTAGS",
             "#text": "Använd \"NoFollow\"-taggen i länkar:"
           },
@@ -6230,6 +6490,14 @@
             "#text": "Ange ett positivt eller negativt värde i minuter mellan -720 och 720, om serverns UTC-tidsvärde är felaktigt:"
           },
           {
+            "@tag": "SHOWCALENDAR",
+            "#text": "Visa kalender:"
+          },
+          {
+            "@tag": "SHOWCALENDAR_HELP",
+            "#text": "Vem som ser kalenderlänken i sidhuvudet och kalendern med ämnenas evenemang."
+          },
+          {
             "@tag": "SHOW_ACTIVE_DISCUSSION",
             "#text": "Visa aktiva diskussioner:"
           },
@@ -6395,7 +6663,7 @@
           },
           {
             "@tag": "SHOW_RELATIVE_TIME_HELP",
-            "#text": "Om krysset är markerat kommer biblioteket \"Time Ago\" på klientsidan att användas för att visa \"relativa tider\" för användarna i stället för UTC-tider och/eller ofullkomliga tider på serversidan."
+            "#text": "Om markerat visas datum som relativa tider (t.ex. \"för 5 minuter sedan\") som uppdateras i webbläsaren utan att sidan laddas om, annars som datum och tid."
           },
           {
             "@tag": "SHOW_RENDERTIME",
@@ -6698,6 +6966,30 @@
             "#text": "Tillåt visning av andra användares profiler för:"
           },
           {
+            "@tag": "WARNING_EXPIRE_DAYS",
+            "#text": "Dagar som en varnings poäng räknas"
+          },
+          {
+            "@tag": "WARNING_EXPIRE_DAYS_HELP",
+            "#text": "Moderatorn kan ändra det för varje varning. 0: poängen räknas alltid."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS",
+            "#text": "Dagar för avstängningen"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_DAYS_HELP",
+            "#text": "Antal dagar en medlem stängs av som nått varningspoängen."
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS",
+            "#text": "Varningspoäng som stänger av en medlem"
+          },
+          {
+            "@tag": "WARNING_SUSPEND_POINTS_HELP",
+            "#text": "När de aktiva poängen från en medlems varningar når detta tal stängs medlemmen av. 0: varningar stänger aldrig av."
+          },
+          {
             "@tag": "WELCOME_NOTIFICATION",
             "#text": "Skicka välkomstavisering till användaren:"
           },
@@ -6846,6 +7138,127 @@
           {
             "@tag": "MSG_NO_RECIPIENTS",
             "#text": "Ingen fick e-postmeddelandet, den valda rollen har inga användare med en e-postadress."
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_MAILQUEUE",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ta bort det här e-postmeddelandet? Det skickas inte."
+          },
+          {
+            "@tag": "CONFIRM_DELETE_FAILED",
+            "#text": "Ta bort alla misslyckade e-postmeddelanden? De skickas inte."
+          },
+          {
+            "@tag": "CREATED",
+            "#text": "Köat"
+          },
+          {
+            "@tag": "DELETE_FAILED",
+            "#text": "Ta bort misslyckade e-postmeddelanden"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Inga e-postmeddelanden"
+          },
+          {
+            "@tag": "EMPTY_MESSAGE",
+            "#text": "Det finns inga e-postmeddelanden i den här listan."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Varje e-postmeddelande från forumet sparas först här och skickas i bakgrunden. Ett meddelande som e-postservern inte kan ta emot nu skickas igen senare (i 3 dagar), ett meddelande som servern avvisar (t.ex. en okänd adress) misslyckas direkt. Skickade meddelanden sparas i 2 dagar utan innehåll, misslyckade i 30 dagar."
+          },
+          {
+            "@tag": "LAST_ERROR",
+            "#text": "Senaste fel"
+          },
+          {
+            "@tag": "LIMIT",
+            "#text": "{0} av {1} e-postmeddelanden skickade den senaste timmen (MaxMailsPerHour i e-postkonfigurationen)."
+          },
+          {
+            "@tag": "MSG_DELETED",
+            "#text": "E-postmeddelandet har tagits bort."
+          },
+          {
+            "@tag": "MSG_DELETED_FAILED",
+            "#text": "{0} misslyckade e-postmeddelande(n) borttagna."
+          },
+          {
+            "@tag": "MSG_NOT_FOUND",
+            "#text": "E-postmeddelandet kan inte skickas igen, det har redan skickats eller tagits bort."
+          },
+          {
+            "@tag": "MSG_RETRY",
+            "#text": "E-postmeddelandet skickas."
+          },
+          {
+            "@tag": "MSG_RETRY_ALL",
+            "#text": "{0} e-postmeddelande(n) skickas."
+          },
+          {
+            "@tag": "NEXT_ATTEMPT",
+            "#text": "Nästa försök"
+          },
+          {
+            "@tag": "PAUSED",
+            "#text": "E-postservern begränsar utskicken (t.ex. leverantörens timgräns): de väntande e-postmeddelandena skickas efter {0}."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Skicka nu"
+          },
+          {
+            "@tag": "RETRY_ALL",
+            "#text": "Skicka alla nu"
+          },
+          {
+            "@tag": "RETRY_ALL_HELP",
+            "#text": "Skickar de väntande och de misslyckade e-postmeddelandena nu (t.ex. efter att e-postinställningarna har rättats)"
+          },
+          {
+            "@tag": "SENT_ON",
+            "#text": "Skickat"
+          },
+          {
+            "@tag": "STATES",
+            "#text": "Statusar"
+          },
+          {
+            "@tag": "STATUS_ALL",
+            "#text": "Alla"
+          },
+          {
+            "@tag": "STATUS_FAILED",
+            "#text": "Misslyckade"
+          },
+          {
+            "@tag": "STATUS_PENDING",
+            "#text": "Väntande"
+          },
+          {
+            "@tag": "STATUS_SENT",
+            "#text": "Skickade"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "E-postkö"
+          },
+          {
+            "@tag": "TO",
+            "#text": "Till"
+          },
+          {
+            "@tag": "TRIES",
+            "#text": "Försök"
+          },
+          {
+            "@tag": "TRIES_COUNT",
+            "#text": "{0} försök"
           }
         ]
       },
@@ -8234,6 +8647,10 @@
             "#text": "E-post"
           },
           {
+            "@tag": "ADMIN_MAILQUEUE",
+            "#text": "E-postkö"
+          },
+          {
             "@tag": "ADMIN_MEDALS",
             "#text": "Medaljer"
           },
@@ -8746,6 +9163,59 @@
         ]
       },
       {
+        "@name": "BOOKMARKS",
+        "Resource": [
+          {
+            "@tag": "ADD",
+            "#text": "Bokmärk det här inlägget"
+          },
+          {
+            "@tag": "ADDED",
+            "#text": "Inlägget bokmärktes."
+          },
+          {
+            "@tag": "BOOKMARKED",
+            "#text": "Bokmärkt"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Inga bokmärken än"
+          },
+          {
+            "@tag": "NO_BOOKMARKS",
+            "#text": "Du har inga bokmärken. Klicka på bokmärkesikonen bredvid ett inläggs nummer för att spara inlägget här."
+          },
+          {
+            "@tag": "NOTE",
+            "#text": "Anteckning"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "Lägg till en anteckning (valfritt)"
+          },
+          {
+            "@tag": "NOTE_SAVED",
+            "#text": "Anteckningen sparades."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Ta bort bokmärke"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Bokmärket togs bort."
+          },
+          {
+            "@tag": "SAVE_NOTE",
+            "#text": "Spara anteckning"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mina bokmärken"
+          }
+        ]
+      },
+      {
         "@name": "BUDDY",
         "Resource": [
           {
@@ -8996,6 +9466,127 @@
         ]
       },
       {
+        "@name": "CALENDAR",
+        "Resource": [
+          {
+            "@tag": "ADD_EVENT",
+            "#text": "Lägg till evenemang"
+          },
+          {
+            "@tag": "ADD_EVENT_HELP",
+            "#text": "Ämnets datum (ett möte, en release, ...): det visas ovanför inläggen och i kalendern, medlemmar kan meddela att de kommer."
+          },
+          {
+            "@tag": "ADD_TO_CALENDAR",
+            "#text": "Lägg till i kalender"
+          },
+          {
+            "@tag": "ALL_DAY",
+            "#text": "Hela dagen (bara datumen)"
+          },
+          {
+            "@tag": "AND_MORE",
+            "#text": "och {0} till"
+          },
+          {
+            "@tag": "ATTENDING_ADDED",
+            "#text": "Du står på listan över medlemmar som kommer."
+          },
+          {
+            "@tag": "ATTENDING_REMOVED",
+            "#text": "Du står inte längre på listan över medlemmar som kommer."
+          },
+          {
+            "@tag": "END",
+            "#text": "Slut (valfritt)"
+          },
+          {
+            "@tag": "END_BEFORE_START",
+            "#text": "Evenemangets slut är före dess start."
+          },
+          {
+            "@tag": "END_HELP",
+            "#text": "Tomt: evenemanget har bara en start."
+          },
+          {
+            "@tag": "ENDED",
+            "#text": "Avslutat"
+          },
+          {
+            "@tag": "EVENT",
+            "#text": "Evenemang"
+          },
+          {
+            "@tag": "EVENTS_OF_MONTH",
+            "#text": "Evenemang denna månad"
+          },
+          {
+            "@tag": "GOING",
+            "#text": "{0} kommer:"
+          },
+          {
+            "@tag": "IM_GOING",
+            "#text": "Jag kommer"
+          },
+          {
+            "@tag": "LOCATION",
+            "#text": "Plats (valfritt)"
+          },
+          {
+            "@tag": "LOCATION_HELP",
+            "#text": "En adress eller en länk (t.ex. ett onlinemöte)."
+          },
+          {
+            "@tag": "NEED_START",
+            "#text": "Ange evenemangets start."
+          },
+          {
+            "@tag": "NEXT_MONTH",
+            "#text": "Nästa månad"
+          },
+          {
+            "@tag": "NO_EVENTS",
+            "#text": "Det finns inga evenemang denna månad."
+          },
+          {
+            "@tag": "NOBODY_GOING",
+            "#text": "Ingen kommer ännu."
+          },
+          {
+            "@tag": "NOBODY_WENT",
+            "#text": "Ingen kom."
+          },
+          {
+            "@tag": "NOT_GOING",
+            "#text": "Jag kommer inte"
+          },
+          {
+            "@tag": "PREVIOUS_MONTH",
+            "#text": "Föregående månad"
+          },
+          {
+            "@tag": "SCHEDULED_EVENT",
+            "#text": "Ett schemalagt ämne får sitt evenemang när det har publicerats: redigera då det första inlägget."
+          },
+          {
+            "@tag": "START",
+            "#text": "Start"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "TODAY",
+            "#text": "Idag"
+          },
+          {
+            "@tag": "WENT",
+            "#text": "{0} kom:"
+          }
+        ]
+      },
+      {
         "@name": "CALENDER",
         "Resource": [
           {
@@ -9045,6 +9636,63 @@
           {
             "@tag": "9",
             "#text": "september"
+          }
+        ]
+      },
+      {
+        "@name": "CANNED_REPLIES",
+        "Resource": [
+          {
+            "@tag": "TITLE",
+            "#text": "Standardsvar"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Svar som moderatorerna ofta använder. På svarssidan infogar knappen \"Standardsvar\" dem i meddelandet."
+          },
+          {
+            "@tag": "NAME",
+            "#text": "Titel"
+          },
+          {
+            "@tag": "TEXT",
+            "#text": "Text"
+          },
+          {
+            "@tag": "TEXT_PLACEHOLDER",
+            "#text": "Svarets text (BB-kod)"
+          },
+          {
+            "@tag": "ADD",
+            "#text": "Lägg till standardsvar"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Spara"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Ta bort"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Standardsvar sparat."
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Standardsvar borttaget."
+          },
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ta bort standardsvaret {0}?"
+          },
+          {
+            "@tag": "MISSING",
+            "#text": "Ett standardsvar behöver en titel och en text."
+          },
+          {
+            "@tag": "TOO_MANY",
+            "#text": "Ett forum kan ha högst {0} standardsvar."
           }
         ]
       },
@@ -11035,6 +11683,91 @@
         ]
       },
       {
+        "@name": "DRAFTS",
+        "Resource": [
+          {
+            "@tag": "CONFIRM_DELETE",
+            "#text": "Ta bort det här utkastet?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SCHEDULED",
+            "#text": "Ta bort det här schemalagda ämnet?"
+          },
+          {
+            "@tag": "CONFIRM_PUBLISH",
+            "#text": "Publicera det här ämnet nu?"
+          },
+          {
+            "@tag": "CONTINUE",
+            "#text": "Fortsätt skriva"
+          },
+          {
+            "@tag": "DELETE",
+            "#text": "Ta bort"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "Utkastet togs bort."
+          },
+          {
+            "@tag": "EDIT_SCHEDULED",
+            "#text": "Redigera"
+          },
+          {
+            "@tag": "EDIT_SCHEDULED_TITLE",
+            "#text": "Tillbaka till sidan för nytt ämne (som forumets utkast): ändra ämnet och välj tiden igen"
+          },
+          {
+            "@tag": "EMPTY_HEADER",
+            "#text": "Inga utkast"
+          },
+          {
+            "@tag": "NEW_TOPIC_IN",
+            "#text": "Nytt ämne i"
+          },
+          {
+            "@tag": "NO_DRAFTS",
+            "#text": "Du har inga utkast. Ett nytt ämne eller ett svar sparas som utkast medan du skriver det, tills du publicerar det."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "(ingen rubrik)"
+          },
+          {
+            "@tag": "PUBLISHED_ON",
+            "#text": "Publiceras"
+          },
+          {
+            "@tag": "PUBLISH_FAILED",
+            "#text": "Ämnet kunde inte publiceras: du kan inte längre skriva i forumet."
+          },
+          {
+            "@tag": "PUBLISH_NOW",
+            "#text": "Publicera nu"
+          },
+          {
+            "@tag": "REPLY_TO",
+            "#text": "Svar på"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Sparat"
+          },
+          {
+            "@tag": "SCHEDULED_DELETED",
+            "#text": "Det schemalagda ämnet togs bort."
+          },
+          {
+            "@tag": "SCHEDULED_TOPICS",
+            "#text": "Schemalagda ämnen"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Mina utkast"
+          }
+        ]
+      },
+      {
         "@name": "EDIT_ALBUMIMAGES",
         "Resource": [
           {
@@ -11365,6 +12098,18 @@
         "@name": "EDIT_SETTINGS",
         "Resource": [
           {
+            "@tag": "DATA_EXPORT",
+            "#text": "Dina data"
+          },
+          {
+            "@tag": "DATA_EXPORT_BUTTON",
+            "#text": "Ladda ner mina data"
+          },
+          {
+            "@tag": "DATA_EXPORT_HELP",
+            "#text": "Ladda ner en kopia av de data forumet sparar om dig: ditt konto och din profil, dina ämnen och inlägg, privata meddelanden, bokmärken, utkast, prenumerationer, vänner och filerna du har laddat upp. Du får en ZIP-fil med data som JSON och dina filer."
+          },
+          {
             "@tag": "DISABLE_2FA",
             "#text": "Inaktivera tvåfaktorsautentisering"
           },
@@ -11383,6 +12128,66 @@
           {
             "@tag": "INFO",
             "#text": "<li>Öppna din autentiseringsapp och lägg till ett nytt konto</li><li>Skanna QR-koden eller ange konfigurationskoden manuellt</li><li>Ange verifieringskoden från din autentiseringsapp</li><li>Klicka på <i>Aktivera tvåfaktorsautentisering</i></li>"
+          },
+          {
+            "@tag": "PASSKEY",
+            "#text": "Nyckel"
+          },
+          {
+            "@tag": "PASSKEYS",
+            "#text": "Nycklar (passkeys)"
+          },
+          {
+            "@tag": "PASSKEYS_HELP",
+            "#text": "Logga in utan lösenord: med fingeravtryck, ansikte eller PIN-kod på din enhet eller med en säkerhetsnyckel. Nyckeln stannar på enheten, forumet sparar bara dess offentliga nyckel."
+          },
+          {
+            "@tag": "PASSKEY_ADD",
+            "#text": "Lägg till en nyckel"
+          },
+          {
+            "@tag": "PASSKEY_ADDED",
+            "#text": "Nyckeln har lagts till. Du kan nu logga in med den."
+          },
+          {
+            "@tag": "PASSKEY_CREATED",
+            "#text": "Tillagd:"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Nyckeln kunde inte läggas till. Försök igen."
+          },
+          {
+            "@tag": "PASSKEY_LAST_USED",
+            "#text": "Senast använd:"
+          },
+          {
+            "@tag": "PASSKEY_LIMIT",
+            "#text": "Du kan ha högst {0} nycklar. Ta bort en först."
+          },
+          {
+            "@tag": "PASSKEY_NAME",
+            "#text": "Namn på den nya nyckeln"
+          },
+          {
+            "@tag": "PASSKEY_NAME_PLACEHOLDER",
+            "#text": "t.ex. Min telefon"
+          },
+          {
+            "@tag": "PASSKEY_NEVER_USED",
+            "#text": "aldrig"
+          },
+          {
+            "@tag": "PASSKEY_REMOVE",
+            "#text": "Ta bort"
+          },
+          {
+            "@tag": "PASSKEY_REMOVED",
+            "#text": "Nyckeln har tagits bort."
+          },
+          {
+            "@tag": "PASSKEY_UNSUPPORTED",
+            "#text": "Den här webbläsaren stöder inte nycklar (passkeys)."
           },
           {
             "@tag": "SETTINGS_SAVED",
@@ -12093,7 +12898,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Vissa ämnen är viktigare än andra:</p>\r\n<ul>\r\n<li><strong>Klistrade ämnen</strong> ligger kvar överst i ämneslistan i sitt forum, t.ex. forumets regler eller vanliga frågor.</li>\r\n<li><strong>Tillkännagivanden</strong> är viktig information, de visas också överst i ämneslistan och är märkta med en etikett.</li>\r\n</ul>\r\n<p>Vem som får skapa dem bestäms av administratören (oftast moderatorerna och administratörerna). De väljer det under <strong>[[POSTMESSAGE.PRIORITY]]</strong> när de skriver eller redigerar ämnet. Du kan svara på klistrade ämnen och tillkännagivanden precis som på alla andra ämnen, om inte ämnet är låst.</p>\r\n<h3 class=\"h6 mt-3\">Forumtillkännagivanden</h3>\r\n<p>Administratören kan även visa ett tillkännagivande på varje sida i forumet, t.ex. om ett planerat underhåll. Du kan stänga det med knappen till höger om det.</p>"
+            "#text": "<p>Vissa ämnen är viktigare än andra:</p>\r\n<ul>\r\n<li><strong>Klistrade ämnen</strong> ligger kvar överst i ämneslistan i sitt forum, t.ex. forumets regler eller vanliga frågor.</li>\r\n<li><strong>Tillkännagivanden</strong> är viktig information, de visas också överst i ämneslistan och är märkta med en etikett.</li>\r\n</ul>\r\n<p>Vem som får skapa dem bestäms av administratören (oftast moderatorerna och administratörerna). De väljer det under <strong>[[POSTMESSAGE.PRIORITY]]</strong> när de skriver eller redigerar ämnet. Du kan svara på klistrade ämnen och tillkännagivanden precis som på alla andra ämnen, om inte ämnet är låst.</p><p>Med <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> blir ämnet ett vanligt ämne igen vid den tiden. Med <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (i alternativen för ett nytt ämne) skriver de ämnet nu och det publiceras vid vald tid; till dess finns det under <strong>[[TOOLBAR.MYDRAFTS]]</strong>, där det kan publiceras direkt, redigeras eller tas bort.</p>\r\n<h3 class=\"h6 mt-3\">Forumtillkännagivanden</h3>\r\n<p>Administratören kan även visa ett tillkännagivande på varje sida i forumet, t.ex. om ett planerat underhåll. Du kan stänga det med knappen till höger om det.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12149,7 +12954,7 @@
           },
           {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Du kan redigera och radera dina egna inlägg om forumet tillåter det. Öppna inläggets meny (de tre punkterna uppe till höger) och välj <strong>[[BUTTON.BUTTON_EDIT]]</strong> eller <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Det går inte i låsta ämnen, och administratören kan begränsa det till ett antal dagar efter publiceringen.</p>\r\n<h3 class=\"h6 mt-3\">Redigera</h3>\r\n<p>Redigeringssidan är som sidan för ett nytt inlägg. Om du startade ämnet kan du också ändra dess rubrik, beskrivning och taggar. Ange <strong>[[POSTMESSAGE.EDITREASON]]</strong> för att tala om för läsarna vad du har ändrat.</p>\r\n<p>Om du redigerar ett inlägg en tid efter att du publicerade det visar inlägget vem som redigerade det, när och varför. De tidigare versionerna sparas, se <a href=\"[[help:history]]\">Meddelandehistorik</a>. Moderatorer kan också redigera dina inlägg, och inlägget anger då att det har redigerats av en moderator.</p>\r\n<h3 class=\"h6 mt-3\">Radera</h3>\r\n<p>Ange <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> och klicka på <strong>[[DELETEMESSAGE.DELETE]]</strong>. Inlägget raderas inte helt: på dess plats i ämnet visas att det har raderats. Du kan återställa det med <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> i samma meny, om det inte var en moderator som raderade det.</p>\r\n<p>Bara moderatorer kan radera hela ämnen, och bara administratörer kan ta bort inlägg permanent.</p>"
+            "#text": "<p>Du kan redigera och radera dina egna inlägg om forumet tillåter det. Öppna inläggets meny (de tre punkterna uppe till höger) och välj <strong>[[BUTTON.BUTTON_EDIT]]</strong> eller <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Det går inte i låsta ämnen, och administratören kan begränsa det till ett antal dagar efter publiceringen.</p>\r\n<h3 class=\"h6 mt-3\">Redigera</h3>\r\n<p>Redigeringssidan är som sidan för ett nytt inlägg. Om du startade ämnet kan du också ändra dess rubrik, beskrivning och taggar. Ange <strong>[[POSTMESSAGE.EDITREASON]]</strong> för att tala om för läsarna vad du har ändrat.</p>\r\n<p>Om du redigerar ett inlägg en tid efter att du publicerade det visar inlägget vem som redigerade det, när och varför. De tidigare versionerna sparas, se <a href=\"[[help:history]]\">Meddelandehistorik</a>. Moderatorer kan också redigera dina inlägg, och inlägget anger då att det har redigerats av en moderator.</p><h3 class=\"h6 mt-3\">Wikiinlägg</h3><p>Med <strong>[[POSTS.WIKI_MAKE]]</strong> i menyn för ditt inlägg (moderatorer: för alla inlägg) kan alla medlemmar som kan svara i forumet redigera inlägget, t.ex. en länklista eller en guide som medlemmarna håller uppdaterad. Inlägget visar märket <strong>[[POSTS.WIKI]]</strong> och namnet på den medlem som senast redigerade det; alla versioner sparas i meddelandehistoriken. Ämnets rubrik och taggar stannar hos ämnets skapare och moderatorerna.</p>\r\n<h3 class=\"h6 mt-3\">Radera</h3>\r\n<p>Ange <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> och klicka på <strong>[[DELETEMESSAGE.DELETE]]</strong>. Inlägget raderas inte helt: på dess plats i ämnet visas att det har raderats. Du kan återställa det med <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> i samma meny, om det inte var en moderator som raderade det.</p>\r\n<p>Bara moderatorer kan radera hela ämnen, och bara administratörer kan ta bort inlägg permanent.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12165,7 +12970,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Öppna <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> i användarmenyn (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Ange den nya adressen och <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumet skickar en länk till den nya adressen, och adressen ändras när du klickar på den. Din e-postadress visas aldrig för andra medlemmar.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du visas inte i listan över medlemmar som är online (om forumet tillåter det).</li>\r\n<li>Aktivitetsflödet - dina aviseringar om omnämnanden, citat och reaktioner, se <a href=\"[[help:popups]]\">Aviseringar</a>.</li>\r\n<li>Din tidszon, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> och (om forumet tillåter det) tema och språk, se <a href=\"[[help:appearance]]\">Utseende och språk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tvåfaktorsautentisering</h3>\r\n<p>Slå på eller av tvåfaktorsautentisering, se <a href=\"[[help:login]]\">Inloggning och kontosäkerhet</a>.</p>"
+            "#text": "<p>Öppna <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> i användarmenyn (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Ange den nya adressen och <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumet skickar en länk till den nya adressen, och adressen ändras när du klickar på den. Din e-postadress visas aldrig för andra medlemmar.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du visas inte i listan över medlemmar som är online (om forumet tillåter det).</li>\r\n<li>Aktivitetsflödet - dina aviseringar om omnämnanden, citat och reaktioner, se <a href=\"[[help:popups]]\">Aviseringar</a>.</li>\r\n<li>Din tidszon, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> och (om forumet tillåter det) tema och språk, se <a href=\"[[help:appearance]]\">Utseende och språk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tvåfaktorsautentisering</h3>\r\n<p>Slå på eller av tvåfaktorsautentisering, se <a href=\"[[help:login]]\">Inloggning och kontosäkerhet</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> ger dig en kopia av alla data forumet sparar om dig, t.ex. för att spara dem eller ta dem till en annan tjänst. ZIP-filen innehåller data.json med ditt konto, din profil, dina ämnen, inlägg, privata meddelanden och inställningar samt filerna du har laddat upp.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12197,7 +13002,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klicka på <strong>[[TOOLBAR.LOGIN]]</strong> i sidhuvudet och ange ditt användarnamn eller din e-postadress samt ditt lösenord.</p>\r\n<p>Om du markerar <strong>[[LOGIN.AUTO]]</strong> förblir du inloggad i en månad på den här datorn, även efter att du har stängt webbläsaren. Använd det inte på en dator som andra också använder. Utan det loggas du ut när du stänger webbläsaren. För att logga ut öppnar du användarmenyn uppe till höger och klickar på <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tvåfaktorsautentisering</h3>\r\n<p>Tvåfaktorsautentisering skyddar ditt konto även om någon känner till ditt lösenord: när du loggar in frågar forumet även efter en kod från en autentiseringsapp i din telefon.</p>\r\n<ol>\r\n<li>Öppna <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (användarmenyn, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klicka på <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lägg till ett nytt konto i din autentiseringsapp (t.ex. Microsoft Authenticator, Google Authenticator) genom att skanna QR-koden eller ange <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Ange koden som appen visar för att bekräfta.</li>\r\n</ol>\r\n<p>Från och med nu frågar inloggningen efter appens kod efter lösenordet (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Du kan stänga av det på samma sida med <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Håll ditt konto säkert</h3>\r\n<ul>\r\n<li>Använd ett lösenord som du inte använder någon annanstans. Du kan ändra det under <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumet ber aldrig om ditt lösenord via e-post eller privat meddelande.</li>\r\n<li>Om du har glömt ditt lösenord, se <a href=\"[[help:recover]]\">Återställ ett glömt lösenord</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Efter flera felaktiga lösenord låses kontot i några minuter.</p>"
+            "#text": "<p>Klicka på <strong>[[TOOLBAR.LOGIN]]</strong> i sidhuvudet och ange ditt användarnamn eller din e-postadress samt ditt lösenord.</p>\r\n<p>Om du markerar <strong>[[LOGIN.AUTO]]</strong> förblir du inloggad i en månad på den här datorn, även efter att du har stängt webbläsaren. Använd det inte på en dator som andra också använder. Utan det loggas du ut när du stänger webbläsaren. För att logga ut öppnar du användarmenyn uppe till höger och klickar på <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tvåfaktorsautentisering</h3>\r\n<p>Tvåfaktorsautentisering skyddar ditt konto även om någon känner till ditt lösenord: när du loggar in frågar forumet även efter en kod från en autentiseringsapp i din telefon.</p>\r\n<ol>\r\n<li>Öppna <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (användarmenyn, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klicka på <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lägg till ett nytt konto i din autentiseringsapp (t.ex. Microsoft Authenticator, Google Authenticator) genom att skanna QR-koden eller ange <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Ange koden som appen visar för att bekräfta.</li>\r\n</ol>\r\n<p>Från och med nu frågar inloggningen efter appens kod efter lösenordet (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Du kan stänga av det på samma sida med <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>En nyckel (passkey) loggar in dig utan lösenord: med fingeravtryck, ansikte eller PIN-kod på din telefon eller dator, eller med en säkerhetsnyckel. Lägg till en i <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> med <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (ditt lösenord efterfrågas en gång) och klicka sedan på <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> på inloggningssidan. En nyckel kan inte gissas eller nätfiskas, därför frågar forumet inte efter en tvåfaktorskod efteråt. Ta bort nyckeln för en förlorad enhet på samma sida.</p>\n<h3 class=\"h6 mt-3\">Håll ditt konto säkert</h3>\r\n<ul>\r\n<li>Använd ett lösenord som du inte använder någon annanstans. Du kan ändra det under <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumet ber aldrig om ditt lösenord via e-post eller privat meddelande.</li>\r\n<li>Om du har glömt ditt lösenord, se <a href=\"[[help:recover]]\">Återställ ett glömt lösenord</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Efter flera felaktiga lösenord låses kontot i några minuter.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -12241,7 +13046,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidhuvudet. Sidan listar de forum som du modererar med antalet <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> och <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererade forum (och för medlemmar vars inlägg måste granskas) visas nya inlägg först när en moderator har godkänt dem. Granska inlägget och klicka på <strong>[[MODERATE_FORUM.APPROVE]]</strong> eller radera det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listan visar de anmälda inläggen med anledningarna och vem som anmälde dem. Läs inlägget (och dess historik, om det har redigerats), vidta åtgärder vid behov (redigera eller radera inlägget, prata med skribenten) och klicka på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hantera ämnen</h3>\r\n<ul>\r\n<li>I ett ämne erbjuder <strong>[[POSTS.MANAGE_TOPIC]]</strong> alternativen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> och <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ett flyttat ämne kan lämna en länk kvar i det gamla forumet under några dagar.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listar alla ämnen i ett forum: markera flera och lås, flytta eller radera dem på en gång.</li>\r\n<li>Klistrade ämnen och tillkännagivanden ställs in med <strong>[[POSTMESSAGE.PRIORITY]]</strong> när du redigerar det första inlägget, beständiga ämnen (de tas inte bort av den automatiska rensningen) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hantera inlägg</h3>\r\n<ul>\r\n<li>Du kan redigera och radera andra medlemmars inlägg. När du raderar ett inlägg raderar <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> även svaren på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i ett inläggs meny flyttar det till ett annat ämne eller delar ut det till ett nytt ämne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">meddelandehistoriken</a> kan du återställa en tidigare version av ett inlägg.</li>\r\n<li>Du kan svara och redigera i låsta ämnen, och dina inlägg kontrolleras inte för spam.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Beroende på inställningarna ser moderatorer även inläggens IP-adresser. Medlemmar redigeras, stängs av och bannlyses av administratörerna.</p>"
+            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidhuvudet. Sidan listar de forum som du modererar med antalet <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> och <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererade forum (och för medlemmar vars inlägg måste granskas) visas nya inlägg först när en moderator har godkänt dem. Granska inlägget och klicka på <strong>[[MODERATE_FORUM.APPROVE]]</strong> eller radera det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listan visar de anmälda inläggen med anledningarna och vem som anmälde dem. Läs inlägget (och dess historik, om det har redigerats), vidta åtgärder vid behov (redigera eller radera inlägget, prata med skribenten) och klicka på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hantera ämnen</h3>\r\n<ul>\r\n<li>I ett ämne erbjuder <strong>[[POSTS.MANAGE_TOPIC]]</strong> alternativen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> och <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ett flyttat ämne kan lämna en länk kvar i det gamla forumet under några dagar.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flyttar alla inlägg i ämnet till ett annat ämne (sorterade efter datum), <strong>[[SPLITTOPIC.TITLE]]</strong> flyttar valda inlägg till ett nytt eller annat ämne. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menyn för ett inlägg väljer det inlägget och de följande inläggen.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listar alla ämnen i ett forum: markera flera och lås, flytta eller radera dem på en gång.</li>\r\n<li>Klistrade ämnen och tillkännagivanden ställs in med <strong>[[POSTMESSAGE.PRIORITY]]</strong> när du redigerar det första inlägget, beständiga ämnen (de tas inte bort av den automatiska rensningen) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hantera inlägg</h3>\r\n<ul>\r\n<li>Du kan redigera och radera andra medlemmars inlägg. När du raderar ett inlägg raderar <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> även svaren på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i ett inläggs meny flyttar det till ett annat ämne eller delar ut det till ett nytt ämne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">meddelandehistoriken</a> kan du återställa en tidigare version av ett inlägg.</li>\r\n<li>Du kan svara och redigera i låsta ämnen, och dina inlägg kontrolleras inte för spam.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> i menyn för ett inlägg varnar författaren med en orsak och poäng; varningen visas under inlägget för moderatorerna och författaren. Poängen räknas tills varningen går ut, och när de når forumets gräns stängs medlemmen av.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Beroende på inställningarna ser moderatorer även inläggens IP-adresser. Medlemmar redigeras, stängs av och bannlyses av administratörerna.</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -12305,7 +13110,7 @@
           },
           {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Medlemmar hittar de nya inläggen i alla forum under <strong>[[TOOLBAR.MYTOPICS]]</strong> i användarmenyn. Sidan har fyra flikar:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - ämnen med nya inlägg sedan ditt senaste besök.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - ämnen som ännu inte har fått något svar.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - ämnen som du bevakar.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - ämnen som du har startat.</li>\r\n</ul>\r\n<p>Med tidsfiltret väljer du period, t.ex. den senaste timmen, den senaste veckan eller alla ämnen. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markerar alla ämnen som lästa.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> på startsidan visar de senaste inläggen i alla forum, även för gäster.</p>"
+            "#text": "<p>Medlemmar hittar de nya inläggen i alla forum under <strong>[[TOOLBAR.MYTOPICS]]</strong> i användarmenyn. Sidan har fem flikar:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - ämnen med nya inlägg sedan ditt senaste besök.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - ämnena med inlägg som du inte har läst ännu (från den senaste månaden, välj en annan period med filtret); knappen <strong>[[MYTOPICS.UNREADTOPICS]]</strong> på startsidan öppnar den här listan. Ett ämne öppnas vid det första olästa inlägget.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - ämnen som ännu inte har fått något svar.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - ämnen som du bevakar.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - ämnen som du har startat.</li>\r\n</ul>\r\n<p>Med tidsfiltret väljer du period, t.ex. den senaste timmen, den senaste veckan eller alla ämnen. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markerar alla ämnen som lästa.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> på startsidan visar de senaste inläggen i alla forum, även för gäster.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -12341,7 +13146,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Öppna det forum som ämnet hör hemma i och klicka på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Om du inte ser knappen får du inte starta ämnen i det här forumet (eller så är du inte inloggad).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - ämnets rubrik, den är obligatorisk. Medan du skriver visar forumet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, din fråga kanske redan har besvarats.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valfri kort beskrivning.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valfria nyckelord, andra medlemmar kan hitta ämnen via deras taggar.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - bara för medlemmar med den behörigheten, se <a href=\"[[help:anounce]]\">Tillkännagivanden och klistrade ämnen</a>.</li>\r\n<li>Själva meddelandet, i redigeraren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du lägga till en omröstning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Omröstningar</a>) och bevaka ämnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicka på <strong>[[POSTMESSAGE.PREVIEW]]</strong> för att kontrollera ditt inlägg och på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> för att publicera det.</p>\r\n<h3 class=\"h6 mt-3\">Redigeraren</h3>\r\n<p>Beroende på forumet visar redigeraren formateringen medan du skriver, eller BB-koderna (korta taggar som <code>[b]fet[/b]</code>). Knapparna i verktygsfältet formaterar texten: markera texten och klicka på knappen, t.ex. för fet text, en länk, ett citat eller en lista. Alla BB-koder och deras resultat listas i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> och ett namn för att nämna en medlem, se <a href=\"[[help:mentions]]\">Omnämnanden och taggar</a>.</li>\r\n<li>Filer och bilder läggs till med bifogningsknappen, se <a href=\"[[help:attachments]]\">Bilagor och bilder</a>.</li>\r\n<li>I BB-kodredigeraren formaterar Ctrl+B, Ctrl+I och Ctrl+U den markerade texten, och Ctrl+Enter skickar inlägget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bra att veta</h3>\r\n<ul>\r\n<li>Gäster (om de får skriva inlägg) anger ett namn i <strong>[[POSTMESSAGE.FROM]]</strong>, det får inte vara en medlems namn.</li>\r\n<li>För att förhindra spam måste du vänta några sekunder mellan två inlägg, och ett inlägg har en maximal längd.</li>\r\n<li>I vissa forum granskas inläggen först av en moderator. Ditt inlägg visas när det har godkänts.</li>\r\n</ul>"
+            "#text": "<p>Öppna det forum som ämnet hör hemma i och klicka på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Om du inte ser knappen får du inte starta ämnen i det här forumet (eller så är du inte inloggad).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - ämnets rubrik, den är obligatorisk. Medan du skriver visar forumet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, din fråga kanske redan har besvarats.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valfri kort beskrivning.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valfria nyckelord, andra medlemmar kan hitta ämnen via deras taggar.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - bara för medlemmar med den behörigheten, se <a href=\"[[help:anounce]]\">Tillkännagivanden och klistrade ämnen</a>.</li>\r\n<li>Själva meddelandet, i redigeraren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du lägga till en omröstning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Omröstningar</a>) och bevaka ämnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicka på <strong>[[POSTMESSAGE.PREVIEW]]</strong> för att kontrollera ditt inlägg och på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> för att publicera det.</p>\r\n<h3 class=\"h6 mt-3\">Redigeraren</h3>\r\n<p>Beroende på forumet visar redigeraren formateringen medan du skriver, eller BB-koderna (korta taggar som <code>[b]fet[/b]</code>). Knapparna i verktygsfältet formaterar texten: markera texten och klicka på knappen, t.ex. för fet text, en länk, ett citat eller en lista. Alla BB-koder och deras resultat listas i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> och ett namn för att nämna en medlem, se <a href=\"[[help:mentions]]\">Omnämnanden och taggar</a>.</li>\r\n<li>Filer och bilder läggs till med bifogningsknappen, se <a href=\"[[help:attachments]]\">Bilagor och bilder</a>.</li>\r\n<li>I BB-kodredigeraren formaterar Ctrl+B, Ctrl+I och Ctrl+U den markerade texten, och Ctrl+Enter skickar inlägget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Evenemang och kalendern</h3>\n<p>Med <strong>[[CALENDAR.ADD_EVENT]]</strong> i alternativen under redigeraren får ett nytt ämne ett datum, t.ex. ett möte eller en release: start, ett valfritt slut, <strong>[[CALENDAR.ALL_DAY]]</strong> och en plats (en adress eller en länk). Evenemanget visas ovanför inläggen i din tidszon; medlemmar meddelar att de kommer med <strong>[[CALENDAR.IM_GOING]]</strong>, och <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> laddar ner det till din kalenderapp. <strong>[[TOOLBAR.CALENDAR]]</strong> i sidhuvudet visar per månad evenemangen i alla forum du kan läsa. Den som startade ämnet och moderatorerna ändrar eller tar bort evenemanget när de redigerar det första inlägget.</p>\n<h3 class=\"h6 mt-3\">Bra att veta</h3>\r\n<ul><li>Medan du skriver ett ämne eller ett svar sparas det som utkast (inte för gäster). När du öppnar sidan igen återställs utkastet; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> under redigeraren tar bort det. <strong>[[TOOLBAR.MYDRAFTS]]</strong> i din användarmeny visar alla dina utkast.</li>\r\n<li>Gäster (om de får skriva inlägg) anger ett namn i <strong>[[POSTMESSAGE.FROM]]</strong>, det får inte vara en medlems namn.</li>\r\n<li>För att förhindra spam måste du vänta några sekunder mellan två inlägg, och ett inlägg har en maximal längd.</li>\r\n<li>I vissa forum granskas inläggen först av en moderator. Ditt inlägg visas när det har godkänts.</li>\r\n</ul>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -12393,7 +13198,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>För att svara i ett ämne klickar du på <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> ovanför eller under inläggen, eller på <strong>[[BUTTON.BUTTON_REPLY]]</strong> under ett inlägg. Svarssidan visar ämnets <strong>[[POSTMESSAGE.LAST10]]</strong> under redigeraren, så att du kan läsa dem medan du skriver.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>För ett kort svar använder du snabbsvarsrutan under inläggen eller ett inläggs knapp <strong>[[POSTS.QUICKREPLY]]</strong>. Skriv din text och klicka på <strong>[[COMMON.POST]]</strong>. För den fullständiga redigeraren (t.ex. för att bifoga filer) klickar du på <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citera</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> under ett inlägg påbörjar ett svar med det inläggets text som citat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> samlar flera inlägg, även på andra sidor i ämnet. Klicka sedan på <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> på ett av dem, så citerar svaret alla insamlade inlägg.</li>\r\n<li>För att citera bara en del markerar du texten i inlägget, högerklickar på den och väljer <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Ovanför ett citat står vem som skrev det, och ikonen bredvid namnet öppnar det citerade inlägget. Ett citat i ett citat i ett citat är hopfällt: klicka på rubriken för att visa det.</li>\r\n</ul>\r\n<p>Korta ned långa citat till den del du svarar på. Den citerade medlemmen får en avisering.</p>\r\n<p>Du kan bara svara om du har behörighet till det i forumet, och inte i ett låst ämne. Gäster kan bara svara om forumet tillåter det.</p>"
+            "#text": "<p>För att svara i ett ämne klickar du på <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> ovanför eller under inläggen, eller på <strong>[[BUTTON.BUTTON_REPLY]]</strong> under ett inlägg. Svarssidan visar ämnets <strong>[[POSTMESSAGE.LAST10]]</strong> under redigeraren, så att du kan läsa dem medan du skriver.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>För ett kort svar använder du snabbsvarsrutan under inläggen eller ett inläggs knapp <strong>[[POSTS.QUICKREPLY]]</strong>. Skriv din text och klicka på <strong>[[COMMON.POST]]</strong>. För den fullständiga redigeraren (t.ex. för att bifoga filer) klickar du på <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citera</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> under ett inlägg påbörjar ett svar med det inläggets text som citat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> samlar flera inlägg, även på andra sidor i ämnet. Klicka sedan på <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> på ett av dem, så citerar svaret alla insamlade inlägg.</li>\r\n<li>För att citera bara en del markerar du texten i inlägget, högerklickar på den och väljer <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Ovanför ett citat står vem som skrev det, och ikonen bredvid namnet öppnar det citerade inlägget. Ett citat i ett citat i ett citat är hopfällt: klicka på rubriken för att visa det.</li>\r\n</ul>\r\n<p>Korta ned långa citat till den del du svarar på. Den citerade medlemmen får en avisering.</p>\r\n<p>Du kan bara svara om du har behörighet till det i forumet, och inte i ett låst ämne. Gäster kan bara svara om forumet tillåter det. Vissa forum låser sina ämnen automatiskt efter några dagar utan nytt inlägg, eller några dagar efter att de lösts.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -12461,7 +13266,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Fältet under ett ämnes rubrik innehåller ämnets verktyg:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - skickar en länk till ämnet till någon via e-post (bara för medlemmar).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierar ämnets adress, t.ex. för att länka till det från en annan webbplats.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du får en avisering om nya svar, se <a href=\"[[help:subscriptions]]\">Bevaka ämnen och forum</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - visar ämnet i en utskriftsvänlig version.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - ämnets flöde, om forumet erbjuder flöden, se <a href=\"[[help:rss]]\">Flöden</a>.</li>\r\n</ul>\r\n<p>Moderatorer ser även <strong>[[POSTS.MANAGE_TOPIC]]</strong> för att flytta, låsa eller radera ämnet, se <a href=\"[[help:moderating]]\">Moderatorguide</a>.</p>"
+            "#text": "<p>Fältet under ett ämnes rubrik innehåller ämnets verktyg:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - skickar en länk till ämnet till någon via e-post (bara för medlemmar).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierar ämnets adress, t.ex. för att länka till det från en annan webbplats.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du får en avisering om nya svar, se <a href=\"[[help:subscriptions]]\">Bevaka ämnen och forum</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - visar ämnet i en utskriftsvänlig version.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - ämnets flöde, om forumet erbjuder flöden, se <a href=\"[[help:rss]]\">Flöden</a>.</li>\r\n</ul><p>För att spara ett enskilt inlägg till senare klickar du på bokmärkesikonen bredvid inläggets nummer (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> i din användarmeny visar de bokmärkta inläggen; där kan du lägga till en anteckning till vart och ett eller ta bort det.</p>\r\n<p>Moderatorer ser även <strong>[[POSTS.MANAGE_TOPIC]]</strong> för att flytta, låsa eller radera ämnet, se <a href=\"[[help:moderating]]\">Moderatorguide</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -12890,6 +13695,18 @@
             "#text": "Har du inget konto än?"
           },
           {
+            "@tag": "OR",
+            "#text": "eller"
+          },
+          {
+            "@tag": "PASSKEY_FAILED",
+            "#text": "Inloggningen med nyckeln misslyckades. Försök igen eller använd ditt lösenord."
+          },
+          {
+            "@tag": "PASSKEY_SIGNIN",
+            "#text": "Logga in med en nyckel"
+          },
+          {
             "@tag": "PASSWORD",
             "#text": "Lösenord:"
           },
@@ -13029,6 +13846,59 @@
           {
             "@tag": "USERNAME_DESC",
             "#text": "Namn Z-A"
+          }
+        ]
+      },
+      {
+        "@name": "MERGETOPIC",
+        "Resource": [
+          {
+            "@tag": "CONFIRM",
+            "#text": "Slå ihop det här ämnet med det valda ämnet? Det kan inte ångras."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Alla inlägg i det här ämnet flyttas till ämnet du väljer och sorteras efter datum. Bevakare, taggar och svarsutkast följer med, omröstningen och svaret också om det andra ämnet saknar dem."
+          },
+          {
+            "@tag": "LEAVE_POINTER",
+            "#text": "Lämna en länk till det andra ämnet i det här forumet"
+          },
+          {
+            "@tag": "MERGE",
+            "#text": "Slå ihop ämnen"
+          },
+          {
+            "@tag": "MERGED",
+            "#text": "Ämnet slogs ihop."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Välj ämnet som det ska slås ihop med."
+          },
+          {
+            "@tag": "POINTER_DAYS",
+            "#text": "Antal dagar länken behålls:"
+          },
+          {
+            "@tag": "POSTS",
+            "#text": "{0} inlägg"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum för det andra ämnet:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Slå ihop med ämne:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Slå ihop ämne"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Slå ihop det här ämnet med ett annat ämne"
           }
         ]
       },
@@ -13349,12 +14219,32 @@
             "#text": "Inlägget har godkänts."
           },
           {
+            "@tag": "APPROVED_COUNT",
+            "#text": "{0} inlägg godkända."
+          },
+          {
+            "@tag": "APPROVE_SELECTED",
+            "#text": "Godkänn"
+          },
+          {
             "@tag": "ASK_DELETE",
             "#text": "Ta bort detta inlägg?"
           },
           {
+            "@tag": "AUTHOR_JOINED",
+            "#text": "medlem sedan {0}"
+          },
+          {
+            "@tag": "AUTHOR_POSTS",
+            "#text": "{0} inlägg"
+          },
+          {
             "@tag": "CONFIRM_DELETE_POST",
             "#text": "Ta bort det här inlägget i ämnet {0}?"
+          },
+          {
+            "@tag": "CONFIRM_DELETE_SELECTED",
+            "#text": "Ta bort de valda inläggen?"
           },
           {
             "@tag": "COPYOVER",
@@ -13369,12 +14259,32 @@
             "#text": "Inlägget har tagits bort."
           },
           {
+            "@tag": "DELETED_COUNT",
+            "#text": "{0} inlägg borttagna."
+          },
+          {
+            "@tag": "DELETE_SELECTED",
+            "#text": "Ta bort"
+          },
+          {
             "@tag": "HISTORY",
             "#text": "Historik"
           },
           {
             "@tag": "MODIFIED",
             "#text": "Inlägget har ändrats!"
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Ny medlem"
+          },
+          {
+            "@tag": "NOTES_COUNT",
+            "#text": "{0} anteckning(ar)"
+          },
+          {
+            "@tag": "NOTHING_SELECTED",
+            "#text": "Du måste välja minst ett inlägg."
           },
           {
             "@tag": "NUMBERREPORTED",
@@ -13532,6 +14442,10 @@
             "#text": "Inga ämnen"
           },
           {
+            "@tag": "EMPTY_UNREAD",
+            "#text": "Du har läst alla ämnen under den valda perioden."
+          },
+          {
             "@tag": "LAST_DAY",
             "#text": "senaste dygnet"
           },
@@ -13616,12 +14530,93 @@
             "#text": "Obesvarade ämnen"
           },
           {
+            "@tag": "UNREADTOPICS",
+            "#text": "Olästa ämnen"
+          },
+          {
+            "@tag": "UNREADTOPICS_TITLE",
+            "#text": "Ämnen med inlägg som du inte har läst ännu"
+          },
+          {
             "@tag": "VIEWS",
             "#text": "Visningar"
           },
           {
             "@tag": "WATCHTOPICS",
             "#text": "Bevakade ämnen"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Som ny medlem kan du ännu inte lägga upp länkar eller bilder från andra webbplatser. Ta bort dem."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Dölj till nästa besök"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Begränsningarna upphör när du har {0} inlägg (du har {1}), men inte före {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Begränsningarna upphör den {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Begränsningarna upphör när du har {0} inlägg (du har {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Ny medlem"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Lägg inte upp länkar eller bilder från andra webbplatser än, ett inlägg med en länk avvisas. Det gäller även din signatur."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Inga länkar än"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "Det här är ingen varning, och du har inte gjort något fel. Alla nya medlemmar ser det här meddelandet."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Du kan skicka privata meddelanden till andra medlemmar när du inte längre är ny."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Inga privata meddelanden än"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Du kan skriva {0} ämnen och svar på 24 timmar. Just nu har du {1} kvar."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} inlägg per dag"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Välkommen, {0}! Så länge du är ny gäller några begränsningar"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Du kan ladda upp filer till dina inlägg när du inte längre är ny."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Inga bilagor än"
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Som ny medlem kan du skriva {0} inlägg på 24 timmar. Försök igen senare."
           }
         ]
       },
@@ -13852,6 +14847,22 @@
             "#text": "Beskrivning:"
           },
           {
+            "@tag": "DRAFT_DISCARD",
+            "#text": "Släng utkast"
+          },
+          {
+            "@tag": "DRAFT_DISCARDED",
+            "#text": "Utkastet slängdes."
+          },
+          {
+            "@tag": "DRAFT_RESTORED",
+            "#text": "Ditt utkast från {0} återställdes."
+          },
+          {
+            "@tag": "DRAFT_SAVED",
+            "#text": "Utkast sparat kl. {0}"
+          },
+          {
             "@tag": "EDIT",
             "#text": "Redigera inlägg"
           },
@@ -13922,6 +14933,14 @@
           {
             "@tag": "PRIORITY",
             "#text": "Prioritet:"
+          },
+          {
+            "@tag": "PRIORITY_END",
+            "#text": "Fäst till"
+          },
+          {
+            "@tag": "PRIORITY_END_HELP",
+            "#text": "Valfritt (i din tidszon): därefter är ämnet ett vanligt ämne igen."
           },
           {
             "@tag": "REPLY",
@@ -14015,6 +15034,10 @@
           {
             "@tag": "CONFIRM_REPORTPOST",
             "#text": "Är du säker på att du vill anmäla detta inlägg?"
+          },
+          {
+            "@tag": "EDITED_BY_NAME",
+            "#text": "av {0}"
           },
           {
             "@tag": "EDIT_REASON",
@@ -14137,6 +15160,10 @@
             "#text": "Hantera ämne"
           },
           {
+            "@tag": "MARKED_UNREAD",
+            "#text": "Ämnet är markerat som oläst."
+          },
+          {
             "@tag": "MARK_ANSWER",
             "#text": "Markera som svar"
           },
@@ -14151,6 +15178,14 @@
           {
             "@tag": "MARK_ANSWER_TITLE",
             "#text": "Markera detta inlägg som svar"
+          },
+          {
+            "@tag": "MARK_TOPIC_UNREAD",
+            "#text": "Markera ämnet som oläst"
+          },
+          {
+            "@tag": "MARK_UNREAD",
+            "#text": "Markera som oläst härifrån"
           },
           {
             "@tag": "MESSAGE_ANSWER",
@@ -14363,6 +15398,30 @@
           {
             "@tag": "WATCHTOPIC",
             "#text": "Bevaka detta ämne"
+          },
+          {
+            "@tag": "WIKI",
+            "#text": "Wiki"
+          },
+          {
+            "@tag": "WIKI_HELP",
+            "#text": "Wikiinlägg: alla medlemmar som kan svara i detta forum kan redigera det"
+          },
+          {
+            "@tag": "WIKI_MADE",
+            "#text": "Inlägget är nu ett wikiinlägg: alla medlemmar som kan svara i detta forum kan redigera det."
+          },
+          {
+            "@tag": "WIKI_MAKE",
+            "#text": "Gör till wikiinlägg"
+          },
+          {
+            "@tag": "WIKI_REMOVE",
+            "#text": "Ta bort wiki"
+          },
+          {
+            "@tag": "WIKI_REMOVED",
+            "#text": "Inlägget är ett vanligt inlägg igen."
           }
         ]
       },
@@ -14372,6 +15431,22 @@
           {
             "@tag": "MESSAGE",
             "#text": "Inlägg:"
+          },
+          {
+            "@tag": "PUBLISH_AT",
+            "#text": "Publicera senare"
+          },
+          {
+            "@tag": "PUBLISH_AT_HELP",
+            "#text": "Valfritt (i din tidszon): ämnet publiceras vid denna tid, till dess finns det under Mina utkast."
+          },
+          {
+            "@tag": "PUBLISH_AT_PAST",
+            "#text": "Tiden för publicering måste ligga i framtiden."
+          },
+          {
+            "@tag": "SCHEDULED",
+            "#text": "Ämnet publiceras {0}."
           },
           {
             "@tag": "TAG_PLACEHOLDER",
@@ -14506,6 +15581,38 @@
           {
             "@tag": "MONTH",
             "#text": "månad"
+          },
+          {
+            "@tag": "NOTES_INFO",
+            "#text": "Bara moderatorer och administratörer ser dessa anteckningar, medlemmen gör det inte."
+          },
+          {
+            "@tag": "NOTES_TITLE",
+            "#text": "Moderatoranteckningar"
+          },
+          {
+            "@tag": "NOTE_ADD",
+            "#text": "Lägg till anteckning"
+          },
+          {
+            "@tag": "NOTE_ADDED",
+            "#text": "Anteckning tillagd."
+          },
+          {
+            "@tag": "NOTE_DELETED",
+            "#text": "Anteckning borttagen."
+          },
+          {
+            "@tag": "NOTE_DELETE_CONFIRM",
+            "#text": "Ta bort denna anteckning?"
+          },
+          {
+            "@tag": "NOTE_PLACEHOLDER",
+            "#text": "En anteckning om denna medlem till de andra moderatorerna"
+          },
+          {
+            "@tag": "NOTE_UNKNOWN_AUTHOR",
+            "#text": "Borttagen användare"
           },
           {
             "@tag": "NUMPOSTS",
@@ -15493,6 +16600,83 @@
         ]
       },
       {
+        "@name": "SPLITTOPIC",
+        "Resource": [
+          {
+            "@tag": "CREATE",
+            "#text": "Skapa ämne"
+          },
+          {
+            "@tag": "DELETED",
+            "#text": "borttaget"
+          },
+          {
+            "@tag": "FIRST_POST",
+            "#text": "Första inlägget, stannar i ämnet"
+          },
+          {
+            "@tag": "FROM_HERE",
+            "#text": "Dela ämnet härifrån"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Välj inläggen som ska flyttas. Det första inlägget stannar i det här ämnet."
+          },
+          {
+            "@tag": "MOVE",
+            "#text": "Flytta inlägg"
+          },
+          {
+            "@tag": "NEW_TOPIC",
+            "#text": "Till ett nytt ämne"
+          },
+          {
+            "@tag": "NO_POSTS",
+            "#text": "Välj minst ett inlägg."
+          },
+          {
+            "@tag": "NO_SUBJECT",
+            "#text": "Ange rubriken för det nya ämnet."
+          },
+          {
+            "@tag": "NO_TOPIC",
+            "#text": "Välj ämnet som inläggen ska flyttas till."
+          },
+          {
+            "@tag": "OTHER_TOPIC",
+            "#text": "Till ett annat ämne"
+          },
+          {
+            "@tag": "SELECT_FORUM",
+            "#text": "Forum för det nya eller andra ämnet:"
+          },
+          {
+            "@tag": "SELECT_TOPIC",
+            "#text": "Välj ämnet:"
+          },
+          {
+            "@tag": "SELECTED",
+            "#text": "{0} inlägg valda"
+          },
+          {
+            "@tag": "SPLIT_DONE",
+            "#text": "{0} inlägg flyttades."
+          },
+          {
+            "@tag": "SUBJECT",
+            "#text": "Rubrik för det nya ämnet:"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Dela ämne"
+          },
+          {
+            "@tag": "TITLE_TT",
+            "#text": "Flytta inlägg från det här ämnet till ett nytt eller annat ämne"
+          }
+        ]
+      },
+      {
         "@name": "SUBSCRIPTIONS",
         "Resource": [
           {
@@ -15829,6 +17013,14 @@
             "#text": "({0} väntar)"
           },
           {
+            "@tag": "CALENDAR",
+            "#text": "Kalender"
+          },
+          {
+            "@tag": "CALENDAR_TITLE",
+            "#text": "Visar ämnenas evenemang i en kalender."
+          },
+          {
             "@tag": "DISABLED_REGISTER",
             "#text": " Nya registreringar är inaktiverade."
           },
@@ -15915,6 +17107,22 @@
           {
             "@tag": "MYALBUMS_TITLE",
             "#text": "Visar sidan Album som visar alla dina album."
+          },
+          {
+            "@tag": "MYDRAFTS",
+            "#text": "Mina utkast"
+          },
+          {
+            "@tag": "MYDRAFTS_TITLE",
+            "#text": "De nya ämnen och svar som du inte har publicerat än"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "Mina bokmärken"
+          },
+          {
+            "@tag": "MYBOOKMARKS_TITLE",
+            "#text": "Inläggen som du har sparat till senare"
           },
           {
             "@tag": "MYNOTIFY_TITLE",
@@ -16136,6 +17344,123 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]I går[/b] kl. {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "WARNUSER",
+        "Resource": [
+          {
+            "@tag": "ACTIVE_POINTS",
+            "#text": "{0} aktiva varningspoäng"
+          },
+          {
+            "@tag": "CONFIRM_REMOVE",
+            "#text": "Ta bort den här varningen? Dess poäng räknas inte längre."
+          },
+          {
+            "@tag": "EXPIRED",
+            "#text": "Utgången"
+          },
+          {
+            "@tag": "EXPIRES_ON",
+            "#text": "Går ut"
+          },
+          {
+            "@tag": "EXPIRE_DAYS",
+            "#text": "Poängen räknas i (dagar)"
+          },
+          {
+            "@tag": "EXPIRE_DAYS_HELP",
+            "#text": "0: poängen räknas alltid."
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Medlemmens varningar"
+          },
+          {
+            "@tag": "MESSAGE_EXPIRES",
+            "#text": "Poängen räknas i {0} dagar."
+          },
+          {
+            "@tag": "MESSAGE_NEVER_EXPIRES",
+            "#text": "Poängen går inte ut."
+          },
+          {
+            "@tag": "MESSAGE_TEXT",
+            "#text": "Du har fått en varning för ditt inlägg i {0}.\n\nOrsak: {1}\nPoäng: {2}. {3}\n\nDu har nu {4} aktiva varningspoäng."
+          },
+          {
+            "@tag": "NEVER_EXPIRES",
+            "#text": "Går aldrig ut"
+          },
+          {
+            "@tag": "NO_REASON",
+            "#text": "Ange orsaken till varningen."
+          },
+          {
+            "@tag": "NO_WARNINGS",
+            "#text": "Medlemmen har inga varningar."
+          },
+          {
+            "@tag": "POINTS",
+            "#text": "Poäng"
+          },
+          {
+            "@tag": "POINTS_BADGE",
+            "#text": "{0} poäng"
+          },
+          {
+            "@tag": "POST_WARNING",
+            "#text": "Varning för det här inlägget: {0} ({1} poäng)"
+          },
+          {
+            "@tag": "POST_WARNING_OWN",
+            "#text": "Du har fått en varning för det här inlägget: {0}"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Orsak"
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Ta bort"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Varningen togs bort."
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Meddela medlemmen i ett privat meddelande"
+          },
+          {
+            "@tag": "SUSPEND_INFO",
+            "#text": "Vid {0} aktiva poäng stängs medlemmen av i {1} dagar."
+          },
+          {
+            "@tag": "SUSPEND_REASON",
+            "#text": "{0} varningspoäng"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Medlemmen varnades och nådde {0} varningspoäng, medlemmen är avstängd till {1}."
+          },
+          {
+            "@tag": "THE_POST",
+            "#text": "Inlägg"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Varna användare"
+          },
+          {
+            "@tag": "WARN",
+            "#text": "Varna"
+          },
+          {
+            "@tag": "WARNED",
+            "#text": "Medlemmen varnades."
           }
         ]
       }

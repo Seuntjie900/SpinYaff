@@ -53,6 +53,10 @@ class SpinYaff.Configuration.BoardSettings
     System.Boolean LogUserDeleted { get; set; }
     System.Boolean LogUserSuspendedUnsuspended { get; set; }
     System.Boolean LogWarning { get; set; }
+    System.Boolean NewMemberNoLinks { get; set; }
+    System.Boolean NewMemberNoPrivateMessages { get; set; }
+    System.Boolean NewMemberNoUploads { get; set; }
+    System.Boolean NewMemberShowNotice { get; set; }
     System.Boolean NoCountForumsInActiveDiscussions { get; set; }
     System.Boolean PasswordRequireDigit { get; set; }
     System.Boolean PasswordRequireLowercase { get; set; }
@@ -112,6 +116,7 @@ class SpinYaff.Configuration.BoardSettings
     System.Int32 AllowedPollChoiceNumber { get; set; }
     System.Int32 AvatarHeight { get; set; }
     System.Int32 AvatarSize { get; set; }
+    System.Int32 AvatarStyle { get; set; }
     System.Int32 AvatarWidth { get; set; }
     System.Int32 BannedUsers { get; set; }
     System.Int32 BoardId { get; set; }
@@ -144,6 +149,9 @@ class SpinYaff.Configuration.BoardSettings
     System.Int32 MessageHistoryDaysToLog { get; set; }
     System.Int32 MessageNotifcationDuration { get; set; }
     System.Int32 MinRequiredPasswordLength { get; set; }
+    System.Int32 NewMemberDays { get; set; }
+    System.Int32 NewMemberPosts { get; set; }
+    System.Int32 NewMemberPostsPerDay { get; set; }
     System.Int32 OnlineStatusCacheTimeout { get; set; }
     System.Int32 PageSizeDefault { get; set; }
     System.Int32 PictureAttachmentDisplayTreshold { get; set; }
@@ -166,6 +174,7 @@ class SpinYaff.Configuration.BoardSettings
     System.Int32 SearchStringMinLength { get; set; }
     System.Int32 SendWelcomeNotificationAfterRegister { get; set; }
     System.Int32 ServerTimeCorrection { get; set; }
+    System.Int32 ShowCalendarTo { get; set; }
     System.Int32 ShowHelpTo { get; set; }
     System.Int32 ShowShareTopicTo { get; set; }
     System.Int32 ShowTeamTo { get; set; }
@@ -177,6 +186,9 @@ class SpinYaff.Configuration.BoardSettings
     System.Int32 TopicsFeedItemsCount { get; set; }
     System.Int32 UpdateSearchIndexEveryXHours { get; set; }
     System.Int32 UserNameMaxLength { get; set; }
+    System.Int32 WarningExpireDays { get; set; }
+    System.Int32 WarningSuspendDays { get; set; }
+    System.Int32 WarningSuspendPoints { get; set; }
     System.String AbuseIpDbApiKey { get; set; }
     System.String AdPost { get; set; }
     System.String AllowedFileExtensions { get; set; }
@@ -245,6 +257,7 @@ class SpinYaff.Core.Context.BoardContext : SpinYaff.Core.Context.UserPageBase, S
     event System.EventHandler<System.EventArgs> AfterInit
     event System.EventHandler<System.EventArgs> BeforeInit
     event System.EventHandler<System.EventArgs> Unload
+    protected override System.Boolean IsUploadBlocked()
     protected override System.Void InitUserAndPage()
     protected virtual System.Void Dispose(System.Boolean disposing)
     static SpinYaff.Core.Context.BoardContext Current { get; }
@@ -303,10 +316,20 @@ abstract class SpinYaff.Core.Context.UserPageBase
     System.String TimeZoneUser { get; }
     System.TimeZoneInfo TimeZoneInfoUser { get; }
     protected ctor()
+    protected virtual System.Boolean IsUploadBlocked()
     protected virtual System.Void InitUserAndPage()
 
 static class SpinYaff.Core.Extensibility.ForumExtensionServiceCollectionExtensions
     static Microsoft.Extensions.DependencyInjection.IServiceCollection AddForumExtension<T>(Microsoft.Extensions.DependencyInjection.IServiceCollection services)
+
+static class SpinYaff.Core.Extensibility.ForumPlugins
+    const System.String DefaultFolder = Plugins
+    static System.Collections.Generic.IEnumerable<SpinYaff.Core.Extensibility.IForumExtension> CreateExtensions()
+    static System.Collections.Generic.IEnumerable<SpinYaff.Core.Extensibility.IForumExtension> CreateExtensions(System.Collections.Generic.IEnumerable<System.Reflection.Assembly> assemblies)
+    static System.Collections.Generic.IEnumerable<System.Reflection.Assembly> Assemblies { get; }
+    static System.Collections.Generic.IReadOnlyList<SpinYaff.Core.Extensibility.Plugin> Load(System.String folder)
+    static System.Collections.Generic.IReadOnlyList<SpinYaff.Core.Extensibility.Plugin> Plugins { get; }
+    static System.String GetFolder(System.String contentRoot, System.String folder)
 
 interface SpinYaff.Core.Extensibility.IExtensionSettingsService
     System.Void Save<TSettings>(TSettings settings, System.Int32? boardId = default)
@@ -341,6 +364,23 @@ interface SpinYaff.Core.Extensibility.IForumExtensionContext : SpinYaff.Types.In
 interface SpinYaff.Core.Extensibility.IForumExtensionDataMigration
     System.String ExtensionName { get; }
     System.Threading.Tasks.Task MigrateAsync(System.Threading.CancellationToken token = default)
+
+class SpinYaff.Core.Extensibility.Plugin : System.IEquatable<SpinYaff.Core.Extensibility.Plugin>
+    System.Reflection.Assembly Assembly { get; init; }
+    System.String Folder { get; init; }
+    System.String Name { get; }
+    System.String WebRootFolder { get; }
+    System.Void Deconstruct(out System.Reflection.Assembly Assembly, out System.String Folder)
+    ctor(System.Reflection.Assembly Assembly, System.String Folder)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Core.Extensibility.Plugin original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Core.Extensibility.Plugin left, SpinYaff.Core.Extensibility.Plugin right)
+    static System.Boolean op_Inequality(SpinYaff.Core.Extensibility.Plugin left, SpinYaff.Core.Extensibility.Plugin right)
+    virtual System.Boolean Equals(SpinYaff.Core.Extensibility.Plugin other)
 
 static class SpinYaff.Core.Extensions.HostingHostBuilderExtensions
     static Microsoft.Extensions.Hosting.IHostBuilder ConfigureYafLogging(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
@@ -565,6 +605,16 @@ enum SpinYaff.Types.Constants.AchievementType
     Reputation = 6
     Topics = 2
 
+enum SpinYaff.Types.Constants.AvatarStyle
+    Bauhaus = 4
+    Face = 7
+    Identicon = 1
+    Marble = 3
+    Pixel = 2
+    Rings = 5
+    Sunset = 6
+    Text = 0
+
 enum SpinYaff.Types.Constants.BotSpamService
     BotScout = 2
     BothServiceMatch = 3
@@ -669,6 +719,7 @@ enum SpinYaff.Types.Constants.ForumPages
     Admin_HostSettings = 44
     Admin_Languages = 82
     Admin_Mail = 58
+    Admin_MailQueue = 125
     Admin_Medals = 59
     Admin_PageAccessEdit = 61
     Admin_PageAccessList = 60
@@ -690,6 +741,7 @@ enum SpinYaff.Types.Constants.ForumPages
     Admin_Users = 56
     Album = 20
     Albums = 21
+    Calendar = 124
     Cookies = 24
     Custom = 117
     DeleteMessage = 12
@@ -713,7 +765,9 @@ enum SpinYaff.Types.Constants.ForumPages
     Index = 0
     Info = 23
     Members = 17
+    MergeTopic = 120
     MessageHistory = 14
+    Moderate_CannedReplies = 123
     Moderate_Forums = 28
     Moderate_Moderate = 27
     Moderate_ReportedPosts = 29
@@ -721,6 +775,8 @@ enum SpinYaff.Types.Constants.ForumPages
     MoveMessage = 13
     MyAccount = 42
     MyAchievements = 114
+    MyBookmarks = 119
+    MyDrafts = 118
     MyFriends = 110
     MyMessages = 111
     MyTopics = 112
@@ -744,9 +800,11 @@ enum SpinYaff.Types.Constants.ForumPages
     ReportPost = 18
     Search = 26
     SiteMap = 8
+    SplitTopic = 121
     Team = 34
     Topics = 3
     UserProfile = 6
+    WarnUser = 122
 
 enum SpinYaff.Types.Constants.ForumRight
     Delete = 8
@@ -772,6 +830,11 @@ enum SpinYaff.Types.Constants.InfoMessage
     RegistrationEmail = 3
     RequiresCookies = 8
     Suspended = 2
+
+enum SpinYaff.Types.Constants.MailQueueStatus
+    Failed = 2
+    Pending = 0
+    Sent = 1
 
 enum SpinYaff.Types.Constants.MessageTypes
     danger = 0
@@ -804,6 +867,7 @@ enum SpinYaff.Types.Constants.SpamService
 enum SpinYaff.Types.Constants.TopicListMode
     Active = 0
     Unanswered = 1
+    Unread = 4
     User = 3
     Watch = 2
 
@@ -1084,6 +1148,7 @@ class SpinYaff.Types.Flags.MessageFlags : SpinYaff.Types.Flags.FlagsBase
     System.Boolean IsReported { get; set; }
     System.Boolean IsReportedSpam { get; set; }
     System.Boolean IsSmilies { get; set; }
+    System.Boolean IsWiki { get; set; }
     System.Boolean NotFormatted { get; set; }
     ctor()
     ctor(SpinYaff.Types.Flags.MessageFlags.Flags flags)
@@ -1103,6 +1168,7 @@ class SpinYaff.Types.Flags.MessageFlags : SpinYaff.Types.Flags.FlagsBase
     IsReported = 128
     IsReportedSpam = 256
     IsSmilies = 4
+    IsWiki = 2048
     NotFormatted = 64
 
 class SpinYaff.Types.Flags.PollFlags : SpinYaff.Types.Flags.FlagsBase
@@ -1511,11 +1577,26 @@ interface SpinYaff.Types.Interfaces.Services.IBoardAdminService
 
 interface SpinYaff.Types.Interfaces.Services.IBoardStatisticsService
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.BoardStat> GetPostStatsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.PostActivity> GetPostActivityAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 days)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Models.User>> GetLatestUsersAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Objects.Model.ActiveUser>> GetRecentVisitorsAsync()
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Objects.Model.LastActive>> GetMostActiveUsersAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
     System.Threading.Tasks.Task<System.Int64> GetMemberCountAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
     System.ValueTuple<System.Int32, System.Int32, System.Int32, System.Int32> GetActiveStats(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+
+interface SpinYaff.Types.Interfaces.Services.IBookmarkService
+    System.Collections.Generic.HashSet<System.Int32> GetTopicBookmarks(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+    System.Threading.Tasks.Task SetNoteAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 bookmarkId, System.String note)
+    System.Threading.Tasks.Task<System.Boolean> DeleteOwnAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 bookmarkId)
+    System.Threading.Tasks.Task<System.Boolean?> ToggleAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.Bookmark, SpinYaff.Types.Models.Message, SpinYaff.Types.Models.Topic, SpinYaff.Types.Models.Forum, SpinYaff.Types.Models.User>>> GetOwnBookmarksAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+
+interface SpinYaff.Types.Interfaces.Services.ICannedReplyService
+    System.Boolean CanUse(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> DeleteAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 id)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> SaveAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32? id, System.String title, System.String text)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Models.CannedReply>> GetRepliesAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    const System.Int32 MaxCount = 100
 
 interface SpinYaff.Types.Interfaces.Services.ICategoryAdminService
     System.Boolean IsBoardCategory(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 categoryId)
@@ -1541,6 +1622,15 @@ interface SpinYaff.Types.Interfaces.Services.IDateTimeService
     System.String FormatDateTimeTopic(System.DateTime dateTime)
     System.String FormatTime(System.DateTime dateTime)
     System.TimeSpan TimeOffset { get; }
+
+interface SpinYaff.Types.Interfaces.Services.IDraftService
+    SpinYaff.Types.Models.Draft GetReplyDraft(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+    SpinYaff.Types.Models.Draft GetTopicDraft(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId)
+    System.Threading.Tasks.Task DeleteReplyDraftAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+    System.Threading.Tasks.Task DeleteTopicDraftAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId)
+    System.Threading.Tasks.Task<SpinYaff.Types.Models.Draft> SaveAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32? forumId, System.Int32? topicId, SpinYaff.Types.Objects.DraftData data)
+    System.Threading.Tasks.Task<System.Boolean> DeleteOwnAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 draftId)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.Draft, SpinYaff.Types.Models.Forum, SpinYaff.Types.Models.Topic>>> GetOwnDraftsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
 
 interface SpinYaff.Types.Interfaces.Services.IEventLogService
     System.Collections.Generic.Dictionary<System.Int32, System.Int32> CountByType(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.DateTime sinceDate, System.DateTime toDate)
@@ -1672,6 +1762,22 @@ interface SpinYaff.Types.Interfaces.Services.IMailAdminService
     System.Collections.Generic.List<System.ValueTuple<System.Int32, System.String, System.Int32>> GetRoles(SpinYaff.Types.Interfaces.Services.IForumActor admin)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Int32>> SendToRoleAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 groupId, System.String subject, System.String body)
 
+interface SpinYaff.Types.Interfaces.Services.IMailQueueAdminService
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.MailQueueOverview> GetOverviewAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 status, System.Int32 pageIndex, System.Int32 pageSize)
+    System.Threading.Tasks.Task<System.Boolean> DeleteAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 id)
+    System.Threading.Tasks.Task<System.Int32> DeleteFailedAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin)
+    System.Threading.Tasks.Task<System.Int32> RetryAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32? id)
+    System.Threading.Tasks.Task<System.ValueTuple<System.Int32, System.DateTime?>> GetWarningsAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin)
+
+interface SpinYaff.Types.Interfaces.Services.IMailQueueProcessor
+    System.Threading.Tasks.Task CleanUpAsync()
+    System.Threading.Tasks.Task<System.Int32> ProcessAsync(System.Threading.CancellationToken cancellationToken = default)
+    System.Void Wake()
+
+interface SpinYaff.Types.Interfaces.Services.IMailSender
+    System.DateTimeOffset? PausedUntil { get; }
+    System.Threading.Tasks.Task SendAsync(System.Collections.Generic.IReadOnlyList<MimeKit.MimeMessage> messages, System.Func<System.Int32, SpinYaff.Types.Objects.MailSendResult, System.Threading.Tasks.Task> onResult, System.Threading.CancellationToken cancellationToken = default)
+
 interface SpinYaff.Types.Interfaces.Services.IMedalAdminService
     SpinYaff.Types.Models.Medal Get(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 medalId)
     SpinYaff.Types.Objects.Commands.Admin.MedalList List(SpinYaff.Types.Interfaces.Services.IForumActor admin)
@@ -1721,6 +1827,8 @@ interface SpinYaff.Types.Interfaces.Services.IMessageReportService
 interface SpinYaff.Types.Interfaces.Services.IModerationService
     System.Threading.Tasks.Task<SpinYaff.Types.Models.Topic> GetMessageTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Boolean>> ApproveMessageAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Int32>> ApproveMessagesAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Collections.Generic.IEnumerable<System.Int32> messageIds)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Int32>> RejectMessagesAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Collections.Generic.IEnumerable<System.Int32> messageIds)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> CopyOverReportedAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> DeleteReportedMessageAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> RejectMessageAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
@@ -1728,6 +1836,7 @@ interface SpinYaff.Types.Interfaces.Services.IModerationService
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> ResolveReportAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> SetUserForumAccessAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 userId, System.Int32 accessMaskId)
     System.Threading.Tasks.Task<System.Boolean> IsTopicInForumAsync(System.Int32 forumId, System.Int32 topicId)
+    System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<System.Int32, SpinYaff.Types.Models.User>> GetAuthorsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Collections.Generic.IEnumerable<System.Int32> userIds)
     System.Threading.Tasks.Task<System.Collections.Generic.IList<SpinYaff.Types.Models.AccessMask>> GetAssignableAccessMasksAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Objects.MessageReporter>> GetReportersAsync(System.Int32 messageId)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Objects.Model.PagedTopic>> GetForumTopicsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 pageIndex, System.Int32 pageSize)
@@ -1735,6 +1844,19 @@ interface SpinYaff.Types.Interfaces.Services.IModerationService
     System.Threading.Tasks.Task<System.Collections.Generic.List<System.Tuple<SpinYaff.Types.Models.Topic, SpinYaff.Types.Models.Message, SpinYaff.Types.Models.User>>> GetUnapprovedAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId)
     System.Threading.Tasks.Task<System.Collections.Generic.List<System.Tuple<SpinYaff.Types.Models.User, SpinYaff.Types.Models.UserForum, SpinYaff.Types.Models.AccessMask>>> GetForumUsersAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32? userId = default)
     System.Threading.Tasks.Task<System.ValueTuple<System.Collections.Generic.List<SpinYaff.Types.Models.Category>, System.Collections.Generic.List<SpinYaff.Types.Objects.Model.ModerateForum>>> GetOverviewAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+
+interface SpinYaff.Types.Interfaces.Services.IPasskeyService
+    System.Boolean IsAvailable { get; }
+    System.Collections.Generic.List<SpinYaff.Types.Objects.PasskeyInfo> GetOwnPasskeys(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Objects.Commands.Accounts.SignInOutcome>> SignInAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.String credentialJson, System.Boolean rememberMe)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.String>> MakeCreationOptionsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> AddAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.String currentPassword, System.String credentialJson, System.String name)
+    System.Threading.Tasks.Task<System.Boolean> RemoveAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 passkeyId)
+    System.Threading.Tasks.Task<System.String> MakeSignInOptionsAsync()
+    const System.Int32 MaxPasskeys = 20
+
+interface SpinYaff.Types.Interfaces.Services.IPersonalDataService
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.PersonalDataArchive> CreateArchiveAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
 
 interface SpinYaff.Types.Interfaces.Services.IPollService
     SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.Topic> RemovePoll(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 pollId)
@@ -1755,6 +1877,7 @@ interface SpinYaff.Types.Interfaces.Services.IPostingService
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Objects.Commands.Posting.PostOutcome>> EditAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Objects.Commands.Posting.EditMessageCommand command, SpinYaff.Types.Objects.Commands.Posting.PostingOptions options = default)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Objects.Commands.Posting.PostOutcome>> QuickReplyAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Objects.Commands.Posting.QuickReplyCommand command)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Objects.Commands.Posting.PostOutcome>> ReplyAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Objects.Commands.Posting.ReplyCommand command, SpinYaff.Types.Objects.Commands.Posting.PostingOptions options = default)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Boolean>> ToggleWikiAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Int32>> SplitToNewTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId, System.Int32 forumId, System.String subject)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> CheckFloodDelayAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.String localizationPage = default)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> RestoreHistoryAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId, System.String edited)
@@ -1800,6 +1923,17 @@ interface SpinYaff.Types.Interfaces.Services.IRecycleBinService
     System.Threading.Tasks.Task<System.Boolean> RestorePostAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 messageId)
     System.Threading.Tasks.Task<System.Boolean> RestoreTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 topicId)
 
+interface SpinYaff.Types.Interfaces.Services.IScheduledTopicService
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.ScheduledTopic>> ScheduleAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Objects.Commands.Posting.NewTopicCommand command, System.DateTime publishAt, System.DateTime? priorityEnd)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.Topic>> PublishNowAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 id)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Int32>> EditAsDraftAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 id)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> SetPriorityEndAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.DateTime? priorityEnd)
+    System.Threading.Tasks.Task<System.Boolean> CanScheduleAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId)
+    System.Threading.Tasks.Task<System.Boolean> DeleteOwnAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 id)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.ScheduledTopic, SpinYaff.Types.Models.Forum>>> GetOwnScheduledAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<System.Int32> EndPrioritiesAsync(System.DateTime now)
+    System.Threading.Tasks.Task<System.Int32> PublishDueAsync(System.DateTime now)
+
 interface SpinYaff.Types.Interfaces.Services.ISubscriptionService
     System.Threading.Tasks.Task DeleteDeviceSubscriptionAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.String device)
     System.Threading.Tasks.Task SaveDeviceSubscriptionAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Models.DeviceSubscription deviceSubscription)
@@ -1820,6 +1954,20 @@ interface SpinYaff.Types.Interfaces.Services.ITheme
     System.String BuildMappedThemePath(System.String filename)
     System.String BuildThemePath(System.String filename)
     System.String ThemeFile { get; }
+
+interface SpinYaff.Types.Interfaces.Services.ITopicEventService
+    SpinYaff.Types.Models.TopicEvent GetEvent(System.Int32 topicId)
+    System.Collections.Generic.List<SpinYaff.Types.Models.User> GetAttendees(System.Int32 eventId)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> SaveAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand command, System.TimeZoneInfo timeZone)
+    System.Threading.Tasks.Task<System.Boolean?> ToggleAttendanceAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.TopicEvent, SpinYaff.Types.Models.Topic, SpinYaff.Types.Models.Forum>>> ListInRangeAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.DateTime from, System.DateTime to)
+    System.Threading.Tasks.Task<System.ValueTuple<SpinYaff.Types.Models.TopicEvent, SpinYaff.Types.Models.Topic>?> GetReadableEventAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+
+interface SpinYaff.Types.Interfaces.Services.ITopicMergeService
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.Topic>> MergeAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 sourceTopicId, System.Int32 targetTopicId, System.Boolean leavePointer, System.Int32 linkDays)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.ValueTuple<SpinYaff.Types.Models.Topic, System.Int32>>> SplitAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Collections.Generic.IList<System.Int32> messageIds, System.Int32 targetTopicId)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.ValueTuple<SpinYaff.Types.Models.Topic, System.Int32>>> SplitToNewTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Collections.Generic.IList<System.Int32> messageIds, System.Int32 forumId, System.String subject)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.Message, SpinYaff.Types.Models.User>>> GetTopicPostsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
 
 interface SpinYaff.Types.Interfaces.Services.ITopicQueryService
     SpinYaff.Types.Models.Message GetMessage(System.Int32 messageId)
@@ -1898,6 +2046,14 @@ interface SpinYaff.Types.Interfaces.Services.IUserMailService
     System.Threading.Tasks.Task<SpinYaff.Types.Models.User> GetRecipientAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> SendToUserAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId, System.String subject, System.String body)
 
+interface SpinYaff.Types.Interfaces.Services.IUserNoteService
+    System.Boolean CanUse(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.User>> AddAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId, System.String note)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.User>> DeleteAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId, System.Int32 noteId)
+    System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<System.Int32, System.Int32>> GetNoteCountsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Collections.Generic.IEnumerable<System.Int32> userIds)
+    System.Threading.Tasks.Task<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.UserNote, SpinYaff.Types.Models.User>>> GetNotesAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId)
+    const System.Int32 MaxLength = 1000
+
 interface SpinYaff.Types.Interfaces.Services.IUserProfileService
     System.Collections.Generic.List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> GetAvatarGallery()
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.Commands.Profiles.SignatureRules> GetSignatureRulesAsync(System.Int32 userId, System.Int32 boardId)
@@ -1913,6 +2069,13 @@ interface SpinYaff.Types.Interfaces.Services.IUserProfileService
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> UpdateBlockOptionsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId, System.Boolean blockPMs, System.Boolean blockEmails, System.Boolean blockFriendRequests)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Models.ProfileDefinition>> GetCustomProfileAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 userId, System.Collections.Generic.IEnumerable<SpinYaff.Types.Models.ProfileCustom> values = default)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Models.User>> GetIgnoredUsersAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+
+interface SpinYaff.Types.Interfaces.Services.IUserWarningService
+    System.Threading.Tasks.Task<SpinYaff.Types.Models.User> GetWarnableAuthorAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.ValueTuple<System.Int32, System.DateTime?>>> WarnAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId, System.String reason, System.Int32 points, System.Int32 expireDays, System.Boolean sendMessage)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> RemoveAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId, System.Int32 warningId)
+    System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<System.Int32, System.Collections.Generic.List<SpinYaff.Types.Models.UserWarning>>> GetTopicWarningsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
+    System.Threading.Tasks.Task<System.ValueTuple<System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.UserWarning, SpinYaff.Types.Models.User>>, System.Int32>> GetWarningsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId)
 
 interface SpinYaff.Types.Interfaces.Services.IWordListAdminService
     SpinYaff.Types.Models.ReplaceWords GetReplaceWord(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 id)
@@ -1931,6 +2094,7 @@ class SpinYaff.Types.Modals.EditProfileDefinitionModal
     System.Boolean ShowInUserInfo { get; set; }
     System.Boolean ShowOnRegisterPage { get; set; }
     System.Int32 Length { get; set; }
+    System.Int32 ViewPermission { get; set; }
     System.Int32? Id { get; set; }
     System.String DataType { get; set; }
     System.String DefaultValue { get; set; }
@@ -2126,12 +2290,27 @@ class SpinYaff.Types.Models.Board : SpinYaff.Types.Interfaces.Data.IEntity, Spin
     System.String Name { get; set; }
     ctor()
 
+class SpinYaff.Types.Models.Bookmark : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.DateTime Created { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 MessageID { get; set; }
+    System.Int32 UserID { get; set; }
+    System.String Note { get; set; }
+    ctor()
+
 class SpinYaff.Types.Models.Buddy : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
     System.Boolean Approved { get; set; }
     System.DateTime Requested { get; set; }
     System.Int32 FromUserID { get; set; }
     System.Int32 ID { get; set; }
     System.Int32 ToUserID { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.CannedReply : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID, SpinYaff.Types.Interfaces.IHaveBoardID
+    System.Int32 BoardID { get; set; }
+    System.Int32 ID { get; set; }
+    System.String Text { get; set; }
+    System.String Title { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.Category : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID, SpinYaff.Types.Interfaces.IHaveBoardID
@@ -2170,6 +2349,24 @@ class SpinYaff.Types.Models.DeviceSubscription : SpinYaff.Types.Interfaces.Data.
     System.String UserAgent { get; set; }
     ctor()
 
+class SpinYaff.Types.Models.Draft : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.DateTime Updated { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 UserID { get; set; }
+    System.Int32? ForumID { get; set; }
+    System.Int32? TopicID { get; set; }
+    System.String Description { get; set; }
+    System.String MessageText { get; set; }
+    System.String Subject { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.EventAttendee : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.DateTime Created { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 TopicEventID { get; set; }
+    System.Int32 UserID { get; set; }
+    ctor()
+
 class SpinYaff.Types.Models.EventLog : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
     SpinYaff.Types.Constants.EventLogTypes EventType { get; set; }
     System.DateTime EventTime { get; set; }
@@ -2205,6 +2402,8 @@ class SpinYaff.Types.Models.Forum : SpinYaff.Types.Interfaces.Data.IEntity, Spin
     System.Int32 NumPosts { get; set; }
     System.Int32 NumTopics { get; set; }
     System.Int32 SortOrder { get; set; }
+    System.Int32? AutoLockDays { get; set; }
+    System.Int32? AutoLockSolvedDays { get; set; }
     System.Int32? LastMessageID { get; set; }
     System.Int32? LastTopicID { get; set; }
     System.Int32? LastUserID { get; set; }
@@ -2319,6 +2518,21 @@ class SpinYaff.Types.Models.IgnoreUser : SpinYaff.Types.Interfaces.Data.IEntity
     System.Int32 UserID { get; set; }
     ctor()
 
+class SpinYaff.Types.Models.MailQueue : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    SpinYaff.Types.Constants.MailQueueStatus QueueStatus { get; }
+    System.DateTime Created { get; set; }
+    System.DateTime NextAttempt { get; set; }
+    System.DateTime? LockedUntil { get; set; }
+    System.DateTime? SentOn { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 Status { get; set; }
+    System.Int32 Tries { get; set; }
+    System.String LastError { get; set; }
+    System.String Message { get; set; }
+    System.String Subject { get; set; }
+    System.String ToEmail { get; set; }
+    ctor()
+
 class SpinYaff.Types.Models.Medal : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID, SpinYaff.Types.Interfaces.IHaveBoardID
     SpinYaff.Types.Flags.MedalFlags MedalFlags { get; set; }
     System.Int32 BoardID { get; set; }
@@ -2419,6 +2633,7 @@ class SpinYaff.Types.Models.ProfileDefinition : SpinYaff.Types.Interfaces.Data.I
     System.Int32 BoardID { get; set; }
     System.Int32 ID { get; set; }
     System.Int32 Length { get; set; }
+    System.Int32 ViewPermission { get; set; }
     System.String DataType { get; set; }
     System.String DefaultValue { get; set; }
     System.String Name { get; set; }
@@ -2461,6 +2676,24 @@ class SpinYaff.Types.Models.ReputationVote : SpinYaff.Types.Interfaces.Data.IEnt
     System.Int32 ReputationToUserID { get; set; }
     ctor()
 
+class SpinYaff.Types.Models.ScheduledTopic : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.Boolean Persistent { get; set; }
+    System.Boolean Watch { get; set; }
+    System.DateTime Created { get; set; }
+    System.DateTime PublishAt { get; set; }
+    System.DateTime? PriorityEnd { get; set; }
+    System.Int16 Priority { get; set; }
+    System.Int32 ForumID { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 UserID { get; set; }
+    System.String Description { get; set; }
+    System.String IP { get; set; }
+    System.String MessageText { get; set; }
+    System.String Styles { get; set; }
+    System.String Subject { get; set; }
+    System.String Tags { get; set; }
+    ctor()
+
 class SpinYaff.Types.Models.SpamWords : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID, SpinYaff.Types.Interfaces.IHaveBoardID
     System.Int32 BoardID { get; set; }
     System.Int32 ID { get; set; }
@@ -2488,6 +2721,7 @@ class SpinYaff.Types.Models.Topic : SpinYaff.Types.Interfaces.Data.IEntity, Spin
     System.DateTime Posted { get; set; }
     System.DateTime? LastPosted { get; set; }
     System.DateTime? LinkDate { get; set; }
+    System.DateTime? PriorityEnd { get; set; }
     System.Int16 Priority { get; set; }
     System.Int32 Flags { get; set; }
     System.Int32 ForumID { get; set; }
@@ -2510,6 +2744,15 @@ class SpinYaff.Types.Models.Topic : SpinYaff.Types.Interfaces.Data.IEntity, Spin
     System.String TopicName { get; set; }
     System.String UserDisplayName { get; set; }
     System.String UserName { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.TopicEvent : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.Boolean AllDay { get; set; }
+    System.DateTime StartDate { get; set; }
+    System.DateTime? EndDate { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 TopicID { get; set; }
+    System.String Location { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.TopicReadTracking : SpinYaff.Types.Interfaces.Data.IEntity
@@ -2613,10 +2856,29 @@ class SpinYaff.Types.Models.UserMedal : SpinYaff.Types.Interfaces.Data.IEntity
     System.String Message { get; set; }
     ctor()
 
+class SpinYaff.Types.Models.UserNote : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.DateTime Created { get; set; }
+    System.Int32 AuthorID { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 UserID { get; set; }
+    System.String Note { get; set; }
+    ctor()
+
 class SpinYaff.Types.Models.UserNotificationPreference : SpinYaff.Types.Interfaces.Data.IEntity
     System.Int32 Channels { get; set; }
     System.Int32 UserID { get; set; }
     System.String TypeKey { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.UserWarning : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.DateTime Created { get; set; }
+    System.DateTime? Expires { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 Points { get; set; }
+    System.Int32 UserID { get; set; }
+    System.Int32 WarnedBy { get; set; }
+    System.Int32? MessageID { get; set; }
+    System.String Reason { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.VAccess : SpinYaff.Types.Interfaces.Data.IEntity
@@ -3059,6 +3321,12 @@ class SpinYaff.Types.Objects.BoardStat
     System.Int32 Users { get; set; }
     ctor()
 
+class SpinYaff.Types.Objects.BookmarkInfo
+    System.Boolean Bookmarked { get; set; }
+    System.String Message { get; set; }
+    System.String Text { get; set; }
+    ctor()
+
 static class SpinYaff.Types.Objects.Commands.Accounts.AccountErrors
     const System.String CreateFailedTag = ACCOUNT_CREATE_FAILED
     static SpinYaff.Types.Objects.ServiceError CreateFailed { get; }
@@ -3458,6 +3726,8 @@ class SpinYaff.Types.Objects.Commands.Admin.SaveForumCommand : System.IEquatable
     System.Collections.Generic.IReadOnlyList<SpinYaff.Types.Objects.GroupAccessMask> Access { get; init; }
     System.Int32 CategoryId { get; init; }
     System.Int32 SortOrder { get; init; }
+    System.Int32? AutoLockDays { get; init; }
+    System.Int32? AutoLockSolvedDays { get; init; }
     System.Int32? Id { get; init; }
     System.Int32? ModeratedPostCount { get; init; }
     System.Int32? ParentId { get; init; }
@@ -3726,6 +3996,24 @@ class SpinYaff.Types.Objects.Commands.Posting.ReplyCommand : System.IEquatable<S
     static System.Boolean op_Inequality(SpinYaff.Types.Objects.Commands.Posting.ReplyCommand left, SpinYaff.Types.Objects.Commands.Posting.ReplyCommand right)
     virtual System.Boolean Equals(SpinYaff.Types.Objects.Commands.Posting.ReplyCommand other)
 
+class SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand : System.IEquatable<SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand>
+    System.Boolean AddEvent { get; init; }
+    System.Boolean AllDay { get; init; }
+    System.DateTime? End { get; init; }
+    System.DateTime? Start { get; init; }
+    System.String Location { get; init; }
+    System.Void Deconstruct(out System.Boolean AddEvent, out System.DateTime? Start, out System.DateTime? End, out System.Boolean AllDay, out System.String Location)
+    ctor(System.Boolean AddEvent, System.DateTime? Start, System.DateTime? End, System.Boolean AllDay, System.String Location)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand left, SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand left, SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.Commands.Posting.TopicEventCommand other)
+
 class SpinYaff.Types.Objects.Commands.Profiles.AvatarUploadOutcome : System.IEquatable<SpinYaff.Types.Objects.Commands.Profiles.AvatarUploadOutcome>
     System.ValueTuple<System.Int32, System.Int32>? ResizedFrom { get; init; }
     System.Void Deconstruct(out System.ValueTuple<System.Int32, System.Int32>? ResizedFrom)
@@ -3797,6 +4085,12 @@ class SpinYaff.Types.Objects.Commands.Profiles.UpdateSettingsCommand : System.IE
     static System.Boolean op_Equality(SpinYaff.Types.Objects.Commands.Profiles.UpdateSettingsCommand left, SpinYaff.Types.Objects.Commands.Profiles.UpdateSettingsCommand right)
     static System.Boolean op_Inequality(SpinYaff.Types.Objects.Commands.Profiles.UpdateSettingsCommand left, SpinYaff.Types.Objects.Commands.Profiles.UpdateSettingsCommand right)
     virtual System.Boolean Equals(SpinYaff.Types.Objects.Commands.Profiles.UpdateSettingsCommand other)
+
+class SpinYaff.Types.Objects.DraftData
+    System.String Description { get; set; }
+    System.String Message { get; set; }
+    System.String Subject { get; set; }
+    ctor()
 
 class SpinYaff.Types.Objects.ExternalBacklink : System.IEquatable<SpinYaff.Types.Objects.ExternalBacklink>
     System.String Text { get; init; }
@@ -3890,6 +4184,44 @@ class SpinYaff.Types.Objects.Language.Resources
     System.String Code { get; set; }
     System.String Language { get; set; }
     ctor()
+
+class SpinYaff.Types.Objects.MailQueueOverview : System.IEquatable<SpinYaff.Types.Objects.MailQueueOverview>
+    System.Collections.Generic.Dictionary<SpinYaff.Types.Constants.MailQueueStatus, System.Int32> Counts { get; init; }
+    System.Collections.Generic.List<SpinYaff.Types.Models.MailQueue> Mails { get; init; }
+    System.DateTime? PausedUntil { get; init; }
+    System.Int32 MaxMailsPerHour { get; init; }
+    System.Int32 SentLastHour { get; init; }
+    System.Int32 Status { get; init; }
+    System.Int32 Total { get; init; }
+    System.Void Deconstruct(out System.Int32 Status, out System.Collections.Generic.List<SpinYaff.Types.Models.MailQueue> Mails, out System.Int32 Total, out System.Collections.Generic.Dictionary<SpinYaff.Types.Constants.MailQueueStatus, System.Int32> Counts, out System.DateTime? PausedUntil, out System.Int32 MaxMailsPerHour, out System.Int32 SentLastHour)
+    ctor(System.Int32 Status, System.Collections.Generic.List<SpinYaff.Types.Models.MailQueue> Mails, System.Int32 Total, System.Collections.Generic.Dictionary<SpinYaff.Types.Constants.MailQueueStatus, System.Int32> Counts, System.DateTime? PausedUntil, System.Int32 MaxMailsPerHour, System.Int32 SentLastHour)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.MailQueueOverview original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.MailQueueOverview left, SpinYaff.Types.Objects.MailQueueOverview right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.MailQueueOverview left, SpinYaff.Types.Objects.MailQueueOverview right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.MailQueueOverview other)
+
+enum SpinYaff.Types.Objects.MailSendOutcome
+    Permanent = 1
+    Sent = 0
+    Temporary = 2
+    Throttled = 3
+
+sealed class SpinYaff.Types.Objects.MailSendResult : System.IEquatable<SpinYaff.Types.Objects.MailSendResult>
+    SpinYaff.Types.Objects.MailSendOutcome Outcome { get; init; }
+    System.Boolean Equals(SpinYaff.Types.Objects.MailSendResult other)
+    System.Exception Error { get; init; }
+    System.Void Deconstruct(out SpinYaff.Types.Objects.MailSendOutcome Outcome, out System.Exception Error)
+    ctor(SpinYaff.Types.Objects.MailSendOutcome Outcome, System.Exception Error = default)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.MailSendResult left, SpinYaff.Types.Objects.MailSendResult right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.MailSendResult left, SpinYaff.Types.Objects.MailSendResult right)
 
 class SpinYaff.Types.Objects.MessageReporter : System.IEquatable<SpinYaff.Types.Objects.MessageReporter>
     SpinYaff.Types.Models.User User { get; init; }
@@ -4091,6 +4423,7 @@ class SpinYaff.Types.Objects.Model.PagedMessage
     System.Int32 UserID { get; set; }
     System.Int32 Views { get; set; }
     System.Int32? AnswerMessageId { get; set; }
+    System.Int32? EditedBy { get; set; }
     System.Int32? PollID { get; set; }
     System.String Avatar { get; set; }
     System.String DeleteReason { get; set; }
@@ -4214,6 +4547,38 @@ class SpinYaff.Types.Objects.ModeratorsForums
     System.String ForumName { get; set; }
     ctor()
 
+class SpinYaff.Types.Objects.PasskeyInfo : System.IEquatable<SpinYaff.Types.Objects.PasskeyInfo>
+    System.DateTime Created { get; init; }
+    System.DateTime? LastUsed { get; init; }
+    System.Int32 ID { get; init; }
+    System.String Name { get; init; }
+    System.Void Deconstruct(out System.Int32 ID, out System.String Name, out System.DateTime Created, out System.DateTime? LastUsed)
+    ctor(System.Int32 ID, System.String Name, System.DateTime Created, System.DateTime? LastUsed)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.PasskeyInfo original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.PasskeyInfo left, SpinYaff.Types.Objects.PasskeyInfo right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.PasskeyInfo left, SpinYaff.Types.Objects.PasskeyInfo right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.PasskeyInfo other)
+
+class SpinYaff.Types.Objects.PersonalDataArchive : System.IEquatable<SpinYaff.Types.Objects.PersonalDataArchive>
+    System.Byte[] Content { get; init; }
+    System.String FileName { get; init; }
+    System.Void Deconstruct(out System.Byte[] Content, out System.String FileName)
+    ctor(System.Byte[] Content, System.String FileName)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.PersonalDataArchive original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.PersonalDataArchive left, SpinYaff.Types.Objects.PersonalDataArchive right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.PersonalDataArchive left, SpinYaff.Types.Objects.PersonalDataArchive right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.PersonalDataArchive other)
+
 class SpinYaff.Types.Objects.PollVoteResult : System.IEquatable<SpinYaff.Types.Objects.PollVoteResult>
     SpinYaff.Types.Models.Topic Topic { get; init; }
     System.String WarningTag { get; init; }
@@ -4228,6 +4593,23 @@ class SpinYaff.Types.Objects.PollVoteResult : System.IEquatable<SpinYaff.Types.O
     static System.Boolean op_Equality(SpinYaff.Types.Objects.PollVoteResult left, SpinYaff.Types.Objects.PollVoteResult right)
     static System.Boolean op_Inequality(SpinYaff.Types.Objects.PollVoteResult left, SpinYaff.Types.Objects.PollVoteResult right)
     virtual System.Boolean Equals(SpinYaff.Types.Objects.PollVoteResult other)
+
+class SpinYaff.Types.Objects.PostActivity : System.IEquatable<SpinYaff.Types.Objects.PostActivity>
+    System.Collections.Generic.List<SpinYaff.Types.Objects.StatsData> TopForums { get; init; }
+    System.Collections.Generic.List<System.Int32> Posts { get; init; }
+    System.Collections.Generic.List<System.Int32> Topics { get; init; }
+    System.DateTime FirstDay { get; init; }
+    System.Void Deconstruct(out System.DateTime FirstDay, out System.Collections.Generic.List<System.Int32> Posts, out System.Collections.Generic.List<System.Int32> Topics, out System.Collections.Generic.List<SpinYaff.Types.Objects.StatsData> TopForums)
+    ctor(System.DateTime FirstDay, System.Collections.Generic.List<System.Int32> Posts, System.Collections.Generic.List<System.Int32> Topics, System.Collections.Generic.List<SpinYaff.Types.Objects.StatsData> TopForums)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.PostActivity original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.PostActivity left, SpinYaff.Types.Objects.PostActivity right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.PostActivity left, SpinYaff.Types.Objects.PostActivity right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.PostActivity other)
 
 class SpinYaff.Types.Objects.PushNotification
     SpinYaff.Types.Objects.PushNotificationAction Actions { get; set; }

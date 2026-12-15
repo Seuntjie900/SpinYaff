@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 Bjï¿½rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -25,9 +25,11 @@
 namespace SpinYaff.Pages.Moderate;
 
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 
 using SpinYaff.Core.Extensions;
+using SpinYaff.Types.Models;
 using SpinYaff.Types.Objects.Model;
 
 /// <summary>
@@ -47,6 +49,15 @@ public class ReportedPostsModel : ModerateForumPage
     /// Gets or sets the reported.
     /// </summary>
     public List<ReportedMessage> Reported { get; set; }
+
+    /// <summary>
+    /// Gets or sets the number of moderator notes about the authors (only authors with notes).
+    /// </summary>
+    public Dictionary<int, int> NoteCounts { get; set; } = [];
+
+    /// Gets or sets the authors of the reported posts.
+    /// </summary>
+    public Dictionary<int, User> Authors { get; set; } = [];
 
     /// <summary>
     /// Only moderators of the forum and admins, and the forum must exist (the page failed without a forum).
@@ -137,8 +148,8 @@ public class ReportedPostsModel : ModerateForumPage
         // tell user message was deleted
         this.PageBoardContext.SessionNotify(this.GetText("DELETED"), MessageTypes.info);
 
-        // bind data
-        return await this.BindDataAsync(this.PageBoardContext.PageForumID);
+        // redirect: the notice shows at once and a reload does not send the form again
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_ReportedPosts, new { f = this.PageBoardContext.PageForumID });
     }
 
     /// <summary>
@@ -162,8 +173,8 @@ public class ReportedPostsModel : ModerateForumPage
         // tell user message was flagged as resolved
         this.PageBoardContext.SessionNotify(this.GetText("RESOLVEDFEEDBACK"), MessageTypes.success);
 
-        // bind data
-        return await this.BindDataAsync(this.PageBoardContext.PageForumID);
+        // redirect: the notice shows at once and a reload does not send the form again
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Moderate_ReportedPosts, new { f = this.PageBoardContext.PageForumID });
     }
 
     /// <summary>
@@ -227,6 +238,15 @@ public class ReportedPostsModel : ModerateForumPage
         }
 
         this.Reported = reported;
+
+        this.NoteCounts = await this.Get<IUserNoteService>().GetNoteCountsAsync(
+            this.Get<ICurrentForumUser>(),
+            reported.Select(r => r.UserID));
+
+        this.Authors = await this.Get<IModerationService>().GetAuthorsAsync(
+                           this.Get<ICurrentForumUser>(),
+                           f,
+                           reported.Select(r => r.UserID));
 
         return this.Page();
     }

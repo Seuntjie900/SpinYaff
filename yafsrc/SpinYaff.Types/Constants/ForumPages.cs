@@ -616,7 +616,47 @@ public enum ForumPages
 
     /// <summary>
     /// A custom page (of an extension or a website), its identity is its <see cref="SpinYaff.Types.Pages.PageKey"/>.
-    /// Keep it the last value, the values of the forum pages must not change.
+    /// The values never change (compiled extensions use them): new pages are added after it.
     /// </summary>
-    Custom
+    Custom,
+
+    /// <summary>
+    /// The My Drafts page.
+    /// </summary>
+    MyDrafts,
+
+    /// <summary>
+    /// The My Bookmarks page.
+    /// </summary>
+    MyBookmarks,
+
+    /// <summary>
+    /// The page that merges a topic into another topic (moderators).
+    /// </summary>
+    MergeTopic,
+
+    /// <summary>
+    /// The page that splits posts of a topic into a new or another topic (moderators).
+    /// </summary>
+    SplitTopic,
+
+    /// <summary>
+    /// The page that warns the author of a post (moderators).
+    /// </summary>
+    WarnUser,
+
+    /// <summary>
+    /// The canned replies of the moderators.
+    /// </summary>
+    Moderate_CannedReplies,
+
+    /// <summary>
+    /// The Calendar page (the events of the topics).
+    /// </summary>
+    Calendar,
+
+    /// <summary>
+    /// The Admin mail queue page (host admin).
+    /// </summary>
+    Admin_MailQueue
 }

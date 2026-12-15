@@ -171,3 +171,13 @@ public static class PostingErrors
     /// </summary>
     public const string SpamUserDeleted = "SPAM_USER_DELETED";
 }
+
+/// <summary>
+/// The event of a topic (the fields of the new topic and edit page; upstream YAF.NET 84ebda62ac).
+/// </summary>
+/// <param name="AddEvent">The topic has an event (otherwise an event is removed).</param>
+/// <param name="Start">The start in the time of the member (all day: the first day).</param>
+/// <param name="End">The end in the time of the member (all day: the last day), or <c>null</c>.</param>
+/// <param name="AllDay">The event lasts whole days.</param>
+/// <param name="Location">The location (an address or a link).</param>
+public record TopicEventCommand(bool AddEvent, System.DateTime? Start, System.DateTime? End, bool AllDay, string Location);
