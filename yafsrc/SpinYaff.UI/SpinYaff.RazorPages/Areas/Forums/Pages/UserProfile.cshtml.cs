@@ -395,7 +395,11 @@ public class UserProfileModel : ForumPage
 
         this.ShowSocialMediaCard = this.BlogUrl.IsSet();
 
-        this.CustomProfile = this.Get<IMemberQueryService>().GetCustomProfile(this.CombinedUser.Item1.ID);
+        // only the fields the current user may see (the view permission of the field, the own values always)
+        var permissions = this.Get<IPermissions>();
+
+        this.CustomProfile = [.. this.Get<IMemberQueryService>().GetCustomProfile(this.CombinedUser.Item1.ID)
+            .Where(x => permissions.CanViewProfileField(x.Item2, this.CombinedUser.Item1.ID))];
 
         // no contact buttons on the own profile and for guests (a guest can't send messages or emails)
         if (this.CombinedUser.Item1.ID == this.PageBoardContext.PageUserID || this.PageBoardContext.IsGuest)

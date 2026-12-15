@@ -14,7 +14,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261215073823_MailQueue";
+    public override string LastMigrationId => "20261215083511_ProfileFieldVisibility";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -2289,6 +2289,11 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("INTEGER")
                     .HasDefaultValue(false)
                     .HasColumnOrder(8);
+
+                b.Property<int>("ViewPermission")
+                    .HasColumnType("INTEGER")
+                    .HasDefaultValue(2)
+                    .HasColumnOrder(10);
 
                 b.HasKey("ID")
                     .HasName("PK_{YafQ}ProfileDefinition");

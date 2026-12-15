@@ -80,4 +80,10 @@ public class ProfileDefinition : IEntity, IHaveID, IHaveBoardID
     /// </summary>
     /// <value>The value.</value>
     public string Value { get; set; }
+
+    /// <summary>
+    /// Gets or sets who sees the value of the field in the profile and in the user info of the posts (a
+    /// <see cref="SpinYaff.Types.Constants.ViewPermissions"/> value, default: everyone). The member and the admins always see it.
+    /// </summary>
+    public int ViewPermission { get; set; } = 2;
 }

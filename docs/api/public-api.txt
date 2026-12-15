@@ -2065,6 +2065,7 @@ class SpinYaff.Types.Modals.EditProfileDefinitionModal
     System.Boolean ShowInUserInfo { get; set; }
     System.Boolean ShowOnRegisterPage { get; set; }
     System.Int32 Length { get; set; }
+    System.Int32 ViewPermission { get; set; }
     System.Int32? Id { get; set; }
     System.String DataType { get; set; }
     System.String DefaultValue { get; set; }
@@ -2603,6 +2604,7 @@ class SpinYaff.Types.Models.ProfileDefinition : SpinYaff.Types.Interfaces.Data.I
     System.Int32 BoardID { get; set; }
     System.Int32 ID { get; set; }
     System.Int32 Length { get; set; }
+    System.Int32 ViewPermission { get; set; }
     System.String DataType { get; set; }
     System.String DefaultValue { get; set; }
     System.String Name { get; set; }

@@ -515,6 +515,9 @@ internal static class LegacyModelAttributes
         Property(typeof(global::SpinYaff.Types.Models.Forum), "ForumFlags").AddAttributes(
             new global::ServiceStack.DataAnnotations.IgnoreAttribute());
 
+        // the view permission of the custom profile fields is added by the EF migration ProfileFieldVisibility
+        Property(typeof(global::SpinYaff.Types.Models.ProfileDefinition), "ViewPermission").AddAttributes(
+            new global::ServiceStack.DataAnnotations.IgnoreAttribute());
         // the auto-lock columns are added by the EF migration AutoLock after the legacy upgrade (upstream fixed the
         // same failure in 7953d72c16: the old upgrade steps read the forums before the columns existed)
         Property(typeof(global::SpinYaff.Types.Models.Forum), "AutoLockDays").AddAttributes(
