@@ -53,6 +53,10 @@ class SpinYaff.Configuration.BoardSettings
     System.Boolean LogUserDeleted { get; set; }
     System.Boolean LogUserSuspendedUnsuspended { get; set; }
     System.Boolean LogWarning { get; set; }
+    System.Boolean NewMemberNoLinks { get; set; }
+    System.Boolean NewMemberNoPrivateMessages { get; set; }
+    System.Boolean NewMemberNoUploads { get; set; }
+    System.Boolean NewMemberShowNotice { get; set; }
     System.Boolean NoCountForumsInActiveDiscussions { get; set; }
     System.Boolean PasswordRequireDigit { get; set; }
     System.Boolean PasswordRequireLowercase { get; set; }
@@ -144,6 +148,9 @@ class SpinYaff.Configuration.BoardSettings
     System.Int32 MessageHistoryDaysToLog { get; set; }
     System.Int32 MessageNotifcationDuration { get; set; }
     System.Int32 MinRequiredPasswordLength { get; set; }
+    System.Int32 NewMemberDays { get; set; }
+    System.Int32 NewMemberPosts { get; set; }
+    System.Int32 NewMemberPostsPerDay { get; set; }
     System.Int32 OnlineStatusCacheTimeout { get; set; }
     System.Int32 PageSizeDefault { get; set; }
     System.Int32 PictureAttachmentDisplayTreshold { get; set; }
@@ -249,6 +256,7 @@ class SpinYaff.Core.Context.BoardContext : SpinYaff.Core.Context.UserPageBase, S
     event System.EventHandler<System.EventArgs> AfterInit
     event System.EventHandler<System.EventArgs> BeforeInit
     event System.EventHandler<System.EventArgs> Unload
+    protected override System.Boolean IsUploadBlocked()
     protected override System.Void InitUserAndPage()
     protected virtual System.Void Dispose(System.Boolean disposing)
     static SpinYaff.Core.Context.BoardContext Current { get; }
@@ -307,6 +315,7 @@ abstract class SpinYaff.Core.Context.UserPageBase
     System.String TimeZoneUser { get; }
     System.TimeZoneInfo TimeZoneInfoUser { get; }
     protected ctor()
+    protected virtual System.Boolean IsUploadBlocked()
     protected virtual System.Void InitUserAndPage()
 
 static class SpinYaff.Core.Extensibility.ForumExtensionServiceCollectionExtensions

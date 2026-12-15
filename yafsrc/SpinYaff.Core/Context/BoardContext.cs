@@ -32,6 +32,7 @@ using System.ComponentModel;
 
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
+using SpinYaff.Core.Helpers;
 using SpinYaff.Configuration.Pattern;
 using SpinYaff.Core.BasePages;
 using SpinYaff.Core.Model;
@@ -94,6 +95,12 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
         get => this.Get<BoardSettings>();
 
         set => this.Get<CurrentBoardSettings>().Instance = value;
+    }
+
+    /// <inheritdoc />
+    protected override bool IsUploadBlocked()
+    {
+        return NewMemberHelper.UploadsBlocked(this);
     }
 
     /// <summary>

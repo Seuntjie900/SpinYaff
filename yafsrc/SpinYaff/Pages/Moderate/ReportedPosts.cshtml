@@ -51,17 +51,10 @@
                              src="@(Model.Get<IAvatars>().GetAvatarUrlForUser(report.UserID, null, false))" />
                         <div>
                             @Html.UserLink(report.UserID, authorName, report.Suspended, report.UserStyle)
-                            @if (Model.NoteCounts.GetValueOrDefault(report.UserID) is > 0 and var notes)
-                            {
-                                <a class="badge text-bg-warning ms-1 text-decoration-none"
-                                   href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.UserProfile, new { u = report.UserID, name = authorName }))#UserNotes">
-                                    @Html.Icon("note-sticky")@(string.Format(Model.GetText("MODERATE_FORUM", "NOTES_COUNT"), notes))
-                                </a>
-                            }
                             <div class="small text-body-secondary">
                                 @Html.Icon("clock")@Html.Raw(Model.Get<IDateTimeService>().FormatDateTimeTopic(report.Posted))
                             </div>
-                            @await Html.PartialAsync("_ModerateAuthorInfo", (Model.Authors.GetValueOrDefault(report.UserID), (string)null))
+                            @await Html.PartialAsync("_ModerateAuthorInfo", (Model.Authors.GetValueOrDefault(report.UserID), (string)null, Model.NoteCounts.GetValueOrDefault(report.UserID)))
                         </div>
                         @if (Model.PageBoardContext.IsAdmin)
                         {

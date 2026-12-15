@@ -224,6 +224,12 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
 
         var guestName = validation.GuestName;
 
+        // the limits of a new member (links, posts a day)
+        if (this.NewMemberFailure(actor, command.Body, true) is { } newMember)
+        {
+            return ServiceResult<PostOutcome>.From(newMember);
+        }
+
         if (!options.SkipFloodCheck)
         {
             var flood = this.CheckFloodDelay(actor, rights, TopicPage);
@@ -394,6 +400,12 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
 
         var guestName = validation.GuestName;
 
+        // the limits of a new member (links, posts a day)
+        if (this.NewMemberFailure(actor, command.Body, true) is { } newMember)
+        {
+            return ServiceResult<PostOutcome>.From(newMember);
+        }
+
         if (!options.SkipFloodCheck)
         {
             var flood = this.CheckFloodDelay(actor, rights, MessagePage);
@@ -530,6 +542,12 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
             return ServiceResult<PostOutcome>.From(ServiceResult.Fail(MessagePage, "ISEXCEEDED"));
         }
 
+        // the limits of a new member (links, posts a day)
+        if (this.NewMemberFailure(actor, command.Body, true) is { } newMember)
+        {
+            return ServiceResult<PostOutcome>.From(newMember);
+        }
+
         var flood = this.CheckFloodDelay(actor, rights, MessagePage);
 
         if (!flood.Succeeded)
@@ -654,6 +672,12 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
         if (result.Succeeded)
         {
             result = this.ValidateEditSubject(actor, command, message, topic, rights);
+        }
+
+        // a new member can not add links by editing (the post is no new post)
+        if (result.Succeeded && this.NewMemberFailure(actor, command.Body, false) is { } newMemberEdit)
+        {
+            result = newMemberEdit;
         }
 
         if (!result.Succeeded)
@@ -1030,6 +1054,31 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
         }
 
         return ServiceResult.Ok();
+    }
+
+    /// <summary>
+    /// The failure of a post of a new member: links, or too many posts in the last 24 hours (upstream YAF.NET
+    /// 63f1b9ead1).
+    /// </summary>
+    /// <param name="actor">The author.</param>
+    /// <param name="body">The text.</param>
+    /// <param name="newPost">A new post (not an edit).</param>
+    /// <returns>The failure, or <c>null</c>.</returns>
+    private ServiceResult NewMemberFailure(IForumActor actor, string body, bool newPost)
+    {
+        var userId = actor.UserId;
+
+        return NewMemberHelper.CheckPostOf(
+            actor,
+            this.BoardSettings,
+            body,
+            newPost,
+            () =>
+                {
+                    var since = DateTime.UtcNow.AddDays(-1);
+
+                    return (int)this.GetRepository<Message>().Count(m => m.UserID == userId && m.Posted > since);
+                });
     }
 
     /// <summary>

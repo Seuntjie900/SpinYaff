@@ -91,7 +91,17 @@ public abstract class UserPageBase
     /// <summary>
     ///   Gets a value indicating whether the current user can upload attachments (True).
     /// </summary>
-    public bool UploadAccess => this.PageData.Item2.Item1.UploadAccess;
+    public bool UploadAccess => this.PageData.Item2.Item1.UploadAccess && !this.IsUploadBlocked();
+
+    /// <summary>
+    /// Checks if the uploads of the user are blocked although the forum allows them (a new member; upstream YAF.NET
+    /// 63f1b9ead1).
+    /// </summary>
+    /// <returns><c>true</c> if the uploads are blocked.</returns>
+    protected virtual bool IsUploadBlocked()
+    {
+        return false;
+    }
 
     /// <summary>
     ///   Gets a value indicating whether the current user has access to vote on polls in the current forum (True).
