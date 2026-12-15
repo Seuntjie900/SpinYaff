@@ -15,7 +15,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261214182907_TopicEvents";
+    public override string LastMigrationId => "20261215073836_MailQueue";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1770,6 +1770,71 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .HasName("PK_{YafQ}IgnoreUser");
 
                 b.ToTable("{YafQ}IgnoreUser");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.MailQueue", b =>
+            {
+                b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("MailQueueID")
+                    .HasColumnOrder(0);
+
+                b.Property<DateTime>("Created")
+                    .HasColumnType("datetime")
+                    .HasColumnOrder(1);
+
+                b.Property<string>("LastError")
+                    .HasMaxLength(1000)
+                    .HasColumnType("nvarchar(1000)")
+                    .HasColumnOrder(9);
+
+                b.Property<DateTime?>("LockedUntil")
+                    .HasColumnType("datetime")
+                    .HasColumnOrder(4);
+
+                b.Property<string>("Message")
+                    .HasColumnType("longtext")
+                    .HasColumnOrder(8)
+                    .HasAnnotation("Yaf:MaxText", true);
+
+                b.Property<DateTime>("NextAttempt")
+                    .HasColumnType("datetime")
+                    .HasColumnOrder(3);
+
+                b.Property<DateTime?>("SentOn")
+                    .HasColumnType("datetime")
+                    .HasColumnOrder(10);
+
+                b.Property<int>("Status")
+                    .HasColumnType("int")
+                    .HasColumnOrder(2)
+                    .HasDefaultValueSql("0");
+
+                b.Property<string>("Subject")
+                    .HasMaxLength(255)
+                    .HasColumnType("nvarchar(255)")
+                    .HasColumnOrder(7);
+
+                b.Property<string>("ToEmail")
+                    .IsRequired()
+                    .HasMaxLength(255)
+                    .HasColumnType("nvarchar(255)")
+                    .HasColumnOrder(6);
+
+                b.Property<int>("Tries")
+                    .HasColumnType("int")
+                    .HasColumnOrder(5)
+                    .HasDefaultValueSql("0");
+
+                b.HasKey("ID")
+                    .HasName("PK_{YafQ}MailQueue");
+
+                b.HasIndex(new[] { "NextAttempt" }, "idx_mailqueue_nextattempt");
+
+                b.HasIndex(new[] { "Status" }, "idx_mailqueue_status");
+
+                b.ToTable("{YafQ}MailQueue");
             });
 
         modelBuilder.Entity("SpinYaff.Types.Models.Medal", b =>

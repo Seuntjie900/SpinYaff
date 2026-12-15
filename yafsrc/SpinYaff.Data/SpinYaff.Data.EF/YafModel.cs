@@ -77,6 +77,7 @@ internal static class YafModel
         modelBuilder.ApplyConfiguration(new GroupPageAccessConfiguration(names));
         modelBuilder.ApplyConfiguration(new ExternalLinkConfiguration(names));
         modelBuilder.ApplyConfiguration(new UserNotificationPreferenceConfiguration(names));
+        modelBuilder.ApplyConfiguration(new MailQueueConfiguration(names));
         modelBuilder.ApplyConfiguration(new TopicEventConfiguration(names));
         modelBuilder.ApplyConfiguration(new EventAttendeeConfiguration(names));
         modelBuilder.ApplyConfiguration(new ScheduledTopicConfiguration(names));
