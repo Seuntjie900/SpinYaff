@@ -272,6 +272,19 @@ public class EditSettingsModel : ProfilePage
     }
 
     /// <summary>
+    /// Downloads the data the forum keeps about the member (a ZIP file with the data as JSON and the uploaded files).
+    /// </summary>
+    /// <returns>The ZIP file.</returns>
+    public async Task<IActionResult> OnPostExportDataAsync()
+    {
+        var archive = await this.Get<IPersonalDataService>().CreateArchiveAsync(this.Get<ICurrentForumUser>());
+
+        return archive is null
+                   ? this.Get<ILinkBuilder>().AccessDenied()
+                   : this.File(archive.Content, "application/zip", archive.FileName);
+    }
+
+    /// <summary>
     /// The options of the browser to add a passkey (JSON).
     /// </summary>
     /// <returns>The options.</returns>
