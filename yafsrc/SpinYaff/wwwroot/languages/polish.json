@@ -5602,6 +5602,10 @@
             "#text": "Ustawienia powiadomień systemowych"
           },
           {
+            "@tag": "HEADER_NEW_MEMBERS",
+            "#text": "Nowi użytkownicy"
+          },
+          {
             "@tag": "HEADER_PASSWORD",
             "#text": "Ustawienia siły hasła"
           },
@@ -5972,6 +5976,66 @@
           {
             "@tag": "NAME_LENGTH_HELP",
             "#text": "Maksymalna dozwolona długość nazwy użytkownika lub nazwy wyświetlanej."
+          },
+          {
+            "@tag": "NEW_MEMBERS_INFO",
+            "#text": "Ograniczenia dla nowych użytkowników przeciw botom i spamerom. Administratorzy i moderatorzy nigdy nie są nowi. Przy 0 dla postów i dni nikt nie jest nowy, a ograniczenia są wyłączone."
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS",
+            "#text": "Nowy przez dni:"
+          },
+          {
+            "@tag": "NEW_MEMBER_DAYS_HELP",
+            "#text": "Użytkownik jest nowy przez tyle dni po rejestracji (0: dni się nie liczą)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE",
+            "#text": "Pokaż ograniczenia:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NOTICE_HELP",
+            "#text": "Nowi użytkownicy widzą na górze stron swoje ograniczenia i kiedy się skończą (mogą ukryć komunikat do następnej wizyty)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS",
+            "#text": "Bez linków:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_LINKS_HELP",
+            "#text": "Nowi użytkownicy nie mogą publikować linków ani obrazów z innych stron (w postach i podpisie)."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM",
+            "#text": "Bez prywatnych wiadomości:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_PM_HELP",
+            "#text": "Nowi użytkownicy nie mogą wysyłać prywatnych wiadomości."
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS",
+            "#text": "Bez przesyłania plików:"
+          },
+          {
+            "@tag": "NEW_MEMBER_NO_UPLOADS_HELP",
+            "#text": "Nowi użytkownicy nie mogą przesyłać załączników."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS",
+            "#text": "Nowy do liczby postów:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_HELP",
+            "#text": "Użytkownik jest nowy, dopóki ma mniej postów niż ta liczba (0: posty się nie liczą)."
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY",
+            "#text": "Postów dziennie:"
+          },
+          {
+            "@tag": "NEW_MEMBER_POSTS_PER_DAY_HELP",
+            "#text": "Największa liczba tematów i odpowiedzi, jaką nowy użytkownik może napisać w ciągu 24 godzin (0: bez limitu)."
           },
           {
             "@tag": "NOFOLLOW_LINKTAGS",
@@ -13930,6 +13994,10 @@
             "#text": "Post został zmieniony!"
           },
           {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nowy użytkownik"
+          },
+          {
             "@tag": "NOTES_COUNT",
             "#text": "Notatki: {0}"
           },
@@ -14195,6 +14263,79 @@
           {
             "@tag": "WATCHTOPICS",
             "#text": "Obserwowane tematy"
+          }
+        ]
+      },
+      {
+        "@name": "NEW_MEMBER",
+        "Resource": [
+          {
+            "@tag": "NO_LINKS",
+            "#text": "Jako nowy użytkownik nie możesz jeszcze publikować linków ani obrazów z innych stron. Usuń je."
+          },
+          {
+            "@tag": "NOTICE_CLOSE",
+            "#text": "Ukryj do następnej wizyty"
+          },
+          {
+            "@tag": "NOTICE_ENDS_BOTH",
+            "#text": "Ograniczenia skończą się, gdy będziesz mieć {0} wpisów (masz {1}), ale nie przed {2}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_DAYS",
+            "#text": "Ograniczenia skończą się {0}."
+          },
+          {
+            "@tag": "NOTICE_ENDS_POSTS",
+            "#text": "Ograniczenia skończą się, gdy będziesz mieć {0} wpisów (masz {1})."
+          },
+          {
+            "@tag": "NOTICE_KICKER",
+            "#text": "Nowy użytkownik"
+          },
+          {
+            "@tag": "NOTICE_LINKS",
+            "#text": "Nie publikuj jeszcze linków ani obrazków z innych stron, wpis z linkiem zostanie odrzucony. Dotyczy to także twojego podpisu."
+          },
+          {
+            "@tag": "NOTICE_LINKS_TITLE",
+            "#text": "Jeszcze bez linków"
+          },
+          {
+            "@tag": "NOTICE_NO_WARNING",
+            "#text": "To nie jest ostrzeżenie i nie zrobiłeś nic złego. Każdy nowy użytkownik widzi ten komunikat."
+          },
+          {
+            "@tag": "NOTICE_PM",
+            "#text": "Prywatne wiadomości do innych użytkowników wyślesz, gdy nie będziesz już nowy."
+          },
+          {
+            "@tag": "NOTICE_PM_TITLE",
+            "#text": "Jeszcze bez prywatnych wiadomości"
+          },
+          {
+            "@tag": "NOTICE_POSTS",
+            "#text": "Możesz napisać {0} tematów i odpowiedzi w ciągu 24 godzin. W tej chwili zostało ci {1}."
+          },
+          {
+            "@tag": "NOTICE_POSTS_TITLE",
+            "#text": "{0} wpisów dziennie"
+          },
+          {
+            "@tag": "NOTICE_TITLE",
+            "#text": "Witaj, {0}! Dopóki jesteś nowy, obowiązuje kilka ograniczeń"
+          },
+          {
+            "@tag": "NOTICE_UPLOADS",
+            "#text": "Pliki do swoich wpisów prześlesz, gdy nie będziesz już nowy."
+          },
+          {
+            "@tag": "NOTICE_UPLOADS_TITLE",
+            "#text": "Jeszcze bez załączników"
+          },
+          {
+            "@tag": "POSTS_PER_DAY",
+            "#text": "Jako nowy użytkownik możesz napisać {0} postów w ciągu 24 godzin. Spróbuj ponownie później."
           }
         ]
       },

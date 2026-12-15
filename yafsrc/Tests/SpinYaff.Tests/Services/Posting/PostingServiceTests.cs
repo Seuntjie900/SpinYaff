@@ -484,6 +484,40 @@ public class PostingServiceTests : ServiceTestBase
     }
 
     [Test]
+    [Description("A new member posts no links (also not by editing) and only the posts a day of the board; moderators are never new")]
+    public async Task New_Member_Limits_Test()
+    {
+        this.Board.BoardSettings.NewMemberPosts = 10;
+        this.Board.BoardSettings.NewMemberNoLinks = true;
+        this.Board.BoardSettings.NewMemberPostsPerDay = 1;
+
+        var withLink = new ReplyCommand(this.topicId, null, "see https://example.com", false, false, null);
+
+        var refused = await this.Service.ReplyAsync(this.Actors.Member, withLink);
+
+        refused.Succeeded.Should().BeFalse();
+        refused.Error.Tag.Should().Be("NO_LINKS");
+
+        (await this.Service.ReplyAsync(this.Actors.Moderator, withLink)).Succeeded.Should().BeTrue("moderators are never new members");
+
+        // the member wrote the first post of the topic today: the posts a day are used up
+        var perDay = await this.Service.ReplyAsync(this.Actors.Member, this.Reply());
+
+        perDay.Succeeded.Should().BeFalse();
+        perDay.Error.Tag.Should().Be("POSTS_PER_DAY");
+
+        this.Database.AddForumAccess(this.Actors.MemberId, this.Actors.ForumId, AccessFlags.Flags.EditAccess);
+        var messageId = this.Board.Current.GetRepository<Message>().GetSingle(m => m.TopicID == this.topicId && m.UserID == this.Actors.MemberId).ID;
+
+        var edit = await this.Service.EditAsync(
+                       this.Actors.Member,
+                       new EditMessageCommand(messageId, "Existing topic", null, null, "now with www.example.com", 0, "typo", false, false, null, null));
+
+        edit.Succeeded.Should().BeFalse();
+        edit.Error.Tag.Should().Be("NO_LINKS");
+    }
+
+    [Test]
     public async Task Edit_Needs_The_Edit_Access()
     {
         var messageId = this.Board.Current.GetRepository<Message>().GetSingle(m => m.TopicID == this.topicId).ID;
