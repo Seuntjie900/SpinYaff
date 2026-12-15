@@ -55,6 +55,18 @@ public sealed class ContentExtension : IForumExtension
 `ConfigureServices` gets the configuration of the website when the host registered it as an instance (the
 default of `WebApplication.CreateBuilder`); otherwise it is `null`.
 
+## The plugins folder
+
+An extension can also be installed without changing `Program.cs`: copy its class library (with its dependencies) into
+a sub folder of the `Plugins` folder of the website (`BoardConfiguration:PluginsFolder`, a relative path is relative
+to the application folder) and restart the application. Every library in the folder that references a `SpinYaff.*`
+assembly is loaded, and its public `IForumExtension` classes with a constructor without parameters are registered
+like `AddForumExtension`. An extension that is also registered in `Program.cs` is registered once. The `wwwroot`
+folder next to the library is served at `/plugins/<assembly name>/` (the static web assets of a Razor class library,
+`_content/...`, only work for a library the website references).
+
+A library in the folder runs with the rights of the forum: only the host should be able to write to the folder.
+
 ## Pages
 
 Razor pages with a `[ForumPageDescriptor("Content/Review")]` attribute (see the 30-01 page registry) become forum

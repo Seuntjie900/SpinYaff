@@ -322,6 +322,15 @@ abstract class SpinYaff.Core.Context.UserPageBase
 static class SpinYaff.Core.Extensibility.ForumExtensionServiceCollectionExtensions
     static Microsoft.Extensions.DependencyInjection.IServiceCollection AddForumExtension<T>(Microsoft.Extensions.DependencyInjection.IServiceCollection services)
 
+static class SpinYaff.Core.Extensibility.ForumPlugins
+    const System.String DefaultFolder = Plugins
+    static System.Collections.Generic.IEnumerable<SpinYaff.Core.Extensibility.IForumExtension> CreateExtensions()
+    static System.Collections.Generic.IEnumerable<SpinYaff.Core.Extensibility.IForumExtension> CreateExtensions(System.Collections.Generic.IEnumerable<System.Reflection.Assembly> assemblies)
+    static System.Collections.Generic.IEnumerable<System.Reflection.Assembly> Assemblies { get; }
+    static System.Collections.Generic.IReadOnlyList<SpinYaff.Core.Extensibility.Plugin> Load(System.String folder)
+    static System.Collections.Generic.IReadOnlyList<SpinYaff.Core.Extensibility.Plugin> Plugins { get; }
+    static System.String GetFolder(System.String contentRoot, System.String folder)
+
 interface SpinYaff.Core.Extensibility.IExtensionSettingsService
     System.Void Save<TSettings>(TSettings settings, System.Int32? boardId = default)
     TSettings Get<TSettings>(System.Int32? boardId = default)
@@ -355,6 +364,23 @@ interface SpinYaff.Core.Extensibility.IForumExtensionContext : SpinYaff.Types.In
 interface SpinYaff.Core.Extensibility.IForumExtensionDataMigration
     System.String ExtensionName { get; }
     System.Threading.Tasks.Task MigrateAsync(System.Threading.CancellationToken token = default)
+
+class SpinYaff.Core.Extensibility.Plugin : System.IEquatable<SpinYaff.Core.Extensibility.Plugin>
+    System.Reflection.Assembly Assembly { get; init; }
+    System.String Folder { get; init; }
+    System.String Name { get; }
+    System.String WebRootFolder { get; }
+    System.Void Deconstruct(out System.Reflection.Assembly Assembly, out System.String Folder)
+    ctor(System.Reflection.Assembly Assembly, System.String Folder)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Core.Extensibility.Plugin original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Core.Extensibility.Plugin left, SpinYaff.Core.Extensibility.Plugin right)
+    static System.Boolean op_Inequality(SpinYaff.Core.Extensibility.Plugin left, SpinYaff.Core.Extensibility.Plugin right)
+    virtual System.Boolean Equals(SpinYaff.Core.Extensibility.Plugin other)
 
 static class SpinYaff.Core.Extensions.HostingHostBuilderExtensions
     static Microsoft.Extensions.Hosting.IHostBuilder ConfigureYafLogging(Microsoft.Extensions.Hosting.IHostBuilder hostBuilder)
