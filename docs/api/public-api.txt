@@ -1855,6 +1855,9 @@ interface SpinYaff.Types.Interfaces.Services.IPasskeyService
     System.Threading.Tasks.Task<System.String> MakeSignInOptionsAsync()
     const System.Int32 MaxPasskeys = 20
 
+interface SpinYaff.Types.Interfaces.Services.IPersonalDataService
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.PersonalDataArchive> CreateArchiveAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+
 interface SpinYaff.Types.Interfaces.Services.IPollService
     SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Models.Topic> RemovePoll(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 pollId)
     System.Collections.Generic.List<SpinYaff.Types.Models.PollVote> GetVotes(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 pollId)
@@ -4560,6 +4563,21 @@ class SpinYaff.Types.Objects.PasskeyInfo : System.IEquatable<SpinYaff.Types.Obje
     static System.Boolean op_Equality(SpinYaff.Types.Objects.PasskeyInfo left, SpinYaff.Types.Objects.PasskeyInfo right)
     static System.Boolean op_Inequality(SpinYaff.Types.Objects.PasskeyInfo left, SpinYaff.Types.Objects.PasskeyInfo right)
     virtual System.Boolean Equals(SpinYaff.Types.Objects.PasskeyInfo other)
+
+class SpinYaff.Types.Objects.PersonalDataArchive : System.IEquatable<SpinYaff.Types.Objects.PersonalDataArchive>
+    System.Byte[] Content { get; init; }
+    System.String FileName { get; init; }
+    System.Void Deconstruct(out System.Byte[] Content, out System.String FileName)
+    ctor(System.Byte[] Content, System.String FileName)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.PersonalDataArchive original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.PersonalDataArchive left, SpinYaff.Types.Objects.PersonalDataArchive right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.PersonalDataArchive left, SpinYaff.Types.Objects.PersonalDataArchive right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.PersonalDataArchive other)
 
 class SpinYaff.Types.Objects.PollVoteResult : System.IEquatable<SpinYaff.Types.Objects.PollVoteResult>
     SpinYaff.Types.Models.Topic Topic { get; init; }
