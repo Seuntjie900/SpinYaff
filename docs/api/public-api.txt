@@ -116,6 +116,7 @@ class SpinYaff.Configuration.BoardSettings
     System.Int32 AllowedPollChoiceNumber { get; set; }
     System.Int32 AvatarHeight { get; set; }
     System.Int32 AvatarSize { get; set; }
+    System.Int32 AvatarStyle { get; set; }
     System.Int32 AvatarWidth { get; set; }
     System.Int32 BannedUsers { get; set; }
     System.Int32 BoardId { get; set; }
@@ -577,6 +578,16 @@ enum SpinYaff.Types.Constants.AchievementType
     ReactionsReceived = 3
     Reputation = 6
     Topics = 2
+
+enum SpinYaff.Types.Constants.AvatarStyle
+    Bauhaus = 4
+    Face = 7
+    Identicon = 1
+    Marble = 3
+    Pixel = 2
+    Rings = 5
+    Sunset = 6
+    Text = 0
 
 enum SpinYaff.Types.Constants.BotSpamService
     BotScout = 2
