@@ -1347,6 +1347,18 @@
             "#text": " aktive anmodninger fra denne IP-adresse"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Indlæg"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Indlæg de sidste 30 dage"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Nye emner"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Godkend bruger"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Emner pr. dag:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Ingen indlæg de sidste 30 dage."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Mest aktive fora (30 dage)"
           },
           {
             "@tag": "UP_TO_DATE",

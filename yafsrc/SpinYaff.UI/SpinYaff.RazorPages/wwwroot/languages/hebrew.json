@@ -1347,6 +1347,18 @@
             "#text": "בקשות פעילות לכתובת IP זו"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "הודעות"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "הודעות ב-30 הימים האחרונים"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "נושאים חדשים"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "אשר משתמש"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "דיונים ליום:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "אין הודעות ב-30 הימים האחרונים."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "הפורומים הפעילים ביותר (30 יום)"
           },
           {
             "@tag": "UP_TO_DATE",

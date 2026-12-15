@@ -1347,6 +1347,18 @@
             "#text": " aktiivset päringut sellelt IP-aadressilt"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Postitused"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Postitused viimase 30 päeva jooksul"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Uued teemad"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Kinnita kasutaja"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Teemasid päevas:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Viimase 30 päeva jooksul pole postitusi."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Kõige aktiivsemad foorumid (30 päeva)"
           },
           {
             "@tag": "UP_TO_DATE",

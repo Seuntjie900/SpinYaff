@@ -1347,6 +1347,18 @@
             "#text": " aktive Anfragen für diese IP-Adresse"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Beiträge"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Beiträge der letzten 30 Tage"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Neue Themen"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Benutzer freischalten"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Themen pro Tag:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Keine Beiträge in den letzten 30 Tagen."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Aktivste Foren (30 Tage)"
           },
           {
             "@tag": "UP_TO_DATE",

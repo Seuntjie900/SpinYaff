@@ -1540,6 +1540,7 @@ interface SpinYaff.Types.Interfaces.Services.IBoardAdminService
 
 interface SpinYaff.Types.Interfaces.Services.IBoardStatisticsService
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.BoardStat> GetPostStatsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.PostActivity> GetPostActivityAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 days)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Models.User>> GetLatestUsersAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Objects.Model.ActiveUser>> GetRecentVisitorsAsync()
     System.Threading.Tasks.Task<System.Collections.Generic.List<SpinYaff.Types.Objects.Model.LastActive>> GetMostActiveUsersAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
@@ -4535,6 +4536,23 @@ class SpinYaff.Types.Objects.PollVoteResult : System.IEquatable<SpinYaff.Types.O
     static System.Boolean op_Equality(SpinYaff.Types.Objects.PollVoteResult left, SpinYaff.Types.Objects.PollVoteResult right)
     static System.Boolean op_Inequality(SpinYaff.Types.Objects.PollVoteResult left, SpinYaff.Types.Objects.PollVoteResult right)
     virtual System.Boolean Equals(SpinYaff.Types.Objects.PollVoteResult other)
+
+class SpinYaff.Types.Objects.PostActivity : System.IEquatable<SpinYaff.Types.Objects.PostActivity>
+    System.Collections.Generic.List<SpinYaff.Types.Objects.StatsData> TopForums { get; init; }
+    System.Collections.Generic.List<System.Int32> Posts { get; init; }
+    System.Collections.Generic.List<System.Int32> Topics { get; init; }
+    System.DateTime FirstDay { get; init; }
+    System.Void Deconstruct(out System.DateTime FirstDay, out System.Collections.Generic.List<System.Int32> Posts, out System.Collections.Generic.List<System.Int32> Topics, out System.Collections.Generic.List<SpinYaff.Types.Objects.StatsData> TopForums)
+    ctor(System.DateTime FirstDay, System.Collections.Generic.List<System.Int32> Posts, System.Collections.Generic.List<System.Int32> Topics, System.Collections.Generic.List<SpinYaff.Types.Objects.StatsData> TopForums)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.PostActivity original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.PostActivity left, SpinYaff.Types.Objects.PostActivity right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.PostActivity left, SpinYaff.Types.Objects.PostActivity right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.PostActivity other)
 
 class SpinYaff.Types.Objects.PushNotification
     SpinYaff.Types.Objects.PushNotificationAction Actions { get; set; }

@@ -1347,6 +1347,18 @@
             "#text": " 个来自此 IP 地址的活动请求"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "帖子"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "最近 30 天的帖子"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "新主题"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "批准用户"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "每日主题数："
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "最近 30 天没有帖子。"
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "最活跃的版块（30 天）"
           },
           {
             "@tag": "UP_TO_DATE",

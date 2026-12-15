@@ -1347,6 +1347,18 @@
             "#text": " aktiivista pyyntöä tästä IP-osoitteesta"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Viestit"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Viestit viimeisten 30 päivän aikana"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Uudet aiheet"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Hyväksy käyttäjä"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Aiheita päivässä:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Ei viestejä viimeisten 30 päivän aikana."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Aktiivisimmat foorumit (30 päivää)"
           },
           {
             "@tag": "UP_TO_DATE",

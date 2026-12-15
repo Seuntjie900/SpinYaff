@@ -1470,4 +1470,20 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
                    ? await posts.Where(m => m.Posted < time).MaxAsync(m => (DateTime?)m.Posted)
                    : await posts.MinAsync(m => (DateTime?)m.Posted);
     }
+
+    /// <inheritdoc />
+    public async Task<List<(DateTime Posted, int ForumId, bool IsFirst)>> GetPostActivityAsync(int boardId, DateTime since)
+    {
+        await using var context = factory.CreateDbContext();
+
+        var posts = await (from message in context.Set<Message>()
+                           join topic in context.Set<Topic>() on message.TopicID equals topic.ID
+                           join forum in context.Set<Forum>() on topic.ForumID equals forum.ID
+                           join category in context.Set<Category>() on forum.CategoryID equals category.ID
+                           where category.BoardID == boardId && message.Posted >= since && (message.Flags & 16) == 16 &&
+                                 (message.Flags & 8) != 8
+                           select new { message.Posted, topic.ForumID, message.Position }).ToListAsync();
+
+        return [.. posts.Select(p => (p.Posted, p.ForumID, p.Position == 0))];
+    }
 }

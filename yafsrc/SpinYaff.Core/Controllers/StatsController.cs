@@ -89,12 +89,20 @@ public class Stats : ForumBaseController
                 .GroupBy(u => new { u.Joined.Date.Year, u.Joined.Date.Month })
                 .Select(g => new StatsData { Label = $"{ShortMonth(this.GetText("CALENDER", g.Key.Month.ToString()))} {g.Key.Year}", Data = g.Count() });
 
+            // the posts and new topics of the last 30 days (cached for some minutes)
+            var activity = await this.Get<IBoardStatisticsService>().GetPostActivityAsync(
+                               this.Get<ICurrentForumUser>(),
+                               ActivityDays);
+
             var results = new UserStats
             {
                 Browsers = browsers,
                 Platforms = platforms,
                 Countries = countries,
-                Registrations = registrations
+                Registrations = registrations,
+                Posts = this.ByDay(activity.Posts, activity.FirstDay),
+                Topics = this.ByDay(activity.Topics, activity.FirstDay),
+                TopForums = activity.TopForums
             };
 
             return this.Ok(results);
@@ -105,6 +113,32 @@ public class Stats : ForumBaseController
 
             return this.NotFound();
         }
+    }
+
+    /// <summary>
+    /// The days of the activity chart.
+    /// </summary>
+    private const int ActivityDays = 30;
+
+    /// <summary>
+    /// The values of the days of the chart, labeled with the day and the month.
+    /// </summary>
+    /// <param name="counts">The value of every day.</param>
+    /// <param name="firstDay">The first day.</param>
+    /// <returns>The values of the days.</returns>
+    private List<StatsData> ByDay(List<int> counts, DateTime firstDay)
+    {
+        return [.. counts.Select(
+            (count, i) =>
+            {
+                var day = firstDay.AddDays(i);
+
+                return new StatsData
+                {
+                    Label = $"{day.Day} {ShortMonth(this.GetText("CALENDER", day.Month.ToString()))}",
+                    Data = count
+                };
+            })];
     }
 
     /// <summary>

@@ -1347,6 +1347,18 @@
             "#text": " yêu cầu đang hoạt động cho địa chỉ IP này"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Bài viết"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Bài viết trong 30 ngày qua"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Chủ đề mới"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Duyệt người dùng"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Chủ đề mỗi ngày:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Không có bài viết nào trong 30 ngày qua."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Diễn đàn sôi nổi nhất (30 ngày)"
           },
           {
             "@tag": "UP_TO_DATE",

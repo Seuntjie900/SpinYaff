@@ -1347,6 +1347,18 @@
             "#text": " aktyvios šio IP adreso užklausos"
           },
           {
+            "@tag": "ACTIVITY_POSTS",
+            "#text": "Pranešimai"
+          },
+          {
+            "@tag": "ACTIVITY_TITLE",
+            "#text": "Pranešimai per paskutines 30 dienų"
+          },
+          {
+            "@tag": "ACTIVITY_TOPICS",
+            "#text": "Naujos temos"
+          },
+          {
             "@tag": "ADMIN_APPROVE",
             "#text": "Patvirtinti naudotoją"
           },
@@ -1501,6 +1513,14 @@
           {
             "@tag": "TOPICS_DAY",
             "#text": "Temų per dieną:"
+          },
+          {
+            "@tag": "TOP_FORUMS_EMPTY",
+            "#text": "Per paskutines 30 dienų pranešimų nėra."
+          },
+          {
+            "@tag": "TOP_FORUMS_TITLE",
+            "#text": "Aktyviausi forumai (30 dienų)"
           },
           {
             "@tag": "UP_TO_DATE",

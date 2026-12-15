@@ -229,7 +229,8 @@
 			</div>
 			@if (!Model.Tasks.NullOrEmpty())
 			{
-				<ul class="list-group list-group-flush task-list"
+				@* scrolls when there are many tasks: the keyboard can focus it to scroll *@
+				<ul class="list-group list-group-flush task-list" tabindex="0" aria-label="@Model.GetText("ADMIN_TASKMANAGER", "TITLE")"
 				    data-server-now="@AdminModel.StartedTimestamp(DateTime.UtcNow)">
 					@foreach (var task in Model.Tasks)
 					{
@@ -269,6 +270,38 @@
 					</p>
 				</div>
 			}
+		</div>
+	</div>
+</div>
+
+@* the posts and new topics of the last 30 days, the most active forums *@
+<div class="row g-3 mb-3">
+	<div class="col-xl-8">
+		<div class="card h-100">
+			<div class="card-header">
+				@Html.IconHeader("chart-bar", "ADMIN_ADMIN", "ACTIVITY_TITLE")
+			</div>
+			<div class="card-body">
+				<div class="chart-container chart-container-wide">
+					<canvas id="chart-activity"
+					        data-label-posts="@(Model.GetText("ADMIN_ADMIN", "ACTIVITY_POSTS"))"
+					        data-label-topics="@(Model.GetText("ADMIN_ADMIN", "ACTIVITY_TOPICS"))"></canvas>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="col-xl-4">
+		<div class="card h-100">
+			<div class="card-header">
+				@Html.IconHeader("ranking-star", "ADMIN_ADMIN", "TOP_FORUMS_TITLE")
+			</div>
+			<div class="card-body">
+				<div class="chart-container chart-container-wide">
+					<canvas id="chart-top-forums"
+					        data-label="@(Model.GetText("ADMIN_ADMIN", "ACTIVITY_POSTS"))"
+					        data-empty="@(Model.GetText("ADMIN_ADMIN", "TOP_FORUMS_EMPTY"))"></canvas>
+				</div>
+			</div>
 		</div>
 	</div>
 </div>

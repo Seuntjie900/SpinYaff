@@ -258,6 +258,44 @@ public class PostRulesStatsRobotsTests
     }
 
     [Test]
+    [Description("The activity chart counts the approved posts and the new topics of the last 30 days by day")]
+    public async Task Stats_Activity_Test()
+    {
+        var userId = this.board.Database.AddUser("Writer");
+        var forumId = this.board.Database.AddForum();
+        var today = DateTime.UtcNow;
+
+        var topicId = this.board.Database.AddTopic(forumId, userId);
+        this.board.Database.AddMessage(topicId, userId, posted: today.AddDays(-3));
+        this.board.Database.AddMessage(topicId, userId, posted: today);
+
+        var newTopicId = this.board.Database.AddTopic(forumId, userId, "Today");
+        this.board.Database.AddMessage(newTopicId, userId, posted: today);
+
+        // not counted: older than 30 days, waiting for the approval, deleted
+        this.board.Database.AddMessage(topicId, userId, posted: today.AddDays(-40));
+        this.board.Database.AddMessage(topicId, userId, posted: today, configure: m => m.Flags = 0);
+        this.board.Database.AddMessage(
+            topicId,
+            userId,
+            posted: today,
+            configure: m => m.Flags = new MessageFlags { IsApproved = true, IsDeleted = true }.BitValue);
+
+        var stats = await this.GetStatsAsync();
+
+        stats.Posts.Should().HaveCount(30);
+        stats.Topics.Should().HaveCount(30);
+        stats.Posts.Last().Data.Should().Be(2, "the reply and the new topic of today");
+        stats.Posts.ElementAt(26).Data.Should().Be(1, "the first post three days ago");
+        stats.Posts.Sum(p => p.Data).Should().Be(3);
+        stats.Topics.Last().Data.Should().Be(1, "the new topic of today");
+        stats.Topics.Sum(p => p.Data).Should().Be(2);
+
+        // the forum with the posts of the last 30 days
+        stats.TopForums.Should().ContainSingle().Which.Data.Should().Be(3);
+    }
+
+    [Test]
     [Description("Without a robots.txt file a valid default is served")]
     public async Task Robots_Default_Test()
     {
