@@ -1,4 +1,4 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -42,6 +42,10 @@ using SpinYaff.Types.Objects;
 using SpinYaff.Types.Models;
 
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Mvc.ViewFeatures;
+
+using SpinYaff.Core.Controllers.Modals;
+using SpinYaff.Types.Modals;
 
 /// <summary>
 /// The Board Settings Admin Page.
@@ -128,6 +132,53 @@ public class SettingsModel : AdminPage
 
         await this.BindListsAsync();
         await this.BindDataAsync();
+    }
+
+    /// <summary>
+    /// The dialog "Upload logo".
+    /// </summary>
+    /// <returns>The dialog.</returns>
+    public PartialViewResult OnGetUploadLogo()
+    {
+        return new PartialViewResult
+               {
+                   ViewName = "Dialogs/BoardLogoUpload",
+                   ViewData = new ViewDataDictionary<BoardLogoUploadModal>(
+                       this.ViewData,
+                       new BoardLogoUploadModal
+                       {
+                           CanCreateAppIcons = this.PageBoardContext.PageUser.UserFlags.IsHostAdmin,
+                           CurrentLogo = this.Url.Content(
+                               $"~/{this.Get<BoardFolders>().Logos}/{this.PageBoardContext.BoardSettings.ForumLogo}"),
+                           MaxFileSizeMb = BoardLogoController.MaxFileSize / 1024 / 1024,
+                           MaxSide = BoardLogoController.MaxSide
+                       })
+               };
+    }
+
+    /// <summary>
+    /// The dialog "Create app icons" (host admins, the icons are the ones of the whole site).
+    /// </summary>
+    /// <returns>The dialog.</returns>
+    public IActionResult OnGetCreateIcons()
+    {
+        if (!this.PageBoardContext.PageUser.UserFlags.IsHostAdmin)
+        {
+            return this.Forbid();
+        }
+
+        return new PartialViewResult
+               {
+                   ViewName = "Dialogs/BoardLogoIcons",
+                   ViewData = new ViewDataDictionary<BoardLogoIconsModal>(
+                       this.ViewData,
+                       new BoardLogoIconsModal
+                       {
+                           CurrentLogo = this.Url.Content(
+                               $"~/{this.Get<BoardFolders>().Logos}/{this.PageBoardContext.BoardSettings.ForumLogo}"),
+                           LogoIsImage = BoardLogoController.CurrentLogoIsImage(this)
+                       })
+               };
     }
 
     /// <summary>
@@ -317,6 +368,18 @@ public class SettingsModel : AdminPage
         if (dir.Exists)
         {
             var files = dir.GetFiles("*.*").ToList();
+
+            // the logo for the dark mode ("<logo>-dark.<extension>") is shown with its logo and is no logo of its own
+            var names = files.Select(file => file.Name).ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+            files.RemoveAll(
+                file =>
+                    {
+                        var name = Path.GetFileNameWithoutExtension(file.Name);
+
+                        return name.EndsWith("-dark", StringComparison.OrdinalIgnoreCase)
+                               && names.Contains($"{name[..^"-dark".Length]}{file.Extension}");
+                    });
 
             list.AddImageFiles(files, this.Get<BoardFolders>().Logos);
         }
