@@ -51,7 +51,7 @@ internal class SmtpMailSender : IMailSender
     /// <summary>
     /// How long no mails are sent after the mail server throttled the sending (hosters limit the mails per hour).
     /// </summary>
-    public static readonly TimeSpan ThrottlePause = TimeSpan.FromHours(1);
+    public static readonly TimeSpan ThrottlePause = MailQueueProcessor.ThrottlePause;
 
     /// <summary>
     /// The words of a mail server error that tell the sending is throttled.

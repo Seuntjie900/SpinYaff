@@ -365,6 +365,10 @@ interface SpinYaff.Core.Extensibility.IForumExtensionDataMigration
     System.String ExtensionName { get; }
     System.Threading.Tasks.Task MigrateAsync(System.Threading.CancellationToken token = default)
 
+static class SpinYaff.Core.Extensibility.MailSenderServiceCollectionExtensions
+    static Microsoft.Extensions.DependencyInjection.IServiceCollection AddForumMailSender(Microsoft.Extensions.DependencyInjection.IServiceCollection services, System.Func<System.IServiceProvider, SpinYaff.Types.Interfaces.Services.IMailSender> factory)
+    static Microsoft.Extensions.DependencyInjection.IServiceCollection AddForumMailSender<T>(Microsoft.Extensions.DependencyInjection.IServiceCollection services)
+
 class SpinYaff.Core.Extensibility.Plugin : System.IEquatable<SpinYaff.Core.Extensibility.Plugin>
     System.Reflection.Assembly Assembly { get; init; }
     System.String Folder { get; init; }

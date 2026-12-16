@@ -34,19 +34,23 @@ using MimeKit;
 using SpinYaff.Types.Objects;
 
 /// <summary>
-/// Sends mails to the mail server (SMTP).
+/// The mail provider: sends the mails of the mail queue. The default sends them to the mail server of the
+/// <c>MailConfiguration</c> section (SMTP); <c>services.AddForumMailSender&lt;T&gt;()</c> replaces it, e.g. with the
+/// HTTP API of a mail service. It is a single instance and must be thread safe.
 /// </summary>
 public interface IMailSender
 {
     /// <summary>
-    /// Gets until when the mail server throttles the sending (no connection until then), or null.
+    /// Gets until when the provider throttles the sending (no mail is sent until then), or null.
     /// </summary>
     DateTimeOffset? PausedUntil { get; }
 
     /// <summary>
-    /// Sends the mails in one connection, one after the other. <paramref name="onResult"/> gets the result of every
-    /// mail that was tried (with its index); the mails after a lost connection or after the mail server throttled
-    /// the sending are not tried. When the connection or the login fails every mail gets that (temporary) error.
+    /// Sends the mails (in one connection or batch, when the provider has them), one after the other.
+    /// <paramref name="onResult"/> must get the result of every mail that was tried (with its index): Sent,
+    /// Permanent (never sent again), Temporary (sent again later) or Throttled (no mail is sent for a while). The
+    /// mails without a result (e.g. after a lost connection or a throttle) are released and sent later. When the
+    /// connection or the login fails every mail gets that (temporary) error.
     /// </summary>
     /// <param name="messages">The mails.</param>
     /// <param name="onResult">Gets the index and the result of a mail.</param>
