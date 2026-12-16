@@ -251,6 +251,56 @@ the transaction is rolled back later.
 Put CSS, scripts and images in the `wwwroot` folder of a Razor class library. ASP.NET Core serves them at
 `_content/<assembly name>/...`, for example `~/_content/Content.Forum/css/content.css`.
 
+## A mail provider
+
+By default the forum sends its mails to the mail server of the `MailConfiguration` section (SMTP). To send them
+another way, e.g. with the HTTP API of a mail service, implement `IMailSender` (`SpinYaff.Types.Interfaces.Services`)
+and register it in `Program.cs` or in `ConfigureServices` of an extension:
+
+```csharp
+builder.Services.AddYafCore(builder.Configuration, "/")
+       .AddForumMailSender<ApiMailSender>();
+```
+
+The provider is a single instance (thread safe), created with the services it needs. The mail queue stays the same:
+the mails are queued, sent in batches of 50 by `SendAsync`, sent again later after a temporary error, and the limit
+per hour (`MailConfiguration:MaxMailsPerHour`) and the Host > Mail Queue page still apply. `SendAsync` reports a
+`MailSendResult` for every mail it tried:
+
+```csharp
+public sealed class ApiMailSender(HttpClient http) : IMailSender
+{
+    public DateTimeOffset? PausedUntil => null;
+
+    public async Task SendAsync(
+        IReadOnlyList<MimeMessage> messages,
+        Func<int, MailSendResult, Task> onResult,
+        CancellationToken cancellationToken = default)
+    {
+        for (var i = 0; i < messages.Count; i++)
+        {
+            var response = await http.PostAsync("send", ToContent(messages[i]), cancellationToken);
+
+            await onResult(i, response.StatusCode switch
+            {
+                _ when response.IsSuccessStatusCode => new MailSendResult(MailSendOutcome.Sent),
+                HttpStatusCode.TooManyRequests => new MailSendResult(MailSendOutcome.Throttled),
+                HttpStatusCode.BadRequest => new MailSendResult(MailSendOutcome.Permanent, new Exception("refused")),
+                _ => new MailSendResult(MailSendOutcome.Temporary, new Exception($"{response.StatusCode}"))
+            });
+
+            if (response.StatusCode == HttpStatusCode.TooManyRequests)
+            {
+                return; // the other mails are sent after the pause
+            }
+        }
+    }
+}
+```
+
+`Throttled` stops the sending for an hour, or until `PausedUntil` when the provider tells it. The mails it did not
+report are released and sent later.
+
 ## Telemetry and logging
 
 The forum logs with Serilog and can export traces and logs with OpenTelemetry (OTLP), e.g. to SigNoz: see

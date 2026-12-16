@@ -27,8 +27,7 @@ using Microsoft.AspNetCore.Hosting;
 namespace SpinYaff.Core.Services;
 
 using System;
-
-using SpinYaff.Types.Objects;
+using System.Reflection;
 
 /// <summary>
 /// Class provides helper functions related to the forum path and URLs as well as forum version information.
@@ -57,7 +56,7 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
     /// <summary>
     /// Gets the Current YAF Build Date
     /// </summary>
-    public DateTime AppVersionDate { get; set; } = new (2026, 11, 30, 09, 56, 00, DateTimeKind.Utc);
+    public DateTime AppVersionDate { get; set; } = new (2026, 12, 16, 15, 47, 24, DateTimeKind.Utc);
 
     /// <summary>
     /// Creates a string that is the YAF Application Version from a long value
@@ -67,31 +66,32 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
     /// </returns>
     public string AppVersionNameFromCode()
     {
-        var version = new YafVersion
+        return ProductVersion;
+    }
+
+    /// <summary>
+    /// Gets the version of the forum: the &lt;Version&gt; of Directory.Build.props (tools/set-version.ps1 sets it),
+    /// with its pre-release suffix (e.g. 5.0.3-beta) but without the commit the SDK appends (+sha).
+    /// </summary>
+    private static string ProductVersion { get; } = ReadProductVersion();
+
+    /// <summary>
+    /// Reads the version of the forum from the assembly.
+    /// </summary>
+    /// <returns>The version.</returns>
+    private static string ReadProductVersion()
+    {
+        var assembly = typeof(BoardInfo).Assembly;
+        var informational = assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+
+        if (string.IsNullOrWhiteSpace(informational))
         {
-            Major = 4,
-            Minor = 1,
-            Build = 2,
-            ReleaseType = ReleaseType.BETA,
-            ReleaseNumber = 0
-        };
-
-        var versionString = new StringBuilder();
-
-        versionString.Append($"{version.Major}.{version.Minor}.{version.Build}");
-
-        if (version.ReleaseType == ReleaseType.Regular)
-        {
-            return versionString.ToString();
+            return assembly.GetName().Version?.ToString(3) ?? string.Empty;
         }
 
-        var number = version.ReleaseNumber >= 1
-                         ? version.ReleaseNumber.ToString()
-                         : this.Get<BoardInfo>().AppVersionDate.ToString("yyyyMMddHHmm", CultureInfo.InvariantCulture);
+        var metadata = informational.IndexOf('+');
 
-        versionString.Append($" {version.ReleaseType.ToString().ToUpper()} {number}");
-
-        return versionString.ToString();
+        return metadata >= 0 ? informational[..metadata] : informational;
     }
 
 #pragma warning disable CA1822

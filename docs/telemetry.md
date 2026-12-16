@@ -14,6 +14,11 @@ like before.
   Also a span for each request (ASP.NET Core), each outgoing `HttpClient` call and each database command
   (`SpinYaff.Data`, with the SQL text but not the parameter values). The activity sources are `SpinYaff` and
   `SpinYaff.Data`.
+- **Background work.** Each run of a background task (`MailSendTask`, `DigestSendTask`, `UpdateSearchIndexTask`,
+  ...) starts a trace of its own, with a root span named after the task (tags `spinyaff.background`,
+  `spinyaff.task.name`, `spinyaff.board.id`) and the spans of its services and database commands below it. The mail
+  queue sending that a new mail starts is a trace named `MailQueue`. A failed run gets the `Error` status and is
+  logged in its trace. Runs of the periodic tasks are frequent: sample them at the collector if they are noise.
 - **Errors.** When a service method throws, its span gets the status `Error` and an `exception` event (type, message,
   stack trace), which is what the Exceptions page of SigNoz lists. The exception is logged once at `Error` (category
   `SpinYaff.Services`). The spans of the calling services only get the `Error` status, so an exception is listed once.

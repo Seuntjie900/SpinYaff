@@ -321,6 +321,7 @@ jobs:
           target_commitish: ${{ github.event.workflow_run.head_sha }}
           body_path: RELEASE_NOTES.md
           draft: true
-          prerelease: false
-          make_latest: 'true'
+          # a version with a suffix (5.0.3-beta) is a pre-release: not the latest release the forums offer as update
+          prerelease: ${{ contains(needs.check-version.outputs.version, '-') }}
+          make_latest: ${{ !contains(needs.check-version.outputs.version, '-') }}
           files: release-zips/*.zip

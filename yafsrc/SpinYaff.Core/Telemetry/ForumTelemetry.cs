@@ -59,6 +59,27 @@ internal static class ForumTelemetry
         new(ActivitySourceName, typeof(ForumTelemetry).Assembly.GetName().Version?.ToString());
 
     /// <summary>
+    /// Starts the span of a background run (a task, the mail queue) as the root of a trace of its own: not a child
+    /// of the request that started the background work, which ended long before.
+    /// </summary>
+    /// <remarks>
+    /// Clears <see cref="Activity.Current"/> of the caller, so call it at the start of an async method (its changes
+    /// of the execution context do not flow back to its caller) or on a thread of the background work.
+    /// </remarks>
+    /// <param name="name">The name of the span (the name of the task).</param>
+    /// <returns>The span, <see langword="null"/> when nothing listens.</returns>
+    public static Activity StartBackgroundActivity(string name)
+    {
+        Activity.Current = null;
+
+        var activity = Source.StartActivity(name, ActivityKind.Internal);
+
+        activity?.SetTag("spinyaff.background", true);
+
+        return activity;
+    }
+
+    /// <summary>
     /// Marks the exception as recorded: the first span it passes records it and logs it, the spans of the callers
     /// only get the error status.
     /// </summary>

@@ -31,6 +31,7 @@ using System.Threading.Tasks;
 
 using Microsoft.Extensions.Logging;
 
+using SpinYaff.Core.Telemetry;
 using SpinYaff.Types.Attributes;
 
 /// <summary>
@@ -135,7 +136,7 @@ public abstract class BaseBackgroundTask : IBackgroundTask, IHaveServiceLocator
     {
         this.IsRunning = true;
 
-        this.RunOnceAsync();
+        _ = this.RunTracedAsync();
 
         this.IsRunning = false;
     }
@@ -162,4 +163,35 @@ public abstract class BaseBackgroundTask : IBackgroundTask, IHaveServiceLocator
     /// The run once.
     /// </summary>
     public abstract Task RunOnceAsync();
+
+    /// <summary>
+    /// Runs <see cref="RunOnceAsync"/> once in a trace of its own (a span named after the task, the spans of the
+    /// services and database commands below it). A failed run is recorded on the span and logged (with the trace
+    /// id), and does not throw: the task runs again at its next period.
+    /// </summary>
+    /// <returns><see langword="true"/> when the run succeeded.</returns>
+    protected async Task<bool> RunTracedAsync()
+    {
+        var taskName = this.TaskName ?? this.GetType().Name;
+
+        using var activity = ForumTelemetry.StartBackgroundActivity(taskName);
+
+        activity?.SetTag("spinyaff.task.name", taskName);
+        activity?.SetTag("spinyaff.board.id", this.BoardId);
+
+        try
+        {
+            await this.RunOnceAsync();
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            ForumTelemetry.RecordException(activity, ex);
+
+            this.Logger?.Error(ex, $"Error In {taskName} Task");
+
+            return false;
+        }
+    }
 }

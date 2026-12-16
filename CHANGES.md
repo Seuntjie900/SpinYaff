@@ -3,6 +3,39 @@ SpinYaff Changelog
 
 SpinYaff 5.0.0 is the first release of the fork. The versions before it are the releases of YAF.NET (YetAnotherForum.NET).
 
+# SpinYaff v5.0.3-beta
+## 🛠️ Improvements
+* Bookmarks: members save single posts for later (the bookmark button next to the number of a post), with a note per bookmark on the new page My Bookmarks
+* Merge and split topics: moderators merge a topic into another and split posts into a new or another topic
+* Warnings: moderators warn the author of a post with a reason and points that count for some days; enough active points suspend the member
+* Moderator notes on the profile of a member; the moderation queue shows the number of notes of the author
+* Moderation queue: the unapproved posts are approved or deleted at once, both queues show what a moderator wants to know about the author
+* Canned replies: admins and moderators keep answers they use often (Moderate > Canned Replies) and insert them into the editor
+* Auto-lock of topics: Admin > Edit Forum locks topics after days without a post and solved topics after days
+* Wiki posts: every member with reply and edit access can edit a post the author or a moderator made a wiki post
+* Scheduled topics and timed sticky topics and announcements
+* Unread topics: My Topics has the tab Unread Topics, the start page the button Unread Topics; a member marks a topic as unread again
+* Passkeys: members sign in without a password with their device or a security key (Edit Settings > Passkeys)
+* Events and calendar: a new topic can carry an event with "I'm going" and a calendar file; the Calendar page lists the events
+* New-member limits: new members can be kept from links, private messages and uploads and limited to some posts a day
+* Mail queue: every mail waits in the queue and a background task sends it, again later after an error and within MaxMailsPerHour; Host > Mail Queue shows, resends and deletes the mails
+* Mail provider: `services.AddForumMailSender<T>()` sends the mails with a provider of your own (e.g. the HTTP API of a mail service) instead of SMTP, see docs/extensions.md
+* Dashboard charts: the posts and new topics of the last 30 days and the ten most active forums
+* Generated avatars: Host Settings > Avatars chooses the style of the avatar of members without one (initials, identicon, pixels, ...)
+* Profile field visibility: a custom profile field is visible to administrators, registered users or all
+* Board logo: Admin > Board Settings uploads a logo (also SVG) and a dark mode logo; host admins create the favicon and app icons from it
+* Plugins folder: the class libraries in the Plugins folder are loaded at startup and their forum extensions registered
+* Download my data: members download a ZIP file with the data the forum keeps about them and their uploads (Edit Settings > Your data)
+* Live relative times: "5 minutes ago" is updated in the browser without reloading the page
+* Topic list redesign: status, title and new posts in one line, replies and views in their own column, the avatar of the last poster
+* Telemetry: every run of a background task (mail sending, digest, search index, clean up, ...) is a trace of its own, failed runs are recorded and logged in it
+* The version the footer and the admin dashboard show is the version of the release (it was a fixed "4.1.2 BETA")
+* Release: tools/set-version.ps1 accepts a pre-release version (5.0.3-beta) and sets the release date of the version
+
+## 🐞 Bug fixes
+* Search: one index writer at a time per folder; the lock of a live writer is no longer deleted
+* A failed run of a one-time background task (digest, search index update, forum delete, prune) is logged; it was lost
+
 # SpinYaff v5.0.2
 ## 🛠️ Improvements
 * Runs on .NET 11: the application and the NuGet packages target net11.0 (they targeted .NET 10 and rolled forward to .NET 11), .NET 10 is no longer enough; ASP.NET Core and EF Core 11.0.1, Npgsql and its EF Core provider 11.0.0. The MySQL provider (MySql.EntityFrameworkCore) is 11.0.0-preview, Oracle's only version for EF Core 11

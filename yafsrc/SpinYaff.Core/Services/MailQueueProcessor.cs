@@ -36,6 +36,7 @@ using Microsoft.Extensions.Options;
 using MimeKit;
 
 using SpinYaff.Core.Model;
+using SpinYaff.Core.Telemetry;
 using SpinYaff.Types.Models;
 using SpinYaff.Types.Objects;
 
@@ -50,6 +51,11 @@ internal class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
     /// The most mails of one connection.
     /// </summary>
     public const int BatchSize = 50;
+
+    /// <summary>
+    /// How long no mails are sent after the mail provider throttled the sending (when it tells no time itself).
+    /// </summary>
+    public static readonly TimeSpan ThrottlePause = TimeSpan.FromHours(1);
 
     /// <summary>
     /// How long a mail that could not be sent is tried again.
@@ -138,12 +144,19 @@ internal class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
             _ = Task.Run(
                 async () =>
                 {
+                    // a trace of its own (the MailSendTask runs it in the span of the task)
+                    using var activity = ForumTelemetry.StartBackgroundActivity("MailQueue");
+
                     try
                     {
-                        await this.ProcessAsync();
+                        var sent = await this.ProcessAsync();
+
+                        activity?.SetTag("spinyaff.mail.sent", sent);
                     }
                     catch (Exception ex)
                     {
+                        ForumTelemetry.RecordException(activity, ex);
+
                         // the mails stay in the queue, the task sends them
                         this.Get<ILogger<MailQueueProcessor>>().Error(ex, "Error in the mail queue");
                     }
@@ -296,7 +309,8 @@ internal class MailQueueProcessor : IMailQueueProcessor, IHaveServiceLocator
                     case MailSendOutcome.Throttled:
                         // the attempt does not count, the mail is sent after the pause
                         stop = true;
-                        throttledUntil = this.transport.PausedUntil?.UtcDateTime ?? at + SmtpMailSender.ThrottlePause;
+                        // a provider without a pause of its own: an hour
+                        throttledUntil = this.transport.PausedUntil?.UtcDateTime ?? at + ThrottlePause;
                         throttleError ??= result.Error;
                         await repository.RetryLaterAsync(
                             row.ID,

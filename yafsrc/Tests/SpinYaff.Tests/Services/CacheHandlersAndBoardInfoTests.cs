@@ -255,12 +255,14 @@ public class CacheHandlersAndBoardInfoTests
     }
 
     [Test]
-    [Description("The version name contains the version and, for pre-releases, the build date")]
+    [Description("The version name is the <Version> of Directory.Build.props, with its pre-release suffix and without the commit")]
     public void Version_Test()
     {
         var info = this.board.Resolve<BoardInfo>();
+        var assemblyVersion = typeof(BoardInfo).Assembly.GetName().Version!;
 
-        info.AppVersionName.Should().StartWith("4.");
+        info.AppVersionName.Should().StartWith(assemblyVersion.ToString(3));
+        info.AppVersionName.Should().MatchRegex(@"^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$");
         info.AppVersion.Should().BeGreaterThan(0);
     }
 

@@ -79,15 +79,8 @@ public class IntermittentBackgroundTask : BaseBackgroundTask
             // a disposed task is no longer running and stops
             while (this.IsRunning)
             {
-                try
-                {
-                    await this.RunOnceAsync();
-                }
-                catch (Exception ex)
-                {
-                    // a failed run must not stop the task for good
-                    this.Logger?.Error(ex, $"Error In {this.TaskName} Task");
-                }
+                // every run is a trace of its own; a failed run is logged and does not stop the task for good
+                await this.RunTracedAsync();
 
                 // no period (e.g. Timeout.Infinite) means the task runs only once
                 if (this.RunPeriodMs <= 0)

@@ -24,6 +24,7 @@
 
 namespace SpinYaff.Tests.Services;
 
+using System.Collections.Concurrent;
 using System.Diagnostics;
 using System.Threading;
 using System.Threading.Tasks;
@@ -32,6 +33,7 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 using SpinYaff.Core.Events;
 using SpinYaff.Core.Tasks;
+using SpinYaff.Core.Telemetry;
 using SpinYaff.Tests.TestInfrastructure;
 using SpinYaff.Types.EventProxies;
 using SpinYaff.Types.Interfaces;
@@ -225,6 +227,75 @@ public class BackgroundTaskTests
 
         intermittent.Seen.Should().BeNull();
         longTask.Seen.Should().BeNull();
+    }
+
+    [Test]
+    [Description("Every run of a task is a trace of its own: a root span named after the task, not a child of the request that started it")]
+    public async Task Run_Starts_A_Trace_Test()
+    {
+        var runs = new ConcurrentQueue<Activity>();
+
+        using var listener = Listen(activity =>
+            {
+                if (activity.DisplayName == "test-counting")
+                {
+                    runs.Enqueue(activity);
+                }
+            });
+
+        using (new Activity("request").Start())
+        {
+            this.Start(new CountingTask { StartDelayMs = 0, RunPeriodMs = 10, FailFirstRuns = 1 });
+        }
+
+        await WaitUntil(() => runs.Count >= 2);
+
+        var spans = runs.ToArray();
+
+        spans.Should().OnlyContain(a => a.Parent == null && a.ParentSpanId == default, "a run is the root of its trace");
+        spans.Select(a => a.TraceId).Distinct().Should().HaveCount(spans.Length, "every run is a trace of its own");
+        spans[0].Status.Should().Be(ActivityStatusCode.Error, "the first run failed");
+        spans[0].Events.Should().Contain(e => e.Name == "exception");
+        spans[1].Status.Should().Be(ActivityStatusCode.Unset);
+        spans[1].GetTagItem("spinyaff.task.name").Should().Be("test-counting");
+        spans[1].GetTagItem("spinyaff.background").Should().Be(true);
+    }
+
+    [Test]
+    [Description("A long task runs in a trace of its own, and a failed run is recorded on its span (it was lost before)")]
+    public async Task Long_Task_Starts_A_Trace_Test()
+    {
+        Activity span = null;
+
+        using var listener = Listen(activity =>
+            {
+                if (activity.DisplayName == nameof(LongTask))
+                {
+                    Volatile.Write(ref span, activity);
+                }
+            });
+
+        var task = this.Start(new LongTask(Task.FromException(new InvalidOperationException("failing run"))));
+
+        await WaitUntil(() => !task.IsRunning && Volatile.Read(ref span) != null);
+
+        span.Parent.Should().BeNull();
+        span.Status.Should().Be(ActivityStatusCode.Error);
+    }
+
+    private static ActivityListener Listen(Action<Activity> stopped)
+    {
+        var listener = new ActivityListener
+                           {
+                               ShouldListenTo = source => source.Name == ForumTelemetry.ActivitySourceName,
+                               Sample = (ref ActivityCreationOptions<ActivityContext> _) =>
+                                   ActivitySamplingResult.AllDataAndRecorded,
+                               ActivityStopped = stopped
+                           };
+
+        ActivitySource.AddActivityListener(listener);
+
+        return listener;
     }
 
     private T Start<T>(T task)
