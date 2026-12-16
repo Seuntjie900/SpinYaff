@@ -1,9 +1,9 @@
 <Project>
 
   <PropertyGroup>
-	<Version>5.0.2</Version>
-	<AssemblyVersion>5.0.2</AssemblyVersion>
-	<FileVersion>5.0.2</FileVersion>
+	<Version>5.0.3-beta</Version>
+	<AssemblyVersion>5.0.3</AssemblyVersion>
+	<FileVersion>5.0.3</FileVersion>
     <Authors>ServiceStack</Authors>
     <Company>ServiceStack, Inc.</Company>
     <Copyright>© 2008-2026 ServiceStack, Inc</Copyright>

@@ -14,19 +14,31 @@
     - CHANGES.md: a new section "# SpinYaff vX.Y.Z" at the top (if there is none), to fill in before the release
     - on a new major version: the major version check of release-master.yml and the build workflow's name
 
-  The current version is the one of yafsrc/Directory.Build.props. The new version must be higher. A file that does
-  not have the current version is reported and the script stops before it changes anything.
+    - SpinYaff.Core/Services/BoardInfo.cs: the AppVersionDate (now), which the admin dashboard compares with the date
+      of the latest GitHub release to show the update link
+
+  The version may have a pre-release suffix (5.0.3-beta): the packages, package.json and <Version> get it, the
+  <AssemblyVersion> and <FileVersion> only take the numbers (5.0.3). A nuspec whose version has a suffix of its own
+  (the MySQL package is 5.0.2-preview while its EF Core provider is a preview) keeps it after the new version
+  (5.0.3-preview, 5.0.3-beta-preview).
+
+  The current version is the one of yafsrc/Directory.Build.props. The new version must be higher (5.0.3-beta is
+  lower than 5.0.3). A file that does not have the current version is reported and the script stops before it
+  changes anything.
 
 .EXAMPLE
   .\tools\set-version.ps1 5.0.1
+
+.EXAMPLE
+  .\tools\set-version.ps1 5.0.3-beta
 
 .EXAMPLE
   .\tools\set-version.ps1 5.1.0 -WhatIf
 #>
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
-    # the new version, major.minor.patch
-    [Parameter(Mandatory = $true, Position = 0)][ValidatePattern('^\d+\.\d+\.\d+$')][string]$Version
+    # the new version, major.minor.patch with an optional pre-release suffix (-beta, -rc.1)
+    [Parameter(Mandatory = $true, Position = 0)][ValidatePattern('^\d+\.\d+\.\d+(-[0-9A-Za-z][0-9A-Za-z.-]*)?$')][string]$Version
 )
 
 $ErrorActionPreference = "Stop"
@@ -49,17 +61,35 @@ function Get-Relative([string]$path) { return $path.Substring($root.Length + 1) 
 
 # the current version
 $props = Join-Path $src "Directory.Build.props"
-$match = [regex]::Match((Read-Text $props).Text, '<Version>(\d+\.\d+\.\d+)</Version>')
+$match = [regex]::Match((Read-Text $props).Text, '<Version>(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)</Version>')
 if (-not $match.Success) { throw "No <Version> in $props" }
 $current = $match.Groups[1].Value
 
-if ([version]$Version -le [version]$current) {
+# the numbers of a version (5.0.3 of 5.0.3-beta) and its pre-release suffix (beta, or empty)
+function Get-Numbers([string]$v) { return [version]($v -replace '-.*$', '') }
+function Get-Suffix([string]$v) { if ($v -match '^[^-]+-(.+)$') { return $Matches[1] } return '' }
+
+# semantic version order: the numbers, then a pre-release before its release, then the suffixes
+function Compare-Version([string]$a, [string]$b) {
+    $numbers = (Get-Numbers $a).CompareTo((Get-Numbers $b))
+    if ($numbers -ne 0) { return $numbers }
+    $sa = Get-Suffix $a; $sb = Get-Suffix $b
+    if ($sa -eq $sb) { return 0 }
+    if ($sa -eq '') { return 1 }
+    if ($sb -eq '') { return -1 }
+    return [string]::CompareOrdinal($sa, $sb)
+}
+
+if ((Compare-Version $Version $current) -le 0) {
     throw "The new version $Version must be higher than the current version $current"
 }
 
 $old = [regex]::Escape($current)
-$oldMajor = ([version]$current).Major
-$newMajor = ([version]$Version).Major
+$currentNumbers = (Get-Numbers $current).ToString(3)
+$newNumbers = (Get-Numbers $Version).ToString(3)
+$oldNumbers = [regex]::Escape($currentNumbers)
+$oldMajor = (Get-Numbers $current).Major
+$newMajor = (Get-Numbers $Version).Major
 
 # the changes: file -> list of (pattern, replacement); every pattern must match
 $changes = [ordered]@{}
@@ -71,10 +101,19 @@ function Add-Change([string]$path, [string]$pattern, [string]$replacement) {
 
 foreach ($file in @("Directory.Build.props", "ServiceStack\Directory.Build.props", "Tests\Directory.Build.props")) {
     $path = Join-Path $src $file
-    foreach ($element in @("Version", "AssemblyVersion", "FileVersion")) {
-        Add-Change $path "<$element>$old</$element>" "<$element>$Version</$element>"
+    Add-Change $path "<Version>$old</Version>" "<Version>$Version</Version>"
+
+    # only numbers: an assembly version can't have a pre-release suffix
+    foreach ($element in @("AssemblyVersion", "FileVersion")) {
+        Add-Change $path "<$element>$oldNumbers</$element>" "<$element>$newNumbers</$element>"
     }
 }
+
+# the release date of the version (the admin dashboard shows the update link for a newer GitHub release)
+$now = [DateTime]::UtcNow
+Add-Change (Join-Path $src "SpinYaff.Core\Services\BoardInfo.cs") `
+    'AppVersionDate \{ get; set; \} = new \(\d+, \d+, \d+, \d+, \d+, \d+, DateTimeKind\.Utc\);' `
+    ('AppVersionDate {{ get; set; }} = new ({0}, {1}, {2}, {3:00}, {4:00}, {5:00}, DateTimeKind.Utc);' -f $now.Year, $now.Month, $now.Day, $now.Hour, $now.Minute, $now.Second)
 
 foreach ($file in @("SpinYaff.UI\SpinYaff.RazorPages\SpinYaff.RazorPages.csproj", "SpinYaff.UI\SpinYaff.UI.Chat\SpinYaff.UI.Chat.csproj")) {
     Add-Change (Join-Path $src $file) "<Version>$old</Version>" "<Version>$Version</Version>"
@@ -87,7 +126,8 @@ foreach ($file in @("SpinYaff\package.json", "SpinYaff.ThemeKit\package.json")) 
 
 $nuspecs = Get-ChildItem $src -Recurse -Filter *.nuspec | Where-Object { $_.FullName -notmatch '\\(bin|obj|node_modules)\\' }
 foreach ($nuspec in $nuspecs) {
-    Add-Change $nuspec.FullName "<version>$old</version>" "<version>$Version</version>"
+    # a suffix of the package's own (-preview) stays after the new version
+    Add-Change $nuspec.FullName "<version>$old(-[0-9A-Za-z.-]+)?</version>" "<version>$Version`${1}</version>"
 }
 
 # apply the changes to the text, without writing: the problems are reported before any file changes
