@@ -3,6 +3,10 @@ SpinYaff Changelog
 
 SpinYaff 5.0.0 is the first release of the fork. The versions before it are the releases of YAF.NET (YetAnotherForum.NET).
 
+# SpinYaff v5.0.3-beta.2
+## 🐞 Bug fixes
+* Release: the theme kit of a pre-release version is published to npm under the dist-tag of its suffix (beta), not latest; npm refused a pre-release without a tag and 5.0.3-beta was not published
+
 # SpinYaff v5.0.3-beta
 ## 🛠️ Improvements
 * Bookmarks: members save single posts for later (the bookmark button next to the number of a post), with a note per bookmark on the new page My Bookmarks

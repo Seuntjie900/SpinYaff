@@ -4,7 +4,7 @@
     <id>SpinYaff.Data.EF</id>
     <title>SpinYaff.Data.EF</title>
     <copyright>Copyright © YetAnotherForum.NET and Ingo Herbote. All rights reserved</copyright>
-    <version>5.0.3-beta</version>
+    <version>5.0.3-beta.2</version>
     <authors>Ingo Herbote</authors>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <readme>README.md</readme>
@@ -16,9 +16,9 @@
     <repository type="git" url="https://github.com/Seuntjie900/SpinYaff" />
     <dependencies>
       <group targetFramework="net11.0">
-        <dependency id="SpinYaff.Configuration" version="[5.0.3-beta]" exclude="Build,Analyzers" />
-        <dependency id="SpinYaff.Core" version="[5.0.3-beta]" exclude="Build,Analyzers" />
-        <dependency id="SpinYaff.Types" version="[5.0.3-beta]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Configuration" version="[5.0.3-beta.2]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Core" version="[5.0.3-beta.2]" exclude="Build,Analyzers" />
+        <dependency id="SpinYaff.Types" version="[5.0.3-beta.2]" exclude="Build,Analyzers" />
         <dependency id="Autofac" version="9.3.4" exclude="Build,Analyzers" />
         <dependency id="Microsoft.EntityFrameworkCore.Relational" version="11.0.1" exclude="Build,Analyzers" />
       </group>
