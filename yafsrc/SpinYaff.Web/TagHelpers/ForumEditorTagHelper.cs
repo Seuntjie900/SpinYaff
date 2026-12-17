@@ -60,6 +60,19 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     public int MaxCharacters { get; set; }
 
     /// <summary>
+    /// Gets or sets the topic the quick reply answers (null: the topic of the page), for the link to the full editor.
+    /// </summary>
+    [HtmlAttributeName("topic-id")]
+    public int? TopicId { get; set; }
+
+    /// <summary>
+    /// Gets or sets the forum of the topic the quick reply answers (null: the forum of the page), for the link to the
+    /// full editor.
+    /// </summary>
+    [HtmlAttributeName("forum-id")]
+    public int? ForumId { get; set; }
+
+    /// <summary>
     /// Gets or sets the ASP for.
     /// </summary>
     /// <value>The ASP for.</value>
@@ -685,8 +698,8 @@ public class ForumEditorTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
                         ForumPages.PostMessage,
                         new
                         {
-                            t = BoardContext.Current.PageTopicID,
-                            f = BoardContext.Current.PageForumID
+                            t = this.TopicId ?? BoardContext.Current.PageTopicID,
+                            f = this.ForumId ?? BoardContext.Current.PageForumID
                         }),
                     [HtmlAttribute.Class] = "btn btn-secondary btn-sm",
                     [HtmlAttribute.Title] = this.GetText("COMMON", "TT_EDITOR"),

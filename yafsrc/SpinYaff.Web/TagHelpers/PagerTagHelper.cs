@@ -341,6 +341,9 @@ public class PagerTagHelper : TagHelper, IPager, IHaveServiceLocator, IHaveLocal
             ForumPages.Admin_EditUser => this.Get<IUrlHelper>().Page(query["page"], null, new { p = page, view = "View11" }).Replace("UsersAttachments", this.Get<IHttpContextAccessor>().HttpContext.Request
                 .GetQueryOrRouteValue<string>("userId")
                 .ToTypeOrDefault("0")),
+            // a custom page has no page name of its own, its key is the path of the page
+            ForumPages.Custom => this.Get<ILinkBuilder>().GetLink(this.PageContext.CurrentForumPage.PageKey, query)
+                .Replace("p=", $"{this.QueryName}="),
             _ => this.Get<ILinkBuilder>().GetLink(this.PageContext.CurrentForumPage.PageName, query)
                 .Replace("p=", $"{this.QueryName}=")
         };

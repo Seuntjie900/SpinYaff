@@ -3,6 +3,13 @@ SpinYaff Changelog
 
 SpinYaff 5.0.0 is the first release of the fork. The versions before it are the releases of YAF.NET (YetAnotherForum.NET).
 
+# SpinYaff v5.0.3-beta.3
+## 🐞 Bug fixes
+* TopicDiscussion view component: a custom page (also in another area) embeds the discussion of any topic. It crashed because the posts used the topic and forum of the page, which has none. Now the posts, the post, quote and reply links, the quick reply (it returns to `returnUrl`, also from the quick reply dialog) and the link to the full editor go to the embedded topic and its forum. The edit, delete, move, wiki and warning items and the IP address follow the user's rights in that forum. The links of the component name the forum's area. The topic page is unchanged
+* Pager: the pager of a custom page links to the page itself; it threw an error
+* The link to the answer of a topic works on a page without a topic
+* The sample extension has a page in an area of its own that embeds a discussion (`Embed/HelloDiscussion`), see its README for the view location the website adds
+
 # SpinYaff v5.0.3-beta.2
 ## 🐞 Bug fixes
 * Release: the theme kit of a pre-release version is published to npm under the dist-tag of its suffix (beta), not latest; npm refused a pre-release without a tag and 5.0.3-beta was not published

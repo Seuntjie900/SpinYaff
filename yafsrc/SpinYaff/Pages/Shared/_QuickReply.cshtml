@@ -33,6 +33,8 @@
                               cols="100"
                               title="@Html.LocalizedText("QUICKREPLY")"
                               editor-mode="QuickReply"
+                              topic-id="@Model.TopicId"
+                              forum-id="@Model.ForumId"
                               users-can-upload="false"
                               maxlength="@Current.BoardSettings.MaxPostSize"
                               max-characters="@Current.BoardSettings.MaxPostSize" required></textarea>

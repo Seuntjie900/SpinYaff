@@ -1,0 +1,17 @@
+@page
+@using SpinYaff.Types.Objects.Model
+@model Sample.HelloExtension.Areas.Embed.Pages.HelloDiscussionModel
+
+<div id="discussion" class="hello-discussion">
+    @await Component.InvokeAsync(
+        "TopicDiscussion",
+        new
+        {
+            topicId = Model.TopicId,
+            pageIndex = Model.PageIndex,
+            showQuickReply = true,
+            returnUrl = Model.ReturnUrl,
+            messages = (List<PagedMessage>)null,
+            showPager = true
+        })
+</div>

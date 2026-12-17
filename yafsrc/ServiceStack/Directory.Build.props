@@ -1,7 +1,7 @@
 <Project>
 
   <PropertyGroup>
-	<Version>5.0.3-beta.2</Version>
+	<Version>5.0.3-beta.3</Version>
 	<AssemblyVersion>5.0.3</AssemblyVersion>
 	<FileVersion>5.0.3</FileVersion>
     <Authors>ServiceStack</Authors>

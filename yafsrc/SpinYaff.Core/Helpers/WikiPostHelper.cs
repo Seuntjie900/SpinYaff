@@ -24,6 +24,7 @@
 namespace SpinYaff.Core.Helpers;
 
 using SpinYaff.Types.Flags;
+using SpinYaff.Types.Objects;
 
 /// <summary>
 /// The rules of wiki posts: the members who can reply in the forum can edit a wiki post.
@@ -46,9 +47,29 @@ public static class WikiPostHelper
         TopicFlags topicFlags,
         ForumFlags forumFlags)
     {
+        return CanEditAsWiki(context, messageFlags, topicFlags, forumFlags, null);
+    }
+
+    /// <summary>
+    /// Gets whether the current user can edit the post as a wiki post, with the rights of the user in the forum of the
+    /// post (a page that embeds the discussion of a topic that is not the topic of the page).
+    /// </summary>
+    /// <param name="context">The board context.</param>
+    /// <param name="messageFlags">The flags of the post.</param>
+    /// <param name="topicFlags">The flags of the topic.</param>
+    /// <param name="forumFlags">The flags of the forum.</param>
+    /// <param name="rights">The rights of the user in the forum of the post (null: the rights in the forum of the page).</param>
+    /// <returns>Whether the post can be edited as a wiki post.</returns>
+    public static bool CanEditAsWiki(
+        BoardContext context,
+        MessageFlags messageFlags,
+        TopicFlags topicFlags,
+        ForumFlags forumFlags,
+        ForumRights rights)
+    {
         return messageFlags.IsWiki && !messageFlags.IsLocked && !messageFlags.IsDeleted && !topicFlags.IsLocked
                && !forumFlags.IsLocked && !context.IsGuest && context.MembershipUser != null
-               && context.ForumReplyAccess && context.ForumEditAccess;
+               && (rights?.Reply ?? context.ForumReplyAccess) && (rights?.Edit ?? context.ForumEditAccess);
     }
 
     /// <summary>
@@ -61,7 +82,22 @@ public static class WikiPostHelper
     /// <returns>Whether the wiki state can be changed.</returns>
     public static bool CanChangeWiki(BoardContext context, int authorId, MessageFlags messageFlags)
     {
+        return CanChangeWiki(context, authorId, messageFlags, null);
+    }
+
+    /// <summary>
+    /// Gets whether the current user can make the post a wiki post or a normal post again, with the rights of the user
+    /// in the forum of the post (a page that embeds the discussion of a topic that is not the topic of the page).
+    /// </summary>
+    /// <param name="context">The board context.</param>
+    /// <param name="authorId">The author of the post.</param>
+    /// <param name="messageFlags">The flags of the post.</param>
+    /// <param name="rights">The rights of the user in the forum of the post (null: the rights in the forum of the page).</param>
+    /// <returns>Whether the wiki state can be changed.</returns>
+    public static bool CanChangeWiki(BoardContext context, int authorId, MessageFlags messageFlags, ForumRights rights)
+    {
         return !messageFlags.IsDeleted && !context.IsGuest && context.MembershipUser != null
-               && (context.ForumModeratorAccess || authorId == context.PageUserID && context.ForumEditAccess);
+               && ((rights?.Moderate ?? context.ForumModeratorAccess)
+                   || authorId == context.PageUserID && (rights?.Edit ?? context.ForumEditAccess));
     }
 }

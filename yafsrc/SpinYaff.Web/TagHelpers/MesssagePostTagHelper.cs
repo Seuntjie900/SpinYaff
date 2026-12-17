@@ -377,6 +377,23 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
+    /// Gets the link to the answer of the topic.
+    /// </summary>
+    /// <param name="answerMessageId">
+    /// The answer message identifier.
+    /// </param>
+    /// <returns>The link.</returns>
+    protected virtual string GetAnswerMessageLink(int answerMessageId)
+    {
+        var topic = BoardContext.Current.PageTopic;
+
+        // a page without a topic (a page that embeds the discussion of a topic): the post page shows the topic name
+        return topic is not null
+                   ? this.Get<ILinkBuilder>().GetMessageLink(topic, answerMessageId)
+                   : this.Get<ILinkBuilder>().GetLink(ForumPages.Post, new { m = answerMessageId, name = "Topic" });
+    }
+
+    /// <summary>
     /// Renders the answer message.
     /// </summary>
     /// <param name="output">
@@ -391,9 +408,7 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         var link = new TagBuilder(HtmlTag.A);
 
         link.AddCssClass("post-answer-link");
-        link.MergeAttribute(
-            HtmlAttribute.Href,
-            this.Get<ILinkBuilder>().GetMessageLink(BoardContext.Current.PageTopic, answerMessageId));
+        link.MergeAttribute(HtmlAttribute.Href, this.GetAnswerMessageLink(answerMessageId));
 
         var icon = new TagBuilder(HtmlTag.I);
 
