@@ -26,6 +26,7 @@ namespace SpinYaff.Core.Helpers;
 
 using System;
 
+using SpinYaff.Types.Objects;
 using SpinYaff.Types.Objects.Model;
 
 /// <summary>
@@ -49,6 +50,11 @@ public class PostDataHelperWrapper
     private TopicFlags topicFlags;
 
     /// <summary>
+    /// The rights of the user in the forum of the post (null: the rights in the forum of the page).
+    /// </summary>
+    private readonly ForumRights rights;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="PostDataHelperWrapper"/> class.
     /// </summary>
     public PostDataHelperWrapper()
@@ -66,6 +72,42 @@ public class PostDataHelperWrapper
     {
         this.DataRow = dataRow;
     }
+
+    /// <summary>
+    /// Initializes a new instance of the <see cref="PostDataHelperWrapper"/> class for a post of a topic that is not
+    /// the topic of the page (a page that embeds the discussion of a topic).
+    /// </summary>
+    /// <param name="dataRow">
+    /// The data row.
+    /// </param>
+    /// <param name="rights">
+    /// The rights of the user in the forum of the post (null: the rights in the forum of the page).
+    /// </param>
+    public PostDataHelperWrapper(PagedMessage dataRow, ForumRights rights)
+        : this(dataRow)
+    {
+        this.rights = rights;
+    }
+
+    /// <summary>
+    /// Gets a value indicating whether the user moderates the forum of the post.
+    /// </summary>
+    public bool ModeratorAccess => this.rights?.Moderate ?? BoardContext.Current.ForumModeratorAccess;
+
+    /// <summary>
+    /// Gets a value indicating whether the user can edit own posts in the forum of the post.
+    /// </summary>
+    private bool EditAccess => this.rights?.Edit ?? BoardContext.Current.ForumEditAccess;
+
+    /// <summary>
+    /// Gets a value indicating whether the user can delete own posts in the forum of the post.
+    /// </summary>
+    private bool DeleteAccess => this.rights?.Delete ?? BoardContext.Current.ForumDeleteAccess;
+
+    /// <summary>
+    /// Gets a value indicating whether the user can reply in the forum of the post.
+    /// </summary>
+    private bool ReplyAccess => this.rights?.Reply ?? BoardContext.Current.ForumReplyAccess;
 
     /// <summary>
     /// Gets or sets DataRow.
@@ -136,9 +178,9 @@ public class PostDataHelperWrapper
         (!this.PostLocked && !this.forumFlags.IsLocked && !this.topicFlags.IsLocked &&
          (this.UserId == BoardContext.Current.PageUserID && !this.DataRow.IsGuest || this.DataRow.IsGuest &&
           this.DataRow.IP == BoardContext.Current.Get<IHttpContextAccessor>().HttpContext
-              .GetUserRealIPAddress()) || BoardContext.Current.ForumModeratorAccess) &&
-        BoardContext.Current.ForumEditAccess
-        || WikiPostHelper.CanEditAsWiki(BoardContext.Current, this.messageFlags, this.topicFlags, this.forumFlags);
+              .GetUserRealIPAddress()) || this.ModeratorAccess) &&
+        this.EditAccess
+        || WikiPostHelper.CanEditAsWiki(BoardContext.Current, this.messageFlags, this.topicFlags, this.forumFlags, this.rights);
 
     /// <summary>
     /// Gets a value indicating whether the post is a wiki post.
@@ -148,7 +190,7 @@ public class PostDataHelperWrapper
     /// <summary>
     /// Gets a value indicating whether the user makes the post a wiki post or a normal post again.
     /// </summary>
-    public bool CanChangeWiki => WikiPostHelper.CanChangeWiki(BoardContext.Current, this.UserId, this.messageFlags);
+    public bool CanChangeWiki => WikiPostHelper.CanChangeWiki(BoardContext.Current, this.UserId, this.messageFlags, this.rights);
 
     /// <summary>
     /// Gets a value indicating whether PostLocked.
@@ -189,7 +231,7 @@ public class PostDataHelperWrapper
     /// </summary>
     public bool CanAttach =>
         (!this.PostLocked && !this.forumFlags.IsLocked && !this.topicFlags.IsLocked &&
-         this.UserId == BoardContext.Current.PageUserID || BoardContext.Current.ForumModeratorAccess) &&
+         this.UserId == BoardContext.Current.PageUserID || this.ModeratorAccess) &&
         BoardContext.Current.UploadAccess;
 
     /// <summary>
@@ -199,20 +241,20 @@ public class PostDataHelperWrapper
         (!this.PostLocked && !this.forumFlags.IsLocked && !this.topicFlags.IsLocked &&
          (this.UserId == BoardContext.Current.PageUserID && !this.DataRow.IsGuest || this.DataRow.IsGuest &&
           this.DataRow.IP == BoardContext.Current.Get<IHttpContextAccessor>().HttpContext
-              .GetUserRealIPAddress()) || BoardContext.Current.ForumModeratorAccess) &&
-        BoardContext.Current.ForumDeleteAccess;
+              .GetUserRealIPAddress()) || this.ModeratorAccess) &&
+        this.DeleteAccess;
 
     /// <summary>
     /// Gets a value indicating whether CanUnDeletePost.
     /// </summary>
     public bool CanUnDeletePost =>
         this.PostDeleted && this.CanDeletePost
-                         && (!this.DataRow.IsModeratorChanged || BoardContext.Current.ForumModeratorAccess);
+                         && (!this.DataRow.IsModeratorChanged || this.ModeratorAccess);
 
     /// <summary>
     /// Gets a value indicating whether CanReply.
     /// </summary>
     public bool CanReply =>
         (!this.messageFlags.IsLocked && !this.forumFlags.IsLocked && !this.topicFlags.IsLocked ||
-         BoardContext.Current.ForumModeratorAccess) && BoardContext.Current.ForumReplyAccess;
+         this.ModeratorAccess) && this.ReplyAccess;
 }

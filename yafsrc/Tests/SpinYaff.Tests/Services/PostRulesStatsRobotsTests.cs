@@ -201,6 +201,43 @@ public class PostRulesStatsRobotsTests
     }
 
     [Test]
+    [Description("A page that embeds the discussion of another topic: the rights in the forum of the post decide, not the page's")]
+    public void Forum_Rights_Of_The_Post_Test()
+    {
+        var row = Post(Other).DataRow;
+
+        // the page: a moderator of its forum with all rights
+        this.board.PageLoad.ModeratorAccess = true;
+
+        Post(Other).CanEditPost.Should().BeTrue("the page's forum is moderated by the user");
+
+        var reader = ForumRights.None(2) with { Read = true };
+
+        var readOnly = new PostDataHelperWrapper(row, reader);
+
+        readOnly.ModeratorAccess.Should().BeFalse("the user does not moderate the forum of the post");
+        readOnly.CanEditPost.Should().BeFalse();
+        readOnly.CanDeletePost.Should().BeFalse();
+        readOnly.CanReply.Should().BeFalse();
+
+        // the page: no rights (a custom page has no forum)
+        this.board.PageLoad.ModeratorAccess = false;
+        this.board.PageLoad.EditAccess = false;
+        this.board.PageLoad.DeleteAccess = false;
+        this.board.PageLoad.ReplyAccess = false;
+
+        var moderator = new PostDataHelperWrapper(row, reader with { Reply = true, Edit = true, Delete = true, Moderate = true });
+
+        moderator.ModeratorAccess.Should().BeTrue("the user moderates the forum of the post");
+        moderator.CanEditPost.Should().BeTrue();
+        moderator.CanDeletePost.Should().BeTrue();
+        moderator.CanReply.Should().BeTrue();
+
+        Post(Other).CanReply.Should().BeFalse("without rights the page's forum decides");
+        new PostDataHelperWrapper(row, null).CanReply.Should().BeFalse("null rights are the rights of the page");
+    }
+
+    [Test]
     [Description("Deleted posts can be restored by who may delete them")]
     public void Deleted_Test()
     {

@@ -10,6 +10,7 @@
 @using SpinYaff.Types.Interfaces
 @using SpinYaff.Types.Interfaces.Services
 @using SpinYaff.Types.Models
+@using SpinYaff.Types.Objects
 @using SpinYaff.Types.Objects.Model
 
 @model PagedMessage
@@ -17,7 +18,15 @@
 @inject BoardContext Current
 
 @{
-    var postData = new PostDataHelperWrapper(Model);
+    // a page that embeds the discussion of a topic (not the topic of the page): its topic, forum, page and rights
+    var discussion = ViewData[TopicDiscussionContext.ViewDataKey] as TopicDiscussionContext;
+    var discussionTopic = discussion is null ? Current.PageTopic : discussion.Topic;
+    var discussionTopicId = discussion?.Topic.ID ?? Current.PageTopicID;
+    var discussionForumId = discussion?.ForumId ?? Current.PageForumID;
+    var discussionPageIndex = discussion?.PageIndex ?? Current.PageIndex;
+
+    var postData = new PostDataHelperWrapper(Model, discussion?.Rights);
+    var moderatorAccess = postData.ModeratorAccess;
     List<Tuple<ProfileCustom, ProfileDefinition>> customProfile = null;
     var markAsAnswer = false;
     var reportVisible = false;
@@ -35,7 +44,7 @@
 
     var editVisible = !postData.PostDeleted && postData.CanEditPost && !postData.IsLocked;
 
-    var moveVisible = Current.ForumModeratorAccess && !postData.IsLocked;
+    var moveVisible = moderatorAccess && !postData.IsLocked;
 
     var deleteVisible = !postData.PostDeleted && postData.CanDeletePost && !postData.IsLocked;
 
@@ -127,13 +136,13 @@
     var bookmarkText = Current.Get<ILocalization>().GetText("BOOKMARKS", isBookmarked ? "REMOVE" : "ADD");
     var buddyVisible = ignoreVisible && Current.BoardSettings.EnableBuddyList && !new UserBlockFlags(Model.BlockFlags).BlockFriendRequests;
     var editUserVisible = Current.IsAdmin && !postData.IsGuest;
-    var warnVisible = Current.ForumModeratorAccess && !postData.IsGuest && Current.PageUserID != postData.UserId && Model.MessageID > 0;
+    var warnVisible = moderatorAccess && !postData.IsGuest && Current.PageUserID != postData.UserId && Model.MessageID > 0;
     var userItemsVisible = searchUserVisible || ignoreVisible || editUserVisible || warnVisible;
 
     // the warnings of the post: the moderators and the author see them (loaded once for all posts of the page)
     List<UserWarning> postWarnings = null;
 
-    if (Model.MessageID > 0 && (Current.ForumModeratorAccess || !Current.IsGuest && Current.PageUserID == postData.UserId))
+    if (Model.MessageID > 0 && (moderatorAccess || !Current.IsGuest && Current.PageUserID == postData.UserId))
     {
         if (Context.Items["TopicWarnings"] is not Dictionary<int, List<UserWarning>> topicWarnings)
         {
@@ -149,13 +158,13 @@
 
     var toolsVisible = reportVisible || markAsAnswer || manageVisible || userItemsVisible || markUnreadVisible;
 
-    var ipVisible = Current.IsAdmin || (Current.BoardSettings.AllowModeratorsViewIPs && Current.ForumModeratorAccess);
+    var ipVisible = Current.IsAdmin || (Current.BoardSettings.AllowModeratorsViewIPs && moderatorAccess);
 
     var reputationVisible = Current.BoardSettings.EnableUserReputation && !Model.IsGuest;
 
     var isTopicStarter = Model.TopicOwnerID.Equals(postData.UserId);
 
-    var postNumber = Current.PageIndex * Current.BoardSettings.PostsPerPage + ViewData["index"].ToType<int>() + 1;
+    var postNumber = discussionPageIndex * Current.BoardSettings.PostsPerPage + ViewData["index"].ToType<int>() + 1;
 
     var postCssClass = "card post-card mb-3";
 
@@ -169,10 +178,16 @@
         postCssClass += " post-deleted";
     }
 
-    var topicQuery = Current.CurrentForumPage.Request.Query["t"].ToString();
-    var pageQuery = Current.CurrentForumPage.Request.GetQueryOrRouteValue<string>("p");
+    // the topic page and the page that embeds the discussion: the forum pages and the actions get the topic of the post
+    var request = Current.CurrentForumPage.Request;
+    var forumArea = Current.Get<BoardConfiguration>().Area ?? string.Empty;
 
-    var quickReplyUrl = Url.Page("Posts", "QuickReply", new { name = Current.CurrentForumPage.Request.GetQueryOrRouteValue<string>("name"), t = Current.PageTopicID, p = pageQuery, m = Current.CurrentForumPage.Request.Query["m"] });
+    var topicQuery = discussion is null ? request.Query["t"].ToString() : discussionTopicId.ToString();
+    var pageQuery = discussion is null ? request.GetQueryOrRouteValue<string>("p") : null;
+
+    var quickReplyUrl = discussion is null
+                            ? Url.Page("/Posts", "QuickReply", new { area = forumArea, name = request.GetQueryOrRouteValue<string>("name"), t = Current.PageTopicID, p = pageQuery, m = request.Query["m"] })
+                            : Url.Page("/Posts", "QuickReply", new { area = forumArea, name = UrlRewriteHelper.CleanStringForUrl(discussion.Topic.TopicName ?? string.Empty), t = discussionTopicId, returnUrl = discussion.ReturnUrl });
 
     // the items of the tools menu, the context menu (right click) has the same items and the reply and quote items
     async Task RenderMenuItemsAsync(bool contextMenu)
@@ -186,7 +201,7 @@
                    icon-bade="quote-left"
                    text-localized-tag="BUTTON_QUOTE_TT"
                    class="dropdown-item"
-                   href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.PostMessage, new { t = Current.PageTopicID, f = Current.PageForumID, q = postData.MessageId }))"></a>
+                   href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.PostMessage, new { t = discussionTopicId, f = discussionForumId, q = postData.MessageId }))"></a>
             }
 
             if (replyVisible)
@@ -208,7 +223,7 @@
                    text-localized-tag="REPLY"
                    icon="reply"
                    class="dropdown-item"
-                   href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.PostMessage, new { t = Current.PageTopicID, f = Current.PageForumID }))"></a>
+                   href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.PostMessage, new { t = discussionTopicId, f = discussionForumId }))"></a>
             }
 
             <div class="dropdown-divider"></div>
@@ -596,7 +611,7 @@
                     <a id="@($"post{Model.MessageID}")"
                        class="post-number"
                        title="@(Current.Get<ILocalization>().GetText("POSTS", "POST_LINK"))"
-                       href="@Html.Raw(Current.Get<ILinkBuilder>().GetMessageLink(Current.PageTopic, Model.MessageID))">#@postNumber</a>
+                       href="@Html.Raw(Current.Get<ILinkBuilder>().GetMessageLink(discussionTopic, Model.MessageID))">#@postNumber</a>
 
                     @if (toolsVisible)
                     {
@@ -627,7 +642,7 @@
 
                             <div class="post-warning" role="note">
                                 @Html.Icon("exclamation-triangle", "text-warning")
-                                @Html.Raw(Current.ForumModeratorAccess
+                                @Html.Raw(moderatorAccess
                                               ? string.Format(Current.Get<ILocalization>().GetText("WARNUSER", "POST_WARNING"), reason, warning.Points)
                                               : string.Format(Current.Get<ILocalization>().GetText("WARNUSER", "POST_WARNING_OWN"), reason))
                             </div>
@@ -639,7 +654,7 @@
                         <div class="dropdown-menu context-menu" aria-labelledby="context menu"
                              data-search="@(Current.Get<ILocalization>().GetText("COMMON", "SELECTED_SEARCH"))"
                              data-copy="@(Current.Get<ILocalization>().GetText("COMMON", "SELECTED_COPY"))"
-                             data-url="@(quoteVisible ? Current.Get<ILinkBuilder>().GetLink(ForumPages.PostMessage, new { t = Current.PageTopicID, f = Current.PageForumID }) : null)"
+                             data-url="@(quoteVisible ? Current.Get<ILinkBuilder>().GetLink(ForumPages.PostMessage, new { t = discussionTopicId, f = discussionForumId }) : null)"
                              data-quote="@(quoteVisible ? Current.Get<ILocalization>().GetText("COMMON", "SELECTED_QUOTE") : null)">
                             @{ await RenderMenuItemsAsync(true); }
                         </div>
@@ -683,7 +698,7 @@
                                text="@(Current.Get<ILocalization>().GetText("REPLY"))"
                                bs-toggle="tooltip"
                                class="post-action"
-                               href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.PostMessage, new { t = Current.PageTopicID, f = Current.PageForumID }))"></a>
+                               href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.PostMessage, new { t = discussionTopicId, f = discussionForumId }))"></a>
                         }
 
                         @if (quoteVisible)
@@ -697,7 +712,7 @@
                                text="@(Current.Get<ILocalization>().GetText("BUTTON_QUOTE_TT"))"
                                title-localized-tag="BUTTON_QUOTE_TT"
                                class="post-action"
-                               href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.PostMessage, new { t = Current.PageTopicID, f = Current.PageForumID, q = postData.MessageId }))"></a>
+                               href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.PostMessage, new { t = discussionTopicId, f = discussionForumId, q = postData.MessageId }))"></a>
                         }
 
                         @if (multiQuoteVisible)

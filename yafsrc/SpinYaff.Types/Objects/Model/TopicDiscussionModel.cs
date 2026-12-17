@@ -75,4 +75,10 @@ public class TopicDiscussionModel
     /// (the topic page shows the pager next to the topic actions).
     /// </summary>
     public bool ShowPager { get; set; }
+
+    /// <summary>
+    /// Gets or sets the topic, forum and forum rights of the posts when the topic is not the topic of the page
+    /// (null: the posts use the topic and forum of the page).
+    /// </summary>
+    public TopicDiscussionContext Discussion { get; set; }
 }

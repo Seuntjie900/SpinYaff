@@ -124,6 +124,22 @@ public class TopicDiscussionViewComponent : ViewComponent
                         ShowPager = showPager
                     };
 
+        // only a local url, the reply action checks it again
+        var localReturnUrl = returnUrl.IsSet() && this.Url.IsLocalUrl(returnUrl) ? returnUrl : null;
+
+        if (!isPageTopic)
+        {
+            // the posts use this topic and the rights in its forum, not the topic and forum of the page
+            model.Discussion = new TopicDiscussionContext
+                               {
+                                   Topic = topic,
+                                   ForumId = topic.ForumID,
+                                   PageIndex = pageIndex,
+                                   Rights = await context.Get<IForumAccessService>().GetRightsAsync(actor, topic.ForumID),
+                                   ReturnUrl = localReturnUrl
+                               };
+        }
+
         if (showQuickReply && await this.CanQuickReplyAsync(actor, topic, isPageTopic))
         {
             model.QuickReply = await CreateQuickReplyAsync(context, topicId);
@@ -134,11 +150,7 @@ public class TopicDiscussionViewComponent : ViewComponent
                 model.QuickReply.ForumId = topic.ForumID;
             }
 
-            // only a local url, the reply action checks it again
-            if (returnUrl.IsSet() && this.Url.IsLocalUrl(returnUrl))
-            {
-                model.QuickReply.ReturnUrl = returnUrl;
-            }
+            model.QuickReply.ReturnUrl = localReturnUrl;
         }
 
         return this.View(model);

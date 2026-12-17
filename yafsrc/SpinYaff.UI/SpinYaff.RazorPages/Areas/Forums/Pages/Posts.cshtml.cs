@@ -234,12 +234,21 @@ public class PostsModel : ForumPage
     /// <summary>
     /// Called when [get quick reply dialog].
     /// </summary>
+    /// <param name="returnUrl">The local url shown after the reply instead of the new post (a page that embeds the discussion).</param>
     /// <returns>PartialViewResult.</returns>
-    public async Task<PartialViewResult> OnGetQuickReplyAsync()
+    public async Task<PartialViewResult> OnGetQuickReplyAsync(string returnUrl = null)
     {
+        var quickReply = await this.CreateQuickReplyAsync();
+
+        // only a local url, the reply action checks it again
+        if (returnUrl.IsSet() && this.Url.IsLocalUrl(returnUrl))
+        {
+            quickReply.ReturnUrl = returnUrl;
+        }
+
         return new PartialViewResult
         {
-            ViewName = "Dialogs/QuickReply", ViewData = new ViewDataDictionary<QuickReplyModal>(this.ViewData, await this.CreateQuickReplyAsync())
+            ViewName = "Dialogs/QuickReply", ViewData = new ViewDataDictionary<QuickReplyModal>(this.ViewData, quickReply)
         };
     }
 

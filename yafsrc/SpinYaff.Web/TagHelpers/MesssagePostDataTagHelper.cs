@@ -46,6 +46,20 @@ public class MessagePostDataTagHelper : MessagePostTagHelper
     /// </summary>
     public override int? MessageId => this.CurrentMessage.ID;
 
+    /// <inheritdoc />
+    protected override string GetAnswerMessageLink(int answerMessageId)
+    {
+        var pageTopic = BoardContext.Current.PageTopic;
+
+        // the post of a topic that is not the topic of the page (a page that embeds the discussion of a topic)
+        if (this.PagedMessage is not null && (pageTopic is null || pageTopic.ID != this.PagedMessage.TopicID))
+        {
+            return this.Get<ILinkBuilder>().GetMessageLink(this.PagedMessage.Topic ?? "Topic", answerMessageId);
+        }
+
+        return base.GetAnswerMessageLink(answerMessageId);
+    }
+
     /// <summary>
     ///   Gets Signature.
     /// </summary>
