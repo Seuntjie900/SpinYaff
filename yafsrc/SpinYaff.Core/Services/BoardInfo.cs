@@ -56,7 +56,7 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
     /// <summary>
     /// Gets the Current YAF Build Date
     /// </summary>
-    public DateTime AppVersionDate { get; set; } = new (2026, 12, 16, 15, 47, 24, DateTimeKind.Utc);
+    public DateTime AppVersionDate { get; set; } = new (2026, 12, 17, 09, 11, 41, DateTimeKind.Utc);
 
     /// <summary>
     /// Creates a string that is the YAF Application Version from a long value

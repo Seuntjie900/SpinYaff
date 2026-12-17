@@ -268,7 +268,12 @@ jobs:
             Write-Host "@spinyaff/theme-kit $version is already published, skipping."
             exit 0
           }
-          npm publish --access public --provenance
+          # npm refuses a prerelease without --tag (it would otherwise move "latest"):
+          # 5.0.3-beta and 5.0.3-beta.2 publish under the "beta" dist-tag, 5.0.3 under "latest".
+          $tag = 'latest'
+          if ($version -match '^[^-]+-([0-9A-Za-z]+)') { $tag = $Matches[1] }
+          Write-Host "Publishing @spinyaff/theme-kit $version with dist-tag '$tag'"
+          npm publish --access public --provenance --tag $tag
           if ($LASTEXITCODE -ne 0) { throw "npm publish failed" }
 
   create-release:
