@@ -86,7 +86,8 @@ internal interface IBuddyStore
     void RemoveRequest(int toUserId);
 
     /// <summary>
-    /// Removes the "ToUserID" from "FromUserID"'s buddy list.
+    /// Removes the "ToUserID" from "FromUserID"'s buddy list, and "FromUserID" from the list of "ToUserID" (a
+    /// friendship is stored for both members).
     /// </summary>
     /// <param name="fromUserId">
     /// The from user id.

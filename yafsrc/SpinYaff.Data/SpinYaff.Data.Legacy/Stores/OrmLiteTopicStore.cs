@@ -155,8 +155,9 @@ internal class OrmLiteTopicStore : ITopicStore
             db =>
             {
                 // only topics of forums the user (still) can read, the list shows the last post
-                expression.Join<User>((t, u) => u.ID == t.UserID)
-                    .Join<Topic>((a, b) => b.ID == a.TopicID).Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
+                expression.Join<Topic>((a, b) => b.ID == a.TopicID)
+                    // the starter of the topic (not the user who watches it)
+                    .Join<Topic, User>((t, u) => u.ID == t.UserID).Join<Topic, Forum>((t, f) => f.ID == t.ForumID)
                     .Join<Topic, ActiveAccess>((t, x) => x.ForumID == t.ForumID)
                     .Where<WatchTopic>(b => b.UserID == userId)
                     .And<ActiveAccess>(x => x.UserID == userId && x.ReadAccess);
@@ -947,13 +948,20 @@ internal class OrmLiteTopicStore : ITopicStore
     /// <inheritdoc />
     public bool CheckForDuplicate(string topicSubject, int? topicId = null)
     {
-        // the same subject (ignoring the case), not a subject that only contains it; deleted topics don't count
+        // the same subject (ignoring the case), not a subject that only contains it; deleted topics and the topics of
+        // other boards don't count
         var subject = topicSubject.Trim().ToUpperInvariant();
         var excludedId = topicId ?? 0;
+        var boardId = repository.BoardID;
 
-        return repository.Exists(
-            t => t.TopicName.ToUpper() == subject && t.TopicMovedID == null && (t.Flags & 8) != 8
-                 && t.ID != excludedId);
+        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Topic>();
+
+        expression.Join<Forum>((t, f) => f.ID == t.ForumID).Join<Forum, Category>((f, c) => c.ID == f.CategoryID)
+            .Where<Topic, Category>(
+                (t, c) => c.BoardID == boardId && t.TopicName.ToUpper() == subject && t.TopicMovedID == null &&
+                          (t.Flags & 8) != 8 && t.ID != excludedId);
+
+        return repository.DbAccess.Execute(db => db.Connection.Count(expression)) > 0;
     }
 
     /// <inheritdoc />
@@ -1008,18 +1016,24 @@ internal class OrmLiteTopicStore : ITopicStore
     {
         var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
 
+        // the links of a deleted moved topic are not listed, they are restored or erased with their topic
+        var deletedTargets = OrmLiteConfig.DialectProvider.SqlExpression<Topic>().Where(x => (x.Flags & 8) == 8)
+            .Select(x => x.ID);
+
         if (filter.IsSet())
         {
             expression.Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
                 .Join<Topic>((f, t) => t.ForumID == f.ID).Where<Topic, Category>(
                     (t, category) =>
-                        category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 && t.TopicName.Contains(filter));
+                        category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 && t.TopicName.Contains(filter) &&
+                        (t.TopicMovedID == null || !Sql.In(t.TopicMovedID, deletedTargets)));
         }
         else
         {
             expression.Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
                 .Join<Topic>((f, t) => t.ForumID == f.ID).Where<Topic, Category>(
-                    (t, category) => category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8);
+                    (t, category) => category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 &&
+                                     (t.TopicMovedID == null || !Sql.In(t.TopicMovedID, deletedTargets)));
         }
 
         return repository.DbAccess.ExecuteAsync(db => db.SelectMultiAsync<Forum, Topic>(expression));
@@ -1030,18 +1044,24 @@ internal class OrmLiteTopicStore : ITopicStore
     {
         var expression = OrmLiteConfig.DialectProvider.SqlExpression<Forum>();
 
+        // the links of a deleted moved topic are not listed, they are restored or erased with their topic
+        var deletedTargets = OrmLiteConfig.DialectProvider.SqlExpression<Topic>().Where(x => (x.Flags & 8) == 8)
+            .Select(x => x.ID);
+
         if (filter.IsSet())
         {
             expression.Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
                 .Join<Topic>((f, t) => t.ForumID == f.ID).Where<Topic, Category>(
                     (t, category) =>
-                        category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 && t.TopicName.Contains(filter));
+                        category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 && t.TopicName.Contains(filter) &&
+                        (t.TopicMovedID == null || !Sql.In(t.TopicMovedID, deletedTargets)));
         }
         else
         {
             expression.Join<Forum, Category>((forum, category) => category.ID == forum.CategoryID)
                 .Join<Topic>((f, t) => t.ForumID == f.ID).Where<Topic, Category>(
-                    (t, category) => category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8);
+                    (t, category) => category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 &&
+                                     (t.TopicMovedID == null || !Sql.In(t.TopicMovedID, deletedTargets)));
         }
 
         // -- count total

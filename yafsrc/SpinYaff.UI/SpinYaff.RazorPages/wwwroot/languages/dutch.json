@@ -5386,6 +5386,14 @@
             "#text": "De cache is geleegd."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "De cache van alle boards is geleegd."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "De cache van het huidige board is geleegd."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "De gegevens blijven gedurende de opgegeven tijd in de cache. Leeg een cache om een wijziging meteen te tonen."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Uitgeschakeld, of de interne controle: de berichten van nieuwe gebruikers worden gecontroleerd met de spamwoorden."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Cache legen"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Cache van alle boards legen"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Cache van het huidige board legen"
           },
           {
             "@tag": "COLLAPSED",
@@ -9048,6 +9060,10 @@
             "#text": "Verborgen inhoud (Je moet geregistreerd zijn en minstens {0} reactie(s) hebben ontvangen.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Verborgen inhoud"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Toont de inhoud alleen aan de leden van de opgegeven rollen (gescheiden door ;), zonder rollen aan alle leden (niet aan gasten)."
           },
@@ -10103,6 +10119,10 @@
             "#text": "Plaatsen"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Geplaatste afbeelding"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Mogelijk gemaakt door"
           },
@@ -10141,6 +10161,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Items per pagina"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Naar de hoofdinhoud"
           },
           {
             "@tag": "SUBMIT",
@@ -12009,6 +12033,10 @@
             "#text": "Locatie ophalen van IP-adres"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Er is geen locatie gevonden voor het IP-adres."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Verberg mij in de lijst met actieve gebruikers"
           },
@@ -13372,12 +13400,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Pagina niet gevonden"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Oeps! De pagina die je zoekt bestaat niet."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Te veel verzoeken"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Je hebt in korte tijd te veel verzoeken verstuurd. Wacht een minuut en probeer het opnieuw."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Je probeerde een gedeelte te openen waartoe je geen toegang hebt."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Terug naar het forum"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +13498,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Geschorst"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Opnieuw proberen"
           }
         ]
       },

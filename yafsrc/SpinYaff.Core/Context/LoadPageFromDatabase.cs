@@ -31,7 +31,9 @@ using System.Collections.Generic;
 using Microsoft.AspNetCore.Routing;
 
 using Microsoft.AspNetCore.Http.Extensions;
+using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Options;
 
 using SpinYaff.Types.Attributes;
 using SpinYaff.Types.Models;
@@ -181,7 +183,9 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
                     @event.PageQueryData.TopicID,
                     @event.PageQueryData.MessageID,
                     @event.UserRequestData.IsSearchEngine,
-                    @event.UserRequestData.DontTrack);
+                    @event.UserRequestData.DontTrack
+                    || this.IsFirstGuestRequest(context, userKey, @event.UserRequestData.IsSearchEngine),
+                    IsBackgroundRequest(context));
 
                 // if the user doesn't exist create the user...
                 if (userKey != null && pageRow == null && !this.Get<IAspNetRolesHelper>().DidCreateForumUser(
@@ -277,5 +281,53 @@ public class LoadPageFromDatabase : IHandleEvent<InitPageLoadEvent>, IHaveServic
             // (a redirect can't be returned from here, the page would continue with missing data)
             throw;
         }
+    }
+
+    /// <summary>
+    /// A guest is an active user from the second request on, when the browser sends the session cookie back: a bot
+    /// that keeps no cookies (e.g. a headless browser behind changing proxy addresses) would start a new session
+    /// with every request and fill the active users with guests that are no visitors. Signed in users and search
+    /// engines (they are found by the browser and the address) are tracked from the first request.
+    /// </summary>
+    /// <param name="context">The context of the request.</param>
+    /// <param name="userKey">The key of the signed in user, null for a guest.</param>
+    /// <param name="isCrawler">Whether the request comes from a search engine crawler.</param>
+    /// <returns><see langword="true"/> if the request is the first request of a guest (no session cookie).</returns>
+    private bool IsFirstGuestRequest(HttpContext context, string userKey, bool isCrawler)
+    {
+        if (userKey != null || isCrawler)
+        {
+            return false;
+        }
+
+        var cookieName = this.Get<IOptions<SessionOptions>>().Value.Cookie.Name;
+
+        return !context.Request.Cookies.ContainsKey(cookieName);
+    }
+
+    /// <summary>
+    /// Whether the request is no visit of a page: an api request of a script (e.g. the hover card of a user name)
+    /// or the GET of a named page handler (a script of the page). It keeps the location of the user (the page,
+    /// forum and topic), only the last activity is updated. The background requests with X-Requested-With are not
+    /// tracked at all (<see cref="LoadPageRequestInformation"/>).
+    /// </summary>
+    /// <param name="context">The http context.</param>
+    /// <returns>True if the request is no visit of a page.</returns>
+    private static bool IsBackgroundRequest(HttpContext context)
+    {
+        if (context is null || !HttpMethods.IsGet(context.Request.Method))
+        {
+            return false;
+        }
+
+        // not a page (an api controller)
+        if (context.GetEndpoint()?.Metadata.GetMetadata<PageActionDescriptor>() is null)
+        {
+            return true;
+        }
+
+        var handler = context.GetRouteValue("handler")?.ToString();
+
+        return handler.IsSet() || context.Request.Query["handler"].ToString().IsSet();
     }
 }

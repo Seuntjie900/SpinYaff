@@ -103,20 +103,29 @@ internal class EfMessageHistoryStore(IYafDbContextFactory factory) : IMessageHis
             return [];
         }
 
+        // the current version was written by the user who edited the message last (e.g. a moderator), or by the
+        // author if it was never edited
+        var editor = currentMessage.Item3;
+
+        if (currentMessage.Item2.EditedBy is { } editedBy && editedBy != editor.ID)
+        {
+            editor = BoardContext.Current.GetRepository<User>().GetById(editedBy) ?? editor;
+        }
+
         var current = new MessageHistoryTopic
         {
             EditReason = currentMessage.Item2.EditReason,
             Edited = currentMessage.Item2.Edited ?? currentMessage.Item2.Posted,
-            EditedBy = currentMessage.Item2.UserID,
+            EditedBy = editor.ID,
             Flags = currentMessage.Item2.Flags,
             IP = currentMessage.Item2.IP,
             IsModeratorChanged = currentMessage.Item2.IsModeratorChanged,
             MessageID = currentMessage.Item2.ID,
             Message = currentMessage.Item2.MessageText,
-            Name = currentMessage.Item3.Name,
-            DisplayName = currentMessage.Item3.DisplayName,
-            UserStyle = currentMessage.Item3.UserStyle,
-            Suspended = currentMessage.Item3.Suspended,
+            Name = editor.Name,
+            DisplayName = editor.DisplayName,
+            UserStyle = editor.UserStyle,
+            Suspended = editor.Suspended,
             ForumID = currentMessage.Item1.ForumID,
             TopicID = currentMessage.Item1.ID,
             Topic = currentMessage.Item1.TopicName,

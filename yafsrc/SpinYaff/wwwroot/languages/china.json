@@ -5386,6 +5386,14 @@
             "#text": "缓存已清除。"
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "所有论坛的缓存已清除。"
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "当前论坛的缓存已清除。"
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "数据会在缓存中保留指定的时间。清除缓存可立即显示更改。"
           },
@@ -5406,8 +5414,12 @@
             "#text": "禁用，或内部检查：新用户的帖子会按垃圾检查词进行检查。"
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "清除缓存"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "清除所有论坛的缓存"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "清除当前论坛的缓存"
           },
           {
             "@tag": "COLLAPSED",
@@ -9048,6 +9060,10 @@
             "#text": "隐藏内容（你必须已注册，并至少收到 {0} 次回应。）"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "隐藏内容"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "只向指定角色（以 ; 分隔）的成员显示内容，未指定角色时向所有会员显示（不包括访客）。"
           },
@@ -10103,6 +10119,10 @@
             "#text": "发表"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "发布的图片"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "技术支持"
           },
@@ -10141,6 +10161,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "每页条数选择"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "跳到主要内容"
           },
           {
             "@tag": "SUBMIT",
@@ -12009,6 +12033,10 @@
             "#text": "从 IP 地址获取位置"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "未找到该 IP 地址的位置。"
+          },
+          {
             "@tag": "HIDEME",
             "#text": "不显示在在线用户列表中"
           },
@@ -13372,12 +13400,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "找不到页面"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "哎呀！你要找的页面不存在。"
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "请求过多"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "你在短时间内发送了太多请求。请稍等一分钟后再试。"
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "你试图进入一个没有访问权限的区域。"
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "返回论坛"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +13498,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "暂停"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "重试"
           }
         ]
       },

@@ -33,8 +33,6 @@ using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using System.Web;
 
-using FarsiLibrary.Core.Utils;
-
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Logging;
 
@@ -598,37 +596,16 @@ internal partial class UserProfileService : IUserProfileService, IHaveServiceLoc
 
         var cultureInfo = CultureInfoHelper.GetCultureByUser(this.BoardSettings, user);
 
-        DateTime userBirthdate;
-
-        if (this.BoardSettings.UseFarsiCalender && cultureInfo.IsFarsiCulture())
+        // the minimum date is "no birthday" (the empty field showed it and it was saved); the date field sends
+        // yyyy-MM-dd, the persian culture read it as a persian year (1990-05-17 was saved in the wrong century)
+        if (DateTimeHelper.TryReadDateField(
+                input.Birthday,
+                this.BoardSettings.UseFarsiCalender && cultureInfo.IsFarsiCulture(),
+                cultureInfo,
+                out var userBirthdate) && userBirthdate > DateTimeHelper.SqlDbMinTime().Date)
         {
-            try
-            {
-                var persianDate = new PersianDate(input.Birthday.PersianNumberToEnglish());
-
-                userBirthdate = PersianDateConverter.ToGregorianDateTime(persianDate);
-            }
-            catch (Exception)
-            {
-                userBirthdate = DateTimeHelper.SqlDbMinTime().Date;
-            }
-
-            // the minimum date is "no birthday" (the empty field showed it and it was saved)
-            if (userBirthdate > DateTimeHelper.SqlDbMinTime().Date)
-            {
-                userProfile.Birthday = userBirthdate.Date;
-            }
-        }
-        else
-        {
-            DateTime.TryParse(input.Birthday, cultureInfo, DateTimeStyles.None, out userBirthdate);
-
-            // the minimum date is "no birthday" (the empty field showed it and it was saved)
-            if (userBirthdate > DateTimeHelper.SqlDbMinTime().Date)
-            {
-                // Attention! This is stored in profile in the user timezone date
-                userProfile.Birthday = userBirthdate.Date;
-            }
+            // Attention! This is stored in profile in the user timezone date
+            userProfile.Birthday = userBirthdate.Date;
         }
 
         membershipUser.Profile_Birthday = userProfile.Birthday;

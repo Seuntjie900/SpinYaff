@@ -5386,6 +5386,14 @@
             "#text": "Hurtigbufferen ble tømt."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Hurtigbufferen for alle tavler ble tømt."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Hurtigbufferen for gjeldende tavle ble tømt."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Dataene ligger i hurtigbufferen i den angitte tiden. Tøm en hurtigbuffer for å vise en endring med en gang."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Deaktivert eller den interne kontrollen: innleggene til nye brukere kontrolleres mot spamkontrollordene."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Tøm hurtigbuffer"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Tøm hurtigbuffer for alle tavler"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Tøm hurtigbuffer for gjeldende tavle"
           },
           {
             "@tag": "COLLAPSED",
@@ -9048,6 +9060,10 @@
             "#text": "Skjult innhold (Du må være registrert og ha mottatt minst {0} reaksjon(er).)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Skjult innhold"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Viser innholdet bare for medlemmene av de angitte rollene (adskilt med ;), uten roller for alle medlemmer (ikke for gjester)."
           },
@@ -10103,6 +10119,10 @@
             "#text": "Send"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Publisert bilde"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Drevet av"
           },
@@ -10141,6 +10161,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Valg av sidestørrelse"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Gå til hovedinnholdet"
           },
           {
             "@tag": "SUBMIT",
@@ -12009,6 +12033,10 @@
             "#text": "Hent sted fra IP-adresse"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Fant ingen plassering for IP-adressen."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Skjul meg fra aktive brukere"
           },
@@ -13372,12 +13400,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Siden ble ikke funnet"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Oi! Siden du leter etter, finnes ikke."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "For mange forespørsler"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Du har sendt for mange forespørsler på kort tid. Vent et minutt og prøv igjen."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Du prøvde å gå inn i et område du ikke har tilgang til."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Tilbake til forumet"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +13498,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Suspendert"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Prøv igjen"
           }
         ]
       },

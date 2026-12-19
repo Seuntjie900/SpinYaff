@@ -5386,6 +5386,14 @@
             "#text": "Memoria cache a fost golită."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Memoria cache a tuturor forumurilor a fost golită."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Memoria cache a forumului curent a fost golită."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Datele rămân în cache pe durata indicată. Goliți un cache pentru a afișa imediat o modificare."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Dezactivat sau verificarea internă: mesajele utilizatorilor noi sunt verificate cu cuvintele spam."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Goliți memoria cache"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Goliți memoria cache a tuturor forumurilor"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Goliți memoria cache a forumului curent"
           },
           {
             "@tag": "COLLAPSED",
@@ -9048,6 +9060,10 @@
             "#text": "Conținut ascuns (trebuie să fiți înregistrat și să fi primit cel puțin {0} reacții.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Conținut ascuns"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Afișează conținutul doar membrilor rolurilor indicate (separate prin ;); fără roluri, tuturor membrilor (nu și vizitatorilor)."
           },
@@ -10103,6 +10119,10 @@
             "#text": "Publicați"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Imagine publicată"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Realizat cu"
           },
@@ -10141,6 +10161,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Selectarea dimensiunii paginii"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Salt la conținutul principal"
           },
           {
             "@tag": "SUBMIT",
@@ -12009,6 +12033,10 @@
             "#text": "Obțineți locația din adresa IP"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Nu a fost găsită nicio locație pentru adresa IP."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Ascunde-mă de utilizatorii activi"
           },
@@ -13372,12 +13400,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Pagina nu a fost găsită"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Hopa! Pagina pe care o căutați nu există."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Prea multe cereri"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Ați trimis prea multe cereri într-un timp scurt. Vă rugăm să așteptați un minut și să încercați din nou."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Ați încercat să accesați o zonă la care nu aveți acces."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Înapoi la forum"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +13498,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Suspendat"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Încercați din nou"
           }
         ]
       },

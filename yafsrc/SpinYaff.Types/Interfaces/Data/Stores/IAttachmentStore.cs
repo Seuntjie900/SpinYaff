@@ -64,6 +64,15 @@ internal interface IAttachmentStore
     List<Tuple<User, Attachment>> GetByBoardPaged<T>(IRepository<T> repository, out int count, int boardId, int? pageIndex = 0, int? pageSize = 10000000);
 
     /// <summary>
+    /// Gets the attachments of a user as paged result (the newest first), without the file data.
+    /// </summary>
+    /// <param name="userId">The user identifier.</param>
+    /// <param name="pageIndex">Index of the page.</param>
+    /// <param name="pageSize">Size of the page.</param>
+    /// <returns>The attachments.</returns>
+    List<Attachment> GetByUserPaged(int userId, int pageIndex, int pageSize);
+
+    /// <summary>
     /// Gets all Messages with Attachments
     /// </summary>
     List<Message> GetMessageAttachments();

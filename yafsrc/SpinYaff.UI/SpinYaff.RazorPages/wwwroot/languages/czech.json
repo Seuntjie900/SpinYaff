@@ -5386,6 +5386,14 @@
             "#text": "Mezipaměť byla vyprázdněna."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Mezipaměť všech nástěnek byla vyprázdněna."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Mezipaměť aktuální nástěnky byla vyprázdněna."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Data zůstávají v mezipaměti po zadanou dobu. Vyprázdněte mezipaměť, aby se změna projevila hned."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Vypnuto, nebo interní kontrola: příspěvky nových uživatelů se kontrolují podle slov pro kontrolu spamu."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Vyprázdnit mezipaměť"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Vyprázdnit mezipaměť všech nástěnek"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Vyprázdnit mezipaměť aktuální nástěnky"
           },
           {
             "@tag": "COLLAPSED",
@@ -9048,6 +9060,10 @@
             "#text": "Skrytý obsah (Musíte být registrováni a získat alespoň {0} reakcí.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Skrytý obsah"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Zobrazí obsah pouze členům zadaných rolí (oddělených ;), bez rolí všem registrovaným uživatelům (ne hostům)."
           },
@@ -10103,6 +10119,10 @@
             "#text": "Odeslat"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Vložený obrázek"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Powered by "
           },
@@ -10141,6 +10161,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Výběr velikosti stránky"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Přeskočit na hlavní obsah"
           },
           {
             "@tag": "SUBMIT",
@@ -12009,6 +12033,10 @@
             "#text": "Zjistit polohu z IP adresy"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Pro IP adresu nebylo nalezeno žádné umístění."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Skrýt mě před aktivními uživateli"
           },
@@ -13372,12 +13400,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Stránka nenalezena"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Jejda! Stránka, kterou hledáte, neexistuje."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Příliš mnoho požadavků"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "V krátké době jste odeslali příliš mnoho požadavků. Počkejte prosím minutu a zkuste to znovu."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Pokusili jste se vstoupit do části fóra, kam nemáte přístup."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Zpět do fóra"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +13498,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Pozastaveno"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Zkusit znovu"
           }
         ]
       },

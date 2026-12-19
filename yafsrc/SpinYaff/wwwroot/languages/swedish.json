@@ -5386,6 +5386,14 @@
             "#text": "Cachen har tömts."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Cachen för alla forumtavlor har tömts."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Cachen för aktuell forumtavla har tömts."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Data finns kvar i cachen under den angivna tiden. Töm en cache för att visa en ändring direkt."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Inaktiverad eller den interna kontrollen: nya användares inlägg kontrolleras mot skräppostkontrollorden."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Rensa cacheminnet"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Rensa cacheminnet för alla forumtavlor"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Rensa cacheminnet för aktuell forumtavla"
           },
           {
             "@tag": "COLLAPSED",
@@ -9048,6 +9060,10 @@
             "#text": "Dolt innehåll (Du måste vara registrerad och ha fått minst {0} reaktion(er).)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Dolt innehåll"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Visar innehållet endast för medlemmar i de angivna rollerna (åtskilda med ;), utan roller för alla medlemmar (inte för gäster)."
           },
@@ -10103,6 +10119,10 @@
             "#text": "Skicka"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Publicerad bild"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Drivs av"
           },
@@ -10141,6 +10161,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Val av sidstorlek"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Hoppa till huvudinnehållet"
           },
           {
             "@tag": "SUBMIT",
@@ -12009,6 +12033,10 @@
             "#text": "Hämta plats från IP-adress"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Ingen plats hittades för IP-adressen."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Göm mig från aktiva användare"
           },
@@ -13372,12 +13400,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Sidan hittades inte"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Hoppsan! Sidan du letar efter finns inte."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "För många förfrågningar"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Du har skickat för många förfrågningar på kort tid. Vänta en minut och försök igen."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Du försökte komma åt ett område som du inte har åtkomst till."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Tillbaka till forumet"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +13498,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Avstängd"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Försök igen"
           }
         ]
       },

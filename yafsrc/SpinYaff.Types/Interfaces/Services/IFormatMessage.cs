@@ -1,4 +1,4 @@
-/* Yet Another Forum.NET
+﻿/* Yet Another Forum.NET
  * Copyright (C) 2003-2005 Bjørnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
@@ -48,7 +48,7 @@ public interface IFormatMessage
     /// The delimiter
     /// </param>
     /// <returns>
-    /// Returns a string containing a forbidden BBCode or a null string
+    /// The forbidden BB codes in lower case, comma separated (list items count as LIST), or an empty string
     /// </returns>
     string BBCodeForbiddenDetector(string stringToClear, string stringToMatch, char delimiter);
 
@@ -60,12 +60,27 @@ public interface IFormatMessage
     /// <param name="messageAuthorUserId">The message author user identifier.</param>
     /// <param name="targetBlankOverride">if set to <c>true</c> [target blank override].</param>
     /// <param name="messageLastEdited">The message last edited.</param>
+    /// <param name="messageFlags">The flags of the message, a message of the html editor of older versions is converted.</param>
     /// <returns>A Task&lt;System.String&gt; representing the asynchronous operation.</returns>
     Task<string> FormatMessageWithAllBBCodesAsync(string message,
         int messageId,
         int? messageAuthorUserId = null,
         bool? targetBlankOverride = false,
-        DateTime? messageLastEdited = null);
+        DateTime? messageLastEdited = null,
+        MessageFlags messageFlags = null);
+
+    /// <summary>
+    /// Formats a signature for the display; all places that show a signature (below the posts of a topic, the
+    /// signature previews) use this method, so a signature looks the same everywhere. The signature is formatted like
+    /// a message (see <see cref="FormatMessageWithAllBBCodesAsync"/>): the text is HTML encoded (e.g. <c>1 &lt; 2</c>
+    /// is shown as typed, HTML tags as text), the BB codes, the bad words and the emoji short names are converted.
+    /// </summary>
+    /// <param name="signature">The signature (BB code); <c>null</c> is formatted as an empty signature.</param>
+    /// <param name="messageId">The id of the post the signature is shown below (<c>0</c> e.g. for a preview).</param>
+    /// <param name="signatureUserId">The id of the user the signature belongs to (for the custom BB codes and the
+    /// attachments).</param>
+    /// <returns>The formatted signature (HTML).</returns>
+    Task<string> FormatSignatureAsync(string signature, int messageId, int? signatureUserId);
 
     /// <summary>
     /// Format the Syndication Message
@@ -76,10 +91,11 @@ public interface IFormatMessage
     /// <param name="messageId">
     ///     The Message Id</param>
     /// <param name="messageAuthorId">The Message Author User Id</param>
+    /// <param name="messageFlags">The flags of the message, a message of the html editor of older versions is converted.</param>
     /// <returns>
     /// The formatted message.
     /// </returns>
-    Task<string> FormatSyndicationMessageAsync(string message, int messageId, int messageAuthorId);
+    Task<string> FormatSyndicationMessageAsync(string message, int messageId, int messageAuthorId, MessageFlags messageFlags = null);
 
     /// <summary>
     /// Removes nested quotes from the given message body.

@@ -53,7 +53,7 @@ internal partial class HighLighter
     /// Colors the text.
     /// </summary>
     /// <param name="codeText">
-    /// The code to highlight.
+    /// The html encoded code to highlight, it is shown as text (never as html).
     /// </param>
     /// <param name="language">
     /// The language.
@@ -96,6 +96,7 @@ internal partial class HighLighter
             tmpOutput.Append(
                 $"<div class=\"card\"><div class=\"card-body\"><pre class=\"line-numbers {language}\"{(highlight.IsSet() ? $" data-line=\"{highlight}\"" : string.Empty)}><code>");
 
+            // the beautifier encodes the text itself
             tmpOutput.Append(
                 $"<!---->{beautify.Beautify(HttpUtility.HtmlDecode(codeText))}<!---->");
 
@@ -110,13 +111,26 @@ internal partial class HighLighter
                 highlight.IsSet() ? $" data-line=\"{highlight}\"" : string.Empty);
 
             tmpOutput.Append(
-                $"<!---->{HttpUtility.HtmlDecode(codeText)}<!---->");
+                $"<!---->{DecodeCode(codeText)}<!---->");
 
             tmpOutput.Append($"</code></pre>{Environment.NewLine}");
         }
 
 
         return tmpOutput.ToString();
+    }
+
+    /// <summary>
+    /// Decodes the code of a code block once: the message is html encoded before the rules run and
+    /// the code of a post is saved encoded (<see cref="Helpers.BBCodeHelper.EncodeCodeBlocks"/>).
+    /// Tags are never decoded to html: code that was not saved encoded (e.g. a post of the html editor of older versions,
+    /// the board announcement) stays text.
+    /// </summary>
+    /// <param name="codeText">The html encoded code.</param>
+    /// <returns>The code as html text, without tags.</returns>
+    private static string DecodeCode(string codeText)
+    {
+        return HttpUtility.HtmlDecode(codeText).Replace("<", "&lt;").Replace(">", "&gt;");
     }
 
     [GeneratedRegex("[^a-z0-9#+-]")]

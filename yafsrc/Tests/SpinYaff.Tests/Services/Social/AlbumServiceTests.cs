@@ -125,7 +125,7 @@ public class AlbumServiceTests : ServiceTestBase
         var (_, script) = await this.Albums.UploadImagesAsync(this.Actors.Member, null, "Album", [Image("evil.exe")]);
         script.Error.Tag.Should().Be("FILEERROR");
 
-        // a text file fails without a message
+        // a text file is refused with a message
         var (_, text) = await this.Albums.UploadImagesAsync(
             this.Actors.Member,
             null,
@@ -133,7 +133,7 @@ public class AlbumServiceTests : ServiceTestBase
             [Image("notes.png", "text/plain")]);
 
         text.Succeeded.Should().BeFalse();
-        text.Error.Tag.Should().BeNull();
+        text.Error.Tag.Should().Be("INVALID_FILE");
 
         this.CountRows<UserAlbum>(_ => true).Should().Be(0);
         this.Board.Events.OfType<UpdateUserEvent>().Should().BeEmpty();

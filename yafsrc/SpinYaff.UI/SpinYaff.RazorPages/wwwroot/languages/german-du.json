@@ -5386,6 +5386,14 @@
             "#text": "Der Cache wurde geleert."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Der Cache aller Boards wurde geleert."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Der Cache des aktuellen Boards wurde geleert."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Die Daten bleiben für die angegebene Zeit im Cache. Leere einen Cache, um eine Änderung sofort anzuzeigen."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Deaktiviert oder die interne Prüfung: Die Beiträge neuer Benutzer werden mit den Spam-Prüfwörtern abgeglichen."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Cache leeren"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Cache aller Boards leeren"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Cache des aktuellen Boards leeren"
           },
           {
             "@tag": "COLLAPSED",
@@ -9048,6 +9060,10 @@
             "#text": "Verborgener Inhalt (du musst registriert sein und mindestens {0} Reaktion(en) erhalten haben.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Verborgener Inhalt"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Zeigt den Inhalt nur den Mitgliedern der angegebenen Rollen (getrennt durch ;), ohne Rollen allen Mitgliedern (nicht Gästen)."
           },
@@ -10099,6 +10115,10 @@
             "#text": "Absenden"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Eingefügtes Bild"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Bereitgestellt von"
           },
@@ -10137,6 +10157,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Einträge pro Seite"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Zum Hauptinhalt springen"
           },
           {
             "@tag": "SUBMIT",
@@ -12009,6 +12033,10 @@
             "#text": "Standort von IP-Adresse abrufen"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Für die IP-Adresse wurde kein Standort gefunden."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Mich in der Liste der aktiven Benutzer verbergen"
           },
@@ -13372,12 +13400,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Seite nicht gefunden"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Hoppla! Die gesuchte Seite gibt es nicht."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Zu viele Anfragen"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Du hast in kurzer Zeit zu viele Anfragen gesendet. Bitte warte eine Minute und versuche es dann erneut."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Du hast versucht, einen Bereich zu betreten, auf den du keinen Zugriff hast."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Zurück zum Forum"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +13498,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Gesperrt"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Erneut versuchen"
           }
         ]
       },

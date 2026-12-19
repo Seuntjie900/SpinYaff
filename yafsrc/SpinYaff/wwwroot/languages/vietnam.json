@@ -5386,6 +5386,14 @@
             "#text": "Bộ nhớ đệm đã được xóa."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Bộ nhớ đệm của tất cả các bảng đã được xóa."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Bộ nhớ đệm của bảng hiện tại đã được xóa."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Dữ liệu được giữ trong bộ nhớ đệm trong khoảng thời gian đã nhập. Xóa bộ nhớ đệm để thay đổi hiển thị ngay."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Tắt, hoặc kiểm tra nội bộ: bài viết của người dùng mới được kiểm tra theo các từ kiểm tra spam."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Xóa bộ nhớ đệm"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Xóa bộ nhớ đệm của tất cả các bảng"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Xóa bộ nhớ đệm của bảng hiện tại"
           },
           {
             "@tag": "COLLAPSED",
@@ -9048,6 +9060,10 @@
             "#text": "Nội dung ẩn (Bạn phải đăng ký và nhận được ít nhất {0} lượt cảm xúc.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Nội dung ẩn"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Chỉ hiển thị nội dung cho thành viên của các vai trò được chỉ định (phân cách bằng ;); nếu không chỉ định vai trò thì hiển thị cho tất cả thành viên (không phải khách)."
           },
@@ -10103,6 +10119,10 @@
             "#text": "Gửi bài"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Hình ảnh đã đăng"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Powered by"
           },
@@ -10141,6 +10161,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Lựa chọn kích thước trang"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Chuyển đến nội dung chính"
           },
           {
             "@tag": "SUBMIT",
@@ -12009,6 +12033,10 @@
             "#text": "Lấy vị trí từ địa chỉ IP"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Không tìm thấy vị trí cho địa chỉ IP."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Ẩn tôi khỏi những người dùng đang hoạt động"
           },
@@ -13372,12 +13400,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Không tìm thấy trang"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Rất tiếc! Trang bạn tìm không tồn tại."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Quá nhiều yêu cầu"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Bạn đã gửi quá nhiều yêu cầu trong thời gian ngắn. Vui lòng đợi một phút rồi thử lại."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Bạn đã cố truy cập vào khu vực mà bạn không có quyền."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Quay lại diễn đàn"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +13498,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Tạm khoá"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Thử lại"
           }
         ]
       },

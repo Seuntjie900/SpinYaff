@@ -67,10 +67,51 @@ internal class EfAttachmentStore(IRepository<Attachment> repository, IYafDbConte
 
         count = query.Count();
 
+        // without the file data (attachments stored in the database: the files of the whole page were loaded)
         return
         [
-            .. query.OrderByDescending(x => x.Attachment.ID).OrmLitePage(pageIndex, pageSize).AsEnumerable()
+            .. query.OrderByDescending(x => x.Attachment.ID).OrmLitePage(pageIndex, pageSize)
+                .Select(
+                    x => new
+                    {
+                        x.User,
+                        Attachment = new Attachment
+                        {
+                            ID = x.Attachment.ID,
+                            MessageID = x.Attachment.MessageID,
+                            FileName = x.Attachment.FileName,
+                            Bytes = x.Attachment.Bytes,
+                            UserID = x.Attachment.UserID,
+                            ContentType = x.Attachment.ContentType,
+                            Downloads = x.Attachment.Downloads
+                        }
+                    })
+                .AsEnumerable()
                 .Select(x => Tuple.Create(x.User, x.Attachment))
+        ];
+    }
+
+    /// <inheritdoc />
+    public List<Attachment> GetByUserPaged(int userId, int pageIndex, int pageSize)
+    {
+        using var context = factory.CreateDbContext();
+
+        // without the file data (attachments stored in the database: the files of the whole page were loaded)
+        return
+        [
+            .. context.Set<Attachment>().Where(a => a.UserID == userId).OrderByDescending(a => a.ID)
+                .OrmLitePage(pageIndex, pageSize)
+                .Select(
+                    a => new Attachment
+                    {
+                        ID = a.ID,
+                        MessageID = a.MessageID,
+                        FileName = a.FileName,
+                        Bytes = a.Bytes,
+                        UserID = a.UserID,
+                        ContentType = a.ContentType,
+                        Downloads = a.Downloads
+                    })
         ];
     }
 
@@ -97,16 +138,16 @@ internal class EfAttachmentStore(IRepository<Attachment> repository, IYafDbConte
             return usages;
         }
 
-        // the posts with one of the numbers after "attach]" (in lower case: the tag can be upper case), the tags are
-        // checked below
+        // the posts with an attach tag: one pattern, the posts are read once (one pattern for each attachment read
+        // all posts again for each attachment, about a second for each attachment of the page with 38000 posts).
+        // In lower case: the tag can be upper case. The ids are checked below, also "[attach] 7 [/attach]".
         var message = Expression.Parameter(typeof(Message), "m");
         var lowerText = Expression.Call(
             Expression.Property(message, nameof(Message.MessageText)),
             typeof(string).GetMethod(nameof(string.ToLower), Type.EmptyTypes)!);
         var contains = typeof(string).GetMethod(nameof(string.Contains), [typeof(string)])!;
 
-        var mentions = usages.Keys.Select(id => (Expression)Expression.Call(lowerText, contains, EntityExpressions.Parameter($"attach]{id}")))
-            .Aggregate(Expression.OrElse);
+        var mentions = Expression.Call(lowerText, contains, EntityExpressions.Parameter("attach]"));
 
         using var context = factory.CreateDbContext();
 

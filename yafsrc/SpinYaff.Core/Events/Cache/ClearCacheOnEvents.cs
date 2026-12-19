@@ -121,6 +121,9 @@ internal class ClearCacheOnEvents : IHaveServiceLocator,
 
         // Clearing cache with old Active User Lazy Data ...
         this.DataCache.Remove(string.Format(Constants.Cache.ActiveUserLazyData, userId));
+
+        // the user may be approved or renamed: the letters of the members page
+        this.DataCache.Remove(Constants.Cache.MemberInitials);
     }
 
     /// <summary>

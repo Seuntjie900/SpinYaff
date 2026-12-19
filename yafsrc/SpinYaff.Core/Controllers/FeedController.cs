@@ -42,7 +42,7 @@ public class Feed : ForumBaseController
     /// Gets the latest posts feed.
     /// </summary>
     /// <returns>ActionResult.</returns>
-    [Produces("application/rss+xml")]
+    [Produces("application/atom+xml")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [HttpGet("GetLatestPosts")]
@@ -71,7 +71,7 @@ public class Feed : ForumBaseController
                 await xmlWriter.FlushAsync();
             }
 
-            return this.File(stream.ToArray(), "application/rss+xml; charset=utf-8");
+            return this.File(stream.ToArray(), "application/atom+xml; charset=utf-8");
         }
         catch (Exception)
         {
@@ -84,7 +84,7 @@ public class Feed : ForumBaseController
     /// </summary>
     /// <param name="f">The forum identifier.</param>
     /// <returns>ActionResult.</returns>
-    [Produces("application/rss+xml")]
+    [Produces("application/atom+xml")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [HttpGet("GetTopicsFeed")]
@@ -112,7 +112,7 @@ public class Feed : ForumBaseController
                 await xmlWriter.FlushAsync();
             }
 
-            return this.File(stream.ToArray(), "application/rss+xml; charset=utf-8");
+            return this.File(stream.ToArray(), "application/atom+xml; charset=utf-8");
         }
         catch (Exception)
         {
@@ -125,7 +125,7 @@ public class Feed : ForumBaseController
     /// </summary>
     /// <param name="t">The topic identifier.</param>
     /// <returns>ActionResult.</returns>
-    [Produces("application/rss+xml")]
+    [Produces("application/atom+xml")]
     [ProducesResponseType(StatusCodes.Status200OK, Type = typeof(ActionResult))]
     [ProducesResponseType(StatusCodes.Status404NotFound)]
     [HttpGet("GetPostsFeed")]
@@ -153,7 +153,7 @@ public class Feed : ForumBaseController
                 await xmlWriter.FlushAsync();
             }
 
-            return this.File(stream.ToArray(), "application/rss+xml; charset=utf-8");
+            return this.File(stream.ToArray(), "application/atom+xml; charset=utf-8");
         }
         catch (Exception)
         {

@@ -5386,6 +5386,14 @@
             "#text": "Välimuisti tyhjennettiin."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Kaikkien foorumien välimuisti tyhjennettiin."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Nykyisen foorumin välimuisti tyhjennettiin."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Tiedot pysyvät välimuistissa annetun ajan. Tyhjennä välimuisti, jotta muutos näkyy heti."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Pois käytöstä tai sisäinen tarkistus: uusien käyttäjien viestit tarkistetaan roskapostisanoja vasten."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Tyhjennä välimuisti"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Tyhjennä kaikkien foorumien välimuisti"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Tyhjennä nykyisen foorumin välimuisti"
           },
           {
             "@tag": "COLLAPSED",
@@ -9048,6 +9060,10 @@
             "#text": "Piilotettu sisältö (Sinun on oltava rekisteröitynyt ja saanut vähintään {0} reaktiota.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Piilotettu sisältö"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Näyttää sisällön vain annettujen roolien jäsenille (erotettu ;-merkillä), ilman rooleja kaikille jäsenille (ei vieraille)."
           },
@@ -10103,6 +10119,10 @@
             "#text": "Lähetä"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Lähetetty kuva"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Toteutus:"
           },
@@ -10141,6 +10161,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Sivun koon valinta"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Siirry pääsisältöön"
           },
           {
             "@tag": "SUBMIT",
@@ -12009,6 +12033,10 @@
             "#text": "Hae sijainti IP-osoitteesta"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "IP-osoitteelle ei löytynyt sijaintia."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Piilota minut aktiivisilta käyttäjiltä"
           },
@@ -13372,12 +13400,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Sivua ei löytynyt"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Hups! Etsimääsi sivua ei ole olemassa."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Liian monta pyyntöä"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Lähetit liian monta pyyntöä lyhyessä ajassa. Odota minuutti ja yritä uudelleen."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Yritit päästä alueelle, johon sinulla ei ole käyttöoikeutta."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Takaisin foorumille"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +13498,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Jäädytetty"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Yritä uudelleen"
           }
         ]
       },

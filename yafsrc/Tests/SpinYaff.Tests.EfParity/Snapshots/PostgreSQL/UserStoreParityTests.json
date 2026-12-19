@@ -323,7 +323,6 @@
     "result": true,
     "rows": {
       "Buddy": [
-        "ID=2\u001fFromUserID=3\u001fToUserID=2\u001fApproved=True\u001fRequested=05/06/2026 07:08:09\u001f",
         "ID=4\u001fFromUserID=2\u001fToUserID=5\u001fApproved=False\u001fRequested=05/08/2026 07:08:09\u001f",
         "ID=5\u001fFromUserID=3\u001fToUserID=4\u001fApproved=False\u001fRequested=05/09/2026 07:08:09\u001f"
       ]

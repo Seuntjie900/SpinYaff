@@ -5386,6 +5386,14 @@
             "#text": "A cache foi limpa."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "A cache de todos os quadros foi limpa."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "A cache do quadro atual foi limpa."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Os dados ficam na cache durante o tempo indicado. Limpe uma cache para mostrar uma alteração de imediato."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Desativado, ou a verificação interna: as mensagens dos novos utilizadores são verificadas com as palavras de spam."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Limpar cache"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Limpar cache de todos os quadros"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Limpar cache do quadro atual"
           },
           {
             "@tag": "COLLAPSED",
@@ -9048,6 +9060,10 @@
             "#text": "Conteúdo oculto (tem de estar registado e ter recebido pelo menos {0} reação(ões).)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Conteúdo oculto"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "Mostra o conteúdo apenas aos membros das funções indicadas (separadas por ;); sem funções, a todos os membros (não aos visitantes)."
           },
@@ -10103,6 +10119,10 @@
             "#text": "Publicar"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Imagem publicada"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Desenvolvido com"
           },
@@ -10141,6 +10161,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Seleção do tamanho da página"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Ir para o conteúdo principal"
           },
           {
             "@tag": "SUBMIT",
@@ -12009,6 +12033,10 @@
             "#text": "Obter localização a partir do endereço IP"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Não foi encontrada nenhuma localização para o endereço IP."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Ocultar-me de utilizadores activos"
           },
@@ -13372,12 +13400,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Página não encontrada"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Ups! A página que procura não existe."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Demasiados pedidos"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Enviou demasiados pedidos num curto espaço de tempo. Aguarde um minuto e tente novamente."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Tentou entrar numa área à qual não tem acesso."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Voltar ao fórum"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +13498,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Suspenso"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Tentar novamente"
           }
         ]
       },

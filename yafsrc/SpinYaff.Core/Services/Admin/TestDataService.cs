@@ -457,8 +457,8 @@ internal class TestDataService : ITestDataService, IHaveServiceLocator
                     $"Description of {this.Input.ForumPrefixTB}{randomGuid}",
                     100,
                     false,
-                    true,
-                    countMessagesInStatistics,
+                    this.Input.ForumsHideNoAccess,
+                    !countMessagesInStatistics,
                     false,
                     null,
                     false,
@@ -515,9 +515,11 @@ internal class TestDataService : ITestDataService, IHaveServiceLocator
                 return 0;
             }
 
-            var fromUser = await this.GetRepository<User>().GetSingleAsync(u => u.Name == this.Input.From);
+            // the users of the selected board (the current board if none is selected)
+            var boardId = this.Input.PMessagesBoardsList > 0 ? this.Input.PMessagesBoardsList : this.Host.BoardId;
 
-            var toUser = await this.GetRepository<User>().GetSingleAsync(u => u.Name == this.Input.To);
+            var fromUser = await this.GetRepository<User>().GetSingleAsync(
+                               u => u.BoardID == boardId && u.Name == this.Input.From);
 
             if (fromUser is null)
             {
@@ -525,11 +527,27 @@ internal class TestDataService : ITestDataService, IHaveServiceLocator
                 return 0;
             }
 
-            if (toUser is null)
-            {
-                this.Notices.Add(("You should enter valid 'to' user name.", MessageTypes.warning));
+            List<User> toUsers;
 
-                return 0;
+            if (this.Input.PMessagesToAll)
+            {
+                // all users of the board but the guest and the sender
+                toUsers = await this.GetRepository<User>().GetAsync(
+                              u => u.BoardID == boardId && (u.Flags & 4) != 4 && u.ID != fromUser.ID);
+            }
+            else
+            {
+                var toUser = await this.GetRepository<User>().GetSingleAsync(
+                                 u => u.BoardID == boardId && u.Name == this.Input.To);
+
+                if (toUser is null)
+                {
+                    this.Notices.Add(("You should enter valid 'to' user name.", MessageTypes.warning));
+
+                    return 0;
+                }
+
+                toUsers = [toUser];
             }
 
             if (numPMessages > CreateCommonLimit)
@@ -537,33 +555,39 @@ internal class TestDataService : ITestDataService, IHaveServiceLocator
                 numPMessages = CreateCommonLimit;
             }
 
-            int i;
-            for (i = 0; i < numPMessages; i++)
-            {
-                var randomGuid = Guid.NewGuid().ToString();
+            var created = 0;
 
-                _ = await this.GetRepository<PrivateMessage>().InsertAsync(
-                    new PrivateMessage
-                    {
-                        Created = DateTime.UtcNow,
-                        Flags = 0,
-                        FromUserId = fromUser.ID,
-                        ToUserId = toUser.ID,
-                        Body = $"{PMessagePrefix}{randomGuid}   {this.Input.PMessageText}"
-                    });
+            foreach (var toUserId in toUsers.Select(u => u.ID))
+            {
+                for (var i = 0; i < numPMessages; i++)
+                {
+                    var randomGuid = Guid.NewGuid().ToString();
+
+                    _ = await this.GetRepository<PrivateMessage>().InsertAsync(
+                        new PrivateMessage
+                        {
+                            Created = DateTime.UtcNow,
+                            Flags = 0,
+                            FromUserId = fromUser.ID,
+                            ToUserId = toUserId,
+                            Body = $"{PMessagePrefix}{randomGuid}   {this.Input.PMessageText}"
+                        });
+
+                    created++;
+                }
+
+                if (!this.Input.MarkRead)
+                {
+                    continue;
+                }
+
+                await this.GetRepository<PrivateMessage>().MarkAllReadAsync(toUserId);
+
+                // Clearing cache with old permissions data...
+                this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, toUserId));
             }
 
-            if (!this.Input.MarkRead)
-            {
-                return i;
-            }
-
-            await this.GetRepository<PrivateMessage>().MarkAllReadAsync(toUser.ID);
-
-            // Clearing cache with old permissions data...
-            this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, toUser.ID));
-
-            return i;
+            return created;
         }
 
         /// <summary>
@@ -640,6 +664,12 @@ internal class TestDataService : ITestDataService, IHaveServiceLocator
         private async Task<int> CreateTopicsAsync(int forumId, int numTopics, int messagesToCreate)
         {
             var forum = await this.GetRepository<Forum>().GetByIdAsync(forumId);
+
+            // no forum is selected (the forums are only listed after a category was selected, it failed with an error)
+            if (forum is null)
+            {
+                return 0;
+            }
 
             // the selected priority (normal, sticky, announcement), it was only used without a forum (never)
             var priority = this.Input.TopicsPriorityList;
@@ -756,7 +786,9 @@ internal class TestDataService : ITestDataService, IHaveServiceLocator
                     Email = newEmail,
                     LoweredEmail = newEmail.ToLower(),
                     IsApproved = true,
-                    EmailConfirmed = true
+                    EmailConfirmed = true,
+                    Profile_Location = this.Input.Location.IsSet() ? this.Input.Location.Trim() : null,
+                    Profile_Homepage = this.Input.HomePage.IsSet() ? this.Input.HomePage : null
                 };
 
                 var result = await this.Get<IAspNetUsersHelper>().CreateUserAsync(user, this.Input.Password);

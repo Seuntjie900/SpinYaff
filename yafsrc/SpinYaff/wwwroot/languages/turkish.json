@@ -5386,6 +5386,14 @@
             "#text": "Önbellek temizlendi."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Tüm panoların önbelleği temizlendi."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Geçerli panonun önbelleği temizlendi."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Veriler belirtilen süre boyunca önbellekte tutulur. Bir değişikliği hemen göstermek için önbelleği temizleyin."
           },
@@ -5406,8 +5414,12 @@
             "#text": "Devre dışı veya dahili kontrol: yeni kullanıcıların mesajları spam kontrol kelimelerine göre kontrol edilir."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Önbelleği Temizle"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Tüm Panoların Önbelleğini Temizle"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Geçerli Panonun Önbelleğini Temizle"
           },
           {
             "@tag": "COLLAPSED",
@@ -9048,6 +9060,10 @@
             "#text": "Gizli İçerik (Kayıtlı olmanız ve en az {0} tepki almış olmanız gerekir.)"
           },
           {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Gizli İçerik"
+          },
+          {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
             "#text": "İçeriği yalnızca belirtilen rollerin (; ile ayrılmış) üyelerine gösterir; rol belirtilmezse tüm üyelere gösterir (misafirlere değil)."
           },
@@ -10103,6 +10119,10 @@
             "#text": "Gönder"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Paylaşılan resim"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Hazırlayan:"
           },
@@ -10141,6 +10161,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Sayfa Boyutu Seçimi"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Ana içeriğe geç"
           },
           {
             "@tag": "SUBMIT",
@@ -12009,6 +12033,10 @@
             "#text": "Konumu IP Adresinden Al"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "IP adresi için konum bulunamadı."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Beni aktif kullanıcılar listesinde gizle"
           },
@@ -13372,12 +13400,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Sayfa bulunamadı"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Hata! Aradığınız sayfa mevcut değil."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Çok fazla istek"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Kısa sürede çok fazla istek gönderdiniz. Lütfen bir dakika bekleyip tekrar deneyin."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Yetkiniz olmayan bir bölüme girmeye çalıştınız."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Foruma dön"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +13498,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Askıya Alındı"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Tekrar dene"
           }
         ]
       },

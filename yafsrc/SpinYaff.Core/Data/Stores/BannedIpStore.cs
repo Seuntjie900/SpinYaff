@@ -52,7 +52,7 @@ internal class BannedIpStore : IBannedIpStore
     }
 
     /// <inheritdoc />
-    public bool Save(int? id, string mask, string reason, int userId, int? boardId = null)
+    public bool Save(int? id, string mask, string reason, int? userId, int? boardId = null)
     {
         // the mask of another entry (also when an entry is changed to it)
         if (repository.Exists(b => b.BoardID == repository.BoardID && b.Mask == mask && b.ID != (id ?? 0)))

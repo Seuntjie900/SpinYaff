@@ -75,17 +75,13 @@ internal partial class UserAdminService
         // find forbidden BBCodes in signature
         var detectedBbCode = this.Get<IFormatMessage>().BBCodeForbiddenDetector(body, allowedBbCodes, ',');
 
-        if (allowedBbCodes.IndexOf("ALL", StringComparison.Ordinal) < 0)
+        // every BB code of the signature has to be allowed (the list of the roles and the rank of the user)
+        if (detectedBbCode.IsSet())
         {
-            if (detectedBbCode.IsSet() && detectedBbCode != "ALL")
-            {
-                return ServiceResult<string>.From(ServiceResult.Fail(EditUserPage, "SIGNATURE_BBCODE_WRONG", detectedBbCode));
-            }
-
-            if (detectedBbCode.IsSet() && detectedBbCode == "ALL")
-            {
-                return ServiceResult<string>.From(ServiceResult.Fail(EditUserPage, "BBCODE_FORBIDDEN"));
-            }
+            return ServiceResult<string>.From(
+                allowedBbCodes.IsNotSet()
+                    ? ServiceResult.Fail(EditUserPage, "BBCODE_FORBIDDEN")
+                    : ServiceResult.Fail(EditUserPage, "SIGNATURE_BBCODE_WRONG", detectedBbCode.ToUpperInvariant()));
         }
 
         return signature.Length <= allowedCharacters
@@ -317,36 +313,20 @@ internal partial class UserAdminService
     {
         var settings = this.Get<BoardSettings>();
 
-        if (user.NumPosts >= settings.IgnoreSpamWordCheckPostCount
+        // the admin saved the signature: the member is only logged (also when the bot handling deletes bots, the log
+        // claimed that the member was deleted and banned)
+        if (settings.BotHandlingOnRegister is not (1 or 2)
+            || user.NumPosts >= settings.IgnoreSpamWordCheckPostCount
             || !this.Get<ISpamWordCheck>().CheckForSpamWord(signature, out var result))
         {
             return;
         }
 
-        switch (settings.BotHandlingOnRegister)
-        {
-            // Log and Send Message to Admins
-            case 1:
-                this.Get<ILogger<UserAdminService>>().SpamBotDetected(
-                    user.ID,
-                    $"""
-                     Internal Spam Word Check detected a SPAM BOT: (user name : '{user.Name}', user id : '{user.ID}')
-                     after the user included a spam word in his/her signature: {result}
-                     """);
-                break;
-            case 2:
-            {
-                this.Get<ILogger<UserAdminService>>().SpamBotDetected(
-                    user.ID,
-                    $"""
-                     Internal Spam Word Check detected a SPAM BOT: (
-                                                                            user name : '{user.Name}',
-                                                                            user id : '{user.ID}')
-                                                                      after the user included a spam word in his/her signature: {result}, user was deleted and the name, email and IP Address are banned.
-                     """);
-
-                break;
-            }
-        }
+        this.Get<ILogger<UserAdminService>>().SpamBotDetected(
+            user.ID,
+            $"""
+             Internal Spam Word Check detected a SPAM BOT: (user name : '{user.Name}', user id : '{user.ID}')
+             after the admin included a spam word in the signature: {result}
+             """);
     }
 }

@@ -29,8 +29,6 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Threading.Tasks;
 
-using FarsiLibrary.Core.Utils;
-
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 using StackTraceBeautify;
@@ -179,23 +177,11 @@ public class SpamLogModel : AdminPage
     {
         this.Input = new SpamLogInputModel();
 
-        var ci = this.Get<ILocalization>().Culture;
+        // the date fields of the browser show and send yyyy-MM-dd (a persian date was shown as an empty field)
+        this.Input.SinceDate = DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays)
+            .ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
-        if (this.PageBoardContext.BoardSettings.UseFarsiCalender && ci.IsFarsiCulture())
-        {
-            // the smallest persian date (1/01/02) was read as 1401/01/02 (2022)
-            this.Input.SinceDate = PersianDateConverter
-                .ToPersianDate(DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays))
-                .ToString("d");
-            this.Input.ToDate = PersianDateConverter.ToPersianDate(PersianDate.Now).ToString("d");
-        }
-        else
-        {
-            this.Input.SinceDate = DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays)
-                .ToString("yyyy-MM-dd");
-
-            this.Input.ToDate = DateTime.UtcNow.Date.ToString("yyyy-MM-dd");
-        }
+        this.Input.ToDate = DateTime.UtcNow.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
 
         // bind data to controls
         this.BindData();
@@ -230,54 +216,18 @@ public class SpamLogModel : AdminPage
         var sinceDate = DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays);
         var toDate = DateTime.UtcNow;
 
-        var ci = this.Get<ILocalization>().Culture;
+        var persian = this.PageBoardContext.BoardSettings.UseFarsiCalender
+                      && this.Get<ILocalization>().Culture.IsFarsiCulture();
 
-        if (this.Input.SinceDate.IsSet())
+        // a value that is no date keeps the default
+        if (DateTimeHelper.TryReadDateField(this.Input.SinceDate, persian, this.Get<ILocalization>().Culture, out var since))
         {
-            if (this.PageBoardContext.BoardSettings.UseFarsiCalender && ci.IsFarsiCulture())
-            {
-                // a value that is no date keeps the default
-                try
-                {
-                    sinceDate = PersianDateConverter.ToGregorianDateTime(
-                        new PersianDate(this.Input.SinceDate.PersianNumberToEnglish()));
-                }
-                catch (Exception)
-                {
-                    // the default
-                }
-            }
-            else
-            {
-                if (DateTime.TryParse(this.Input.SinceDate, ci, DateTimeStyles.None, out var parsedSinceDate))
-                {
-                    sinceDate = parsedSinceDate;
-                }
-            }
+            sinceDate = since;
         }
 
-        if (this.Input.ToDate.IsSet())
+        if (DateTimeHelper.TryReadDateField(this.Input.ToDate, persian, this.Get<ILocalization>().Culture, out var to))
         {
-            if (this.PageBoardContext.BoardSettings.UseFarsiCalender && ci.IsFarsiCulture())
-            {
-                // a value that is no date keeps the default
-                try
-                {
-                    toDate = PersianDateConverter.ToGregorianDateTime(
-                        new PersianDate(this.Input.ToDate.PersianNumberToEnglish()));
-                }
-                catch (Exception)
-                {
-                    // the default
-                }
-            }
-            else
-            {
-                if (DateTime.TryParse(this.Input.ToDate, ci, DateTimeStyles.None, out var parsedToDate))
-                {
-                    toDate = parsedToDate;
-                }
-            }
+            toDate = to;
         }
 
         // list event for this board

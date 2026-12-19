@@ -29,7 +29,6 @@ namespace SpinYaff.Pages;
 
 using System.Net;
 using System.Collections.Generic;
-using System.Threading;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Http;
@@ -197,7 +196,7 @@ public class EditAlbumImagesModel : ForumPageRegistered
                 return this.FailureResult(result);
             }
 
-            // an empty file or a text file fails without a message
+            // a file without a name fails without a message
             if (result.Error?.Tag is not null)
             {
                 this.NotifyIfFailed(result);
@@ -207,11 +206,6 @@ public class EditAlbumImagesModel : ForumPageRegistered
         }
         catch (Exception x)
         {
-            if (x is ThreadAbortException)
-            {
-                return await this.BindDataAsync(null);
-            }
-
             this.Get<ILogger<EditAlbumImagesModel>>().Log(this.PageBoardContext.PageUserID, this, x);
 
             this.PageBoardContext.Notify(x.Message, MessageTypes.danger);

@@ -87,7 +87,7 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     public int? DisplayUserId { get; set; }
 
     /// <summary>
-    ///   Gets or sets the Words to highlight in this message
+    ///   Gets or sets the words to highlight in this message (the search words of the search result link)
     /// </summary>
     public virtual IList<string> HighlightWords {
         get => field ?? [];
@@ -144,8 +144,6 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     /// </returns>
     public async override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
-        this.HighlightWords = [];
-
         if (this.Message.IsSet())
         {
             output.TagName = HtmlTag.Div;
@@ -186,26 +184,13 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     }
 
     /// <summary>
-    /// Highlight a Message
+    /// Marks the <see cref="HighlightWords"/> (the search words) in the formatted message.
     /// </summary>
-    /// <param name="message">The Message to Highlight</param>
-    /// <param name="renderBbCode">if set to <c>true</c> Render Highlight as BB Code or as HTML Tags</param>
-    /// <returns>
-    /// The Message with the Span Tag and CSS Class "highlight" that Highlights it
-    /// </returns>
-    protected virtual string HighlightMessage(string message, bool renderBbCode = false)
+    /// <param name="html">The formatted message.</param>
+    /// <returns>The message with the words in a mark element with the class "highlight".</returns>
+    protected virtual string HighlightMessage(string html)
     {
-        if (this.HighlightWords.Count > 0)
-        {
-            // highlight word list
-            message = this.Get<IFormatMessage>().SurroundWordList(
-                message,
-                this.HighlightWords,
-                renderBbCode ? "[h]" : """<span class="highlight">""",
-                renderBbCode ? "[/h]" : "</span>");
-        }
-
-        return message;
+        return this.HighlightWords.Count > 0 ? Core.Helpers.HighlightHelper.HighlightHtml(html, this.HighlightWords) : html;
     }
 
     /// <summary>
@@ -225,10 +210,10 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
 
         body.AddCssClass("card-body");
 
-        this.Signature = Core.Helpers.HtmlTagHelper.StripHtml(this.Signature);
-
-        var formattedMessage = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
-            this.Signature, this.CurrentMessage.ID, this.DisplayUserId);
+        var formattedMessage = await this.Get<IFormatMessage>().FormatSignatureAsync(
+            this.Signature.IsSet() ? this.Signature : this.CurrentMessage?.Signature,
+            this.CurrentMessage?.ID ?? 0,
+            this.DisplayUserId);
 
         body.InnerHtml.AppendHtml(formattedMessage);
 
@@ -251,12 +236,6 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         var deleteText = HttpUtility.HtmlDecode(this.CurrentMessage.DeleteReason).IsSet()
                              ? HttpUtility.HtmlDecode(this.CurrentMessage.DeleteReason)
                              : this.GetText("EDIT_REASON_NA");
-
-        // if message was deleted then write that instead of real body
-        if (!this.MessageFlags.IsDeleted)
-        {
-            return;
-        }
 
         var alert = new TagBuilder(HtmlTag.Div);
 
@@ -439,8 +418,9 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         }
         else
         {
-            var formattedMessage = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
-                this.HighlightMessage(this.Message, true), 0, this.DisplayUserId);
+            var formattedMessage = this.HighlightMessage(
+                await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
+                    this.Message, 0, this.DisplayUserId, messageFlags: this.MessageFlags));
 
             output.Content.AppendHtml(formattedMessage);
         }
@@ -476,12 +456,14 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
                 editedMessageDateTime = this.Edited;
             }
 
-            var formattedMessage = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
-                this.HighlightMessage(this.CurrentMessage.MessageText, true),
-                this.CurrentMessage.ID,
-                this.DisplayUserId,
-                false,
-                editedMessageDateTime);
+            var formattedMessage = this.HighlightMessage(
+                await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
+                    this.CurrentMessage.MessageText,
+                    this.CurrentMessage.ID,
+                    this.DisplayUserId,
+                    false,
+                    editedMessageDateTime,
+                    this.MessageFlags));
 
             output.Content.AppendHtml(formattedMessage);
 
@@ -501,14 +483,16 @@ public class MessagePostTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
         }
         else
         {
-            var formattedMessage = await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
-                this.HighlightMessage(this.CurrentMessage.MessageText, true), this.CurrentMessage.ID,
-                this.DisplayUserId);
+            var formattedMessage = this.HighlightMessage(
+                await this.Get<IFormatMessage>().FormatMessageWithAllBBCodesAsync(
+                    this.CurrentMessage.MessageText, this.CurrentMessage.ID,
+                    this.DisplayUserId, messageFlags: this.MessageFlags));
 
             output.Content.AppendHtml(formattedMessage);
 
             // Render Go to Answer Message
-            if (this.CurrentMessage.AnswerMessageId.HasValue && this.CurrentMessage.Position.Equals(0))
+            if (this.CurrentMessage.AnswerMessageId.HasValue && this.CurrentMessage.Position.Equals(0)
+                && this.ShowAnswerMessageLink)
             {
                 this.RenderAnswerMessage(output, this.CurrentMessage.AnswerMessageId.Value);
             }

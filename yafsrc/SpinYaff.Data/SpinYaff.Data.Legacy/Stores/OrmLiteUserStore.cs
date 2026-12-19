@@ -142,6 +142,28 @@ internal class OrmLiteUserStore : IUserStore
     }
 
     /// <inheritdoc />
+    public List<string> GetMemberInitials(int boardId)
+    {
+        return repository.DbAccess.Execute(
+            db =>
+                {
+                    SqlExpression<User> Members() =>
+                        db.Connection.From<User>().Where(
+                            u => u.BoardID == boardId && (u.Flags & 2) == 2 && u.ProviderUserKey != null &&
+                                 (u.Flags & 4) != 4 && (u.Flags & 32) != 32);
+
+                    // select distinct substring(...): the database returns the distinct characters only
+                    var names = db.Connection.ColumnDistinct<string>(
+                        Members().SelectDistinct(u => u.Name.Substring(0, 1)));
+
+                    var displayNames = db.Connection.ColumnDistinct<string>(
+                        Members().SelectDistinct(u => u.DisplayName.Substring(0, 1)));
+
+                    return names.Union(displayNames).Where(c => c.IsSet()).Distinct().ToList();
+                });
+    }
+
+    /// <inheritdoc />
     public Task<List<User>> LatestAsync(int boardId)
     {
         return repository.DbAccess.ExecuteAsync(db =>
@@ -387,7 +409,11 @@ internal class OrmLiteUserStore : IUserStore
 
         await BoardContext.Current.GetRepository<Active>().DeleteAsync(x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<Activity>().DeleteAsync(x => x.FromUserID == user.ID || x.UserID == user.ID);
-        await BoardContext.Current.GetRepository<EventLog>().DeleteAsync(x => x.UserID == user.ID);
+        // the entries of the user stay (they are shown as entries of the guest): the log of a deleted spam bot
+        // said why it was deleted, the entry was deleted with the user
+        await BoardContext.Current.GetRepository<EventLog>().UpdateOnlyAsync(
+            () => new EventLog { UserID = null },
+            x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<PrivateMessage>().DeleteAsync(x => x.FromUserId == user.ID);
         await BoardContext.Current.GetRepository<PrivateMessage>().DeleteAsync(x => x.ToUserId == user.ID);
 
@@ -1236,12 +1262,25 @@ internal class OrmLiteUserStore : IUserStore
                             expression.And<User>(u => u.Name.Contains(name) || u.DisplayName.Contains(name));
                         }
                     }
+                    else if (startLetter == '#')
+                    {
+                        // the names that are listed under none of the letters
+                        var noLetter = StartsWithNoneOf(BoardContext.Current.Get<ILocalization>().GetText("LANGUAGE", "CHARSET"));
+
+                        if (noLetter is not null)
+                        {
+                            expression.And(noLetter);
+                        }
+                    }
                     else
                     {
-                        var startsWith = startLetter == '#' ? string.Empty : startLetter.ToString();
+                        // both cases, "like" is case-sensitive on PostgreSQL (and on SQLite for letters that aren't ASCII)
+                        var upper = char.ToUpperInvariant(startLetter).ToString();
+                        var lower = char.ToLowerInvariant(startLetter).ToString();
 
-                        expression.And<User>(u => u.Name.StartsWith(startsWith) ||
-                                                  u.DisplayName.StartsWith(startsWith));
+                        expression.And<User>(u => u.Name.StartsWith(upper) || u.Name.StartsWith(lower) ||
+                                                  u.DisplayName.StartsWith(upper) ||
+                                                  u.DisplayName.StartsWith(lower));
                     }
 
                     // Remove Guests amd deleted
@@ -1372,5 +1411,37 @@ internal class OrmLiteUserStore : IUserStore
 
                     return db.Connection.Select<PagedUser>(expression);
                 });
+    }
+
+    /// <summary>
+    /// The users whose user name and display name start with none of the letters of the character set (the letter
+    /// "#" of the members list: digits, symbols and letters of other alphabets).
+    /// </summary>
+    /// <param name="charSet">The character set of the language (<c>LANGUAGE.CHARSET</c>, e.g. "ABC/#").</param>
+    /// <returns>The filter, or null without letters.</returns>
+    private static Expression<Func<User, bool>> StartsWithNoneOf(string charSet)
+    {
+        var user = Expression.Parameter(typeof(User), "u");
+        var startsWith = typeof(string).GetMethod(nameof(string.StartsWith), [typeof(string)])!;
+
+        // both cases, "like" is case-sensitive on PostgreSQL
+        var letters = charSet.Where(c => c is not '#' and not '/')
+            .SelectMany(c => new[] { char.ToUpperInvariant(c), char.ToLowerInvariant(c) }).Distinct()
+            .Select(c => c.ToString()).ToList();
+
+        if (letters.Count == 0)
+        {
+            return null;
+        }
+
+        Expression NoneOf(Expression column) =>
+            letters.Select(Expression (l) => Expression.Not(Expression.Call(column, startsWith, Expression.Constant(l))))
+                .Aggregate(Expression.AndAlso);
+
+        var body = Expression.OrElse(
+            NoneOf(Expression.Property(user, nameof(User.Name))),
+            NoneOf(Expression.Property(user, nameof(User.DisplayName))));
+
+        return Expression.Lambda<Func<User, bool>>(body, user);
     }
 }

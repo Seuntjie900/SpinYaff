@@ -27,6 +27,9 @@
 
     var postData = new PostDataHelperWrapper(Model, discussion?.Rights);
     var moderatorAccess = postData.ModeratorAccess;
+
+    // the search words of the search result link
+    var highlightWords = HighlightHelper.GetWords(Context.Request.Query[HighlightHelper.QueryParameter]);
     List<Tuple<ProfileCustom, ProfileDefinition>> customProfile = null;
     var markAsAnswer = false;
     var reportVisible = false;
@@ -631,6 +634,7 @@
                                      show-edit-message="true"
                                      show-signature="true"
                                      show-answer-message-link="true"
+                                     highlight-words="highlightWords"
                                      paged-message="@Model">
                     </messagePostData>
 

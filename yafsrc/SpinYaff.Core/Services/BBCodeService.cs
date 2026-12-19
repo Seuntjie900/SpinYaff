@@ -24,8 +24,10 @@
 
 using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using System.Web;
 
 using Microsoft.Extensions.Logging;
 
@@ -37,12 +39,18 @@ namespace SpinYaff.Core.Services;
 /// <summary>
 /// The BBCode Class to Format Message From BB Code to HTML and Reverse.
 /// </summary>
-internal class BBCodeService : IBBCodeService, IHaveServiceLocator
+internal partial class BBCodeService : IBBCodeService, IHaveServiceLocator
 {
     /// <summary>
     ///   The _options.
     /// </summary>
     private const RegexOptions Options = RegexOptions.IgnoreCase | RegexOptions.Singleline;
+
+    /// <summary>
+    ///   The placeholder of the alternative text of an image without a description: the rules are cached for all
+    ///   languages, <see cref="LocalizePostedImageAlt"/> replaces it with the text of the language of the reader.
+    /// </summary>
+    private const string PostedImageAlt = "yaf-posted-image";
 
     /// <summary>
     /// Initializes a new instance of the <see cref="BBCode"/> class.
@@ -193,8 +201,13 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
     /// <returns>
     /// The converted text
     /// </returns>
-    public Task<string> ConvertHtmlToBBCodeForEditAsync(string message)
+    public async Task<string> ConvertHtmlToBBCodeForEditAsync(string message)
     {
+        if (message.IsNotSet())
+        {
+            return string.Empty;
+        }
+
         const bool doFormatting = true;
         const bool targetBlankOverride = false;
         const bool forBbCodeEditing = true;
@@ -210,8 +223,23 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
             CreateHtmlRules(ruleEngine);
         }
 
-        return ruleEngine.ProcessAsync(message);
+        // line breaks in html are only white space (the editors of older versions wrapped their html),
+        // as bb code they would be shown, only <br> and <p> are line breaks; code blocks keep them
+        message = HtmlLineBreakRegex().Replace(
+            message,
+            match => match.Groups["pre"].Success ? match.Value : " ");
+
+        var bbCode = await ruleEngine.ProcessAsync(message);
+
+        // the text of html is entity encoded, the bb code is the plain text (it is encoded when it is shown)
+        return HttpUtility.HtmlDecode(bbCode).Trim();
     }
+
+    /// <summary>
+    /// A code block of html or bb code (kept as it is) or a line break with the white space around it.
+    /// </summary>
+    [GeneratedRegex(@"(?<pre><pre[\s>].*?</pre>|\[code[=\]].*?\[/code\])|[ \t]*\r?\n\s*", RegexOptions.IgnoreCase | RegexOptions.Singleline, 1000)]
+    private static partial Regex HtmlLineBreakRegex();
 
     /// <summary>
     /// Creates the rules that convert HTML to <see cref="BBCode" />
@@ -400,6 +428,12 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
         ruleEngine.AddRule(new SingleRegexReplaceRule("<em>", "[i]", Options) { RuleRank = 0 });
         ruleEngine.AddRule(new SingleRegexReplaceRule("</em>", "[/i]", Options) { RuleRank = 0 });
 
+        ruleEngine.AddRule(new SingleRegexReplaceRule("<i>", "[i]", Options) { RuleRank = 0 });
+        ruleEngine.AddRule(new SingleRegexReplaceRule("</i>", "[/i]", Options) { RuleRank = 0 });
+
+        ruleEngine.AddRule(new SingleRegexReplaceRule("<(strike|del)>", "[s]", Options) { RuleRank = 0 });
+        ruleEngine.AddRule(new SingleRegexReplaceRule("</(strike|del)>", "[/s]", Options) { RuleRank = 0 });
+
         ruleEngine.AddRule(new SingleRegexReplaceRule("<u>", "[u]", Options) { RuleRank = 0 });
         ruleEngine.AddRule(new SingleRegexReplaceRule("</u>", "[/u]", Options) { RuleRank = 0 });
         ruleEngine.AddRule(
@@ -434,6 +468,20 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
                 "[img=${inner}]${description}[/img]",
                 Options,
                 ["description"]));
+
+        // an image without a description (after the rule above)
+        ruleEngine.AddRule(
+            new SimpleRegexReplaceRule(
+                """<img[^>]*?src="(?<inner>([^"]*))"[^>]*>""",
+                "[img]${inner}[/img]",
+                Options) { RuleRank = 51 });
+
+        // quotes of the html editors
+        ruleEngine.AddRule(
+            new SimpleRegexReplaceRule(
+                "<blockquote[^>]*>(?<inner>(.*?))</blockquote>",
+                "[quote]${inner}[/quote]",
+                Options));
 
         ruleEngine.AddRule(
             new SimpleRegexReplaceRule(
@@ -478,7 +526,7 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
         // there is no [br] BBCode ([br] is an emoji short code), <p> already adds the line breaks
         ruleEngine.AddRule(new SimpleRegexReplaceRule("</p>", string.Empty, Options) { RuleRank = 90 });
 
-        ruleEngine.AddRule(new SimpleRegexReplaceRule("&nbsp;", string.Empty, Options) { RuleRank = 90 });
+        ruleEngine.AddRule(new SimpleRegexReplaceRule("&nbsp;", " ", Options) { RuleRank = 90 });
 
         // remove remaining tags
         ruleEngine.AddRule(new SimpleRegexReplaceRule("<[^>]+>", string.Empty, Options) { RuleRank = 100 });
@@ -763,14 +811,14 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
             if (messageId > 0)
             {
                 imageHtml =
-                    $"<a href=\"${{http}}${{inner}}\" data-gallery=\"gallery-{messageId}\"><img src=\"${{http}}${{inner}}\" alt=\"UserPostedImage\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
+                    $"<a href=\"${{http}}${{inner}}\" data-gallery=\"gallery-{messageId}\"><img src=\"${{http}}${{inner}}\" alt=\"{PostedImageAlt}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
                 imageHtmlWithDesc =
-                    $"<a href=\"${{http}}${{inner}}\" alt=\"${{description}}\" title=\"${{description}}\" data-gallery=\"gallery-{messageId}\"><img src=\"${{http}}${{inner}}\" alt=\"UserPostedImage\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
+                    $"<a href=\"${{http}}${{inner}}\" title=\"${{description}}\" data-gallery=\"gallery-{messageId}\"><img src=\"${{http}}${{inner}}\" alt=\"${{description}}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\"></a>";
             }
             else
             {
                 imageHtml =
-                    "<img src=\"${http}${inner}\" alt=\"UserPostedImage\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${height}px;\">";
+                    $"<img src=\"${{http}}${{inner}}\" alt=\"{PostedImageAlt}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${{height}}px;\">";
                 imageHtmlWithDesc =
                     "<img src=\"${http}${inner}\" alt=\"${description}\" title=\"${description}\" class=\"img-user-posted img-thumbnail\" onerror=\"this.style.display='none'\" style=\"max-height:${height}px;\">";
             }
@@ -901,6 +949,48 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
     }
 
     /// <summary>
+    /// Replaces the placeholder of the alternative text of the images without a description (<c>[img]url[/img]</c>)
+    /// with the text <c>POSTED_IMAGE</c> of the page <c>COMMON</c> in the language of the reader.
+    /// </summary>
+    /// <param name="html">
+    /// The html of the message.
+    /// </param>
+    /// <returns>
+    /// The html with the localized alternative texts.
+    /// </returns>
+    public string LocalizePostedImageAlt(string html)
+    {
+        const string Placeholder = $"alt=\"{PostedImageAlt}\"";
+
+        if (html.IsNotSet())
+        {
+            return html;
+        }
+
+        // the WYSIWYG editor saved an image without a description with its address as the description
+        // ([img=url]url[/img]): the address is no alternative text
+        if (html.Contains("img-user-posted", StringComparison.Ordinal))
+        {
+            html = ImageAddressAsAltRegex().Replace(html, $"${{img}}{Placeholder}");
+        }
+
+        if (!html.Contains(Placeholder, StringComparison.Ordinal))
+        {
+            return html;
+        }
+
+        var text = WebUtility.HtmlEncode(this.Get<ILocalization>().GetText("COMMON", "POSTED_IMAGE"));
+
+        return html.Replace(Placeholder, $"alt=\"{text}\"", StringComparison.Ordinal);
+    }
+
+    /// <summary>
+    /// An image of a post whose alternative text is its address (<c>[img=url]url[/img]</c>).
+    /// </summary>
+    [GeneratedRegex(@"(?<img><img src=""(?<src>[^""]*)"" )alt=""\k<src>""", RegexOptions.None, 1000)]
+    private static partial Regex ImageAddressAsAltRegex();
+
+    /// <summary>
     /// Handles localization for a Custom BBCode Elements using
     ///   the code [localization=tag]default[/localization]
     /// </summary>
@@ -960,7 +1050,7 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
     /// <returns>
     /// The make html.
     /// </returns>
-    public Task<string> MakeHtmlAsync(string inputString, bool doFormatting, bool targetBlankOverride)
+    public async Task<string> MakeHtmlAsync(string inputString, bool doFormatting, bool targetBlankOverride)
     {
         var ruleEngine = this.ProcessReplaceRulesFactory(
             [doFormatting, targetBlankOverride, this.Get<BoardSettings>().UseNoFollowLinks]);
@@ -975,7 +1065,7 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
                 this.Get<BoardSettings>().UseNoFollowLinks);
         }
 
-        return ruleEngine.ProcessAsync(inputString);
+        return this.LocalizePostedImageAlt(await ruleEngine.ProcessAsync(inputString));
     }
 
     /// <summary>
@@ -1064,10 +1154,19 @@ internal class BBCodeService : IBBCodeService, IHaveServiceLocator
     /// <returns> Returns List with Custom BBCodes </returns>
     public async Task<IEnumerable<Types.Models.BBCode>> GetCustomBBCodesAsync()
     {
-        return await this.Get<IDataCache>().GetOrSetAsync(
-            Constants.Cache.CustomBBCode,
-            async () => (await this.GetRepository<Types.Models.BBCode>().GetByBoardIdAsync())
-                .OrderBy(b => b.ExecOrder).ThenBy(b => b.ID).ToList());
+        // the same cached list as GetCustomBBCodes (a cached task under the same key was never found by it,
+        // the list was loaded from the database again on every call, and the other way round)
+        var cached = this.Get<IDataCache>().Get<List<Types.Models.BBCode>>(Constants.Cache.CustomBBCode);
+
+        if (cached != null)
+        {
+            return cached;
+        }
+
+        var list = (await this.GetRepository<Types.Models.BBCode>().GetByBoardIdAsync())
+            .OrderBy(b => b.ExecOrder).ThenBy(b => b.ID).ToList();
+
+        return this.Get<IDataCache>().GetOrSet(Constants.Cache.CustomBBCode, () => list);
     }
 
     /// <summary>

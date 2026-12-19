@@ -91,11 +91,9 @@ public class PruneTopicTask : LongBackgroundTask
             return false;
         }
 
-        BoardContext.Current.Get<ITaskModuleManager>().StartTask(
+        return BoardContext.Current.Get<ITaskModuleManager>().StartTask(
             nameof(PruneTopicTask),
             () => new PruneTopicTask { Data = boardId, ForumId = forumId, Days = days, PermDelete = permDelete });
-
-        return true;
     }
 
     /// <summary>

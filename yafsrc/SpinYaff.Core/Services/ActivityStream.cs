@@ -166,6 +166,9 @@ internal class ActivityStream : IActivityStream, IHaveServiceLocator
         this.GetRepository<Activity>().Insert(activity);
 
         this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+
+        // the notification count of the user is in the cached lazy data (it was cached for up to 10 minutes)
+        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
     }
 
     /// <summary>
@@ -208,6 +211,9 @@ internal class ActivityStream : IActivityStream, IHaveServiceLocator
         this.GetRepository<Activity>().Insert(activity);
 
         this.Get<IRaiseEvent>().Raise(new ActivityNotificationEvent(user.Name));
+
+        // the notification count of the user is in the cached lazy data (it was cached for up to 10 minutes)
+        this.Get<IDataCache>().Remove(string.Format(Constants.Cache.ActiveUserLazyData, user.ID));
     }
 
     /// <summary>
