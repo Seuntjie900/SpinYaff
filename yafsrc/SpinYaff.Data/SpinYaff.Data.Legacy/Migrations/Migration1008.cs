@@ -252,8 +252,6 @@ internal class Migration1008 : MigrationBase
         // the unique constraints and indexes on the same columns (any name), the primary key replaces them
         var uniques = this.UniqueIndexes(table).Where(u => u.Columns == ColumnKey(keyColumns)).ToList();
 
-        this.Db.ExecuteSql($"ALTER TABLE [{table}] ADD CONSTRAINT [PK_{table}] PRIMARY KEY CLUSTERED ({columnList})");
-
         foreach (var (name, isConstraint, _) in uniques)
         {
             this.Db.ExecuteSql(
@@ -261,6 +259,10 @@ internal class Migration1008 : MigrationBase
                     ? $"ALTER TABLE [{table}] DROP CONSTRAINT [{name}]"
                     : $"DROP INDEX [{name}] ON [{table}]");
         }
+
+        // without CLUSTERED: the key is clustered, unless the table has a clustered index already (e.g. one that was
+        // created by the admin), a table can only have one
+        this.Db.ExecuteSql($"ALTER TABLE [{table}] ADD CONSTRAINT [PK_{table}] PRIMARY KEY ({columnList})");
     }
 
     /// <summary>
@@ -274,7 +276,25 @@ internal class Migration1008 : MigrationBase
     }
 
     /// <summary>
-    /// If the column has a foreign key (any name).
+    /// Checks whether the column alone is the primary key or unique, only then a foreign key can point to it.
+    /// </summary>
+    private bool IsKey(string table, string column)
+    {
+        return this.Db.Scalar<int>(
+                   $"""
+                    SELECT COUNT(*) FROM sys.indexes i
+                    JOIN sys.index_columns ic ON ic.object_id = i.object_id AND ic.index_id = i.index_id AND ic.is_included_column = 0
+                    JOIN sys.columns c ON c.object_id = ic.object_id AND c.column_id = ic.column_id
+                    WHERE i.object_id = OBJECT_ID(N'[{table}]') AND i.is_unique = 1 AND i.has_filter = 0 AND c.name = '{column}'
+                    AND NOT EXISTS (
+                        SELECT 1 FROM sys.index_columns o
+                        WHERE o.object_id = i.object_id AND o.index_id = i.index_id AND o.is_included_column = 0 AND o.column_id <> ic.column_id)
+                    """)
+               > 0;
+    }
+
+    /// <summary>
+    /// Checks whether the column has a foreign key (any name).
     /// </summary>
     private bool HasForeignKey(string table, string column)
     {
@@ -288,12 +308,12 @@ internal class Migration1008 : MigrationBase
     }
 
     /// <summary>
-    /// Adds the foreign key (with the name of a new install) when the column has none and all its values are in the
-    /// other table.
+    /// Adds the foreign key (with the name of a new install) when the column has none, all its values are in the
+    /// other table and the column of the other table is a key (AddPrimaryKey adds none if there are duplicates).
     /// </summary>
     private void AddForeignKey(string table, string column, string foreignTable, string foreignColumn, string onDelete = null)
     {
-        if (this.HasForeignKey(table, column))
+        if (this.HasForeignKey(table, column) || !this.IsKey(foreignTable, foreignColumn))
         {
             return;
         }
