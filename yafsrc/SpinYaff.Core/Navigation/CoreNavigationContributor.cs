@@ -130,6 +130,7 @@ internal class CoreNavigationContributor(IServiceLocator serviceLocator) : INavi
         // users and roles
         yield return Admin(AdminUsersAndRoles, 10, ForumPages.Admin_ProfileDefinitions, "admin_ProfileDefinitions", "id-card");
         yield return Admin(AdminUsersAndRoles, 20, ForumPages.Admin_AccessMasks, "admin_AccessMasks", "universal-access", ForumPages.Admin_EditAccessMask);
+        yield return Admin(AdminUsersAndRoles, 25, ForumPages.Admin_AccessCheck, "admin_AccessCheck", "user-check");
         yield return Admin(AdminUsersAndRoles, 30, ForumPages.Admin_Groups, "admin_Groups", "users", ForumPages.Admin_EditGroup);
         yield return Admin(AdminUsersAndRoles, 40, ForumPages.Admin_Users, "admin_Users", "users", ForumPages.Admin_EditUser);
         yield return Admin(AdminUsersAndRoles, 50, ForumPages.Admin_Ranks, "admin_Ranks", "graduation-cap", ForumPages.Admin_EditRank);

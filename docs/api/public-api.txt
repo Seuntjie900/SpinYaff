@@ -700,6 +700,7 @@ enum SpinYaff.Types.Constants.ForumPages
     Account_Register = 39
     Account_ResetPassword = 38
     ActiveUsers = 7
+    Admin_AccessCheck = 130
     Admin_AccessMasks = 54
     Admin_Achievements = 115
     Admin_Admin = 43
@@ -1466,6 +1467,12 @@ static class SpinYaff.Types.Interfaces.IServiceLocatorExtensions
 
 interface SpinYaff.Types.Interfaces.IWriteValue<T>
     System.Void Set(System.String key, T value)
+
+interface SpinYaff.Types.Interfaces.Services.IAccessCheckService
+    SpinYaff.Types.Objects.AccessExplanation ForGroup(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 groupId)
+    SpinYaff.Types.Objects.AccessExplanation ForUser(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 userId)
+    System.Collections.Generic.List<SpinYaff.Types.Models.Group> GetGroups(SpinYaff.Types.Interfaces.Services.IForumActor admin)
+    System.Int32? FindUser(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.String name)
 
 interface SpinYaff.Types.Interfaces.Services.IAccessMaskAdminService
     System.Boolean IsBoardAccessMask(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 accessMaskId)
@@ -3385,6 +3392,35 @@ sealed class SpinYaff.Types.Notifications.RenderedNotification : System.IEquatab
     static System.Boolean op_Equality(SpinYaff.Types.Notifications.RenderedNotification left, SpinYaff.Types.Notifications.RenderedNotification right)
     static System.Boolean op_Inequality(SpinYaff.Types.Notifications.RenderedNotification left, SpinYaff.Types.Notifications.RenderedNotification right)
 
+class SpinYaff.Types.Objects.AccessExplanation
+    SpinYaff.Types.Models.User User { get; set; }
+    System.Boolean DownloadAccess { get; }
+    System.Boolean IsAdmin { get; }
+    System.Boolean UploadAccess { get; }
+    System.Collections.Generic.List<SpinYaff.Types.Models.Group> Groups { get; set; }
+    System.Collections.Generic.List<SpinYaff.Types.Objects.ForumAccessExplanation> Forums { get; set; }
+    System.Int32 ReadableForums { get; }
+    ctor()
+
+class SpinYaff.Types.Objects.AccessSource : System.IEquatable<SpinYaff.Types.Objects.AccessSource>
+    System.Boolean Gives(SpinYaff.Types.Flags.AccessFlags.Flags permission)
+    System.Int32 AccessMaskId { get; init; }
+    System.Int32 Flags { get; init; }
+    System.Int32? GroupId { get; init; }
+    System.String AccessMaskName { get; init; }
+    System.String GroupName { get; init; }
+    System.Void Deconstruct(out System.Int32? GroupId, out System.String GroupName, out System.Int32 AccessMaskId, out System.String AccessMaskName, out System.Int32 Flags)
+    ctor(System.Int32? GroupId, System.String GroupName, System.Int32 AccessMaskId, System.String AccessMaskName, System.Int32 Flags)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.AccessSource original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.AccessSource left, SpinYaff.Types.Objects.AccessSource right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.AccessSource left, SpinYaff.Types.Objects.AccessSource right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.AccessSource other)
+
 class SpinYaff.Types.Objects.AchievementInfo
     SpinYaff.Types.Constants.AchievementRarity Rarity { get; set; }
     SpinYaff.Types.Constants.AchievementType Type { get; set; }
@@ -4237,6 +4273,17 @@ class SpinYaff.Types.Objects.ExternalLinkRef : System.IEquatable<SpinYaff.Types.
     static System.Boolean op_Inequality(SpinYaff.Types.Objects.ExternalLinkRef left, SpinYaff.Types.Objects.ExternalLinkRef right)
     virtual System.Boolean Equals(SpinYaff.Types.Objects.ExternalLinkRef other)
 
+class SpinYaff.Types.Objects.ForumAccessExplanation
+    SpinYaff.Types.Models.Category Category { get; set; }
+    SpinYaff.Types.Models.Forum Forum { get; set; }
+    System.Boolean Has(SpinYaff.Types.Flags.AccessFlags.Flags permission)
+    System.Boolean LockedForUser { get; }
+    System.Collections.Generic.List<SpinYaff.Types.Objects.AccessSource> GrantedBy(SpinYaff.Types.Flags.AccessFlags.Flags permission)
+    System.Collections.Generic.List<SpinYaff.Types.Objects.AccessSource> Sources { get; set; }
+    System.Int32 Depth { get; set; }
+    System.Int32 Flags { get; }
+    ctor()
+
 class SpinYaff.Types.Objects.ForumHealth : System.IEquatable<SpinYaff.Types.Objects.ForumHealth>
     SpinYaff.Types.Models.Forum Forum { get; init; }
     System.Int32 Answered { get; init; }
@@ -4253,6 +4300,9 @@ class SpinYaff.Types.Objects.ForumHealth : System.IEquatable<SpinYaff.Types.Obje
     static System.Boolean op_Equality(SpinYaff.Types.Objects.ForumHealth left, SpinYaff.Types.Objects.ForumHealth right)
     static System.Boolean op_Inequality(SpinYaff.Types.Objects.ForumHealth left, SpinYaff.Types.Objects.ForumHealth right)
     virtual System.Boolean Equals(SpinYaff.Types.Objects.ForumHealth other)
+
+static class SpinYaff.Types.Objects.ForumPermissions
+    static System.Collections.Generic.IReadOnlyList<SpinYaff.Types.Flags.AccessFlags.Flags> All { get; }
 
 class SpinYaff.Types.Objects.ForumRights : System.IEquatable<SpinYaff.Types.Objects.ForumRights>
     System.Boolean Delete { get; init; }
