@@ -430,6 +430,17 @@ internal class EfBoardStore(IRepository<Board> repository, IYafDbContextFactory 
         await BoardContext.Current.GetRepository<CannedReply>().DeleteAsync(x => x.BoardID == boardId);
         await BoardContext.Current.GetRepository<ModerationAction>().DeleteAsync(x => x.BoardID == boardId);
 
+        var settingsVersions = (await BoardContext.Current.GetRepository<SettingsVersion>().GetAsync(x => x.BoardID == boardId))
+            .Select(x => x.ID).ToList();
+
+        if (settingsVersions.Count > 0)
+        {
+            await BoardContext.Current.GetRepository<SettingsChange>()
+                .DeleteAsync(x => settingsVersions.Contains(x.SettingsVersionID));
+            await BoardContext.Current.GetRepository<SettingsVersion>().DeleteAsync(x => x.BoardID == boardId);
+        }
+
+
         // --- Delete all forums of the board
         var forums = BoardContext.Current.GetRepository<Forum>().ListAll(boardId);
 

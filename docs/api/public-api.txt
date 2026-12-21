@@ -747,6 +747,7 @@ enum SpinYaff.Types.Constants.ForumPages
     Admin_Restore = 64
     Admin_RunSql = 85
     Admin_Settings = 47
+    Admin_SettingsHistory = 128
     Admin_SpamLog = 67
     Admin_SpamWords = 79
     Admin_Tags = 91
@@ -1975,6 +1976,10 @@ interface SpinYaff.Types.Interfaces.Services.IScheduledTopicService
     System.Threading.Tasks.Task<System.Int32> EndPrioritiesAsync(System.DateTime now)
     System.Threading.Tasks.Task<System.Int32> PublishDueAsync(System.DateTime now)
 
+interface SpinYaff.Types.Interfaces.Services.ISettingsHistoryService
+    SpinYaff.Types.Objects.SettingsHistoryPage GetVersions(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.String search, System.Int32 pageIndex, System.Int32 pageSize)
+    System.ValueTuple<System.Collections.Generic.List<System.String>, System.Collections.Generic.List<System.String>> Revert(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 versionId, System.String name)
+
 interface SpinYaff.Types.Interfaces.Services.ISubscriptionService
     System.Threading.Tasks.Task DeleteDeviceSubscriptionAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.String device)
     System.Threading.Tasks.Task SaveDeviceSubscriptionAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Models.DeviceSubscription deviceSubscription)
@@ -2755,6 +2760,24 @@ class SpinYaff.Types.Models.ScheduledTopic : SpinYaff.Types.Interfaces.Data.IEnt
     System.String Styles { get; set; }
     System.String Subject { get; set; }
     System.String Tags { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.SettingsChange : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
+    System.Boolean IsBoard { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 SettingsVersionID { get; set; }
+    System.String Name { get; set; }
+    System.String NewValue { get; set; }
+    System.String OldValue { get; set; }
+    ctor()
+
+class SpinYaff.Types.Models.SettingsVersion : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID, SpinYaff.Types.Interfaces.IHaveBoardID
+    System.DateTime Created { get; set; }
+    System.Int32 BoardID { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32? RevertOf { get; set; }
+    System.Int32? UserID { get; set; }
+    System.String Source { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.SpamWords : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID, SpinYaff.Types.Interfaces.IHaveBoardID
@@ -4759,6 +4782,15 @@ class SpinYaff.Types.Objects.ServiceResult
 class SpinYaff.Types.Objects.ServiceResult<T> : SpinYaff.Types.Objects.ServiceResult
     T Value { get; }
     static SpinYaff.Types.Objects.ServiceResult<T> From(SpinYaff.Types.Objects.ServiceResult result)
+
+class SpinYaff.Types.Objects.SettingsHistoryPage
+    System.Boolean BoardOnly { get; set; }
+    System.Collections.Generic.Dictionary<System.Int32, SpinYaff.Types.Models.SettingsVersion> Reverted { get; set; }
+    System.Collections.Generic.Dictionary<System.Int32, SpinYaff.Types.Models.User> Users { get; set; }
+    System.Collections.Generic.Dictionary<System.Int32, System.String> Boards { get; set; }
+    System.Collections.Generic.List<System.ValueTuple<SpinYaff.Types.Models.SettingsVersion, System.Collections.Generic.List<SpinYaff.Types.Models.SettingsChange>>> Versions { get; set; }
+    System.Int32 Total { get; set; }
+    ctor()
 
 class SpinYaff.Types.Objects.SimpleModerator
     SpinYaff.Types.Flags.UserBlockFlags UserBlockFlags { get; set; }
