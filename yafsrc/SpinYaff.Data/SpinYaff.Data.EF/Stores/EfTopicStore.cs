@@ -197,6 +197,8 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
                                               .Select(y => (DateTime?)y.LastAccessDate).FirstOrDefault()
                                           : null,
                     TopicImage = q.c.TopicImage,
+                    Version = q.c.Version,
+                    ForumVersions = q.d.Versions,
                     TotalRows = total.Count()
                 })
         ];
@@ -500,6 +502,8 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
                                               .Select(y => (DateTime?)y.LastAccessDate).FirstOrDefault()
                                           : null,
                     TopicImage = q.c.TopicImage,
+                    Version = q.c.Version,
+                    ForumVersions = q.d.Versions,
                     TotalRows = total.Count()
                 })
         ];
@@ -908,6 +912,8 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
                     PollID = q.topic.PollID,
                     ForumFlags = q.forum.Flags,
                     TopicImage = q.topic.TopicImage,
+                    Version = q.topic.Version,
+                    ForumVersions = q.forum.Versions,
                     NumPosts = q.topic.NumPosts,
                     TotalRows = total.Count()
                 })

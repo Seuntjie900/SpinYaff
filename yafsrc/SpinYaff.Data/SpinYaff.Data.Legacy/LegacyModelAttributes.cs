@@ -522,6 +522,12 @@ internal static class LegacyModelAttributes
         // same failure in 7953d72c16: the old upgrade steps read the forums before the columns existed)
         Property(typeof(global::SpinYaff.Types.Models.Forum), "AutoLockDays").AddAttributes(
             new global::ServiceStack.DataAnnotations.IgnoreAttribute());
+        // the versions of the product (Forum.Versions, Topic.Version) are added by the EF migration TopicVersions after
+        // the legacy upgrade
+        Property(typeof(global::SpinYaff.Types.Models.Forum), "Versions").AddAttributes(
+            new global::ServiceStack.DataAnnotations.IgnoreAttribute());
+        Property(typeof(global::SpinYaff.Types.Models.Topic), "Version").AddAttributes(
+            new global::ServiceStack.DataAnnotations.IgnoreAttribute());
         Property(typeof(global::SpinYaff.Types.Models.Forum), "AutoLockSolvedDays").AddAttributes(
             new global::ServiceStack.DataAnnotations.IgnoreAttribute());
         Property(typeof(global::SpinYaff.Types.Models.Forum), "ThemeURL").AddAttributes(

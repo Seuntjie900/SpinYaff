@@ -2053,9 +2053,11 @@ interface SpinYaff.Types.Interfaces.Services.ITopicQueryService
 
 interface SpinYaff.Types.Interfaces.Services.ITopicService
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Boolean>> SetLockedAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Boolean locked)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.String>> ConfirmVersionAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> DeleteTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Boolean eraseTopic)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> MoveTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Int32 forumId, System.Boolean leavePointer, System.Int32 linkDays)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> SetWatchAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, System.Boolean watch)
+    System.Threading.Tasks.Task<System.Boolean> CanConfirmVersionAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
     System.Threading.Tasks.Task<System.Boolean> IsWatchingAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId)
     System.Threading.Tasks.Task<System.Boolean> ToggleAnswerAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Objects.Model.PagedMessage source)
 
@@ -2475,6 +2477,7 @@ class SpinYaff.Types.Models.Forum : SpinYaff.Types.Interfaces.Data.IEntity, Spin
     System.String RemoteURL { get; set; }
     System.String Styles { get; set; }
     System.String ThemeURL { get; set; }
+    System.String Versions { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.ForumAccess : SpinYaff.Types.Interfaces.Data.IEntity
@@ -2771,6 +2774,7 @@ class SpinYaff.Types.Models.ScheduledTopic : SpinYaff.Types.Interfaces.Data.IEnt
     System.String Styles { get; set; }
     System.String Subject { get; set; }
     System.String Tags { get; set; }
+    System.String Version { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.SettingsChange : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
@@ -2841,6 +2845,7 @@ class SpinYaff.Types.Models.Topic : SpinYaff.Types.Interfaces.Data.IEntity, Spin
     System.String TopicName { get; set; }
     System.String UserDisplayName { get; set; }
     System.String UserName { get; set; }
+    System.String Version { get; set; }
     ctor()
 
 class SpinYaff.Types.Models.TopicEvent : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
@@ -3865,6 +3870,7 @@ class SpinYaff.Types.Objects.Commands.Admin.SaveForumCommand : System.IEquatable
     System.String RemoteUrl { get; init; }
     System.String Styles { get; init; }
     System.String ThemeUrl { get; init; }
+    System.String Versions { get; init; }
     System.Void Deconstruct(out System.Int32? Id, out System.Boolean Copy, out System.Int32 CategoryId, out System.Int32? ParentId, out System.String Name, out System.String Description, out System.Int32 SortOrder, out System.Boolean Locked, out System.Boolean Hidden, out System.Boolean IsTest, out System.Boolean Moderated, out System.Int32? ModeratedPostCount, out System.Boolean ModerateNewTopicOnly, out System.String RemoteUrl, out System.String ThemeUrl, out System.String ImageUrl, out System.String Styles, out System.Collections.Generic.IReadOnlyList<SpinYaff.Types.Objects.GroupAccessMask> Access)
     ctor(System.Int32? Id, System.Boolean Copy, System.Int32 CategoryId, System.Int32? ParentId, System.String Name, System.String Description, System.Int32 SortOrder, System.Boolean Locked, System.Boolean Hidden, System.Boolean IsTest, System.Boolean Moderated, System.Int32? ModeratedPostCount, System.Boolean ModerateNewTopicOnly, System.String RemoteUrl, System.String ThemeUrl, System.String ImageUrl, System.String Styles, System.Collections.Generic.IReadOnlyList<SpinYaff.Types.Objects.GroupAccessMask> Access)
     override System.Boolean Equals(System.Object obj)
@@ -4009,8 +4015,9 @@ class SpinYaff.Types.Objects.Commands.Posting.EditMessageCommand : System.IEquat
     System.String Styles { get; init; }
     System.String Subject { get; init; }
     System.String Tags { get; init; }
-    System.Void Deconstruct(out System.Int32 MessageId, out System.String Subject, out System.String Description, out System.String Styles, out System.String Body, out System.Int32 Priority, out System.String EditReason, out System.Boolean Persistent, out System.Boolean Watch, out System.String GuestName, out System.String Tags)
-    ctor(System.Int32 MessageId, System.String Subject, System.String Description, System.String Styles, System.String Body, System.Int32 Priority, System.String EditReason, System.Boolean Persistent, System.Boolean Watch, System.String GuestName, System.String Tags)
+    System.String Version { get; init; }
+    System.Void Deconstruct(out System.Int32 MessageId, out System.String Subject, out System.String Description, out System.String Styles, out System.String Body, out System.Int32 Priority, out System.String EditReason, out System.Boolean Persistent, out System.Boolean Watch, out System.String GuestName, out System.String Tags, out System.String Version)
+    ctor(System.Int32 MessageId, System.String Subject, System.String Description, System.String Styles, System.String Body, System.Int32 Priority, System.String EditReason, System.Boolean Persistent, System.Boolean Watch, System.String GuestName, System.String Tags, System.String Version = default)
     override System.Boolean Equals(System.Object obj)
     override System.Int32 GetHashCode()
     override System.String ToString()
@@ -4032,8 +4039,9 @@ class SpinYaff.Types.Objects.Commands.Posting.NewTopicCommand : System.IEquatabl
     System.String Styles { get; init; }
     System.String Subject { get; init; }
     System.String Tags { get; init; }
-    System.Void Deconstruct(out System.Int32 ForumId, out System.String Subject, out System.String Description, out System.String Styles, out System.String Body, out System.Int32 Priority, out System.Boolean Persistent, out System.Boolean Watch, out System.String GuestName, out System.String Tags)
-    ctor(System.Int32 ForumId, System.String Subject, System.String Description, System.String Styles, System.String Body, System.Int32 Priority, System.Boolean Persistent, System.Boolean Watch, System.String GuestName, System.String Tags = default)
+    System.String Version { get; init; }
+    System.Void Deconstruct(out System.Int32 ForumId, out System.String Subject, out System.String Description, out System.String Styles, out System.String Body, out System.Int32 Priority, out System.Boolean Persistent, out System.Boolean Watch, out System.String GuestName, out System.String Tags, out System.String Version)
+    ctor(System.Int32 ForumId, System.String Subject, System.String Description, System.String Styles, System.String Body, System.Int32 Priority, System.Boolean Persistent, System.Boolean Watch, System.String GuestName, System.String Tags = default, System.String Version = default)
     override System.Boolean Equals(System.Object obj)
     override System.Int32 GetHashCode()
     override System.String ToString()
@@ -4669,6 +4677,7 @@ class SpinYaff.Types.Objects.Model.PagedTopic
     System.Int32? TopicMovedID { get; set; }
     System.String Description { get; set; }
     System.String ForumName { get; set; }
+    System.String ForumVersions { get; set; }
     System.String LastMessage { get; set; }
     System.String LastUserDisplayName { get; set; }
     System.String LastUserName { get; set; }
@@ -4680,6 +4689,7 @@ class SpinYaff.Types.Objects.Model.PagedTopic
     System.String Styles { get; set; }
     System.String Subject { get; set; }
     System.String TopicImage { get; set; }
+    System.String Version { get; set; }
     ctor()
 
 class SpinYaff.Types.Objects.Model.PagedUser

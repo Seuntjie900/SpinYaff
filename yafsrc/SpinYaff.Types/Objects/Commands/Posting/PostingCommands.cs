@@ -49,7 +49,8 @@ public record NewTopicCommand(
     bool Persistent,
     bool Watch,
     string GuestName,
-    string Tags = null);
+    string Tags = null,
+    string Version = null);
 
 /// <summary>
 /// Reply to a topic.
@@ -101,7 +102,8 @@ public record EditMessageCommand(
     bool Persistent,
     bool Watch,
     string GuestName,
-    string Tags);
+    string Tags,
+    string Version = null);
 
 /// <summary>
 /// The result of posting.

@@ -151,6 +151,51 @@ internal class TopicService : ITopicService, IHaveServiceLocator
     }
 
     /// <inheritdoc />
+    public async Task<bool> CanConfirmVersionAsync(IForumActor actor, int topicId)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        var topic = await this.GetRepository<Topic>().GetByIdAsync(topicId);
+        var forum = topic is null ? null : await this.GetRepository<Forum>().GetByIdAsync(topic.ForumID);
+
+        if (actor.IsGuest || forum is null || !ProductVersions.IsOutdated(topic.Version, forum.Versions)
+            || !await this.Get<IForumAccessService>().HasRightAsync(actor, forum.ID, ForumRight.Read))
+        {
+            return false;
+        }
+
+        if (await this.Get<IForumAccessService>().CanModerateAsync(actor, forum.ID))
+        {
+            return true;
+        }
+
+        if (topic.TopicFlags.IsLocked)
+        {
+            return false;
+        }
+
+        return topic.UserID == actor.UserId
+               || topic.AnswerMessageId.HasValue
+               && (await this.GetRepository<Message>().GetByIdAsync(topic.AnswerMessageId.Value))?.UserID == actor.UserId;
+    }
+
+    /// <inheritdoc />
+    public async Task<ServiceResult<string>> ConfirmVersionAsync(IForumActor actor, int topicId)
+    {
+        if (!await this.CanConfirmVersionAsync(actor, topicId))
+        {
+            return ServiceResult<string>.From(ServiceResult.AccessDenied());
+        }
+
+        var topic = await this.GetRepository<Topic>().GetByIdAsync(topicId);
+        var current = ProductVersions.Current((await this.GetRepository<Forum>().GetByIdAsync(topic.ForumID)).Versions);
+
+        await this.GetRepository<Topic>().UpdateOnlyAsync(() => new Topic { Version = current }, t => t.ID == topicId);
+
+        return ServiceResult.Ok(current);
+    }
+
+    /// <inheritdoc />
     public async Task<bool> IsWatchingAsync(IForumActor actor, int topicId)
     {
         ArgumentNullException.ThrowIfNull(actor);

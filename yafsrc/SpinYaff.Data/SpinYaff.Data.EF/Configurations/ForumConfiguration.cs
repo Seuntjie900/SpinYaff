@@ -65,6 +65,7 @@ internal sealed class ForumConfiguration(YafDbNames names) : IEntityTypeConfigur
         builder.Property(x => x.IsModeratedNewTopicOnly).HasDefaultValue(false);
         builder.Property(x => x.AutoLockDays);
         builder.Property(x => x.AutoLockSolvedDays);
+        builder.Property(x => x.Versions).HasMaxLength(255);
         builder.Ignore(x => x.ForumFlags);
 
         builder.HasOne(x => x.Category).WithMany().HasForeignKey(x => x.CategoryID)

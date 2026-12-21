@@ -176,4 +176,9 @@ public class Topic : IEntity, IHaveID
     /// (null: the priority stays).
     /// </summary>
     public DateTime? PriorityEnd { get; set; }
+
+    /// <summary>
+    /// Gets or sets the version of the product of the forum the topic applies to (null: any version).
+    /// </summary>
+    public string Version { get; set; }
 }

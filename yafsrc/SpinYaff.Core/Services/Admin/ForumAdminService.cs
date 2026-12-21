@@ -29,6 +29,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
+using SpinYaff.Core.Helpers;
 using SpinYaff.Core.Model;
 using SpinYaff.Core.Tasks;
 using SpinYaff.Types.Attributes;
@@ -220,8 +221,11 @@ internal class ForumAdminService : IForumAdminService, IHaveServiceLocator
         int? autoLockDays = command.AutoLockDays > 0 ? Math.Min(command.AutoLockDays.Value, 3650) : null;
         int? autoLockSolvedDays = command.AutoLockSolvedDays > 0 ? Math.Min(command.AutoLockSolvedDays.Value, 3650) : null;
 
+        // the versions of the product of the forum (upstream YAF.NET bd7208e134)
+        var versions = ProductVersions.Normalize(command.Versions);
+
         await this.GetRepository<Forum>().UpdateOnlyAsync(
-            () => new Forum { AutoLockDays = autoLockDays, AutoLockSolvedDays = autoLockSolvedDays },
+            () => new Forum { AutoLockDays = autoLockDays, AutoLockSolvedDays = autoLockSolvedDays, Versions = versions },
             f => f.ID == newForumId);
 
         // Access

@@ -114,6 +114,12 @@ public class EditForumInputModel
     public int? AutoLockSolvedDays { get; set; }
 
     /// <summary>
+    /// Gets or sets the versions of the product the forum is about, separated by commas, the oldest first.
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.StringLength(255)]
+    public string Versions { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether [moderate all posts].
     /// </summary>
     /// <value><c>true</c> if [moderate all posts]; otherwise, <c>false</c>.</value>
