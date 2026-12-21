@@ -242,6 +242,7 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.Admin_Tags, "ADMIN_TAGS" },
         { ForumPages.Admin_MailQueue, "ADMIN_MAILQUEUE" },
         { ForumPages.Admin_SettingsHistory, "ADMIN_SETTINGSHISTORY" },
+        { ForumPages.Admin_CommunityHealth, "ADMIN_COMMUNITYHEALTH" },
         { ForumPages.Profile_Attachments, "ATTACHMENTS" },
         { ForumPages.Profile_BlockOptions, "BLOCK_OPTIONS" },
         { ForumPages.Profile_ChangePassword, "CHANGE_PASSWORD" },
