@@ -43,7 +43,7 @@ public class OrmLiteInListTests
     [Description("Not in an empty list is every row (NOT IN (NULL) was no row), in an empty list is no row")]
     public void Not_In_Empty_List_Is_Every_Row_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<InListRow>();
         connection.InsertAll(Enumerable.Range(1, 3).Select(i => new InListRow { Id = i }));

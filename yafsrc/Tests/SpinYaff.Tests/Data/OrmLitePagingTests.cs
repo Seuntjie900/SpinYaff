@@ -58,7 +58,7 @@ public class OrmLitePagingTests
     [Description("SQLite: Take(0) returns no rows, as on SQL Server")]
     public void Sqlite_Take_Zero_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<PagedRow>();
         connection.InsertAll(Enumerable.Range(1, 3).Select(i => new PagedRow { Id = i }));
@@ -71,7 +71,7 @@ public class OrmLitePagingTests
     [Description("The async reads of a column, a lookup, a dictionary or a list of a query keep its paging, as the sync ones do (they returned all rows)")]
     public async Task Async_Reads_Keep_The_Paging_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<PagedRow>();
         connection.InsertAll(Enumerable.Range(1, 5).Select(i => new PagedRow { Id = i }));
@@ -94,7 +94,7 @@ public class OrmLitePagingTests
     [Description("RowCount() counts the rows of the query with its paging like RowCountAsync() (it counted all rows)")]
     public async Task Row_Count_Of_Paged_Query_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<PagedRow>();
         connection.InsertAll(Enumerable.Range(1, 5).Select(i => new PagedRow { Id = i }));
@@ -110,7 +110,7 @@ public class OrmLitePagingTests
     [Description("RowCount() of a page of a grouped or DISTINCT query counts its rows without an ORDER BY (SQL Server ordered the page by the primary key, an error in a grouped query)")]
     public async Task Row_Count_Of_Paged_Grouped_Query_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<GroupedRow>();
         connection.InsertAll(Enumerable.Range(1, 7).Select(i => new GroupedRow { Id = i, Kind = i % 3 }));

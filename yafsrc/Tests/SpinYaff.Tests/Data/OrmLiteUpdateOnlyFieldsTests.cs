@@ -45,7 +45,7 @@ public class OrmLiteUpdateOnlyFieldsTests
     [Description("The primary key of the dictionary in another case (id) finds the row and isn't updated too, a dictionary without it throws (the exception was the value of the key)")]
     public void Primary_Key_Of_The_Dictionary_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<FieldsRow>();
         connection.Insert(new FieldsRow { Id = 1, Name = "a" });

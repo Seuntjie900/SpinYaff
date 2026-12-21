@@ -45,7 +45,7 @@ public class OrmLiteNullValueTests
     [Description("A NULL read as an int by Column, ColumnDistinct, ColumnLazy, Lookup, Dictionary, KeyValuePairs and their async methods is 0 (it threw a NullReferenceException)")]
     public async Task Null_Is_The_Default_Of_A_Value_Type_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<NullValueRow>();
         connection.Insert(new NullValueRow { Id = 1, Number = 5 });

@@ -79,7 +79,7 @@ public class OrmLiteLikeTests
             var q = SqlServerDialect.Provider.SqlExpression<LikeRow>().Where(x => x.Name.StartsWith("admin"));
             q.Params[0].Value.Should().Be("ADMIN%");
 
-            using var db = new TestDatabase();
+            using var db = new LegacyTestDatabase();
             using var connection = db.Open();
             connection.CreateTable<LikeRow>();
             connection.Insert(new LikeRow { Name = "Admin" });
@@ -97,7 +97,7 @@ public class OrmLiteLikeTests
     public void Sqlite_Finds_Non_Ascii_And_Wildcards_Test([Values(true, false)] bool stripUpper)
     {
         OrmLiteConfig.StripUpperInLike = stripUpper;
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<LikeRow>();
         connection.Insert(new LikeRow { Name = "über alles" });

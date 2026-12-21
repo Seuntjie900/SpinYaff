@@ -44,7 +44,7 @@ public class OrmLiteSaveTests
     [Description("UpsertAsync() (SaveAsync()) of a new row with the default id inserts it without reading the row by its id first, like Upsert() (it ran a SELECT of id 0 per new row)")]
     public async Task Save_Async_Of_New_Row_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<SaveRow>();
 

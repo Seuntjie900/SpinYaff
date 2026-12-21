@@ -43,7 +43,7 @@ public class OrmLiteRowVersionTests
     [Description("UpdateAsync(object, where) with an outdated RowVersion throws like Update(object, where); it updated no row without an error")]
     public async Task Update_With_Outdated_Row_Version_Throws_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<VersionedRow>();
         connection.Insert(new VersionedRow { Id = 1, Name = "a" });

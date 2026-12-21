@@ -42,7 +42,7 @@ using SpinYaff.Tests.TestInfrastructure;
 [NonParallelizable]
 public class RowMaterializerTests
 {
-    private TestDatabase db;
+    private LegacyTestDatabase db;
 
     public enum Shade
     {
@@ -53,7 +53,7 @@ public class RowMaterializerTests
     [SetUp]
     public void SetUp()
     {
-        this.db = new TestDatabase();
+        this.db = new LegacyTestDatabase();
 
         using var connection = this.db.Open();
         connection.CreateTable<MaterializerRow>();

@@ -42,7 +42,7 @@ public class OrmLiteNullTextTests
     [Description("A comparison with the text \"null\" (e.g. a user with the display name null) finds the text, not the rows without a value")]
     public void Text_Null_Is_A_Value_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<NullTextRow>();
         connection.Insert(new NullTextRow { Id = 1, Name = "null" });

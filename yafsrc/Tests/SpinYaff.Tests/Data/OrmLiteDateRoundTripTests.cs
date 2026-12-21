@@ -44,7 +44,7 @@ public class OrmLiteDateRoundTripTests
     [Description("DateStyle UTC (YAF): a date of BulkInsert is read back like one of Insert, not shifted by the time zone of the server")]
     public void Bulk_Insert_Date_Is_Read_Back_The_Same_Test([Values(DateTimeKind.Utc, DateTimeKind.Unspecified, DateTimeKind.Local)] DateTimeKind dateStyle)
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         var converter = connection.GetDialectProvider().GetDateTimeConverter();
         var style = converter.DateStyle;

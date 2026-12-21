@@ -40,7 +40,7 @@ using SpinYaff.Tests.TestInfrastructure;
 [TestFixture]
 public class OrmLiteExpressionTests
 {
-    private TestDatabase db;
+    private LegacyTestDatabase db;
 
     private System.Data.IDbConnection connection;
 
@@ -54,7 +54,7 @@ public class OrmLiteExpressionTests
     [SetUp]
     public void SetUp()
     {
-        this.db = new TestDatabase();
+        this.db = new LegacyTestDatabase();
         this.connection = this.db.Open();
         this.connection.CreateTable<ExpressionRow>();
         this.connection.InsertAll(

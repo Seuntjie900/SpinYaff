@@ -40,7 +40,7 @@ public class OrmLiteSqliteCreateTableTests
     [Description("A row of a table with a RowVersion is inserted (the column had no default, NOT NULL failed) and its RowVersion is incremented by an update")]
     public void Insert_Of_Row_With_Row_Version_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<SqliteVersionedRow>();
 
@@ -58,7 +58,7 @@ public class OrmLiteSqliteCreateTableTests
     [Description("A long [AutoIncrement] primary key is INTEGER (BIGINT PRIMARY KEY AUTOINCREMENT was an error of CREATE TABLE)")]
     public void Long_Auto_Increment_Primary_Key_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<SqliteLongRow>();
 
@@ -70,7 +70,7 @@ public class OrmLiteSqliteCreateTableTests
     [Description("ColumnDataType() of a table with a [Schema] is the type of the column (an AND TABLE_SCHEMA after the end of the statement was an error, SQLite has the schema in the table name)")]
     public void Column_Data_Type_Of_Table_With_Schema_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<SqliteSchemaRow>();
 

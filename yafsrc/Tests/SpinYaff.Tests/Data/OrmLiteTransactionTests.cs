@@ -42,7 +42,7 @@ public class OrmLiteTransactionTests
     [Description("UpdateAllAsync() of a model without columns to update doesn't keep its transaction open: a following insert is committed")]
     public async Task Update_All_Without_Columns_Ends_Its_Transaction_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<KeyOnlyRow>();
 

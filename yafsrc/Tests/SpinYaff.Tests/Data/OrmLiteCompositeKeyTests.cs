@@ -46,7 +46,7 @@ public class OrmLiteCompositeKeyTests
     [Description("The [Index] of the first property is created (UserAchievement.UserID, the second column of its key)")]
     public void Index_Of_First_Property_Is_Created_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
 
         connection.GetDialectProvider().ToCreateIndexStatements(typeof(CompositeRow))
@@ -57,7 +57,7 @@ public class OrmLiteCompositeKeyTests
     [Description("Update(entity) and Delete(entity) change only the row of the entity, not every row with its first property")]
     public void Update_And_Delete_Find_The_Row_By_The_Whole_Key_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<CompositeRow>();
         connection.Insert(new CompositeRow { UserID = 1, AchievementID = 1, Seen = false });
@@ -74,7 +74,7 @@ public class OrmLiteCompositeKeyTests
     [Description("Save(), SaveAll(), Upsert(), UpsertAll() and UpdateOnly(dictionary) find the row by the whole key: a new row with the first key value of another row is inserted, an existing row is updated alone")]
     public async Task Save_And_Upsert_Find_The_Row_By_The_Whole_Key_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<CompositeRow>();
         connection.Insert(new CompositeRow { UserID = 1, AchievementID = 1, Seen = false });

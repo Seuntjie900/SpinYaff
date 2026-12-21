@@ -42,7 +42,7 @@ public class OrmLiteSqlParamsTests
     [Description("The anonymous params of SqlColumnAsync() and the other queries with a dictionary of params are converted like the params of SqlColumn() (an enum, stored as its name, was sent as its number, Microsoft.Data.Sqlite found no row)")]
     public async Task Sql_Column_Async_Params_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<ParamsRow>();
         connection.Insert(new ParamsRow { Id = 1, Color = ParamsColor.Green });
@@ -58,7 +58,7 @@ public class OrmLiteSqlParamsTests
     [Description("DBNull.Value in a dictionary of params is NULL, not converted by a converter")]
     public void DbNull_In_Dictionary_Params_Test()
     {
-        using var db = new TestDatabase();
+        using var db = new LegacyTestDatabase();
         using var connection = db.Open();
         connection.CreateTable<ParamsRow>();
         connection.Insert(new ParamsRow { Id = 1, Color = ParamsColor.Green, Note = "note" });
