@@ -39,9 +39,11 @@ using NSubstitute;
 using ServiceStack.OrmLite;
 
 using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
 using SpinYaff.Core.Identity;
 using SpinYaff.Core.Model;
 using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Cache;
 using SpinYaff.Core.Services.Import;
 using SpinYaff.Tests.TestInfrastructure;
 using SpinYaff.Types.Constants;
@@ -358,6 +360,8 @@ public class UpgradeServiceTests
         this.board = new TestBoardContext(
             b =>
             {
+                b.RegisterType<CurrentBoardSettings>().AsSelf();
+                b.RegisterType<TreatCacheKeyWithBoard>().As<ITreatCacheKey>();
                 b.RegisterType<BoardInfo>().AsSelf();
                 b.RegisterType<BoardFolders>().AsSelf();
                 b.RegisterInstance(new BoardConfiguration());

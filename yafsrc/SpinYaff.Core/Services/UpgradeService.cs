@@ -116,6 +116,9 @@ internal class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseE
 
         this.GetRepository<Registry>().Save("version", this.Get<BoardInfo>().AppVersion.ToString());
 
+        // the migrations read the board settings, the cached settings are the ones from before the upgrade
+        this.Get<CurrentBoardSettings>().Reset();
+
         this.Get<ILogger<UpgradeService>>().Info($"SpinYaff Upgraded to Version {this.Get<BoardInfo>().AppVersionName}");
 
         errors.ForEach(error => this.Get<ILogger<UpgradeService>>().Log(null, this, error));
