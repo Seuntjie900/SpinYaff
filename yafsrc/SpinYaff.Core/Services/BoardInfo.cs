@@ -51,12 +51,12 @@ public class BoardInfo(IServiceLocator serviceLocator) : IHaveServiceLocator
     /// <summary>
     /// Gets the Current YAF Database Version
     /// </summary>
-    public int AppVersion { get; set; } = 1025;
+    public int AppVersion { get; set; } = 1026;
 
     /// <summary>
     /// Gets the Current YAF Build Date
     /// </summary>
-    public DateTime AppVersionDate { get; set; } = new (2026, 12, 17, 12, 00, 55, DateTimeKind.Utc);
+    public DateTime AppVersionDate { get; set; } = new (2026, 12, 21, 12, 00, 00, DateTimeKind.Utc);
 
     /// <summary>
     /// Creates a string that is the YAF Application Version from a long value

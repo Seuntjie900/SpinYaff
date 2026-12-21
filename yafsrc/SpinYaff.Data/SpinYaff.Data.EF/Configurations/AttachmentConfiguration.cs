@@ -54,5 +54,10 @@ internal sealed class AttachmentConfiguration(YafDbNames names) : IEntityTypeCon
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.UserID)
             .HasConstraintName(names.ForeignKey("Attachment", "User", "UserID"))
             .OnDelete(DeleteBehavior.NoAction);
+
+        // the attachments of a user and of a post (upstream b2507db91c)
+        builder.HasIndex(x => x.UserID, names.Index("Attachment", "UserID", false));
+
+        builder.HasIndex(x => x.MessageID, names.Index("Attachment", "MessageID", false));
     }
 }

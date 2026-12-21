@@ -16,7 +16,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261219105951_FriendshipsAndPollSetting";
+    public override string LastMigrationId => "20261221114616_LookupIndexes";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -366,6 +366,10 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("ID")
                     .HasName("PK_{YafQ}Activity");
 
+                b.HasIndex(new[] { "MessageID" }, "idx_activity_messageid");
+
+                b.HasIndex(new[] { "TopicID" }, "idx_activity_topicid");
+
                 b.HasIndex(new[] { "UserID", "Notification", "Created" }, "idx_activity_userid_notification_created");
 
                 b.ToTable("{YafQ}Activity");
@@ -432,6 +436,10 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("ID")
                     .HasName("PK_{YafQ}Attachment");
+
+                b.HasIndex(new[] { "MessageID" }, "idx_attachment_messageid");
+
+                b.HasIndex(new[] { "UserID" }, "idx_attachment_userid");
 
                 b.ToTable("{YafQ}Attachment");
             });
@@ -2266,6 +2274,10 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.HasKey("ID")
                     .HasName("PK_{YafQ}PrivateMessage");
 
+                b.HasIndex(new[] { "FromUserId" }, "idx_privatemessage_fromuserid");
+
+                b.HasIndex(new[] { "ToUserId" }, "idx_privatemessage_touserid");
+
                 b.ToTable("{YafQ}PrivateMessage");
             });
 
@@ -3075,6 +3087,8 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex(new[] { "Joined" }, "idx_user_joined");
 
                 b.HasIndex(new[] { "Name" }, "idx_user_name");
+
+                b.HasIndex(new[] { "ProviderUserKey" }, "idx_user_provideruserkey");
 
                 b.HasIndex(new[] { "UserStyle" }, "idx_user_userstyle");
 
