@@ -673,5 +673,10 @@ public enum ForumPages
     /// <summary>
     /// The history of the host and board settings (admin).
     /// </summary>
-    Admin_SettingsHistory
+    Admin_SettingsHistory,
+
+    /// <summary>
+    /// The health of the community of the board (admin).
+    /// </summary>
+    Admin_CommunityHealth
 }

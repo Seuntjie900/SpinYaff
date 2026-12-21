@@ -108,6 +108,7 @@ internal class CoreNavigationContributor(IServiceLocator serviceLocator) : INavi
     private static IEnumerable<NavItem> AdminItems()
     {
         yield return Admin(string.Empty, 0, ForumPages.Admin_Admin, "ADMIN_ADMIN", "tachometer-alt");
+        yield return Admin(string.Empty, 1, ForumPages.Admin_CommunityHealth, "ADMIN_COMMUNITYHEALTH", "heart-pulse");
 
         // settings
         yield return Admin(AdminSettings, 10, ForumPages.Admin_BoardAnnouncement, "admin_BoardAnnouncement", "bullhorn");
