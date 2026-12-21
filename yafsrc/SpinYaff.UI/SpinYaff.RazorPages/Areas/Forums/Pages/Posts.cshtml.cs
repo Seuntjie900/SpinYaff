@@ -460,7 +460,48 @@ public class PostsModel : ForumPage
 
         this.Get<ISessionService>().SetPageData(this.Messages);
 
+        // an outdated topic can be confirmed for the current version of the product
+        this.ConfirmVersion = await this.Get<ITopicService>().CanConfirmVersionAsync(
+                                  this.Get<ICurrentForumUser>(),
+                                  this.PageBoardContext.PageTopicID);
+
         return this.Page();
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the user can confirm that the outdated topic applies to the current
+    /// version of the product.
+    /// </summary>
+    public bool ConfirmVersion { get; set; }
+
+    /// <summary>
+    /// Gets whether the user can confirm the version (see <see cref="ConfirmVersion"/>).
+    /// </summary>
+    /// <returns>If the user can confirm the version.</returns>
+    public bool CanConfirmVersion() => this.ConfirmVersion;
+
+    /// <summary>
+    /// Confirms that the topic applies to the current version of the product (upstream YAF.NET bd7208e134).
+    /// </summary>
+    /// <returns>The topic.</returns>
+    public async Task<IActionResult> OnPostConfirmVersionAsync()
+    {
+        var result = await this.Get<ITopicService>().ConfirmVersionAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageTopicID);
+
+        if (!result.Succeeded)
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        this.PageBoardContext.SessionNotify(
+            string.Format(System.Globalization.CultureInfo.CurrentCulture, this.GetText("VERSIONS", "CONFIRMED"), result.Value),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.Posts,
+            new { t = this.PageBoardContext.PageTopic.ID, name = this.PageBoardContext.PageTopic.TopicName });
     }
 
     /// <summary>

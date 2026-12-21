@@ -296,6 +296,14 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
 
         message.Topic = topic;
 
+        // the version of the product the topic applies to (upstream YAF.NET bd7208e134)
+        if (ProductVersions.Find(command.Version, forum.Versions) is { } version)
+        {
+            await this.GetRepository<Topic>().UpdateOnlyAsync(() => new Topic { Version = version }, t => t.ID == topic.ID);
+
+            topic.Version = version;
+        }
+
         if (options.ExternalLink is not null)
         {
             // the entity of an extension that the topic discusses
@@ -768,6 +776,20 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
                 topic,
                 message.ID,
                 command.EditReason);
+        }
+
+        // the version of the product the topic applies to, with the first post by the starter or a moderator (a version
+        // the forum no longer has is kept; upstream YAF.NET bd7208e134)
+        if (message.Position == 0 && canChangeTopic && ProductVersions.Parse(forum.Versions).Count > 0)
+        {
+            var version = ProductVersions.Find(command.Version, forum.Versions)
+                          ?? (topic.Version.IsSet() && string.Equals(command.Version, topic.Version, StringComparison.OrdinalIgnoreCase)
+                                  ? topic.Version
+                                  : null);
+
+            await this.GetRepository<Topic>().UpdateOnlyAsync(() => new Topic { Version = version }, t => t.ID == topic.ID);
+
+            topic.Version = version;
         }
 
         // Update Topic Tags, only when the tags are shown in the form (topic starter or moderator),

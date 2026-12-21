@@ -57,6 +57,7 @@ internal sealed class ScheduledTopicConfiguration(YafDbNames names) : IEntityTyp
         builder.Property(x => x.IP).HasMaxLength(39);
         builder.Property(x => x.PublishAt);
         builder.Property(x => x.Created);
+        builder.Property(x => x.Version).HasMaxLength(50);
 
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.UserID)
             .HasConstraintName(names.ForeignKey("ScheduledTopic", "User", "UserID"))

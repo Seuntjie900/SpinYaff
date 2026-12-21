@@ -134,7 +134,12 @@ internal class ScheduledTopicService : IScheduledTopicService, IHaveServiceLocat
                                 Watch = command.Watch,
                                 IP = actor.IpAddress,
                                 PublishAt = publishAt,
-                                Created = DateTime.UtcNow
+                                Created = DateTime.UtcNow,
+
+                                // the version of the product the topic applies to (upstream YAF.NET bd7208e134)
+                                Version = ProductVersions.Find(
+                                    command.Version,
+                                    (await this.GetRepository<Forum>().GetByIdAsync(command.ForumId))?.Versions)
                             };
 
         scheduled.ID = await this.GetRepository<ScheduledTopic>().InsertAsync(scheduled);
@@ -329,7 +334,8 @@ internal class ScheduledTopicService : IScheduledTopicService, IHaveServiceLocat
                              scheduled.Persistent,
                              scheduled.Watch,
                              null,
-                             scheduled.Tags),
+                             scheduled.Tags,
+                             scheduled.Version),
                          new PostingOptions { SkipFloodCheck = true });
 
         if (!result.Succeeded)

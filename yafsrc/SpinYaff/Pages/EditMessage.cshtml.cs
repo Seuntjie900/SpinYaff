@@ -176,7 +176,8 @@ public class EditMessageModel : ForumPage
             this.Input.Persistent,
             this.Input.TopicWatch,
             this.Input.From,
-            this.Input.TagsValue);
+            this.Input.TagsValue,
+            this.Input.Version);
 
         // the form shows the guest name the way it is posted
         var validation = await posting.ValidateEditAsync(actor, command);
@@ -256,6 +257,14 @@ public class EditMessageModel : ForumPage
     /// </summary>
     public bool CanEditEvent =>
         !this.PageBoardContext.IsGuest && this.PageBoardContext.PageMessage.Position == 0 && this.CanEditTopic;
+
+    /// <summary>
+    /// Gets a value indicating whether the version of the product the topic applies to can be changed (the first post,
+    /// a forum with versions; upstream YAF.NET bd7208e134).
+    /// </summary>
+    public bool CanEditVersion =>
+        this.PageBoardContext.PageMessage.Position == 0 && this.CanEditTopic
+                                                        && ProductVersions.Parse(this.PageBoardContext.PageForum.Versions).Count > 0;
 
     /// <summary>
     /// Gets a value indicating whether the subject, description and tags of the topic are edited too: the topic
@@ -347,6 +356,9 @@ public class EditMessageModel : ForumPage
         {
             return;
         }
+
+        this.Input.Version = this.PageBoardContext.PageTopic.Version;
+
 
         this.Input.TagsValue = topicsList.Select(t => t.Item2.TagName).ToDelimitedString(",");
         this.Input.Tags = topicsList.Select(t => t.Item2.TagName);

@@ -53,6 +53,23 @@ public interface ITopicService
     Task<ServiceResult> DeleteTopicAsync(IForumActor actor, int topicId, bool eraseTopic);
 
     /// <summary>
+    /// Gets whether the actor can confirm that an outdated topic still applies to the current version of the product of
+    /// the forum: a moderator, or the starter or the author of the answer of a topic that isn't locked.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="topicId">The topic.</param>
+    /// <returns>If the actor can confirm the version.</returns>
+    Task<bool> CanConfirmVersionAsync(IForumActor actor, int topicId);
+
+    /// <summary>
+    /// Confirms that the topic applies to the current version of the product of the forum.
+    /// </summary>
+    /// <param name="actor">The actor.</param>
+    /// <param name="topicId">The topic.</param>
+    /// <returns>The current version.</returns>
+    Task<ServiceResult<string>> ConfirmVersionAsync(IForumActor actor, int topicId);
+
+    /// <summary>
     /// Moves a topic to another forum. The actor must moderate the forum of the topic (or be a board admin) and the target forum.
     /// </summary>
     /// <param name="actor">The moderator.</param>

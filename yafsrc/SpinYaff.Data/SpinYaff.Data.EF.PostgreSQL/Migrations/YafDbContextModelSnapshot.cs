@@ -16,7 +16,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261221181541_SettingsHistory";
+    public override string LastMigrationId => "20261221211816_TopicVersions";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -1295,6 +1295,11 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<int?>("UserID")
                     .HasColumnType("integer")
                     .HasColumnOrder(21);
+
+                b.Property<string>("Versions")
+                    .HasMaxLength(255)
+                    .HasColumnType("character varying(255)")
+                    .HasColumnOrder(26);
 
                 b.HasKey("ID")
                     .HasName("{YafQ}Forum_pkey");
@@ -2691,6 +2696,11 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("integer")
                     .HasColumnOrder(1);
 
+                b.Property<string>("Version")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
+                    .HasColumnOrder(15);
+
                 b.Property<bool>("Watch")
                     .HasColumnType("boolean")
                     .HasDefaultValue(false)
@@ -2996,6 +3006,11 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(255)
                     .HasColumnType("character varying(255)")
                     .HasColumnOrder(4);
+
+                b.Property<string>("Version")
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)")
+                    .HasColumnOrder(28);
 
                 b.Property<int>("Views")
                     .HasColumnType("integer")

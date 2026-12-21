@@ -128,6 +128,9 @@ public class PostTopicModel : ForumPage
 
         // the forum and the post access are checked by OnPageHandlerExecuting
         this.Input.Priority = 0;
+
+        // a new topic applies to the current version of the product of the forum
+        this.Input.Version = ProductVersions.Current(this.PageBoardContext.PageForum.Versions);
 
         // update options...
         if (this.PageBoardContext.IsGuest)
@@ -170,7 +173,8 @@ public class PostTopicModel : ForumPage
             this.Input.Persistent,
             this.Input.TopicWatch,
             this.Input.From,
-            this.Input.TagsValue);
+            this.Input.TagsValue,
+            this.Input.Version);
 
         // the form shows the guest name the way it is posted
         var validation = posting.ValidateNewTopic(actor, command);
