@@ -683,5 +683,10 @@ public enum ForumPages
     /// <summary>
     /// The access check of a member or a role (admin).
     /// </summary>
-    Admin_AccessCheck
+    Admin_AccessCheck,
+
+    /// <summary>
+    /// The conversation page: the posts of a topic that reply to or quote each other.
+    /// </summary>
+    Conversation
 }
