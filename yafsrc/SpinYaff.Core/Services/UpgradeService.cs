@@ -104,6 +104,9 @@ internal class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseE
         // OrmLite
         this.SchemaStore.CompleteUpgrade();
 
+        // a setting of each board: the boards without a search index get a new one (the search index task creates it)
+        await this.ForceMissingSearchIndexesAsync();
+
         // before the default BBCodes are compared with BBCodeExtensions.xml, which has the new names
         await this.RenameLegacyBBCodeModulesAsync();
 
@@ -118,6 +121,26 @@ internal class UpgradeService(IServiceLocator serviceLocator, IRaiseEvent raiseE
         errors.ForEach(error => this.Get<ILogger<UpgradeService>>().Log(null, this, error));
 
         return true;
+    }
+
+    /// <summary>
+    /// Forces a new search index for the boards that have none yet (the search index task creates it). It is a
+    /// setting of the board: older versions saved it without a board, where it was never read.
+    /// </summary>
+    /// <returns>A Task representing the asynchronous operation.</returns>
+    private async Task ForceMissingSearchIndexesAsync()
+    {
+        var registry = this.GetRepository<Registry>();
+
+        await registry.DeleteAsync(r => r.Name.ToLower() == "forceupdatesearchindex" && r.BoardID == null);
+
+        var boardIds = await this.GetRepository<Board>().GetAllBoardIdsAsync();
+
+        boardIds.Where(
+            boardId => !registry.List(boardId).Exists(
+                r => r.Name.Equals("lastsearchindexupdated", StringComparison.OrdinalIgnoreCase)
+                     && r.Value.IsSet())).ForEach(
+            boardId => registry.Save("forceupdatesearchindex", "1", boardId));
     }
 
     /// <summary>

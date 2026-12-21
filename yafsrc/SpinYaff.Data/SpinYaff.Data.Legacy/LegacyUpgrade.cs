@@ -74,12 +74,6 @@ internal class LegacyUpgrade(IServiceLocator serviceLocator, IDbAccess access) :
 
         var prevVersion = this.GetRepository<Registry>().GetDbVersion();
 
-        // initialize search index
-        if (!await this.GetRepository<Registry>().ExistsAsync(r => r.Name == "lastsearchindexupdated"))
-        {
-            this.GetRepository<Registry>().Save("forceupdatesearchindex", "1");
-        }
-
         // Check if BaseUrlMask is set and if not automatically write it
         if (!await this.GetRepository<Registry>().ExistsAsync(r => r.Name == "baseurlmask"))
         {
