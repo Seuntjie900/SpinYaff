@@ -759,6 +759,7 @@ enum SpinYaff.Types.Constants.ForumPages
     Album = 20
     Albums = 21
     Calendar = 124
+    Conversation = 131
     Cookies = 24
     Custom = 117
     DeleteMessage = 12
@@ -1650,6 +1651,9 @@ interface SpinYaff.Types.Interfaces.Services.ICategoryAdminService
 
 interface SpinYaff.Types.Interfaces.Services.ICommunityHealthService
     SpinYaff.Types.Objects.CommunityHealthReport GetReport(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 days, System.DateTime now)
+
+interface SpinYaff.Types.Interfaces.Services.IConversationService
+    SpinYaff.Types.Objects.ConversationIndex GetIndex(SpinYaff.Types.Models.Topic topic, System.Boolean showDeleted)
 
 interface SpinYaff.Types.Interfaces.Services.ICurrentForumUser : SpinYaff.Types.Interfaces.Services.IForumActor
     SpinYaff.Types.Objects.ForumRights PageForumRights { get; }
@@ -4252,6 +4256,56 @@ class SpinYaff.Types.Objects.CommunityHealthReport : System.IEquatable<SpinYaff.
     static System.Boolean op_Inequality(SpinYaff.Types.Objects.CommunityHealthReport left, SpinYaff.Types.Objects.CommunityHealthReport right)
     static readonly System.Collections.Generic.IReadOnlyList<System.Int32> AgeBuckets
     virtual System.Boolean Equals(SpinYaff.Types.Objects.CommunityHealthReport other)
+
+class SpinYaff.Types.Objects.ConversationIndex : System.IEquatable<SpinYaff.Types.Objects.ConversationIndex>
+    System.Collections.Generic.Dictionary<System.Int32, SpinYaff.Types.Objects.ConversationPost> Graph { get; init; }
+    System.Collections.Generic.Dictionary<System.Int32, System.Int32> Sizes { get; init; }
+    System.Void Deconstruct(out System.Collections.Generic.Dictionary<System.Int32, SpinYaff.Types.Objects.ConversationPost> Graph, out System.Collections.Generic.Dictionary<System.Int32, System.Int32> Sizes)
+    ctor(System.Collections.Generic.Dictionary<System.Int32, SpinYaff.Types.Objects.ConversationPost> Graph, System.Collections.Generic.Dictionary<System.Int32, System.Int32> Sizes)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.ConversationIndex original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.ConversationIndex left, SpinYaff.Types.Objects.ConversationIndex right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.ConversationIndex left, SpinYaff.Types.Objects.ConversationIndex right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.ConversationIndex other)
+
+class SpinYaff.Types.Objects.ConversationNode : System.IEquatable<SpinYaff.Types.Objects.ConversationNode>
+    SpinYaff.Types.Objects.ConversationPost Post { get; init; }
+    System.Int32 Depth { get; init; }
+    System.Int32? ParentID { get; init; }
+    System.Void Deconstruct(out SpinYaff.Types.Objects.ConversationPost Post, out System.Int32 Depth, out System.Int32? ParentID)
+    ctor(SpinYaff.Types.Objects.ConversationPost Post, System.Int32 Depth, System.Int32? ParentID)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.ConversationNode original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.ConversationNode left, SpinYaff.Types.Objects.ConversationNode right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.ConversationNode left, SpinYaff.Types.Objects.ConversationNode right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.ConversationNode other)
+
+class SpinYaff.Types.Objects.ConversationPost : System.IEquatable<SpinYaff.Types.Objects.ConversationPost>
+    System.Collections.Generic.IReadOnlyList<System.Int32> Parents { get; init; }
+    System.Int32 MessageID { get; init; }
+    System.Int32 Position { get; init; }
+    System.Int32 UserID { get; init; }
+    System.String UserDisplayName { get; init; }
+    System.String UserName { get; init; }
+    System.Void Deconstruct(out System.Int32 MessageID, out System.Int32 Position, out System.Int32 UserID, out System.String UserName, out System.String UserDisplayName, out System.Collections.Generic.IReadOnlyList<System.Int32> Parents)
+    ctor(System.Int32 MessageID, System.Int32 Position, System.Int32 UserID, System.String UserName, System.String UserDisplayName, System.Collections.Generic.IReadOnlyList<System.Int32> Parents)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.ConversationPost original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.ConversationPost left, SpinYaff.Types.Objects.ConversationPost right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.ConversationPost left, SpinYaff.Types.Objects.ConversationPost right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.ConversationPost other)
 
 class SpinYaff.Types.Objects.DraftData
     System.String Description { get; set; }
