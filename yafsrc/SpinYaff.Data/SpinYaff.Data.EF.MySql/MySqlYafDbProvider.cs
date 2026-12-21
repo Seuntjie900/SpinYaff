@@ -122,11 +122,12 @@ internal class MySqlYafDbProvider : IYafDbProvider
                     property.SetColumnType("char(36)");
                 }
 
-                // OrmLite creates the varchar columns as NVARCHAR: utf8mb3, the national character set of MySQL and
-                // MariaDB (the tables and the text columns have utf8mb4; Migration01 converts the topics to utf8mb4)
+                // utf8mb4 like the tables and the text columns: OrmLite created the varchar columns as NVARCHAR
+                // (utf8mb3, the national character set of MySQL and MariaDB), which can not store an emoji; migration
+                // Utf8Mb4 converts the tables
                 if (type == typeof(string) && !property.IsMaxTextColumn && (property.IsDefaultLengthTextColumn ? 255 : property.GetMaxLength()) is { } length)
                 {
-                    property.SetColumnType(entityType.ClrType == typeof(Topic) ? $"varchar({length})" : $"nvarchar({length})");
+                    property.SetColumnType($"varchar({length})");
                 }
 
                 // OrmLite writes a default as a plain value (DEFAULT 1), the EF provider a bool as TRUE/FALSE

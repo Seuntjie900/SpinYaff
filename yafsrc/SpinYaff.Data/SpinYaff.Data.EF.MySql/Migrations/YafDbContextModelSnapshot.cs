@@ -15,7 +15,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261221130616_LookupIndexes";
+    public override string LastMigrationId => "20261221131250_Utf8Mb4";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -44,7 +44,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(4);
 
                 b.Property<int>("SortOrder")
@@ -72,7 +72,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Description")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(3);
 
                 b.Property<int?>("ExtraThreshold")
@@ -86,7 +86,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Icon")
                     .IsRequired()
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(5);
 
                 b.Property<bool>("IsActive")
@@ -96,7 +96,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Name")
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(2);
 
                 b.Property<int>("Points")
@@ -111,7 +111,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("TextKey")
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(4);
 
                 b.Property<int>("Threshold")
@@ -134,7 +134,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
             {
                 b.Property<string>("SessionID")
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(14);
 
                 b.Property<int>("BoardID")
@@ -143,12 +143,12 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Browser")
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(1);
 
                 b.Property<string>("Country")
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(10);
 
                 b.Property<int?>("Flags")
@@ -161,13 +161,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ForumPage")
                     .HasMaxLength(1024)
-                    .HasColumnType("nvarchar(1024)")
+                    .HasColumnType("varchar(1024)")
                     .HasColumnOrder(5);
 
                 b.Property<string>("IP")
                     .IsRequired()
                     .HasMaxLength(39)
-                    .HasColumnType("nvarchar(39)")
+                    .HasColumnType("varchar(39)")
                     .HasColumnOrder(6);
 
                 b.Property<DateTime>("LastActive")
@@ -180,17 +180,17 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Path")
                     .HasMaxLength(500)
-                    .HasColumnType("nvarchar(500)")
+                    .HasColumnType("varchar(500)")
                     .HasColumnOrder(9);
 
                 b.Property<string>("Platform")
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(12);
 
                 b.Property<string>("Referer")
                     .HasMaxLength(500)
-                    .HasColumnType("nvarchar(500)")
+                    .HasColumnType("varchar(500)")
                     .HasColumnOrder(8);
 
                 b.Property<int?>("TopicID")
@@ -199,7 +199,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("UserAgent")
                     .HasMaxLength(300)
-                    .HasColumnType("nvarchar(300)")
+                    .HasColumnType("varchar(300)")
                     .HasColumnOrder(13);
 
                 b.Property<int>("UserID")
@@ -311,12 +311,12 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("EntityKey")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(12);
 
                 b.Property<string>("EntityType")
                     .HasMaxLength(64)
-                    .HasColumnType("nvarchar(64)")
+                    .HasColumnType("varchar(64)")
                     .HasColumnOrder(11);
 
                 b.Property<int>("Flags")
@@ -342,12 +342,12 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("TypeKey")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(10);
 
                 b.Property<string>("Url")
                     .HasMaxLength(1024)
-                    .HasColumnType("nvarchar(1024)")
+                    .HasColumnType("varchar(1024)")
                     .HasColumnOrder(13);
 
                 b.Property<int>("UserID")
@@ -374,7 +374,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("PageName")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(1);
 
                 b.HasKey("UserID", "PageName")
@@ -411,7 +411,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("FileName")
                     .IsRequired()
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2);
 
                 b.Property<int>("MessageID")
@@ -445,7 +445,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Description")
                     .HasMaxLength(4000)
-                    .HasColumnType("nvarchar(4000)")
+                    .HasColumnType("varchar(4000)")
                     .HasColumnOrder(3);
 
                 b.Property<string>("DisplayCSS")
@@ -469,18 +469,18 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ModuleClass")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(13);
 
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2);
 
                 b.Property<string>("OnClickJS")
                     .HasMaxLength(1000)
-                    .HasColumnType("nvarchar(1000)")
+                    .HasColumnType("varchar(1000)")
                     .HasColumnOrder(4);
 
                 b.Property<string>("ReplaceRegex")
@@ -503,7 +503,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Variables")
                     .HasMaxLength(1000)
-                    .HasColumnType("nvarchar(1000)")
+                    .HasColumnType("varchar(1000)")
                     .HasColumnOrder(10);
 
                 b.HasKey("ID")
@@ -526,7 +526,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Country")
                     .IsRequired()
                     .HasMaxLength(4)
-                    .HasColumnType("nvarchar(4)")
+                    .HasColumnType("varchar(4)")
                     .HasColumnOrder(2);
 
                 b.HasKey("ID")
@@ -549,12 +549,12 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Mask")
                     .IsRequired()
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2);
 
                 b.Property<string>("Reason")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(4);
 
                 b.Property<DateTime>("Since")
@@ -584,12 +584,12 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Mask")
                     .IsRequired()
                     .HasMaxLength(56)
-                    .HasColumnType("nvarchar(56)")
+                    .HasColumnType("varchar(56)")
                     .HasColumnOrder(2);
 
                 b.Property<string>("Reason")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(4);
 
                 b.Property<DateTime>("Since")
@@ -623,12 +623,12 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Mask")
                     .IsRequired()
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2);
 
                 b.Property<string>("Reason")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(4);
 
                 b.Property<DateTime>("Since")
@@ -677,13 +677,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Description")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2);
 
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(1);
 
                 b.HasKey("ID")
@@ -710,7 +710,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Note")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(3);
 
                 b.Property<int>("UserID")
@@ -779,13 +779,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Text")
                     .IsRequired()
                     .HasMaxLength(4000)
-                    .HasColumnType("nvarchar(4000)")
+                    .HasColumnType("varchar(4000)")
                     .HasColumnOrder(3);
 
                 b.Property<string>("Title")
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(2);
 
                 b.HasKey("ID")
@@ -810,7 +810,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("CategoryImage")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(4);
 
                 b.Property<int>("Flags")
@@ -821,7 +821,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(2);
 
                 b.Property<int>("SortOrder")
@@ -855,13 +855,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Email")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2);
 
                 b.Property<string>("Hash")
                     .IsRequired()
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(4);
 
                 b.Property<int>("UserID")
@@ -890,13 +890,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("ChoiceName")
                     .IsRequired()
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnName("Choice")
                     .HasColumnOrder(2);
 
                 b.Property<string>("ObjectPath")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(4);
 
                 b.Property<int>("PollID")
@@ -920,13 +920,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .HasColumnOrder(2);
 
                 b.Property<string>("Device")
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(0)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
                 b.Property<string>("Auth")
                     .IsRequired()
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(6)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
@@ -942,13 +942,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("P256dh")
                     .IsRequired()
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(5)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
                 b.Property<string>("UserAgent")
                     .IsRequired()
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(1)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
@@ -972,7 +972,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Description")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(5);
 
                 b.Property<int?>("ForumID")
@@ -987,7 +987,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Subject")
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(4);
 
                 b.Property<int?>("TopicID")
@@ -1065,7 +1065,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Source")
                     .IsRequired()
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(4);
 
                 b.Property<int>("Type")
@@ -1106,19 +1106,19 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("EntityKey")
                     .IsRequired()
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(4);
 
                 b.Property<string>("EntityType")
                     .IsRequired()
                     .HasMaxLength(64)
-                    .HasColumnType("nvarchar(64)")
+                    .HasColumnType("varchar(64)")
                     .HasColumnOrder(3);
 
                 b.Property<string>("ExtensionName")
                     .IsRequired()
                     .HasMaxLength(64)
-                    .HasColumnType("nvarchar(64)")
+                    .HasColumnType("varchar(64)")
                     .HasColumnOrder(2);
 
                 b.Property<int?>("TopicID")
@@ -1158,7 +1158,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Description")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(5);
 
                 b.Property<int>("Flags")
@@ -1168,7 +1168,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ImageURL")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(19);
 
                 b.Property<bool>("IsModeratedNewTopicOnly")
@@ -1190,7 +1190,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("LastUserDisplayName")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(12);
 
                 b.Property<int?>("LastUserID")
@@ -1199,7 +1199,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("LastUserName")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(11);
 
                 b.Property<int?>("ModeratedPostCount")
@@ -1209,7 +1209,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(4);
 
                 b.Property<int>("NumPosts")
@@ -1226,7 +1226,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("RemoteURL")
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(15);
 
                 b.Property<int>("SortOrder")
@@ -1235,12 +1235,12 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Styles")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(20);
 
                 b.Property<string>("ThemeURL")
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(18);
 
                 b.Property<int?>("UserID")
@@ -1318,7 +1318,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Description")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(7);
 
                 b.Property<int>("Flags")
@@ -1329,7 +1329,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2);
 
                 b.Property<int>("SortOrder")
@@ -1339,7 +1339,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Style")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(5);
 
                 b.Property<int>("UsrAlbumImages")
@@ -1354,7 +1354,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("UsrSigBBCodes")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(9);
 
                 b.Property<int>("UsrSigChars")
@@ -1392,7 +1392,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Message")
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(2);
 
                 b.Property<int>("SortOrder")
@@ -1414,7 +1414,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("PageName")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(1);
 
                 b.HasKey("GroupID", "PageName")
@@ -1427,13 +1427,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
             {
                 b.Property<string>("Id")
                     .HasMaxLength(56)
-                    .HasColumnType("nvarchar(56)")
+                    .HasColumnType("varchar(56)")
                     .HasColumnOrder(0);
 
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(1);
 
                 b.HasKey("Id")
@@ -1449,16 +1449,16 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
             {
                 b.Property<string>("UserId")
                     .HasMaxLength(56)
-                    .HasColumnType("nvarchar(56)")
+                    .HasColumnType("varchar(56)")
                     .HasColumnOrder(0);
 
                 b.Property<string>("ClaimType")
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
                 b.Property<string>("ClaimValue")
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(1)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
@@ -1472,17 +1472,17 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
             {
                 b.Property<string>("UserId")
                     .HasMaxLength(56)
-                    .HasColumnType("nvarchar(56)")
+                    .HasColumnType("varchar(56)")
                     .HasColumnOrder(0);
 
                 b.Property<string>("LoginProvider")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(1);
 
                 b.Property<string>("ProviderKey")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(2);
 
                 b.HasKey("UserId", "LoginProvider", "ProviderKey")
@@ -1506,13 +1506,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("CredentialHash")
                     .IsRequired()
                     .HasMaxLength(64)
-                    .HasColumnType("nvarchar(64)")
+                    .HasColumnType("varchar(64)")
                     .HasColumnOrder(2);
 
                 b.Property<string>("CredentialId")
                     .IsRequired()
                     .HasMaxLength(2048)
-                    .HasColumnType("nvarchar(2048)")
+                    .HasColumnType("varchar(2048)")
                     .HasColumnOrder(3);
 
                 b.Property<string>("Data")
@@ -1527,13 +1527,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Name")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(4);
 
                 b.Property<string>("UserId")
                     .IsRequired()
                     .HasMaxLength(56)
-                    .HasColumnType("nvarchar(56)")
+                    .HasColumnType("varchar(56)")
                     .HasColumnOrder(1);
 
                 b.HasKey("ID")
@@ -1551,12 +1551,12 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
             {
                 b.Property<string>("UserId")
                     .HasMaxLength(56)
-                    .HasColumnType("nvarchar(56)")
+                    .HasColumnType("varchar(56)")
                     .HasColumnOrder(0);
 
                 b.Property<string>("RoleId")
                     .HasMaxLength(56)
-                    .HasColumnType("nvarchar(56)")
+                    .HasColumnType("varchar(56)")
                     .HasColumnOrder(1);
 
                 b.HasKey("UserId", "RoleId")
@@ -1569,7 +1569,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
             {
                 b.Property<string>("Id")
                     .HasMaxLength(56)
-                    .HasColumnType("nvarchar(56)")
+                    .HasColumnType("varchar(56)")
                     .HasColumnOrder(0);
 
                 b.Property<int>("AccessFailedCount")
@@ -1581,7 +1581,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .HasColumnOrder(12);
 
                 b.Property<string>("Comment")
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(31)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
@@ -1592,7 +1592,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Email")
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(2);
 
                 b.Property<bool>("EmailConfirmed")
@@ -1652,33 +1652,33 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .HasColumnOrder(9);
 
                 b.Property<string>("LoweredEmail")
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(17)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
                 b.Property<string>("LoweredUserName")
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(18)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
                 b.Property<string>("MobileAlias")
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(13)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
                 b.Property<string>("MobilePIN")
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(16)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
                 b.Property<string>("PasswordHash")
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(4);
 
                 b.Property<string>("PhoneNumber")
                     .HasMaxLength(40)
-                    .HasColumnType("nvarchar(40)")
+                    .HasColumnType("varchar(40)")
                     .HasColumnOrder(6);
 
                 b.Property<bool>("PhoneNumberConfirmed")
@@ -1691,17 +1691,17 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Profile_Blog")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(33);
 
                 b.Property<string>("Profile_City")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(40);
 
                 b.Property<string>("Profile_Country")
                     .HasMaxLength(2)
-                    .HasColumnType("nvarchar(2)")
+                    .HasColumnType("varchar(2)")
                     .HasColumnOrder(38);
 
                 b.Property<int>("Profile_Gender")
@@ -1710,37 +1710,37 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Profile_Homepage")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(35);
 
                 b.Property<string>("Profile_Interests")
                     .HasMaxLength(4000)
-                    .HasColumnType("nvarchar(4000)")
+                    .HasColumnType("varchar(4000)")
                     .HasColumnOrder(36);
 
                 b.Property<string>("Profile_Location")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(37);
 
                 b.Property<string>("Profile_Occupation")
                     .HasMaxLength(400)
-                    .HasColumnType("nvarchar(400)")
+                    .HasColumnType("varchar(400)")
                     .HasColumnOrder(41);
 
                 b.Property<string>("Profile_RealName")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(42);
 
                 b.Property<string>("Profile_Region")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(39);
 
                 b.Property<string>("SecurityStamp")
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(5);
 
                 b.Property<bool>("TwoFactorEnabled")
@@ -1750,7 +1750,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("UserName")
                     .IsRequired()
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(1);
 
                 b.HasKey("Id")
@@ -1792,7 +1792,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("LastError")
                     .HasMaxLength(1000)
-                    .HasColumnType("nvarchar(1000)")
+                    .HasColumnType("varchar(1000)")
                     .HasColumnOrder(9);
 
                 b.Property<DateTime?>("LockedUntil")
@@ -1819,13 +1819,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Subject")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(7);
 
                 b.Property<string>("ToEmail")
                     .IsRequired()
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(6);
 
                 b.Property<int>("Tries")
@@ -1857,7 +1857,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Category")
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(5);
 
                 b.Property<string>("Description")
@@ -1873,19 +1873,19 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("MedalURL")
                     .IsRequired()
                     .HasMaxLength(250)
-                    .HasColumnType("nvarchar(250)")
+                    .HasColumnType("varchar(250)")
                     .HasColumnOrder(6);
 
                 b.Property<string>("Message")
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(4);
 
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(2);
 
                 b.HasKey("ID")
@@ -1904,12 +1904,12 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("DeleteReason")
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(19);
 
                 b.Property<string>("EditReason")
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(16);
 
                 b.Property<DateTime?>("Edited")
@@ -1922,7 +1922,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ExternalMessageId")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(21);
 
                 b.Property<int>("Flags")
@@ -1933,7 +1933,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("IP")
                     .IsRequired()
                     .HasMaxLength(39)
-                    .HasColumnType("nvarchar(39)")
+                    .HasColumnType("varchar(39)")
                     .HasColumnOrder(12);
 
                 b.Property<int>("Indent")
@@ -1970,7 +1970,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("UserDisplayName")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(22);
 
                 b.Property<int>("UserID")
@@ -1979,7 +1979,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("UserName")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(9);
 
                 b.HasKey("ID")
@@ -2006,7 +2006,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("EditReason")
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(5);
 
                 b.Property<int?>("EditedBy")
@@ -2021,7 +2021,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("IP")
                     .IsRequired()
                     .HasMaxLength(39)
-                    .HasColumnType("nvarchar(39)")
+                    .HasColumnType("varchar(39)")
                     .HasColumnOrder(2);
 
                 b.Property<bool>("IsModeratorChanged")
@@ -2124,13 +2124,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ObjectPath")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(4);
 
                 b.Property<string>("Question")
                     .IsRequired()
                     .HasMaxLength(256)
-                    .HasColumnType("nvarchar(256)")
+                    .HasColumnType("varchar(256)")
                     .HasColumnOrder(1);
 
                 b.Property<int>("UserID")
@@ -2245,13 +2245,13 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("DataType")
                     .IsRequired()
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(3)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
                 b.Property<string>("DefaultValue")
                     .IsRequired()
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(4)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
@@ -2261,7 +2261,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Name")
                     .IsRequired()
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
@@ -2307,7 +2307,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Description")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(8);
 
                 b.Property<int>("Flags")
@@ -2322,7 +2322,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(2);
 
                 b.Property<int>("SortOrder")
@@ -2332,7 +2332,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Style")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(6);
 
                 b.Property<int>("UsrAlbumImages")
@@ -2347,7 +2347,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("UsrSigBBCodes")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(10);
 
                 b.Property<int>("UsrSigChars")
@@ -2379,7 +2379,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(1);
 
                 b.Property<string>("Value")
@@ -2406,7 +2406,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("BadWord")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2);
 
                 b.Property<int>("BoardID")
@@ -2416,7 +2416,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("GoodWord")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(3);
 
                 b.HasKey("ID")
@@ -2459,7 +2459,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Description")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(4);
 
                 b.Property<int>("ForumID")
@@ -2468,7 +2468,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("IP")
                     .HasMaxLength(39)
-                    .HasColumnType("nvarchar(39)")
+                    .HasColumnType("varchar(39)")
                     .HasColumnOrder(12);
 
                 b.Property<string>("MessageText")
@@ -2497,18 +2497,18 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Styles")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(5);
 
                 b.Property<string>("Subject")
                     .IsRequired()
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(3);
 
                 b.Property<string>("Tags")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(9);
 
                 b.Property<int>("UserID")
@@ -2543,7 +2543,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("SpamWord")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2);
 
                 b.HasKey("ID")
@@ -2767,7 +2767,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Location")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(5);
 
                 b.Property<DateTime>("StartDate")
@@ -2847,7 +2847,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Avatar")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(12);
 
                 b.Property<byte[]>("AvatarImage")
@@ -2856,7 +2856,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("AvatarImageType")
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(15);
 
                 b.Property<int>("BlockFlags")
@@ -2870,7 +2870,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Culture")
                     .HasMaxLength(10)
-                    .HasColumnType("nvarchar(10)")
+                    .HasColumnType("varchar(10)")
                     .HasColumnOrder(30);
 
                 b.Property<bool>("DailyDigest")
@@ -2881,12 +2881,12 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("DisplayName")
                     .IsRequired()
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(4);
 
                 b.Property<string>("Email")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(5);
 
                 b.Property<int>("Flags")
@@ -2896,7 +2896,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("IP")
                     .HasMaxLength(39)
-                    .HasColumnType("nvarchar(39)")
+                    .HasColumnType("varchar(39)")
                     .HasColumnOrder(8);
 
                 b.Property<DateTime>("Joined")
@@ -2905,7 +2905,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("LanguageFile")
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(18);
 
                 b.Property<DateTime>("LastVisit")
@@ -2915,7 +2915,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(3);
 
                 b.Property<int?>("NotificationType")
@@ -2940,7 +2940,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ProviderUserKey")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2);
 
                 b.Property<int>("RankID")
@@ -2968,17 +2968,17 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("ThemeFile")
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(19);
 
                 b.Property<string>("TimeZone")
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(10)
                     .HasAnnotation("Yaf:DefaultLengthText", true);
 
                 b.Property<string>("UserStyle")
                     .HasMaxLength(510)
-                    .HasColumnType("nvarchar(510)")
+                    .HasColumnType("varchar(510)")
                     .HasColumnOrder(31);
 
                 b.HasKey("ID")
@@ -3046,7 +3046,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Title")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(2);
 
                 b.Property<DateTime>("Updated")
@@ -3081,12 +3081,12 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Caption")
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(3);
 
                 b.Property<string>("ContentType")
                     .HasMaxLength(50)
-                    .HasColumnType("nvarchar(50)")
+                    .HasColumnType("varchar(50)")
                     .HasColumnOrder(6);
 
                 b.Property<int>("Downloads")
@@ -3096,7 +3096,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("FileName")
                     .IsRequired()
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(4);
 
                 b.Property<DateTime>("Uploaded")
@@ -3174,7 +3174,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Message")
                     .HasMaxLength(100)
-                    .HasColumnType("nvarchar(100)")
+                    .HasColumnType("varchar(100)")
                     .HasColumnOrder(2);
 
                 b.Property<int>("SortOrder")
@@ -3207,7 +3207,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Note")
                     .IsRequired()
                     .HasMaxLength(1000)
-                    .HasColumnType("nvarchar(1000)")
+                    .HasColumnType("varchar(1000)")
                     .HasColumnOrder(3);
 
                 b.Property<int>("UserID")
@@ -3230,7 +3230,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("TypeKey")
                     .HasMaxLength(128)
-                    .HasColumnType("nvarchar(128)")
+                    .HasColumnType("varchar(128)")
                     .HasColumnOrder(1);
 
                 b.Property<int>("Channels")
@@ -3270,7 +3270,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.Property<string>("Reason")
                     .IsRequired()
                     .HasMaxLength(255)
-                    .HasColumnType("nvarchar(255)")
+                    .HasColumnType("varchar(255)")
                     .HasColumnOrder(4);
 
                 b.Property<int>("UserID")
