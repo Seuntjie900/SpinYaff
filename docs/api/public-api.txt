@@ -75,6 +75,7 @@ class SpinYaff.Configuration.BoardSettings
     System.Boolean ShowCrawlersInActiveList { get; set; }
     System.Boolean ShowDeletedMessages { get; set; }
     System.Boolean ShowDeletedMessagesToAll { get; set; }
+    System.Boolean ShowForumExperts { get; set; }
     System.Boolean ShowForumJump { get; set; }
     System.Boolean ShowForumStatistics { get; set; }
     System.Boolean ShowGroupsProfile { get; set; }
@@ -1731,6 +1732,14 @@ interface SpinYaff.Types.Interfaces.Services.IForumAdminService
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.String>> DeleteAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 forumId, System.Boolean moveTopics, System.Int32 newForumId, System.String confirmName)
     System.Threading.Tasks.Task<System.Boolean> SaveOrderAsync(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Collections.Generic.IReadOnlyList<System.Int32> forumIds)
     System.Void SortAll(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Boolean ascending)
+
+interface SpinYaff.Types.Interfaces.Services.IForumExpertsService
+    SpinYaff.Types.Objects.ForumExpertise GetExpert(System.Int32 forumId, System.Int32 userId)
+    System.Collections.Generic.IReadOnlyList<SpinYaff.Types.Objects.ForumExpert> GetExpertMembers(System.Int32 forumId)
+    System.Collections.Generic.IReadOnlyList<SpinYaff.Types.Objects.ForumExpertise> Compute(System.DateTime now)
+    System.Collections.Generic.IReadOnlyList<SpinYaff.Types.Objects.ForumExpertise> GetExperts(System.Int32 forumId)
+    System.Threading.Tasks.Task<System.Collections.Generic.IReadOnlyList<SpinYaff.Types.Objects.ForumKnownFor>> GetKnownForAsync(SpinYaff.Types.Interfaces.Services.IForumActor reader, System.Int32 userId)
+    System.Void Reset()
 
 interface SpinYaff.Types.Interfaces.Services.IForumQueryService
     SpinYaff.Types.Models.Forum GetForum(System.Int32 forumId)
@@ -4292,6 +4301,43 @@ class SpinYaff.Types.Objects.ForumAccessExplanation
     System.Int32 Flags { get; }
     ctor()
 
+class SpinYaff.Types.Objects.ForumExpert : System.IEquatable<SpinYaff.Types.Objects.ForumExpert>
+    SpinYaff.Types.Models.User User { get; init; }
+    SpinYaff.Types.Objects.ForumExpertise Expertise { get; init; }
+    System.Void Deconstruct(out SpinYaff.Types.Models.User User, out SpinYaff.Types.Objects.ForumExpertise Expertise)
+    ctor(SpinYaff.Types.Models.User User, SpinYaff.Types.Objects.ForumExpertise Expertise)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.ForumExpert original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.ForumExpert left, SpinYaff.Types.Objects.ForumExpert right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.ForumExpert left, SpinYaff.Types.Objects.ForumExpert right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.ForumExpert other)
+
+class SpinYaff.Types.Objects.ForumExpertise : System.IEquatable<SpinYaff.Types.Objects.ForumExpertise>
+    System.Int32 Answers { get; init; }
+    System.Int32 ForumID { get; init; }
+    System.Int32 Reactions { get; init; }
+    System.Int32 Score { get; }
+    System.Int32 UserID { get; init; }
+    System.Void Deconstruct(out System.Int32 UserID, out System.Int32 ForumID, out System.Int32 Answers, out System.Int32 Reactions)
+    const System.Int32 AnswerWeight = 5
+    const System.Int32 Days = 365
+    const System.Int32 MaxExperts = 5
+    const System.Int32 MinScore = 10
+    ctor(System.Int32 UserID, System.Int32 ForumID, System.Int32 Answers, System.Int32 Reactions)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.ForumExpertise original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.ForumExpertise left, SpinYaff.Types.Objects.ForumExpertise right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.ForumExpertise left, SpinYaff.Types.Objects.ForumExpertise right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.ForumExpertise other)
+
 class SpinYaff.Types.Objects.ForumHealth : System.IEquatable<SpinYaff.Types.Objects.ForumHealth>
     SpinYaff.Types.Models.Forum Forum { get; init; }
     System.Int32 Answered { get; init; }
@@ -4308,6 +4354,22 @@ class SpinYaff.Types.Objects.ForumHealth : System.IEquatable<SpinYaff.Types.Obje
     static System.Boolean op_Equality(SpinYaff.Types.Objects.ForumHealth left, SpinYaff.Types.Objects.ForumHealth right)
     static System.Boolean op_Inequality(SpinYaff.Types.Objects.ForumHealth left, SpinYaff.Types.Objects.ForumHealth right)
     virtual System.Boolean Equals(SpinYaff.Types.Objects.ForumHealth other)
+
+class SpinYaff.Types.Objects.ForumKnownFor : System.IEquatable<SpinYaff.Types.Objects.ForumKnownFor>
+    SpinYaff.Types.Models.Forum Forum { get; init; }
+    SpinYaff.Types.Objects.ForumExpertise Expertise { get; init; }
+    System.Boolean IsExpert { get; init; }
+    System.Void Deconstruct(out SpinYaff.Types.Models.Forum Forum, out SpinYaff.Types.Objects.ForumExpertise Expertise, out System.Boolean IsExpert)
+    ctor(SpinYaff.Types.Models.Forum Forum, SpinYaff.Types.Objects.ForumExpertise Expertise, System.Boolean IsExpert)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.ForumKnownFor original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.ForumKnownFor left, SpinYaff.Types.Objects.ForumKnownFor right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.ForumKnownFor left, SpinYaff.Types.Objects.ForumKnownFor right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.ForumKnownFor other)
 
 static class SpinYaff.Types.Objects.ForumPermissions
     static System.Collections.Generic.IReadOnlyList<SpinYaff.Types.Flags.AccessFlags.Flags> All { get; }

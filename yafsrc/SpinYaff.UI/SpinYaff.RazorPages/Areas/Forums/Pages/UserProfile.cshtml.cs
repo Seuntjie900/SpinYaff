@@ -171,6 +171,12 @@ public class UserProfileModel : ForumPage
     public List<(UserNote Note, User Author)> Notes { get; set; }
 
     /// <summary>
+    /// Gets or sets the forums the user is known for: the accepted answers and reactions in the forums the reader can
+    /// read, and whether the user is one of the experts of the forum.
+    /// </summary>
+    public IReadOnlyList<ForumKnownFor> KnownFor { get; set; } = [];
+
+    /// <summary>
     /// Gets or sets the new note.
     /// </summary>
     [BindProperty]
@@ -319,6 +325,14 @@ public class UserProfileModel : ForumPage
         this.Groups = this.Get<IMemberQueryService>().GetGroups(this.CombinedUser.Item1.ID);
 
         this.Thanks = this.Get<IMemberQueryService>().GetThanksReceived(this.CombinedUser.Item1.ID);
+
+        // the forums the member is known for (upstream YAF.NET d5bdb7e518)
+        if (this.PageBoardContext.BoardSettings.ShowForumExperts)
+        {
+            this.KnownFor = await this.Get<IForumExpertsService>().GetKnownForAsync(
+                                this.Get<ICurrentForumUser>(),
+                                this.CombinedUser.Item1.ID);
+        }
 
         this.LastPosts = this.Get<IMemberQueryService>().GetLastPosts(this.Get<ICurrentForumUser>(), userId, 10);
 

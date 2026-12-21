@@ -305,6 +305,9 @@ internal class TopicService : ITopicService, IHaveServiceLocator
             await this.GetRepository<Message>().UpdateFlagsAsync(source.MessageID, messageFlags.BitValue);
         }
 
+        // the accepted answers make the experts of the forums (upstream YAF.NET d5bdb7e518)
+        this.Get<IForumExpertsService>().Reset();
+
         return true;
     }
 }

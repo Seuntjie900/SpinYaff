@@ -145,6 +145,8 @@ public sealed class TestBoardContext : IDisposable
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Posting.TopicService>().As<ITopicService>()
                 .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.ForumExpertsService>().As<IForumExpertsService>()
+                .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Queries.TopicQueryService>().As<ITopicQueryService>()
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Queries.ForumQueryService>().As<IForumQueryService>()

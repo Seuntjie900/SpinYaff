@@ -1,0 +1,46 @@
+﻿@using SpinYaff.Core.Context
+@using SpinYaff.Core.Extensions
+@using SpinYaff.Types.Extensions
+@using SpinYaff.Types.Interfaces
+@using SpinYaff.Types.Interfaces.Services
+@using SpinYaff.Web.HtmlHelpers
+
+@inject BoardContext Current
+
+@* the experts of the forum: the most accepted answers and reactions in the last 12 months (upstream YAF.NET d5bdb7e518) *@
+@{
+    var shown = Current.Get<IForumExpertsService>().GetExpertMembers(Current.PageForumID);
+    var localization = Current.Get<ILocalization>();
+}
+
+@if (shown.Count > 0)
+{
+    <div class="row mb-3">
+        <div class="col">
+            <div class="card forum-experts" id="ForumExperts">
+                <div class="card-header">
+                    @Html.Icon("award", "text-secondary")@Html.LocalizedText("EXPERTS", "FORUM_EXPERTS")
+                    <span class="small text-body-secondary ms-1">@Html.LocalizedText("EXPERTS", "FORUM_EXPERTS_HELP")</span>
+                </div>
+                <ul class="list-group list-group-flush">
+                    @foreach (var expert in shown)
+                    {
+                        <li class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2" data-expert="@expert.User.ID">
+                            @Html.UserLink(expert.User)
+                            <span class="small text-body-secondary">
+                                @if (expert.Expertise.Answers > 0)
+                                {
+                                    <span class="me-2">@Html.Icon("check")@string.Format(localization.GetText("EXPERTS", "ANSWERS"), expert.Expertise.Answers)</span>
+                                }
+                                @if (expert.Expertise.Reactions > 0)
+                                {
+                                    <span>@Html.Icon("heart")@string.Format(localization.GetText("EXPERTS", "REACTIONS"), expert.Expertise.Reactions)</span>
+                                }
+                            </span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+}
