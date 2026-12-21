@@ -347,6 +347,7 @@ internal class TopicMergeService : ITopicMergeService, IHaveServiceLocator
 
         await this.MoveWatchesAsync(sourceId, targetId);
         await this.MoveTagsAsync(sourceId, targetId);
+        await this.MoveDraftsAsync(sourceId, targetId);
         await this.MoveEventAsync(sourceId, targetId);
 
         await this.GetRepository<Activity>().UpdateOnlyAsync(() => new Activity { TopicID = targetId }, a => a.TopicID == sourceId);
@@ -427,6 +428,26 @@ internal class TopicMergeService : ITopicMergeService, IHaveServiceLocator
             w => w.TopicID == sourceId && !watching.Contains(w.UserID));
 
         await watches.DeleteAsync(w => w.TopicID == sourceId);
+    }
+
+    /// <summary>
+    /// The reply drafts of the merged topic are reply drafts of the other topic (a member who has a draft there keeps
+    /// that one).
+    /// </summary>
+    /// <param name="sourceId">The merged topic.</param>
+    /// <param name="targetId">The other topic.</param>
+    /// <returns>A task.</returns>
+    private async Task MoveDraftsAsync(int sourceId, int targetId)
+    {
+        var drafts = this.GetRepository<Draft>();
+
+        var writers = (await drafts.GetAsync(d => d.TopicID == targetId)).Select(d => d.UserID).ToList();
+
+        await drafts.UpdateOnlyAsync(
+            () => new Draft { TopicID = targetId },
+            d => d.TopicID == sourceId && !writers.Contains(d.UserID));
+
+        await drafts.DeleteAsync(d => d.TopicID == sourceId);
     }
 
     /// <summary>
