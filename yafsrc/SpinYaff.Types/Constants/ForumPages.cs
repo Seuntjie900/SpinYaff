@@ -678,5 +678,10 @@ public enum ForumPages
     /// <summary>
     /// The health of the community of the board (admin).
     /// </summary>
-    Admin_CommunityHealth
+    Admin_CommunityHealth,
+
+    /// <summary>
+    /// The access check of a member or a role (admin).
+    /// </summary>
+    Admin_AccessCheck
 }
