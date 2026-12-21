@@ -67,7 +67,28 @@ public abstract class YafMigration : Migration
             }
         }
 
+        if (this.ActiveProvider?.EndsWith("Sqlite", StringComparison.Ordinal) == true)
+        {
+            DropColumnsWithSql(builder.Operations);
+        }
+
         return builder.Operations;
+    }
+
+    /// <summary>
+    /// SQLite: EF drops a column by rebuilding its table from the model, where it doesn't find the table (the model
+    /// has the placeholder names). SQLite drops a column itself since 3.35.
+    /// </summary>
+    /// <param name="operations">The operations.</param>
+    private static void DropColumnsWithSql(List<MigrationOperation> operations)
+    {
+        for (var i = 0; i < operations.Count; i++)
+        {
+            if (operations[i] is DropColumnOperation drop)
+            {
+                operations[i] = new SqlOperation { Sql = $"ALTER TABLE \"{drop.Table}\" DROP COLUMN \"{drop.Name}\";" };
+            }
+        }
     }
 }
 

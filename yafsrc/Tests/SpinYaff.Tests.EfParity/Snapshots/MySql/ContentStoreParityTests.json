@@ -1,8 +1,8 @@
 {
   "Attachments#0": {
-    "reference": "2026-12-08T14:55:59.5790000Z",
+    "reference": "2026-12-19T13:01:25.0142013Z",
     "error": null,
-    "elapsed": 120,
+    "elapsed": 9,
     "result": {
       "Item1": [
         {
@@ -13,8 +13,8 @@
             "Name": "friend",
             "DisplayName": "FRIEND",
             "Email": "friend@parity.test",
-            "Joined": "R:385542",
-            "LastVisit": "R:25542",
+            "Joined": "R:361986",
+            "LastVisit": "R:1986",
             "IP": null,
             "NumPosts": 0,
             "TimeZone": "South Africa Standard Time",
@@ -59,7 +59,7 @@
               "BlockEmails": false,
               "BitValue": 0
             },
-            "Points": 1,
+            "Points": 4,
             "Culture": null,
             "UserStyle": "color: red",
             "SuspendedReason": null,
@@ -84,12 +84,12 @@
           "Item1": {
             "ID": 2,
             "BoardID": 1,
-            "ProviderUserKey": "87bf6337-3e2c-457c-a498-df4c5360e976",
+            "ProviderUserKey": "51d35414-f698-4a8f-bfdf-70d447b7ca3a",
             "Name": "ParityAdmin",
             "DisplayName": "ParityAdmin",
             "Email": "parityadmin@example.com",
-            "Joined": "R:25542",
-            "LastVisit": "R:25542",
+            "Joined": "R:1986",
+            "LastVisit": "R:1986",
             "IP": null,
             "NumPosts": 0,
             "TimeZone": "South Africa Standard Time",
@@ -134,7 +134,7 @@
               "BlockEmails": false,
               "BitValue": 0
             },
-            "Points": 1,
+            "Points": 4,
             "Culture": null,
             "UserStyle": "color: red",
             "SuspendedReason": null,
@@ -162,12 +162,12 @@
           "Item1": {
             "ID": 2,
             "BoardID": 1,
-            "ProviderUserKey": "87bf6337-3e2c-457c-a498-df4c5360e976",
+            "ProviderUserKey": "51d35414-f698-4a8f-bfdf-70d447b7ca3a",
             "Name": "ParityAdmin",
             "DisplayName": "ParityAdmin",
             "Email": "parityadmin@example.com",
-            "Joined": "R:25542",
-            "LastVisit": "R:25542",
+            "Joined": "R:1986",
+            "LastVisit": "R:1986",
             "IP": null,
             "NumPosts": 0,
             "TimeZone": "South Africa Standard Time",
@@ -212,7 +212,7 @@
               "BlockEmails": false,
               "BitValue": 0
             },
-            "Points": 1,
+            "Points": 4,
             "Culture": null,
             "UserStyle": "color: red",
             "SuspendedReason": null,
@@ -239,9 +239,9 @@
     "events": []
   },
   "Attachments#1": {
-    "reference": "2026-12-08T14:55:59.5790000Z",
+    "reference": "2026-12-19T13:01:25.0142013Z",
     "error": null,
-    "elapsed": 173,
+    "elapsed": 10,
     "result": [
       {
         "ID": 2,
@@ -254,10 +254,10 @@
         "User": null,
         "UserID": 2,
         "UserName": null,
-        "Posted": "R:-3566458",
+        "Posted": "R:-3595014",
         "MessageText": "see [ATTACH]1[/attach]",
         "IP": "127.0.0.1",
-        "Edited": "R:-3266458",
+        "Edited": "R:-3295014",
         "Flags": 128,
         "MessageFlags": {
           "IsHtml": false,
@@ -271,6 +271,7 @@
           "IsReportedSpam": false,
           "IsPersistent": false,
           "IsAnswer": false,
+          "IsWiki": false,
           "BitValue": 128
         },
         "EditReason": null,
@@ -452,9 +453,9 @@
     "events": []
   },
   "Polls#1": {
-    "reference": "2026-12-08T14:55:59.5790000Z",
+    "reference": "2026-12-19T13:01:25.0142013Z",
     "error": null,
-    "elapsed": 499,
+    "elapsed": 17,
     "result": [
       {
         "Item1": {
@@ -470,8 +471,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:385542",
-          "LastVisit": "R:25542",
+          "Joined": "R:361986",
+          "LastVisit": "R:1986",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -516,7 +517,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -531,9 +532,9 @@
     "events": []
   },
   "PrivateMessages#0": {
-    "reference": "2026-12-08T14:55:59.5790000Z",
+    "reference": "2026-12-19T13:01:25.0142013Z",
     "error": null,
-    "elapsed": 542,
+    "elapsed": 18,
     "result": [
       {
         "ID": 3,
@@ -542,8 +543,8 @@
         "Name": "friend",
         "DisplayName": "FRIEND",
         "Email": "friend@parity.test",
-        "Joined": "R:385542",
-        "LastVisit": "R:25542",
+        "Joined": "R:361986",
+        "LastVisit": "R:1986",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -588,7 +589,7 @@
           "BlockEmails": false,
           "BitValue": 0
         },
-        "Points": 1,
+        "Points": 4,
         "Culture": null,
         "UserStyle": "color: red",
         "SuspendedReason": null,
@@ -604,8 +605,8 @@
         "Name": "other",
         "DisplayName": "OTHER",
         "Email": "other@parity.test",
-        "Joined": "R:325542",
-        "LastVisit": "R:25542",
+        "Joined": "R:301986",
+        "LastVisit": "R:1986",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -650,7 +651,7 @@
           "BlockEmails": false,
           "BitValue": 0
         },
-        "Points": 1,
+        "Points": 4,
         "Culture": null,
         "UserStyle": "color: red",
         "SuspendedReason": null,
@@ -664,18 +665,18 @@
     "events": []
   },
   "PrivateMessages#1": {
-    "reference": "2026-12-08T14:55:59.5790000Z",
+    "reference": "2026-12-19T13:01:25.0142013Z",
     "error": null,
-    "elapsed": 578,
+    "elapsed": 19,
     "result": {
-      "ID": 4,
+      "ID": 3,
       "BoardID": 1,
       "ProviderUserKey": null,
-      "Name": "other",
-      "DisplayName": "OTHER",
-      "Email": "other@parity.test",
-      "Joined": "R:325542",
-      "LastVisit": "R:25542",
+      "Name": "friend",
+      "DisplayName": "FRIEND",
+      "Email": "friend@parity.test",
+      "Joined": "R:361986",
+      "LastVisit": "R:1986",
       "IP": null,
       "NumPosts": 0,
       "TimeZone": "South Africa Standard Time",
@@ -720,7 +721,7 @@
         "BlockEmails": false,
         "BitValue": 0
       },
-      "Points": 1,
+      "Points": 4,
       "Culture": null,
       "UserStyle": "color: red",
       "SuspendedReason": null,

@@ -472,9 +472,9 @@
     ]
   },
   "UserForums#0": {
-    "reference": "2026-12-08T14:30:03.9750000Z",
+    "reference": "2026-12-19T12:30:14.2584155Z",
     "error": null,
-    "elapsed": 28,
+    "elapsed": 76,
     "result": [
       {
         "Item1": {
@@ -484,8 +484,8 @@
           "Name": "member",
           "DisplayName": "MEMBER",
           "Email": "member@parity.test",
-          "Joined": "R:367941",
-          "LastVisit": "R:7941",
+          "Joined": "R:407595",
+          "LastVisit": "R:47595",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -530,7 +530,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -571,9 +571,9 @@
     "events": []
   },
   "UserForums#1": {
-    "reference": "2026-12-08T14:30:03.9750000Z",
+    "reference": "2026-12-19T12:30:14.2584155Z",
     "error": null,
-    "elapsed": 28,
+    "elapsed": 76,
     "result": [
       {
         "Item1": {
@@ -583,8 +583,8 @@
           "Name": "member",
           "DisplayName": "MEMBER",
           "Email": "member@parity.test",
-          "Joined": "R:367941",
-          "LastVisit": "R:7941",
+          "Joined": "R:407595",
+          "LastVisit": "R:47595",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -629,7 +629,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,

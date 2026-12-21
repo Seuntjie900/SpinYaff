@@ -126,9 +126,9 @@
     "events": []
   },
   "Actives#2": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 23,
+    "elapsed": 4,
     "result": [
       {
         "UserID": 1,
@@ -158,8 +158,8 @@
         "ForumName": "Test Forum",
         "TopicID": null,
         "TopicName": null,
-        "Login": "R:-3591157",
-        "LastActive": "R:9412",
+        "Login": "R:-3597160",
+        "LastActive": "R:3928",
         "Active": 60,
         "Platform": "Linux",
         "UserAgent": null,
@@ -194,8 +194,8 @@
         "ForumName": "Test Forum",
         "TopicID": 2,
         "TopicName": "First topic",
-        "Login": "R:-3591157",
-        "LastActive": "R:9390",
+        "Login": "R:-3597160",
+        "LastActive": "R:2928",
         "Active": 60,
         "Platform": "Windows",
         "UserAgent": null,
@@ -207,16 +207,15 @@
       "Active": [
         "BoardID=1\u001fBrowser=Bot\u001fFlags=11\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.9\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Linux\u001fUserAgent=null\u001fSessionID=guest-session\u001fTopicID=null\u001fUserID=1\u001f",
         "BoardID=1\u001fBrowser=Chrome\u001fFlags=null\u001fForumID=null\u001fForumPage=null\u001fIP=127.0.0.2\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Mac\u001fUserAgent=null\u001fSessionID=friend-session\u001fTopicID=null\u001fUserID=3\u001f",
-        "BoardID=1\u001fBrowser=Firefox\u001fFlags=5\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.1\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Windows\u001fUserAgent=null\u001fSessionID=admin-session\u001fTopicID=2\u001fUserID=2\u001f",
-        "BoardID=1\u001fBrowser=Other \u001fFlags=3\u001fForumID=null\u001fForumPage=\u001fIP=\u001fLastActive=<recent>\u001fReferer=null\u001fPath=/parity/Install\u001fCountry=--\u001fLogin=<recent>\u001fPlatform=Other\u001fUserAgent=YAF-Parity-Tests/1.0\u001fSessionID=e11cf984-5808-48fa-faa3-37230756e203\u001fTopicID=null\u001fUserID=1\u001f"
+        "BoardID=1\u001fBrowser=Firefox\u001fFlags=5\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.1\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Windows\u001fUserAgent=null\u001fSessionID=admin-session\u001fTopicID=2\u001fUserID=2\u001f"
       ]
     },
     "events": []
   },
   "Actives#3": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 25,
+    "elapsed": 4,
     "result": [
       {
         "UserID": 2,
@@ -246,8 +245,8 @@
         "ForumName": "Test Forum",
         "TopicID": 2,
         "TopicName": "First topic",
-        "Login": "R:-3591157",
-        "LastActive": "R:9390",
+        "Login": "R:-3597160",
+        "LastActive": "R:2928",
         "Active": 60,
         "Platform": "Windows",
         "UserAgent": null,
@@ -259,16 +258,15 @@
       "Active": [
         "BoardID=1\u001fBrowser=Bot\u001fFlags=11\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.9\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Linux\u001fUserAgent=null\u001fSessionID=guest-session\u001fTopicID=null\u001fUserID=1\u001f",
         "BoardID=1\u001fBrowser=Chrome\u001fFlags=null\u001fForumID=null\u001fForumPage=null\u001fIP=127.0.0.2\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Mac\u001fUserAgent=null\u001fSessionID=friend-session\u001fTopicID=null\u001fUserID=3\u001f",
-        "BoardID=1\u001fBrowser=Firefox\u001fFlags=5\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.1\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Windows\u001fUserAgent=null\u001fSessionID=admin-session\u001fTopicID=2\u001fUserID=2\u001f",
-        "BoardID=1\u001fBrowser=Other \u001fFlags=3\u001fForumID=null\u001fForumPage=\u001fIP=\u001fLastActive=<recent>\u001fReferer=null\u001fPath=/parity/Install\u001fCountry=--\u001fLogin=<recent>\u001fPlatform=Other\u001fUserAgent=YAF-Parity-Tests/1.0\u001fSessionID=e11cf984-5808-48fa-faa3-37230756e203\u001fTopicID=null\u001fUserID=1\u001f"
+        "BoardID=1\u001fBrowser=Firefox\u001fFlags=5\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.1\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Windows\u001fUserAgent=null\u001fSessionID=admin-session\u001fTopicID=2\u001fUserID=2\u001f"
       ]
     },
     "events": []
   },
   "Actives#4": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 27,
+    "elapsed": 4,
     "result": [
       {
         "UserID": 1,
@@ -298,8 +296,8 @@
         "ForumName": "Test Forum",
         "TopicID": null,
         "TopicName": null,
-        "Login": "R:-3591157",
-        "LastActive": "R:9412",
+        "Login": "R:-3597160",
+        "LastActive": "R:3928",
         "Active": 60,
         "Platform": "Linux",
         "UserAgent": null,
@@ -334,8 +332,8 @@
         "ForumName": "Test Forum",
         "TopicID": 2,
         "TopicName": "First topic",
-        "Login": "R:-3591157",
-        "LastActive": "R:9390",
+        "Login": "R:-3597160",
+        "LastActive": "R:2928",
         "Active": 60,
         "Platform": "Windows",
         "UserAgent": null,
@@ -347,16 +345,15 @@
       "Active": [
         "BoardID=1\u001fBrowser=Bot\u001fFlags=11\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.9\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Linux\u001fUserAgent=null\u001fSessionID=guest-session\u001fTopicID=null\u001fUserID=1\u001f",
         "BoardID=1\u001fBrowser=Chrome\u001fFlags=null\u001fForumID=null\u001fForumPage=null\u001fIP=127.0.0.2\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Mac\u001fUserAgent=null\u001fSessionID=friend-session\u001fTopicID=null\u001fUserID=3\u001f",
-        "BoardID=1\u001fBrowser=Firefox\u001fFlags=5\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.1\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Windows\u001fUserAgent=null\u001fSessionID=admin-session\u001fTopicID=2\u001fUserID=2\u001f",
-        "BoardID=1\u001fBrowser=Other \u001fFlags=3\u001fForumID=null\u001fForumPage=\u001fIP=\u001fLastActive=<recent>\u001fReferer=null\u001fPath=/parity/Install\u001fCountry=--\u001fLogin=<recent>\u001fPlatform=Other\u001fUserAgent=YAF-Parity-Tests/1.0\u001fSessionID=e11cf984-5808-48fa-faa3-37230756e203\u001fTopicID=null\u001fUserID=1\u001f"
+        "BoardID=1\u001fBrowser=Firefox\u001fFlags=5\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.1\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Windows\u001fUserAgent=null\u001fSessionID=admin-session\u001fTopicID=2\u001fUserID=2\u001f"
       ]
     },
     "events": []
   },
   "Actives#5": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 29,
+    "elapsed": 4,
     "result": [
       {
         "UserID": 3,
@@ -374,7 +371,7 @@
         "UserStyle": "color: red",
         "IsGuest": false,
         "Suspended": null,
-        "UserCount": 4,
+        "UserCount": 3,
         "Browser": "Chrome",
         "LastVisit": "0001-01-01T00:00:00.0000000",
         "HasForumAccess": false,
@@ -386,8 +383,8 @@
         "ForumName": null,
         "TopicID": null,
         "TopicName": null,
-        "Login": "R:-5391157",
-        "LastActive": "R:9437",
+        "Login": "R:-5397160",
+        "LastActive": "R:4928",
         "Active": 90,
         "Platform": "Mac",
         "UserAgent": null,
@@ -410,7 +407,7 @@
         "UserStyle": "font-style: italic; font-weight: bold; color: #0c7333",
         "IsGuest": true,
         "Suspended": null,
-        "UserCount": 4,
+        "UserCount": 3,
         "Browser": "Bot",
         "LastVisit": "0001-01-01T00:00:00.0000000",
         "HasForumAccess": true,
@@ -422,8 +419,8 @@
         "ForumName": "Test Forum",
         "TopicID": null,
         "TopicName": null,
-        "Login": "R:-3591157",
-        "LastActive": "R:9412",
+        "Login": "R:-3597160",
+        "LastActive": "R:3928",
         "Active": 60,
         "Platform": "Linux",
         "UserAgent": null,
@@ -446,7 +443,7 @@
         "UserStyle": "color: red",
         "IsGuest": false,
         "Suspended": null,
-        "UserCount": 4,
+        "UserCount": 3,
         "Browser": "Firefox",
         "LastVisit": "0001-01-01T00:00:00.0000000",
         "HasForumAccess": true,
@@ -458,58 +455,22 @@
         "ForumName": "Test Forum",
         "TopicID": 2,
         "TopicName": "First topic",
-        "Login": "R:-3591157",
-        "LastActive": "R:9390",
+        "Login": "R:-3597160",
+        "LastActive": "R:2928",
         "Active": 60,
         "Platform": "Windows",
         "UserAgent": null,
         "IP": "127.0.0.1",
         "SessionID": "admin-session"
-      },
-      {
-        "UserID": 1,
-        "UserName": "Guest",
-        "UserDisplayName": "Guest",
-        "IsActiveExcluded": false,
-        "Flags": 3,
-        "ActiveFlags": {
-          "IsActiveNow": true,
-          "IsGuest": true,
-          "IsRegistered": false,
-          "IsCrawler": false,
-          "BitValue": 3
-        },
-        "UserStyle": "font-style: italic; font-weight: bold; color: #0c7333",
-        "IsGuest": true,
-        "Suspended": null,
-        "UserCount": 4,
-        "Browser": "Other ",
-        "LastVisit": "0001-01-01T00:00:00.0000000",
-        "HasForumAccess": false,
-        "ForumPage": "",
-        "Referer": null,
-        "Path": "/parity/Install",
-        "Country": "--",
-        "ForumID": null,
-        "ForumName": null,
-        "TopicID": null,
-        "TopicName": null,
-        "Login": "R:6199",
-        "LastActive": "R:6199",
-        "Active": 0,
-        "Platform": "Other",
-        "UserAgent": "YAF-Parity-Tests/1.0",
-        "IP": "",
-        "SessionID": "e11cf984-5808-48fa-faa3-37230756e203"
       }
     ],
     "rows": {},
     "events": []
   },
   "Actives#6": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 32,
+    "elapsed": 4,
     "result": [
       {
         "UserID": 3,
@@ -527,7 +488,7 @@
         "UserStyle": "color: red",
         "IsGuest": false,
         "Suspended": null,
-        "UserCount": 3,
+        "UserCount": 2,
         "Browser": "Chrome",
         "LastVisit": "0001-01-01T00:00:00.0000000",
         "HasForumAccess": false,
@@ -539,8 +500,8 @@
         "ForumName": null,
         "TopicID": null,
         "TopicName": null,
-        "Login": "R:-5391157",
-        "LastActive": "R:9437",
+        "Login": "R:-5397160",
+        "LastActive": "R:4928",
         "Active": 90,
         "Platform": "Mac",
         "UserAgent": null,
@@ -563,7 +524,7 @@
         "UserStyle": "color: red",
         "IsGuest": false,
         "Suspended": null,
-        "UserCount": 3,
+        "UserCount": 2,
         "Browser": "Firefox",
         "LastVisit": "0001-01-01T00:00:00.0000000",
         "HasForumAccess": true,
@@ -575,49 +536,13 @@
         "ForumName": "Test Forum",
         "TopicID": 2,
         "TopicName": "First topic",
-        "Login": "R:-3591157",
-        "LastActive": "R:9390",
+        "Login": "R:-3597160",
+        "LastActive": "R:2928",
         "Active": 60,
         "Platform": "Windows",
         "UserAgent": null,
         "IP": "127.0.0.1",
         "SessionID": "admin-session"
-      },
-      {
-        "UserID": 1,
-        "UserName": "Guest",
-        "UserDisplayName": "Guest",
-        "IsActiveExcluded": false,
-        "Flags": 3,
-        "ActiveFlags": {
-          "IsActiveNow": true,
-          "IsGuest": true,
-          "IsRegistered": false,
-          "IsCrawler": false,
-          "BitValue": 3
-        },
-        "UserStyle": "font-style: italic; font-weight: bold; color: #0c7333",
-        "IsGuest": true,
-        "Suspended": null,
-        "UserCount": 3,
-        "Browser": "Other ",
-        "LastVisit": "0001-01-01T00:00:00.0000000",
-        "HasForumAccess": false,
-        "ForumPage": "",
-        "Referer": null,
-        "Path": "/parity/Install",
-        "Country": "--",
-        "ForumID": null,
-        "ForumName": null,
-        "TopicID": null,
-        "TopicName": null,
-        "Login": "R:6199",
-        "LastActive": "R:6199",
-        "Active": 0,
-        "Platform": "Other",
-        "UserAgent": "YAF-Parity-Tests/1.0",
-        "IP": "",
-        "SessionID": "e11cf984-5808-48fa-faa3-37230756e203"
       }
     ],
     "rows": {},
@@ -822,9 +747,9 @@
     "events": []
   },
   "Actives#9": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 38,
+    "elapsed": 5,
     "result": [
       {
         "UserID": 3,
@@ -842,7 +767,7 @@
         "UserStyle": "color: red",
         "IsGuest": false,
         "Suspended": null,
-        "UserCount": 4,
+        "UserCount": 3,
         "Browser": "Chrome",
         "LastVisit": "0001-01-01T00:00:00.0000000",
         "HasForumAccess": false,
@@ -854,8 +779,8 @@
         "ForumName": null,
         "TopicID": null,
         "TopicName": null,
-        "Login": "R:-5391157",
-        "LastActive": "R:9437",
+        "Login": "R:-5397160",
+        "LastActive": "R:4928",
         "Active": 90,
         "Platform": "Mac",
         "UserAgent": null,
@@ -867,13 +792,13 @@
     "events": []
   },
   "Actives#10": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 40,
+    "elapsed": 5,
     "result": {
-      "Item1": 4,
+      "Item1": 3,
       "Item2": 2,
-      "Item3": 2,
+      "Item3": 1,
       "Item4": 0
     },
     "rows": {},
@@ -950,9 +875,9 @@
     "events": []
   },
   "Forums#0": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 55,
+    "elapsed": 5,
     "result": [
       {
         "Item1": {
@@ -975,7 +900,7 @@
           "Name": "Test Forum",
           "Description": "A test forum",
           "SortOrder": 1,
-          "LastPosted": "R:-2391157",
+          "LastPosted": "R:-2397160",
           "LastTopicID": 5,
           "LastMessageID": 7,
           "LastUserID": 2,
@@ -997,7 +922,9 @@
           "Styles": null,
           "UserID": null,
           "ModeratedPostCount": null,
-          "IsModeratedNewTopicOnly": false
+          "IsModeratedNewTopicOnly": false,
+          "AutoLockDays": null,
+          "AutoLockSolvedDays": null
         }
       }
     ],
@@ -1005,9 +932,9 @@
     "events": []
   },
   "Forums#1": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 57,
+    "elapsed": 5,
     "result": [
       {
         "Item1": {
@@ -1018,7 +945,7 @@
           "Name": "Test Forum",
           "Description": "A test forum",
           "SortOrder": 1,
-          "LastPosted": "R:-2391157",
+          "LastPosted": "R:-2397160",
           "LastTopicID": 5,
           "LastMessageID": 7,
           "LastUserID": 2,
@@ -1040,7 +967,9 @@
           "Styles": null,
           "UserID": null,
           "ModeratedPostCount": null,
-          "IsModeratedNewTopicOnly": false
+          "IsModeratedNewTopicOnly": false,
+          "AutoLockDays": null,
+          "AutoLockSolvedDays": null
         },
         "Item2": {
           "ID": 1,
@@ -1063,7 +992,7 @@
           "IsForumModerator": false,
           "IsGuestX": false,
           "IsModerator": true,
-          "LastActive": "R:9474",
+          "LastActive": "R:2963",
           "ModeratorAccess": true,
           "PollAccess": true,
           "PostAccess": true,
@@ -1247,33 +1176,33 @@
     "events": []
   },
   "Forums#9": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 75,
+    "elapsed": 6,
     "result": 0,
     "rows": {
       "Forum": [
-        "ForumID=1\u001fCategoryID=1\u001fParentID=null\u001fName=Test Forum\u001fDescription=A test forum\u001fSortOrder=1\u001fLastPosted=<recent>\u001fLastTopicID=5\u001fLastMessageID=7\u001fLastUserID=2\u001fLastUserName=ParityAdmin\u001fLastUserDisplayName=ParityAdmin\u001fNumTopics=4\u001fNumPosts=5\u001fRemoteURL=null\u001fFlags=4\u001fThemeURL=null\u001fImageURL=null\u001fStyles=null\u001fUserID=null\u001fModeratedPostCount=null\u001fIsModeratedNewTopicOnly=False\u001f"
+        "ForumID=1\u001fCategoryID=1\u001fParentID=null\u001fName=Test Forum\u001fDescription=A test forum\u001fSortOrder=1\u001fLastPosted=<recent>\u001fLastTopicID=5\u001fLastMessageID=7\u001fLastUserID=2\u001fLastUserName=ParityAdmin\u001fLastUserDisplayName=ParityAdmin\u001fNumTopics=4\u001fNumPosts=5\u001fRemoteURL=null\u001fFlags=4\u001fThemeURL=null\u001fImageURL=null\u001fStyles=null\u001fUserID=null\u001fModeratedPostCount=null\u001fIsModeratedNewTopicOnly=False\u001fAutoLockDays=null\u001fAutoLockSolvedDays=null\u001f"
       ]
     },
     "events": []
   },
   "Forums#10": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 79,
+    "elapsed": 6,
     "result": 0,
     "rows": {
       "Forum": [
-        "ForumID=1\u001fCategoryID=1\u001fParentID=null\u001fName=Test Forum\u001fDescription=A test forum\u001fSortOrder=1\u001fLastPosted=<recent>\u001fLastTopicID=1\u001fLastMessageID=1\u001fLastUserID=2\u001fLastUserName=ParityAdmin\u001fLastUserDisplayName=ParityAdmin\u001fNumTopics=3\u001fNumPosts=4\u001fRemoteURL=null\u001fFlags=4\u001fThemeURL=null\u001fImageURL=null\u001fStyles=null\u001fUserID=null\u001fModeratedPostCount=null\u001fIsModeratedNewTopicOnly=False\u001f"
+        "ForumID=1\u001fCategoryID=1\u001fParentID=null\u001fName=Test Forum\u001fDescription=A test forum\u001fSortOrder=1\u001fLastPosted=<recent>\u001fLastTopicID=1\u001fLastMessageID=1\u001fLastUserID=2\u001fLastUserName=ParityAdmin\u001fLastUserDisplayName=ParityAdmin\u001fNumTopics=3\u001fNumPosts=4\u001fRemoteURL=null\u001fFlags=4\u001fThemeURL=null\u001fImageURL=null\u001fStyles=null\u001fUserID=null\u001fModeratedPostCount=null\u001fIsModeratedNewTopicOnly=False\u001fAutoLockDays=null\u001fAutoLockSolvedDays=null\u001f"
       ]
     },
     "events": []
   },
   "Messages#0": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 82,
+    "elapsed": 6,
     "result": {
       "ID": 3,
       "TopicName": null,
@@ -1283,13 +1212,13 @@
         "ForumID": 1,
         "UserID": 2,
         "UserName": null,
-        "Posted": "R:-3591157",
+        "Posted": "R:-3597160",
         "TopicName": "First topic",
         "Views": 5,
         "Priority": 0,
         "PollID": null,
         "TopicMovedID": null,
-        "LastPosted": "R:-3531157",
+        "LastPosted": "R:-3537160",
         "LastMessageID": 3,
         "LastUserID": 3,
         "LastUserName": null,
@@ -1309,7 +1238,8 @@
         "Styles": null,
         "LinkDate": null,
         "UserDisplayName": null,
-        "LastUserDisplayName": null
+        "LastUserDisplayName": null,
+        "PriorityEnd": null
       },
       "TopicID": 2,
       "ReplyTo": 2,
@@ -1322,8 +1252,8 @@
         "Name": "friend",
         "DisplayName": "FRIEND",
         "Email": "friend@parity.test",
-        "Joined": "R:365784",
-        "LastVisit": "R:5784",
+        "Joined": "R:361296",
+        "LastVisit": "R:1296",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -1368,7 +1298,7 @@
           "BlockEmails": false,
           "BitValue": 0
         },
-        "Points": 1,
+        "Points": 4,
         "Culture": null,
         "UserStyle": "color: red",
         "SuspendedReason": null,
@@ -1379,10 +1309,10 @@
       },
       "UserID": 3,
       "UserName": null,
-      "Posted": "R:-3531157",
+      "Posted": "R:-3537160",
       "MessageText": "a reply",
       "IP": "127.0.0.2",
-      "Edited": "R:-3471157",
+      "Edited": "R:-3477160",
       "Flags": 16,
       "MessageFlags": {
         "IsHtml": false,
@@ -1396,6 +1326,7 @@
         "IsReportedSpam": false,
         "IsPersistent": false,
         "IsAnswer": false,
+        "IsWiki": false,
         "BitValue": 16
       },
       "EditReason": null,
@@ -1411,9 +1342,9 @@
     "events": []
   },
   "Messages#1": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 85,
+    "elapsed": 6,
     "result": {
       "Item1": {
         "ID": 2,
@@ -1421,13 +1352,13 @@
         "ForumID": 1,
         "UserID": 2,
         "UserName": null,
-        "Posted": "R:-3591157",
+        "Posted": "R:-3597160",
         "TopicName": "First topic",
         "Views": 5,
         "Priority": 0,
         "PollID": null,
         "TopicMovedID": null,
-        "LastPosted": "R:-3531157",
+        "LastPosted": "R:-3537160",
         "LastMessageID": 3,
         "LastUserID": 3,
         "LastUserName": null,
@@ -1447,7 +1378,8 @@
         "Styles": null,
         "LinkDate": null,
         "UserDisplayName": null,
-        "LastUserDisplayName": null
+        "LastUserDisplayName": null,
+        "PriorityEnd": null
       },
       "Item2": {
         "ID": 3,
@@ -1460,10 +1392,10 @@
         "User": null,
         "UserID": 3,
         "UserName": null,
-        "Posted": "R:-3531157",
+        "Posted": "R:-3537160",
         "MessageText": "a reply",
         "IP": "127.0.0.2",
-        "Edited": "R:-3471157",
+        "Edited": "R:-3477160",
         "Flags": 16,
         "MessageFlags": {
           "IsHtml": false,
@@ -1477,6 +1409,7 @@
           "IsReportedSpam": false,
           "IsPersistent": false,
           "IsAnswer": false,
+          "IsWiki": false,
           "BitValue": 16
         },
         "EditReason": null,
@@ -1495,8 +1428,8 @@
         "Name": "friend",
         "DisplayName": "FRIEND",
         "Email": "friend@parity.test",
-        "Joined": "R:365784",
-        "LastVisit": "R:5784",
+        "Joined": "R:361296",
+        "LastVisit": "R:1296",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -1541,7 +1474,7 @@
           "BlockEmails": false,
           "BitValue": 0
         },
-        "Points": 1,
+        "Points": 4,
         "Culture": null,
         "UserStyle": "color: red",
         "SuspendedReason": null,
@@ -1558,7 +1491,7 @@
         "Name": "Test Forum",
         "Description": "A test forum",
         "SortOrder": 1,
-        "LastPosted": "R:-2391157",
+        "LastPosted": "R:-2397160",
         "LastTopicID": 5,
         "LastMessageID": 7,
         "LastUserID": 2,
@@ -1580,7 +1513,9 @@
         "Styles": null,
         "UserID": null,
         "ModeratedPostCount": null,
-        "IsModeratedNewTopicOnly": false
+        "IsModeratedNewTopicOnly": false,
+        "AutoLockDays": null,
+        "AutoLockSolvedDays": null
       }
     },
     "rows": {},
@@ -1595,9 +1530,9 @@
     "events": []
   },
   "Messages#3": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 90,
+    "elapsed": 6,
     "result": [
       {
         "Item1": {
@@ -1608,7 +1543,7 @@
           "Name": "Test Forum",
           "Description": "A test forum",
           "SortOrder": 1,
-          "LastPosted": "R:-2391157",
+          "LastPosted": "R:-2397160",
           "LastTopicID": 5,
           "LastMessageID": 7,
           "LastUserID": 2,
@@ -1630,7 +1565,9 @@
           "Styles": null,
           "UserID": null,
           "ModeratedPostCount": null,
-          "IsModeratedNewTopicOnly": false
+          "IsModeratedNewTopicOnly": false,
+          "AutoLockDays": null,
+          "AutoLockSolvedDays": null
         },
         "Item2": {
           "ID": 4,
@@ -1638,13 +1575,13 @@
           "ForumID": 1,
           "UserID": 3,
           "UserName": null,
-          "Posted": "2026-10-09T13:37:05.1566650Z",
+          "Posted": "2026-10-20T12:06:48.4921310Z",
           "TopicName": "Deleted topic",
           "Views": 0,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "2026-10-09T13:37:05.1566650Z",
+          "LastPosted": "2026-10-20T12:06:48.4921310Z",
           "LastMessageID": 6,
           "LastUserID": 3,
           "LastUserName": null,
@@ -1664,7 +1601,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "Item3": {
           "ID": 6,
@@ -1677,7 +1615,7 @@
           "User": null,
           "UserID": 3,
           "UserName": null,
-          "Posted": "2026-10-09T13:37:05.1566650Z",
+          "Posted": "2026-10-20T12:06:48.4921310Z",
           "MessageText": "deleted",
           "IP": "127.0.0.2",
           "Edited": null,
@@ -1694,6 +1632,7 @@
             "IsReportedSpam": false,
             "IsPersistent": false,
             "IsAnswer": false,
+            "IsWiki": false,
             "BitValue": 24
           },
           "EditReason": null,
@@ -1711,9 +1650,9 @@
     "events": []
   },
   "Messages#4": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 92,
+    "elapsed": 6,
     "result": [
       {
         "TopicID": 4,
@@ -1728,13 +1667,14 @@
         "ForumName": "Test Forum",
         "ForumFlags": 4,
         "MessageID": 6,
-        "Posted": "2026-10-09T13:37:05.1566650Z",
+        "Posted": "2026-10-20T12:06:48.4921310Z",
         "Message": "deleted",
         "UserID": 3,
         "IP": "127.0.0.2",
         "Flags": 24,
         "Position": 0,
         "EditReason": null,
+        "EditedBy": null,
         "IsModeratorChanged": false,
         "IsDeleted": true,
         "DeleteReason": null,
@@ -1756,7 +1696,7 @@
         "RankName": null,
         "RankStyle": null,
         "Style": null,
-        "Edited": "2026-10-09T13:37:05.1566650Z",
+        "Edited": "2026-10-20T12:06:48.4921310Z",
         "HasAvatarImage": false,
         "IsThankedByUser": false,
         "ThanksNumber": 0,
@@ -1768,9 +1708,9 @@
     "events": []
   },
   "Messages#5": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 94,
+    "elapsed": 6,
     "result": [
       {
         "TopicID": 2,
@@ -1785,13 +1725,14 @@
         "ForumName": "Test Forum",
         "ForumFlags": 4,
         "MessageID": 2,
-        "Posted": "R:-3591157",
+        "Posted": "R:-3597160",
         "Message": "first post",
         "UserID": 2,
         "IP": "127.0.0.1",
         "Flags": 16,
         "Position": 0,
         "EditReason": null,
+        "EditedBy": null,
         "IsModeratorChanged": false,
         "IsDeleted": false,
         "DeleteReason": null,
@@ -1801,19 +1742,19 @@
         "DisplayName": "ParityAdmin",
         "BlockFlags": 0,
         "Suspended": null,
-        "Joined": "R:5784",
+        "Joined": "R:1296",
         "Avatar": null,
         "Signature": null,
         "Posts": 0,
-        "Points": 1,
-        "ReputationVoteDate": "R:-3591157",
+        "Points": 4,
+        "ReputationVoteDate": "R:-3597160",
         "IsGuest": false,
         "Views": 5,
         "ForumID": 1,
         "RankName": "Administration",
         "RankStyle": "color: #811334",
         "Style": "color: red",
-        "Edited": "R:-3591157",
+        "Edited": "R:-3597160",
         "HasAvatarImage": false,
         "IsThankedByUser": true,
         "ThanksNumber": 1,
@@ -1833,13 +1774,14 @@
         "ForumName": "Test Forum",
         "ForumFlags": 4,
         "MessageID": 3,
-        "Posted": "R:-3531157",
+        "Posted": "R:-3537160",
         "Message": "a reply",
         "UserID": 3,
         "IP": "127.0.0.2",
         "Flags": 16,
         "Position": 1,
         "EditReason": null,
+        "EditedBy": null,
         "IsModeratorChanged": true,
         "IsDeleted": false,
         "DeleteReason": null,
@@ -1849,11 +1791,11 @@
         "DisplayName": "FRIEND",
         "BlockFlags": 0,
         "Suspended": null,
-        "Joined": "R:365784",
+        "Joined": "R:361296",
         "Avatar": null,
         "Signature": null,
         "Posts": 0,
-        "Points": 1,
+        "Points": 4,
         "ReputationVoteDate": "0001-01-01T00:00:00.0000000",
         "IsGuest": false,
         "Views": 5,
@@ -1861,7 +1803,7 @@
         "RankName": "Administration",
         "RankStyle": "color: #811334",
         "Style": "color: red",
-        "Edited": "R:-3471157",
+        "Edited": "R:-3477160",
         "HasAvatarImage": false,
         "IsThankedByUser": false,
         "ThanksNumber": 0,
@@ -1873,9 +1815,9 @@
     "events": []
   },
   "Messages#6": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 97,
+    "elapsed": 7,
     "result": [
       {
         "TopicID": 2,
@@ -1890,13 +1832,14 @@
         "ForumName": "Test Forum",
         "ForumFlags": 4,
         "MessageID": 3,
-        "Posted": "R:-3531157",
+        "Posted": "R:-3537160",
         "Message": "a reply",
         "UserID": 3,
         "IP": "127.0.0.2",
         "Flags": 16,
         "Position": 1,
         "EditReason": null,
+        "EditedBy": null,
         "IsModeratorChanged": true,
         "IsDeleted": false,
         "DeleteReason": null,
@@ -1906,11 +1849,11 @@
         "DisplayName": "FRIEND",
         "BlockFlags": 0,
         "Suspended": null,
-        "Joined": "R:365784",
+        "Joined": "R:361296",
         "Avatar": null,
         "Signature": null,
         "Posts": 0,
-        "Points": 1,
+        "Points": 4,
         "ReputationVoteDate": "0001-01-01T00:00:00.0000000",
         "IsGuest": false,
         "Views": 5,
@@ -1918,7 +1861,7 @@
         "RankName": "Administration",
         "RankStyle": "color: #811334",
         "Style": "color: red",
-        "Edited": "R:-3471157",
+        "Edited": "R:-3477160",
         "HasAvatarImage": false,
         "IsThankedByUser": false,
         "ThanksNumber": 0,
@@ -1930,9 +1873,9 @@
     "events": []
   },
   "Messages#7": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 99,
+    "elapsed": 7,
     "result": [
       {
         "Item1": {
@@ -1946,10 +1889,10 @@
           "User": null,
           "UserID": 3,
           "UserName": null,
-          "Posted": "R:-3531157",
+          "Posted": "R:-3537160",
           "MessageText": "a reply",
           "IP": "127.0.0.2",
-          "Edited": "R:-3471157",
+          "Edited": "R:-3477160",
           "Flags": 16,
           "MessageFlags": {
             "IsHtml": false,
@@ -1963,6 +1906,7 @@
             "IsReportedSpam": false,
             "IsPersistent": false,
             "IsAnswer": false,
+            "IsWiki": false,
             "BitValue": 16
           },
           "EditReason": null,
@@ -1981,8 +1925,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:365784",
-          "LastVisit": "R:5784",
+          "Joined": "R:361296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -2027,7 +1971,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -2049,7 +1993,7 @@
           "User": null,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-3591157",
+          "Posted": "R:-3597160",
           "MessageText": "first post",
           "IP": "127.0.0.1",
           "Edited": null,
@@ -2066,6 +2010,7 @@
             "IsReportedSpam": false,
             "IsPersistent": false,
             "IsAnswer": false,
+            "IsWiki": false,
             "BitValue": 16
           },
           "EditReason": null,
@@ -2080,12 +2025,12 @@
         "Item2": {
           "ID": 2,
           "BoardID": 1,
-          "ProviderUserKey": "6a079be5-9693-42b5-9318-513c5dce36e3",
+          "ProviderUserKey": "8cf0e1a0-cc44-4ef0-9612-c5ede7f2805d",
           "Name": "ParityAdmin",
           "DisplayName": "ParityAdmin",
           "Email": "parityadmin@example.com",
-          "Joined": "R:5784",
-          "LastVisit": "R:5784",
+          "Joined": "R:1296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -2130,7 +2075,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -2145,9 +2090,9 @@
     "events": []
   },
   "Messages#8": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 102,
+    "elapsed": 7,
     "result": [
       {
         "ID": 5,
@@ -2158,13 +2103,13 @@
           "ForumID": 1,
           "UserID": 3,
           "UserName": "Starter",
-          "Posted": "R:-2991157",
+          "Posted": "R:-2997160",
           "TopicName": "Second topic",
           "Views": 1,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "R:-2991157",
+          "LastPosted": "R:-2997160",
           "LastMessageID": 5,
           "LastUserID": 3,
           "LastUserName": null,
@@ -2184,7 +2129,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "TopicID": 3,
         "ReplyTo": null,
@@ -2197,8 +2143,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:365784",
-          "LastVisit": "R:5784",
+          "Joined": "R:361296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -2243,7 +2189,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -2254,7 +2200,7 @@
         },
         "UserID": 3,
         "UserName": "Starter",
-        "Posted": "R:-2991157",
+        "Posted": "R:-2997160",
         "MessageText": "second topic",
         "IP": "127.0.0.2",
         "Edited": null,
@@ -2271,6 +2217,7 @@
           "IsReportedSpam": false,
           "IsPersistent": false,
           "IsAnswer": false,
+          "IsWiki": false,
           "BitValue": 16
         },
         "EditReason": null,
@@ -2291,13 +2238,13 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-3591157",
+          "Posted": "R:-3597160",
           "TopicName": "First topic",
           "Views": 5,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "R:-3531157",
+          "LastPosted": "R:-3537160",
           "LastMessageID": 3,
           "LastUserID": 3,
           "LastUserName": null,
@@ -2317,7 +2264,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "TopicID": 2,
         "ReplyTo": null,
@@ -2330,8 +2278,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:365784",
-          "LastVisit": "R:5784",
+          "Joined": "R:361296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -2376,7 +2324,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -2387,7 +2335,7 @@
         },
         "UserID": 3,
         "UserName": null,
-        "Posted": "R:-3411157",
+        "Posted": "R:-3417160",
         "MessageText": "not approved",
         "IP": "127.0.0.2",
         "Edited": null,
@@ -2404,6 +2352,7 @@
           "IsReportedSpam": false,
           "IsPersistent": false,
           "IsAnswer": false,
+          "IsWiki": false,
           "BitValue": 0
         },
         "EditReason": null,
@@ -2424,13 +2373,13 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-3591157",
+          "Posted": "R:-3597160",
           "TopicName": "First topic",
           "Views": 5,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "R:-3531157",
+          "LastPosted": "R:-3537160",
           "LastMessageID": 3,
           "LastUserID": 3,
           "LastUserName": null,
@@ -2450,7 +2399,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "TopicID": 2,
         "ReplyTo": 2,
@@ -2463,8 +2413,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:365784",
-          "LastVisit": "R:5784",
+          "Joined": "R:361296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -2509,7 +2459,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -2520,10 +2470,10 @@
         },
         "UserID": 3,
         "UserName": null,
-        "Posted": "R:-3531157",
+        "Posted": "R:-3537160",
         "MessageText": "a reply",
         "IP": "127.0.0.2",
-        "Edited": "R:-3471157",
+        "Edited": "R:-3477160",
         "Flags": 16,
         "MessageFlags": {
           "IsHtml": false,
@@ -2537,6 +2487,7 @@
           "IsReportedSpam": false,
           "IsPersistent": false,
           "IsAnswer": false,
+          "IsWiki": false,
           "BitValue": 16
         },
         "EditReason": null,
@@ -2557,13 +2508,13 @@
           "ForumID": 1,
           "UserID": 3,
           "UserName": null,
-          "Posted": "2026-10-09T13:37:05.1566650Z",
+          "Posted": "2026-10-20T12:06:48.4921310Z",
           "TopicName": "Deleted topic",
           "Views": 0,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "2026-10-09T13:37:05.1566650Z",
+          "LastPosted": "2026-10-20T12:06:48.4921310Z",
           "LastMessageID": 6,
           "LastUserID": 3,
           "LastUserName": null,
@@ -2583,7 +2534,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "TopicID": 4,
         "ReplyTo": null,
@@ -2596,8 +2548,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:365784",
-          "LastVisit": "R:5784",
+          "Joined": "R:361296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -2642,7 +2594,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -2653,7 +2605,7 @@
         },
         "UserID": 3,
         "UserName": null,
-        "Posted": "2026-10-09T13:37:05.1566650Z",
+        "Posted": "2026-10-20T12:06:48.4921310Z",
         "MessageText": "deleted",
         "IP": "127.0.0.2",
         "Edited": null,
@@ -2670,6 +2622,7 @@
           "IsReportedSpam": false,
           "IsPersistent": false,
           "IsAnswer": false,
+          "IsWiki": false,
           "BitValue": 24
         },
         "EditReason": null,
@@ -2686,9 +2639,9 @@
     "events": []
   },
   "Messages#9": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 105,
+    "elapsed": 7,
     "result": [
       {
         "Item1": {
@@ -2702,7 +2655,7 @@
           "User": null,
           "UserID": 3,
           "UserName": "Starter",
-          "Posted": "R:-2991157",
+          "Posted": "R:-2997160",
           "MessageText": "second topic",
           "IP": "127.0.0.2",
           "Edited": null,
@@ -2719,6 +2672,7 @@
             "IsReportedSpam": false,
             "IsPersistent": false,
             "IsAnswer": false,
+            "IsWiki": false,
             "BitValue": 16
           },
           "EditReason": null,
@@ -2736,13 +2690,13 @@
           "ForumID": 1,
           "UserID": 3,
           "UserName": "Starter",
-          "Posted": "R:-2991157",
+          "Posted": "R:-2997160",
           "TopicName": "Second topic",
           "Views": 1,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "R:-2991157",
+          "LastPosted": "R:-2997160",
           "LastMessageID": 5,
           "LastUserID": 3,
           "LastUserName": null,
@@ -2762,7 +2716,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "Item3": {
           "ID": 3,
@@ -2771,8 +2726,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:365784",
-          "LastVisit": "R:5784",
+          "Joined": "R:361296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -2817,7 +2772,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -2839,10 +2794,10 @@
           "User": null,
           "UserID": 3,
           "UserName": null,
-          "Posted": "R:-3531157",
+          "Posted": "R:-3537160",
           "MessageText": "a reply",
           "IP": "127.0.0.2",
-          "Edited": "R:-3471157",
+          "Edited": "R:-3477160",
           "Flags": 16,
           "MessageFlags": {
             "IsHtml": false,
@@ -2856,6 +2811,7 @@
             "IsReportedSpam": false,
             "IsPersistent": false,
             "IsAnswer": false,
+            "IsWiki": false,
             "BitValue": 16
           },
           "EditReason": null,
@@ -2873,13 +2829,13 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-3591157",
+          "Posted": "R:-3597160",
           "TopicName": "First topic",
           "Views": 5,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "R:-3531157",
+          "LastPosted": "R:-3537160",
           "LastMessageID": 3,
           "LastUserID": 3,
           "LastUserName": null,
@@ -2899,7 +2855,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "Item3": {
           "ID": 3,
@@ -2908,8 +2865,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:365784",
-          "LastVisit": "R:5784",
+          "Joined": "R:361296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -2954,7 +2911,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -2969,15 +2926,16 @@
     "events": []
   },
   "Messages#10": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 109,
+    "elapsed": 7,
     "result": [
       {
         "MessageId": 1,
         "Message": "😎 Thank you for installing SpinYaff, a fork of [url=https://github.com/YAFNET/YAFNET]YAF.NET[/url].\r\n\r\nIf you found any issues or have problems use the GitHub Issue tracker on the [url=https://github.com/Seuntjie900/SpinYaff/issues]Project Site[/url]",
         "Flags": 534,
-        "Posted": "2026-12-08T14:37:02Z",
+        "Posted": "2026-12-19T13:06:47Z",
+        "PostedTime": null,
         "UserName": "ParityAdmin",
         "UserDisplayName": "ParityAdmin",
         "UserStyle": "color: red",
@@ -2998,7 +2956,8 @@
         "MessageId": 7,
         "Message": "news",
         "Flags": 16,
-        "Posted": "2026-12-08T13:57:05Z",
+        "Posted": "2026-12-19T12:26:48Z",
+        "PostedTime": null,
         "UserName": "ParityAdmin",
         "UserDisplayName": "ParityAdmin",
         "UserStyle": "color: red",
@@ -3019,7 +2978,8 @@
         "MessageId": 5,
         "Message": "second topic",
         "Flags": 16,
-        "Posted": "2026-12-08T13:47:05Z",
+        "Posted": "2026-12-19T12:16:48Z",
+        "PostedTime": null,
         "UserName": "Starter",
         "UserDisplayName": "FRIEND",
         "UserStyle": "color: red",
@@ -3040,7 +3000,8 @@
         "MessageId": 3,
         "Message": "a reply",
         "Flags": 16,
-        "Posted": "2026-12-08T13:38:05Z",
+        "Posted": "2026-12-19T12:07:48Z",
+        "PostedTime": null,
         "UserName": "friend",
         "UserDisplayName": "FRIEND",
         "UserStyle": "color: red",
@@ -3061,7 +3022,8 @@
         "MessageId": 2,
         "Message": "first post",
         "Flags": 16,
-        "Posted": "2026-12-08T13:37:05Z",
+        "Posted": "2026-12-19T12:06:48Z",
+        "PostedTime": null,
         "UserName": "ParityAdmin",
         "UserDisplayName": "ParityAdmin",
         "UserStyle": "color: red",
@@ -3083,15 +3045,16 @@
     "events": []
   },
   "Messages#11": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 111,
+    "elapsed": 7,
     "result": [
       {
         "MessageId": 1,
         "Message": "😎 Thank you for installing SpinYaff, a fork of [url=https://github.com/YAFNET/YAFNET]YAF.NET[/url].\r\n\r\nIf you found any issues or have problems use the GitHub Issue tracker on the [url=https://github.com/Seuntjie900/SpinYaff/issues]Project Site[/url]",
         "Flags": 534,
-        "Posted": "2026-12-08T14:37:02Z",
+        "Posted": "2026-12-19T13:06:47Z",
+        "PostedTime": null,
         "UserName": "ParityAdmin",
         "UserDisplayName": "ParityAdmin",
         "UserStyle": "color: red",
@@ -3112,7 +3075,8 @@
         "MessageId": 7,
         "Message": "news",
         "Flags": 16,
-        "Posted": "2026-12-08T13:57:05Z",
+        "Posted": "2026-12-19T12:26:48Z",
+        "PostedTime": null,
         "UserName": "ParityAdmin",
         "UserDisplayName": "ParityAdmin",
         "UserStyle": "color: red",
@@ -3133,7 +3097,8 @@
         "MessageId": 5,
         "Message": "second topic",
         "Flags": 16,
-        "Posted": "2026-12-08T13:47:05Z",
+        "Posted": "2026-12-19T12:16:48Z",
+        "PostedTime": null,
         "UserName": "Starter",
         "UserDisplayName": "FRIEND",
         "UserStyle": "color: red",
@@ -3155,9 +3120,9 @@
     "events": []
   },
   "Messages#12": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 114,
+    "elapsed": 7,
     "result": [
       {
         "ID": 3,
@@ -3168,13 +3133,13 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-3591157",
+          "Posted": "R:-3597160",
           "TopicName": "First topic",
           "Views": 5,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "R:-3531157",
+          "LastPosted": "R:-3537160",
           "LastMessageID": 3,
           "LastUserID": 3,
           "LastUserName": null,
@@ -3194,7 +3159,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "TopicID": 2,
         "ReplyTo": 2,
@@ -3207,8 +3173,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:365784",
-          "LastVisit": "R:5784",
+          "Joined": "R:361296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -3253,7 +3219,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -3264,10 +3230,10 @@
         },
         "UserID": 3,
         "UserName": null,
-        "Posted": "R:-3531157",
+        "Posted": "R:-3537160",
         "MessageText": "a reply",
         "IP": "127.0.0.2",
-        "Edited": "R:-3471157",
+        "Edited": "R:-3477160",
         "Flags": 16,
         "MessageFlags": {
           "IsHtml": false,
@@ -3281,6 +3247,7 @@
           "IsReportedSpam": false,
           "IsPersistent": false,
           "IsAnswer": false,
+          "IsWiki": false,
           "BitValue": 16
         },
         "EditReason": null,
@@ -3341,9 +3308,9 @@
     "events": []
   },
   "Messages#17": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 126,
+    "elapsed": 7,
     "result": [
       {
         "Item1": {
@@ -3352,13 +3319,13 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-3591157",
+          "Posted": "R:-3597160",
           "TopicName": "First topic",
           "Views": 5,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "R:-3531157",
+          "LastPosted": "R:-3537160",
           "LastMessageID": 3,
           "LastUserID": 3,
           "LastUserName": null,
@@ -3378,7 +3345,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "Item2": {
           "ID": 4,
@@ -3391,7 +3359,7 @@
           "User": null,
           "UserID": 3,
           "UserName": null,
-          "Posted": "R:-3411157",
+          "Posted": "R:-3417160",
           "MessageText": "not approved",
           "IP": "127.0.0.2",
           "Edited": null,
@@ -3408,6 +3376,7 @@
             "IsReportedSpam": false,
             "IsPersistent": false,
             "IsAnswer": false,
+            "IsWiki": false,
             "BitValue": 0
           },
           "EditReason": null,
@@ -3426,8 +3395,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:365784",
-          "LastVisit": "R:5784",
+          "Joined": "R:361296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -3472,7 +3441,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -3503,15 +3472,15 @@
     "events": []
   },
   "Messages#20": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 133,
+    "elapsed": 8,
     "result": 0,
     "rows": {
       "User": [
         "UserID=1\u001fBoardID=1\u001fProviderUserKey=null\u001fName=Guest\u001fDisplayName=Guest\u001fEmail=forum@example.com\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=2\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=False\u001fDailyDigest=False\u001fActivity=True\u001fNotificationType=10\u001fFlags=6\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=font-style: italic; font-weight: bold; color: #0c7333\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
-        "UserID=2\u001fBoardID=1\u001fProviderUserKey=6a079be5-9693-42b5-9318-513c5dce36e3\u001fName=ParityAdmin\u001fDisplayName=ParityAdmin\u001fEmail=parityadmin@example.com\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=False\u001fDailyDigest=False\u001fActivity=True\u001fNotificationType=10\u001fFlags=3\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
-        "UserID=3\u001fBoardID=1\u001fProviderUserKey=null\u001fName=friend\u001fDisplayName=FRIEND\u001fEmail=friend@parity.test\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=False\u001fDailyDigest=False\u001fActivity=True\u001fNotificationType=10\u001fFlags=2\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f"
+        "UserID=2\u001fBoardID=1\u001fProviderUserKey=<guid>\u001fName=ParityAdmin\u001fDisplayName=ParityAdmin\u001fEmail=parityadmin@example.com\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=False\u001fDailyDigest=False\u001fActivity=True\u001fNotificationType=10\u001fFlags=3\u001fBlockFlags=0\u001fPoints=4\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
+        "UserID=3\u001fBoardID=1\u001fProviderUserKey=null\u001fName=friend\u001fDisplayName=FRIEND\u001fEmail=friend@parity.test\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=False\u001fDailyDigest=False\u001fActivity=True\u001fNotificationType=10\u001fFlags=2\u001fBlockFlags=0\u001fPoints=4\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f"
       ]
     },
     "events": []
@@ -3543,13 +3512,13 @@
     "events": []
   },
   "PageLoad#1": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 139,
+    "elapsed": 8,
     "result": {
       "Item1": {
         "ActiveUpdate": false,
-        "PreviousVisit": "R:5765",
+        "PreviousVisit": "R:1293",
         "IsModeratorAny": false,
         "IsCrawler": false,
         "DeleteAccess": false,
@@ -3559,7 +3528,7 @@
         "IsForumModerator": false,
         "IsGuestX": true,
         "IsModerator": false,
-        "LastActive": "R:6157",
+        "LastActive": "R:2972",
         "ModeratorAccess": false,
         "PollAccess": false,
         "PostAccess": false,
@@ -3579,8 +3548,8 @@
         "Name": "Guest",
         "DisplayName": "Guest",
         "Email": "forum@example.com",
-        "Joined": "R:5766",
-        "LastVisit": "R:5766",
+        "Joined": "R:1293",
+        "LastVisit": "R:1293",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -3654,7 +3623,7 @@
         "Name": "Test Forum",
         "Description": "A test forum",
         "SortOrder": 1,
-        "LastPosted": "R:-2391157",
+        "LastPosted": "R:-2397160",
         "LastTopicID": 5,
         "LastMessageID": 7,
         "LastUserID": 2,
@@ -3676,7 +3645,9 @@
         "Styles": null,
         "UserID": null,
         "ModeratedPostCount": null,
-        "IsModeratedNewTopicOnly": false
+        "IsModeratedNewTopicOnly": false,
+        "AutoLockDays": null,
+        "AutoLockSolvedDays": null
       },
       "Item5": null,
       "Item6": null
@@ -3685,20 +3656,19 @@
       "Active": [
         "BoardID=1\u001fBrowser=Bot\u001fFlags=3\u001fForumID=1\u001fForumPage=board\u001fIP=127.0.0.9\u001fLastActive=<recent>\u001fReferer=null\u001fPath=/\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Linux\u001fUserAgent=agent\u001fSessionID=guest-session\u001fTopicID=null\u001fUserID=1\u001f",
         "BoardID=1\u001fBrowser=Chrome\u001fFlags=null\u001fForumID=null\u001fForumPage=null\u001fIP=127.0.0.2\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Mac\u001fUserAgent=null\u001fSessionID=friend-session\u001fTopicID=null\u001fUserID=3\u001f",
-        "BoardID=1\u001fBrowser=Firefox\u001fFlags=5\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.1\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Windows\u001fUserAgent=null\u001fSessionID=admin-session\u001fTopicID=2\u001fUserID=2\u001f",
-        "BoardID=1\u001fBrowser=Other \u001fFlags=3\u001fForumID=null\u001fForumPage=\u001fIP=\u001fLastActive=<recent>\u001fReferer=null\u001fPath=/parity/Install\u001fCountry=--\u001fLogin=<recent>\u001fPlatform=Other\u001fUserAgent=YAF-Parity-Tests/1.0\u001fSessionID=e11cf984-5808-48fa-faa3-37230756e203\u001fTopicID=null\u001fUserID=1\u001f"
+        "BoardID=1\u001fBrowser=Firefox\u001fFlags=5\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.1\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Windows\u001fUserAgent=null\u001fSessionID=admin-session\u001fTopicID=2\u001fUserID=2\u001f"
       ]
     },
     "events": []
   },
   "PageLoad#2": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 142,
+    "elapsed": 8,
     "result": {
       "Item1": {
         "ActiveUpdate": false,
-        "PreviousVisit": "R:5765",
+        "PreviousVisit": "R:1293",
         "IsModeratorAny": false,
         "IsCrawler": false,
         "DeleteAccess": false,
@@ -3708,7 +3678,7 @@
         "IsForumModerator": false,
         "IsGuestX": true,
         "IsModerator": false,
-        "LastActive": "R:6157",
+        "LastActive": "R:2972",
         "ModeratorAccess": false,
         "PollAccess": false,
         "PostAccess": false,
@@ -3728,8 +3698,8 @@
         "Name": "Guest",
         "DisplayName": "Guest",
         "Email": "forum@example.com",
-        "Joined": "R:5766",
-        "LastVisit": "R:5766",
+        "Joined": "R:1293",
+        "LastVisit": "R:1293",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -3803,7 +3773,7 @@
         "Name": "Test Forum",
         "Description": "A test forum",
         "SortOrder": 1,
-        "LastPosted": "R:-2391157",
+        "LastPosted": "R:-2397160",
         "LastTopicID": 5,
         "LastMessageID": 7,
         "LastUserID": 2,
@@ -3825,7 +3795,9 @@
         "Styles": null,
         "UserID": null,
         "ModeratedPostCount": null,
-        "IsModeratedNewTopicOnly": false
+        "IsModeratedNewTopicOnly": false,
+        "AutoLockDays": null,
+        "AutoLockSolvedDays": null
       },
       "Item5": {
         "ID": 2,
@@ -3833,13 +3805,13 @@
         "ForumID": 1,
         "UserID": 2,
         "UserName": null,
-        "Posted": "R:-3591157",
+        "Posted": "R:-3597160",
         "TopicName": "First topic",
         "Views": 5,
         "Priority": 0,
         "PollID": null,
         "TopicMovedID": null,
-        "LastPosted": "R:-3531157",
+        "LastPosted": "R:-3537160",
         "LastMessageID": 3,
         "LastUserID": 3,
         "LastUserName": null,
@@ -3859,7 +3831,8 @@
         "Styles": null,
         "LinkDate": null,
         "UserDisplayName": null,
-        "LastUserDisplayName": null
+        "LastUserDisplayName": null,
+        "PriorityEnd": null
       },
       "Item6": {
         "ID": 3,
@@ -3872,10 +3845,10 @@
         "User": null,
         "UserID": 3,
         "UserName": null,
-        "Posted": "R:-3531157",
+        "Posted": "R:-3537160",
         "MessageText": "a reply",
         "IP": "127.0.0.2",
-        "Edited": "R:-3471157",
+        "Edited": "R:-3477160",
         "Flags": 16,
         "MessageFlags": {
           "IsHtml": false,
@@ -3889,6 +3862,7 @@
           "IsReportedSpam": false,
           "IsPersistent": false,
           "IsAnswer": false,
+          "IsWiki": false,
           "BitValue": 16
         },
         "EditReason": null,
@@ -3906,8 +3880,7 @@
         "BoardID=1\u001fBrowser=Bot\u001fFlags=11\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.9\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Linux\u001fUserAgent=null\u001fSessionID=guest-session\u001fTopicID=null\u001fUserID=1\u001f",
         "BoardID=1\u001fBrowser=Chrome\u001fFlags=3\u001fForumID=1\u001fForumPage=posts\u001fIP=127.0.0.2\u001fLastActive=<recent>\u001fReferer=null\u001fPath=/\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Mac\u001fUserAgent=agent\u001fSessionID=new-session\u001fTopicID=2\u001fUserID=1\u001f",
         "BoardID=1\u001fBrowser=Chrome\u001fFlags=null\u001fForumID=null\u001fForumPage=null\u001fIP=127.0.0.2\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Mac\u001fUserAgent=null\u001fSessionID=friend-session\u001fTopicID=null\u001fUserID=3\u001f",
-        "BoardID=1\u001fBrowser=Firefox\u001fFlags=5\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.1\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Windows\u001fUserAgent=null\u001fSessionID=admin-session\u001fTopicID=2\u001fUserID=2\u001f",
-        "BoardID=1\u001fBrowser=Other \u001fFlags=3\u001fForumID=null\u001fForumPage=\u001fIP=\u001fLastActive=<recent>\u001fReferer=null\u001fPath=/parity/Install\u001fCountry=--\u001fLogin=<recent>\u001fPlatform=Other\u001fUserAgent=YAF-Parity-Tests/1.0\u001fSessionID=e11cf984-5808-48fa-faa3-37230756e203\u001fTopicID=null\u001fUserID=1\u001f"
+        "BoardID=1\u001fBrowser=Firefox\u001fFlags=5\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.1\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Windows\u001fUserAgent=null\u001fSessionID=admin-session\u001fTopicID=2\u001fUserID=2\u001f"
       ]
     },
     "events": [
@@ -3915,13 +3888,13 @@
     ]
   },
   "PageLoad#3": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 145,
+    "elapsed": 8,
     "result": {
       "Item1": {
         "ActiveUpdate": false,
-        "PreviousVisit": "R:5765",
+        "PreviousVisit": "R:1293",
         "IsModeratorAny": false,
         "IsCrawler": true,
         "DeleteAccess": false,
@@ -3931,7 +3904,7 @@
         "IsForumModerator": false,
         "IsGuestX": true,
         "IsModerator": false,
-        "LastActive": "R:6157",
+        "LastActive": "R:2972",
         "ModeratorAccess": false,
         "PollAccess": false,
         "PostAccess": false,
@@ -3951,8 +3924,8 @@
         "Name": "Guest",
         "DisplayName": "Guest",
         "Email": "forum@example.com",
-        "Joined": "R:5766",
-        "LastVisit": "R:5766",
+        "Joined": "R:1293",
+        "LastVisit": "R:1293",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -4026,7 +3999,7 @@
         "Name": "Test Forum",
         "Description": "A test forum",
         "SortOrder": 1,
-        "LastPosted": "R:-2391157",
+        "LastPosted": "R:-2397160",
         "LastTopicID": 5,
         "LastMessageID": 7,
         "LastUserID": 2,
@@ -4048,7 +4021,9 @@
         "Styles": null,
         "UserID": null,
         "ModeratedPostCount": null,
-        "IsModeratedNewTopicOnly": false
+        "IsModeratedNewTopicOnly": false,
+        "AutoLockDays": null,
+        "AutoLockSolvedDays": null
       },
       "Item5": {
         "ID": 2,
@@ -4056,13 +4031,13 @@
         "ForumID": 1,
         "UserID": 2,
         "UserName": null,
-        "Posted": "R:-3591157",
+        "Posted": "R:-3597160",
         "TopicName": "First topic",
         "Views": 5,
         "Priority": 0,
         "PollID": null,
         "TopicMovedID": null,
-        "LastPosted": "R:-3531157",
+        "LastPosted": "R:-3537160",
         "LastMessageID": 3,
         "LastUserID": 3,
         "LastUserName": null,
@@ -4082,7 +4057,8 @@
         "Styles": null,
         "LinkDate": null,
         "UserDisplayName": null,
-        "LastUserDisplayName": null
+        "LastUserDisplayName": null,
+        "PriorityEnd": null
       },
       "Item6": null
     },
@@ -4090,8 +4066,7 @@
       "Active": [
         "BoardID=1\u001fBrowser=Bot\u001fFlags=11\u001fForumID=1\u001fForumPage=topics\u001fIP=127.0.0.9\u001fLastActive=<recent>\u001fReferer=null\u001fPath=/\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Linux\u001fUserAgent=agent\u001fSessionID=guest-session\u001fTopicID=2\u001fUserID=1\u001f",
         "BoardID=1\u001fBrowser=Chrome\u001fFlags=null\u001fForumID=null\u001fForumPage=null\u001fIP=127.0.0.2\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Mac\u001fUserAgent=null\u001fSessionID=friend-session\u001fTopicID=null\u001fUserID=3\u001f",
-        "BoardID=1\u001fBrowser=Firefox\u001fFlags=5\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.1\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Windows\u001fUserAgent=null\u001fSessionID=admin-session\u001fTopicID=2\u001fUserID=2\u001f",
-        "BoardID=1\u001fBrowser=Other \u001fFlags=3\u001fForumID=null\u001fForumPage=\u001fIP=\u001fLastActive=<recent>\u001fReferer=null\u001fPath=/parity/Install\u001fCountry=--\u001fLogin=<recent>\u001fPlatform=Other\u001fUserAgent=YAF-Parity-Tests/1.0\u001fSessionID=e11cf984-5808-48fa-faa3-37230756e203\u001fTopicID=null\u001fUserID=1\u001f"
+        "BoardID=1\u001fBrowser=Firefox\u001fFlags=5\u001fForumID=1\u001fForumPage=null\u001fIP=127.0.0.1\u001fLastActive=<recent>\u001fReferer=null\u001fPath=null\u001fCountry=null\u001fLogin=<recent>\u001fPlatform=Windows\u001fUserAgent=null\u001fSessionID=admin-session\u001fTopicID=2\u001fUserID=2\u001f"
       ]
     },
     "events": []
@@ -4178,9 +4153,9 @@
     "events": []
   },
   "Service_Queries#2": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 154,
+    "elapsed": 8,
     "result": {
       "Item1": {
         "ID": 3,
@@ -4189,8 +4164,8 @@
         "Name": "friend",
         "DisplayName": "FRIEND",
         "Email": "friend@parity.test",
-        "Joined": "R:365784",
-        "LastVisit": "R:5784",
+        "Joined": "R:361296",
+        "LastVisit": "R:1296",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -4235,7 +4210,7 @@
           "BlockEmails": false,
           "BitValue": 0
         },
-        "Points": 1,
+        "Points": 4,
         "Culture": null,
         "UserStyle": "color: red",
         "SuspendedReason": null,
@@ -4269,9 +4244,9 @@
     "events": []
   },
   "Service_Queries#3": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 157,
+    "elapsed": 8,
     "result": {
       "Item1": {
         "ID": 3,
@@ -4280,8 +4255,8 @@
         "Name": "friend",
         "DisplayName": "FRIEND",
         "Email": "friend@parity.test",
-        "Joined": "R:365784",
-        "LastVisit": "R:5784",
+        "Joined": "R:361296",
+        "LastVisit": "R:1296",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -4326,7 +4301,7 @@
           "BlockEmails": false,
           "BitValue": 0
         },
-        "Points": 1,
+        "Points": 4,
         "Culture": null,
         "UserStyle": "color: red",
         "SuspendedReason": null,
@@ -4546,28 +4521,10 @@
     "events": []
   },
   "Service_Queries#14": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 197,
-    "result": [
-      {
-        "UserID": 2,
-        "Name": "ParityAdmin",
-        "DisplayName": "ParityAdmin",
-        "Flags": 3,
-        "Suspended": null,
-        "UserStyle": "color: red",
-        "Avatar": null,
-        "AvatarImage": null,
-        "Email": "parityadmin@example.com",
-        "Joined": "R:5784",
-        "LastVisit": "R:5784",
-        "NumPosts": 0,
-        "IsGuest": false,
-        "RankName": "Administration",
-        "TotalRows": 1
-      }
-    ],
+    "elapsed": 9,
+    "result": [],
     "rows": {},
     "events": []
   },
@@ -4598,9 +4555,9 @@
     "events": []
   },
   "Service_Queries#16": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 219,
+    "elapsed": 9,
     "result": [
       {
         "ID": 3,
@@ -4609,8 +4566,8 @@
         "Name": "friend",
         "DisplayName": "FRIEND",
         "Email": "friend@parity.test",
-        "Joined": "R:365784",
-        "LastVisit": "R:5784",
+        "Joined": "R:361296",
+        "LastVisit": "R:1296",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -4655,7 +4612,7 @@
           "BlockEmails": false,
           "BitValue": 0
         },
-        "Points": 1,
+        "Points": 4,
         "Culture": null,
         "UserStyle": "color: red",
         "SuspendedReason": null,
@@ -4669,15 +4626,15 @@
     "events": []
   },
   "Service_Queries#17": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 234,
+    "elapsed": 9,
     "result": {
       "1": 2
     },
     "rows": {
       "ProfileDefinition": [
-        "ProfileDefinitionID=1\u001fBoardID=1\u001fName=Hobby\u001fDataType=Text\u001fDefaultValue=\u001fRequired=False\u001fLength=50\u001fShowInUserInfo=True\u001fShowOnRegisterPage=False\u001f"
+        "ProfileDefinitionID=1\u001fBoardID=1\u001fName=Hobby\u001fDataType=Text\u001fDefaultValue=\u001fRequired=False\u001fLength=50\u001fShowInUserInfo=True\u001fShowOnRegisterPage=False\u001fViewPermission=2\u001f"
       ],
       "ProfileCustom": [
         "ProfileDefinitionID=1\u001fUserID=2\u001fValue=chess\u001f",
@@ -4735,33 +4692,33 @@
     ]
   },
   "Topic_Writes#0": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 266,
+    "elapsed": 10,
     "result": 0,
     "rows": {
       "Topic": [
-        "TopicID=1\u001fForumID=1\u001fUserID=2\u001fUserName=ParityAdmin\u001fPosted=<recent>\u001fTopic=🎉 Hello from SpinYaff\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=1\u001fLastUserID=2\u001fLastUserName=ParityAdmin\u001fNumPosts=1\u001fFlags=512\u001fAnswerMessageId=null\u001fLastMessageFlags=534\u001fTopicImage=null\u001fDescription=Welcome to the New SpinYaff Installation\u001fStatus=\u001fStyles=\u001fLinkDate=null\u001fUserDisplayName=ParityAdmin\u001fLastUserDisplayName=ParityAdmin\u001f",
-        "TopicID=2\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=First topic\u001fViews=5\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=3\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=2\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f",
-        "TopicID=3\u001fForumID=1\u001fUserID=3\u001fUserName=Starter\u001fPosted=<recent>\u001fTopic=Second topic\u001fViews=1\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=5\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f",
-        "TopicID=4\u001fForumID=1\u001fUserID=3\u001fUserName=null\u001fPosted=10/09/2026 13:37:05\u001fTopic=Deleted topic\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=10/09/2026 13:37:05\u001fLastMessageID=6\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=8\u001fAnswerMessageId=null\u001fLastMessageFlags=24\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f",
-        "TopicID=5\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=Announcement\u001fViews=0\u001fPriority=1\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=7\u001fLastUserID=2\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f"
+        "TopicID=1\u001fForumID=1\u001fUserID=2\u001fUserName=ParityAdmin\u001fPosted=<recent>\u001fTopic=🎉 Hello from SpinYaff\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=1\u001fLastUserID=2\u001fLastUserName=ParityAdmin\u001fNumPosts=1\u001fFlags=512\u001fAnswerMessageId=null\u001fLastMessageFlags=534\u001fTopicImage=null\u001fDescription=Welcome to the New SpinYaff Installation\u001fStatus=\u001fStyles=\u001fLinkDate=null\u001fUserDisplayName=ParityAdmin\u001fLastUserDisplayName=ParityAdmin\u001fPriorityEnd=null\u001f",
+        "TopicID=2\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=First topic\u001fViews=5\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=3\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=2\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f",
+        "TopicID=3\u001fForumID=1\u001fUserID=3\u001fUserName=Starter\u001fPosted=<recent>\u001fTopic=Second topic\u001fViews=1\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=5\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f",
+        "TopicID=4\u001fForumID=1\u001fUserID=3\u001fUserName=null\u001fPosted=10/20/2026 12:06:48\u001fTopic=Deleted topic\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=10/20/2026 12:06:48\u001fLastMessageID=6\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=8\u001fAnswerMessageId=null\u001fLastMessageFlags=24\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f",
+        "TopicID=5\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=Announcement\u001fViews=0\u001fPriority=1\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=7\u001fLastUserID=2\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f"
       ]
     },
     "events": []
   },
   "Topic_Writes#1": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 268,
+    "elapsed": 10,
     "result": 0,
     "rows": {
       "Topic": [
-        "TopicID=1\u001fForumID=1\u001fUserID=2\u001fUserName=ParityAdmin\u001fPosted=<recent>\u001fTopic=🎉 Hello from SpinYaff\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=1\u001fLastUserID=2\u001fLastUserName=ParityAdmin\u001fNumPosts=1\u001fFlags=512\u001fAnswerMessageId=null\u001fLastMessageFlags=534\u001fTopicImage=null\u001fDescription=Welcome to the New SpinYaff Installation\u001fStatus=\u001fStyles=\u001fLinkDate=null\u001fUserDisplayName=ParityAdmin\u001fLastUserDisplayName=ParityAdmin\u001f",
-        "TopicID=2\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=First topic\u001fViews=5\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=3\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=2\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f",
-        "TopicID=3\u001fForumID=1\u001fUserID=3\u001fUserName=Starter\u001fPosted=<recent>\u001fTopic=Second topic\u001fViews=1\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=5\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=8\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f",
-        "TopicID=4\u001fForumID=1\u001fUserID=3\u001fUserName=null\u001fPosted=10/09/2026 13:37:05\u001fTopic=Deleted topic\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=10/09/2026 13:37:05\u001fLastMessageID=6\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=8\u001fAnswerMessageId=null\u001fLastMessageFlags=24\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f",
-        "TopicID=5\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=Announcement\u001fViews=0\u001fPriority=1\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=7\u001fLastUserID=2\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f"
+        "TopicID=1\u001fForumID=1\u001fUserID=2\u001fUserName=ParityAdmin\u001fPosted=<recent>\u001fTopic=🎉 Hello from SpinYaff\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=1\u001fLastUserID=2\u001fLastUserName=ParityAdmin\u001fNumPosts=1\u001fFlags=512\u001fAnswerMessageId=null\u001fLastMessageFlags=534\u001fTopicImage=null\u001fDescription=Welcome to the New SpinYaff Installation\u001fStatus=\u001fStyles=\u001fLinkDate=null\u001fUserDisplayName=ParityAdmin\u001fLastUserDisplayName=ParityAdmin\u001fPriorityEnd=null\u001f",
+        "TopicID=2\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=First topic\u001fViews=5\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=3\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=2\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f",
+        "TopicID=3\u001fForumID=1\u001fUserID=3\u001fUserName=Starter\u001fPosted=<recent>\u001fTopic=Second topic\u001fViews=1\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=5\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=8\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f",
+        "TopicID=4\u001fForumID=1\u001fUserID=3\u001fUserName=null\u001fPosted=10/20/2026 12:06:48\u001fTopic=Deleted topic\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=10/20/2026 12:06:48\u001fLastMessageID=6\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=8\u001fAnswerMessageId=null\u001fLastMessageFlags=24\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f",
+        "TopicID=5\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=Announcement\u001fViews=0\u001fPriority=1\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=7\u001fLastUserID=2\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f"
       ],
       "Message": [
         "MessageID=1\u001fTopicID=1\u001fReplyTo=null\u001fPosition=0\u001fIndent=0\u001fUserID=2\u001fUserName=ParityAdmin\u001fPosted=<recent>\u001fMessage=😎 Thank you for installing SpinYaff, a fork of [url=https://github.com/YAFNET/YAFNET]YAF.NET[/url].\r\n\r\nIf you found any issues or have problems use the GitHub Issue tracker on the [url=https://github.com/Seuntjie900/SpinYaff/issues]Project Site[/url]\u001fIP=\u001fEdited=null\u001fFlags=534\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=ParityAdmin\u001f",
@@ -4769,28 +4726,28 @@
         "MessageID=3\u001fTopicID=2\u001fReplyTo=2\u001fPosition=1\u001fIndent=0\u001fUserID=3\u001fUserName=null\u001fPosted=<recent>\u001fMessage=a reply\u001fIP=127.0.0.2\u001fEdited=<recent>\u001fFlags=16\u001fEditReason=null\u001fIsModeratorChanged=True\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=null\u001f",
         "MessageID=4\u001fTopicID=2\u001fReplyTo=null\u001fPosition=2\u001fIndent=0\u001fUserID=3\u001fUserName=null\u001fPosted=<recent>\u001fMessage=not approved\u001fIP=127.0.0.2\u001fEdited=null\u001fFlags=0\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=null\u001f",
         "MessageID=5\u001fTopicID=3\u001fReplyTo=null\u001fPosition=0\u001fIndent=0\u001fUserID=3\u001fUserName=Starter\u001fPosted=<recent>\u001fMessage=second topic\u001fIP=127.0.0.2\u001fEdited=null\u001fFlags=24\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=null\u001f",
-        "MessageID=6\u001fTopicID=4\u001fReplyTo=null\u001fPosition=0\u001fIndent=0\u001fUserID=3\u001fUserName=null\u001fPosted=10/09/2026 13:37:05\u001fMessage=deleted\u001fIP=127.0.0.2\u001fEdited=null\u001fFlags=24\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=null\u001f",
+        "MessageID=6\u001fTopicID=4\u001fReplyTo=null\u001fPosition=0\u001fIndent=0\u001fUserID=3\u001fUserName=null\u001fPosted=10/20/2026 12:06:48\u001fMessage=deleted\u001fIP=127.0.0.2\u001fEdited=null\u001fFlags=24\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=null\u001f",
         "MessageID=7\u001fTopicID=5\u001fReplyTo=null\u001fPosition=0\u001fIndent=0\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fMessage=news\u001fIP=127.0.0.1\u001fEdited=null\u001fFlags=16\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=null\u001f"
       ],
       "User": [
         "UserID=1\u001fBoardID=1\u001fProviderUserKey=null\u001fName=Guest\u001fDisplayName=Guest\u001fEmail=forum@example.com\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=2\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=False\u001fDailyDigest=False\u001fActivity=True\u001fNotificationType=10\u001fFlags=6\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=font-style: italic; font-weight: bold; color: #0c7333\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
-        "UserID=2\u001fBoardID=1\u001fProviderUserKey=6a079be5-9693-42b5-9318-513c5dce36e3\u001fName=ParityAdmin\u001fDisplayName=ParityAdmin\u001fEmail=parityadmin@example.com\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=False\u001fDailyDigest=False\u001fActivity=True\u001fNotificationType=10\u001fFlags=3\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
-        "UserID=3\u001fBoardID=1\u001fProviderUserKey=null\u001fName=friend\u001fDisplayName=FRIEND\u001fEmail=friend@parity.test\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=False\u001fDailyDigest=False\u001fActivity=True\u001fNotificationType=10\u001fFlags=2\u001fBlockFlags=0\u001fPoints=1\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f"
+        "UserID=2\u001fBoardID=1\u001fProviderUserKey=<guid>\u001fName=ParityAdmin\u001fDisplayName=ParityAdmin\u001fEmail=parityadmin@example.com\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=False\u001fDailyDigest=False\u001fActivity=True\u001fNotificationType=10\u001fFlags=3\u001fBlockFlags=0\u001fPoints=4\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f",
+        "UserID=3\u001fBoardID=1\u001fProviderUserKey=null\u001fName=friend\u001fDisplayName=FRIEND\u001fEmail=friend@parity.test\u001fJoined=<recent>\u001fLastVisit=<recent>\u001fIP=null\u001fNumPosts=0\u001fTimeZone=South Africa Standard Time\u001fAvatar=null\u001fSignature=null\u001fAvatarImage=null\u001fAvatarImageType=null\u001fRankID=1\u001fSuspended=null\u001fLanguageFile=null\u001fThemeFile=null\u001fAutoWatchTopics=False\u001fDailyDigest=False\u001fActivity=True\u001fNotificationType=10\u001fFlags=2\u001fBlockFlags=0\u001fPoints=4\u001fCulture=null\u001fUserStyle=color: red\u001fSuspendedReason=null\u001fSuspendedBy=0\u001fPageSize=5\u001f"
       ]
     },
     "events": []
   },
   "Topic_Writes#2": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 273,
+    "elapsed": 10,
     "result": 1,
     "rows": {
       "Topic": [
-        "TopicID=1\u001fForumID=1\u001fUserID=2\u001fUserName=ParityAdmin\u001fPosted=<recent>\u001fTopic=🎉 Hello from SpinYaff\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=1\u001fLastUserID=2\u001fLastUserName=ParityAdmin\u001fNumPosts=1\u001fFlags=512\u001fAnswerMessageId=null\u001fLastMessageFlags=534\u001fTopicImage=null\u001fDescription=Welcome to the New SpinYaff Installation\u001fStatus=\u001fStyles=\u001fLinkDate=null\u001fUserDisplayName=ParityAdmin\u001fLastUserDisplayName=ParityAdmin\u001f",
-        "TopicID=2\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=First topic\u001fViews=5\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=3\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=2\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f",
-        "TopicID=3\u001fForumID=1\u001fUserID=3\u001fUserName=Starter\u001fPosted=<recent>\u001fTopic=Second topic\u001fViews=1\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=5\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f",
-        "TopicID=5\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=Announcement\u001fViews=0\u001fPriority=1\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=7\u001fLastUserID=2\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f"
+        "TopicID=1\u001fForumID=1\u001fUserID=2\u001fUserName=ParityAdmin\u001fPosted=<recent>\u001fTopic=🎉 Hello from SpinYaff\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=1\u001fLastUserID=2\u001fLastUserName=ParityAdmin\u001fNumPosts=1\u001fFlags=512\u001fAnswerMessageId=null\u001fLastMessageFlags=534\u001fTopicImage=null\u001fDescription=Welcome to the New SpinYaff Installation\u001fStatus=\u001fStyles=\u001fLinkDate=null\u001fUserDisplayName=ParityAdmin\u001fLastUserDisplayName=ParityAdmin\u001fPriorityEnd=null\u001f",
+        "TopicID=2\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=First topic\u001fViews=5\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=3\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=2\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f",
+        "TopicID=3\u001fForumID=1\u001fUserID=3\u001fUserName=Starter\u001fPosted=<recent>\u001fTopic=Second topic\u001fViews=1\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=5\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f",
+        "TopicID=5\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=Announcement\u001fViews=0\u001fPriority=1\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=7\u001fLastUserID=2\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f"
       ],
       "Message": [
         "MessageID=1\u001fTopicID=1\u001fReplyTo=null\u001fPosition=0\u001fIndent=0\u001fUserID=2\u001fUserName=ParityAdmin\u001fPosted=<recent>\u001fMessage=😎 Thank you for installing SpinYaff, a fork of [url=https://github.com/YAFNET/YAFNET]YAF.NET[/url].\r\n\r\nIf you found any issues or have problems use the GitHub Issue tracker on the [url=https://github.com/Seuntjie900/SpinYaff/issues]Project Site[/url]\u001fIP=\u001fEdited=null\u001fFlags=534\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=ParityAdmin\u001f",
@@ -4807,17 +4764,17 @@
     ]
   },
   "Topic_Writes#3": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 277,
+    "elapsed": 10,
     "result": 0,
     "rows": {
       "Topic": [
-        "TopicID=1\u001fForumID=1\u001fUserID=2\u001fUserName=ParityAdmin\u001fPosted=<recent>\u001fTopic=🎉 Hello from SpinYaff\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=1\u001fLastUserID=2\u001fLastUserName=ParityAdmin\u001fNumPosts=1\u001fFlags=512\u001fAnswerMessageId=null\u001fLastMessageFlags=534\u001fTopicImage=null\u001fDescription=Welcome to the New SpinYaff Installation\u001fStatus=\u001fStyles=\u001fLinkDate=null\u001fUserDisplayName=ParityAdmin\u001fLastUserDisplayName=ParityAdmin\u001f",
-        "TopicID=2\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=First topic\u001fViews=5\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=3\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=2\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f",
-        "TopicID=3\u001fForumID=1\u001fUserID=3\u001fUserName=Starter\u001fPosted=<recent>\u001fTopic=Second topic\u001fViews=1\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=5\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f",
-        "TopicID=4\u001fForumID=1\u001fUserID=3\u001fUserName=null\u001fPosted=10/09/2026 13:37:05\u001fTopic=Deleted topic\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=10/09/2026 13:37:05\u001fLastMessageID=6\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=8\u001fAnswerMessageId=null\u001fLastMessageFlags=24\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f",
-        "TopicID=5\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=Announcement\u001fViews=0\u001fPriority=1\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=7\u001fLastUserID=2\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001f"
+        "TopicID=1\u001fForumID=1\u001fUserID=2\u001fUserName=ParityAdmin\u001fPosted=<recent>\u001fTopic=🎉 Hello from SpinYaff\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=1\u001fLastUserID=2\u001fLastUserName=ParityAdmin\u001fNumPosts=1\u001fFlags=512\u001fAnswerMessageId=null\u001fLastMessageFlags=534\u001fTopicImage=null\u001fDescription=Welcome to the New SpinYaff Installation\u001fStatus=\u001fStyles=\u001fLinkDate=null\u001fUserDisplayName=ParityAdmin\u001fLastUserDisplayName=ParityAdmin\u001fPriorityEnd=null\u001f",
+        "TopicID=2\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=First topic\u001fViews=5\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=3\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=2\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f",
+        "TopicID=3\u001fForumID=1\u001fUserID=3\u001fUserName=Starter\u001fPosted=<recent>\u001fTopic=Second topic\u001fViews=1\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=5\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f",
+        "TopicID=4\u001fForumID=1\u001fUserID=3\u001fUserName=null\u001fPosted=10/20/2026 12:06:48\u001fTopic=Deleted topic\u001fViews=0\u001fPriority=0\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=10/20/2026 12:06:48\u001fLastMessageID=6\u001fLastUserID=3\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=8\u001fAnswerMessageId=null\u001fLastMessageFlags=24\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f",
+        "TopicID=5\u001fForumID=1\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fTopic=Announcement\u001fViews=0\u001fPriority=1\u001fPollID=null\u001fTopicMovedID=null\u001fLastPosted=<recent>\u001fLastMessageID=7\u001fLastUserID=2\u001fLastUserName=null\u001fNumPosts=1\u001fFlags=0\u001fAnswerMessageId=null\u001fLastMessageFlags=16\u001fTopicImage=null\u001fDescription=null\u001fStatus=null\u001fStyles=null\u001fLinkDate=null\u001fUserDisplayName=null\u001fLastUserDisplayName=null\u001fPriorityEnd=null\u001f"
       ],
       "Message": [
         "MessageID=1\u001fTopicID=1\u001fReplyTo=null\u001fPosition=0\u001fIndent=0\u001fUserID=2\u001fUserName=ParityAdmin\u001fPosted=<recent>\u001fMessage=😎 Thank you for installing SpinYaff, a fork of [url=https://github.com/YAFNET/YAFNET]YAF.NET[/url].\r\n\r\nIf you found any issues or have problems use the GitHub Issue tracker on the [url=https://github.com/Seuntjie900/SpinYaff/issues]Project Site[/url]\u001fIP=\u001fEdited=null\u001fFlags=534\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=ParityAdmin\u001f",
@@ -4825,29 +4782,29 @@
         "MessageID=3\u001fTopicID=2\u001fReplyTo=2\u001fPosition=1\u001fIndent=0\u001fUserID=3\u001fUserName=null\u001fPosted=<recent>\u001fMessage=a reply\u001fIP=127.0.0.2\u001fEdited=<recent>\u001fFlags=16\u001fEditReason=null\u001fIsModeratorChanged=True\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=null\u001f",
         "MessageID=4\u001fTopicID=2\u001fReplyTo=null\u001fPosition=2\u001fIndent=0\u001fUserID=3\u001fUserName=null\u001fPosted=<recent>\u001fMessage=not approved\u001fIP=127.0.0.2\u001fEdited=null\u001fFlags=0\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=null\u001f",
         "MessageID=5\u001fTopicID=3\u001fReplyTo=null\u001fPosition=0\u001fIndent=0\u001fUserID=3\u001fUserName=Starter\u001fPosted=<recent>\u001fMessage=second topic\u001fIP=127.0.0.2\u001fEdited=null\u001fFlags=16\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=null\u001f",
-        "MessageID=6\u001fTopicID=4\u001fReplyTo=null\u001fPosition=0\u001fIndent=0\u001fUserID=3\u001fUserName=null\u001fPosted=10/09/2026 13:37:05\u001fMessage=deleted\u001fIP=127.0.0.2\u001fEdited=null\u001fFlags=24\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=null\u001f",
+        "MessageID=6\u001fTopicID=4\u001fReplyTo=null\u001fPosition=0\u001fIndent=0\u001fUserID=3\u001fUserName=null\u001fPosted=10/20/2026 12:06:48\u001fMessage=deleted\u001fIP=127.0.0.2\u001fEdited=null\u001fFlags=24\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=null\u001f",
         "MessageID=7\u001fTopicID=5\u001fReplyTo=null\u001fPosition=0\u001fIndent=0\u001fUserID=2\u001fUserName=null\u001fPosted=<recent>\u001fMessage=news\u001fIP=127.0.0.1\u001fEdited=null\u001fFlags=16\u001fEditReason=null\u001fIsModeratorChanged=False\u001fDeleteReason=null\u001fEditedBy=null\u001fExternalMessageId=null\u001fUserDisplayName=null\u001f"
       ]
     },
     "events": []
   },
   "Topics#0": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 282,
+    "elapsed": 10,
     "result": {
       "ID": 2,
       "Forum": null,
       "ForumID": 1,
       "UserID": 2,
       "UserName": null,
-      "Posted": "R:-3591157",
+      "Posted": "R:-3597160",
       "TopicName": "First topic",
       "Views": 5,
       "Priority": 0,
       "PollID": null,
       "TopicMovedID": null,
-      "LastPosted": "R:-3531157",
+      "LastPosted": "R:-3537160",
       "LastMessageID": 3,
       "LastUserID": 3,
       "LastUserName": null,
@@ -4867,7 +4824,8 @@
       "Styles": null,
       "LinkDate": null,
       "UserDisplayName": null,
-      "LastUserDisplayName": null
+      "LastUserDisplayName": null,
+      "PriorityEnd": null
     },
     "rows": {},
     "events": []
@@ -5414,9 +5372,9 @@
     "events": []
   },
   "Topics#8": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 300,
+    "elapsed": 11,
     "result": [
       {
         "Item1": {
@@ -5430,7 +5388,7 @@
           "User": null,
           "UserID": 2,
           "UserName": "ParityAdmin",
-          "Posted": "R:6073",
+          "Posted": "R:1353",
           "MessageText": "😎 Thank you for installing SpinYaff, a fork of [url=https://github.com/YAFNET/YAFNET]YAF.NET[/url].\r\n\r\nIf you found any issues or have problems use the GitHub Issue tracker on the [url=https://github.com/Seuntjie900/SpinYaff/issues]Project Site[/url]",
           "IP": "",
           "Edited": null,
@@ -5447,6 +5405,7 @@
             "IsReportedSpam": false,
             "IsPersistent": true,
             "IsAnswer": false,
+            "IsWiki": false,
             "BitValue": 534
           },
           "EditReason": null,
@@ -5464,13 +5423,13 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": "ParityAdmin",
-          "Posted": "R:6073",
+          "Posted": "R:1353",
           "TopicName": "🎉 Hello from SpinYaff",
           "Views": 0,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "R:6073",
+          "LastPosted": "R:1353",
           "LastMessageID": 1,
           "LastUserID": 2,
           "LastUserName": "ParityAdmin",
@@ -5490,17 +5449,18 @@
           "Styles": "",
           "LinkDate": null,
           "UserDisplayName": "ParityAdmin",
-          "LastUserDisplayName": "ParityAdmin"
+          "LastUserDisplayName": "ParityAdmin",
+          "PriorityEnd": null
         },
         "Item3": {
           "ID": 2,
           "BoardID": 1,
-          "ProviderUserKey": "6a079be5-9693-42b5-9318-513c5dce36e3",
+          "ProviderUserKey": "8cf0e1a0-cc44-4ef0-9612-c5ede7f2805d",
           "Name": "ParityAdmin",
           "DisplayName": "ParityAdmin",
           "Email": "parityadmin@example.com",
-          "Joined": "R:5784",
-          "LastVisit": "R:5784",
+          "Joined": "R:1296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -5545,7 +5505,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -5567,7 +5527,7 @@
           "User": null,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-2391157",
+          "Posted": "R:-2397160",
           "MessageText": "news",
           "IP": "127.0.0.1",
           "Edited": null,
@@ -5584,6 +5544,7 @@
             "IsReportedSpam": false,
             "IsPersistent": false,
             "IsAnswer": false,
+            "IsWiki": false,
             "BitValue": 16
           },
           "EditReason": null,
@@ -5601,13 +5562,13 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-2391157",
+          "Posted": "R:-2397160",
           "TopicName": "Announcement",
           "Views": 0,
           "Priority": 1,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "R:-2391157",
+          "LastPosted": "R:-2397160",
           "LastMessageID": 7,
           "LastUserID": 2,
           "LastUserName": null,
@@ -5627,17 +5588,18 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "Item3": {
           "ID": 2,
           "BoardID": 1,
-          "ProviderUserKey": "6a079be5-9693-42b5-9318-513c5dce36e3",
+          "ProviderUserKey": "8cf0e1a0-cc44-4ef0-9612-c5ede7f2805d",
           "Name": "ParityAdmin",
           "DisplayName": "ParityAdmin",
           "Email": "parityadmin@example.com",
-          "Joined": "R:5784",
-          "LastVisit": "R:5784",
+          "Joined": "R:1296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -5682,7 +5644,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -5704,7 +5666,7 @@
           "User": null,
           "UserID": 3,
           "UserName": "Starter",
-          "Posted": "R:-2991157",
+          "Posted": "R:-2997160",
           "MessageText": "second topic",
           "IP": "127.0.0.2",
           "Edited": null,
@@ -5721,6 +5683,7 @@
             "IsReportedSpam": false,
             "IsPersistent": false,
             "IsAnswer": false,
+            "IsWiki": false,
             "BitValue": 16
           },
           "EditReason": null,
@@ -5738,13 +5701,13 @@
           "ForumID": 1,
           "UserID": 3,
           "UserName": "Starter",
-          "Posted": "R:-2991157",
+          "Posted": "R:-2997160",
           "TopicName": "Second topic",
           "Views": 1,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "R:-2991157",
+          "LastPosted": "R:-2997160",
           "LastMessageID": 5,
           "LastUserID": 3,
           "LastUserName": null,
@@ -5764,7 +5727,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "Item3": {
           "ID": 3,
@@ -5773,8 +5737,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:365784",
-          "LastVisit": "R:5784",
+          "Joined": "R:361296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -5819,7 +5783,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -5841,10 +5805,10 @@
           "User": null,
           "UserID": 3,
           "UserName": null,
-          "Posted": "R:-3531157",
+          "Posted": "R:-3537160",
           "MessageText": "a reply",
           "IP": "127.0.0.2",
-          "Edited": "R:-3471157",
+          "Edited": "R:-3477160",
           "Flags": 16,
           "MessageFlags": {
             "IsHtml": false,
@@ -5858,6 +5822,7 @@
             "IsReportedSpam": false,
             "IsPersistent": false,
             "IsAnswer": false,
+            "IsWiki": false,
             "BitValue": 16
           },
           "EditReason": null,
@@ -5875,13 +5840,13 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-3591157",
+          "Posted": "R:-3597160",
           "TopicName": "First topic",
           "Views": 5,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "R:-3531157",
+          "LastPosted": "R:-3537160",
           "LastMessageID": 3,
           "LastUserID": 3,
           "LastUserName": null,
@@ -5901,7 +5866,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "Item3": {
           "ID": 3,
@@ -5910,8 +5876,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:365784",
-          "LastVisit": "R:5784",
+          "Joined": "R:361296",
+          "LastVisit": "R:1296",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -5956,7 +5922,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -6544,9 +6510,9 @@
     "events": []
   },
   "Topics#15": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 317,
+    "elapsed": 12,
     "result": [
       {
         "Item1": {
@@ -6557,7 +6523,7 @@
           "Name": "Test Forum",
           "Description": "A test forum",
           "SortOrder": 1,
-          "LastPosted": "R:-2391157",
+          "LastPosted": "R:-2397160",
           "LastTopicID": 5,
           "LastMessageID": 7,
           "LastUserID": 2,
@@ -6579,7 +6545,9 @@
           "Styles": null,
           "UserID": null,
           "ModeratedPostCount": null,
-          "IsModeratedNewTopicOnly": false
+          "IsModeratedNewTopicOnly": false,
+          "AutoLockDays": null,
+          "AutoLockSolvedDays": null
         },
         "Item2": {
           "ID": 4,
@@ -6587,13 +6555,13 @@
           "ForumID": 1,
           "UserID": 3,
           "UserName": null,
-          "Posted": "2026-10-09T13:37:05.1566650Z",
+          "Posted": "2026-10-20T12:06:48.4921310Z",
           "TopicName": "Deleted topic",
           "Views": 0,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "2026-10-09T13:37:05.1566650Z",
+          "LastPosted": "2026-10-20T12:06:48.4921310Z",
           "LastMessageID": 6,
           "LastUserID": 3,
           "LastUserName": null,
@@ -6613,7 +6581,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         }
       }
     ],
@@ -6621,9 +6590,9 @@
     "events": []
   },
   "Topics#16": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 319,
+    "elapsed": 12,
     "result": [
       {
         "Item1": {
@@ -6634,7 +6603,7 @@
           "Name": "Test Forum",
           "Description": "A test forum",
           "SortOrder": 1,
-          "LastPosted": "R:-2391157",
+          "LastPosted": "R:-2397160",
           "LastTopicID": 5,
           "LastMessageID": 7,
           "LastUserID": 2,
@@ -6656,7 +6625,9 @@
           "Styles": null,
           "UserID": null,
           "ModeratedPostCount": null,
-          "IsModeratedNewTopicOnly": false
+          "IsModeratedNewTopicOnly": false,
+          "AutoLockDays": null,
+          "AutoLockSolvedDays": null
         },
         "Item2": {
           "ID": 4,
@@ -6664,13 +6635,13 @@
           "ForumID": 1,
           "UserID": 3,
           "UserName": null,
-          "Posted": "2026-10-09T13:37:05.1566650Z",
+          "Posted": "2026-10-20T12:06:48.4921310Z",
           "TopicName": "Deleted topic",
           "Views": 0,
           "Priority": 0,
           "PollID": null,
           "TopicMovedID": null,
-          "LastPosted": "2026-10-09T13:37:05.1566650Z",
+          "LastPosted": "2026-10-20T12:06:48.4921310Z",
           "LastMessageID": 6,
           "LastUserID": 3,
           "LastUserName": null,
@@ -6690,7 +6661,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         }
       }
     ],
@@ -6747,9 +6719,9 @@
     "events": []
   },
   "Topics#18": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 325,
+    "elapsed": 12,
     "result": {
       "ID": 2,
       "Forum": {
@@ -6760,7 +6732,7 @@
         "Name": "Test Forum",
         "Description": "A test forum",
         "SortOrder": 1,
-        "LastPosted": "R:-2391157",
+        "LastPosted": "R:-2397160",
         "LastTopicID": 5,
         "LastMessageID": 7,
         "LastUserID": 2,
@@ -6782,18 +6754,20 @@
         "Styles": null,
         "UserID": null,
         "ModeratedPostCount": null,
-        "IsModeratedNewTopicOnly": false
+        "IsModeratedNewTopicOnly": false,
+        "AutoLockDays": null,
+        "AutoLockSolvedDays": null
       },
       "ForumID": 1,
       "UserID": 2,
       "UserName": null,
-      "Posted": "R:-3591157",
+      "Posted": "R:-3597160",
       "TopicName": "First topic",
       "Views": 5,
       "Priority": 0,
       "PollID": null,
       "TopicMovedID": null,
-      "LastPosted": "R:-3531157",
+      "LastPosted": "R:-3537160",
       "LastMessageID": 3,
       "LastUserID": 3,
       "LastUserName": null,
@@ -6813,15 +6787,16 @@
       "Styles": null,
       "LinkDate": null,
       "UserDisplayName": null,
-      "LastUserDisplayName": null
+      "LastUserDisplayName": null,
+      "PriorityEnd": null
     },
     "rows": {},
     "events": []
   },
   "Users#0": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 327,
+    "elapsed": 12,
     "result": [
       {
         "ID": 3,
@@ -6830,8 +6805,8 @@
         "Name": "friend",
         "DisplayName": "FRIEND",
         "Email": "friend@parity.test",
-        "Joined": "R:365784",
-        "LastVisit": "R:5784",
+        "Joined": "R:361296",
+        "LastVisit": "R:1296",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -6876,7 +6851,7 @@
           "BlockEmails": false,
           "BitValue": 0
         },
-        "Points": 1,
+        "Points": 4,
         "Culture": null,
         "UserStyle": "color: red",
         "SuspendedReason": null,
@@ -6888,12 +6863,12 @@
       {
         "ID": 2,
         "BoardID": 1,
-        "ProviderUserKey": "6a079be5-9693-42b5-9318-513c5dce36e3",
+        "ProviderUserKey": "8cf0e1a0-cc44-4ef0-9612-c5ede7f2805d",
         "Name": "ParityAdmin",
         "DisplayName": "ParityAdmin",
         "Email": "parityadmin@example.com",
-        "Joined": "R:5784",
-        "LastVisit": "R:5784",
+        "Joined": "R:1296",
+        "LastVisit": "R:1296",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -6938,7 +6913,7 @@
           "BlockEmails": false,
           "BitValue": 0
         },
-        "Points": 1,
+        "Points": 4,
         "Culture": null,
         "UserStyle": "color: red",
         "SuspendedReason": null,
@@ -7051,19 +7026,19 @@
     "events": []
   },
   "Users#6": {
-    "reference": "2026-12-08T14:36:55.5890000Z",
+    "reference": "2026-12-19T13:06:45.6518252Z",
     "error": null,
-    "elapsed": 342,
+    "elapsed": 12,
     "result": [
       {
         "ID": 2,
         "BoardID": 1,
-        "ProviderUserKey": "6a079be5-9693-42b5-9318-513c5dce36e3",
+        "ProviderUserKey": "8cf0e1a0-cc44-4ef0-9612-c5ede7f2805d",
         "Name": "ParityAdmin",
         "DisplayName": "ParityAdmin",
         "Email": "parityadmin@example.com",
-        "Joined": "R:5784",
-        "LastVisit": "R:5784",
+        "Joined": "R:1296",
+        "LastVisit": "R:1296",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -7108,7 +7083,7 @@
           "BlockEmails": false,
           "BitValue": 0
         },
-        "Points": 1,
+        "Points": 4,
         "Culture": null,
         "UserStyle": "color: red",
         "SuspendedReason": null,
