@@ -91,6 +91,17 @@ public static class NotificationTypeKeys
     public const string MessageReported = "Moderation.MessageReported";
 
     /// <summary>
+    /// A moderator decided about a post, a topic or the account of the user (the entity is the entry of the
+    /// moderation log).
+    /// </summary>
+    public const string ModerationAction = "Moderation.Action";
+
+    /// <summary>
+    /// The appeal of the user against a moderation action was decided (the entity is the entry of the moderation log).
+    /// </summary>
+    public const string AppealDecided = "Moderation.AppealDecided";
+
+    /// <summary>
     /// The user was awarded a medal.
     /// </summary>
     public const string MedalAwarded = "Medal.Awarded";

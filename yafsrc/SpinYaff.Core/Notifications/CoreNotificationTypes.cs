@@ -212,6 +212,37 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
                              Icon = "flag"
                          };
 
+        // the moderation log: the member sees what a moderator did and how the appeal was decided
+        yield return new NotificationType
+                         {
+                             FilterRecipients = false,
+                             Key = NotificationTypeKeys.ModerationAction,
+                             Category = ModerationCategory,
+                             Supported = inApp,
+                             DefaultEnabled = inApp,
+                             Mandatory = inApp,
+                             TextPage = "NOTIFICATION",
+                             TitleTag = "MODERATION",
+                             InboxTextTag = "MODERATION_MSG",
+                             Icon = "gavel",
+                             RendererType = typeof(ModerationNotificationRenderer)
+                         };
+
+        yield return new NotificationType
+                         {
+                             FilterRecipients = false,
+                             Key = NotificationTypeKeys.AppealDecided,
+                             Category = ModerationCategory,
+                             Supported = inApp,
+                             DefaultEnabled = inApp,
+                             Mandatory = inApp,
+                             TextPage = "NOTIFICATION",
+                             TitleTag = "MODERATION",
+                             InboxTextTag = "APPEAL_ACCEPTED_MSG",
+                             Icon = "scale-balanced",
+                             RendererType = typeof(ModerationNotificationRenderer)
+                         };
+
         yield return Account(NotificationTypeKeys.RoleAssigned, "TYPE_ROLE_ASSIGNED", "NOTIFICATION_ROLE_ASSIGNMENT", "COMMON", "NOTIFICATION_ROLE_ASSIGNMENT_SUBJECT", false);
         yield return Account(NotificationTypeKeys.RoleUnassigned, "TYPE_ROLE_UNASSIGNED", "NOTIFICATION_ROLE_UNASSIGNMENT", "COMMON", "NOTIFICATION_ROLE_ASSIGNMENT_SUBJECT", false);
         yield return Account(NotificationTypeKeys.Suspended, "TYPE_SUSPENDED", "NOTIFICATION_ON_SUSPENDING_USER", "COMMON", "NOTIFICATION_ON_SUSPENDING_USER_SUBJECT", true);

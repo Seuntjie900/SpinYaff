@@ -658,5 +658,15 @@ public enum ForumPages
     /// <summary>
     /// The Admin mail queue page (host admin).
     /// </summary>
-    Admin_MailQueue
+    Admin_MailQueue,
+
+    /// <summary>
+    /// The moderation log (the decisions of the moderators and the appeals of the members).
+    /// </summary>
+    ModerationLog,
+
+    /// <summary>
+    /// The open appeals a moderator can decide.
+    /// </summary>
+    Moderate_Appeals
 }

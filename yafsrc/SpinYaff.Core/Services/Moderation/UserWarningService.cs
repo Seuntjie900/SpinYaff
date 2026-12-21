@@ -150,7 +150,7 @@ internal class UserWarningService : IUserWarningService, IHaveServiceLocator
 
         var now = DateTime.UtcNow;
 
-        await warnings.InsertAsync(
+        var warningId = await warnings.InsertAsync(
             new UserWarning
                 {
                     UserID = authorId,
@@ -163,6 +163,16 @@ internal class UserWarningService : IUserWarningService, IHaveServiceLocator
                 });
 
         var after = ActivePoints(await warnings.GetAsync(w => w.UserID == authorId));
+
+        await this.Get<IModerationLog>().AddAsync(
+            actor,
+            ModerationActionType.Warn,
+            authorId,
+            topic,
+            message.ID,
+            reason,
+            points.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            warningId);
 
         this.Get<ILogger<UserWarningService>>().Log(
             actor.UserId,
@@ -359,6 +369,13 @@ internal class UserWarningService : IUserWarningService, IHaveServiceLocator
         var reason = string.Format(this.Get<ILocalization>().GetText("WARNUSER", "SUSPEND_REASON"), activePoints);
 
         await this.GetRepository<User>().SuspendAsync(author.ID, until, reason, actor.UserId);
+
+        await this.Get<IModerationLog>().AddAsync(
+            actor,
+            ModerationActionType.Suspend,
+            author.ID,
+            reason: reason,
+            details: until.ToString("o", System.Globalization.CultureInfo.InvariantCulture));
 
         if (settings.LogUserSuspendedUnsuspended)
         {

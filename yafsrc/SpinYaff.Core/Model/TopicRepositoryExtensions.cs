@@ -115,6 +115,31 @@ public static class TopicRepositoryExtensions
         }
 
         /// <summary>
+        /// Restores a deleted topic with its first post (Admin > Restore, an accepted appeal).
+        /// </summary>
+        /// <param name="topic">The topic.</param>
+        /// <returns>A task.</returns>
+        public async Task RestoreAsync(Topic topic)
+        {
+            var firstMessage = await BoardContext.Current.GetRepository<Message>()
+                                   .GetSingleAsync(m => m.TopicID == topic.ID && m.Position == 0);
+
+            if (firstMessage != null)
+            {
+                await BoardContext.Current.GetRepository<Message>().RestoreAsync(topic.ForumID, topic.ID, firstMessage);
+            }
+
+            var flags = topic.TopicFlags;
+
+            flags.IsDeleted = false;
+
+            await repository.UpdateOnlyAsync(() => new Topic { Flags = flags.BitValue }, t => t.ID == topic.ID);
+
+            // the links of the moved topic in the old forums were deleted with it
+            await repository.UpdateOnlyAsync(() => new Topic { Flags = flags.BitValue }, t => t.TopicMovedID == topic.ID);
+        }
+
+        /// <summary>
         /// Returns topics which have no replies.
         /// </summary>
         /// <param name="pageUserId">

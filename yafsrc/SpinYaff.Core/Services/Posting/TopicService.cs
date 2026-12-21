@@ -77,6 +77,12 @@ internal class TopicService : ITopicService, IHaveServiceLocator
 
         this.GetRepository<Topic>().Lock(topic.ID, flags.BitValue);
 
+        await this.Get<IModerationLog>().AddAsync(
+            actor,
+            locked ? ModerationActionType.LockTopic : ModerationActionType.UnlockTopic,
+            topic.UserID,
+            topic);
+
         return ServiceResult.Ok(true);
     }
 
@@ -93,6 +99,8 @@ internal class TopicService : ITopicService, IHaveServiceLocator
         }
 
         await this.GetRepository<Topic>().DeleteAsync(topic.ForumID, topic.ID, eraseTopic);
+
+        await this.Get<IModerationLog>().AddAsync(actor, ModerationActionType.DeleteTopic, topic.UserID, topic);
 
         return ServiceResult.Ok();
     }
@@ -129,6 +137,15 @@ internal class TopicService : ITopicService, IHaveServiceLocator
         }
 
         await this.GetRepository<Topic>().MoveAsync(topic, topic.ForumID, forumId, leavePointer, linkDays);
+
+        var newForum = await this.GetRepository<Forum>().GetByIdAsync(forumId);
+
+        await this.Get<IModerationLog>().AddAsync(
+            actor,
+            ModerationActionType.MoveTopic,
+            topic.UserID,
+            topic,
+            details: newForum?.Name);
 
         return ServiceResult.Ok();
     }

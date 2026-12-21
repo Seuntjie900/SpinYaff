@@ -80,7 +80,7 @@ public class EfModelSmokeTests
         }
 
         failures.Should().BeEmpty();
-        context.Model.GetEntityTypes().Should().HaveCount(78);
+        context.Model.GetEntityTypes().Should().HaveCount(79);
     }
 
     [Test]

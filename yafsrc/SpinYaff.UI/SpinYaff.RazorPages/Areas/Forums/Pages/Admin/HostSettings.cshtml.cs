@@ -175,6 +175,11 @@ public class HostSettingsModel : AdminPage
     public List<SelectListItem> ShowCalendarToList { get; set; }
 
     /// <summary>
+    /// Gets or sets the list of who sees the moderation log.
+    /// </summary>
+    public List<SelectListItem> ShowModerationLogToList { get; set; }
+
+    /// <summary>
     /// Gets or sets the editor enter mode list.
     /// </summary>
     /// <value>The editor enter mode list.</value>
@@ -477,6 +482,7 @@ public class HostSettingsModel : AdminPage
         this.ShowTeamToList = dropDownLists;
         this.ShowShareTopicToList = dropDownLists;
         this.ShowCalendarToList = dropDownLists;
+        this.ShowModerationLogToList = dropDownLists;
 
         this.SpamServiceTypeList = [
             new SelectListItem(this.GetText("ADMIN_COMMON", "DISABLED"), "0"),

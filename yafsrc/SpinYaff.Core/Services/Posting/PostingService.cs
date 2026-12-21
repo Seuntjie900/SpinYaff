@@ -759,6 +759,17 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
             actor.UserId,
             isPossibleSpamMessage);
 
+        if (isModeratorChanged)
+        {
+            await this.Get<IModerationLog>().AddAsync(
+                actor,
+                ModerationActionType.EditPost,
+                message.UserID,
+                topic,
+                message.ID,
+                command.EditReason);
+        }
+
         // Update Topic Tags, only when the tags are shown in the form (topic starter or moderator),
         // otherwise editing a reply would remove the tags of the topic
         if (canChangeTopic)

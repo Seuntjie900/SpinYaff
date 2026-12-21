@@ -386,6 +386,13 @@ internal partial class UserAdminService : IUserAdminService, IHaveServiceLocator
 
         await this.GetRepository<User>().SuspendAsync(userId, suspend, reason, admin.UserId);
 
+        await this.Get<IModerationLog>().AddAsync(
+            admin,
+            ModerationActionType.Suspend,
+            userId,
+            reason: reason,
+            details: suspend.ToString("o", System.Globalization.CultureInfo.InvariantCulture));
+
         // like the removal of a suspension only with the setting (it was always logged)
         if (this.Get<BoardSettings>().LogUserSuspendedUnsuspended)
         {
@@ -418,6 +425,8 @@ internal partial class UserAdminService : IUserAdminService, IHaveServiceLocator
 
         // un-suspend user
         await this.GetRepository<User>().SuspendAsync(userId);
+
+        await this.Get<IModerationLog>().AddAsync(admin, ModerationActionType.Unsuspend, userId);
 
         if (this.Get<BoardSettings>().LogUserSuspendedUnsuspended)
         {

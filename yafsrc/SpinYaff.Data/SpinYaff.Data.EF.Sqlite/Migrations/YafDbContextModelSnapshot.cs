@@ -14,7 +14,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261221114712_LookupIndexes";
+    public override string LastMigrationId => "20261221164356_ModerationLog";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -2123,6 +2123,103 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("{YafQ}MessageReportedAudit");
             });
 
+        modelBuilder.Entity("SpinYaff.Types.Models.ModerationAction", b =>
+            {
+                b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("INTEGER")
+                    .HasColumnName("ModerationActionID")
+                    .HasColumnOrder(0);
+
+                b.Property<int>("Action")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(2);
+
+                b.Property<string>("Answer")
+                    .HasMaxLength(1000)
+                    .HasColumnType("NVARCHAR(1000)")
+                    .HasColumnOrder(18);
+
+                b.Property<int>("AppealStatus")
+                    .HasColumnType("INTEGER")
+                    .HasDefaultValue(0)
+                    .HasColumnOrder(13);
+
+                b.Property<string>("AppealText")
+                    .HasMaxLength(1000)
+                    .HasColumnType("NVARCHAR(1000)")
+                    .HasColumnOrder(14);
+
+                b.Property<string>("Appealed")
+                    .HasColumnType("VARCHAR(8000)")
+                    .HasColumnOrder(15);
+
+                b.Property<int>("BoardID")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(1);
+
+                b.Property<string>("Created")
+                    .IsRequired()
+                    .HasColumnType("VARCHAR(8000)")
+                    .HasColumnOrder(12);
+
+                b.Property<string>("Decided")
+                    .HasColumnType("VARCHAR(8000)")
+                    .HasColumnOrder(17);
+
+                b.Property<int?>("DecidedBy")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(16);
+
+                b.Property<string>("Details")
+                    .HasMaxLength(255)
+                    .HasColumnType("NVARCHAR(255)")
+                    .HasColumnOrder(11);
+
+                b.Property<int?>("ForumID")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(5);
+
+                b.Property<int?>("ItemID")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(8);
+
+                b.Property<int?>("MessageID")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(7);
+
+                b.Property<int>("ModeratorID")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(3);
+
+                b.Property<string>("Reason")
+                    .HasMaxLength(255)
+                    .HasColumnType("NVARCHAR(255)")
+                    .HasColumnOrder(10);
+
+                b.Property<string>("Subject")
+                    .HasMaxLength(255)
+                    .HasColumnType("NVARCHAR(255)")
+                    .HasColumnOrder(9);
+
+                b.Property<int?>("TopicID")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(6);
+
+                b.Property<int?>("UserID")
+                    .HasColumnType("INTEGER")
+                    .HasColumnOrder(4);
+
+                b.HasKey("ID")
+                    .HasName("PK_{YafQ}ModerationAction");
+
+                b.HasIndex(new[] { "BoardID" }, "idx_moderationaction_boardid");
+
+                b.HasIndex(new[] { "UserID" }, "idx_moderationaction_userid");
+
+                b.ToTable("{YafQ}ModerationAction");
+            });
+
         modelBuilder.Entity("SpinYaff.Types.Models.Poll", b =>
             {
                 b.Property<int>("ID")
@@ -4137,6 +4234,16 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.NoAction)
                     .IsRequired()
                     .HasConstraintName("FK_{YafQ}MessageReportedAudit_{YafQ}MessageReported_MessageID");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.ModerationAction", b =>
+            {
+                b.HasOne("SpinYaff.Types.Models.Board", null)
+                    .WithMany()
+                    .HasForeignKey("BoardID")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired()
+                    .HasConstraintName("FK_{YafQ}ModerationAction_{YafQ}Board_BoardID");
             });
 
         modelBuilder.Entity("SpinYaff.Types.Models.PollVote", b =>
