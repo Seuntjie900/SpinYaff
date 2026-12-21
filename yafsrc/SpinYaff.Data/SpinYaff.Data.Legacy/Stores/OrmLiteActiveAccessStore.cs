@@ -124,6 +124,11 @@ internal class OrmLiteActiveAccessStore : IActiveAccessStore
 
                 expression.And(x => x.IsGuestX == false);
 
+                // the users with a session (on any board)
+                var active = OrmLiteConfig.DialectProvider.SqlExpression<Active>().Select(a => a.UserID);
+
+                expression.And(x => !Sql.In(x.UserID, active));
+
                 return db.Connection.Delete(expression);
             });
     }

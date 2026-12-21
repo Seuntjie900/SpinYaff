@@ -150,16 +150,35 @@ public class SqlServer2012OrmLiteDialectProvider : SqlServerOrmLiteDialectProvid
     /// <param name="rows">The rows.</param>
     /// <param name="tags">The tags.</param>
     /// <returns>System.String.</returns>
-    public override string ToSelectStatement(QueryType queryType, ModelDefinition modelDef,
-                                             string selectExpression,
-                                             string bodyExpression,
-                                             string orderByExpression = null,
-                                             int? offset = null,
-                                             int? rows = null,
-                                             ISet<string> tags = null)
+    public override string ToSelectStatement(
+        QueryType queryType,
+        ModelDefinition modelDef,
+        string selectExpression,
+        string bodyExpression,
+        string orderByExpression = null,
+        int? offset = null,
+        int? rows = null,
+        ISet<string> tags = null)
+    {
+        // the tags are in front of the statement, after its TOP was added to its SELECT (TOP was added to the tags)
+        return this.WithTags(
+            this.ToUntaggedSelectStatement2012(queryType, modelDef, selectExpression, bodyExpression, orderByExpression, offset, rows),
+            tags);
+    }
+
+    /// <summary>
+    /// Converts to the select statement without its tags.
+    /// </summary>
+    private string ToUntaggedSelectStatement2012(
+        QueryType queryType,
+        ModelDefinition modelDef,
+        string selectExpression,
+        string bodyExpression,
+        string orderByExpression,
+        int? offset,
+        int? rows)
     {
         var sb = StringBuilderCache.Allocate();
-        this.ApplyTags(sb, tags);
 
         sb.Append(selectExpression)
             .Append(bodyExpression);
@@ -167,6 +186,13 @@ public class SqlServer2012OrmLiteDialectProvider : SqlServerOrmLiteDialectProvid
         if (!string.IsNullOrEmpty(orderByExpression))
         {
             sb.Append(orderByExpression);
+        }
+
+        // Take(0) returns no rows like LIMIT 0 of the other databases: it returned all rows, after a Skip() FETCH NEXT 0
+        // ROWS was an error
+        if (rows == 0)
+        {
+            return SqlTop(StringBuilderCache.ReturnAndFree(sb), 0);
         }
 
         var skip = offset ?? 0;
@@ -240,7 +266,7 @@ public class SqlServer2012OrmLiteDialectProvider : SqlServerOrmLiteDialectProvid
             }
         }
 
-        if (fieldDef.IsPrimaryKey)
+        if (fieldDef.IsSinglePrimaryKey)
         {
             sql.Append(" PRIMARY KEY");
 
@@ -251,7 +277,7 @@ public class SqlServer2012OrmLiteDialectProvider : SqlServerOrmLiteDialectProvid
 
             if (fieldDef.AutoIncrement)
             {
-                sql.Append(" ").Append(this.AutoIncrementDefinition);
+                sql.Append(" ").Append(this.GetAutoIncrementDefinition(fieldDef));
             }
         }
         else
@@ -333,7 +359,7 @@ public class SqlServer2012OrmLiteDialectProvider : SqlServerOrmLiteDialectProvid
 
                 if (fieldDef.AutoIncrement)
                 {
-                    sql.Append(" ").Append(this.AutoIncrementDefinition);
+                    sql.Append(" ").Append(this.GetAutoIncrementDefinition(fieldDef));
                 }
             }
             else
@@ -350,6 +376,12 @@ public class SqlServer2012OrmLiteDialectProvider : SqlServerOrmLiteDialectProvid
         var defaultValue = this.GetDefaultValue(fieldDef);
         if (!string.IsNullOrEmpty(defaultValue))
         {
+            // the name of the default constraint as in the single column definition (it was left out)
+            if (fieldDef.DefaultValueConstraint != null)
+            {
+                sql.Append(" CONSTRAINT ").Append(this.GetQuotedName(fieldDef.DefaultValueConstraint));
+            }
+
             sql.AppendFormat(this.DefaultValueFormat, defaultValue);
         }
 

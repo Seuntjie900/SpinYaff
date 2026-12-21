@@ -167,12 +167,12 @@ public class WebPushClient : IWebPushClient
         {
             var validOptionsKeys = new List<string> { "headers", "gcmAPIKey", "vapidDetails", "TTL" };
 
-            if (options.Keys.Any(key => !validOptionsKeys.Contains(key)))
-            {
-                var key = options.Keys.Select(key => !validOptionsKeys.Contains(key)).First();
+            var invalidKey = options.Keys.FirstOrDefault(key => !validOptionsKeys.Contains(key));
 
+            if (invalidKey != null)
+            {
                 throw new ArgumentException(
-                    $"{key} is an invalid options. The valid options are{string.Join(",", validOptionsKeys)}");
+                    $"{invalidKey} is an invalid option. The valid options are {string.Join(", ", validOptionsKeys)}");
             }
 
             if (options.TryGetValue("headers", out var option))
@@ -209,7 +209,6 @@ public class WebPushClient : IWebPushClient
             }
         }
 
-        string cryptoKeyHeader = null;
         request.Headers.Add("TTL", timeToLive.ToString());
 
         foreach (var header in extraHeaders)
@@ -230,9 +229,9 @@ public class WebPushClient : IWebPushClient
             request.Content = new ByteArrayContent(encryptedPayload.Payload);
             request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
             request.Content.Headers.ContentLength = encryptedPayload.Payload.Length;
-            request.Content.Headers.ContentEncoding.Add("aesgcm");
-            request.Headers.Add("Encryption", $"salt={encryptedPayload.Base64EncodeSalt()}");
-            cryptoKeyHeader = $"dh={encryptedPayload.Base64EncodePublicKey()}";
+
+            // RFC 8291: the salt and the public key of the server are in the header of the encrypted content
+            request.Content.Headers.ContentEncoding.Add("aes128gcm");
         }
         else
         {
@@ -253,26 +252,19 @@ public class WebPushClient : IWebPushClient
         else if (currentVapidDetails != null)
         {
             var uri = new Uri(subscription.Endpoint);
-            var audience = $"{uri.Scheme}://{uri.Host}";
+            // the origin of the push service, with the port when it is not the default port
+            var audience = uri.GetComponents(UriComponents.SchemeAndServer, UriFormat.UriEscaped);
 
             var vapidHeaders = VapidHelper.GetVapidHeaders(audience, currentVapidDetails.Subject,
                 currentVapidDetails.PublicKey, currentVapidDetails.PrivateKey, currentVapidDetails.Expiration);
+
             request.Headers.Add("Authorization", vapidHeaders["Authorization"]);
-            if (string.IsNullOrEmpty(cryptoKeyHeader))
-            {
-                cryptoKeyHeader = vapidHeaders["Crypto-Key"];
-            }
-            else
-            {
-                cryptoKeyHeader += $";{vapidHeaders["Crypto-Key"]}";
-            }
         }
         else if (isFcm && !string.IsNullOrEmpty(currentGcmApiKey))
         {
             request.Headers.TryAddWithoutValidation("Authorization", $"key={currentGcmApiKey}");
         }
 
-        request.Headers.Add("Crypto-Key", cryptoKeyHeader);
         return request;
     }
 
@@ -404,6 +396,8 @@ public class WebPushClient : IWebPushClient
         // Successful
         if (response.IsSuccessStatusCode)
         {
+            // an error keeps its response in the WebPushException
+            response.Dispose();
             return;
         }
 

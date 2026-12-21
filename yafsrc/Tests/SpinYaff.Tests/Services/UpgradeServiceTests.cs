@@ -39,9 +39,11 @@ using NSubstitute;
 using ServiceStack.OrmLite;
 
 using SpinYaff.Core.Extensions;
+using SpinYaff.Core.Helpers;
 using SpinYaff.Core.Identity;
 using SpinYaff.Core.Model;
 using SpinYaff.Core.Services;
+using SpinYaff.Core.Services.Cache;
 using SpinYaff.Core.Services.Import;
 using SpinYaff.Tests.TestInfrastructure;
 using SpinYaff.Types.Constants;
@@ -109,7 +111,7 @@ public class UpgradeServiceTests
         this.Global("version").Should().Be(this.board.Resolve<BoardInfo>().AppVersion.ToString());
         this.board.Cache[Constants.Cache.Version].Should().BeNull("the cached version is old");
 
-        this.Global("forceupdatesearchindex").Should().Be("1", "there is no search index yet");
+        this.Global("forceupdatesearchindex").Should().BeNull("it is a setting of the board");
         this.Global("baseurlmask").Should().Be("https://forum.example.com/", "the address of the forum is taken from the request");
 
         this.board.Events.OfType<ImportStaticDataEvent>().Select(e => e.BoardID).Should()
@@ -119,7 +121,28 @@ public class UpgradeServiceTests
         {
             (await this.Repository<BBCode>().CountAsync(b => b.BoardID == boardId)).Should().BePositive();
             (await this.Repository<SpamWords>().CountAsync(s => s.BoardID == boardId)).Should().BePositive();
+
+            this.Registry.GetSingle(r => r.Name == "forceupdatesearchindex" && r.BoardID == boardId)?.Value.Should()
+                .Be("1", "there is no search index yet");
         }
+    }
+
+    [Test]
+    [Description("Only the boards without a search index get a new one, the setting saved without a board by older versions is removed")]
+    public async Task Upgrade_Forces_Search_Index_Of_Boards_Without_Index_Test()
+    {
+        var upgrade = this.CreateUpgradeService();
+        var secondBoard = this.AddBoard();
+
+        this.Registry.Save("version", "1004");
+        this.Registry.Save("forceupdatesearchindex", "1");
+        this.Registry.Save("lastsearchindexupdated", "12/01/2026 02:00:00", TestDatabase.BoardId);
+
+        await upgrade.UpgradeAsync();
+
+        this.BoardValue("forceupdatesearchindex").Should().BeNull("the board has a search index");
+        this.Registry.GetSingle(r => r.Name == "forceupdatesearchindex" && r.BoardID == secondBoard)?.Value.Should().Be("1");
+        this.Global("forceupdatesearchindex").Should().BeNull();
     }
 
     [Test]
@@ -130,7 +153,7 @@ public class UpgradeServiceTests
 
         this.Registry.Save("version", "1004");
         this.Registry.Save("baseurlmask", "https://old.example.com");
-        this.Registry.Save("lastsearchindexupdated", "yesterday");
+        this.Registry.Save("lastsearchindexupdated", "yesterday", TestDatabase.BoardId);
 
         await upgrade.UpgradeAsync();
 
@@ -337,6 +360,8 @@ public class UpgradeServiceTests
         this.board = new TestBoardContext(
             b =>
             {
+                b.RegisterType<CurrentBoardSettings>().AsSelf();
+                b.RegisterType<TreatCacheKeyWithBoard>().As<ITreatCacheKey>();
                 b.RegisterType<BoardInfo>().AsSelf();
                 b.RegisterType<BoardFolders>().AsSelf();
                 b.RegisterInstance(new BoardConfiguration());

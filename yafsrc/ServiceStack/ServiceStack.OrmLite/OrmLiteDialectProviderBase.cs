@@ -1113,7 +1113,7 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
         var sql = StringBuilderCache.Allocate();
         sql.Append($"{this.GetQuotedColumnName(fieldDef)} {fieldDefinition}");
 
-        if (fieldDef.IsPrimaryKey)
+        if (fieldDef.IsSinglePrimaryKey)
         {
             sql.Append(" PRIMARY KEY");
             if (fieldDef.AutoIncrement)
@@ -1717,7 +1717,9 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
             ?? throw new NotSupportedException($"'{typeof(T).Name}' does not have a primary key");
         var updateFieldDefs = OrmLiteWriteCommandExtensions.GetUpsertUpdateFieldDefinitions(modelDef, updateOnly);
 
-        if (!this.SupportsUpsert || db.Exec(dbCmd => dbCmd.HasFilters<T>() || dbCmd.HasWriteRules<T>()))
+        // the upsert statements find the row by one key field, a composite key is upserted row by row
+        if (!this.SupportsUpsert || modelDef.HasCompositePrimaryKey
+            || db.Exec(dbCmd => dbCmd.HasFilters<T>() || dbCmd.HasWriteRules<T>()))
         {
             return null;
         }
@@ -2349,20 +2351,66 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
     /// <returns>System.String.</returns>
     public virtual string MergeParamsIntoSql(string sql, IEnumerable<IDbDataParameter> dbParams)
     {
+        var values = new Dictionary<string, string>(StringComparer.Ordinal);
+
         foreach (var dbParam in dbParams)
         {
-            var quotedValue = dbParam.Value != null
-                                  ? this.GetQuotedValue(dbParam.Value, dbParam.Value.GetType())
-                                  : "null";
+            if (string.IsNullOrEmpty(dbParam.ParameterName))
+            {
+                continue;
+            }
 
-            var pattern = dbParam.ParameterName + @"(,|\s|\)|$)";
-            var replacement = quotedValue.Replace("$", "$$") + "$1";
-            sql = Regex.Replace(sql, pattern, replacement,
-                RegexOptions.None,
-                TimeSpan.FromMilliseconds(100));
+            values.TryAdd(
+                dbParam.ParameterName,
+                dbParam.Value != null
+                    ? this.GetQuotedValue(dbParam.Value, dbParam.Value.GetType())
+                    : "null");
         }
 
-        return sql;
+        if (values.Count == 0 || string.IsNullOrEmpty(sql))
+        {
+            return sql;
+        }
+
+        // One pass without a Regex: its timeout is the elapsed time, a busy server exceeded it with a short SQL text.
+        // The inserted values are not searched again, a value can contain the name of another param.
+        var valuesBySpan = values.GetAlternateLookup<ReadOnlySpan<char>>();
+        var sb = new StringBuilder(sql.Length + 64);
+        var copied = 0;
+        var i = 0;
+
+        while (i < sql.Length)
+        {
+            if (sql[i] == '\'')
+            {
+                // A quoted text stays as it is (a doubled quote in it starts the next quoted text)
+                var end = sql.IndexOf('\'', i + 1);
+                i = end < 0 ? i + 1 : end + 1;
+                continue;
+            }
+
+            if (sql[i] is '@' || sql.AsSpan(i).StartsWith(this.ParamString, StringComparison.Ordinal))
+            {
+                var end = i + 1;
+
+                while (end < sql.Length && sql[end] is not (',' or ')') && !char.IsWhiteSpace(sql[end]))
+                {
+                    end++;
+                }
+
+                if (valuesBySpan.TryGetValue(sql.AsSpan(i, end - i), out var value))
+                {
+                    sb.Append(sql, copied, i - copied).Append(value);
+                    copied = end;
+                    i = end;
+                    continue;
+                }
+            }
+
+            i++;
+        }
+
+        return sb.Append(sql, copied, sql.Length - copied).ToString();
     }
 
     // Load Self Table.RefTableId PK
@@ -3050,7 +3098,7 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
         foreach (var entry in args)
         {
             var fieldDef = modelDef.AssertFieldDefinition(entry.Key);
-            if (fieldDef.ShouldSkipUpdate() || fieldDef.IsPrimaryKey || fieldDef.AutoIncrement)
+            if (fieldDef.ShouldSkipUpdate() || fieldDef.IsSinglePrimaryKey || fieldDef.AutoIncrement)
             {
                 continue;
             }
@@ -3112,7 +3160,9 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
 
         foreach (var fieldDef in modelDef.FieldDefinitions)
         {
-            if (fieldDef.ShouldSkipUpdate() || fieldDef.IsPrimaryKey || fieldDef.AutoIncrement)
+            // the fields of a composite key are inserted (the row is new), but not updated
+            var insertOnly = fieldDef.IsPrimaryKey && modelDef.HasCompositePrimaryKey && !fieldDef.AutoIncrement;
+            if (!insertOnly && (fieldDef.ShouldSkipUpdate() || fieldDef.IsPrimaryKey || fieldDef.AutoIncrement))
             {
                 continue;
             }
@@ -3129,20 +3179,22 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
 
                 sbColumnNames.Append(this.GetQuotedColumnName(fieldDef));
 
-
-                if (sql.Length > 0)
-                {
-                    sql.Append(", ");
-                }
-
-                sql.Append(this.GetQuotedColumnName(fieldDef));
-
-                sql.Append('=');
-
                 // set column values
                 var updateValue = this.GetUpdateParam(dbCmd, value, fieldDef);
 
-                sql.Append(updateValue);
+                if (!insertOnly)
+                {
+                    if (sql.Length > 0)
+                    {
+                        sql.Append(", ");
+                    }
+
+                    sql.Append(this.GetQuotedColumnName(fieldDef));
+
+                    sql.Append('=');
+
+                    sql.Append(updateValue);
+                }
 
                 if (sbColumnValues.Length > 0)
                 {
@@ -3203,7 +3255,7 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
         foreach (var entry in args)
         {
             var fieldDef = modelDef.AssertFieldDefinition(entry.Key);
-            if (fieldDef.ShouldSkipUpdate() || fieldDef.AutoIncrement || fieldDef.IsPrimaryKey ||
+            if (fieldDef.ShouldSkipUpdate() || fieldDef.AutoIncrement || fieldDef.IsSinglePrimaryKey ||
                 fieldDef.IsRowVersion || fieldDef.Name == OrmLiteConfig.IdField)
             {
                 continue;
@@ -4407,6 +4459,21 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
     public virtual ColumnSchema[] GetSchemaColumns(IDbConnection db, string quotedTable) =>
         db.GetTableColumns($"SELECT * FROM {quotedTable} WHERE 1=0");
 
+    /// <summary>
+    /// The columns of the result of a query, read with the behavior of the reader (e.g. without the KeyInfo of
+    /// GetTableColumns(), the provider then doesn't read the nullability and the keys)
+    /// </summary>
+    /// <param name="db">The connection, its transaction is used.</param>
+    /// <param name="sql">The query.</param>
+    /// <param name="behavior">The behavior of the reader.</param>
+    /// <returns>The columns.</returns>
+    protected static ColumnSchema[] ReadSchemaColumns(IDbConnection db, string sql, CommandBehavior behavior) =>
+        db.Exec(dbCmd =>
+        {
+            using var reader = dbCmd.ExecReader(sql, behavior);
+            return reader.GetSchemaTable().ToColumnSchemas(dbCmd);
+        });
+
     public virtual ColumnSchema[] GetModelSchemaColumns(IDbConnection db, List<FieldDefinition> fieldDefs)
     {
         var tempTable = this.GetBulkStagingTableName("ormlite_diff_" + Guid.NewGuid().ToString("N"));
@@ -4888,6 +4955,23 @@ public abstract class OrmLiteDialectProviderBase<TDialect>
     public virtual string EscapeWildcards(string value)
     {
         return value?.Replace("^", @"^^").Replace(@"\", @"^\").Replace("_", @"^_").Replace("%", @"^%");
+    }
+
+    /// <summary>
+    /// The operator of Contains(), StartsWith() and EndsWith() without upper(): LIKE, which ignores the case
+    /// with the default collations of SQL Server and MySQL, and for ASCII on SQLite.
+    /// </summary>
+    public virtual string LikeIgnoringCase => "like";
+
+    /// <summary>
+    /// The text of a LIKE pattern in upper case with the invariant culture (the culture of the request,
+    /// e.g. Turkish "i" to "İ", would not match upper() of the database).
+    /// </summary>
+    /// <param name="value">The text.</param>
+    /// <returns>The text in upper case.</returns>
+    public virtual string ToUpperLikePattern(string value)
+    {
+        return value?.ToUpperInvariant();
     }
 
     /// <summary>

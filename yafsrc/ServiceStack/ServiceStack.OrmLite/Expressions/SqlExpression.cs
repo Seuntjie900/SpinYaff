@@ -583,7 +583,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
                 continue;
             }
 
-            if (field.EndsWith(".*"))
+            if (field.EndsWith(".*", StringComparison.Ordinal))
             {
                 var tableName = field[..^2];
                 var tableDef = allTableDefs.FirstOrDefault(x => string.Equals(x.Name, tableName, StringComparison.OrdinalIgnoreCase));
@@ -3617,6 +3617,17 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
                 right = this.Visit(b.Right);
             }
 
+            // the condition a ternary (flag ? x.A > 1 : x.B < 3) chose is SQL text, not a bool
+            if (left is string leftSql)
+            {
+                left = new PartialSqlString(leftSql);
+            }
+
+            if (right is string rightSql)
+            {
+                right = new PartialSqlString(rightSql);
+            }
+
             if (left is not PartialSqlString && right is not PartialSqlString)
             {
                 var result = this.EvaluateValue(this.PreEvaluateBinary(b, left, right));
@@ -3705,7 +3716,8 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
             {
                 if (left is not PartialSqlString)
                 {
-                    left = this.DialectProvider.GetQuotedValue(left, rightEnum.EnumType);
+                    // the value of the enum like a value on the right (it was its quoted text, 'B' sent as a param)
+                    left = this.GetValue(left, rightEnum.EnumType);
                 }
             }
             else if (left is not PartialSqlString && right is not PartialSqlString)
@@ -3755,6 +3767,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
         return operand switch
         {
             "MOD" => new PartialSqlString(this.GetModExpression(b, left.ToString(), right.ToString())),
+            "^" when b.Left.Type != typeof(bool) => new PartialSqlString(this.GetXorExpression(left, right)),
             "COALESCE" => new PartialSqlString(this.GetCoalesceExpression(b, left.ToString(), right.ToString())),
             _ => new PartialSqlString("(" + left + separator + operand + separator + right + ")")
         };
@@ -3763,6 +3776,17 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     protected virtual string GetModExpression(BinaryExpression b, object left, object right)
     {
         return $"MOD({left},{right})";
+    }
+
+    /// <summary>
+    /// Gets the bitwise exclusive or (^) of two integers.
+    /// </summary>
+    /// <param name="left">The left.</param>
+    /// <param name="right">The right.</param>
+    /// <returns>The SQL.</returns>
+    protected virtual string GetXorExpression(object left, object right)
+    {
+        return $"({left} ^ {right})";
     }
 
     /// <summary>
@@ -3828,6 +3852,15 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     }
 
     /// <summary>
+    /// The node types of IsParameterAccess(), IsParameterOrConvertAccess() and IsConstantExpression(), allocated once.
+    /// </summary>
+    private static readonly ExpressionType[] ParameterTypes = [ExpressionType.Parameter];
+
+    private static readonly ExpressionType[] ParameterOrConvertTypes = [ExpressionType.Parameter, ExpressionType.Convert];
+
+    private static readonly ExpressionType[] ConstantTypes = [ExpressionType.Constant];
+
+    /// <summary>
     /// Determines whether the expression is the parameter.
     /// </summary>
     /// <param name="e">The e.</param>
@@ -3835,7 +3868,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     /// otherwise, false.</returns>
     protected virtual bool IsParameterAccess(Expression e)
     {
-        return this.CheckExpressionForTypes(e, [ExpressionType.Parameter]);
+        return this.CheckExpressionForTypes(e, ParameterTypes);
     }
 
     /// <summary>
@@ -3846,7 +3879,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     /// otherwise, false.</returns>
     protected virtual bool IsParameterOrConvertAccess(Expression e)
     {
-        return this.CheckExpressionForTypes(e, [ExpressionType.Parameter, ExpressionType.Convert]);
+        return this.CheckExpressionForTypes(e, ParameterOrConvertTypes);
     }
 
     /// <summary>
@@ -3857,7 +3890,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     /// <returns>bool.</returns>
     protected virtual bool IsConstantExpression(Expression e)
     {
-        return this.CheckExpressionForTypes(e, [ExpressionType.Constant]);
+        return this.CheckExpressionForTypes(e, ConstantTypes);
     }
 
     /// <summary>
@@ -3870,7 +3903,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     {
         while (e != null)
         {
-            if (types.Contains(e.NodeType))
+            if (Array.IndexOf(types, e.NodeType) >= 0)
             {
                 var subUnaryExpr = e as UnaryExpression;
                 var isSubExprAccess = subUnaryExpr?.Operand is IndexExpression;
@@ -3978,7 +4011,8 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
             return;
         }
 
-        if (left is not PartialSqlString && left?.ToString() != "null")
+        // a NULL is PartialSqlString.Null, the text "null" is a value (it was written into the SQL as NULL)
+        if (left is not PartialSqlString)
         {
             if (!(originalLeft is MemberExpression leftMe && this.IsTableColumn(leftMe)))
             {
@@ -3990,7 +4024,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
             }
         }
 
-        if (right is not PartialSqlString && right?.ToString() != "null")
+        if (right is not PartialSqlString)
         {
             if (!(originalRight is MemberExpression rightMe && this.IsTableColumn(rightMe)))
             {
@@ -4169,7 +4203,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     /// <returns>object.</returns>
     protected virtual object VisitNew(NewExpression nex)
     {
-        var isAnonType = nex.Type.Name.StartsWith("<>");
+        var isAnonType = nex.Type.Name.StartsWith("<>", StringComparison.Ordinal);
         if (isAnonType)
         {
             var exprs = this.VisitExpressionList(nex.Arguments);
@@ -4474,6 +4508,18 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
                 }
 
                 break;
+            case ExpressionType.Negate:
+            case ExpressionType.NegateChecked:
+                // the minus of a column is in the SQL, the minus of a value is its value (it was left out)
+                if (this.IsParameterAccess(u.Operand))
+                {
+                    return new PartialSqlString($"-({this.Visit(u.Operand)})");
+                }
+
+                return this.EvaluateValue(u);
+            case ExpressionType.ArrayLength when !this.IsParameterAccess(u.Operand):
+                // the length of an array of a value, not the array (Id <= array.Length compared with the array)
+                return this.EvaluateValue(u);
         }
         return this.Visit(u.Operand);
     }
@@ -4811,7 +4857,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
     /// <returns>System.Collections.Generic.List&lt;object&gt;.</returns>
     protected virtual List<object> VisitExpressionList(ReadOnlyCollection<Expression> original)
     {
-        var list = new List<object>();
+        var list = new List<object>(original.Count);
         for (int i = 0, n = original.Count; i < n; i++)
         {
             var e = original[i];
@@ -5143,7 +5189,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
         // Exclude string/span Contains methods that should use LIKE
         if (declaringType == typeof(string) ||
             declaringType.Name == "MemoryExtensions" ||
-            declaringType.FullName?.StartsWith("System.MemoryExtensions") == true)
+            declaringType.FullName?.StartsWith("System.MemoryExtensions", StringComparison.Ordinal) == true)
         {
             return false;
         }
@@ -5219,7 +5265,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
         var declaringType = m.Method.DeclaringType;
         if (declaringType != null &&
             (declaringType.Name == "MemoryExtensions" ||
-             declaringType.FullName?.StartsWith("System.MemoryExtensions") == true))
+             declaringType.FullName?.StartsWith("System.MemoryExtensions", StringComparison.Ordinal) == true))
         {
             return false;
         }
@@ -5261,7 +5307,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
 
         // Check if this is MemoryExtensions.Contains
         var isMemoryExtensions = declaringType.Name == "MemoryExtensions" ||
-                                 declaringType.FullName?.StartsWith("System.MemoryExtensions") == true;
+                                 declaringType.FullName?.StartsWith("System.MemoryExtensions", StringComparison.Ordinal) == true;
 
         if (!isMemoryExtensions)
         {
@@ -5377,7 +5423,7 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
 
         var statement = inArgs.Count > 0
                             ? this.CreateInListSql(quotedColName, inArgs)
-                            : $"{quotedColName} IN (NULL)";
+                            : FalseLiteral; // never true, its NOT is always true (NOT (x IN (NULL)) was never true)
         return new PartialSqlString(statement);
     }
 
@@ -6559,18 +6605,18 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
                 break;
             case "StartsWith":
                 statement = !OrmLiteConfig.StripUpperInLike
-                                ? $"upper({quotedColName}) like {this.ConvertToParam(wildcardArg.ToUpper() + "%")}{escapeSuffix}"
-                                : $"{quotedColName} like {this.ConvertToParam(wildcardArg + "%")}{escapeSuffix}";
+                                ? $"upper({quotedColName}) like {this.ConvertToParam(this.DialectProvider.ToUpperLikePattern(wildcardArg) + "%")}{escapeSuffix}"
+                                : $"{quotedColName} {this.DialectProvider.LikeIgnoringCase} {this.ConvertToParam(wildcardArg + "%")}{escapeSuffix}";
                 break;
             case "EndsWith":
                 statement = !OrmLiteConfig.StripUpperInLike
-                                ? $"upper({quotedColName}) like {this.ConvertToParam("%" + wildcardArg.ToUpper())}{escapeSuffix}"
-                                : $"{quotedColName} like {this.ConvertToParam("%" + wildcardArg)}{escapeSuffix}";
+                                ? $"upper({quotedColName}) like {this.ConvertToParam("%" + this.DialectProvider.ToUpperLikePattern(wildcardArg))}{escapeSuffix}"
+                                : $"{quotedColName} {this.DialectProvider.LikeIgnoringCase} {this.ConvertToParam("%" + wildcardArg)}{escapeSuffix}";
                 break;
             case "Contains":
                 statement = !OrmLiteConfig.StripUpperInLike
-                                ? $"upper({quotedColName}) like {this.ConvertToParam("%" + wildcardArg.ToUpper() + "%")}{escapeSuffix}"
-                                : $"{quotedColName} like {this.ConvertToParam("%" + wildcardArg + "%")}{escapeSuffix}";
+                                ? $"upper({quotedColName}) like {this.ConvertToParam("%" + this.DialectProvider.ToUpperLikePattern(wildcardArg) + "%")}{escapeSuffix}"
+                                : $"{quotedColName} {this.DialectProvider.LikeIgnoringCase} {this.ConvertToParam("%" + wildcardArg + "%")}{escapeSuffix}";
                 break;
             case "Substring":
                 var startIndex = int.Parse(args[0].ToString()) + 1;
@@ -6619,10 +6665,10 @@ public abstract partial class SqlExpression<T> : IHasUntypedSqlExpression, IHasD
         var like = arg.Map(x =>
         {
             var text = escape ? dialect.EscapeWildcards(x.ToString()) : x.ToString();
-            return prefix + (upper ? text.ToUpper() : text) + suffix;
+            return prefix + (upper ? dialect.ToUpperLikePattern(text) : text) + suffix;
         });
         var column = upper ? $"upper({quotedColName})" : quotedColName.ToString();
-        return new PartialSqlString($"{column} like {this.ConvertToParam(like)}{(escape ? " escape '^'" : "")}");
+        return new PartialSqlString($"{column} {(upper ? "like" : dialect.LikeIgnoringCase)} {this.ConvertToParam(like)}{(escape ? " escape '^'" : "")}");
     }
 
     /// <summary>

@@ -204,6 +204,11 @@ internal class SendPushNotification : IHaveServiceLocator, ISendPushNotification
             // the subscription expired or the user revoked it in the browser
             await this.DeleteSubscriptionAsync(deviceSubscription);
         }
+        catch (InvalidEncryptionDetailsException)
+        {
+            // the keys of the browser are no valid keys, no notification can ever be encrypted for this subscription
+            await this.DeleteSubscriptionAsync(deviceSubscription);
+        }
         catch (Exception x)
         {
             this.Get<ILogger<SendPushNotification>>().Log(null, this, x, EventLogTypes.Information);

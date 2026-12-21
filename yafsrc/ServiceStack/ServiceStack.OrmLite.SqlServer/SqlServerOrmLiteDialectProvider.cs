@@ -97,6 +97,17 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
     }
 
     /// <summary>
+    /// Escapes the wildcards of a LIKE pattern, on SQL Server also "[" (the start of a set of characters:
+    /// Contains("[SOLVED]") matched every text with one of the letters S, O, L, V, E or D).
+    /// </summary>
+    /// <param name="value">The value.</param>
+    /// <returns>System.String.</returns>
+    public override string EscapeWildcards(string value)
+    {
+        return base.EscapeWildcards(value)?.Replace("[", "^[");
+    }
+
+    /// <summary>
     /// Creates the connection.
     /// </summary>
     /// <param name="connectionString">The connection string.</param>
@@ -650,10 +661,11 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
     }
 
     /// <summary>
-    /// Gets the drop index constraint.
+    /// Gets the statement that drops an index of the table: the constraint when it is the index of a primary key or
+    /// unique constraint, otherwise the index.
     /// </summary>
     /// <param name="modelDef">The model definition.</param>
-    /// <param name="name">The name.</param>
+    /// <param name="name">The name of the index (default: IX_ and the name of the table).</param>
     /// <returns>System.String.</returns>
     public override string GetDropIndexConstraint(ModelDefinition modelDef, string name = null)
     {
@@ -663,15 +675,17 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
 
         var tableName = this.GetQuotedTableName(modelDef);
 
-        sb.Append("IF EXISTS (");
-        sb.Append("SELECT top 1 1 FROM sys.indexes WHERE ");
-        sb.AppendFormat(
-            "object_id = OBJECT_ID(N'[{0}].[{1}]')",
-            this.NamingStrategy.GetSchemaName(modelDef),
-            this.NamingStrategy.GetTableName(modelDef));
-        sb.AppendFormat("and name = N'{0}')", indexName);
+        var index = $"SELECT top 1 1 FROM sys.indexes WHERE object_id = OBJECT_ID(N'[{this.NamingStrategy.GetSchemaName(modelDef)}].[{this.NamingStrategy.GetTableName(modelDef)}]') and name = N'{indexName}'";
+
+        // the index of a primary key or unique constraint is dropped with the constraint, an index with DROP INDEX
+        // (ALTER TABLE DROP CONSTRAINT failed for it: "is not a constraint")
+        sb.Append($"IF EXISTS ({index} and (is_primary_key = 1 or is_unique_constraint = 1))");
         sb.Append(" BEGIN");
         sb.AppendFormat("  ALTER TABLE {1} DROP constraint {0}", indexName, tableName);
+        sb.Append(" END");
+        sb.Append($" ELSE IF EXISTS ({index})");
+        sb.Append(" BEGIN");
+        sb.AppendFormat("  DROP INDEX [{0}] ON {1}", indexName, tableName);
         sb.Append(" END");
 
         return StringBuilderCache.ReturnAndFree(sb);
@@ -857,11 +871,15 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
 
         var tableName = this.GetQuotedTableName(modelDef);
 
+        // the constraint is in the schema of the table, not the default schema of the user
+        var schema = this.NamingStrategy.GetSchemaName(modelDef);
+        var objectName = string.IsNullOrEmpty(schema) ? name : $"{schema}.{name}";
+
         sb.Append("IF ");
         sb.AppendFormat(
             "OBJECTPROPERTY(OBJECT_ID(N'{0}'), 'IsConstraint') = 1",
-            name);
-        sb.Append("BEGIN");
+            objectName.Replace("'", "''"));
+        sb.Append(" BEGIN");
         sb.AppendFormat("  ALTER TABLE {1} DROP constraint {0}", name, tableName);
         sb.Append(" END");
 
@@ -917,8 +935,27 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
     /// <returns>System.String.</returns>
     public override string ToAlterColumnStatement(TableRef tableRef, FieldDefinition fieldDef)
     {
-        return
-            $"ALTER TABLE {this.QuoteTable(tableRef)} ALTER COLUMN {this.GetColumnDefinition(fieldDef)};";
+        if (fieldDef.IsRowVersion || fieldDef.IsGenerated || fieldDef.IsRowStart || fieldDef.IsRowEnd)
+        {
+            return $"ALTER TABLE {this.QuoteTable(tableRef)} ALTER COLUMN {this.GetColumnDefinition(fieldDef)};";
+        }
+
+        // ALTER COLUMN has the type, the collation and the NULL of the column only: a DEFAULT, PRIMARY KEY, IDENTITY
+        // or UNIQUE of the column definition is an error there
+        var sql = StringBuilderCache.Allocate();
+        sql.Append($"ALTER TABLE {this.QuoteTable(tableRef)} ALTER COLUMN {this.GetQuotedColumnName(fieldDef)} {this.GetFieldTypeDefinition(fieldDef)}");
+
+        var collation = fieldDef.FieldType == typeof(string)
+                            ? fieldDef.PropertyInfo?.FirstAttribute<SqlServerCollateAttribute>()?.Collation
+                            : null;
+        if (!string.IsNullOrEmpty(collation))
+        {
+            sql.Append($" COLLATE {collation}");
+        }
+
+        sql.Append(fieldDef.IsNullable && !fieldDef.IsPrimaryKey ? " NULL;" : " NOT NULL;");
+
+        return StringBuilderCache.ReturnAndFree(sql);
     }
 
     /// <summary>
@@ -1126,7 +1163,7 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
             }
         }
 
-        if (fieldDef.IsPrimaryKey)
+        if (fieldDef.IsSinglePrimaryKey)
         {
             sql.Append(" PRIMARY KEY");
 
@@ -1202,7 +1239,7 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
             }
         }
 
-        if (fieldDef.IsPrimaryKey)
+        if (fieldDef.IsSinglePrimaryKey)
         {
             sql.Append(" PRIMARY KEY");
 
@@ -2019,8 +2056,25 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
         int? rows = null,
         ISet<string> tags = null)
     {
+        // the tags are in front of the statement, after its TOP was added to its SELECT (TOP was added to the tags)
+        return this.WithTags(
+            this.ToUntaggedSelectStatement(queryType, modelDef, selectExpression, bodyExpression, orderByExpression, offset, rows),
+            tags);
+    }
+
+    /// <summary>
+    /// Converts to the select statement without its tags.
+    /// </summary>
+    private string ToUntaggedSelectStatement(
+        QueryType queryType,
+        ModelDefinition modelDef,
+        string selectExpression,
+        string bodyExpression,
+        string orderByExpression,
+        int? offset,
+        int? rows)
+    {
         var sb = StringBuilderCache.Allocate();
-        this.ApplyTags(sb, tags);
 
         sb.Append(selectExpression)
             .Append(bodyExpression);
@@ -2070,6 +2124,24 @@ public class SqlServerOrmLiteDialectProvider : OrmLiteDialectProviderBase<SqlSer
             $"SELECT * FROM (SELECT {selectExpression[selectType.Length..]}, ROW_NUMBER() OVER ({orderByExpression}) As RowNum {bodyExpression}) AS RowConstrainedResult WHERE RowNum > {skip} AND RowNum <= {row}";
 
         return ret;
+    }
+
+    /// <summary>
+    /// Puts the tags (TagWith()) in front of the SQL.
+    /// </summary>
+    /// <param name="sql">The SQL.</param>
+    /// <param name="tags">The tags.</param>
+    /// <returns>The SQL with its tags.</returns>
+    protected string WithTags(string sql, ISet<string> tags)
+    {
+        if (tags is not { Count: > 0 })
+        {
+            return sql;
+        }
+
+        var sb = StringBuilderCache.Allocate();
+        this.ApplyTags(sb, tags);
+        return StringBuilderCache.ReturnAndFree(sb.Append(sql));
     }
 
     /// <summary>

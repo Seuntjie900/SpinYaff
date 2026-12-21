@@ -145,9 +145,14 @@
             height: 2.75rem;
             background: var(--bs-tertiary-bg);
 
-            i, .fa-stack {
+            > i, > .fa-stack {
                 margin: 0 !important;
                 font-size: 1.15rem;
+            }
+
+            // a locked forum: the icon has twice the size of the lock (the lock covered the icon)
+            > .fa-stack {
+                font-size: .7rem;
             }
         }
 

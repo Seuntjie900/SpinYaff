@@ -145,6 +145,29 @@ public abstract class SqliteOrmLiteDialectProviderBase : OrmLiteDialectProviderB
     public override bool SupportsSchema => false;
 
     /// <summary>
+    /// The text of a LIKE pattern with the letters a-z in upper case, like upper() of SQLite, which only changes
+    /// ASCII letters ("über" upper-cased by .NET to "ÜBER" never matched upper('über') = 'üBER').
+    /// </summary>
+    /// <param name="value">The text.</param>
+    /// <returns>The text with its ASCII letters in upper case.</returns>
+    public override string? ToUpperLikePattern(string? value)
+    {
+        if (value == null)
+        {
+            return null;
+        }
+
+        return string.Create(value.Length, value, static (chars, text) =>
+        {
+            for (var i = 0; i < text.Length; i++)
+            {
+                var c = text[i];
+                chars[i] = c is >= 'a' and <= 'z' ? (char)(c - 32) : c;
+            }
+        });
+    }
+
+    /// <summary>
     /// Its drivers already wait for a lock to be released until the command times out, and an embedded database
     /// doesn't lose its connection, so retries would only wait longer
     /// </summary>
@@ -408,18 +431,12 @@ public abstract class SqliteOrmLiteDialectProviderBase : OrmLiteDialectProviderB
         string columnName,
         TableRef tableRef)
     {
+        // the schema of SQLite is in the name of the table (UnquotedTable())
         var tableName = this.UnquotedTable(tableRef);
-        var sql =
-            "select type from pragma_table_info(@tableName) where name= @columnName;"
-                .SqlFmt(tableName, columnName);
 
-        var schema = this.GetSchemaName(tableRef);
-        if (schema != null)
-        {
-            sql += " AND TABLE_SCHEMA = @schema";
-        }
-
-        return db.SqlScalar<string>(sql, new { tableName, columnName, schema });
+        return db.SqlScalar<string>(
+            "select type from pragma_table_info(@tableName) where name = @columnName;",
+            new { tableName, columnName });
     }
 
     /// <summary>
@@ -897,19 +914,39 @@ public abstract class SqliteOrmLiteDialectProviderBase : OrmLiteDialectProviderB
     /// <returns>System.String.</returns>
     public override string GetColumnDefinition(FieldDefinition fieldDef)
     {
-        // http://www.sqlite.org/lang_createtable.html#rowid
-        var ret = base.GetColumnDefinition(fieldDef);
-        if (fieldDef.IsPrimaryKey)
+        return WithSqliteRules(fieldDef, base.GetColumnDefinition(fieldDef));
+    }
+
+    /// <summary>
+    /// Gets the column definition of CREATE TABLE, with the rules of SQLite as <see cref="GetColumnDefinition(FieldDefinition)"/>
+    /// (a long primary key was BIGINT, which can't be AUTOINCREMENT, and a RowVersion had no default, an insert failed).
+    /// </summary>
+    /// <param name="fieldDef">The field definition.</param>
+    /// <param name="modelDef">The model definition.</param>
+    /// <returns>System.String.</returns>
+    public override string GetColumnDefinition(FieldDefinition fieldDef, ModelDefinition modelDef)
+    {
+        return WithSqliteRules(fieldDef, base.GetColumnDefinition(fieldDef, modelDef));
+    }
+
+    /// <summary>
+    /// The rules of SQLite for a column definition: a primary key of an integer type is INTEGER, the alias of the rowid
+    /// (http://www.sqlite.org/lang_createtable.html#rowid), a RowVersion starts at 1 (the trigger of the table increments it).
+    /// </summary>
+    private static string WithSqliteRules(FieldDefinition fieldDef, string? definition)
+    {
+        if (definition == null)
         {
-            return ret.Replace(" BIGINT ", " INTEGER ");
+            // the base has no definition for a column it leaves out, as the overridden method returns null
+            return null!;
         }
 
-        if (fieldDef.IsRowVersion)
+        if (fieldDef.IsSinglePrimaryKey)
         {
-            return ret + " DEFAULT 1";
+            return definition.Replace(" BIGINT ", " INTEGER ");
         }
 
-        return ret;
+        return fieldDef.IsRowVersion ? definition + " DEFAULT 1" : definition;
     }
 
     /// <summary>

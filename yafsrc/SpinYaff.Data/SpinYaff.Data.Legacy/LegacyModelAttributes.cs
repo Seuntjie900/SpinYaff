@@ -631,7 +631,6 @@ internal static class LegacyModelAttributes
             new global::ServiceStack.DataAnnotations.CompositePrimaryKeyAttribute(@"UserId", @"LoginProvider", @"ProviderKey"));
         Property(typeof(global::SpinYaff.Types.Models.Identity.AspNetUserLogins<>), "UserId").AddAttributes(
             new global::ServiceStack.DataAnnotations.StringLengthAttribute(56),
-            new global::ServiceStack.DataAnnotations.IndexAttribute() { NonClustered = true },
             new global::ServiceStack.DataAnnotations.ForeignKeyAttribute(typeof(global::SpinYaff.Types.Models.Identity.AspNetUsers)) { OnDelete = @"CASCADE" },
             new global::ServiceStack.DataAnnotations.RequiredAttribute());
         Property(typeof(global::SpinYaff.Types.Models.Identity.AspNetUserLogins<>), "LoginProvider").AddAttributes(
@@ -1232,8 +1231,7 @@ internal static class LegacyModelAttributes
             new global::ServiceStack.DataAnnotations.CompositePrimaryKeyAttribute(@"AchievementID", @"UserID"));
         Property(typeof(global::SpinYaff.Types.Models.UserAchievement), "UserID").AddAttributes(
             new global::ServiceStack.DataAnnotations.ReferencesAttribute(typeof(global::SpinYaff.Types.Models.User)),
-            new global::ServiceStack.DataAnnotations.RequiredAttribute(),
-            new global::ServiceStack.DataAnnotations.IndexAttribute());
+            new global::ServiceStack.DataAnnotations.RequiredAttribute());
         Property(typeof(global::SpinYaff.Types.Models.UserAchievement), "AchievementID").AddAttributes(
             new global::ServiceStack.DataAnnotations.ReferencesAttribute(typeof(global::SpinYaff.Types.Models.Achievement)),
             new global::ServiceStack.DataAnnotations.RequiredAttribute());
@@ -1295,8 +1293,7 @@ internal static class LegacyModelAttributes
             new global::ServiceStack.DataAnnotations.CompositePrimaryKeyAttribute(@"UserID", @"GroupID"));
         Property(typeof(global::SpinYaff.Types.Models.UserGroup), "UserID").AddAttributes(
             new global::ServiceStack.DataAnnotations.ReferencesAttribute(typeof(global::SpinYaff.Types.Models.User)),
-            new global::ServiceStack.DataAnnotations.RequiredAttribute(),
-            new global::ServiceStack.DataAnnotations.IndexAttribute());
+            new global::ServiceStack.DataAnnotations.RequiredAttribute());
         Property(typeof(global::SpinYaff.Types.Models.UserGroup), "GroupID").AddAttributes(
             new global::ServiceStack.DataAnnotations.ReferencesAttribute(typeof(global::SpinYaff.Types.Models.Group)),
             new global::ServiceStack.DataAnnotations.RequiredAttribute());
