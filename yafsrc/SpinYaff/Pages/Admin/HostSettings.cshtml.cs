@@ -437,8 +437,8 @@ public class HostSettingsModel : AdminPage
         // the generated avatars of the old style are cached (one hour), a new style is shown at once
         var avatarStyleChanged = this.PageBoardContext.BoardSettings.AvatarStyle != oldAvatarStyle;
 
-        // save the settings to the database
-        this.Get<BoardSettingsService>().SaveRegistry(this.PageBoardContext.BoardSettings);
+        // save the settings to the database (the changed values are kept in the settings history)
+        this.Get<BoardSettingsService>().SaveRegistry(this.PageBoardContext.BoardSettings, nameof(ForumPages.Admin_HostSettings));
 
         if (avatarStyleChanged && this.HttpContext.RequestServices.GetService(typeof(IOutputCacheStore)) is IOutputCacheStore outputCache)
         {

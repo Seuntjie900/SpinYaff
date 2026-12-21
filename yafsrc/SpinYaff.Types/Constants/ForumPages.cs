@@ -668,5 +668,10 @@ public enum ForumPages
     /// <summary>
     /// The open appeals a moderator can decide.
     /// </summary>
-    Moderate_Appeals
+    Moderate_Appeals,
+
+    /// <summary>
+    /// The history of the host and board settings (admin).
+    /// </summary>
+    Admin_SettingsHistory
 }

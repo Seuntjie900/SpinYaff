@@ -15,7 +15,7 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261221164405_ModerationLog";
+    public override string LastMigrationId => "20261221181535_SettingsHistory";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -2626,6 +2626,83 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("{YafQ}ScheduledTopic");
             });
 
+        modelBuilder.Entity("SpinYaff.Types.Models.SettingsChange", b =>
+            {
+                b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("SettingsChangeID")
+                    .HasColumnOrder(0);
+
+                b.Property<bool>("IsBoard")
+                    .HasColumnType("tinyint(1)")
+                    .HasColumnOrder(3);
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(255)
+                    .HasColumnType("varchar(255)")
+                    .HasColumnOrder(2);
+
+                b.Property<string>("NewValue")
+                    .HasColumnType("longtext")
+                    .HasColumnOrder(5)
+                    .HasAnnotation("Yaf:MaxText", true);
+
+                b.Property<string>("OldValue")
+                    .HasColumnType("longtext")
+                    .HasColumnOrder(4)
+                    .HasAnnotation("Yaf:MaxText", true);
+
+                b.Property<int>("SettingsVersionID")
+                    .HasColumnType("int")
+                    .HasColumnOrder(1);
+
+                b.HasKey("ID")
+                    .HasName("PK_{YafQ}SettingsChange");
+
+                b.HasIndex(new[] { "SettingsVersionID" }, "idx_settingschange_settingsversionid");
+
+                b.ToTable("{YafQ}SettingsChange");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.SettingsVersion", b =>
+            {
+                b.Property<int>("ID")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("int")
+                    .HasColumnName("SettingsVersionID")
+                    .HasColumnOrder(0);
+
+                b.Property<int>("BoardID")
+                    .HasColumnType("int")
+                    .HasColumnOrder(1);
+
+                b.Property<DateTime>("Created")
+                    .HasColumnType("datetime")
+                    .HasColumnOrder(3);
+
+                b.Property<int?>("RevertOf")
+                    .HasColumnType("int")
+                    .HasColumnOrder(5);
+
+                b.Property<string>("Source")
+                    .HasMaxLength(50)
+                    .HasColumnType("varchar(50)")
+                    .HasColumnOrder(4);
+
+                b.Property<int?>("UserID")
+                    .HasColumnType("int")
+                    .HasColumnOrder(2);
+
+                b.HasKey("ID")
+                    .HasName("PK_{YafQ}SettingsVersion");
+
+                b.HasIndex(new[] { "BoardID" }, "idx_settingsversion_boardid");
+
+                b.ToTable("{YafQ}SettingsVersion");
+            });
+
         modelBuilder.Entity("SpinYaff.Types.Models.SpamWords", b =>
             {
                 b.Property<int>("ID")
@@ -4309,6 +4386,26 @@ partial class YafDbContextModelSnapshot : ModelSnapshot
                     .OnDelete(DeleteBehavior.NoAction)
                     .IsRequired()
                     .HasConstraintName("FK_{YafQ}ScheduledTopic_{YafQ}User_UserID");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.SettingsChange", b =>
+            {
+                b.HasOne("SpinYaff.Types.Models.SettingsVersion", null)
+                    .WithMany()
+                    .HasForeignKey("SettingsVersionID")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired()
+                    .HasConstraintName("FK_{YafQ}SettingsChange_{YafQ}SettingsVersion_SettingsVersionID");
+            });
+
+        modelBuilder.Entity("SpinYaff.Types.Models.SettingsVersion", b =>
+            {
+                b.HasOne("SpinYaff.Types.Models.Board", null)
+                    .WithMany()
+                    .HasForeignKey("BoardID")
+                    .OnDelete(DeleteBehavior.NoAction)
+                    .IsRequired()
+                    .HasConstraintName("FK_{YafQ}SettingsVersion_{YafQ}Board_BoardID");
             });
 
         modelBuilder.Entity("SpinYaff.Types.Models.Tag", b =>
