@@ -58,5 +58,10 @@ internal sealed class ActivityConfiguration(YafDbNames names) : IEntityTypeConfi
         builder.Ignore(x => x.ActivityFlags);
 
         builder.HasIndex(x => new { x.UserID, x.Notification, x.Created }, names.Index("Activity", "UserID_Notification_Created", false));
+
+        // the notifications of a topic and of a post (deleting topics and posts read the whole table, upstream b2507db91c)
+        builder.HasIndex(x => x.TopicID, names.Index("Activity", "TopicID", false));
+
+        builder.HasIndex(x => x.MessageID, names.Index("Activity", "MessageID", false));
     }
 }

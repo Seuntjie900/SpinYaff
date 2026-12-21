@@ -98,5 +98,8 @@ internal sealed class UserConfiguration(YafDbNames names) : IEntityTypeConfigura
         builder.HasIndex(x => x.UserStyle, names.Index("User", "UserStyle", false));
 
         builder.HasIndex(x => new { x.BoardID, x.Name }, names.UniqueConstraint("User", "BoardID", "Name")).IsUnique();
+
+        // the user of a sign-in (upstream b2507db91c)
+        builder.HasIndex(x => x.ProviderUserKey, names.Index("User", "ProviderUserKey", false));
     }
 }
