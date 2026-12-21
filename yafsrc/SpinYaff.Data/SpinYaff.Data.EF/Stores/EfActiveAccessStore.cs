@@ -105,6 +105,10 @@ internal class EfActiveAccessStore(IRepository<ActiveAccess> repository, IYafDbC
 
         using var context = factory.CreateDbContext();
 
-        context.Set<ActiveAccess>().Where(x => x.LastActive <= lastActive && !x.IsGuestX).ExecuteDelete();
+        // the rows of a user who is still online (a session on any board) are kept: they were deleted and built again
+        // from the access view every activeTime minutes
+        context.Set<ActiveAccess>()
+            .Where(x => x.LastActive <= lastActive && !x.IsGuestX && !context.Set<Active>().Any(a => a.UserID == x.UserID))
+            .ExecuteDelete();
     }
 }
