@@ -109,4 +109,30 @@ public class EfInfrastructureTests
             await context.Set<Board>().ExecuteUpdateAsync(s => s.SetProperty(b => b.Name, "Parity Forum"));
         }
     }
+
+    [Test]
+    [Description("A text with an emoji is saved in a column of a default length (it was NVARCHAR, utf8mb3, on MySQL and MariaDB: \"Incorrect string value\")")]
+    public async Task A_Text_With_An_Emoji_Is_Saved()
+    {
+        var factory = BoardContext.Current.Get<IYafDbContextFactory>();
+        await using var context = factory.CreateDbContext();
+
+        var board = await context.Set<Board>().Select(b => b.ID).SingleAsync();
+
+        var category = new Category { BoardID = board, Name = "Party \U0001F389 time", SortOrder = 1, Flags = 1 };
+
+        context.Set<Category>().Add(category);
+        await context.SaveChangesAsync();
+
+        try
+        {
+            await using var read = factory.CreateDbContext();
+
+            (await read.Set<Category>().SingleAsync(c => c.ID == category.ID)).Name.Should().Be("Party \U0001F389 time");
+        }
+        finally
+        {
+            await context.Set<Category>().Where(c => c.ID == category.ID).ExecuteDeleteAsync();
+        }
+    }
 }
