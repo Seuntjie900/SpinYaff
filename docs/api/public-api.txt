@@ -1933,6 +1933,9 @@ interface SpinYaff.Types.Interfaces.Services.IPollService
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<SpinYaff.Types.Objects.PollVoteResult>> VoteAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 choiceId, System.Int32 topicId, System.Int32 pollId, System.Int32 forumId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> SavePollAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 topicId, SpinYaff.Types.InputModels.PollEditInputModel input)
 
+interface SpinYaff.Types.Interfaces.Services.IPostChangeService
+    System.Collections.Generic.IReadOnlyList<SpinYaff.Types.Objects.ChangedQuote> GetChangedQuotes(System.String text, System.DateTime quoted)
+
 interface SpinYaff.Types.Interfaces.Services.IPostingService
     SpinYaff.Types.Objects.Commands.Posting.PostValidation ValidateNewTopic(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Objects.Commands.Posting.NewTopicCommand command)
     SpinYaff.Types.Objects.Commands.Posting.PostValidation ValidateReply(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Objects.Commands.Posting.ReplyCommand command)
@@ -3472,6 +3475,22 @@ class SpinYaff.Types.Objects.BookmarkInfo
     System.String Message { get; set; }
     System.String Text { get; set; }
     ctor()
+
+class SpinYaff.Types.Objects.ChangedQuote : System.IEquatable<SpinYaff.Types.Objects.ChangedQuote>
+    System.DateTime Edited { get; init; }
+    System.Int32 MessageId { get; init; }
+    System.String Name { get; init; }
+    System.Void Deconstruct(out System.String Name, out System.Int32 MessageId, out System.DateTime Edited)
+    ctor(System.String Name, System.Int32 MessageId, System.DateTime Edited)
+    override System.Boolean Equals(System.Object obj)
+    override System.Int32 GetHashCode()
+    override System.String ToString()
+    protected ctor(SpinYaff.Types.Objects.ChangedQuote original)
+    protected virtual System.Boolean PrintMembers(System.Text.StringBuilder builder)
+    protected virtual System.Type EqualityContract { protected get; }
+    static System.Boolean op_Equality(SpinYaff.Types.Objects.ChangedQuote left, SpinYaff.Types.Objects.ChangedQuote right)
+    static System.Boolean op_Inequality(SpinYaff.Types.Objects.ChangedQuote left, SpinYaff.Types.Objects.ChangedQuote right)
+    virtual System.Boolean Equals(SpinYaff.Types.Objects.ChangedQuote other)
 
 static class SpinYaff.Types.Objects.Commands.Accounts.AccountErrors
     const System.String CreateFailedTag = ACCOUNT_CREATE_FAILED

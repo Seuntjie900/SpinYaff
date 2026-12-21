@@ -133,7 +133,11 @@ public class ConversationModel : ForumPage
                 .Select(n => (n, messages[n.Post.MessageID], numbers[n.Post.MessageID]))
         ];
 
-        // the tools of the posts (e.g. mark as answer) need the posts of the page
+        // the posts changed since the previous visit show a note, the tools of the posts (e.g. mark as answer) need the
+        // posts of the page
+        this.HttpContext.Items[PostChangeHelper.PreviousVisitItem] =
+            this.Get<IReadTrackCurrentUser>().GetTopicVisit(this.PageBoardContext.PageTopicID);
+
         this.Get<ISessionService>().SetPageData(this.Posts.Select(p => p.Message).ToList());
 
         return this.Page();
