@@ -109,6 +109,13 @@ internal class TopicMergeService : ITopicMergeService, IHaveServiceLocator
 
         await this.MergeTopicsAsync(source, target, leavePointer && this.Get<BoardSettings>().ShowMoved, linkDays);
 
+        await this.Get<IModerationLog>().AddAsync(
+            actor,
+            ModerationActionType.MergeTopic,
+            source.UserID,
+            source,
+            details: target.TopicName);
+
         return ServiceResult.Ok(target);
     }
 
@@ -143,6 +150,16 @@ internal class TopicMergeService : ITopicMergeService, IHaveServiceLocator
         }
 
         var moved = await this.MovePostsAsync(topic, messageIds, target.ID);
+
+        if (moved > 0)
+        {
+            await this.Get<IModerationLog>().AddAsync(
+                actor,
+                ModerationActionType.SplitTopic,
+                topic.UserID,
+                topic,
+                details: target.TopicName);
+        }
 
         return moved == 0
                    ? ServiceResult<(Topic, int)>.From(ServiceResult.Fail("SPLITTOPIC", "NO_POSTS"))
@@ -198,6 +215,13 @@ internal class TopicMergeService : ITopicMergeService, IHaveServiceLocator
                              this.Get<IBadWordReplace>().Replace(subject));
 
         var moved = await this.MovePostsAsync(topic, messageIds, newTopicId);
+
+        await this.Get<IModerationLog>().AddAsync(
+            actor,
+            ModerationActionType.SplitTopic,
+            topic.UserID,
+            topic,
+            details: subject);
 
         return ServiceResult.Ok((await this.GetRepository<Topic>().GetByIdAsync(newTopicId), moved));
     }

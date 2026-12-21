@@ -982,6 +982,22 @@ public class HostSettingsInputModel
     /// </summary>
     [System.ComponentModel.DataAnnotations.Range(0, 3650)]
     public int WarningExpireDays { get; set; }
+    /// <summary>
+    /// Gets or sets who sees the moderation log.
+    /// </summary>
+    public int ShowModerationLogTo { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the moderation log shows the names of the moderators to the members.
+    /// </summary>
+    public bool ShowModeratorNamesInLog { get; set; }
+
+    /// <summary>
+    /// Gets or sets the days a member can appeal against a moderation action (0: no appeals).
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 365)]
+    public int AppealDays { get; set; }
+
 
     /// <summary>
     /// Gets or sets the duration of the message notifcation.

@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 Bjï¿½rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -55,6 +55,11 @@ public class ModerateModel : ModerateForumPage
     public List<ModerateForum> Forums { get; set; }
 
     /// <summary>
+    /// Gets or sets the number of the open appeals the moderator can decide.
+    /// </summary>
+    public int Appeals { get; set; }
+
+    /// <summary>
     /// Creates page links for this page.
     /// </summary>
     public override void CreatePageLinks()
@@ -80,5 +85,7 @@ public class ModerateModel : ModerateForumPage
     private async Task BindDataAsync()
     {
         (this.Categories, this.Forums) = await this.Get<IModerationService>().GetOverviewAsync(this.Get<ICurrentForumUser>());
+
+        this.Appeals = (await this.Get<IModerationLog>().GetDecidableAppealsAsync(this.Get<ICurrentForumUser>())).Actions.Count;
     }
 }

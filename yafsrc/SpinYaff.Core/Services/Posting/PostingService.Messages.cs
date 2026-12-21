@@ -110,6 +110,9 @@ internal partial class PostingService
             deleteLinkedReplies && isModerator,
             eraseMessage && actor.IsAdmin);
 
+        // the moderation log (not the own post)
+        await this.Get<IModerationLog>().AddAsync(actor, ModerationActionType.DeletePost, message.UserID, topic, message.ID, reason);
+
         // the topic is gone (or has no post left) when its only post was deleted
         return ServiceResult.Ok(await this.GetRepository<Topic>().GetByIdAsync(message.TopicID));
     }
@@ -139,6 +142,8 @@ internal partial class PostingService
             message.TopicID,
             message,
             rights.Moderate || actor.IsAdmin);
+
+        await this.Get<IModerationLog>().AddAsync(actor, ModerationActionType.RestorePost, message.UserID, topic, message.ID);
 
         return ServiceResult.Ok();
     }
@@ -228,6 +233,14 @@ internal partial class PostingService
 
         await this.GetRepository<Message>().MoveAsync(topic, message, target.ID, true);
 
+        await this.Get<IModerationLog>().AddAsync(
+            actor,
+            ModerationActionType.MovePost,
+            message.UserID,
+            topic,
+            message.ID,
+            details: target.TopicName);
+
         return ServiceResult.Ok(target);
     }
 
@@ -257,6 +270,14 @@ internal partial class PostingService
         var topicId = await this.GetRepository<Topic>().CreateByMessageAsync(message.ID, forumId, subject);
 
         await this.GetRepository<Message>().MoveAsync(topic, message, topicId, true);
+
+        await this.Get<IModerationLog>().AddAsync(
+            actor,
+            ModerationActionType.MovePost,
+            message.UserID,
+            topic,
+            message.ID,
+            details: subject);
 
         return ServiceResult.Ok(topicId);
     }

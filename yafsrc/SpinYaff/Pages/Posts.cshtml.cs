@@ -474,11 +474,11 @@ public class PostsModel : ForumPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        // the delete button of the topic erases the topic
+        // like the delete in the moderation of the forum: the topic can be restored (Admin > Restore, an appeal)
         var result = await this.Get<ITopicService>().DeleteTopicAsync(
                          this.Get<ICurrentForumUser>(),
                          this.PageBoardContext.PageTopicID,
-                         true);
+                         false);
 
         if (!result.Succeeded)
         {

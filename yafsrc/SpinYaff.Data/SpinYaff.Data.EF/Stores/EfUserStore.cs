@@ -408,6 +408,9 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
         await BoardContext.Current.GetRepository<Bookmark>().DeleteAsync(x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<UserWarning>().DeleteAsync(x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<UserNote>().DeleteAsync(x => x.UserID == user.ID);
+
+        // the moderation actions about the user (the actions of a deleted moderator stay in the log)
+        await BoardContext.Current.GetRepository<ModerationAction>().DeleteAsync(x => x.UserID == user.ID);
         // the entries of the user stay (they are shown as entries of the guest): the log of a deleted spam bot
         // said why it was deleted, the entry was deleted with the user
         await BoardContext.Current.GetRepository<EventLog>().UpdateOnlyAsync(

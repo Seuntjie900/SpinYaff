@@ -80,6 +80,7 @@ class SpinYaff.Configuration.BoardSettings
     System.Boolean ShowGroupsProfile { get; set; }
     System.Boolean ShowGuestsInDetailedActiveList { get; set; }
     System.Boolean ShowMedals { get; set; }
+    System.Boolean ShowModeratorNamesInLog { get; set; }
     System.Boolean ShowMoved { get; set; }
     System.Boolean ShowPageGenerationTime { get; set; }
     System.Boolean ShowQuickAnswer { get; set; }
@@ -114,6 +115,7 @@ class SpinYaff.Configuration.BoardSettings
     System.Int32 AllowCreateTopicsSameName { get; set; }
     System.Int32 AllowedNumberOfUrls { get; set; }
     System.Int32 AllowedPollChoiceNumber { get; set; }
+    System.Int32 AppealDays { get; set; }
     System.Int32 AvatarHeight { get; set; }
     System.Int32 AvatarSize { get; set; }
     System.Int32 AvatarStyle { get; set; }
@@ -176,6 +178,7 @@ class SpinYaff.Configuration.BoardSettings
     System.Int32 ServerTimeCorrection { get; set; }
     System.Int32 ShowCalendarTo { get; set; }
     System.Int32 ShowHelpTo { get; set; }
+    System.Int32 ShowModerationLogTo { get; set; }
     System.Int32 ShowShareTopicTo { get; set; }
     System.Int32 ShowTeamTo { get; set; }
     System.Int32 ShowTopicsDefault { get; set; }
@@ -609,6 +612,12 @@ enum SpinYaff.Types.Constants.AchievementType
     Reputation = 6
     Topics = 2
 
+enum SpinYaff.Types.Constants.AppealStatus
+    Accepted = 2
+    None = 0
+    Open = 1
+    Rejected = 3
+
 enum SpinYaff.Types.Constants.AvatarStyle
     Bauhaus = 4
     Face = 7
@@ -771,11 +780,13 @@ enum SpinYaff.Types.Constants.ForumPages
     Members = 17
     MergeTopic = 120
     MessageHistory = 14
+    Moderate_Appeals = 127
     Moderate_CannedReplies = 123
     Moderate_Forums = 28
     Moderate_Moderate = 27
     Moderate_ReportedPosts = 29
     Moderate_UnapprovedPosts = 30
+    ModerationLog = 126
     MoveMessage = 13
     MyAccount = 42
     MyAchievements = 114
@@ -849,6 +860,21 @@ enum SpinYaff.Types.Constants.MessageTypes
     secondary = 5
     success = 3
     warning = 2
+
+enum SpinYaff.Types.Constants.ModerationActionType
+    DeletePost = 1
+    DeleteTopic = 3
+    EditPost = 10
+    LockTopic = 4
+    MergeTopic = 8
+    MovePost = 7
+    MoveTopic = 6
+    RestorePost = 2
+    SplitTopic = 9
+    Suspend = 12
+    UnlockTopic = 5
+    Unsuspend = 13
+    Warn = 11
 
 enum SpinYaff.Types.Constants.ReactionType
     Hooray = 4
@@ -1829,6 +1855,16 @@ interface SpinYaff.Types.Interfaces.Services.IMemberQueryService
 interface SpinYaff.Types.Interfaces.Services.IMessageReportService
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> ReportAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId, System.String reportText)
 
+interface SpinYaff.Types.Interfaces.Services.IModerationLog
+    System.Boolean CanAppeal(SpinYaff.Types.Models.ModerationAction action, System.Int32 userId)
+    System.Threading.Tasks.Task MarkNotificationsReadAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<SpinYaff.Types.Models.ModerationAction> AddAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Constants.ModerationActionType action, System.Int32? userId, SpinYaff.Types.Models.Topic topic = default, System.Int32? messageId = default, System.String reason = default, System.String details = default, System.Int32? itemId = default)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ModerationLogPage> GetDecidableAppealsAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ModerationLogPage> GetLogAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Boolean mine, System.Boolean openAppeals, System.Int32 pageIndex, System.Int32 pageSize)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> AppealAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 actionId, System.String text)
+    System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult> DecideAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 actionId, System.Boolean accept, System.String answer)
+    System.Threading.Tasks.Task<System.Boolean> CanDecideAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, SpinYaff.Types.Models.ModerationAction action)
+
 interface SpinYaff.Types.Interfaces.Services.IModerationService
     System.Threading.Tasks.Task<SpinYaff.Types.Models.Topic> GetMessageTopicAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
     System.Threading.Tasks.Task<SpinYaff.Types.Objects.ServiceResult<System.Boolean>> ApproveMessageAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 forumId, System.Int32 messageId)
@@ -2597,6 +2633,28 @@ class SpinYaff.Types.Models.MessageReported : SpinYaff.Types.Interfaces.Data.IEn
     System.String Message { get; set; }
     ctor()
 
+class SpinYaff.Types.Models.ModerationAction : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID, SpinYaff.Types.Interfaces.IHaveBoardID
+    System.DateTime Created { get; set; }
+    System.DateTime? Appealed { get; set; }
+    System.DateTime? Decided { get; set; }
+    System.Int32 Action { get; set; }
+    System.Int32 AppealStatus { get; set; }
+    System.Int32 BoardID { get; set; }
+    System.Int32 ID { get; set; }
+    System.Int32 ModeratorID { get; set; }
+    System.Int32? DecidedBy { get; set; }
+    System.Int32? ForumID { get; set; }
+    System.Int32? ItemID { get; set; }
+    System.Int32? MessageID { get; set; }
+    System.Int32? TopicID { get; set; }
+    System.Int32? UserID { get; set; }
+    System.String Answer { get; set; }
+    System.String AppealText { get; set; }
+    System.String Details { get; set; }
+    System.String Reason { get; set; }
+    System.String Subject { get; set; }
+    ctor()
+
 class SpinYaff.Types.Models.Poll : SpinYaff.Types.Interfaces.Data.IEntity, SpinYaff.Types.Interfaces.Data.IHaveID
     SpinYaff.Types.Flags.PollFlags PollFlags { get; set; }
     System.DateTime? Closes { get; set; }
@@ -3106,12 +3164,14 @@ sealed class SpinYaff.Types.Notifications.NotificationType
 
 static class SpinYaff.Types.Notifications.NotificationTypeKeys
     const System.String AchievementUnlocked = Achievement.Unlocked
+    const System.String AppealDecided = Moderation.AppealDecided
     const System.String BecameFriends = Social.BecameFriends
     const System.String Created = Account.Created
     const System.String MedalAwarded = Medal.Awarded
     const System.String Mention = Forum.Mention
     const System.String MessageNeedsApproval = Moderation.MessageNeedsApproval
     const System.String MessageReported = Moderation.MessageReported
+    const System.String ModerationAction = Moderation.Action
     const System.String PasswordReset = Account.PasswordReset
     const System.String Quote = Forum.Quote
     const System.String RegisteredAdmin = Account.Registered.Admin
@@ -4542,6 +4602,14 @@ class SpinYaff.Types.Objects.Model.ReportedMessage
     System.String UserDisplayName { get; set; }
     System.String UserName { get; set; }
     System.String UserStyle { get; set; }
+    ctor()
+
+class SpinYaff.Types.Objects.ModerationLogPage
+    System.Collections.Generic.Dictionary<System.Int32, SpinYaff.Types.Models.Topic> Topics { get; set; }
+    System.Collections.Generic.Dictionary<System.Int32, SpinYaff.Types.Models.User> Users { get; set; }
+    System.Collections.Generic.HashSet<System.Int32> Decidable { get; set; }
+    System.Collections.Generic.List<SpinYaff.Types.Models.ModerationAction> Actions { get; set; }
+    System.Int64 Total { get; set; }
     ctor()
 
 class SpinYaff.Types.Objects.ModeratorsForums

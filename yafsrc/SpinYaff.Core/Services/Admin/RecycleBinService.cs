@@ -80,22 +80,7 @@ internal class RecycleBinService : IRecycleBinService, IHaveServiceLocator
             return false;
         }
 
-        var firstMessage = await this.GetRepository<Message>()
-                               .GetSingleAsync(m => m.TopicID == topicId && m.Position == 0);
-
-        if (firstMessage != null)
-        {
-            await this.GetRepository<Message>().RestoreAsync(topic.ForumID, topicId, firstMessage);
-        }
-
-        var flags = topic.TopicFlags;
-
-        flags.IsDeleted = false;
-
-        await this.GetRepository<Topic>().UpdateOnlyAsync(() => new Topic { Flags = flags.BitValue }, t => t.ID == topicId);
-
-        // the links of the moved topic in the old forums were deleted with it
-        await this.GetRepository<Topic>().UpdateOnlyAsync(() => new Topic { Flags = flags.BitValue }, t => t.TopicMovedID == topicId);
+        await this.GetRepository<Topic>().RestoreAsync(topic);
 
         return true;
     }
