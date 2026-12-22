@@ -165,6 +165,7 @@ class SpinYaff.Configuration.BoardSettings
     System.Int32 PostLatestFeedAccess { get; set; }
     System.Int32 PostsFeedAccess { get; set; }
     System.Int32 PostsPerPage { get; set; }
+    System.Int32 PrintTopicViewPermissions { get; set; }
     System.Int32 ProfileViewPermissions { get; set; }
     System.Int32 ReportPostPermissions { get; set; }
     System.Int32 ReportedSpammers { get; set; }
