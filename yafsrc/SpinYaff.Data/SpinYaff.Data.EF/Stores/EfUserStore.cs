@@ -938,11 +938,19 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
 
         var row = await (from u in context.Set<User>()
                          join r in context.Set<Rank>() on u.RankID equals r.ID
-                         from v in context.Set<VAccess>().Where(v => v.UserID == u.ID).DefaultIfEmpty()
                          where u.ID == userId && u.BoardID == boardId && (includeNonApproved || (u.Flags & 2) == 2)
-                         select new { User = u, Rank = r, Access = v }).FirstOrDefaultAsync();
+                         select new { User = u, Rank = r }).FirstOrDefaultAsync();
 
-        return row == null ? null : Tuple.Create(row.User, row.Rank, context.OrEmptyRow(row.Access));
+        if (row == null)
+        {
+            return null;
+        }
+
+        // an access row of the user (the admin flag of the groups is the same in all rows); joined with the view of
+        // all users the database computed the rights of all users for it (upstream YAF.NET c66951daf6)
+        var access = (await BoardContext.Current.GetRepository<VAccess>().GetUserAccessAsync(userId)).FirstOrDefault();
+
+        return Tuple.Create(row.User, row.Rank, context.OrEmptyRow(access));
     }
 
     /// <inheritdoc />

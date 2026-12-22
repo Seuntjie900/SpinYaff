@@ -95,6 +95,21 @@ internal class EfThanksStore(IRepository<Thanks> repository, IYafDbContextFactor
     }
 
     /// <inheritdoc />
+    public List<Tuple<Thanks, User>> MessagesGetThanksList(List<int> messageIds)
+    {
+        using var context = factory.CreateDbContext();
+
+        return
+        [
+            .. (from a in context.Set<Thanks>()
+                join b in context.Set<User>() on a.ThanksFromUserID equals b.ID
+                where messageIds.Contains(a.MessageID)
+                select new { Thanks = a, User = b }).AsEnumerable()
+                .Select(x => Tuple.Create(x.Thanks, x.User))
+        ];
+    }
+
+    /// <inheritdoc />
     public void RemoveMessageThanks(int fromUserId, int messageId)
     {
         repository.Delete(t => t.ThanksFromUserID == fromUserId && t.MessageID == messageId);

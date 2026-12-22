@@ -37,6 +37,11 @@ using SpinYaff.Types.Objects.Model;
 internal class Friends : IFriends, IHaveServiceLocator
 {
     /// <summary>
+    /// The users of the buddy list of the page user, see <see cref="IsBuddy"/>.
+    /// </summary>
+    private (int UserId, HashSet<int> BuddyIds)? buddyUserIds;
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="Friends"/> class.
     /// </summary>
     /// <param name="serviceLocator">
@@ -114,6 +119,8 @@ internal class Friends : IFriends, IHaveServiceLocator
     /// </summary>
     private void ClearCache(IForumActor actor, int userId)
     {
+        this.buddyUserIds = null;
+
         this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(actor.UserId));
         this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
     }
@@ -149,9 +156,15 @@ internal class Friends : IFriends, IHaveServiceLocator
             return true;
         }
 
-        var userBuddyList = this.GetRepository<Buddy>().Get(x => x.ToUserID == buddyUserId && x.FromUserID == actor.UserId);
+        // the users of the buddy list of the actor (also the requests), loaded once: a topic page asks for every post
+        // twice (upstream YAF.NET 718c2bd210)
+        if (this.buddyUserIds?.UserId != actor.UserId)
+        {
+            this.buddyUserIds = (actor.UserId,
+                [.. this.GetRepository<Buddy>().Get(x => x.FromUserID == actor.UserId).Select(x => x.ToUserID)]);
+        }
 
-        return !userBuddyList.NullOrEmpty();
+        return this.buddyUserIds.Value.BuddyIds.Contains(buddyUserId);
     }
 
     /// <inheritdoc />

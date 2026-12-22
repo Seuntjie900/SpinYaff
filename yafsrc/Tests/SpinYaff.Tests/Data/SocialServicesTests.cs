@@ -42,6 +42,7 @@ using SpinYaff.Types.Interfaces;
 using SpinYaff.Types.Interfaces.Data;
 using SpinYaff.Types.Interfaces.Services;
 using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Thanks, reputation, friends and the activity stream.
@@ -172,6 +173,51 @@ public class SocialServicesTests
         info.MessageID.Should().Be(this.message);
         info.UserReaction.Should().Be((int)ReactionType.Love);
         info.ReactionsHtml.Should().Be(html);
+    }
+
+    [Test]
+    [Description("The reactions of the posts of a page are loaded with one query and give the same box as each post on its own")]
+    public void Reactions_Loaded_For_Page_Test()
+    {
+        this.board.BoardSettings.ShowThanksDate = false;
+        this.board.Localization.Add("BUTTON", "REACTION_LIKE", "Like").Add("BUTTON", "REACTION_LOVE", "Love")
+            .Add("BUTTON", "BUTTON_REACT_TT", "Add a reaction");
+
+        var second = this.db.AddMessage(this.topic, this.bob);
+        var other = this.db.AddMessage(this.topic, this.bob);
+
+        this.Repository<Thanks>().AddMessageThanks(this.bob, this.alice, this.message);
+        this.Repository<Thanks>().AddMessageThanks(this.carol, this.alice, this.message, ReactionType.Like);
+        this.Repository<Thanks>().AddMessageThanks(this.alice, this.bob, other, ReactionType.Wow);
+
+        var single = this.board.Resolve<IReactions>();
+        var expected = new[] { this.message, second, other }.Select(m => single.ReactionsHtml(m, true)).ToList();
+
+        var page = this.board.Resolve<IReactions>();
+
+        CountQueries(
+                () => page.LoadReactions(
+                    [
+                        new PagedMessage { MessageID = this.message, ThanksNumber = 2 },
+                        new PagedMessage { MessageID = second, ThanksNumber = 0 }
+                    ]))
+            .Should().Be(1);
+
+        var queries = CountQueries(
+            () =>
+            {
+                page.ReactionsHtml(this.message, true).Should().Be(expected[0]);
+                page.ReactionsHtml(second, true).Should().Be(expected[1]);
+            });
+
+        queries.Should().Be(0, "the reactions of the page are loaded");
+
+        CountQueries(() => page.ReactionsHtml(other, true).Should().Be(expected[2]))
+            .Should().Be(1, "a post that is not on the page is loaded on its own");
+
+        CountQueries(() => page.LoadReactions([new PagedMessage { MessageID = second, ThanksNumber = 0 }]))
+            .Should().Be(0, "no post of the page has reactions");
+        CountQueries(() => page.ReactionsHtml(second, true).Should().Be(expected[1])).Should().Be(0);
     }
 
     [Test]
@@ -332,6 +378,35 @@ public class SocialServicesTests
     }
 
     [Test]
+    [Description("IsBuddy loads the buddy list of the page user once (a topic page asks for each post), a change loads it again")]
+    public void Friends_IsBuddy_Loads_Once_Test()
+    {
+        var friends = this.board.Resolve<IFriends>();
+
+        CountQueries(
+                () =>
+                {
+                    friends.IsBuddy(this.Me, this.bob).Should().BeFalse();
+                    friends.IsBuddy(this.Me, this.carol).Should().BeFalse();
+                    friends.IsBuddy(this.Me, this.bob).Should().BeFalse();
+                    friends.IsBuddy(this.Me, this.alice).Should().BeTrue("the page user is its own buddy");
+                })
+            .Should().Be(1);
+
+        friends.AddRequest(this.Me, this.bob);
+
+        friends.IsBuddy(this.Me, this.bob).Should().BeTrue("a sent request counts for IsBuddy");
+        friends.IsBuddy(this.Me, this.carol).Should().BeFalse();
+
+        this.LoginAs(this.bob);
+        friends.IsBuddy(this.Me, this.alice).Should().BeFalse("the list of another page user");
+
+        this.LoginAs(this.alice);
+        friends.Remove(this.Me, this.bob);
+        friends.IsBuddy(this.Me, this.bob).Should().BeFalse("the buddy was removed");
+    }
+
+    [Test]
     [Description("A request to someone who already asked you makes you friends immediately")]
     public void Friends_Mutual_Request_Test()
     {
@@ -473,5 +548,27 @@ public class SocialServicesTests
         this.board.PageUser.Name = user.Name;
         this.board.PageUser.DisplayName = user.DisplayName;
         this.board.PageUser.Activity = user.Activity;
+    }
+
+    /// <summary>
+    /// The number of SQL statements the action runs.
+    /// </summary>
+    private int CountQueries(Action action)
+    {
+        var count = 0;
+        var commands = this.db.Commands;
+        var previous = commands.BeforeExecute;
+        commands.BeforeExecute = _ => count++;
+
+        try
+        {
+            action();
+        }
+        finally
+        {
+            commands.BeforeExecute = previous;
+        }
+
+        return count;
     }
 }

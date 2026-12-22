@@ -306,7 +306,7 @@ internal class UserWarningService : IUserWarningService, IHaveServiceLocator
 
         var authorId = author.ID;
 
-        var access = await this.GetRepository<VAccess>().GetAsync(v => v.UserID == authorId);
+        var access = await this.GetRepository<VAccess>().GetUserAccessAsync(authorId);
 
         // admins are never warned, moderators only by admins
         if (access.Exists(v => v.IsAdmin > 0)

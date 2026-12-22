@@ -260,6 +260,8 @@ class SpinYaff.Core.Context.BoardContext : SpinYaff.Core.Context.UserPageBase, S
     System.Void Dispose()
     System.Void SessionNotify(System.String message, SpinYaff.Types.Constants.MessageTypes messageType)
     System.Void ShowConfirmModal(System.String title, System.String text, System.String yes, System.String no, System.String link)
+    const System.String CurrentBoardSettingsMetadata = SpinYaff.CurrentBoardSettings
+    const System.String PageProviderMetadata = SpinYaff.BoardContextPageProvider
     event System.EventHandler<System.EventArgs> AfterInit
     event System.EventHandler<System.EventArgs> BeforeInit
     event System.EventHandler<System.EventArgs> Unload
@@ -1986,6 +1988,7 @@ interface SpinYaff.Types.Interfaces.Services.IReactions
     SpinYaff.Types.Objects.ReactionInfo GetReactionInfo(System.Int32 messageId)
     System.String ReactionsHtml(System.Int32 messageId, System.Boolean canReact)
     System.Threading.Tasks.Task<System.Boolean> ReactAsync(SpinYaff.Types.Interfaces.Services.IForumActor actor, System.Int32 messageId, SpinYaff.Types.Constants.ReactionType reaction)
+    System.Void LoadReactions(System.Collections.Generic.IEnumerable<SpinYaff.Types.Objects.Model.PagedMessage> messages)
 
 interface SpinYaff.Types.Interfaces.Services.IRecycleBinService
     System.Collections.Generic.List<SpinYaff.Types.Objects.Model.PagedMessage> GetDeletedMessagesPaged(SpinYaff.Types.Interfaces.Services.IForumActor admin, System.Int32 pageIndex, System.Int32 pageSize)

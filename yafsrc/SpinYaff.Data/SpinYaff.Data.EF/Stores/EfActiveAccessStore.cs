@@ -53,7 +53,7 @@ internal class EfActiveAccessStore(IRepository<ActiveAccess> repository, IYafDbC
             return;
         }
 
-        var accessList = BoardContext.Current.GetRepository<VAccess>().Get(x => x.UserID == userId)
+        var accessList = BoardContext.Current.GetRepository<VAccess>().GetUserAccess(userId)
             .DistinctBy(a => new { a.UserID, a.ForumID }).ToList();
 
         var activeList = new List<ActiveAccess>();

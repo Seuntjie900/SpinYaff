@@ -38,6 +38,7 @@ using Lucene.Net.Analysis.Standard;
 
 using Microsoft.Extensions.Logging;
 
+using SpinYaff.Core.Model;
 using SpinYaff.Configuration;
 using SpinYaff.Core.Context;
 using SpinYaff.Types.Constants;
@@ -144,7 +145,7 @@ internal class DatabaseSearch(IServiceLocator serviceLocator) : ISearch, IHaveSe
                 return [];
             }
 
-            var (readable, moderated) = Access(this.GetRepository<VAccess>().Get(v => v.UserID == BoardContext.Current.PageUserID));
+            var (readable, moderated) = Access(this.GetRepository<VAccess>().GetUserAccess(BoardContext.Current.PageUserID));
 
             if (readable.Count == 0)
             {
@@ -345,7 +346,7 @@ internal class DatabaseSearch(IServiceLocator serviceLocator) : ISearch, IHaveSe
             return new Tuple<List<SearchMessage>, int>([], 0);
         }
 
-        var userAccess = await this.GetRepository<VAccess>().GetAsync(v => v.UserID == BoardContext.Current.PageUserID);
+        var userAccess = await this.GetRepository<VAccess>().GetUserAccessAsync(BoardContext.Current.PageUserID);
 
         // filter forum
         if (forumId > 0)

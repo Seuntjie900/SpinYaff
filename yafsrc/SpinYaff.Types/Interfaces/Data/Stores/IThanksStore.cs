@@ -106,6 +106,13 @@ internal interface IThanksStore
     List<Tuple<Thanks, User>> MessageGetThanksList(int messageId);
 
     /// <summary>
+    /// Gets the thanks of the posts with the users who gave them, with one query (upstream YAF.NET 8bd18506e3).
+    /// </summary>
+    /// <param name="messageIds">The message ids.</param>
+    /// <returns>The thanks of the posts, each with the user who gave it.</returns>
+    List<Tuple<Thanks, User>> MessagesGetThanksList(List<int> messageIds);
+
+    /// <summary>
     /// The message remove thanks.
     /// </summary>
     /// <param name="fromUserId">
