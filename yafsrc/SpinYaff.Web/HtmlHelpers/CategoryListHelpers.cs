@@ -52,13 +52,13 @@ public static class CategoryListHelpers
 
             if (item.ImageURL.IsNotSet())
             {
-                var forumIconNew = htmlHelper.Icon("comments", "text-success", "fas", "fa-2x");
+                var forumIconNew = htmlHelper.Icon("layer-group", "text-success", "fas", "fa-2x");
 
                 var forumIconNormal = htmlHelper
-                    .Icon("comments", "text-secondary", "fas", "fa-2x");
+                    .Icon("layer-group", "text-secondary", "fas", "fa-2x");
 
                 var forumIconLocked = htmlHelper.IconStack(
-                    "comments",
+                    "layer-group",
                     "text-secondary",
                     "lock",
                     "text-warning",

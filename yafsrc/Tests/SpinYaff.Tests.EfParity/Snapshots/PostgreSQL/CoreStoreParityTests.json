@@ -1016,7 +1016,7 @@
         "ForumID": 1,
         "Forum": "Test Forum",
         "Category": null,
-        "Icon": "comments",
+        "Icon": "layer-group",
         "ForumLink": null
       }
     ],
@@ -1040,7 +1040,7 @@
         "ForumID": 1,
         "Forum": "Test Forum",
         "Category": null,
-        "Icon": "comments",
+        "Icon": "layer-group",
         "ForumLink": null
       }
     ],

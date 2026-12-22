@@ -278,7 +278,7 @@ internal class EfForumStore(IRepository<Forum> repository, IYafDbContextFactory 
                     Forum = depth > 0
                         ? $"{string.Concat(Enumerable.Repeat("   ", depth - 1))} - {forum.Name}"
                         : forum.Name,
-                    Icon = "comments"
+                    Icon = "layer-group"
                 });
 
             foreach (var child in children[forum.ID])
@@ -307,7 +307,7 @@ internal class EfForumStore(IRepository<Forum> repository, IYafDbContextFactory 
                where category.BoardID == repository.BoardID && category.ID == categoryId && (category.Flags & 1) == 1 &&
                      forum.ParentID == null
                orderby forum.SortOrder, forum.ID
-               select new ForumSorted { ForumID = forum.ID, Forum = forum.Name, Icon = "comments" }
+               select new ForumSorted { ForumID = forum.ID, Forum = forum.Name, Icon = "layer-group" }
         ];
     }
 
@@ -695,7 +695,7 @@ internal class EfForumStore(IRepository<Forum> repository, IYafDbContextFactory 
                 // text, the select encodes it
                 Forum = forum.ParentID.HasValue ? $" - {forum.ForumName}" : forum.ForumName,
                 ForumID = forum.ForumID,
-                Icon = "comments",
+                Icon = "layer-group",
                 ForumLink = BoardContext.Current.Get<ILinkBuilder>().GetForumLink(forum.ForumID, forum.ForumName)
             })];
     }

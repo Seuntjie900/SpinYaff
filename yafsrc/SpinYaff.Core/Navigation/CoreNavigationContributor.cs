@@ -114,7 +114,7 @@ internal class CoreNavigationContributor(IServiceLocator serviceLocator) : INavi
         yield return Admin(AdminSettings, 10, ForumPages.Admin_BoardAnnouncement, "admin_BoardAnnouncement", "bullhorn");
         yield return Admin(AdminSettings, 20, ForumPages.Admin_Settings, "admin_boardsettings", "cogs") with { CssClass = "dropdown" };
         yield return Admin(AdminSettings, 25, ForumPages.Admin_SettingsHistory, "ADMIN_SETTINGSHISTORY", "clock-rotate-left");
-        yield return Admin(AdminSettings, 30, ForumPages.Admin_Forums, "admin_forums", "comments", ForumPages.Admin_EditForum, ForumPages.Admin_EditCategory);
+        yield return Admin(AdminSettings, 30, ForumPages.Admin_Forums, "admin_forums", "layer-group", ForumPages.Admin_EditForum, ForumPages.Admin_EditCategory);
         yield return Admin(AdminSettings, 40, ForumPages.Admin_ReplaceWords, "admin_replacewords", "spell-check");
         yield return Admin(AdminSettings, 50, ForumPages.Admin_BBCodes, "admin_bbcode", "plug", ForumPages.Admin_EditBBCode);
 
