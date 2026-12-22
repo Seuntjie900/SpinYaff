@@ -114,7 +114,7 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
                              EmailTemplate = "TOPICPOST",
                              EmailSubjectPage = "COMMON",
                              EmailSubjectTag = "TOPIC_NOTIFICATION_SUBJECT",
-                             Icon = "comments"
+                             Icon = "layer-group"
                          };
 
         yield return new NotificationType

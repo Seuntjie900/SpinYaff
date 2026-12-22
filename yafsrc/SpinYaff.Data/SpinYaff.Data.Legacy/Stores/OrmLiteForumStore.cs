@@ -279,7 +279,7 @@ internal class OrmLiteForumStore : IForumStore
                     Forum = depth > 0
                         ? $"{string.Concat(Enumerable.Repeat("\u00A0\u00A0\u00A0", depth - 1))} - {forum.Name}"
                         : forum.Name,
-                    Icon = "comments"
+                    Icon = "layer-group"
                 });
 
             foreach (var child in children[forum.ID])
@@ -315,7 +315,7 @@ internal class OrmLiteForumStore : IForumStore
             forum =>
             {
                 // import the row into the destination
-                var item = new ForumSorted { ForumID = forum.ID, Forum = forum.Name, Icon = "comments" };
+                var item = new ForumSorted { ForumID = forum.ID, Forum = forum.Name, Icon = "layer-group" };
 
                 sortedList.Add(item);
             });
@@ -759,7 +759,7 @@ internal class OrmLiteForumStore : IForumStore
                 // text, the select encodes it
                 Forum = forum.ParentID.HasValue ? $" - {forum.ForumName}" : forum.ForumName,
                 ForumID = forum.ForumID,
-                Icon = "comments",
+                Icon = "layer-group",
                 ForumLink = BoardContext.Current.Get<ILinkBuilder>().GetForumLink(forum.ForumID, forum.ForumName)
             })];
     }
