@@ -98,7 +98,9 @@ public sealed class TestBoardContext : IDisposable
         // a dedicated HttpContext per test keeps contexts from leaking between tests
         builder.RegisterInstance(new FixedHttpContextAccessor(this.HttpContext)).As<IHttpContextAccessor>();
         builder.RegisterType<BoardContextPageProvider>().AsSelf().SingleInstance();
-        builder.Register(c => c.Resolve<BoardContextPageProvider>().Instance).ExternallyOwned();
+        builder.Register(c => c.Resolve<BoardContextPageProvider>().Instance)
+            .WithMetadata(BoardContext.PageProviderMetadata, true)
+            .ExternallyOwned();
 
         builder.RegisterInstance(this.Localization).As<ILocalization>();
         builder.RegisterInstance(this.Cache).As<IDataCache>().As<IObjectStore>();
@@ -145,6 +147,8 @@ public sealed class TestBoardContext : IDisposable
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Posting.TopicService>().As<ITopicService>()
                 .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.ForumExpertsService>().As<IForumExpertsService>()
+                .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Queries.TopicQueryService>().As<ITopicQueryService>()
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Queries.ForumQueryService>().As<IForumQueryService>()
@@ -177,6 +181,10 @@ public sealed class TestBoardContext : IDisposable
             builder.RegisterType<Core.Services.Moderation.UserWarningService>().As<IUserWarningService>()
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Moderation.UserNoteService>().As<IUserNoteService>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Services.Moderation.ModerationLogService>().As<IModerationLog>()
+                .InstancePerLifetimeScope();
+            builder.RegisterType<Core.Notifications.ModerationNotificationRenderer>().AsSelf().As<SpinYaff.Types.Notifications.INotificationRenderer>()
                 .InstancePerLifetimeScope();
             builder.RegisterType<Core.Services.Moderation.CannedReplyService>().As<ICannedReplyService>()
                 .InstancePerLifetimeScope();

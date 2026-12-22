@@ -135,6 +135,13 @@ public class HostSettingsModel : AdminPage
     public List<SelectListItem> MembersListViewPermissionsList { get; set; }
 
     /// <summary>
+    /// Gets or sets the print topic view permissions list.
+    /// </summary>
+    /// <value>The print topic view permissions list.</value>
+    [BindProperty]
+    public List<SelectListItem> PrintTopicViewPermissionsList { get; set; }
+
+    /// <summary>
     /// Gets or sets the active users view permissions list.
     /// </summary>
     /// <value>The active users view permissions list.</value>
@@ -173,6 +180,11 @@ public class HostSettingsModel : AdminPage
     /// Gets or sets who sees the Calendar page.
     /// </summary>
     public List<SelectListItem> ShowCalendarToList { get; set; }
+
+    /// <summary>
+    /// Gets or sets the list of who sees the moderation log.
+    /// </summary>
+    public List<SelectListItem> ShowModerationLogToList { get; set; }
 
     /// <summary>
     /// Gets or sets the editor enter mode list.
@@ -276,29 +288,40 @@ public class HostSettingsModel : AdminPage
     }
 
     /// <summary>
-    /// Resets the Complete Cache
+    /// Clears the complete cache of the current board
     /// </summary>
-    public Task<IActionResult> OnPostResetCacheAllAsync()
+    public Task<IActionResult> OnPostResetCacheBoardAsync()
     {
-        // clear all cache keys
+        // clear all cache keys of the current board
         this.Get<IObjectStore>().Clear();
         this.Get<IDataCache>().Clear();
 
-        return this.CacheClearedAsync();
+        return this.CacheClearedAsync("CACHE_CLEARED_BOARD");
+    }
+
+    /// <summary>
+    /// Clears the complete cache of all boards
+    /// </summary>
+    public Task<IActionResult> OnPostResetCacheAllBoardsAsync()
+    {
+        this.Get<IDataCache>().ClearAllBoards();
+
+        return this.CacheClearedAsync("CACHE_CLEARED_ALL_BOARDS");
     }
 
     /// <summary>
     /// Shows the page again after a cache was cleared, with a message (nothing was shown).
     /// </summary>
+    /// <param name="messageTag">The text of the message (<c>CACHE_CLEARED</c> when a single cache was cleared).</param>
     /// <returns>Microsoft.AspNetCore.Mvc.IActionResult.</returns>
-    private async Task<IActionResult> CacheClearedAsync()
+    private async Task<IActionResult> CacheClearedAsync(string messageTag = "CACHE_CLEARED")
     {
         // the timeouts are shown as they are saved, not as they were posted
         this.ModelState.Clear();
 
         await this.BindDataAsync(this.Input.LastTabId);
 
-        return this.PageBoardContext.Notify(this.GetText("ADMIN_HOSTSETTINGS", "CACHE_CLEARED"), MessageTypes.success);
+        return this.PageBoardContext.Notify(this.GetText("ADMIN_HOSTSETTINGS", messageTag), MessageTypes.success);
     }
 
     /// <summary>
@@ -421,8 +444,8 @@ public class HostSettingsModel : AdminPage
         // the generated avatars of the old style are cached (one hour), a new style is shown at once
         var avatarStyleChanged = this.PageBoardContext.BoardSettings.AvatarStyle != oldAvatarStyle;
 
-        // save the settings to the database
-        this.Get<BoardSettingsService>().SaveRegistry(this.PageBoardContext.BoardSettings);
+        // save the settings to the database (the changed values are kept in the settings history)
+        this.Get<BoardSettingsService>().SaveRegistry(this.PageBoardContext.BoardSettings, nameof(ForumPages.Admin_HostSettings));
 
         if (avatarStyleChanged && this.HttpContext.RequestServices.GetService(typeof(IOutputCacheStore)) is IOutputCacheStore outputCache)
         {
@@ -460,12 +483,14 @@ public class HostSettingsModel : AdminPage
         this.ReportPostPermissionsList = dropDownLists;
         this.ProfileViewPermissionsList = dropDownLists;
         this.MembersListViewPermissionsList = dropDownLists;
+        this.PrintTopicViewPermissionsList = dropDownLists;
         this.ActiveUsersViewPermissionsList = dropDownLists;
         this.SearchPermissionsList = dropDownLists;
         this.ShowHelpToList = dropDownLists;
         this.ShowTeamToList = dropDownLists;
         this.ShowShareTopicToList = dropDownLists;
         this.ShowCalendarToList = dropDownLists;
+        this.ShowModerationLogToList = dropDownLists;
 
         this.SpamServiceTypeList = [
             new SelectListItem(this.GetText("ADMIN_COMMON", "DISABLED"), "0"),

@@ -394,19 +394,13 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
         var numPostsCount = (await repository.CountAsync(m => m.TopicID == message.TopicID && (m.Flags & 8) != 8))
             .ToType<int>();
 
-        // -- update Topic table with info about last post in topic
         await BoardContext.Current.GetRepository<Topic>().UpdateOnlyAsync(
-            () => new Topic
-            {
-                LastPosted = message.Posted,
-                LastMessageID = message.ID,
-                LastUserID = message.UserID,
-                LastUserName = message.UserName,
-                LastUserDisplayName = message.UserDisplayName,
-                LastMessageFlags = flags.BitValue,
-                NumPosts = numPostsCount
-            },
+            () => new Topic { NumPosts = numPostsCount },
             x => x.ID == message.TopicID);
+
+        // -- the last post of the topic: the approved post only if no newer post was approved before (an older post
+        // that waited for the approval became the last post although newer posts were shown)
+        await BoardContext.Current.GetRepository<Topic>().UpdateLastPostAsync(message.TopicID);
 
         // the search index has the flags of the post (not approved posts are only found by moderators)
         await this.UpdateSearchIndexAsync(message, forumId, flags.BitValue);
@@ -758,46 +752,33 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
                              .MaxAsync(m => (DateTime?)m.Edited);
         }
 
-        if (lastEdited.HasValue)
-        {
-            // -- MySQL saves whole seconds: an edit in the same second as the newest version gets the next second
-            var edited = DateTime.UtcNow;
+        // -- the replaced version goes into the history with the time it was written (the post or the last edit), the
+        // -- user who wrote it and the reason of that edit: a version is valid from its time until the time of the next
+        // -- version (the current text from Message.Edited on; upstream YAF.NET f0aac3b15c)
+        var versionTime = originalMessage.Edited is { } lastEdit && lastEdit > originalMessage.Posted
+                              ? lastEdit
+                              : originalMessage.Posted;
 
-            if (edited < lastEdited.Value.AddSeconds(1))
+        var isOriginal = versionTime == originalMessage.Posted;
+
+        // -- MySQL saves whole seconds: a version in the same second as the newest version gets the next second
+        if (lastEdited.HasValue && versionTime < lastEdited.Value.AddSeconds(1))
+        {
+            versionTime = lastEdited.Value.AddSeconds(1);
+        }
+
+        await BoardContext.Current.GetRepository<MessageHistory>().InsertAsync(
+            new MessageHistory
             {
-                edited = lastEdited.Value.AddSeconds(1);
-            }
-
-            // -- insert current message variant - use OriginalMessage in future
-            await BoardContext.Current.GetRepository<MessageHistory>().InsertAsync(
-                new MessageHistory
-                {
-                    MessageID = originalMessage.ID,
-                    Message = originalMessage.MessageText,
-                    IP = originalMessage.IP,
-                    Edited = edited,
-                    EditedBy = editedBy,
-                    EditReason = reasonOfEdit,
-                    IsModeratorChanged = originalMessage.IsModeratorChanged.Value,
-                    Flags = originalMessage.Flags
-                });
-        }
-        else
-        {
-            // -- save original message in the history if this is the first edit
-            await BoardContext.Current.GetRepository<MessageHistory>().InsertAsync(
-                new MessageHistory
-                {
-                    MessageID = originalMessage.ID,
-                    Message = originalMessage.MessageText,
-                    IP = originalMessage.IP,
-                    Edited = originalMessage.Posted,
-                    EditedBy = originalMessage.UserID,
-                    EditReason = null,
-                    IsModeratorChanged = originalMessage.IsModeratorChanged.Value,
-                    Flags = originalMessage.Flags
-                });
-        }
+                MessageID = originalMessage.ID,
+                Message = originalMessage.MessageText,
+                IP = originalMessage.IP,
+                Edited = versionTime,
+                EditedBy = isOriginal ? originalMessage.UserID : originalMessage.EditedBy ?? originalMessage.UserID,
+                EditReason = isOriginal ? null : originalMessage.EditReason,
+                IsModeratorChanged = originalMessage.IsModeratorChanged ?? false,
+                Flags = originalMessage.Flags
+            });
 
         await repository.UpdateOnlyAsync(
             () => new Message
@@ -1168,7 +1149,7 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
                 }
             }
 
-            // -- update ReplyTo
+            // -- update ReplyTo: the replies of the erased message become replies of the first message
             var replyMessage = await repository.GetSingleAsync(
                 x => x.TopicID == topicId && x.Position == 0 && x.ID != message.ID);
 
@@ -1176,7 +1157,7 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
             {
                 await repository.UpdateOnlyAsync(
                     () => new Message { ReplyTo = replyMessage.ID },
-                    x => x.TopicID == topicId && x.ID == message.ID);
+                    x => x.TopicID == topicId && x.ReplyTo == message.ID);
 
                 // -- fix Reply To if equal with MessageID
                 await repository.UpdateOnlyAsync(

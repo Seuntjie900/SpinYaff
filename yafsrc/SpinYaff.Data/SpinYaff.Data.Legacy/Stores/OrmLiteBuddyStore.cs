@@ -150,7 +150,10 @@ internal class OrmLiteBuddyStore : IBuddyStore
     /// <inheritdoc />
     public void Remove(int fromUserId, int toUserId)
     {
-        repository.Delete(x => x.FromUserID == fromUserId && x.ToUserID == toUserId);
+        // a friendship is stored for both members: the other member listed the removed friend still as a friend
+        repository.Delete(
+            x => x.FromUserID == fromUserId && x.ToUserID == toUserId
+                 || x.FromUserID == toUserId && x.ToUserID == fromUserId);
     }
 
     /// <inheritdoc />

@@ -131,7 +131,8 @@ internal class AttachmentService : IAttachmentService, IHaveServiceLocator
     {
         var userId = actor.UserId;
 
-        return this.GetRepository<Attachment>().GetPaged(a => a.UserID == userId, pageIndex, pageSize);
+        // without the file data (attachments stored in the database: the files of the whole page were loaded)
+        return this.GetRepository<Attachment>().GetByUserPaged(userId, pageIndex, pageSize);
     }
 
     /// <inheritdoc />

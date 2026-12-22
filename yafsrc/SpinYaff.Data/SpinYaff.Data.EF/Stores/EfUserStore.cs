@@ -31,6 +31,7 @@ using System;
 using System.Collections.Generic;
 using System.Dynamic;
 using System.IO;
+using System.Linq.Expressions;
 using System.Threading.Tasks;
 
 using Microsoft.AspNetCore.Hosting;
@@ -127,6 +128,22 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
     {
         return repository.CountAsync(u =>
             u.BoardID == boardId && (u.Flags & 4) != 4 && (u.Flags & 32) != 32 && (u.Flags & 2) == 2);
+    }
+
+    /// <inheritdoc />
+    public List<string> GetMemberInitials(int boardId)
+    {
+        using var context = factory.CreateDbContext();
+
+        var members = context.Set<User>().Where(
+            u => u.BoardID == boardId && (u.Flags & 2) == 2 && u.ProviderUserKey != null && (u.Flags & 4) != 4 &&
+                 (u.Flags & 32) != 32);
+
+        // select distinct substring(...): the database returns the distinct characters only
+        var names = members.Select(u => u.Name.Substring(0, 1)).Distinct().ToList();
+        var displayNames = members.Select(u => u.DisplayName.Substring(0, 1)).Distinct().ToList();
+
+        return [.. names.Union(displayNames).Where(c => c.IsSet()).Distinct()];
     }
 
     /// <inheritdoc />
@@ -391,7 +408,14 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
         await BoardContext.Current.GetRepository<Bookmark>().DeleteAsync(x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<UserWarning>().DeleteAsync(x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<UserNote>().DeleteAsync(x => x.UserID == user.ID);
-        await BoardContext.Current.GetRepository<EventLog>().DeleteAsync(x => x.UserID == user.ID);
+
+        // the moderation actions about the user (the actions of a deleted moderator stay in the log)
+        await BoardContext.Current.GetRepository<ModerationAction>().DeleteAsync(x => x.UserID == user.ID);
+        // the entries of the user stay (they are shown as entries of the guest): the log of a deleted spam bot
+        // said why it was deleted, the entry was deleted with the user
+        await BoardContext.Current.GetRepository<EventLog>().UpdateOnlyAsync(
+            () => new EventLog { UserID = null },
+            x => x.UserID == user.ID);
         await BoardContext.Current.GetRepository<PrivateMessage>().DeleteAsync(x => x.FromUserId == user.ID);
         await BoardContext.Current.GetRepository<PrivateMessage>().DeleteAsync(x => x.ToUserId == user.ID);
 
@@ -914,11 +938,19 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
 
         var row = await (from u in context.Set<User>()
                          join r in context.Set<Rank>() on u.RankID equals r.ID
-                         from v in context.Set<VAccess>().Where(v => v.UserID == u.ID).DefaultIfEmpty()
                          where u.ID == userId && u.BoardID == boardId && (includeNonApproved || (u.Flags & 2) == 2)
-                         select new { User = u, Rank = r, Access = v }).FirstOrDefaultAsync();
+                         select new { User = u, Rank = r }).FirstOrDefaultAsync();
 
-        return row == null ? null : Tuple.Create(row.User, row.Rank, context.OrEmptyRow(row.Access));
+        if (row == null)
+        {
+            return null;
+        }
+
+        // an access row of the user (the admin flag of the groups is the same in all rows); joined with the view of
+        // all users the database computed the rights of all users for it (upstream YAF.NET c66951daf6)
+        var access = (await BoardContext.Current.GetRepository<VAccess>().GetUserAccessAsync(userId)).FirstOrDefault();
+
+        return Tuple.Create(row.User, row.Rank, context.OrEmptyRow(access));
     }
 
     /// <inheritdoc />
@@ -1047,11 +1079,27 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
                 rows = rows.Where(x => x.u.Name.Contains(name) || x.u.DisplayName.Contains(name));
             }
         }
+        else if (startLetter == '#')
+        {
+            // the names that are listed under none of the letters
+            var noLetter = StartsWithNoneOf(BoardContext.Current.Get<ILocalization>().GetText("LANGUAGE", "CHARSET"));
+
+            if (noLetter is not null)
+            {
+                var users = context.Set<User>().Where(noLetter).Select(u => u.ID);
+
+                rows = rows.Where(x => users.Contains(x.u.ID));
+            }
+        }
         else
         {
-            var startsWith = startLetter == '#' ? string.Empty : startLetter.ToString();
+            // both cases, "like" is case-sensitive on PostgreSQL (and on SQLite for letters that aren't ASCII)
+            var upper = char.ToUpperInvariant(startLetter).ToString();
+            var lower = char.ToLowerInvariant(startLetter).ToString();
 
-            rows = rows.Where(x => x.u.Name.StartsWith(startsWith) || x.u.DisplayName.StartsWith(startsWith));
+            rows = rows.Where(
+                x => x.u.Name.StartsWith(upper) || x.u.Name.StartsWith(lower) || x.u.DisplayName.StartsWith(upper) ||
+                     x.u.DisplayName.StartsWith(lower));
         }
 
         // Remove Guests amd deleted
@@ -1135,5 +1183,37 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
                         TotalRows = total.Count()
                     }).OrmLitePage(pageIndex, pageSize)
         ];
+    }
+
+    /// <summary>
+    /// The users whose user name and display name start with none of the letters of the character set (the letter
+    /// "#" of the members list: digits, symbols and letters of other alphabets).
+    /// </summary>
+    /// <param name="charSet">The character set of the language (<c>LANGUAGE.CHARSET</c>, e.g. "ABC/#").</param>
+    /// <returns>The filter, or null without letters.</returns>
+    private static Expression<Func<User, bool>> StartsWithNoneOf(string charSet)
+    {
+        var user = Expression.Parameter(typeof(User), "u");
+        var startsWith = typeof(string).GetMethod(nameof(string.StartsWith), [typeof(string)])!;
+
+        // both cases, "like" is case-sensitive on PostgreSQL
+        var letters = charSet.Where(c => c is not '#' and not '/')
+            .SelectMany(c => new[] { char.ToUpperInvariant(c), char.ToLowerInvariant(c) }).Distinct()
+            .Select(c => c.ToString()).ToList();
+
+        if (letters.Count == 0)
+        {
+            return null;
+        }
+
+        Expression NoneOf(Expression column) =>
+            letters.Select(Expression (l) => Expression.Not(Expression.Call(column, startsWith, Expression.Constant(l))))
+                .Aggregate(Expression.AndAlso);
+
+        var body = Expression.OrElse(
+            NoneOf(Expression.Property(user, nameof(User.Name))),
+            NoneOf(Expression.Property(user, nameof(User.DisplayName))));
+
+        return Expression.Lambda<Func<User, bool>>(body, user);
     }
 }

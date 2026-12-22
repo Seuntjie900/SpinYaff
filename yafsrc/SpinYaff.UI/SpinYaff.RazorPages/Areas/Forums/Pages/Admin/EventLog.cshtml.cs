@@ -31,8 +31,6 @@ using StackTraceBeautify;
 using System.Collections.Generic;
 using System.Globalization;
 
-using FarsiLibrary.Core.Utils;
-
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 using SpinYaff.Core.Context;
@@ -113,10 +111,8 @@ public class EventLogModel : AdminPage
             var addressLink = this.HtmlEncode(
                 string.Format(this.PageBoardContext.BoardSettings.IPInfoPageURL, json.UserIP));
 
-            var textBgColor = this.PageBoardContext.PageUser.DarkMode ? "text-bg-dark" : "text-bg-light";
-
             var exceptionSource = json.ExceptionSource.IsSet() ?
-                                      $"""<span class="badge {textBgColor} m-1"><i class="fa-solid fa-code me-1"></i>{this.HtmlEncode(json.ExceptionSource)}</span>"""
+                                      $"""<span class="badge bg-body-tertiary text-body-emphasis border m-1"><i class="fa-solid fa-code me-1"></i>{this.HtmlEncode(json.ExceptionSource)}</span>"""
                                       : "";
 
             // the url of the request (path, query string) can contain any text
@@ -162,19 +158,8 @@ public class EventLogModel : AdminPage
     /// <returns>The icon name and the color (a theme color like danger).</returns>
     public static (string Icon, string Color) GetTypeIcon(int type)
     {
-        EventLogTypes eventType;
-
-        try
-        {
-            // find out of what type event log entry is
-            eventType = type.ToEnum<EventLogTypes>();
-        }
-        catch (Exception)
-        {
-            eventType = EventLogTypes.Information;
-        }
-
-        return eventType switch
+        // an unknown type gets the icon of the default branch
+        return (EventLogTypes)type switch
         {
             EventLogTypes.Error => ("radiation", "danger"),
             EventLogTypes.Debug or EventLogTypes.Warning or EventLogTypes.Trace or EventLogTypes.SqlError => (
@@ -295,54 +280,18 @@ public class EventLogModel : AdminPage
         var sinceDate = DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays);
         var toDate = DateTime.UtcNow;
 
-        var ci = this.Get<ILocalization>().Culture;
+        var persian = this.PageBoardContext.BoardSettings.UseFarsiCalender
+                      && this.Get<ILocalization>().Culture.IsFarsiCulture();
 
-        if (this.Input.SinceDate.IsSet())
+        // a value that is no date keeps the default
+        if (DateTimeHelper.TryReadDateField(this.Input.SinceDate, persian, this.Get<ILocalization>().Culture, out var since))
         {
-            if (this.PageBoardContext.BoardSettings.UseFarsiCalender && ci.IsFarsiCulture())
-            {
-                // a value that is no date keeps the default
-                try
-                {
-                    sinceDate = PersianDateConverter.ToGregorianDateTime(
-                        new PersianDate(this.Input.SinceDate.PersianNumberToEnglish()));
-                }
-                catch (Exception)
-                {
-                    // the default
-                }
-            }
-            else
-            {
-                if (DateTime.TryParse(this.Input.SinceDate, ci, DateTimeStyles.None, out var parsedSinceDate))
-                {
-                    sinceDate = parsedSinceDate;
-                }
-            }
+            sinceDate = since;
         }
 
-        if (this.Input.ToDate.IsSet())
+        if (DateTimeHelper.TryReadDateField(this.Input.ToDate, persian, this.Get<ILocalization>().Culture, out var to))
         {
-            if (this.PageBoardContext.BoardSettings.UseFarsiCalender && ci.IsFarsiCulture())
-            {
-                // a value that is no date keeps the default
-                try
-                {
-                    toDate = PersianDateConverter.ToGregorianDateTime(
-                        new PersianDate(this.Input.ToDate.PersianNumberToEnglish()));
-                }
-                catch (Exception)
-                {
-                    // the default
-                }
-            }
-            else
-            {
-                if (DateTime.TryParse(this.Input.ToDate, ci, DateTimeStyles.None, out var parsedToDate))
-                {
-                    toDate = parsedToDate;
-                }
-            }
+            toDate = to;
         }
 
         var (defaultSinceDate, defaultToDate) = this.GetDefaultDates();
@@ -372,20 +321,10 @@ public class EventLogModel : AdminPage
     /// <returns>The since date and the to date as they are shown in the fields.</returns>
     private (string SinceDate, string ToDate) GetDefaultDates()
     {
-        var ci = this.Get<ILocalization>().Culture;
-
-        if (this.PageBoardContext.BoardSettings.UseFarsiCalender && ci.IsFarsiCulture())
-        {
-            // the smallest persian date (1/01/02) was read as 1401/01/02 (2022)
-            return (
-                PersianDateConverter
-                    .ToPersianDate(DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays))
-                    .ToString("d"),
-                PersianDateConverter.ToPersianDate(PersianDate.Now).ToString("d"));
-        }
-
+        // the date fields of the browser show and send yyyy-MM-dd (a persian date was shown as an empty field)
         return (
-            DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays).ToString("yyyy-MM-dd"),
-            DateTime.UtcNow.Date.ToString("yyyy-MM-dd"));
+            DateTime.UtcNow.AddDays(-this.PageBoardContext.BoardSettings.EventLogMaxDays)
+                .ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
+            DateTime.UtcNow.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture));
     }
 }

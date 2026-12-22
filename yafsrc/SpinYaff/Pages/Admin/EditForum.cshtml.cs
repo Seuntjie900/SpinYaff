@@ -260,6 +260,7 @@ public class EditForumModel : AdminPage
 
         this.Input.AutoLockDays = forum.AutoLockDays;
         this.Input.AutoLockSolvedDays = forum.AutoLockSolvedDays;
+        this.Input.Versions = forum.Versions;
 
         this.Input.Styles = forum.Styles;
 
@@ -366,7 +367,8 @@ public class EditForumModel : AdminPage
                 this.AccessList)
                 {
                     AutoLockDays = this.Input.AutoLockDays,
-                    AutoLockSolvedDays = this.Input.AutoLockSolvedDays
+                    AutoLockSolvedDays = this.Input.AutoLockSolvedDays,
+                    Versions = this.Input.Versions
                 });
 
         return result.Succeeded

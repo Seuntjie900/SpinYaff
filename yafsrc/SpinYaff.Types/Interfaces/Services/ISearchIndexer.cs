@@ -98,4 +98,9 @@ public interface ISearchIndexer
     /// of the database keeps itself up to date: the index task has nothing to do (50-11).
     /// </summary>
     bool HasOwnIndex { get; }
+
+    /// <summary>
+    /// Gets a value indicating whether the search index exists (a provider without an own index always has one).
+    /// </summary>
+    bool IndexExists => true;
 }

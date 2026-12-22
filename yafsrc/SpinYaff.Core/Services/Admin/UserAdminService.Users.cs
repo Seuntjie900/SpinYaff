@@ -210,6 +210,13 @@ internal partial class UserAdminService
         {
             await this.GetRepository<User>().SuspendAsync(user.ID, suspend, reason, admin.UserId);
 
+            await this.Get<IModerationLog>().AddAsync(
+                admin,
+                ModerationActionType.Suspend,
+                user.ID,
+                reason: reason,
+                details: suspend.ToString("o", System.Globalization.CultureInfo.InvariantCulture));
+
             if (this.Get<BoardSettings>().LogUserSuspendedUnsuspended)
             {
                 this.Get<ILogger<UserAdminService>>().Log(
@@ -239,6 +246,8 @@ internal partial class UserAdminService
         foreach (var user in users.Select(u => u.Item1).Where(u => u.Suspended.HasValue))
         {
             await this.GetRepository<User>().SuspendAsync(user.ID);
+
+            await this.Get<IModerationLog>().AddAsync(admin, ModerationActionType.Unsuspend, user.ID);
 
             if (this.Get<BoardSettings>().LogUserSuspendedUnsuspended)
             {

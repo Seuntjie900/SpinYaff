@@ -50,7 +50,7 @@ internal interface IBannedIpStore
     /// The reason.
     /// </param>
     /// <param name="userId">
-    /// The user id.
+    /// The user who added the ban (shown as "reported by"), null for a ban of the automatic spam system.
     /// </param>
     /// <param name="boardId">
     /// The board Id.
@@ -58,5 +58,5 @@ internal interface IBannedIpStore
     /// <returns>
     /// The <see cref="bool"/>.
     /// </returns>
-    bool Save(int? id, string mask, string reason, int userId, int? boardId = null);
+    bool Save(int? id, string mask, string reason, int? userId, int? boardId = null);
 }

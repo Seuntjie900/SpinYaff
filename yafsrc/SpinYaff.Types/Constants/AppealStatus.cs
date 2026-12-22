@@ -22,58 +22,30 @@
  * under the License.
  */
 
-using System.ComponentModel;
-
-using System.Configuration;
-using System.Data;
-
-namespace SpinYaff.Types.Objects;
+namespace SpinYaff.Types.Constants;
 
 /// <summary>
-/// The settings property column.
+/// The appeal of a member against a moderation action (<see cref="SpinYaff.Types.Models.ModerationAction.AppealStatus"/>).
 /// </summary>
-[EditorBrowsable(EditorBrowsableState.Never)]
-public class SettingsPropertyColumn
+public enum AppealStatus
 {
     /// <summary>
-    /// The data type.
+    /// The member did not appeal.
     /// </summary>
-    public SqlDbType DataType { get; }
+    None = 0,
 
     /// <summary>
-    /// The settings.
+    /// The appeal waits for the decision of another moderator.
     /// </summary>
-    public SettingsProperty Settings { get; }
+    Open = 1,
 
     /// <summary>
-    /// The size.
+    /// The appeal was accepted (the action was undone where it can be undone).
     /// </summary>
-    public int Size { get; }
+    Accepted = 2,
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="SettingsPropertyColumn"/> class.
+    /// The appeal was rejected.
     /// </summary>
-    public SettingsPropertyColumn()
-    {
-        // empty for default constructor...
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="SettingsPropertyColumn"/> class.
-    /// </summary>
-    /// <param name="settings">
-    /// The settings.
-    /// </param>
-    /// <param name="dataType">
-    /// The data type.
-    /// </param>
-    /// <param name="size">
-    /// The size.
-    /// </param>
-    public SettingsPropertyColumn(SettingsProperty settings, SqlDbType dataType, int size)
-    {
-        this.DataType = dataType;
-        this.Settings = settings;
-        this.Size = size;
-    }
+    Rejected = 3
 }

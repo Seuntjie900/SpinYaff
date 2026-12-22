@@ -331,6 +331,17 @@ internal class HttpRuntimeCache : IDataCache
     }
 
     /// <summary>
+    /// Removes the cache items of all boards (also the items of a board that is not the current board).
+    /// </summary>
+    public void ClearAllBoards()
+    {
+        var keys = MemoryCache.Default.Select(item => item.Key)
+            .Where(key => key.StartsWith($"{Constants.Cache.YafCacheKey}$")).ToList();
+
+        keys.ForEach(key => MemoryCache.Default.Remove(key));
+    }
+
+    /// <summary>
     /// The create key.
     /// </summary>
     /// <param name="key">

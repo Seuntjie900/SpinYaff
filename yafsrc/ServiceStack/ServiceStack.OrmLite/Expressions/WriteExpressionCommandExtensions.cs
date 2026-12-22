@@ -334,6 +334,47 @@ internal static class WriteExpressionCommandExtensions
     }
 
     /// <summary>
+    /// The WHERE of all fields of a composite primary key, removed from the fields to update.
+    /// </summary>
+    private static string GetCompositeKeyWhereExpression<T>(this IOrmLiteDialectProvider dialectProvider,
+        ModelDefinition modelDef, Dictionary<string, object> updateFields, out object[] args)
+    {
+        // the row of a composite key is found by all its fields, each one is removed from the fields to update
+        var where = new List<string>();
+        var values = new List<object>();
+        foreach (var fieldDef in modelDef.FieldDefinitions)
+        {
+            if (!fieldDef.IsPrimaryKey)
+            {
+                continue;
+            }
+
+            var key = updateFields.Keys.FirstOrDefault(
+                k => k.Equals(fieldDef.Name, StringComparison.OrdinalIgnoreCase)
+                     || fieldDef.Alias != null && k.Equals(fieldDef.Alias, StringComparison.OrdinalIgnoreCase));
+
+            if (key == null || updateFields[key] == null)
+            {
+                throw new NotSupportedException(
+                    $"UpdateOnly<{typeof(T).Name}> requires a '{fieldDef.Name}' Primary Key Value");
+            }
+
+            where.Add(dialectProvider.GetQuotedColumnName(fieldDef.FieldName) + " = {" + values.Count + "}");
+            values.Add(updateFields[key]);
+            updateFields.Remove(key);
+        }
+
+        if (modelDef.RowVersion != null && updateFields.TryGetValue(ModelDefinition.RowVersionName, out var rowVersion))
+        {
+            where.Add(dialectProvider.GetRowVersionColumn(modelDef.RowVersion) + " = {" + values.Count + "}");
+            values.Add(rowVersion);
+        }
+
+        args = [.. values];
+        return "(" + string.Join(" AND ", where) + ")";
+    }
+
+    /// <summary>
     /// Gets the update only where expression.
     /// </summary>
     /// <typeparam name="T">The Model</typeparam>
@@ -352,6 +393,11 @@ internal static class WriteExpressionCommandExtensions
             throw new NotSupportedException($"'{typeof(T).Name}' does not have a primary key");
         }
 
+        if (modelDef.HasCompositePrimaryKey)
+        {
+            return dialectProvider.GetCompositeKeyWhereExpression<T>(modelDef, updateFields, out args);
+        }
+
         var idValue = updateFields.TryRemove(pkField.Name, out var nameValue)
                           ? nameValue
                           : pkField.Alias != null && updateFields.TryRemove(pkField.Alias, out var aliasValue)
@@ -360,14 +406,20 @@ internal static class WriteExpressionCommandExtensions
 
         if (idValue == null)
         {
-            var caseInsensitiveMap =
-                new Dictionary<string, object>(updateFields, StringComparer.InvariantCultureIgnoreCase);
-            idValue = caseInsensitiveMap.TryRemove(pkField.Name, out nameValue)
-                          ? nameValue
-                          : pkField.Alias != null && caseInsensitiveMap.TryRemove(pkField.Alias, out aliasValue)
-                              ? aliasValue
-                              : new NotSupportedException(
-                                  $"UpdateOnly<{typeof(T).Name}> requires a '{pkField.Name}' Primary Key Value");
+            // the key in another case is removed from the fields (it was removed from a copy and updated too), a
+            // missing key throws (the exception was the value of the key)
+            var key = updateFields.Keys.FirstOrDefault(
+                          k => k.Equals(pkField.Name, StringComparison.OrdinalIgnoreCase)
+                               || pkField.Alias != null && k.Equals(pkField.Alias, StringComparison.OrdinalIgnoreCase));
+
+            if (key == null || updateFields[key] == null)
+            {
+                throw new NotSupportedException(
+                    $"UpdateOnly<{typeof(T).Name}> requires a '{pkField.Name}' Primary Key Value");
+            }
+
+            idValue = updateFields[key];
+            updateFields.Remove(key);
         }
 
         if (modelDef.RowVersion == null || !updateFields.TryGetValue(ModelDefinition.RowVersionName, out var rowVersion))

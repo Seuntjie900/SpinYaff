@@ -62,7 +62,7 @@ internal class ForumActorFactory : IForumActorFactory, IHaveServiceLocator
 
         // the same rules as the page load (over the access view the ActiveAccess rows are built from):
         // admin = host admin or an admin group, moderator = a moderator access mask in any forum
-        var access = this.GetRepository<VAccess>().Get(v => v.UserID == userId);
+        var access = this.GetRepository<VAccess>().GetUserAccess(userId);
 
         var isAdmin = user.UserFlags.IsHostAdmin || access.Exists(v => v.IsAdmin > 0);
         var isModeratorInAnyForum = access.Exists(v => v.IsModerator > 0 || v.ModeratorAccess > 0);

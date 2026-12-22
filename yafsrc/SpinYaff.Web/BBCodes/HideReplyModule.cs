@@ -73,9 +73,9 @@ public class HideReplyModule : BBCodeControl
         }
 
         if (this.DisplayUserID == userId ||
-            this.GetRepository<Message>().RepliedTopic(PageContext.PageTopicID, userId))
+            this.GetRepository<Message>().RepliedTopic(this.MessageTopicId(), userId))
         {
-            // Show hidden content if user is the poster or have thanked the poster.
+            // Show hidden content if user is the poster or has replied in the topic of the message.
             shownContent = hiddenContent;
         }
 

@@ -83,6 +83,8 @@ internal interface IPageLoadStore
     /// <param name="messageId">The message id.</param>
     /// <param name="isCrawler">Whether the request is from a crawler.</param>
     /// <param name="doNotTrack">Whether the user is not tracked.</param>
+    /// <param name="keepLocation">Whether the request is no visit of a page (e.g. an api request of a script): only
+    /// the last activity of the user is updated, the page, forum and topic stay.</param>
     /// <returns>The page load data.</returns>
     Tuple<PageLoad, User, Category, Forum, Topic, Message> GetPageLoad(
         string sessionId,
@@ -101,7 +103,8 @@ internal interface IPageLoadStore
         int? topicId,
         int? messageId,
         bool isCrawler,
-        bool doNotTrack);
+        bool doNotTrack,
+        bool keepLocation = false);
 
     /// <summary>
     /// Gets the topics for the digest mail.

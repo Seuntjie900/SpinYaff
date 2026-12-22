@@ -71,6 +71,9 @@ internal class InitializeDb : IHaveServiceLocator
     /// Only one request installs the extensions.
     /// </summary>
     private readonly static SemaphoreSlim ExtensionsInstallLock = new(1, 1);
+    /// Only one request upgrades the database, the requests that arrive while it runs wait for it.
+    /// </summary>
+    private readonly static SemaphoreSlim UpgradeLock = new(1, 1);
 
     /// <summary>
     /// Initializes a new instance of the <see cref="InitializeDb"/> class.
@@ -163,9 +166,7 @@ internal class InitializeDb : IHaveServiceLocator
             {
                 case DbVersionType.Upgrade:
                     // Run Auto Upgrade
-                    // from the scope of the request: the upgrade uses the identity services of the request
-                    // (e.g. the role manager), the middleware has the service locator of the application
-                    await BoardContext.Current.ServiceLocator.Get<UpgradeService>().UpgradeAsync();
+                    await this.UpgradeAsync(context);
                     break;
                 case DbVersionType.NewInstall:
                     // fake the board settings
@@ -173,6 +174,14 @@ internal class InitializeDb : IHaveServiceLocator
                     response.Redirect(this.Get<BoardConfiguration>().Area.IsSet()
                         ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
                         : "/Install/Install");
+                    return;
+                case DbVersionType.Newer:
+                    // the pages failed with sql errors of missing or changed columns, an upgrade can't be undone
+                    context.Session.SetString(
+                        "StartupException",
+                        $"The database belongs to a newer version of SpinYaff (database version {this.GetRepository<Registry>().GetCurrentVersion()}, this SpinYaff {this.Get<BoardInfo>().AppVersionName} needs version {this.Get<BoardInfo>().AppVersion}). This version can't use it: run the forum with the version the database was upgraded to, or restore a backup of the database from before the upgrade.");
+
+                    response.Redirect(ForumPages.Error.GetPageName());
                     return;
             }
 
@@ -225,6 +234,37 @@ internal class InitializeDb : IHaveServiceLocator
         finally
         {
             ExtensionsInstallLock.Release();
+        }
+    }
+
+    /// <summary>
+    /// Upgrades the database. Only one request does it: the upgrade of a big forum takes minutes, a second one at the
+    /// same time (another visitor, a reload of the page) fails with deadlocks or changes the tables twice.
+    /// </summary>
+    /// <param name="context">The context.</param>
+    /// <returns>A task that represents the upgrade.</returns>
+    private async Task UpgradeAsync(HttpContext context)
+    {
+        await UpgradeLock.WaitAsync(context.RequestAborted);
+
+        try
+        {
+            // upgraded by the request that had the lock before (the cached version can be the old one)
+            this.Get<IDataCache>().Remove(Constants.Cache.Version);
+
+            if (this.GetRepository<Registry>().ValidateVersion(this.Get<BoardInfo>().AppVersion)
+                != DbVersionType.Upgrade)
+            {
+                return;
+            }
+
+            // from the scope of the request: the upgrade uses the identity services of the request
+            // (e.g. the role manager), the middleware has the service locator of the application
+            await BoardContext.Current.ServiceLocator.Get<UpgradeService>().UpgradeAsync();
+        }
+        finally
+        {
+            UpgradeLock.Release();
         }
     }
 

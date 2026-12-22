@@ -113,7 +113,8 @@ internal class GeneralModule : BaseModule
         // BoardContext registration...
         builder.RegisterType<BoardContextPageProvider>().AsSelf().As<IReadOnlyProvider<BoardContext>>().SingleInstance()
             .PreserveExistingDefaults();
-        builder.Register((k) => k.Resolve<IComponentContext>().Resolve<BoardContextPageProvider>().Instance)
+        builder.Register((k) => k.Resolve<BoardContextPageProvider>().Instance)
+            .WithMetadata(BoardContext.PageProviderMetadata, true)
             .ExternallyOwned().PreserveExistingDefaults();
 
         // cache bindings.

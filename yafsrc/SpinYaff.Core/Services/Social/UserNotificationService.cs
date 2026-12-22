@@ -33,6 +33,7 @@ using SpinYaff.Types.Attributes;
 using SpinYaff.Types.EventProxies;
 using SpinYaff.Types.Interfaces.Events;
 using SpinYaff.Types.Models;
+using SpinYaff.Types.Notifications;
 
 /// <summary>
 /// The notifications of a user (moved from the notification page).
@@ -107,26 +108,60 @@ internal class UserNotificationService : IUserNotificationService, IHaveServiceL
         var userId = actor.UserId;
 
         // the notifications of another user, of the unlocked achievements and of the types without activity flags
-        var activities = await this.GetRepository<Activity>().GetPagedAsync(
-                             a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536 || (a.Flags == 0 && a.TypeKey != null))
-                                                     && a.Notification,
-                             pageNumber,
-                             pageSize);
+        // (the newest first, in the order of the paged list)
+        var allActivities = await this.GetRepository<Activity>().GetPagedAsync(
+                                a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536 || (a.Flags == 0 && a.TypeKey != null))
+                                                        && a.Notification);
 
-        // the topic only for the notifications of another user
-        var notifications = activities.ConvertAll(
+        var achievements = allActivities.Exists(a => a.ActivityFlags.UnlockedAchievement)
+                               ? this.Get<IAchievementService>().GetBoardAchievements(actor.BoardId).Select(a => a.ID)
+                                   .ToHashSet()
+                               : [];
+
+        var topicIds = allActivities.Where(a => a.TopicID.HasValue).Select(a => a.TopicID.Value).Distinct().ToList();
+
+        var topics = topicIds.Count > 0
+                         ? (await this.GetRepository<Topic>().GetAsync(t => topicIds.Contains(t.ID))).ToDictionary(t => t.ID)
+                         : [];
+
+        // the topic name is shown: only topics the user can (still) read
+        var readableForums = topicIds.Count > 0
+                                 ? (await this.Get<IForumAccessService>().GetForumIdsWithRightAsync(actor, ForumRight.Read))
+                                 .ToHashSet()
+                                 : [];
+
+        var registry = this.Get<INotificationTypeRegistry>();
+
+        // the notifications that can be shown, paged after they are filtered (the notifications of deleted topics,
+        // of topics in forums the user can't read anymore, of deleted achievements and of types that are not
+        // registered anymore were left out after the paging: short or empty pages, and the total counted them)
+        var visibleActivities = allActivities.Where(
+            activity =>
+                {
+                    if (activity.Flags == 0 && activity.TypeKey is not null)
+                    {
+                        return registry.Get(activity.TypeKey) is not null;
+                    }
+
+                    if (activity.ActivityFlags.UnlockedAchievement)
+                    {
+                        return activity.AchievementID.HasValue && achievements.Contains(activity.AchievementID.Value);
+                    }
+
+                    return activity.TopicID.HasValue && activity.MessageID.HasValue && activity.FromUserID.HasValue
+                           && topics.TryGetValue(activity.TopicID.Value, out var topic) && !topic.TopicFlags.IsDeleted
+                           && readableForums.Contains(topic.ForumID);
+                }).ToList();
+
+        var notifications = visibleActivities.Skip(pageNumber * pageSize).Take(pageSize).Select(
             activity => Tuple.Create(
                 activity,
                 !activity.ActivityFlags.UnlockedAchievement && activity.TopicID.HasValue
-                    ? this.GetRepository<Topic>().GetById(activity.TopicID.Value)
-                    : null));
+                    ? topics.GetValueOrDefault(activity.TopicID.Value)
+                    : null)).ToList();
 
         // the total only when the page has items
-        var total = activities.Count > 0
-                        ? (await this.GetRepository<Activity>().CountAsync(
-                               a => a.UserID == userId && (a.FromUserID.HasValue || (a.Flags & 65536) == 65536 || (a.Flags == 0 && a.TypeKey != null))
-                                                       && a.Notification)).ToType<int>()
-                        : 0;
+        var total = notifications.Count > 0 ? visibleActivities.Count : 0;
 
         return (notifications, total);
     }

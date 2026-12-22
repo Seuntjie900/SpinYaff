@@ -140,19 +140,19 @@ internal class ServicesModule : BaseModule
 
         // localization registration...
         builder.RegisterType<LocalizationProvider>().InstancePerLifetimeScope().PreserveExistingDefaults();
-        builder.Register(k => k.Resolve<IComponentContext>().Resolve<LocalizationProvider>().Localization)
+        builder.Register(k => k.Resolve<LocalizationProvider>().Localization)
             .PreserveExistingDefaults();
 
         // theme registration...
         builder.RegisterType<ThemeProvider>().InstancePerLifetimeScope().PreserveExistingDefaults();
-        builder.Register(k => k.Resolve<IComponentContext>().Resolve<ThemeProvider>().Theme)
+        builder.Register(k => k.Resolve<ThemeProvider>().Theme)
             .PreserveExistingDefaults();
 
         // replace rules registration...
         builder.RegisterType<ProcessReplaceRulesProvider>().AsSelf().As<IReadOnlyProvider<IProcessReplaceRules>>()
             .InstancePerLifetimeScope().PreserveExistingDefaults();
 
-        builder.Register((k, p) => k.Resolve<IComponentContext>().Resolve<ProcessReplaceRulesProvider>(p).Instance)
+        builder.Register((k, p) => k.Resolve<ProcessReplaceRulesProvider>(p).Instance)
             .InstancePerLifetimeScope().PreserveExistingDefaults();
 
         // module resolution bindings...
@@ -162,7 +162,8 @@ internal class ServicesModule : BaseModule
         // board settings...
         builder.RegisterType<BoardSettingsService>().AsSelf().InstancePerLifetimeScope().PreserveExistingDefaults();
         builder.RegisterType<CurrentBoardSettings>().AsSelf().InstancePerLifetimeScope().PreserveExistingDefaults();
-        builder.Register(k => k.Resolve<IComponentContext>().Resolve<CurrentBoardSettings>().Instance)
+        builder.Register(k => k.Resolve<CurrentBoardSettings>().Instance)
+            .WithMetadata(BoardContext.CurrentBoardSettingsMetadata, true)
             .ExternallyOwned().PreserveExistingDefaults();
 
         builder.RegisterInstance(new BoardFolders()).AsSelf().SingleInstance();

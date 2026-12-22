@@ -158,6 +158,30 @@ public class PostRenderingTests
     }
 
     [Test]
+    [Description("The description of an image is its alternative text, an image without one gets the text COMMON.POSTED_IMAGE")]
+    public async Task Image_Alternative_Text_Test()
+    {
+        var withDescription = await this.FormatAsync("[img=https://example.com/bike.png]A red bicycle[/img]");
+        withDescription.Should().Contain("<img src=\"https://example.com/bike.png\" alt=\"A red bicycle\"")
+            .And.NotContain("UserPostedImage");
+        System.Text.RegularExpressions.Regex.IsMatch(withDescription, "<a [^>]*alt=").Should()
+            .BeFalse("a link has no alt attribute");
+
+        var postedImage = System.Net.WebUtility.HtmlEncode(this.board.Resolve<ILocalization>().GetText("COMMON", "POSTED_IMAGE"));
+
+        (await this.FormatAsync("[img]https://example.com/bike.png[/img]")).Should()
+            .Contain($"<img src=\"https://example.com/bike.png\" alt=\"{postedImage}\"").And.NotContain("yaf-posted-image");
+
+        // the WYSIWYG editor saves an image without a description with its address as the description
+        (await this.FormatAsync("[img=https://example.com/bike.png]https://example.com/bike.png[/img]")).Should()
+            .Contain($"<img src=\"https://example.com/bike.png\" alt=\"{postedImage}\"");
+
+        // without a message (e.g. the preview of a signature)
+        (await this.board.Resolve<IBBCodeService>().MakeHtmlAsync("[img]https://example.com/bike.png[/img]", true, false))
+            .Should().Contain($"alt=\"{postedImage}\"").And.NotContain("yaf-posted-image");
+    }
+
+    [Test]
     [Description("Code blocks keep their content encoded (posts are saved with BBCodeHelper.EncodeCodeBlocks)")]
     public async Task Code_Test()
     {
@@ -299,6 +323,16 @@ public class PostRenderingTests
     }
 
     [Test]
+    [Description("RemoveNestedQuotes also strips a quote in a quote completely, no end tag or text of the outer quote is left")]
+    public void RemoveNestedQuotes_Quote_In_Quote_Test()
+    {
+        this.Formatter.RemoveNestedQuotes("[quote=Bob;1][quote=Carol;2]oldest[/quote]old[/quote] new reply")
+            .Should().Be("new reply");
+        this.Formatter.RemoveNestedQuotes("[QUOTE]a[quote]b[/quote]c[/QUOTE] reply [quote=X]d[/quote] end")
+            .Should().Be("reply  end");
+    }
+
+    [Test]
     [Description("RemoveHiddenBBCodeContent strips every kind of hidden content")]
     public void RemoveHiddenBBCodeContent_Test()
     {
@@ -341,9 +375,21 @@ public class PostRenderingTests
     public void BBCodeForbiddenDetector_Test()
     {
         this.Formatter.BBCodeForbiddenDetector("[b]x[/b] [url=https://a]y[/url] [img]z[/img] [IMG]w[/IMG]", "b,i", ',')
-            .Should().Be("img,url");
+            .Should().Be("url,img", "in the order of the text");
 
         this.Formatter.BBCodeForbiddenDetector("[b]ok[/b]", "b", ',').Should().BeEmpty();
+    }
+
+    [TestCase("[list][*]one[*]two[/list]", "LIST", "")]
+    [TestCase("See note [1] and [see below], [:)]", "B", "")]
+    [TestCase("[B]x[/B] [Url=https://a]y[/URL]", "b, url", "")]
+    [TestCase("[quote=Name;12]x[/quote] [color=red]y[/color]", "QUOTE", "color")]
+    [TestCase("[b]x[/b]", "ALL", "b")]
+    [TestCase("[u]x[/u] [i]y[/i] [u]z[/u]", "", "u,i")]
+    [Description("BBCodeForbiddenDetector checks every tag against the allowed BB codes: list items belong to LIST, text in brackets is no BB code, the case and spaces of the list don't matter, ALL is no keyword")]
+    public void BBCodeForbiddenDetector_Checks_Every_Allowed_BBCode(string text, string allowed, string forbidden)
+    {
+        this.Formatter.BBCodeForbiddenDetector(text, allowed, ',').Should().Be(forbidden);
     }
 
     [Test]

@@ -62,18 +62,21 @@ internal class SyndicationFeeds : IHaveServiceLocator
     /// <param name="text">An active topic first message content/partial content.</param>
     /// <param name="messageId">The Message Id</param>
     /// <param name="messageAuthorUserId">The Message Author User Id</param>
+    /// <param name="messageFlags">The message flags (a message of the html editor of older versions is converted).</param>
     /// <returns>
     /// An Html formatted first message content string.
     /// </returns>
     public async Task<string> GetPostLatestContentAsync(
         string text,
         int messageId,
-        int messageAuthorUserId)
+        int messageAuthorUserId,
+        MessageFlags messageFlags = null)
     {
         text = await this.Get<IFormatMessage>().FormatSyndicationMessageAsync(
             text,
             messageId,
-            messageAuthorUserId);
+            messageAuthorUserId,
+            messageFlags);
 
         return text;
     }
@@ -127,8 +130,8 @@ internal class SyndicationFeeds : IHaveServiceLocator
                 await this.GetPostLatestContentAsync(
                     topic.Item1.MessageText,
                     topic.Item1.ID,
-                    topic.Item1.UserID),
-                null,
+                    topic.Item1.UserID,
+                    topic.Item1.MessageFlags),
                 this.Get<ILinkBuilder>().GetAbsoluteLink(
                     ForumPages.Posts,
                     new { t = topic.Item2.ID, name = topic.Item2.TopicName }),
@@ -193,8 +196,8 @@ internal class SyndicationFeeds : IHaveServiceLocator
                 await this.Get<IFormatMessage>().FormatSyndicationMessageAsync(
                     row.Message,
                     row.MessageID,
-                    row.UserID),
-                null,
+                    row.UserID,
+                    new MessageFlags(row.Flags)),
                 this.Get<ILinkBuilder>().GetAbsoluteLink(
                     ForumPages.Posts,
                     new { m = row.MessageID, name = row.Topic, t = row.TopicID }),
@@ -256,12 +259,12 @@ internal class SyndicationFeeds : IHaveServiceLocator
             var content = await this.GetPostLatestContentAsync(
                               topic.LastMessage,
                               topic.LastMessageID.Value,
-                              topic.LastUserID.Value);
+                              topic.LastUserID.Value,
+                              new MessageFlags(topic.LastMessageFlags ?? 0));
 
             syndicationItems.AddSyndicationItem(
                 topic.Topic,
                 content,
-                null,
                 postLink,
                 $"urn:{urlAlphaNum}:ft{RssFeeds.Topics}:tid{topic.TopicID}:lmid{topic.LastMessageID}:{BoardContext.Current.PageBoardID}"
                     .Unidecode(),

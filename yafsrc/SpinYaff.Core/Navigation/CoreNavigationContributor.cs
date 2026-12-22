@@ -108,11 +108,13 @@ internal class CoreNavigationContributor(IServiceLocator serviceLocator) : INavi
     private static IEnumerable<NavItem> AdminItems()
     {
         yield return Admin(string.Empty, 0, ForumPages.Admin_Admin, "ADMIN_ADMIN", "tachometer-alt");
+        yield return Admin(string.Empty, 1, ForumPages.Admin_CommunityHealth, "ADMIN_COMMUNITYHEALTH", "heart-pulse");
 
         // settings
         yield return Admin(AdminSettings, 10, ForumPages.Admin_BoardAnnouncement, "admin_BoardAnnouncement", "bullhorn");
         yield return Admin(AdminSettings, 20, ForumPages.Admin_Settings, "admin_boardsettings", "cogs") with { CssClass = "dropdown" };
-        yield return Admin(AdminSettings, 30, ForumPages.Admin_Forums, "admin_forums", "comments", ForumPages.Admin_EditForum, ForumPages.Admin_EditCategory);
+        yield return Admin(AdminSettings, 25, ForumPages.Admin_SettingsHistory, "ADMIN_SETTINGSHISTORY", "clock-rotate-left");
+        yield return Admin(AdminSettings, 30, ForumPages.Admin_Forums, "admin_forums", "layer-group", ForumPages.Admin_EditForum, ForumPages.Admin_EditCategory);
         yield return Admin(AdminSettings, 40, ForumPages.Admin_ReplaceWords, "admin_replacewords", "spell-check");
         yield return Admin(AdminSettings, 50, ForumPages.Admin_BBCodes, "admin_bbcode", "plug", ForumPages.Admin_EditBBCode);
 
@@ -128,6 +130,7 @@ internal class CoreNavigationContributor(IServiceLocator serviceLocator) : INavi
         // users and roles
         yield return Admin(AdminUsersAndRoles, 10, ForumPages.Admin_ProfileDefinitions, "admin_ProfileDefinitions", "id-card");
         yield return Admin(AdminUsersAndRoles, 20, ForumPages.Admin_AccessMasks, "admin_AccessMasks", "universal-access", ForumPages.Admin_EditAccessMask);
+        yield return Admin(AdminUsersAndRoles, 25, ForumPages.Admin_AccessCheck, "admin_AccessCheck", "user-check");
         yield return Admin(AdminUsersAndRoles, 30, ForumPages.Admin_Groups, "admin_Groups", "users", ForumPages.Admin_EditGroup);
         yield return Admin(AdminUsersAndRoles, 40, ForumPages.Admin_Users, "admin_Users", "users", ForumPages.Admin_EditUser);
         yield return Admin(AdminUsersAndRoles, 50, ForumPages.Admin_Ranks, "admin_Ranks", "graduation-cap", ForumPages.Admin_EditRank);

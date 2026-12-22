@@ -26,40 +26,10 @@ namespace SpinYaff.Types.Constants;
 
 using System.ComponentModel;
 
+/// <summary>
+/// A pair of two types, used as a key (e.g. of the cache of the properties the service locator injects).
+/// </summary>
+/// <param name="Source">The first type.</param>
+/// <param name="Target">The second type.</param>
 [EditorBrowsable(EditorBrowsableState.Never)]
-public readonly struct TypePair : IEquatable<TypePair>
-{
-    public Type Source { get; }
-    public Type Target { get; }
-
-    public TypePair(Type source, Type target)
-    {
-        this.Source = source;
-        this.Target = target;
-    }
-
-    public bool Equals(TypePair other)
-    {
-        return this.Source == other.Source && this.Target == other.Target;
-    }
-
-    public override bool Equals(object obj)
-    {
-        return obj is TypePair other && this.Equals(other);
-    }
-
-    public override int GetHashCode()
-    {
-        return HashCode.Combine(this.Source, this.Target);
-    }
-
-    public static bool operator ==(TypePair left, TypePair right)
-    {
-        return left.Equals(right);
-    }
-
-    public static bool operator !=(TypePair left, TypePair right)
-    {
-        return !(left == right);
-    }
-}
+public readonly record struct TypePair(Type Source, Type Target);

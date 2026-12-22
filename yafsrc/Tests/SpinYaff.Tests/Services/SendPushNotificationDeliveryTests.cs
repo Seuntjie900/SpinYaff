@@ -123,7 +123,7 @@ public class SendPushNotificationDeliveryTests
         this.pushService.Requests.Select(r => r.Uri).Should().BeEquivalentTo(Endpoint, "https://updates.push.services.mozilla.com/wpush/v2/device-2");
 
         var request = this.pushService.Requests[0];
-        request.Authorization.Should().StartWith("WebPush ");
+        request.Authorization.Should().StartWith("vapid t=");
         request.Body.Should().NotBeEmpty();
         request.BodyText.Should().NotContain("Push topic", "the payload is encrypted");
 
@@ -168,6 +168,25 @@ public class SendPushNotificationDeliveryTests
 
         (await this.board.Current.GetRepository<DeviceSubscription>().GetAsync(d => d.UserID == this.alice)).Select(d => d.Device)
             .Should().Equal("Firefox");
+        this.logger.ReceivedCalls().Should().BeEmpty();
+    }
+
+    [Test]
+    [Description("A subscription with keys that are no valid keys of the browser is deleted without a request, the other devices keep theirs")]
+    public async Task Invalid_Keys_Subscription_Is_Deleted_Test()
+    {
+        this.AddSubscription(this.alice, "Chrome", Endpoint);
+        this.AddSubscription(this.alice, "Firefox", "https://updates.push.services.mozilla.com/wpush/v2/device-2");
+
+        var repository = this.board.Current.GetRepository<DeviceSubscription>();
+        repository.UpdateOnly(
+            () => new DeviceSubscription { P256dh = "AAAA" },
+            d => d.UserID == this.alice && d.Device == "Chrome");
+
+        await this.SendAsync();
+
+        this.pushService.Requests.Select(r => r.Uri).Should().Equal("https://updates.push.services.mozilla.com/wpush/v2/device-2");
+        (await repository.GetAsync(d => d.UserID == this.alice)).Select(d => d.Device).Should().Equal("Firefox");
         this.logger.ReceivedCalls().Should().BeEmpty();
     }
 

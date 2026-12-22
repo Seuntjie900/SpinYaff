@@ -105,4 +105,9 @@ public class ScheduledTopic : IEntity, IHaveID
     /// Gets or sets the time the topic was scheduled.
     /// </summary>
     public DateTime Created { get; set; }
+
+    /// <summary>
+    /// Gets or sets the version of the product of the forum the topic applies to (null: any version).
+    /// </summary>
+    public string Version { get; set; }
 }

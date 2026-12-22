@@ -59,6 +59,12 @@ public class LongBackgroundTask : IntermittentBackgroundTask
                         // wait before the run (e.g. 30 seconds for the tasks started by the first page request)
                         await Task.Delay(TimeSpan.FromMilliseconds(Math.Max(0, this.StartDelayMs)));
 
+                        // disposed while it waited
+                        if (!this.IsRunning)
+                        {
+                            return;
+                        }
+
                         // a trace of its own; a failed run is logged (it was lost before)
                         await this.RunTracedAsync();
                     }

@@ -19,6 +19,7 @@
 @use "forum/similar-topics.scss";
 @use "forum/bbcode-attach.scss";
 @use "forum/new-member-notice.scss";
+@use "forum/user-card.scss";
 
 @use "pages/user-profile.scss";
 @use "pages/forum-index.scss";
@@ -58,6 +59,20 @@
 // Topic Title
 .topic-title {
     white-space: pre-wrap;
+}
+
+// the second icon of a stack as a badge in the corner (the status of a topic: locked, popular, moved)
+.fa-stack .icon-stack-badge {
+    top: -.35em;
+    right: -.45em;
+    left: auto;
+    width: 1.65em;
+    height: 1.65em;
+    font-size: .6em;
+    line-height: 1.65em;
+    border-radius: 50%;
+    background: var(--bs-body-color);
+    color: var(--bs-body-bg);
 }
 
 // MultiQuote Button (label of a hidden btn-check checkbox)
@@ -188,16 +203,6 @@
     font-size: 200px !important;
     direction: ltr;
     cursor: pointer;
-}
-
-// user medals
-.popover-user {
-    .list-inline {
-        img {
-            max-height: 16px;
-            max-width: 16px;
-        }
-    }
 }
 
 .user-card {

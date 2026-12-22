@@ -73,6 +73,18 @@ public static class AttachmentRepositoryExtensions
         extension(IRepository<Attachment> repository)
     {
         /// <summary>
+        /// Gets the attachments of a user as paged result (the newest first), without the file data.
+        /// </summary>
+        /// <param name="userId">The user identifier.</param>
+        /// <param name="pageIndex">Index of the page.</param>
+        /// <param name="pageSize">Size of the page.</param>
+        /// <returns>The attachments.</returns>
+        public List<Attachment> GetByUserPaged(int userId, int pageIndex, int pageSize)
+        {
+            return repository.Stores.Get<IAttachmentStore>().GetByUserPaged(userId, pageIndex, pageSize);
+        }
+
+        /// <summary>
         /// Gets all Messages with Attachments
         /// </summary>
         public List<Message> GetMessageAttachments()

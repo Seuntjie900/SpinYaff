@@ -29,6 +29,7 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using SpinYaff.Core.Context;
+using SpinYaff.Types.Models;
 
 /// <summary>
 /// The YAF BBCode control.
@@ -127,6 +128,21 @@ public class BBCodeControl : IHaveServiceLocator, IHaveLocalization
         return this.Get<ILocalization>().GetTextExists("BBCODEMODULE", tag)
                    ? this.GetText("BBCODEMODULE", tag)
                    : defaultString;
+    }
+
+    /// <summary>
+    /// Gets the topic of the message (<see cref="MessageID"/>): a message is also shown outside its topic
+    /// (e.g. in the search results or the last posts of a profile). Without a message (e.g. the preview of a
+    /// new post) it is the topic of the current page.
+    /// </summary>
+    /// <returns>
+    /// Returns the topic id, 0 if there is no topic.
+    /// </returns>
+    protected int MessageTopicId()
+    {
+        return this.MessageID is > 0
+                   ? this.GetRepository<Message>().GetById(this.MessageID.Value)?.TopicID ?? PageContext.PageTopicID
+                   : PageContext.PageTopicID;
     }
 
     /// <summary>

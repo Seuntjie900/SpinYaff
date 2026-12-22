@@ -25,6 +25,7 @@
 namespace SpinYaff.Pages.Admin.EditUser;
 
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -159,18 +160,56 @@ public class UsersProfileModel : AdminPage
     }
 
     /// <summary>
-    /// Get Location via IP Address
+    /// Get Location via IP Address: the form is shown again with the posted values and the found country and city.
     /// </summary>
-    public async Task OnPostGetLocationAsync()
+    public async Task<IActionResult> OnPostGetLocationAsync()
     {
+        var admin = this.Get<ICurrentForumUser>();
+
+        var user = this.Get<IUserAdminService>().GetOpenedUser(admin, this.Input.UserId);
+
+        if (user is null)
+        {
+            return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_EditUser, new { u = this.Input.UserId });
+        }
+
+        this.EditUser = user;
+
         var userIpLocator = await this.Get<IIpInfoService>().GetUserIpLocatorAsync(this.Request.GetUserRealIPAddress());
 
-        this.LoadCountriesAndRegions(userIpLocator.CountryCode);
-
-        if (userIpLocator.CityName.IsSet() && !userIpLocator.CityName.Equals("-"))
+        if (userIpLocator is not null)
         {
-            this.Input.City = userIpLocator.CityName;
+            if (userIpLocator.CountryCode.IsSet() && !userIpLocator.CountryCode.Equals("-"))
+            {
+                this.Input.Country = userIpLocator.CountryCode;
+
+                // the form shows the found value, not the posted one
+                this.ModelState.Remove("Input.Country");
+            }
+
+            if (userIpLocator.CityName.IsSet() && !userIpLocator.CityName.Equals("-"))
+            {
+                this.Input.City = userIpLocator.CityName;
+                this.ModelState.Remove("Input.City");
+            }
         }
+
+        // the custom fields are posted without their definitions (name, type, required)
+        this.Input.CustomProfile = await this.Get<IUserProfileService>().GetCustomProfileAsync(
+            admin,
+            this.Input.UserId,
+            [
+                .. (this.Input.CustomProfile ?? []).Where(p => p.Value.IsSet())
+                    .Select(p => new ProfileCustom { ProfileDefinitionID = p.ID, Value = p.Value })
+            ]);
+
+        this.LoadCountriesAndRegions(this.Input.Country);
+
+        this.LoadGenders(Math.Max(0, StaticDataHelper.Gender().ToList().FindIndex(g => g.Value == this.Input.Gender)));
+
+        return userIpLocator is null
+                   ? this.PageBoardContext.Notify(this.GetText("EDIT_PROFILE", "LOCATION_NOT_FOUND"), MessageTypes.warning)
+                   : this.Page();
     }
 
     /// <summary>
@@ -197,7 +236,7 @@ public class UsersProfileModel : AdminPage
         this.Input.Birthday =
             this.EditUser.Item2.Profile_Birthday.HasValue && this.EditUser.Item2.Profile_Birthday.Value >
             DateTimeHelper.SqlDbMinTime()
-                ? this.EditUser.Item2.Profile_Birthday.Value.Date.ToString("yyyy-MM-dd")
+                ? this.EditUser.Item2.Profile_Birthday.Value.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
                 : string.Empty;
 
         this.Input.DisplayName = this.EditUser.Item1.DisplayName;

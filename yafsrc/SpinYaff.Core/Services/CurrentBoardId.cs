@@ -27,10 +27,13 @@ namespace SpinYaff.Core.Services;
 /// <summary>
 /// The current board id.
 /// </summary>
-internal class CurrentBoardId : IHaveBoardID
+/// <param name="controlSettings">
+/// The control settings of the application (one instance, the id of the board can change).
+/// </param>
+internal class CurrentBoardId(ControlSettings controlSettings) : IHaveBoardID
 {
     /// <summary>
-    ///   Gets BoardId.
+    ///   Gets the id of the current board (read for every cache key of the board, hundreds of times on a page).
     /// </summary>
-    public int BoardID => BoardContext.Current.Get<ControlSettings>().BoardID;
+    public int BoardID => controlSettings.BoardID;
 }

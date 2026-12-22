@@ -24,6 +24,8 @@
 
 namespace SpinYaff.Tests.Data;
 
+using System.Globalization;
+
 using Autofac;
 
 using NSubstitute;
@@ -40,6 +42,7 @@ using SpinYaff.Types.Interfaces;
 using SpinYaff.Types.Interfaces.Data;
 using SpinYaff.Types.Interfaces.Services;
 using SpinYaff.Types.Models;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// Thanks, reputation, friends and the activity stream.
@@ -173,6 +176,51 @@ public class SocialServicesTests
     }
 
     [Test]
+    [Description("The reactions of the posts of a page are loaded with one query and give the same box as each post on its own")]
+    public void Reactions_Loaded_For_Page_Test()
+    {
+        this.board.BoardSettings.ShowThanksDate = false;
+        this.board.Localization.Add("BUTTON", "REACTION_LIKE", "Like").Add("BUTTON", "REACTION_LOVE", "Love")
+            .Add("BUTTON", "BUTTON_REACT_TT", "Add a reaction");
+
+        var second = this.db.AddMessage(this.topic, this.bob);
+        var other = this.db.AddMessage(this.topic, this.bob);
+
+        this.Repository<Thanks>().AddMessageThanks(this.bob, this.alice, this.message);
+        this.Repository<Thanks>().AddMessageThanks(this.carol, this.alice, this.message, ReactionType.Like);
+        this.Repository<Thanks>().AddMessageThanks(this.alice, this.bob, other, ReactionType.Wow);
+
+        var single = this.board.Resolve<IReactions>();
+        var expected = new[] { this.message, second, other }.Select(m => single.ReactionsHtml(m, true)).ToList();
+
+        var page = this.board.Resolve<IReactions>();
+
+        CountQueries(
+                () => page.LoadReactions(
+                    [
+                        new PagedMessage { MessageID = this.message, ThanksNumber = 2 },
+                        new PagedMessage { MessageID = second, ThanksNumber = 0 }
+                    ]))
+            .Should().Be(1);
+
+        var queries = CountQueries(
+            () =>
+            {
+                page.ReactionsHtml(this.message, true).Should().Be(expected[0]);
+                page.ReactionsHtml(second, true).Should().Be(expected[1]);
+            });
+
+        queries.Should().Be(0, "the reactions of the page are loaded");
+
+        CountQueries(() => page.ReactionsHtml(other, true).Should().Be(expected[2]))
+            .Should().Be(1, "a post that is not on the page is loaded on its own");
+
+        CountQueries(() => page.LoadReactions([new PagedMessage { MessageID = second, ThanksNumber = 0 }]))
+            .Should().Be(0, "no post of the page has reactions");
+        CountQueries(() => page.ReactionsHtml(second, true).Should().Be(expected[1])).Should().Be(0);
+    }
+
+    [Test]
     [Description("Guests only see the counts of the reactions, not the names")]
     public void Reactions_Guest_Test()
     {
@@ -211,32 +259,63 @@ public class SocialServicesTests
     }
 
     [Test]
-    [Description("Reputation percentage: 0 is neutral, the limits are 0% and 100%, more points never mean less")]
+    [Description("Reputation percentage with negative reputation: 0 points are the middle, each side is scaled to its own limit, no jumps")]
     public void Reputation_Percentage_Test()
     {
         var reputation = this.board.Resolve<IReputation>();
 
         // defaults: -100 .. 500, negative allowed
         reputation.ConvertPointsToPercentage(0).Should().Be(50);
+        reputation.ConvertPointsToPercentage(250).Should().Be(75, "half of the highest reputation is half of the positive side");
+        reputation.ConvertPointsToPercentage(200).Should().BeLessThan(100, "the bar is only full at the highest reputation");
         reputation.ConvertPointsToPercentage(500).Should().Be(100);
         reputation.ConvertPointsToPercentage(5000).Should().Be(100);
+        reputation.ConvertPointsToPercentage(-50).Should().Be(25, "half of the lowest reputation is half of the negative side");
         reputation.ConvertPointsToPercentage(-100).Should().Be(0);
         reputation.ConvertPointsToPercentage(-1000).Should().Be(0);
 
         var values = Enumerable.Range(-120, 640).Select(reputation.ConvertPointsToPercentage).ToList();
         values.Should().BeInAscendingOrder().And.OnlyContain(v => v >= 0 && v <= 100);
+        values.Zip(values.Skip(1), (a, b) => b - a).Should().OnlyContain(step => step <= 0.5f, "one point never jumps");
+
+        // the lowest reputation entered without the minus
+        this.board.BoardSettings.ReputationMaxNegative = 100;
+        reputation.ConvertPointsToPercentage(-50).Should().Be(25);
     }
 
-    [TestCase(0f, "HATED", " bg-danger")]
-    [TestCase(10f, "HOSTILE", " bg-warning")]
-    [TestCase(45f, "UNFRIENDLY", " bg-info")]
-    [TestCase(55f, "NEUTRAL", " bg-info")]
-    [TestCase(70f, "FRIENDLY", " bg-success")]
-    [TestCase(85f, "HONORED", " bg-success")]
-    [TestCase(100f, "EXALTED", " bg-success")]
-    [Description("The reputation bar text and colour follow the percentage")]
-    public void Reputation_Bar_Test(float percentage, string expectedText, string expectedColor)
+    [Test]
+    [Description("Reputation percentage without negative reputation: the bar goes from 0 points to the highest reputation")]
+    public void Reputation_Percentage_Without_Negative_Test()
     {
+        this.board.BoardSettings.ReputationAllowNegative = false;
+
+        var reputation = this.board.Resolve<IReputation>();
+
+        reputation.ConvertPointsToPercentage(0).Should().Be(0);
+        reputation.ConvertPointsToPercentage(-5).Should().Be(0);
+        reputation.ConvertPointsToPercentage(1).Should().BeApproximately(0.2f, 0.001f, "the first point doesn't jump to the middle");
+        reputation.ConvertPointsToPercentage(250).Should().Be(50);
+        reputation.ConvertPointsToPercentage(500).Should().Be(100);
+        reputation.ConvertPointsToPercentage(5000).Should().Be(100);
+    }
+
+    [TestCase(true, 0f, "HATED", " bg-danger")]
+    [TestCase(true, 10f, "HATED", " bg-danger")]
+    [TestCase(true, 20f, "HOSTILE", " bg-warning")]
+    [TestCase(true, 40f, "UNFRIENDLY", " bg-warning")]
+    [TestCase(true, 50f, "NEUTRAL", " bg-secondary")]
+    [TestCase(true, 60f, "FRIENDLY", " bg-info")]
+    [TestCase(true, 75f, "HONORED", " bg-success")]
+    [TestCase(true, 100f, "EXALTED", " bg-success")]
+    [TestCase(false, 0f, "NEUTRAL", " bg-secondary")]
+    [TestCase(false, 10f, "FRIENDLY", " bg-info")]
+    [TestCase(false, 50f, "HONORED", " bg-success")]
+    [TestCase(false, 90f, "EXALTED", " bg-success")]
+    [Description("The reputation bar text and colour: three even steps on each side of neutral, without negative reputation a new member is neutral")]
+    public void Reputation_Bar_Test(bool allowNegative, float percentage, string expectedText, string expectedColor)
+    {
+        this.board.BoardSettings.ReputationAllowNegative = allowNegative;
+
         var reputation = this.board.Resolve<IReputation>();
 
         reputation.GetReputationBarText(percentage).Should().Be($"[REPUTATION_VALUES.{expectedText}]");
@@ -244,12 +323,32 @@ public class SocialServicesTests
     }
 
     [Test]
-    [Description("The reputation bar renders the percentage with a dot as decimal separator")]
+    [Description("The reputation bar renders the percentage with a dot as decimal separator, the text below the bar")]
     public void Reputation_Bar_Html_Test()
     {
-        var html = this.board.Resolve<IReputation>().GenerateReputationBar(0, this.alice);
+        var culture = CultureInfo.CurrentCulture;
 
-        html.Should().Contain("style=\"width:50%;\"").And.Contain("[REPUTATION_VALUES.NEUTRAL]");
+        try
+        {
+            CultureInfo.CurrentCulture = new CultureInfo("de-DE");
+
+            var html = this.board.Resolve<IReputation>().GenerateReputationBar(1, this.alice);
+
+            html.Should().Contain("style=\"width:50.1%;\"").And.Contain("aria-valuenow=\"50.1\"")
+                .And.Contain(">50.1% ([REPUTATION_VALUES.FRIENDLY])</div>");
+        }
+        finally
+        {
+            CultureInfo.CurrentCulture = culture;
+        }
+
+        // without negative reputation a new member has an empty, neutral bar (not "Hated")
+        this.board.BoardSettings.ReputationAllowNegative = false;
+
+        var empty = this.board.Resolve<IReputation>().GenerateReputationBar(0, this.alice);
+
+        empty.Should().Contain("style=\"width:0%;\"").And.Contain("bg-secondary")
+            .And.Contain(">0% ([REPUTATION_VALUES.NEUTRAL])</div>").And.NotContain("HATED");
     }
 
     [Test]
@@ -276,6 +375,35 @@ public class SocialServicesTests
         activities.Select(a => (a.UserID, a.FromUserID)).Should().BeEquivalentTo([(this.bob, (int?)this.alice), (this.alice, (int?)this.bob)]);
 
         this.board.Events.OfType<UpdateUserEvent>().Should().NotBeEmpty();
+    }
+
+    [Test]
+    [Description("IsBuddy loads the buddy list of the page user once (a topic page asks for each post), a change loads it again")]
+    public void Friends_IsBuddy_Loads_Once_Test()
+    {
+        var friends = this.board.Resolve<IFriends>();
+
+        CountQueries(
+                () =>
+                {
+                    friends.IsBuddy(this.Me, this.bob).Should().BeFalse();
+                    friends.IsBuddy(this.Me, this.carol).Should().BeFalse();
+                    friends.IsBuddy(this.Me, this.bob).Should().BeFalse();
+                    friends.IsBuddy(this.Me, this.alice).Should().BeTrue("the page user is its own buddy");
+                })
+            .Should().Be(1);
+
+        friends.AddRequest(this.Me, this.bob);
+
+        friends.IsBuddy(this.Me, this.bob).Should().BeTrue("a sent request counts for IsBuddy");
+        friends.IsBuddy(this.Me, this.carol).Should().BeFalse();
+
+        this.LoginAs(this.bob);
+        friends.IsBuddy(this.Me, this.alice).Should().BeFalse("the list of another page user");
+
+        this.LoginAs(this.alice);
+        friends.Remove(this.Me, this.bob);
+        friends.IsBuddy(this.Me, this.bob).Should().BeFalse("the buddy was removed");
     }
 
     [Test]
@@ -420,5 +548,27 @@ public class SocialServicesTests
         this.board.PageUser.Name = user.Name;
         this.board.PageUser.DisplayName = user.DisplayName;
         this.board.PageUser.Activity = user.Activity;
+    }
+
+    /// <summary>
+    /// The number of SQL statements the action runs.
+    /// </summary>
+    private int CountQueries(Action action)
+    {
+        var count = 0;
+        var commands = this.db.Commands;
+        var previous = commands.BeforeExecute;
+        commands.BeforeExecute = _ => count++;
+
+        try
+        {
+            action();
+        }
+        finally
+        {
+            commands.BeforeExecute = previous;
+        }
+
+        return count;
     }
 }

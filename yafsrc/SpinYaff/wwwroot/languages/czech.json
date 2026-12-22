@@ -83,6 +83,10 @@
             "#text": "Jste členem od:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Můj obsah"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Messenger:"
           },
@@ -599,6 +603,10 @@
             "#text": "Zobrazí seznam aktivních uživatelů"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Kontroluje přístup člena"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Zobrazuje masky přístupu"
           },
@@ -689,6 +697,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Zobrazuje nastavení nástěnky"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Prohlíží zdraví komunity"
           },
           {
             "@tag": "ADMIN_DELETEFORUM",
@@ -811,6 +823,10 @@
             "#text": "Spustí SQL dotaz"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Prohlíží historii nastavení"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Zobrazuje/upravuje protokol spamu"
           },
@@ -889,6 +905,10 @@
           {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Změní heslo"
+          },
+          {
+            "@tag": "CONVERSATION",
+            "#text": "Čte konverzaci v tématu"
           },
           {
             "@tag": "COOKIES",
@@ -999,8 +1019,16 @@
             "#text": "Zobrazuje historii úprav příspěvku"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Rozhoduje odvolání"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Spravuje připravené odpovědi"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Prohlíží protokol moderování"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1194,6 +1222,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Zobrazované jméno"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Role správce: stránky administrace jsou otevřené, fóra potřebují přístupové masky jako u každého člena."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Zkontrolovat roli"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Zkontrolovat člena"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Přístup v {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Nemůže stahovat přílohy (žádná role to nepovoluje)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Může stahovat přílohy (povoluje to role)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Upravit fórum"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Upravit roli"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Upravit člena"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Fórum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Udělil"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Zjistěte, co může člen nebo členové role dělat v každém fóru a proč. Ve fóru má člen všechna oprávnění z přístupových masek svých rolí a ze svých vlastních přístupových masek dohromady. Klikněte na fórum a uvidíte, která maska dává které oprávnění."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Uzamčeno"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Fórum je uzamčeno: nová témata a odpovědi vyžadují přístup moderátora."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Fórum je moderované: nové příspěvky čekají na schválení moderátorem."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Nový člen: platí omezení pro nové členy (Nastavení hostitele > Funkce)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Účet ještě není schválen: člen se nemůže přihlásit."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Žádná přístupová maska ho nedává."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Člen nemá žádnou roli: nemá přístup k žádnému fóru."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Žádná role člena nemá v tomto fóru přístupovou masku a člen zde nemá vlastní masku: fórum je pro člena neviditelné. Dejte roli přístupovou masku v Upravit fórum."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Role nemá v tomto fóru přístupovou masku: fórum je pro její členy neviditelné, pokud jim přístup nedá jiná role nebo vlastní maska."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Oprávnění"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Může číst {0} z {1} fór."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Výsledek"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Role"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Role"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Pouze tato role: další role člena a jeho vlastní přístupové masky mohou dát více oprávnění."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Zobrazit proč"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Vlastní přístupová maska: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Pozastaven do {0}: člen nemůže psát příspěvky, odpovídat ani posílat zprávy."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kontrola přístupu"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Nemůže nahrávat soubory (žádná role to nepovoluje)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Může nahrávat soubory (povoluje to role)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Člen"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Člen s tímto jménem neexistuje."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Uživatelské jméno nebo zobrazované jméno"
           }
         ]
       },
@@ -2867,6 +3048,171 @@
         ]
       },
       {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Stáří"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Méně než den"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 dny"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 dní"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 dní"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Více než 30 dní"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Zodpovězeno"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Předtím: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Ve srovnání s {0} dny předtím"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} dní"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} dní"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Doba do první odpovědi"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Fórum"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Fóra"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} h"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Jak si komunita vedla za posledních {0} dní ve srovnání s {0} dny předtím: nová témata a zda dostala odpověď, témata, která na ni stále čekají, a pravidelní přispěvatelé, kteří přestali psát."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Pravidelní přispěvatelé, kteří přestali psát"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Členové, kteří za předchozích {1} dní napsali alespoň {0} příspěvků a od té doby žádný. Osobní zpráva je může přivést zpět."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Poslední příspěvek"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Poslední návštěva"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Člen"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Noví členové"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Nová témata"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Všichni pravidelní přispěvatelé z předchozího období stále píší."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Za posledních {0} dní žádná nová témata."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Každé téma z posledních {0} dní dostalo odpověď."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} z {1} témat"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Období"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Aktivní přispěvatelé"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Příspěvky předtím"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Odpovědi"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Zpráva"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Zdraví komunity"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Témata"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Bez odpovědi"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Témata bez odpovědi podle stáří"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Otevřená témata za celou dobu"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Nejdéle čekají na první odpověď"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Zodpovězeno do 24 hodin"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_DELETEFORUM",
         "Resource": [
           {
@@ -3226,7 +3572,7 @@
           },
           {
             "@tag": "VIEW_PERMISSION_HELP",
-            "#text": "Kdo vidí hodnotu v profilu a v informacích o uživateli u příspěvků. Člen a administrátoři ji vidí vždy."
+            "#text": "Kdo vidí hodnotu v profilu a v informacích o uživateli u příspěvků. Sám uživatel a administrátoři ji vidí vždy."
           }
         ]
       },
@@ -3751,6 +4097,18 @@
           {
             "@tag": "TITLE",
             "#text": "Přidat/upravit fórum"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Verze produktu"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Verze produktu, o kterém fórum je, oddělené čárkami, nejstarší první: poslední je aktuální verze. Nové téma uvádí, na kterou verzi se vztahuje; téma o starší verzi je označeno jako zastaralé, dokud jeho autor, autor přijaté odpovědi nebo moderátor nepotvrdí, že stále platí. Prázdné: témata nemají verzi."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "např. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -4789,7 +5147,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Tuto kategorii nemůžete smazat, protože je k ní přiřazeno alespoň jedno fórum.\\nChcete-li fóra přesunout, klikněte na „Upravit“ a změňte kategorii, do které je fórum přiřazeno."
+            "#text": "Tuto kategorii nemůžete smazat, protože je k ní přiřazeno alespoň jedno fórum. Chcete-li fóra přesunout, klikněte na „Upravit“ a změňte kategorii, do které je fórum přiřazeno."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -5218,6 +5576,14 @@
             "#text": "Počet podfór v seznamu fór."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Dny na odvolání"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Kolik dní se člen může odvolat proti akci moderování (smazaný, zamčený, přesunutý nebo upravený příspěvek či téma, varování, pozastavení). O odvolání rozhoduje jiný moderátor. 0: bez odvolání."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Procesorová jádra:"
           },
@@ -5386,6 +5752,14 @@
             "#text": "Mezipaměť byla vyprázdněna."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Mezipaměť všech nástěnek byla vyprázdněna."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Mezipaměť aktuální nástěnky byla vyprázdněna."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Data zůstávají v mezipaměti po zadanou dobu. Vyprázdněte mezipaměť, aby se změna projevila hned."
           },
@@ -5406,8 +5780,12 @@
             "#text": "Vypnuto, nebo interní kontrola: příspěvky nových uživatelů se kontrolují podle slov pro kontrolu spamu."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Vyprázdnit mezipaměť"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Vyprázdnit mezipaměť všech nástěnek"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Vyprázdnit mezipaměť aktuální nástěnky"
           },
           {
             "@tag": "COLLAPSED",
@@ -6570,6 +6948,14 @@
             "#text": "Je-li povoleno, v patičce příspěvku se zobrazí poznámka, pokud byl příspěvek upraven (včetně důvodu a času)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Zobrazit experty fór"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Členové s nejvíce přijatými odpověďmi a reakcemi ve fóru za posledních 12 měsíců dostanou u svých příspěvků ve fóru odznak „Expert“, jsou uvedeni pod tématy fóra a jejich profil ukazuje fóra, kterými jsou známí."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Zobrazit výběr fóra:"
           },
@@ -6632,6 +7018,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Zda mají být na stránce tématu vidět medaile uživatele."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Zobrazit protokol moderování"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Kdo vidí protokol moderování (odkaz je na stránce Tým): co moderátoři udělali s příspěvky a tématy ve fórech, která člen může číst. Moderátoři jej vidí vždy. Každý člen vidí akce týkající se jeho vlastních příspěvků a účtu a může se proti nim odvolat."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Zobrazit jména moderátorů v protokolu moderování"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Vypnuto: členové vidí „Moderátor“ místo jména (i v odpovědích na odvolání). Moderátoři a správci vidí jména vždy."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -6956,6 +7358,14 @@
           {
             "@tag": "VIEWMEMBERLIST_PERMISSION_HELP",
             "#text": "Povolit zobrazení seznamu uživatelů pro:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Oprávnění k zobrazení pro tisk:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Povolit zobrazení témat pro tisk (všechny příspěvky tématu na jedné stránce, které roboti rádi používají ke čtení obsahu fóra) pro:"
           },
           {
             "@tag": "VIEWPROFILE_PERMISSION",
@@ -7676,7 +8086,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Opravdu chcete změnit režim obnovy databáze?\\nOperace může způsobit, že databáze bude nedostupná a může chvíli trvat.\\nUDĚLEJTE TO POUZE V PŘÍPADĚ, ŽE VÍTE, CO DĚLÁTE!"
+            "#text": "Opravdu chcete změnit režim obnovy databáze? Operace může způsobit, že databáze bude nedostupná a může chvíli trvat. UDĚLEJTE TO POUZE V PŘÍPADĚ, ŽE VÍTE, CO DĚLÁTE!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -8059,6 +8469,83 @@
           {
             "@tag": "TITLE",
             "#text": "Spustit SQL kód"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Po"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Před"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "prázdné"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Hledat"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "skryto"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Historie"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Každé uložení nastavení hostitele, nastavení fóra a oznámení fóra, které změnilo hodnotu, nejnovější nahoře. Vraťte celé uložení nebo obnovte jednu hodnotu: nastavení, které bylo později znovu změněno, si svou hodnotu ponechá. Hesla a klíče se nezobrazují."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Hledání neodpovídá žádná změna nastavení."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Historie začíná dalším uložením nastavení, které změní hodnotu."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Zatím žádné změny"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Obnovit"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} nastavení získalo zpět původní hodnotu."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Vrácení"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Hledat nastavení"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Nastavení"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Neobnoveno, protože bylo později znovu změněno: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Historie nastavení"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Vrátit zpět"
           }
         ]
       },
@@ -8559,6 +9046,10 @@
         "@name": "ADMINMENU",
         "Resource": [
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Kontrola přístupu"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Přístupové masky"
           },
@@ -8613,6 +9104,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Nastavení nástěnky"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Zdraví komunity"
           },
           {
             "@tag": "ADMIN_DIGEST",
@@ -8701,6 +9196,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Spustit SQL dotaz"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Historie nastavení"
           },
           {
             "@tag": "ADMIN_SPAMLOG",
@@ -9046,6 +9545,10 @@
           {
             "@tag": "HIDDENMOD_THANKS",
             "#text": "Skrytý obsah (Musíte být registrováni a získat alespoň {0} reakcí.)"
+          },
+          {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Skrytý obsah"
           },
           {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
@@ -9474,7 +9977,7 @@
           },
           {
             "@tag": "ADD_EVENT_HELP",
-            "#text": "Datum tématu (schůzka, vydání, ...): zobrazí se nad příspěvky a v kalendáři, členové mohou oznámit, že přijdou."
+            "#text": "Datum tématu (schůzka, vydání, ...): zobrazí se nad příspěvky a v kalendáři, uživatelé mohou oznámit, že přijdou."
           },
           {
             "@tag": "ADD_TO_CALENDAR",
@@ -9490,11 +9993,11 @@
           },
           {
             "@tag": "ATTENDING_ADDED",
-            "#text": "Jste na seznamu členů, kteří přijdou."
+            "#text": "Jste na seznamu uživatelů, kteří přijdou."
           },
           {
             "@tag": "ATTENDING_REMOVED",
-            "#text": "Už nejste na seznamu členů, kteří přijdou."
+            "#text": "Už nejste na seznamu uživatelů, kteří přijdou."
           },
           {
             "@tag": "END",
@@ -10103,6 +10606,10 @@
             "#text": "Odeslat"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Vložený obrázek"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Powered by "
           },
@@ -10141,6 +10648,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Výběr velikosti stránky"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Přeskočit na hlavní obsah"
           },
           {
             "@tag": "SUBMIT",
@@ -10321,6 +10832,39 @@
           {
             "@tag": "YES",
             "#text": "Ano"
+          }
+        ]
+      },
+      {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "Příspěvky tématu {0}, které si navzájem odpovídají nebo se citují, každá odpověď pod příspěvkem, na který odpovídá."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "V odpovědi na"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Mapa odpovědí"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Konverzace"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Všechny příspěvky tématu"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Jen {0} příspěvky, které si odpovídají nebo se citují"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Konverzace"
           }
         ]
       },
@@ -12009,6 +12553,10 @@
             "#text": "Zjistit polohu z IP adresy"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Pro IP adresu nebylo nalezeno žádné umístění."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Skrýt mě před aktivními uživateli"
           },
@@ -12261,7 +12809,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "E-mail se nepodařilo odeslat.\\n\\n{0}"
+            "#text": "E-mail se nepodařilo odeslat. {0}"
           },
           {
             "@tag": "MESSAGE",
@@ -12319,6 +12867,43 @@
           {
             "@tag": "WARNING",
             "#text": "Varování"
+          }
+        ]
+      },
+      {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Přijaté odpovědi: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Expert"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Jeden z nejužitečnějších členů tohoto fóra za posledních 12 měsíců (přijaté odpovědi: {0}, reakce: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Experti v tomto fóru"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "nejvíce přijatých odpovědí a reakcí za posledních 12 měsíců"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Známý díky"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Přijaté odpovědi a reakce ostatních členů za posledních 12 měsíců. Experti fóra jich mají nejvíce."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reakce: {0}"
           }
         ]
       },
@@ -12898,7 +13483,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Některá témata jsou důležitější než jiná:</p>\r\n<ul>\r\n<li><strong>Připnutá témata</strong> zůstávají nahoře v seznamu témat svého fóra, např. pravidla nebo často kladené otázky fóra.</li>\r\n<li><strong>Oznámení</strong> jsou důležité informace, také se zobrazují nahoře v seznamu témat a jsou označena odznakem.</li>\r\n</ul>\r\n<p>Kdo je může vytvářet, nastavuje administrátor (obvykle moderátoři a administrátoři). Volí to pomocí <strong>[[POSTMESSAGE.PRIORITY]]</strong>, když téma píší nebo upravují. Na připnutá témata a oznámení můžete odpovídat jako na kterékoli jiné téma, pokud téma není zamčené.</p><p>Pomocí <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> se téma v daný čas opět stane běžným tématem. Pomocí <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (v možnostech nového tématu) napíšou téma hned a publikuje se ve zvolený čas; do té doby je uvedeno v <strong>[[TOOLBAR.MYDRAFTS]]</strong>, kde ho lze ihned publikovat, upravit nebo smazat.</p>\r\n<h3 class=\"h6 mt-3\">Oznámení fóra</h3>\r\n<p>Administrátor může také zobrazit oznámení na každé stránce fóra, např. o plánované údržbě. Zavřít ho můžete tlačítkem vpravo.</p>"
+            "#text": "<p>Některá témata jsou důležitější než jiná:</p>\r\n<ul>\r\n<li><strong>Připnutá témata</strong> zůstávají nahoře v seznamu témat svého fóra, např. pravidla nebo často kladené otázky fóra.</li>\r\n<li><strong>Oznámení</strong> jsou důležité informace, také se zobrazují nahoře v seznamu témat a jsou označena odznakem.</li>\r\n</ul>\r\n<p>Kdo je může vytvářet, nastavuje administrátor (obvykle moderátoři a administrátoři). Volí to pomocí <strong>[[POSTMESSAGE.PRIORITY]]</strong>, když téma píší nebo upravují. Na připnutá témata a oznámení můžete odpovídat jako na kterékoli jiné téma, pokud téma není zamčené.</p><p>Pomocí <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> se téma v daný čas opět stane běžným tématem, např. po skončení události. Pomocí <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (v možnostech nového tématu) napíšou téma hned a publikuje se ve zvolený čas, viz <a href=\"[[help:drafts]]\">Koncepty a naplánovaná témata</a>.</p>\r\n<h3 class=\"h6 mt-3\">Oznámení fóra</h3>\r\n<p>Administrátor může také zobrazit oznámení na každé stránce fóra, např. o plánované údržbě. Zavřít ho můžete tlačítkem vpravo.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12937,6 +13522,14 @@
             "#text": "Ignorování a blokování uživatelů"
           },
           {
+            "@tag": "BOOKMARKSCONTENT",
+            "#text": "<p>Záložky ukládají jednotlivé příspěvky na později, např. dobrou odpověď, návod nebo příspěvek, na který chcete později odpovědět. Na rozdíl od sledování tématu vás záložka na nic neupozorňuje.</p><h3 class=\"h6 mt-3\">Přidání příspěvku do záložek</h3><p>Klikněte na ikonu záložky vedle čísla příspěvku vpravo nahoře (<strong>[[BOOKMARKS.ADD]]</strong>). Když je příspěvek v záložkách, ikona je vyplněná; druhým kliknutím záložku odeberete. Stránka se znovu nenačítá.</p><h3 class=\"h6 mt-3\">[[BOOKMARKS.TITLE]]</h3><p><a href=\"[[page:MyBookmarks]]\"><strong>[[TOOLBAR.MYBOOKMARKS]]</strong></a> v uživatelské nabídce zobrazí příspěvky ve vašich záložkách, nejnovější záložku jako první, s tématem, fórem, autorem a začátkem textu. Kliknutím otevřete příspěvek v jeho tématu.</p><ul><li>Napište k záložce <strong>[[BOOKMARKS.NOTE]]</strong>, např. proč jste si ji uložili, a klikněte na <strong>[[BOOKMARKS.SAVE_NOTE]]</strong>.</li><li><strong>[[BOOKMARKS.REMOVE]]</strong> záložku odebere.</li></ul><p class=\"text-body-secondary small\">Své záložky vidíte jen vy. Záložka zmizí, když je její příspěvek smazán, a příspěvky, které už nesmíte číst, se nezobrazují.</p>"
+          },
+          {
+            "@tag": "BOOKMARKSTITLE",
+            "#text": "Záložky"
+          },
+          {
             "@tag": "BUDDIESCONTENT",
             "#text": "<p>Přátelství je spojení mezi dvěma uživateli. Chcete-li uživatele požádat o přátelství, klikněte na <strong>[[BUDDY.ADDBUDDY]]</strong> v jeho profilu nebo v uživatelské nabídce příspěvku. Uživatel dostane žádost o přátelství a může ji schválit nebo odmítnout.</p>\r\n<p>Vaše přátele najdete v položce <strong>[[TOOLBAR.BUDDIES]]</strong> uživatelské nabídky, na třech kartách:</p>\r\n<ul>\r\n<li><strong>[[FRIENDS.BUDDYLIST]]</strong> – vaši přátelé. Pošlete jim soukromou zprávu nebo je odeberte ze seznamu.</li>\r\n<li><strong>[[FRIENDS.PENDING_REQUESTS]]</strong> – žádosti ostatních uživatelů. <strong>[[FRIENDS.APPROVE]]</strong> přidá uživatele mezi vaše přátele (a vás mezi jeho), odmítnutí žádost odstraní. <strong>[[FRIENDS.APPROVE_ALL]]</strong> schválí všechny žádosti najednou.</li>\r\n<li><strong>[[FRIENDS.YOUR_REQUESTS]]</strong> – žádosti, které jste odeslali a na které zatím nikdo neodpověděl.</li>\r\n</ul>\r\n<p>Přátelé se zobrazují ve vašem profilu. Mohou vás kontaktovat, i když blokujete soukromé zprávy nebo e-maily, viz <a href=\"[[help:blocking]]\">Ignorování a blokování uživatelů</a>. Pokud žádosti o přátelství nechcete, můžete je tam také zablokovat.</p>"
           },
@@ -12945,16 +13538,40 @@
             "#text": "Přátelé"
           },
           {
+            "@tag": "CALENDARCONTENT",
+            "#text": "<p>Téma může nést událost, např. schůzku, vydání nebo termín. Karta události nad příspěvky ukazuje, kdy a kde se koná, ve vašem časovém pásmu.</p><h3 class=\"h6 mt-3\">Přidání události</h3><p>Když zakládáte nové téma, otevřete možnosti pod editorem a zaškrtněte <strong>[[CALENDAR.ADD_EVENT]]</strong>:</p><ul><li><strong>[[CALENDAR.START]]</strong> a <strong>[[CALENDAR.END]]</strong> – u události jen se začátkem nechte konec prázdný.</li><li><strong>[[CALENDAR.ALL_DAY]]</strong> – událost na jeden nebo více celých dní, bez časů.</li><li><strong>[[CALENDAR.LOCATION]]</strong> – adresa nebo odkaz, např. na online schůzku.</li></ul><p>Autor tématu a moderátoři událost změní nebo odstraní při úpravě prvního příspěvku tématu.</p><h3 class=\"h6 mt-3\">Účast</h3><p>Kliknutím na <strong>[[CALENDAR.IM_GOING]]</strong> na kartě události dáte ostatním vědět, že přijdete; karta uvádí uživatele, kteří přijdou. <strong>[[CALENDAR.NOT_GOING]]</strong> vás ze seznamu opět odebere. <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> stáhne událost jako soubor pro vaši kalendářovou aplikaci (Outlook, Google Kalendář, Apple Kalendář, ...).</p><h3 class=\"h6 mt-3\">[[CALENDAR.TITLE]]</h3><p><a href=\"[[page:Calendar]]\"><strong>[[TOOLBAR.CALENDAR]]</strong></a> v záhlaví zobrazuje události všech fór, která můžete číst, v měsíčním zobrazení a pod ním jako seznam. Na jiné měsíce přejdete pomocí <strong>[[CALENDAR.PREVIOUS_MONTH]]</strong> a <strong>[[CALENDAR.NEXT_MONTH]]</strong>, kliknutím na událost otevřete její téma. Kdo kalendář vidí, rozhoduje administrátor.</p>"
+          },
+          {
+            "@tag": "CALENDARTITLE",
+            "#text": "Události a kalendář"
+          },
+          {
+            "@tag": "DATAEXPORTCONTENT",
+            "#text": "<p>Můžete si stáhnout kopii všech dat, která o vás fórum uchovává, např. pro archivaci, abyste viděli, co je uloženo, nebo pro přenos do jiné služby.</p><ol><li>Otevřete <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (uživatelská nabídka, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li><li>Klikněte na <strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> na kartě <strong>[[EDIT_SETTINGS.DATA_EXPORT]]</strong>.</li></ol><p>Dostanete soubor ZIP. Obsahuje:</p><ul><li><code>data.json</code> – váš účet a profil, vaše nastavení, témata a příspěvky, soukromé zprávy, záložky, koncepty, sledovaná témata a fóra, přátele, ignorované uživatele, reakce, hlasy v anketách, události, varování, úspěchy, medaile a přístupové klíče (jen jejich názvy a data).</li><li>Složku <code>files</code> – vaše přílohy, obrázky z vašich alb a váš avatar.</li></ul><p>JSON je textový formát, který mohou číst jiné programy; můžete ho otevřít i v textovém editoru. Administrátor v protokolu událostí vidí, že jste si svá data stáhli, ne však jejich obsah.</p><p class=\"text-body-secondary small\">Soubor dobře uschovejte, obsahuje vaše soukromé zprávy. Smazání účtu popisuje <a href=\"[[help:deleteaccount]]\">Pozastavení nebo smazání účtu</a>.</p>"
+          },
+          {
+            "@tag": "DATAEXPORTTITLE",
+            "#text": "Stažení vašich dat"
+          },
+          {
             "@tag": "DELETEACCOUNTCONTENT",
-            "#text": "<p>Otevřete <strong>[[ACCOUNT.DELETE_ACCOUNT]]</strong> v uživatelské nabídce (<strong>[[TOOLBAR.MYSETTINGS]]</strong>). Máte dvě možnosti:</p>\r\n<ul>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_SUSPEND_TITLE]]</strong> – přestávka: 30 dní nemůžete svůj účet používat, pak opět funguje.</li>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_DELETE_TITLE]]</strong> – váš účet se zruší a vaše příspěvky se smažou (odpovědi ostatních uživatelů zůstanou). Už se nebudete moci přihlásit, nelze to vrátit zpět.</li>\r\n</ul>\r\n<p>Potvrďte zadáním údaje <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> a klikněte na <strong>[[COMMON.CONTINUE]]</strong>. Budete odhlášeni.</p>\r\n<p>Pokud chcete, aby byly odstraněny všechny vaše údaje, nebo máte k nim dotazy, obraťte se na administrátora, viz <a href=\"[[help:privacy]]\">Soukromí, cookies a pravidla</a>.</p>"
+            "#text": "<p>Otevřete <strong>[[ACCOUNT.DELETE_ACCOUNT]]</strong> v uživatelské nabídce (<strong>[[TOOLBAR.MYSETTINGS]]</strong>). Máte dvě možnosti:</p>\r\n<ul>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_SUSPEND_TITLE]]</strong> – přestávka: 30 dní nemůžete svůj účet používat, pak opět funguje.</li>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_DELETE_TITLE]]</strong> – váš účet se zruší a vaše příspěvky se smažou (odpovědi ostatních uživatelů zůstanou). Už se nebudete moci přihlásit, nelze to vrátit zpět.</li>\r\n</ul>\r\n<p>Potvrďte zadáním údaje <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> a klikněte na <strong>[[COMMON.CONTINUE]]</strong>. Budete odhlášeni.</p>\r\n<p>Chcete-li si ponechat kopii svých příspěvků, zpráv a souborů, nejprve si stáhněte svá data, viz <a href=\"[[help:dataexport]]\">Stažení vašich dat</a>. Pokud chcete, aby byly odstraněny všechny vaše údaje, nebo máte k nim dotazy, obraťte se na administrátora, viz <a href=\"[[help:privacy]]\">Soukromí, cookies a pravidla</a>.</p>"
           },
           {
             "@tag": "DELETEACCOUNTTITLE",
             "#text": "Pozastavení nebo smazání účtu"
           },
           {
+            "@tag": "DRAFTSCONTENT",
+            "#text": "<p>Zatímco píšete nové téma nebo odpověď, fórum je každých několik sekund a při opuštění stránky ukládá jako koncept (ne pro hosty). Funguje to i u rychlé odpovědi. Pod editorem vidíte, kdy byl koncept naposledy uložen.</p><p>Pokud omylem zavřete prohlížeč nebo ztratíte připojení, stačí znovu otevřít stejnou stránku (<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong> ve stejném fóru nebo odpověď na stejné téma): fórum váš text obnoví a sdělí vám, z jaké doby koncept je. <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> pod editorem koncept odstraní a vyprázdní editor. Když téma nebo odpověď odešlete, její koncept se smaže.</p><p>Máte jeden koncept pro nové téma v každém fóru a jeden koncept pro odpověď na každé téma.</p><h3 class=\"h6 mt-3\">[[DRAFTS.TITLE]]</h3><p><a href=\"[[page:MyDrafts]]\"><strong>[[TOOLBAR.MYDRAFTS]]</strong></a> v uživatelské nabídce zobrazí všechny vaše koncepty s fórem nebo tématem, předmětem, začátkem textu a časem uložení. <strong>[[DRAFTS.CONTINUE]]</strong> otevře stránku konceptu, <strong>[[DRAFTS.DELETE]]</strong> ho odstraní.</p><h3 class=\"h6 mt-3\">[[DRAFTS.SCHEDULED_TOPICS]]</h3><p>Administrátoři, moderátoři a uživatelé, kteří mohou vytvářet připnutá témata, mohou nové téma publikovat později: v možnostech nového tématu zvolte datum a čas v <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (ve vašem časovém pásmu). Téma se uloží a v daný čas se publikuje pod vaším jménem, sledující fóra dostanou upozornění až tehdy. Událost se přidává až po publikování tématu, úpravou prvního příspěvku.</p><p>Do té doby ho <strong>[[TOOLBAR.MYDRAFTS]]</strong> uvádí v části <strong>[[DRAFTS.SCHEDULED_TOPICS]]</strong>:</p><ul><li><strong>[[DRAFTS.PUBLISH_NOW]]</strong> ho publikuje okamžitě.</li><li><strong>[[DRAFTS.EDIT_SCHEDULED]]</strong> ho vrátí na stránku nového tématu jako koncept fóra; upravte ho a znovu zvolte čas.</li><li><strong>[[DRAFTS.DELETE]]</strong> ho smaže.</li></ul><p class=\"text-body-secondary small\">Pokud v daném čase už ve fóru nesmíte psát, téma se nepublikuje.</p>"
+          },
+          {
+            "@tag": "DRAFTSTITLE",
+            "#text": "Koncepty a naplánovaná témata"
+          },
+          {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Své příspěvky můžete upravovat a mazat, pokud to fórum povoluje. Otevřete nabídku příspěvku (tři tečky vpravo nahoře) a zvolte <strong>[[BUTTON.BUTTON_EDIT]]</strong> nebo <strong>[[BUTTON.BUTTON_DELETE]]</strong>. V zamčených tématech to není možné a administrátor to může omezit na určitý počet dní po odeslání.</p>\r\n<h3 class=\"h6 mt-3\">Úprava</h3>\r\n<p>Stránka úprav vypadá jako stránka nového příspěvku. Pokud jste téma založili vy, můžete změnit také jeho název, popis a štítky. Zadejte <strong>[[POSTMESSAGE.EDITREASON]]</strong>, abyste čtenářům sdělili, co jste změnili.</p>\r\n<p>Pokud příspěvek upravíte nějakou dobu po jeho odeslání, příspěvek ukazuje, kdo ho upravil, kdy a proč. Dřívější verze se uchovávají, viz <a href=\"[[help:history]]\">Historie příspěvku</a>. Vaše příspěvky mohou upravovat i moderátoři, příspěvek pak uvádí, že ho upravil moderátor.</p><h3 class=\"h6 mt-3\">Wiki příspěvky</h3><p>Pomocí <strong>[[POSTS.WIKI_MAKE]]</strong> v nabídce vašeho příspěvku (moderátoři: libovolného příspěvku) může příspěvek upravit každý člen, který může ve fóru odpovídat, např. seznam odkazů nebo návod, který členové udržují aktuální. Příspěvek zobrazuje odznak <strong>[[POSTS.WIKI]]</strong> a jméno člena, který ho upravil naposledy; všechny verze zůstávají v historii zprávy. Předmět a štítky tématu zůstávají autorovi tématu a moderátorům.</p>\r\n<h3 class=\"h6 mt-3\">Mazání</h3>\r\n<p>Zadejte <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> a klikněte na <strong>[[DELETEMESSAGE.DELETE]]</strong>. Příspěvek se nevymaže úplně: jeho místo v tématu ukazuje, že byl smazán. Obnovit ho můžete pomocí <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> ve stejné nabídce, pokud ho nesmazal moderátor.</p>\r\n<p>Celá témata mohou mazat jen moderátoři a příspěvky trvale vymazat jen administrátoři.</p>"
+            "#text": "<p>Své příspěvky můžete upravovat a mazat, pokud to fórum povoluje. Otevřete nabídku příspěvku (tři tečky vpravo nahoře) a zvolte <strong>[[BUTTON.BUTTON_EDIT]]</strong> nebo <strong>[[BUTTON.BUTTON_DELETE]]</strong>. V zamčených tématech to není možné a administrátor to může omezit na určitý počet dní po odeslání.</p>\r\n<h3 class=\"h6 mt-3\">Úprava</h3>\r\n<p>Stránka úprav vypadá jako stránka nového příspěvku. Pokud jste téma založili vy, můžete změnit také jeho název, popis a štítky. Zadejte <strong>[[POSTMESSAGE.EDITREASON]]</strong>, abyste čtenářům sdělili, co jste změnili.</p>\r\n<p>Pokud příspěvek upravíte nějakou dobu po jeho odeslání, příspěvek ukazuje, kdo ho upravil, kdy a proč. Dřívější verze se uchovávají, viz <a href=\"[[help:history]]\">Historie příspěvku</a>. Vaše příspěvky mohou upravovat i moderátoři, příspěvek pak uvádí, že ho upravil moderátor.</p><p>Příspěvky s odznakem <strong>[[POSTS.WIKI]]</strong> mohou upravovat všichni uživatelé, kteří mohou ve fóru odpovídat, viz <a href=\"[[help:wiki]]\">Wiki příspěvky</a>.</p>\r\n<h3 class=\"h6 mt-3\">Mazání</h3>\r\n<p>Zadejte <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> a klikněte na <strong>[[DELETEMESSAGE.DELETE]]</strong>. Příspěvek se nevymaže úplně: jeho místo v tématu ukazuje, že byl smazán. Obnovit ho můžete pomocí <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> ve stejné nabídce, pokud ho nesmazal moderátor.</p>\r\n<p>Celá témata mohou mazat jen moderátoři a příspěvky trvale vymazat jen administrátoři.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12970,7 +13587,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Otevřete <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> v uživatelské nabídce (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Zadejte novou adresu a <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Fórum pošle odkaz na novou adresu, adresa se změní, když na něj kliknete. Vaše e-mailová adresa se ostatním uživatelům nikdy nezobrazuje.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – nezobrazujete se v seznamu uživatelů online (pokud to fórum povoluje).</li>\r\n<li>Stream aktivit – vaše upozornění na zmínky, citace a reakce, viz <a href=\"[[help:popups]]\">Upozornění</a>.</li>\r\n<li>Vaše časové pásmo, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> a (pokud to fórum povoluje) motiv a jazyk, viz <a href=\"[[help:appearance]]\">Vzhled a jazyk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dvoufázové ověření</h3>\r\n<p>Zapněte nebo vypněte dvoufázové ověření, viz <a href=\"[[help:login]]\">Přihlášení a zabezpečení účtu</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> vám dá kopii všech dat, která o vás fórum uchovává, např. pro archivaci nebo přenos do jiné služby. Soubor ZIP obsahuje data.json s vaším účtem, profilem, tématy, příspěvky, soukromými zprávami a nastavením a soubory, které jste nahráli.</p>"
+            "#text": "<p>Otevřete <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> v uživatelské nabídce (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Zadejte novou adresu a <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Fórum pošle odkaz na novou adresu, adresa se změní, když na něj kliknete. Vaše e-mailová adresa se ostatním uživatelům nikdy nezobrazuje.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – nezobrazujete se v seznamu uživatelů online (pokud to fórum povoluje).</li>\r\n<li>Stream aktivit – vaše upozornění na zmínky, citace a reakce, viz <a href=\"[[help:popups]]\">Upozornění</a>.</li>\r\n<li>Vaše časové pásmo, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> a (pokud to fórum povoluje) motiv a jazyk, viz <a href=\"[[help:appearance]]\">Vzhled a jazyk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dvoufaktorové ověření a přístupové klíče</h3>\r\n<p>Zapněte nebo vypněte dvoufaktorové ověření, viz <a href=\"[[help:login]]\">Přihlášení a zabezpečení účtu</a>, a přidejte nebo odeberte přístupové klíče, viz <a href=\"[[help:passkeys]]\">Přístupové klíče</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\r\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> vám dá kopii všech dat, která o vás fórum uchovává, jako soubor ZIP, viz <a href=\"[[help:dataexport]]\">Stažení vašich dat</a>.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12990,7 +13607,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Když byl příspěvek upraven, ukazuje, kdo a kdy ho upravil. Kliknutím na tlačítko historie u této poznámky otevřete <strong>[[MESSAGEHISTORY.TITLE]]</strong>: uvádí verze příspěvku s datem, autorem úpravy a důvodem.</p>\r\n<ul>\r\n<li>Vyberte dvě verze a klikněte na <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, abyste viděli <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: odebraný a přidaný text je zvýrazněn.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> vás vrátí k příspěvku.</li>\r\n</ul>\r\n<p>Moderátoři mohou obnovit dřívější verzi pomocí <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Fórum uchovává verze po počet dní nastavený administrátorem.</p>"
+            "#text": "<p>Když byl příspěvek upraven, ukazuje, kdo a kdy ho upravil. Kliknutím na tlačítko historie u této poznámky otevřete <strong>[[MESSAGEHISTORY.TITLE]]</strong>: uvádí verze příspěvku s datem, autorem úpravy a důvodem.</p>\r\n<ul>\r\n<li>Vyberte dvě verze a klikněte na <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, abyste viděli <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: odebraný a přidaný text je zvýrazněn.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> vás vrátí k příspěvku.</li>\r\n</ul>\r\n<p>Moderátoři mohou obnovit dřívější verzi pomocí <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Fórum uchovává verze po počet dní nastavený administrátorem.</p>\r\n<h3 class=\"h6 mt-3\">Změny od vaší poslední návštěvy</h3>\r\n<p>Když jiný člen nebo moderátor změní příspěvek po vaší poslední návštěvě tématu, příspěvek zobrazí nad svým textem poznámku. <strong>[[POSTS.SHOW_CHANGES]]</strong> otevře historii se změnami od vaší návštěvy. Odpověď, která cituje příspěvek změněný po citaci, zobrazí pod odpovědí poznámku, abyste věděli, že citace ukazuje starý text.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -13002,7 +13619,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klikněte v záhlaví na <strong>[[TOOLBAR.LOGIN]]</strong> a zadejte své uživatelské jméno nebo e-mailovou adresu a heslo.</p>\r\n<p>Pokud zaškrtnete <strong>[[LOGIN.AUTO]]</strong>, zůstanete na tomto počítači přihlášeni po dobu jednoho měsíce, i když prohlížeč zavřete. Nepoužívejte to na počítači, který používají i jiní lidé. Bez této volby budete po zavření prohlížeče odhlášeni. Pro odhlášení otevřete uživatelskou nabídku vpravo nahoře a klikněte na <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Dvoufázové ověření</h3>\r\n<p>Dvoufázové ověření chrání váš účet, i když někdo zná vaše heslo: při přihlášení fórum navíc požaduje kód z ověřovací aplikace ve vašem telefonu.</p>\r\n<ol>\r\n<li>Otevřete <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (uživatelská nabídka, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klikněte na <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Přidejte nový účet do své ověřovací aplikace (např. Microsoft Authenticator, Google Authenticator) naskenováním QR kódu nebo zadáním údaje <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Pro potvrzení zadejte kód, který aplikace zobrazí.</li>\r\n</ol>\r\n<p>Od této chvíle přihlášení po zadání hesla požaduje kód z aplikace (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Vypnout ho můžete na stejné stránce pomocí <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Přístupový klíč vás přihlásí bez hesla: otiskem prstu, obličejem nebo PINem vašeho telefonu či počítače, nebo bezpečnostním klíčem. Přidejte jej v <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> pomocí <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (heslo se zadává jednou) a pak na přihlašovací stránce klikněte na <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>. Přístupový klíč nelze uhodnout ani vylákat phishingem, proto fórum po něm nežádá dvoufaktorový kód. Klíč ztraceného zařízení odeberete na stejné stránce.</p>\n<h3 class=\"h6 mt-3\">Jak chránit svůj účet</h3>\r\n<ul>\r\n<li>Používejte heslo, které nepoužíváte nikde jinde. Změnit ho můžete pomocí <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Fórum nikdy nežádá vaše heslo e-mailem ani soukromou zprávou.</li>\r\n<li>Pokud jste heslo zapomněli, viz <a href=\"[[help:recover]]\">Obnovení zapomenutého hesla</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Po několika chybně zadaných heslech se účet na několik minut zablokuje.</p>"
+            "#text": "<p>Klikněte v záhlaví na <strong>[[TOOLBAR.LOGIN]]</strong> a zadejte své uživatelské jméno nebo e-mailovou adresu a heslo.</p>\r\n<p>Pokud zaškrtnete <strong>[[LOGIN.AUTO]]</strong>, zůstanete na tomto počítači přihlášeni po dobu jednoho měsíce, i když prohlížeč zavřete. Nepoužívejte to na počítači, který používají i jiní lidé. Bez této volby budete po zavření prohlížeče odhlášeni. Pro odhlášení otevřete uživatelskou nabídku vpravo nahoře a klikněte na <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Dvoufaktorové ověření</h3>\r\n<p>Dvoufaktorové ověření chrání váš účet, i když někdo zná vaše heslo: při přihlášení fórum navíc požaduje kód z ověřovací aplikace ve vašem telefonu.</p>\r\n<ol>\r\n<li>Otevřete <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (uživatelská nabídka, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klikněte na <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Přidejte nový účet do své ověřovací aplikace (např. Microsoft Authenticator, Google Authenticator) naskenováním QR kódu nebo zadáním údaje <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Pro potvrzení zadejte kód, který aplikace zobrazí.</li>\r\n</ol>\r\n<p>Od této chvíle přihlášení po zadání hesla požaduje kód z aplikace (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Vypnout ho můžete na stejné stránce pomocí <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\r\n<p>Přístupový klíč vás přihlásí bez hesla: otiskem prstu, obličejem nebo PINem vašeho telefonu či počítače, nebo bezpečnostním klíčem. Na přihlašovací stránce klikněte na <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>; jak přístupový klíč přidat, vysvětluje <a href=\"[[help:passkeys]]\">Přístupové klíče</a>.</p>\r\n<h3 class=\"h6 mt-3\">Jak chránit svůj účet</h3>\r\n<ul>\r\n<li>Používejte heslo, které nepoužíváte nikde jinde. Změnit ho můžete pomocí <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Fórum nikdy nežádá vaše heslo e-mailem ani soukromou zprávou.</li>\r\n<li>Pokud jste heslo zapomněli, viz <a href=\"[[help:recover]]\">Obnovení zapomenutého hesla</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Po několika chybně zadaných heslech se účet na několik minut zablokuje.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13046,7 +13663,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderátoři vidí v záhlaví položku <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádí fóra, která moderujete, s počtem položek <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórech (a u uživatelů, jejichž příspěvky se musí kontrolovat) se nové příspěvky zobrazí až po schválení moderátorem. Zkontrolujte příspěvek a klikněte na <strong>[[MODERATE_FORUM.APPROVE]]</strong>, nebo ho smažte.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Seznam zobrazuje nahlášené příspěvky s důvody a s tím, kdo je nahlásil. Přečtěte si příspěvek (a jeho historii, pokud byl upraven), v případě potřeby zasáhněte (upravte nebo smažte příspěvek, promluvte si s autorem) a klikněte na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa témat</h3>\r\n<ul>\r\n<li>V tématu nabízí <strong>[[POSTS.MANAGE_TOPIC]]</strong> volby <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Přesunuté téma může na několik dní zanechat odkaz ve starém fóru.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> přesune všechny příspěvky tématu do jiného tématu (seřazené podle data), <strong>[[SPLITTOPIC.TITLE]]</strong> přesune vybrané příspěvky do nového nebo jiného tématu. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> v nabídce příspěvku vybere tento příspěvek a všechny následující.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všechna témata fóra: vyberte několik a zamkněte, přesuňte nebo smažte je najednou.</li>\r\n<li>Připnutá témata a oznámení se nastavují pomocí <strong>[[POSTMESSAGE.PRIORITY]]</strong> při úpravě prvního příspěvku, trvalá témata (automatické čištění je neodstraní) pomocí <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa příspěvků</h3>\r\n<ul>\r\n<li>Můžete upravovat a mazat příspěvky ostatních uživatelů. Při mazání příspěvku <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> smaže i odpovědi na něj.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v nabídce příspěvku ho přesune do jiného tématu nebo ho oddělí do nového tématu (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>V <a href=\"[[help:history]]\">historii příspěvku</a> můžete obnovit dřívější verzi příspěvku.</li>\r\n<li>V zamčených tématech můžete odpovídat a upravovat a vaše příspěvky se nekontrolují na spam.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> v nabídce příspěvku varuje jeho autora s důvodem a body; varování se zobrazí pod příspěvkem moderátorům a autorovi. Body platí, dokud varování nevyprší, a když dosáhnou limitu fóra, uživatel je pozastaven.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">V závislosti na nastavení vidí moderátoři také IP adresy příspěvků. Úpravy, pozastavení a zablokování uživatelů provádějí administrátoři.</p>"
+            "#text": "<p>Moderátoři vidí v záhlaví položku <strong>[[TOOLBAR.MODERATE]]</strong>. Stránka uvádí fóra, která moderujete, s počtem položek <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> a <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>V moderovaných fórech (a u uživatelů, jejichž příspěvky se musí kontrolovat) se nové příspěvky zobrazí až po schválení moderátorem. Zkontrolujte příspěvek a klikněte na <strong>[[MODERATE_FORUM.APPROVE]]</strong>, nebo ho smažte. Chcete-li zpracovat více příspěvků najednou, vyberte je (nebo použijte <strong>[[MODERATE.SELECT_ALL]]</strong>) a klikněte na <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> nebo <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>U každého příspěvku vidíte údaje o jeho autorovi: počet příspěvků, od kdy je uživatelem, odznak <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (viz <a href=\"[[help:newmembers]]\">Omezení pro nové uživatele</a>), počet <a href=\"[[help:modtools]]\">poznámek moderátorů</a> a, pokud smíte vidět IP adresy, IP adresu příspěvku.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Seznam zobrazuje nahlášené příspěvky s důvody a s tím, kdo je nahlásil. Přečtěte si příspěvek (a jeho historii, pokud byl upraven), v případě potřeby zasáhněte (upravte nebo smažte příspěvek, promluvte si s autorem) a klikněte na <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Správa témat</h3>\r\n<ul>\r\n<li>V tématu nabízí <strong>[[POSTS.MANAGE_TOPIC]]</strong> volby <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> a <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Přesunuté téma může na několik dní zanechat odkaz ve starém fóru.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> přesune všechny příspěvky tématu do jiného tématu (i v jiném fóru, které moderujete), seřazené podle data; přejdou s nimi i sledující, štítky a koncepty odpovědí a sloučené téma může na několik dní zůstat jako odkaz na druhé téma.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> zobrazí příspěvky tématu: vybrané příspěvky se přesunou do nového nebo jiného tématu, první příspěvek zůstává. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> v nabídce příspěvku vybere tento příspěvek a všechny následující.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> zobrazí všechna témata fóra: vyberte několik a zamkněte, přesuňte nebo smažte je najednou.</li>\r\n<li>Připnutá témata a oznámení se nastavují pomocí <strong>[[POSTMESSAGE.PRIORITY]]</strong> při úpravě prvního příspěvku, trvalá témata (automatické čištění je neodstraní) pomocí <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Nová témata lze publikovat později, viz <a href=\"[[help:drafts]]\">Koncepty a naplánovaná témata</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Správa příspěvků</h3>\r\n<ul>\r\n<li>Můžete upravovat a mazat příspěvky ostatních uživatelů. Při mazání příspěvku <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> smaže i odpovědi na něj.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> v nabídce příspěvku ho přesune do jiného tématu nebo ho oddělí do nového tématu (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> v nabídce příspěvku varuje jeho autora, viz <a href=\"[[help:warnings]]\">Varování</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> umožní všem uživatelům, kteří mohou odpovídat, příspěvek upravovat, viz <a href=\"[[help:wiki]]\">Wiki příspěvky</a>.</li>\r\n<li>V <a href=\"[[help:history]]\">historii příspěvku</a> můžete obnovit dřívější verzi příspěvku.</li>\r\n<li>V zamčených tématech můžete odpovídat a upravovat a vaše příspěvky se nekontrolují na spam.</li>\r\n</ul>\r\n<p>Často používané odpovědi a poznámky o uživatelích vysvětluje <a href=\"[[help:modtools]]\">Připravené odpovědi a poznámky moderátorů</a>.</p>\r\n<p class=\"text-body-secondary small\">V závislosti na nastavení vidí moderátoři také IP adresy příspěvků. Úpravy, pozastavení a zablokování uživatelů provádějí administrátoři.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Vaše rozhodnutí o příspěvcích, tématech a účtech jiných členů se zapisují do <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> a člen dostane oznámení. Členové se proti nim mohou odvolat. Otevřená odvolání najdete v <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (jejich počet je na stránce <strong>[[TOOLBAR.MODERATE]]</strong>). O odvolání rozhoduje jiný moderátor fóra, ne moderátor, který rozhodnutí učinil; o pozastaveních správce. Přijměte je nebo zamítněte s odpovědí pro člena (pro zamítnutí je odpověď povinná).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13058,11 +13675,19 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Administrátoři</strong> spravují fórum: zakládají fóra, rozhodují, kdo smí co dělat, nastavují funkce a spravují uživatele.</p>\r\n<p><strong>Moderátoři</strong> se starají o jedno nebo více fór: dbají na to, aby diskuse zůstaly u tématu a přátelské, kontrolují nahlášené příspěvky, schvalují příspěvky v moderovaných fórech a v případě potřeby upravují, přesouvají, zamykají nebo mažou témata a příspěvky. Moderátoři fóra jsou uvedeni nad jeho seznamem témat (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Stránka <strong>[[TOOLBAR.TEAM]]</strong> uvádí všechny administrátory a moderátory (pokud ji fórum zobrazuje). Pokud máte problém s příspěvkem, <a href=\"[[help:report]]\">nahlaste ho</a>. S jinými dotazy se obraťte na moderátora nebo administrátora soukromou zprávou.</p>\r\n<p>Jak moderátoři pracují, vysvětluje <a href=\"[[help:moderating]]\">Příručka moderátora</a>.</p>"
+            "#text": "<p><strong>Administrátoři</strong> spravují fórum: zakládají fóra, rozhodují, kdo smí co dělat, nastavují funkce a spravují uživatele.</p>\r\n<p><strong>Moderátoři</strong> se starají o jedno nebo více fór: dbají na to, aby diskuse zůstaly u tématu a přátelské, kontrolují nahlášené příspěvky, schvalují příspěvky v moderovaných fórech a v případě potřeby upravují, přesouvají, zamykají nebo mažou témata a příspěvky. Mohou také varovat uživatele, kteří porušují pravidla, viz <a href=\"[[help:warnings]]\">Varování</a>. Moderátoři fóra jsou uvedeni nad jeho seznamem témat (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Stránka <strong>[[TOOLBAR.TEAM]]</strong> uvádí všechny administrátory a moderátory (pokud ji fórum zobrazuje). Pokud máte problém s příspěvkem, <a href=\"[[help:report]]\">nahlaste ho</a>. S jinými dotazy se obraťte na moderátora nebo administrátora soukromou zprávou.</p>\r\n<p>Jak moderátoři pracují, vysvětluje <a href=\"[[help:moderating]]\">Příručka moderátora</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Každé rozhodnutí moderátora o příspěvku, tématu nebo účtu člena se zapisuje do <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (odkaz je na stránce <strong>[[TOOLBAR.TEAM]]</strong>): smazané, obnovené, zamčené, přesunuté, sloučené, rozdělené a upravené příspěvky a témata, varování a pozastavení, s důvodem. Varování a pozastavení vidí jen dotyčný člen a moderátoři.</p>\r\n<p>Karta <strong>[[MODERATION_LOG.MINE]]</strong> uvádí rozhodnutí o vašich příspěvcích, tématech a účtu a o každém dostanete oznámení. Pokud bylo rozhodnutí chybné, klikněte na <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> a napište proč. Jiný moderátor si odvolání přečte a přijme nebo zamítne je: přijaté odvolání obnoví smazaný příspěvek nebo téma, odemkne téma, odstraní varování nebo ukončí pozastavení. Dostanete oznámení s odpovědí.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
             "#text": "Moderátoři a administrátoři"
+          },
+          {
+            "@tag": "MODTOOLSCONTENT",
+            "#text": "<p>Dva nástroje pomáhají moderátorům s odpověďmi, které dávají často, a s uživateli, na které musí dávat pozor. Vidí je jen administrátoři a moderátoři.</p><h3 class=\"h6 mt-3\">[[CANNED_REPLIES.TITLE]]</h3><p>Připravené odpovědi jsou texty, které používáte znovu a znovu, např. „Nejprve prosím použijte vyhledávání“ nebo pravidla pro podpisy. Spravujete je na stránce <a href=\"[[page:Moderate_CannedReplies]]\"><strong>[[CANNED_REPLIES.TITLE]]</strong></a> (odkaz je na stránce <strong>[[TOOLBAR.MODERATE]]</strong>): <strong>[[CANNED_REPLIES.ADD]]</strong> s názvem a textem (s BB kódy), upravit nebo smazat je. Všichni moderátoři fóra sdílejí stejné připravené odpovědi.</p><p>Na stránce odpovědi je zobrazí tlačítko <strong>[[CANNED_REPLIES.TITLE]]</strong> nad editorem; kliknutím vložíte text na místo kurzoru, takže ho před odesláním ještě můžete upravit.</p><h3 class=\"h6 mt-3\">[[PROFILE.NOTES_TITLE]]</h3><p>V profilu uživatele uchovává karta <strong>[[PROFILE.NOTES_TITLE]]</strong> poznámky o uživateli, např. „Varován soukromou zprávou kvůli reklamě“. [[PROFILE.NOTES_INFO]] U každé poznámky je vidět, kdo ji napsal a kdy; smazat ji může její autor nebo administrátor.</p><p>Fronta moderování zobrazuje u autora příspěvku počet poznámek, takže hned víte, že je co číst.</p>"
+          },
+          {
+            "@tag": "MODTOOLSTITLE",
+            "#text": "Připravené odpovědi a poznámky moderátorů"
           },
           {
             "@tag": "MYALBUMSCONTENT",
@@ -13090,7 +13715,7 @@
           },
           {
             "@tag": "MYSETTINGSCONTENT",
-            "#text": "<p>Kliknutím na své jméno vpravo nahoře otevřete uživatelskou nabídku:</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong> – přehled vašeho účtu a vaší aktivity.</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong> – všechna nastavení vašeho účtu (viz níže).</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong> – vaše soukromé zprávy, viz <a href=\"[[help:messenger]]\">Soukromé zprávy</a>.</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong> – viz <a href=\"[[help:buddies]]\">Přátelé</a>.</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong> – viz <a href=\"[[help:myalbums]]\">Alba</a>.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – viz <a href=\"[[help:newposts]]\">Zobrazení nových příspěvků</a>.</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>Čísla vedle vašeho jména, u položek <strong>[[TOOLBAR.INBOX]]</strong> a <strong>[[TOOLBAR.BUDDIES]]</strong> udávají počet nepřečtených zpráv a otevřených žádostí o přátelství.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>Stránka zobrazuje vaše uživatelské jméno, e-mailovou adresu, počet příspěvků a datum registrace a také <strong>[[ACCOUNT.ACTIVITY]]</strong>: vaše témata a odpovědi, reakce a přátelství, s filtry pro každý druh. <strong>[[ACCOUNT.VIEW_PROFILE]]</strong> zobrazí váš profil tak, jak ho vidí ostatní uživatelé.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>Nastavení jsou uvedena také v levé části všech stránek účtu:</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a> – informace o vás.</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a> – e-mailová adresa, časové pásmo, jazyk, dvoufázové ověření.</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a> – soubory, které jste nahráli.</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a> a <a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>.</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a> – e-mailová a push upozornění, sledovaná témata a fóra.</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> – zadejte své současné heslo a dvakrát nové.</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Některé položky se zobrazují, jen pokud fórum danou funkci používá (např. avatary, podpisy nebo alba).</p>"
+            "#text": "<p>Kliknutím na své jméno vpravo nahoře otevřete uživatelskou nabídku:</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong> – přehled vašeho účtu a vaší aktivity.</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong> – všechna nastavení vašeho účtu (viz níže).</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong> – vaše soukromé zprávy, viz <a href=\"[[help:messenger]]\">Soukromé zprávy</a>.</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong> – viz <a href=\"[[help:buddies]]\">Přátelé</a>.</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong> – viz <a href=\"[[help:myalbums]]\">Alba</a>.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – viz <a href=\"[[help:newposts]]\">Zobrazení nových příspěvků</a>.</li>\r\n<li><strong>[[TOOLBAR.MYDRAFTS]]</strong> – témata a odpovědi, které jste ještě neodeslali, viz <a href=\"[[help:drafts]]\">Koncepty a naplánovaná témata</a>.</li>\r\n<li><strong>[[TOOLBAR.MYBOOKMARKS]]</strong> – příspěvky, které jste si uložili na později, viz <a href=\"[[help:bookmarks]]\">Záložky</a>.</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>Čísla vedle vašeho jména, u položek <strong>[[TOOLBAR.INBOX]]</strong> a <strong>[[TOOLBAR.BUDDIES]]</strong> udávají počet nepřečtených zpráv a otevřených žádostí o přátelství.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>Stránka zobrazuje vaše uživatelské jméno, e-mailovou adresu, počet příspěvků a datum registrace a také <strong>[[ACCOUNT.ACTIVITY]]</strong>: vaše témata a odpovědi, reakce a přátelství, s filtry pro každý druh. <strong>[[ACCOUNT.VIEW_PROFILE]]</strong> zobrazí váš profil tak, jak ho vidí ostatní uživatelé.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>Nastavení jsou uvedena také v levé části všech stránek účtu:</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a> – informace o vás.</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a> – e-mailová adresa, časové pásmo, jazyk, dvoufaktorové ověření, přístupové klíče a stažení vašich dat.</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a> – soubory, které jste nahráli.</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a> a <a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>.</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a> – e-mailová a push upozornění, sledovaná témata a fóra.</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> – zadejte své současné heslo a dvakrát nové.</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Některé položky se zobrazují, jen pokud fórum danou funkci používá (např. avatary, podpisy nebo alba).</p>"
           },
           {
             "@tag": "MYSETTINGSTITLE",
@@ -13102,15 +13727,23 @@
           },
           {
             "@tag": "NAVIGATIONCONTENT",
-            "#text": "<p>Záhlaví v horní části každé stránky obsahuje hlavní nabídku: <strong>[[TOOLBAR.SEARCH]]</strong>, <strong>[[TOOLBAR.MEMBERS]]</strong>, <strong>[[TOOLBAR.TEAM]]</strong> a <strong>[[TOOLBAR.HELP]]</strong> (v závislosti na fóru se nemusí zobrazovat všechny). Hosté vidí vpravo <strong>[[TOOLBAR.LOGIN]]</strong> a <strong>[[TOOLBAR.REGISTER]]</strong>. Přihlášení uživatelé vidí zvonek upozornění a uživatelskou nabídku se svým jménem a avatarem, viz <a href=\"[[help:mysettings]]\">Můj účet</a>. Pod záhlavím vás cesta k aktuální stránce (drobečková navigace) vede zpět na fórum nebo kategorii.</p>\r\n<h3 class=\"h6 mt-3\">Seznam témat fóra</h3>\r\n<p>Klikněte na fórum, abyste viděli jeho témata. Připnutá témata a oznámení se zobrazují jako první. Další témata se načítají automaticky při posouvání dolů. Lišta nad seznamem obsahuje:</p>\r\n<ul>\r\n<li><strong>[[TOPICS.SHOWTOPICS]]</strong> – zobrazí jen témata s příspěvky ve zvoleném období (např. za poslední den nebo od vaší poslední návštěvy).</li>\r\n<li><strong>[[TOPICS.SEARCH_FORUM]]</strong> – prohledá témata tohoto fóra.</li>\r\n<li><strong>[[COMMON.FORUM_JUMP]]</strong> – přejde do jiného fóra.</li>\r\n<li><strong>[[TOPICS.WATCHFORUM]]</strong> a <strong>[[TOPICS.MARKREAD]]</strong> (pro přihlášené uživatele).</li>\r\n</ul>\r\n<p>Ikony před tématy označují nové příspěvky, oblíbená („žhavá“) témata, zamčená a přesunutá témata. Legenda pod seznamem je vysvětluje.</p>\r\n<h3 class=\"h6 mt-3\">V tématu</h3>\r\n<p>Příspěvky se zobrazují po stránkách, stránkování je pod příspěvky. Pomocí <strong>[[POSTS.PREVTOPIC]]</strong> a <strong>[[POSTS.NEXTTOPIC]]</strong> přejdete na sousední témata fóra. Odkaz na příspěvek otevře téma na tomto příspěvku.</p>\r\n<h3 class=\"h6 mt-3\">Nové příspěvky a stav přečtení</h3>\r\n<p>Fóra a témata s příspěvky, které jste ještě nečetli, jsou zvýrazněna. Přihlášení uživatelé mohou vše označit jako přečtené pomocí <strong>[[DEFAULT.MARKALL]]</strong> na úvodní stránce nebo jedno fórum pomocí <strong>[[TOPICS.MARKREAD]]</strong>. Kde najdete všechny nové příspěvky najednou, vysvětluje <a href=\"[[help:newposts]]\">Zobrazení nových příspěvků</a>.</p>\r\n<h3 class=\"h6 mt-3\">Živé aktualizace</h3>\r\n<p>Pokud fórum používá živé aktualizace, nová témata a příspěvky se objevují bez opětovného načtení stránky. V tématu uvidíte upozornění <strong>[[COMMON.LIVE_NEW_REPLY]]</strong>, klikněte na něj a nová odpověď se zobrazí.</p>\r\n<h3 class=\"h6 mt-3\">Informace o uživateli</h3>\r\n<p>Najeďte myší na jméno uživatele a zobrazí se malá karta s informacemi o něm, např. bydliště, stav online a datum registrace. Kliknutím na jméno otevřete profil uživatele.</p>"
+            "#text": "<p>Záhlaví v horní části každé stránky obsahuje hlavní nabídku: <strong>[[TOOLBAR.SEARCH]]</strong>, <strong>[[TOOLBAR.MEMBERS]]</strong>, <strong>[[TOOLBAR.TEAM]]</strong>, <strong>[[TOOLBAR.CALENDAR]]</strong> (viz <a href=\"[[help:calendar]]\">Události a kalendář</a>) a <strong>[[TOOLBAR.HELP]]</strong> (v závislosti na fóru se nemusí zobrazovat všechny). Hosté vidí vpravo <strong>[[TOOLBAR.LOGIN]]</strong> a <strong>[[TOOLBAR.REGISTER]]</strong>. Přihlášení uživatelé vidí zvonek upozornění a uživatelskou nabídku se svým jménem a avatarem, viz <a href=\"[[help:mysettings]]\">Můj účet</a>. Pod záhlavím vás cesta k aktuální stránce (drobečková navigace) vede zpět na fórum nebo kategorii.</p>\r\n<h3 class=\"h6 mt-3\">Seznam témat fóra</h3>\r\n<p>Klikněte na fórum, abyste viděli jeho témata. Připnutá témata a oznámení se zobrazují jako první. Další témata se načítají automaticky při posouvání dolů. Lišta nad seznamem obsahuje:</p>\r\n<ul>\r\n<li><strong>[[TOPICS.SHOWTOPICS]]</strong> – zobrazí jen témata s příspěvky ve zvoleném období (např. za poslední den nebo od vaší poslední návštěvy).</li>\r\n<li><strong>[[TOPICS.SEARCH_FORUM]]</strong> – prohledá témata tohoto fóra.</li>\r\n<li><strong>[[COMMON.FORUM_JUMP]]</strong> – přejde do jiného fóra.</li>\r\n<li><strong>[[TOPICS.WATCHFORUM]]</strong> a <strong>[[TOPICS.MARKREAD]]</strong> (pro přihlášené uživatele).</li>\r\n</ul>\r\n<p>Ikony před tématy označují nové příspěvky, oblíbená („žhavá“) témata, zamčená a přesunutá témata. Legenda pod seznamem je vysvětluje.</p>\r\n<h3 class=\"h6 mt-3\">V tématu</h3>\r\n<p>Příspěvky se zobrazují po stránkách, stránkování je pod příspěvky. Pomocí <strong>[[POSTS.PREVTOPIC]]</strong> a <strong>[[POSTS.NEXTTOPIC]]</strong> přejdete na sousední témata fóra. Odkaz na příspěvek otevře téma na tomto příspěvku.</p>\r\n<h3 class=\"h6 mt-3\">Nové příspěvky a stav přečtení</h3>\r\n<p>Fóra a témata s příspěvky, které jste ještě nečetli, jsou zvýrazněna. Přihlášení uživatelé mohou vše označit jako přečtené pomocí <strong>[[DEFAULT.MARKALL]]</strong> na úvodní stránce nebo jedno fórum pomocí <strong>[[TOPICS.MARKREAD]]</strong>. Kde najdete všechny nové příspěvky najednou, vysvětluje <a href=\"[[help:newposts]]\">Zobrazení nových příspěvků</a>.</p>\r\n<h3 class=\"h6 mt-3\">Živé aktualizace</h3>\r\n<p>Pokud fórum používá živé aktualizace, nová témata a příspěvky se objevují bez opětovného načtení stránky. V tématu uvidíte upozornění <strong>[[COMMON.LIVE_NEW_REPLY]]</strong>, klikněte na něj a nová odpověď se zobrazí.</p>\r\n<h3 class=\"h6 mt-3\">Informace o uživateli</h3>\r\n<p>Najeďte myší na jméno uživatele a zobrazí se malá karta s informacemi o něm, např. bydliště, stav online a datum registrace. Kliknutím na jméno otevřete profil uživatele.</p>"
           },
           {
             "@tag": "NAVIGATIONTITLE",
             "#text": "Orientace ve fóru"
           },
           {
+            "@tag": "NEWMEMBERSCONTENT",
+            "#text": "<p>Aby se do fóra nedostali spamboti a spammeři, může fórum omezit, co smějí noví uživatelé dělat. Novým uživatelem jste, dokud nenapíšete určitý počet příspěvků, nebo po určitý počet dní od registrace – co a kolik, rozhoduje administrátor. Administrátoři a moderátoři nikdy nejsou novými uživateli.</p><p>V závislosti na nastavení fóra noví uživatelé</p><ul><li>mohou za 24 hodin napsat jen určitý počet témat a odpovědí,</li><li>nemohou vkládat odkazy ani obrázky z jiných webů (v příspěvcích, úpravách a podpisu),</li><li>nemohou posílat soukromé zprávy,</li><li>nemohou nahrávat přílohy.</li></ul><p>Když narazíte na omezení, fórum vám to oznámí, např. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Omezení skončí sama, nemusíte nic dělat. Do té doby moderátoři ve frontě moderování vidí u vašich příspěvků odznak <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong>.</p>"
+          },
+          {
+            "@tag": "NEWMEMBERSTITLE",
+            "#text": "Omezení pro nové uživatele"
+          },
+          {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Přihlášení uživatelé najdou nové příspěvky ze všech fór v položce <strong>[[TOOLBAR.MYTOPICS]]</strong> uživatelské nabídky. Stránka má pět karet:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – témata s novými příspěvky od vaší poslední návštěvy.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - témata s příspěvky, které jste ještě nečetli (za poslední měsíc, jiné období zvolíte filtrem); tlačítko <strong>[[MYTOPICS.UNREADTOPICS]]</strong> na úvodní stránce otevře tento seznam. Téma se otevře na prvním nepřečteném příspěvku.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – témata, na která zatím nikdo neodpověděl.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – témata, která sledujete.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – témata, která jste založili.</li>\r\n</ul>\r\n<p>Časovým filtrem zvolíte období, např. poslední hodinu, poslední týden nebo všechna témata. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> označí všechna témata jako přečtená.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> na úvodní stránce zobrazují nejnovější příspěvky ze všech fór, i pro hosty.</p>"
+            "#text": "<p>Přihlášení uživatelé najdou nové příspěvky ze všech fór v položce <strong>[[TOOLBAR.MYTOPICS]]</strong> uživatelské nabídky. Stránka má pět karet:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – témata s novými příspěvky od vaší poslední návštěvy.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - témata s příspěvky, které jste ještě nečetli (za poslední měsíc, jiné období zvolíte filtrem); tlačítko <strong>[[MYTOPICS.UNREADTOPICS]]</strong> na úvodní stránce otevře tento seznam. Téma se otevře na prvním nepřečteném příspěvku.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – témata, na která zatím nikdo neodpověděl.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – témata, která sledujete.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – témata, která jste založili.</li>\r\n</ul>\r\n<p>Časovým filtrem zvolíte období, např. poslední hodinu, poslední týden nebo všechna témata. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> označí všechna témata jako přečtená.</p>\r\n<h3 class=\"h6 mt-3\">Označení tématu jako nepřečteného</h3>\r\n<p>Podobně jako v poštovním programu můžete téma znovu označit jako nepřečtené, abyste se k němu později vrátili:</p>\r\n<ul>\r\n<li><strong>[[POSTS.MARK_UNREAD]]</strong> v nabídce příspěvku (také v nabídce pravého tlačítka myši) – tento příspěvek a příspěvky po něm budou nepřečtené.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> v nabídce <strong>[[POSTS.TOOLS]]</strong> tématu – všechny příspěvky tématu budou nepřečtené.</li>\r\n<li>Ikona obálky u přečteného tématu v seznamu témat fóra nebo v <strong>[[TOOLBAR.MYTOPICS]]</strong> – totéž, aniž byste seznam opustili.</li>\r\n</ul>\r\n<p>Téma se znovu zobrazí v seznamu <strong>[[MYTOPICS.UNREADTOPICS]]</strong> a otevře se na prvním nepřečteném příspěvku.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> na úvodní stránce zobrazují nejnovější příspěvky ze všech fór, i pro hosty.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13119,6 +13752,14 @@
           {
             "@tag": "NORESULTS",
             "#text": "Nebyly nalezeny žádné výsledky."
+          },
+          {
+            "@tag": "PASSKEYSCONTENT",
+            "#text": "<p>Přístupový klíč vás přihlásí bez hesla: otiskem prstu, obličejem nebo PINem vašeho telefonu či počítače, nebo bezpečnostním klíčem. Přístupový klíč je uložen ve vašem zařízení (nebo ve správci hesel), fórum ukládá jen jeho veřejnou část. Přístupový klíč nelze uhodnout a funguje jen na tomto fóru, takže ho nemůže ukrást ani falešná přihlašovací stránka.</p><h3 class=\"h6 mt-3\">Přidání přístupového klíče</h3><ol><li>Otevřete <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (uživatelská nabídka, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) a přejděte na kartu <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Zadejte název přístupového klíče do pole <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>, např. Můj telefon, a své současné heslo a klikněte na <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Potvrďte otiskem prstu, obličejem, PINem zařízení nebo bezpečnostním klíčem.</li></ol><p>Přístupový klíč můžete přidat pro každé své zařízení. Seznam ukazuje, kdy byl každý klíč přidán a naposledy použit; klíč ztraceného nebo starého zařízení odeberete pomocí <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Přihlášení</h3><p>Na přihlašovací stránce klikněte na <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> a zvolte svůj přístupový klíč. Protože přístupový klíč už ověřil váš otisk prstu, obličej nebo PIN, fórum nežádá kód dvoufaktorového ověření; vyžaduje ho jen u bezpečnostního klíče bez PINu. Vaše heslo funguje dál, např. na zařízení, kde přístupový klíč nemáte.</p><p class=\"text-body-secondary small\">Přístupové klíče vyžadují aktuální prohlížeč. Nabízejí se jen tehdy, když fórum spravuje účty samo (ne když se přihlašujete přes jiný web nebo aplikaci).</p>"
+          },
+          {
+            "@tag": "PASSKEYSTITLE",
+            "#text": "Přístupové klíče"
           },
           {
             "@tag": "PMCONTENT",
@@ -13146,7 +13787,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Otevřete fórum, do kterého téma patří, a klikněte na <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Pokud tlačítko nevidíte, nesmíte v tomto fóru zakládat témata (nebo nejste přihlášeni).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – název tématu, je povinný. Během psaní fórum zobrazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, na vaši otázku už možná někdo odpověděl.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – nepovinný krátký popis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – nepovinná klíčová slova, podle štítků mohou ostatní uživatelé témata najít.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – jen pro uživatele s tímto oprávněním, viz <a href=\"[[help:anounce]]\">Oznámení a připnutá témata</a>.</li>\r\n<li>Samotná zpráva, v editoru.</li>\r\n</ul>\r\n<p>V části <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> můžete přidat anketu (<strong>[[POLLEDIT.POLLADD]]</strong>, viz <a href=\"[[help:polls]]\">Ankety</a>) a sledovat téma (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klikněte na <strong>[[POSTMESSAGE.PREVIEW]]</strong> pro kontrolu příspěvku a na <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pro jeho zveřejnění.</p>\r\n<h3 class=\"h6 mt-3\">Editor</h3>\r\n<p>V závislosti na fóru editor zobrazuje formátování přímo při psaní, nebo BB kódy (krátké značky jako <code>[b]tučně[/b]</code>). Tlačítka panelu nástrojů formátují text: označte text a klikněte na tlačítko, např. pro tučný text, odkaz, citaci nebo seznam. Všechny BB kódy a jejich výsledek najdete v <a href=\"[[help:bbcodes]]\">BB kódy</a>.</p>\r\n<ul>\r\n<li>Napište <code>@</code> a jméno, abyste zmínili uživatele, viz <a href=\"[[help:mentions]]\">Zmínky a štítky</a>.</li>\r\n<li>Soubory a obrázky se přidávají tlačítkem příloh, viz <a href=\"[[help:attachments]]\">Přílohy a obrázky</a>.</li>\r\n<li>V editoru BB kódů formátují Ctrl+B, Ctrl+I a Ctrl+U označený text, Ctrl+Enter příspěvek odešle.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Události a kalendář</h3>\n<p>Pomocí <strong>[[CALENDAR.ADD_EVENT]]</strong> v možnostech pod editorem dostane nové téma datum, např. schůzku nebo vydání: začátek, volitelný konec, <strong>[[CALENDAR.ALL_DAY]]</strong> a místo (adresu nebo odkaz). Událost se zobrazuje nad příspěvky ve vašem časovém pásmu; členové oznámí účast pomocí <strong>[[CALENDAR.IM_GOING]]</strong> a <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> ji stáhne do vaší kalendářové aplikace. <strong>[[TOOLBAR.CALENDAR]]</strong> v záhlaví zobrazuje události všech fór, která můžete číst, po měsících. Autor tématu a moderátoři událost změní nebo odstraní při úpravě prvního příspěvku.</p>\n<h3 class=\"h6 mt-3\">Dobré vědět</h3>\r\n<ul><li>Během psaní tématu nebo odpovědi se text ukládá jako koncept (ne pro hosty). Když stránku znovu otevřete, koncept se obnoví; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> pod editorem jej odstraní. <strong>[[TOOLBAR.MYDRAFTS]]</strong> v uživatelské nabídce zobrazí všechny vaše koncepty.</li>\r\n<li>Hosté (pokud smějí psát) zadávají jméno do pole <strong>[[POSTMESSAGE.FROM]]</strong>, nesmí to být jméno registrovaného uživatele.</li>\r\n<li>Kvůli ochraně proti spamu musíte mezi dvěma příspěvky několik sekund počkat a příspěvek má maximální délku.</li>\r\n<li>V některých fórech příspěvky nejprve kontroluje moderátor. Váš příspěvek se zobrazí po schválení.</li>\r\n</ul>"
+            "#text": "<p>Otevřete fórum, do kterého téma patří, a klikněte na <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Pokud tlačítko nevidíte, nesmíte v tomto fóru zakládat témata (nebo nejste přihlášeni).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – název tématu, je povinný. Během psaní fórum zobrazuje <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, na vaši otázku už možná někdo odpověděl.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – nepovinný krátký popis.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – nepovinná klíčová slova, podle štítků mohou ostatní uživatelé témata najít.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – jen pro uživatele s tímto oprávněním, viz <a href=\"[[help:anounce]]\">Oznámení a připnutá témata</a>.</li>\r\n<li>Samotná zpráva, v editoru.</li>\r\n</ul>\r\n<p>V části <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> můžete přidat anketu (<strong>[[POLLEDIT.POLLADD]]</strong>, viz <a href=\"[[help:polls]]\">Ankety</a>) nebo událost (<strong>[[CALENDAR.ADD_EVENT]]</strong>, viz <a href=\"[[help:calendar]]\">Události a kalendář</a>) a sledovat téma (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klikněte na <strong>[[POSTMESSAGE.PREVIEW]]</strong> pro kontrolu příspěvku a na <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> pro jeho zveřejnění.</p>\r\n<h3 class=\"h6 mt-3\">Editor</h3>\r\n<p>V závislosti na fóru editor zobrazuje formátování přímo při psaní, nebo BB kódy (krátké značky jako <code>[b]tučně[/b]</code>). Tlačítka panelu nástrojů formátují text: označte text a klikněte na tlačítko, např. pro tučný text, odkaz, citaci nebo seznam. Všechny BB kódy a jejich výsledek najdete v <a href=\"[[help:bbcodes]]\">BB kódy</a>.</p>\r\n<ul>\r\n<li>Napište <code>@</code> a jméno, abyste zmínili uživatele, viz <a href=\"[[help:mentions]]\">Zmínky a štítky</a>.</li>\r\n<li>Soubory a obrázky se přidávají tlačítkem příloh, viz <a href=\"[[help:attachments]]\">Přílohy a obrázky</a>.</li>\r\n<li>V editoru BB kódů formátují Ctrl+B, Ctrl+I a Ctrl+U označený text, Ctrl+Enter příspěvek odešle.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Dobré vědět</h3>\r\n<ul><li>Během psaní tématu nebo odpovědi se text ukládá jako koncept (ne pro hosty). Když stránku znovu otevřete, koncept se obnoví; <strong>[[TOOLBAR.MYDRAFTS]]</strong> v uživatelské nabídce zobrazí všechny vaše koncepty, viz <a href=\"[[help:drafts]]\">Koncepty a naplánovaná témata</a>.</li>\r\n<li>Hosté (pokud smějí psát) zadávají jméno do pole <strong>[[POSTMESSAGE.FROM]]</strong>, nesmí to být jméno registrovaného uživatele.</li>\r\n<li>Kvůli ochraně proti spamu musíte mezi dvěma příspěvky několik sekund počkat a příspěvek má maximální délku. Noví uživatelé mohou mít další omezení, viz <a href=\"[[help:newmembers]]\">Omezení pro nové uživatele</a>.</li>\r\n<li>V některých fórech příspěvky nejprve kontroluje moderátor. Váš příspěvek se zobrazí po schválení.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>Ve fóru o produktu s verzemi nové téma uvádí, na kterou verzi se vztahuje (<strong>[[VERSIONS.APPLIES_TO]]</strong>), seznam témat i téma ji zobrazují. Když vyjde novější verze, téma o starší verzi je označeno jako <strong>[[VERSIONS.OUTDATED]]</strong>: jeho odpovědi už nemusí platit. Autor tématu, autor přijaté odpovědi a moderátoři mohou potvrdit, že stále platí pro aktuální verzi, a odpověď v zastaralém tématu by měla uvést svou verzi.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13154,7 +13795,7 @@
           },
           {
             "@tag": "PRIVACYCONTENT",
-            "#text": "<p>Používáním fóra souhlasíte s jeho pravidly. Stránka <a href=\"[[page:Privacy]]\">[[RULES.TITLE]]</a> obsahuje pravidla a zásady ochrany osobních údajů: jaké osobní údaje fórum ukládá, k jakým účelům a jaká jsou vaše práva (např. získat informace o svých údajích nebo nechat je smazat).</p>\r\n<p>Stránka <a href=\"[[page:Cookies]]\">[[COOKIES.TITLE]]</a> uvádí soubory cookie fóra, k čemu slouží a jak dlouho se uchovávají. Při první návštěvě fóra vás o souborech cookie informuje upozornění.</p>\r\n<p>Váš profil zobrazuje jen údaje, které zadáte, vaše e-mailová adresa se ostatním uživatelům nikdy nezobrazuje. Můžete se skrýt ze seznamu aktivních uživatelů (pokud to fórum povoluje), blokovat soukromé zprávy a e-maily a smazat svůj účet, viz <a href=\"[[help:blocking]]\">Ignorování a blokování uživatelů</a> a <a href=\"[[help:deleteaccount]]\">Pozastavení nebo smazání účtu</a>.</p>"
+            "#text": "<p>Používáním fóra souhlasíte s jeho pravidly. Stránka <a href=\"[[page:Privacy]]\">[[RULES.TITLE]]</a> obsahuje pravidla a zásady ochrany osobních údajů: jaké osobní údaje fórum ukládá, k jakým účelům a jaká jsou vaše práva (např. získat informace o svých údajích nebo nechat je smazat).</p>\r\n<p>Stránka <a href=\"[[page:Cookies]]\">[[COOKIES.TITLE]]</a> uvádí soubory cookie fóra, k čemu slouží a jak dlouho se uchovávají. Při první návštěvě fóra vás o souborech cookie informuje upozornění.</p>\r\n<p>Váš profil zobrazuje jen údaje, které zadáte, vaše e-mailová adresa se ostatním uživatelům nikdy nezobrazuje. Můžete se skrýt ze seznamu aktivních uživatelů (pokud to fórum povoluje), blokovat soukromé zprávy a e-maily, stáhnout si kopii svých dat a smazat svůj účet, viz <a href=\"[[help:blocking]]\">Ignorování a blokování uživatelů</a>, <a href=\"[[help:dataexport]]\">Stažení vašich dat</a> a <a href=\"[[help:deleteaccount]]\">Pozastavení nebo smazání účtu</a>.</p>"
           },
           {
             "@tag": "PRIVACYTITLE",
@@ -13198,7 +13839,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Chcete-li odpovědět v tématu, klikněte na <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> nad nebo pod příspěvky, nebo na <strong>[[BUTTON.BUTTON_REPLY]]</strong> pod příspěvkem. Stránka odpovědi zobrazuje pod editorem <strong>[[POSTMESSAGE.LAST10]]</strong> tématu, takže je můžete číst během psaní.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Pro krátkou odpověď použijte pole rychlé odpovědi pod příspěvky nebo tlačítko <strong>[[POSTS.QUICKREPLY]]</strong> u příspěvku. Napište text a klikněte na <strong>[[COMMON.POST]]</strong>. Pro úplný editor (např. pro přiložení souborů) klikněte na <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citování</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> pod příspěvkem začne odpověď s textem tohoto příspěvku jako citací.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> shromáždí více příspěvků, i na jiných stránkách tématu. Pak klikněte na <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> u jednoho z nich a odpověď ocituje všechny shromážděné příspěvky.</li>\r\n<li>Chcete-li citovat jen část, označte text v příspěvku, klikněte na něj pravým tlačítkem a zvolte <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Nad citací je uvedeno, kdo ji napsal, ikona vedle jména otevře citovaný příspěvek. Citace v citaci v citaci je sbalená: kliknutím na její název ji zobrazíte.</li>\r\n</ul>\r\n<p>Dlouhé citace zkraťte na část, na kterou odpovídáte. Citovaný uživatel dostane upozornění.</p>\r\n<p>Odpovídat můžete jen tehdy, pokud to máte v tomto fóru povoleno, a ne v zamčeném tématu. Hosté mohou odpovídat, jen pokud to fórum povoluje. Některá fóra svá témata automaticky zamykají po několika dnech bez nového příspěvku nebo několik dní po jejich vyřešení.</p>"
+            "#text": "<p>Chcete-li odpovědět v tématu, klikněte na <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> nad nebo pod příspěvky, nebo na <strong>[[BUTTON.BUTTON_REPLY]]</strong> pod příspěvkem. Stránka odpovědi zobrazuje pod editorem <strong>[[POSTMESSAGE.LAST10]]</strong> tématu, takže je můžete číst během psaní.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Pro krátkou odpověď použijte pole rychlé odpovědi pod příspěvky nebo tlačítko <strong>[[POSTS.QUICKREPLY]]</strong> u příspěvku. Napište text a klikněte na <strong>[[COMMON.POST]]</strong>. Pro úplný editor (např. pro přiložení souborů) klikněte na <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citování</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> pod příspěvkem začne odpověď s textem tohoto příspěvku jako citací.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> shromáždí více příspěvků, i na jiných stránkách tématu. Pak klikněte na <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> u jednoho z nich a odpověď ocituje všechny shromážděné příspěvky.</li>\r\n<li>Chcete-li citovat jen část, označte text v příspěvku, klikněte na něj pravým tlačítkem a zvolte <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Nad citací je uvedeno, kdo ji napsal, ikona vedle jména otevře citovaný příspěvek. Citace v citaci v citaci je sbalená: kliknutím na její název ji zobrazíte.</li>\r\n</ul>\r\n<p>Dlouhé citace zkraťte na část, na kterou odpovídáte. Citovaný uživatel dostane upozornění.</p>\r\n<p>Odpovídat můžete jen tehdy, pokud to máte v tomto fóru povoleno, a ne v zamčeném tématu. Hosté mohou odpovídat, jen pokud to fórum povoluje. Některá fóra svá témata automaticky zamykají po několika dnech bez nového příspěvku nebo několik dní po jejich vyřešení.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Odpověď na příspěvek (tlačítkem odpovědi nebo citace u příspěvku) nebo citace příspěvku ukazuje nad svým textem <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> se jménem autora. Příspěvky, které si odpovídají nebo se citují, tvoří konverzaci: <strong>[[CONVERSATION.SHOW]]</strong> s počtem jejích příspěvků otevře jen tyto příspěvky, každou odpověď pod příspěvkem, na který odpovídá, a <strong>[[CONVERSATION.REPLY_MAP]]</strong> nad nimi ukazuje, kdo komu odpověděl. Odpovědi na první příspěvek tématu nejsou konverzace.</p><p>Zmínka člena (@jméno) odpovídá na poslední příspěvek tohoto člena před ní.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -13246,7 +13887,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Když sledujete téma nebo fórum, dostáváte upozornění na nové příspěvky: v upozorněních fóra a (v závislosti na vašich <a href=\"[[help:mailsettings]]\">předvolbách upozornění</a>) e-mailem a push oznámením.</p>\r\n<ul>\r\n<li><strong>Téma:</strong> klikněte na <strong>[[POSTS.TOOLS]]</strong> pod názvem tématu a na <strong>[[POSTS.WATCHTOPIC]]</strong>. Můžete také zapnout <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> při psaní příspěvku.</li>\r\n<li><strong>Fórum:</strong> klikněte na <strong>[[TOPICS.WATCHFORUM]]</strong> na liště nad seznamem témat. Dostanete upozornění na nová témata v tomto fóru.</li>\r\n<li><strong>Všechna fóra:</strong> klikněte na <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> na úvodní stránce.</li>\r\n</ul>\r\n<p>Sledování ukončíte kliknutím na <strong>[[POSTS.UNWATCHTOPIC]]</strong> nebo <strong>[[TOPICS.UNWATCHFORUM]]</strong>. V <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> najdete všechna sledovaná <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> a <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, vyberte některá a klikněte na <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, abyste je přestali sledovat.</p>"
+            "#text": "<p>Když sledujete téma nebo fórum, dostáváte upozornění na nové příspěvky: v upozorněních fóra a (v závislosti na vašich <a href=\"[[help:mailsettings]]\">předvolbách upozornění</a>) e-mailem a push oznámením.</p>\r\n<ul>\r\n<li><strong>Téma:</strong> klikněte na <strong>[[POSTS.TOOLS]]</strong> pod názvem tématu a na <strong>[[POSTS.WATCHTOPIC]]</strong>. Můžete také zapnout <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> při psaní příspěvku.</li>\r\n<li><strong>Fórum:</strong> klikněte na <strong>[[TOPICS.WATCHFORUM]]</strong> na liště nad seznamem témat. Dostanete upozornění na nová témata v tomto fóru.</li>\r\n<li><strong>Všechna fóra:</strong> klikněte na <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> na úvodní stránce.</li>\r\n</ul>\r\n<p>Sledování ukončíte kliknutím na <strong>[[POSTS.UNWATCHTOPIC]]</strong> nebo <strong>[[TOPICS.UNWATCHFORUM]]</strong>. V <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> najdete všechna sledovaná <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> a <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, vyberte některá a klikněte na <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, abyste je přestali sledovat.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Když jste přihlášeni a online, prohlížeč uchovává kopii témat, která sledujete (s nejnovějšími příspěvky), takže je můžete číst bez připojení: otevřete téma jako obvykle, nebo libovolnou stránku fóra a uvidíte seznam uložených témat. Jakékoli jiné téma můžete uložit pomocí <strong>[[OFFLINE.SAVE]]</strong> v jeho nástrojích. Text napsaný offline zůstane ve vašem zařízení a uloží se jako koncept, jakmile budete opět online; odešlete ho ze svých konceptů. Po odhlášení se uložená témata z prohlížeče odstraní.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -13258,7 +13899,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reakce</h3>\r\n<p>Reakcí dáte autorovi příspěvku najevo, že se vám líbí, aniž byste psali odpověď. Klikněte na tlačítko se smajlíkem (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) pod příspěvkem a zvolte <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> nebo <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Opětovným kliknutím na svou reakci ji odeberete, kliknutím na jinou ji změníte.</li>\r\n<li>Reakce na příspěvek se zobrazují s jejich počtem, najeďte na ně myší a uvidíte, kdo reagoval.</li>\r\n<li>Nemůžete reagovat na vlastní příspěvky, na smazané příspěvky a v zamčených tématech.</li>\r\n<li>Autor dostane upozornění a reakce se započítávají v profilu (udělená a přijatá poděkování).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputace</h3>\r\n<p>Pokud fórum používá systém reputace, reputace uživatele se zobrazuje v profilu jako pruh. Uživatelé, kteří sami mají dostatečnou reputaci, mohou jinému uživateli reputaci přidat (+1) nebo ubrat (-1) v uživatelské nabídce příspěvku.</p>\r\n<h3 class=\"h6 mt-3\">Odpověď na otázku</h3>\r\n<p>Uživatel, který téma založil, může odpověď, která jeho otázku vyřešila, označit pomocí <strong>[[POSTS.MARK_ANSWER]]</strong>. Příspěvek dostane odznak odpovědi, takže ostatní čtenáři rychle najdou řešení.</p>"
+            "#text": "<h3 class=\"h6\">Reakce</h3>\r\n<p>Reakcí dáte autorovi příspěvku najevo, že se vám líbí, aniž byste psali odpověď. Klikněte na tlačítko se smajlíkem (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) pod příspěvkem a zvolte <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> nebo <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Opětovným kliknutím na svou reakci ji odeberete, kliknutím na jinou ji změníte.</li>\r\n<li>Reakce na příspěvek se zobrazují s jejich počtem, najeďte na ně myší a uvidíte, kdo reagoval.</li>\r\n<li>Nemůžete reagovat na vlastní příspěvky, na smazané příspěvky a v zamčených tématech.</li>\r\n<li>Autor dostane upozornění a reakce se započítávají v profilu (udělená a přijatá poděkování).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputace</h3>\r\n<p>Pokud fórum používá systém reputace, reputace uživatele se zobrazuje v profilu jako pruh. Uživatelé, kteří sami mají dostatečnou reputaci, mohou jinému uživateli reputaci přidat (+1) nebo ubrat (-1) v uživatelské nabídce příspěvku.</p>\r\n<h3 class=\"h6 mt-3\">Odpověď na otázku</h3>\r\n<p>Uživatel, který téma založil, může odpověď, která jeho otázku vyřešila, označit pomocí <strong>[[POSTS.MARK_ANSWER]]</strong>. Příspěvek dostane odznak odpovědi, takže ostatní čtenáři rychle najdou řešení.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Členové, jejichž odpovědi byly ve fóru za posledních 12 měsíců nejčastěji přijaty jako řešení a jejichž příspěvky dostaly nejvíce reakcí ostatních členů, jsou experti fóra (přijatá odpověď se počítá jako pět reakcí). Jejich příspěvky ve fóru mají odznak <strong>[[EXPERTS.EXPERT]]</strong>, jsou uvedeni pod tématy fóra a profil člena ukazuje pod <strong>[[EXPERTS.KNOWN_FOR]]</strong> fóra s jeho přijatými odpověďmi a reakcemi.</p>"
           },
           {
             "@tag": "THANKSTITLE",
@@ -13266,7 +13907,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Lišta pod názvem tématu obsahuje nástroje tématu:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – pošle někomu odkaz na téma e-mailem (jen pro přihlášené uživatele).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – zkopíruje adresu tématu, např. abyste na něj mohli odkázat na jiném webu.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – dostáváte upozornění na nové odpovědi, viz <a href=\"[[help:subscriptions]]\">Sledování témat a fór</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – zobrazí téma ve verzi pro tisk.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – kanál tématu, pokud fórum nabízí kanály, viz <a href=\"[[help:rss]]\">Kanály</a>.</li>\r\n</ul><p>Chcete-li si jednotlivý příspěvek uložit na později, klikněte na ikonu záložky vedle čísla příspěvku (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> v uživatelské nabídce zobrazí příspěvky v záložkách; můžete k nim tam přidat poznámku nebo je odebrat.</p>\r\n<p>Moderátoři vidí také <strong>[[POSTS.MANAGE_TOPIC]]</strong>, pomocí kterého mohou téma přesunout, zamknout nebo smazat, viz <a href=\"[[help:moderating]]\">Příručka moderátora</a>.</p>"
+            "#text": "<p>Lišta pod názvem tématu obsahuje nástroje tématu:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – pošle někomu odkaz na téma e-mailem (jen pro přihlášené uživatele).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – zkopíruje adresu tématu, např. abyste na něj mohli odkázat na jiném webu.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – dostáváte upozornění na nové odpovědi, viz <a href=\"[[help:subscriptions]]\">Sledování témat a fór</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – všechny příspěvky tématu budou opět nepřečtené, viz <a href=\"[[help:newposts]]\">Zobrazení nových příspěvků</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – zobrazí téma ve verzi pro tisk.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – kanál tématu, pokud fórum nabízí kanály, viz <a href=\"[[help:rss]]\">Kanály</a>.</li>\r\n</ul><p>Chcete-li si jednotlivý příspěvek uložit na později, klikněte na ikonu záložky vedle čísla příspěvku, viz <a href=\"[[help:bookmarks]]\">Záložky</a>.</p>\r\n<p>Moderátoři vidí také <strong>[[POSTS.MANAGE_TOPIC]]</strong>, pomocí kterého mohou téma přesunout, zamknout, sloučit, rozdělit nebo smazat, viz <a href=\"[[help:moderating]]\">Příručka moderátora</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -13277,8 +13918,24 @@
             "#text": "Nápověda SpinYaff"
           },
           {
+            "@tag": "WARNINGSCONTENT",
+            "#text": "<p>Když příspěvek porušuje pravidla fóra, moderátor může jeho autora varovat. Varování má důvod a body.</p><h3 class=\"h6 mt-3\">Když dostanete varování</h3><ul><li>Příspěvek zobrazuje varování s jeho důvodem, jen vám a moderátorům.</li><li>Obvykle dostanete také soukromou zprávu s důvodem, body a počtem aktivních trestných bodů, které teď máte.</li><li>Body platí určitý počet dní (zpráva uvádí kolik), pak varování vyprší; některá varování nevyprší nikdy.</li></ul><p>Když vaše aktivní body dosáhnou limitu fóra, váš účet se na několik dní pozastaví: do té doby nemůžete fórum používat a dostanete o tom e-mail. Přečtěte si pravidla fóra (viz <a href=\"[[help:privacy]]\">Soukromí, cookies a pravidla</a>) a máte-li k varování dotazy, obraťte se na moderátora soukromou zprávou.</p><h3 class=\"h6 mt-3\">Pro moderátory</h3><p>Zvolte <strong>[[WARNUSER.TITLE]]</strong> v nabídce příspěvku a vyplňte formulář:</p><ul><li><strong>[[WARNUSER.REASON]]</strong> – proč je uživatel varován, uživatel ho uvidí.</li><li><strong>[[WARNUSER.POINTS]]</strong> – jak závažné je varování.</li><li><strong>[[WARNUSER.EXPIRE_DAYS]]</strong> – kdy varování vyprší; 0: body platí navždy.</li><li><strong>[[WARNUSER.SEND_MESSAGE]]</strong> – uživatel dostane důvod a body v soukromé zprávě od vás.</li></ul><p>Stránka také zobrazuje dřívější varování uživatele s aktivními body a počet bodů, při kterém bude uživatel pozastaven; varování tam lze odebrat, jeho body se pak už nepočítají.</p><p>Hosty, administrátory ani sebe varovat nelze, ostatní moderátory jen administrátoři. Počet bodů, při kterém je uživatel pozastaven, délku pozastavení a výchozí platnost bodů nastavuje administrátor.</p>"
+          },
+          {
+            "@tag": "WARNINGSTITLE",
+            "#text": "Varování"
+          },
+          {
             "@tag": "WELCOME",
             "#text": "Zde najdete odpovědi na otázky, jak deska funguje. "
+          },
+          {
+            "@tag": "WIKICONTENT",
+            "#text": "<p>Wiki příspěvek může upravovat každý uživatel, který může ve fóru odpovídat, nejen jeho autor. Je určen pro texty, které uživatelé společně udržují aktuální, např. seznam odkazů, návod, často kladené otázky nebo výsledky diskuse.</p><h3 class=\"h6 mt-3\">Vytvoření wiki příspěvku</h3><p>Autor příspěvku nebo moderátor otevře nabídku příspěvku (tři tečky vpravo nahoře) a zvolí <strong>[[POSTS.WIKI_MAKE]]</strong>. Příspěvek zobrazí odznak <strong>[[POSTS.WIKI]]</strong>. <strong>[[POSTS.WIKI_REMOVE]]</strong> ve stejné nabídce z něj opět udělá běžný příspěvek.</p><h3 class=\"h6 mt-3\">Úprava wiki příspěvku</h3><p>Zvolte <strong>[[BUTTON.BUTTON_EDIT]]</strong> v nabídce příspěvku, stejně jako u vlastních příspěvků, viz <a href=\"[[help:editdelete]]\">Úprava a mazání příspěvků</a>. Časový limit pro úpravu vlastních příspěvků neplatí, ale v zamčeném tématu nebo fóru wiki příspěvek upravit nelze. Příspěvek zobrazuje jméno uživatele, který ho upravil naposledy, a každá verze se uchovává v <a href=\"[[help:history]]\">historii příspěvku</a>, takže moderátor může obnovit dřívější verzi.</p><p>Předmět a štítky tématu zůstávají autorovi tématu a moderátorům, ostatní uživatelé mění jen text příspěvku.</p>"
+          },
+          {
+            "@tag": "WIKITITLE",
+            "#text": "Wiki příspěvky"
           },
           {
             "@tag": "WRITINGTOPICS",
@@ -13372,12 +14029,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Stránka nenalezena"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Jejda! Stránka, kterou hledáte, neexistuje."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Příliš mnoho požadavků"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "V krátké době jste odeslali příliš mnoho požadavků. Počkejte prosím minutu a zkuste to znovu."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Pokusili jste se vstoupit do části fóra, kam nemáte přístup."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Zpět do fóra"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +14127,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Pozastaveno"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Zkusit znovu"
           }
         ]
       },
@@ -13923,6 +14600,10 @@
         "@name": "MESSAGEHISTORY",
         "Resource": [
           {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Změny od chvíle, kdy jste příspěvek viděli ({0})."
+          },
+          {
             "@tag": "COMPARE_TITLE",
             "#text": "Historie úprav příspěvku – porovnání"
           },
@@ -14341,6 +15022,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Přijmout"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Odvolání bylo přijato."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Smazán příspěvek v {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Smazáno téma {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Upraven příspěvek v {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Zamčeno téma {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Sloučeno téma {0} do {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Přesunut příspěvek z {0} do {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Přesunuto téma {0} do fóra {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Obnoven příspěvek v {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Přesunuty příspěvky z {0} do {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Pozastaveno do {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Odemčeno téma {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Ukončeno pozastavení"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Varování za příspěvek v {0} ({1} bodů)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Vše"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Odpověď"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Člen si vaši odpověď přečte. Pro zamítnutí odvolání je povinná."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Pro zamítnutí odvolání napište prosím odpověď."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Odvolání"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Členové se proti těmto rozhodnutím odvolali. Přečtěte si odvolání a pak jej přijměte nebo zamítněte: člen dostane oznámení s vaší odpovědí. O odvoláních proti vašim vlastním rozhodnutím rozhoduje jiný moderátor nebo správce."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Odvolání"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Odvolání přijato"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Odvolat se"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Proti tomuto rozhodnutí se (již) nemůžete odvolat."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Napište prosím, proč bylo rozhodnutí chybné."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Jiný moderátor si vaše odvolání přečte a rozhodne. Odvolat se můžete jen jednou."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Pokud bylo rozhodnutí o vašem příspěvku, tématu nebo účtu chybné, můžete se do {0} dnů odvolat: jiný moderátor jej posoudí znovu."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Proč bylo rozhodnutí chybné?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Odvolání otevřeno"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Odvolání zamítnuto"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Odeslat odvolání"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Vaše odvolání bylo odesláno. Po rozhodnutí dostanete oznámení."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Moderátor"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Rozhodnout"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Zatím zde žádný moderátor nic neudělal."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Není co zobrazit"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Žádný moderátor nic neudělal s vašimi příspěvky, tématy ani účtem."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Co moderátoři udělali s příspěvky, tématy a účty, nejnovější nahoře."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Přijetí odvolání příspěvek ani téma nezmění: v případě potřeby jej přesuňte nebo upravte zpět sami."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Člen"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Týkající se mě"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderátor"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Nemáte žádná odvolání k rozhodnutí."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Žádná otevřená odvolání"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Otevřená odvolání"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "O dalších {0} otevřených odvoláních rozhoduje jiný moderátor (vaše vlastní rozhodnutí nebo fóra, která nemoderujete)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Vaše rozhodnutí"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Důvod"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Zamítnout"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Odvolání bylo zamítnuto."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Protokol moderování"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Přijetí odvolání rozhodnutí zruší: příspěvek nebo téma se obnoví, téma se odemkne, varování se odstraní nebo pozastavení skončí."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14624,12 +15522,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Vaše odvolání bylo přijato: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Vaše odvolání bylo zamítnuto: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Žádná upozornění"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Zde se zobrazují zmínky, citace, poděkování a odpovědi ve sledovaných tématech."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderování"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderování: {0}"
           },
           {
             "@tag": "SHOW_ALL",
@@ -14699,6 +15613,10 @@
           {
             "@tag": "SEND_TT",
             "#text": "Odeslat (Enter), nový řádek Shift+Enter"
+          },
+          {
+            "@tag": "SEND_HINT",
+            "#text": "Enter odešle zprávu, Shift+Enter vloží nový řádek"
           },
           {
             "@tag": "TITLE",
@@ -15020,6 +15938,10 @@
             "#text": "Navštivte blog uživatele {0}"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Změněno od vaší poslední návštěvy tohoto tématu ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Možnost"
           },
@@ -15264,6 +16186,10 @@
             "#text": "Rychlá odpověď"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Zde citovaný příspěvek uživatele {0} byl změněn po této odpovědi ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Hodnost"
           },
@@ -15294,6 +16220,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Sdílet toto téma: zkopírovat odkaz nebo ho poslat e-mailem."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Zobrazit změny"
           },
           {
             "@tag": "SIMILAR_TOPICS",
@@ -15405,11 +16335,11 @@
           },
           {
             "@tag": "WIKI_HELP",
-            "#text": "Wiki příspěvek: může ho upravit každý člen, který může v tomto fóru odpovídat"
+            "#text": "Wiki příspěvek: může ho upravit každý uživatel, který může v tomto fóru odpovídat"
           },
           {
             "@tag": "WIKI_MADE",
-            "#text": "Příspěvek je nyní wiki příspěvek: může ho upravit každý člen, který může v tomto fóru odpovídat."
+            "#text": "Příspěvek je nyní wiki příspěvek: může ho upravit každý uživatel, který může v tomto fóru odpovídat."
           },
           {
             "@tag": "WIKI_MAKE",
@@ -15584,7 +16514,7 @@
           },
           {
             "@tag": "NOTES_INFO",
-            "#text": "Tyto poznámky vidí jen moderátoři a správci, člen je nevidí."
+            "#text": "Tyto poznámky vidí jen moderátoři a správci, uživatel je nevidí."
           },
           {
             "@tag": "NOTES_TITLE",
@@ -15608,7 +16538,7 @@
           },
           {
             "@tag": "NOTE_PLACEHOLDER",
-            "#text": "Poznámka o tomto členovi pro ostatní moderátory"
+            "#text": "Poznámka o tomto uživateli pro ostatní moderátory"
           },
           {
             "@tag": "NOTE_UNKNOWN_AUTHOR",
@@ -16526,6 +17456,10 @@
             "#text": "od"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Pro „{0}“ nebylo nic nalezeno. Zobrazují se výsledky pro „{1}“."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Klíčová slova"
           },
@@ -16586,6 +17520,14 @@
             "#text": "Prohledat celé příspěvky nebo jen názvy"
           },
           {
+            "@tag": "SORT_NEWEST",
+            "#text": "Nejnovější"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Relevance"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Hledání"
           },
@@ -16596,6 +17538,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Téma:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Jste offline: toto je kopie uložená {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Jste offline. Tato témata jsou uložena v tomto zařízení:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Jste offline: text zůstane v tomto zařízení a uloží se jako koncept, jakmile budete opět online."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Odebrat z tohoto zařízení"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Téma bylo odebráno z tohoto zařízení."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Zkusit znovu"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Uložit pro čtení offline"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Téma je uloženo v tomto zařízení: můžete ho číst bez připojení."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Text, který jste napsali offline, je nyní uložen jako koncept (Moje koncepty)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Uloženo pro čtení offline"
           }
         ]
       },
@@ -17344,6 +18331,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Včera[/b] v {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Jakákoli verze"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Platí pro verzi"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "Verze produktu, o které téma je. Zvolte „Jakákoli verze“, pokud nezávisí na verzi."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Platí i pro {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Téma nyní platí pro verzi {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Potvrdí, že téma a jeho odpovědi platí i pro verzi {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Zastaralé"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Platí pro verzi {0}, aktuální verze je {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Toto téma se týká verze {0}, aktuální verze je {1}: odpovědi už nemusí platit."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Toto téma se týká verze {0}, aktuální verze je {1}. Uveďte prosím, pro kterou verzi vaše odpověď platí."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Platí pro verzi {0}"
           }
         ]
       },

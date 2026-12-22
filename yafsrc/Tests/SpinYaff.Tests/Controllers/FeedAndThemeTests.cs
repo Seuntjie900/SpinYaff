@@ -38,6 +38,7 @@ using NSubstitute;
 
 using SpinYaff.Core.Controllers;
 using SpinYaff.Core.Handlers;
+using SpinYaff.Types.Flags;
 using SpinYaff.Core.Services;
 using SpinYaff.Tests.TestInfrastructure;
 using SpinYaff.Types.Constants;
@@ -80,7 +81,7 @@ public class FeedAndThemeTests
         this.permissions.Check(Arg.Any<ViewPermissions>()).Returns(true);
 
         var format = Substitute.For<IFormatMessage>();
-        format.FormatSyndicationMessageAsync(Arg.Any<string>(), Arg.Any<int>(), Arg.Any<int>())
+        format.FormatSyndicationMessageAsync(Arg.Any<string>(), Arg.Any<int>(), Arg.Any<int>(), Arg.Any<MessageFlags>())
             .Returns(c => Task.FromResult(c.ArgAt<string>(0)));
 
         var badWords = Substitute.For<IBadWordReplace>();
@@ -209,6 +210,9 @@ public class FeedAndThemeTests
     private async static Task<string> ReadAsync(ActionResult result)
     {
         var file = result.Should().BeOfType<FileContentResult>().Subject;
+
+        // the feeds are Atom (they were served as RSS)
+        file.ContentType.Should().Be("application/atom+xml; charset=utf-8");
 
         return await Task.FromResult(Encoding.UTF8.GetString(file.FileContents));
     }

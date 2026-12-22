@@ -83,6 +83,10 @@
             "#text": "Olete foorumi liige alates:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Minu sisu"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Messenger:"
           },
@@ -599,6 +603,10 @@
             "#text": "Avab aktiivsete kasutajate loetelu"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Kontrollib liikme ligipääsu"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Avab juurdepääsumaskid"
           },
@@ -689,6 +697,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Avab tahvli seaded"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Vaatab kogukonna tervist"
           },
           {
             "@tag": "ADMIN_DELETEFORUM",
@@ -811,6 +823,10 @@
             "#text": "Käivitab SQL päringu"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Vaatab seadete ajalugu"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Vaatab/muudab rämpsposti logi"
           },
@@ -889,6 +905,10 @@
           {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Muudab parooli"
+          },
+          {
+            "@tag": "CONVERSATION",
+            "#text": "Loeb vestlust teemas"
           },
           {
             "@tag": "COOKIES",
@@ -999,8 +1019,16 @@
             "#text": "Avab postituse ajaloo"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Otsustab vaidlustusi"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Haldab valmisvastuseid"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Vaatab modereerimise logi"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1194,6 +1222,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Kuvatav nimi"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Administraatori roll: halduslehed on avatud, foorumid vajavad ligipääsumaske nagu iga liikme puhul."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Kontrolli rolli"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Kontrolli liiget"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Ligipääs foorumis {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Ei saa manuseid alla laadida (ükski roll ei luba seda)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Saab manuseid alla laadida (roll lubab seda)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Muuda foorumit"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Muuda rolli"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Muuda liiget"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Foorum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Andis"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vaata, mida liige või rolli liikmed igas foorumis teha saavad ja miks. Foorumis on liikmel kõik tema rollide ligipääsumaskide ja tema enda ligipääsumaskide õigused kokku. Klõpsa foorumil, et näha, milline mask iga õiguse annab."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Lukus"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Foorum on lukus: uued teemad ja vastused vajavad moderaatori ligipääsu."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Foorum on modereeritud: uued postitused ootavad moderaatori kinnitust."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Uus liige: kehtivad uute liikmete piirangud (Hosti seaded > Funktsioonid)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Konto pole veel kinnitatud: liige ei saa sisse logida."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Ükski ligipääsumask seda ei anna."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Liikmel pole ühtegi rolli: ligipääs ühelegi foorumile puudub."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Ühelgi liikme rollil pole selles foorumis ligipääsumaski ja liikmel pole siin oma maski: foorum on liikmele nähtamatu. Anna rollile ligipääsumask lehel Muuda foorumit."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Rollil pole selles foorumis ligipääsumaski: foorum on selle liikmetele nähtamatu, kui teine roll või oma mask ei anna neile ligipääsu."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Õigus"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Saab lugeda {0} foorumit {1}-st."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Tulemus"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Roll"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Rollid"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Ainult see roll: liikme teised rollid ja tema enda ligipääsumaskid võivad anda rohkem õigusi."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Näita, miks"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Oma ligipääsumask: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Peatatud kuni {0}: liige ei saa postitada, vastata ega sõnumeid saata."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Ligipääsu kontroll"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Ei saa faile üles laadida (ükski roll ei luba seda)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Saab faile üles laadida (roll lubab seda)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Liige"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Selle nimega liiget pole."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Kasutajanimi või kuvatav nimi"
           }
         ]
       },
@@ -2867,6 +3048,171 @@
         ]
       },
       {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Vanus"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Alla päeva"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 päeva"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 päeva"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 päeva"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Üle 30 päeva"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Vastatud"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Enne: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Võrreldes eelneva {0} päevaga"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} päeva"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} päeva"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Aeg esimese vastuseni"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Foorum"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Foorumid"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} h"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Kuidas kogukonnal viimase {0} päeva jooksul läks võrreldes eelneva {0} päevaga: uued teemad ja kas need said vastuse, teemad, mis ootavad veel vastust, ning püsikirjutajad, kes on postitamise lõpetanud."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Püsikirjutajad, kes lõpetasid postitamise"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Liikmed, kes kirjutasid eelneva {1} päeva jooksul vähemalt {0} postitust ja pärast seda mitte ühtegi. Isiklik sõnum võib nad tagasi tuua."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Viimane postitus"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Viimane külastus"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Liige"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Uued liikmed"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Uued teemad"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Kõik eelmise perioodi püsikirjutajad postitavad endiselt."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Viimase {0} päeva jooksul uusi teemasid pole."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Iga viimase {0} päeva teema sai vastuse."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} teemat {1}-st"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Periood"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Aktiivsed kirjutajad"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Postitusi enne"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Vastused"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Sõnum"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Kogukonna tervis"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Teemad"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Vastuseta"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Vastuseta teemad vanuse järgi"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Avatud teemad kogu aja jooksul"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Ootavad kõige kauem esimest vastust"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Vastatud 24 tunni jooksul"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_DELETEFORUM",
         "Resource": [
           {
@@ -3751,6 +4097,18 @@
           {
             "@tag": "TITLE",
             "#text": "Lisa/muuda foorumit"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Toote versioonid"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Toote, millest foorum räägib, versioonid komadega eraldatult, vanim esimesena: viimane on praegune versioon. Uus teema märgib, millise versiooni kohta see käib; vanema versiooni teema märgitakse aegunuks, kuni selle algataja, aktsepteeritud vastuse autor või moderaator kinnitab, et see kehtib endiselt. Tühi: teemadel pole versiooni."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "nt 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -4789,7 +5147,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Seda kategooriat ei saa kustutada, kuna sellele on määratud vähemalt üks foorum.\\nFoorumite teisaldamiseks klõpsake „Muuda“ ja muutke foorumi kategooriat."
+            "#text": "Seda kategooriat ei saa kustutada, kuna sellele on määratud vähemalt üks foorum. Foorumite teisaldamiseks klõpsake „Muuda“ ja muutke foorumi kategooriat."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -5218,6 +5576,14 @@
             "#text": "Alamfoorumite arv foorumite loendis."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Päevi vaidlustamiseks"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Mitu päeva saab liige modereerimise toimingu vaidlustada (kustutatud, lukustatud, teisaldatud või muudetud postitus või teema, hoiatus, peatamine). Vaidlustuse üle otsustab teine moderaator. 0: vaidlustusi pole."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Protsessori tuumad:"
           },
@@ -5386,6 +5752,14 @@
             "#text": "Vahemälu tühjendati."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Kõigi tahvlite vahemälu tühjendati."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Praeguse tahvli vahemälu tühjendati."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Andmeid hoitakse vahemälus määratud aja. Tühjendage vahemälu, et muudatus kohe nähtavaks teha."
           },
@@ -5406,8 +5780,12 @@
             "#text": "Välja lülitatud või sisemine kontroll: uute kasutajate postitusi kontrollitakse rämpspostisõnade järgi."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Tühjenda vahemälu"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Tühjenda kõigi tahvlite vahemälu"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Tühjenda praeguse tahvli vahemälu"
           },
           {
             "@tag": "COLLAPSED",
@@ -6570,6 +6948,14 @@
             "#text": "Kui see on lubatud, kuvatakse postituse jaluses märkus, kui postitust on muudetud (koos põhjuse ja ajaga)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Näita foorumite eksperte"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Liikmed, kellel on viimase 12 kuu jooksul foorumis kõige rohkem aktsepteeritud vastuseid ja reaktsioone, saavad oma postitustele foorumis märgi „Ekspert“, neid näidatakse foorumi teemade all ja nende profiil näitab foorumeid, mille poolest nad tuntud on."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Kuva foorumisse liikumise kast:"
           },
@@ -6632,6 +7018,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Kas kasutaja medalid peaksid olema postituste lehel nähtavad."
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Modereerimise logi näidatakse"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Kes näeb modereerimise logi (link on meeskonna lehel): mida moderaatorid tegid postituste ja teemadega foorumites, mida liige saab lugeda. Moderaatorid näevad seda alati. Iga liige näeb toiminguid oma postituste ja konto kohta ning saab need vaidlustada."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Näita moderaatorite nimesid modereerimise logis"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Väljas: liikmed näevad nime asemel „Moderaator“ (ka vaidlustuste vastustes). Moderaatorid ja administraatorid näevad nimesid alati."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -6956,6 +7358,14 @@
           {
             "@tag": "VIEWMEMBERLIST_PERMISSION_HELP",
             "#text": "Luba liikmete loendit vaadata:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Prindivaate õigused:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Luba teemade prindivaade (kõik teema postitused ühel lehel, mida robotid kasutavad meelsasti foorumi sisu lugemiseks) kasutajatele:"
           },
           {
             "@tag": "VIEWPROFILE_PERMISSION",
@@ -7676,7 +8086,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Kas olete kindel, et soovite andmebaasi taasterežiimi muuta?\\nToiming võib muuta andmebaasi kättesaamatuks ja võib võtta veidi aega.\\nTEHKE SEDA AINULT SIIS, KUI TEATE, MIDA TEETE!"
+            "#text": "Kas olete kindel, et soovite andmebaasi taasterežiimi muuta? Toiming võib muuta andmebaasi kättesaamatuks ja võib võtta veidi aega. TEHKE SEDA AINULT SIIS, KUI TEATE, MIDA TEETE!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -8059,6 +8469,83 @@
           {
             "@tag": "TITLE",
             "#text": "Käivita SQL-kood"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Pärast"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Enne"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "tühi"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Otsi"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "peidetud"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Ajalugu"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Iga hosti seadete, foorumi seadete ja foorumi teadaande salvestus, mis muutis mõnda väärtust, uusimad eespool. Tühista terve salvestus või taasta üks väärtus: hiljem uuesti muudetud seade jääb oma väärtusega. Paroole ja võtmeid ei näidata."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Otsingule ei vasta ükski seade muudatus."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Ajalugu algab järgmise seadete salvestusega, mis muudab mõnda väärtust."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Muudatusi veel pole"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Taasta"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} seadet said tagasi oma vana väärtuse."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Tagasivõtt:"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Otsi seadet"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Seade"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Ei taastatud, sest neid muudeti hiljem uuesti: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Seadete ajalugu"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Võta tagasi"
           }
         ]
       },
@@ -8559,6 +9046,10 @@
         "@name": "ADMINMENU",
         "Resource": [
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Ligipääsu kontroll"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Juurdepääsumaskid"
           },
@@ -8613,6 +9104,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Tahvli seaded"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Kogukonna tervis"
           },
           {
             "@tag": "ADMIN_DIGEST",
@@ -8701,6 +9196,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Käivita SQL-päring"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Seadete ajalugu"
           },
           {
             "@tag": "ADMIN_SPAMLOG",
@@ -9046,6 +9545,10 @@
           {
             "@tag": "HIDDENMOD_THANKS",
             "#text": "Peidetud sisu (Peate olema registreerunud ja saanud vähemalt {0} reaktsiooni)."
+          },
+          {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Peidetud sisu"
           },
           {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
@@ -10103,6 +10606,10 @@
             "#text": "Postita"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Postitatud pilt"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Toetab"
           },
@@ -10141,6 +10648,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Lehe suurusvalik"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Liigu põhisisu juurde"
           },
           {
             "@tag": "SUBMIT",
@@ -10321,6 +10832,39 @@
           {
             "@tag": "YES",
             "#text": "Jah"
+          }
+        ]
+      },
+      {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "Teema {0} postitused, mis vastavad üksteisele või tsiteerivad üksteist, iga vastus selle postituse all, millele see vastab."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "Vastuseks kasutajale"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Vastuste kaart"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Vestlus"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Kõik teema postitused"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Ainult {0} postitust, mis vastavad või tsiteerivad üksteist"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Vestlus"
           }
         ]
       },
@@ -12009,6 +12553,10 @@
             "#text": "Tuvasta asukoht IP-aadressi järgi"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "IP-aadressi asukohta ei leitud."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Peida mind aktiivsete kasutajate eest"
           },
@@ -12261,7 +12809,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "E-kirja saatmine ebaõnnestus.\\n\\n{0}"
+            "#text": "E-kirja saatmine ebaõnnestus. {0}"
           },
           {
             "@tag": "MESSAGE",
@@ -12319,6 +12867,43 @@
           {
             "@tag": "WARNING",
             "#text": "Hoiatus"
+          }
+        ]
+      },
+      {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Aktsepteeritud vastused: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Ekspert"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Üks selle foorumi abivalmimaid liikmeid viimase 12 kuu jooksul (aktsepteeritud vastused: {0}, reaktsioonid: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Selle foorumi eksperdid"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "kõige rohkem aktsepteeritud vastuseid ja reaktsioone viimase 12 kuu jooksul"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Tuntud"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Aktsepteeritud vastused ja teiste liikmete reaktsioonid viimase 12 kuu jooksul. Foorumi ekspertidel on neid kõige rohkem."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reaktsioonid: {0}"
           }
         ]
       },
@@ -12890,7 +13475,7 @@
           },
           {
             "@tag": "ACHIEVEMENTSCONTENT",
-            "#text": "<p>Saavutused (karikad) avanevad automaatselt, kui jõuad nende eesmärgini, nt sinu esimene postitus, 100 reaktsiooni sinu postitustele või üks aasta liikmena. Iga saavutus annab sulle saavutuspunkte. Selle haruldus (tavaline, ebatavaline, haruldane, eepiline või legendaarne) on karika värv ning selle omanike osakaal liikmete seas näitab, kui raske on seda saada.</p>\r\n<p>Kui avad saavutuse, näidatakse seda dialoogiaknas. Sinu saavutused on kasutajamenüüs lehel <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a>, kus näed ka, kui lähedal oled järgmistele. Lülita <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> sisse kuni kolmele saavutusele, et neid sinu profiilis ja postituste juures näidata.</p>\r\n<p>Akna saad välja lülitada: lülita <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> välja jaotises <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (aknas on ka link).</p>\r\n<p>Selle foorumi saavutused:</p>"
+            "#text": "<p>Saavutused (karikad) avanevad automaatselt, kui jõuate nende eesmärgini, nt teie esimene postitus, 100 reaktsiooni teie postitustele või üks aasta liikmena. Iga saavutus annab teile saavutuspunkte. Selle haruldus (tavaline, ebatavaline, haruldane, eepiline või legendaarne) on karika värv ning selle omanike osakaal liikmete seas näitab, kui raske on seda saada.</p>\r\n<p>Kui avate saavutuse, näidatakse seda dialoogiaknas. Teie saavutused on kasutajamenüüs lehel <a href=\"[[page:MyAchievements]]\"><strong>[[TOOLBAR.MYACHIEVEMENTS]]</strong></a>, kus näete ka, kui lähedal olete järgmistele. Lülitage <strong>[[ACHIEVEMENTS.SHOW_IN_PROFILE]]</strong> sisse kuni kolmele saavutusele, et neid teie profiilis ja postituste juures näidata.</p>\r\n<p>Akna saate välja lülitada: lülitage <strong>[[EDIT_PROFILE.ACHIEVEMENT_POPUP]]</strong> välja jaotises <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (aknas on ka link).</p>\r\n<p>Selle foorumi saavutused:</p>"
           },
           {
             "@tag": "ACHIEVEMENTSTITLE",
@@ -12898,7 +13483,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Mõned teemad on teistest olulisemad:</p>\r\n<ul>\r\n<li><strong>Kleebitud teemad</strong> püsivad oma foorumi teemade loendi alguses, nt foorumi reeglid või korduma kippuvad küsimused.</li>\r\n<li><strong>Teadaanded</strong> on oluline teave, neid näidatakse samuti teemade loendi alguses ja need on märgitud märgiga.</li>\r\n</ul>\r\n<p>Kes neid luua saab, määrab administraator (tavaliselt moderaatorid ja administraatorid). Nad valivad selle teema kirjutamisel või muutmisel valikuga <strong>[[POSTMESSAGE.PRIORITY]]</strong>. Kleebitud teemadele ja teadaannetele saate vastata nagu igale teisele teemale, välja arvatud juhul, kui teema on lukustatud.</p><p>Valikuga <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> muutub teema sel ajal taas tavaliseks teemaks. Valikuga <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (uue teema valikutes) kirjutavad nad teema kohe ja see avaldatakse valitud ajal; seni on see loendis <strong>[[TOOLBAR.MYDRAFTS]]</strong>, kus selle saab kohe avaldada, muuta või kustutada.</p>\r\n<h3 class=\"h6 mt-3\">Foorumi teadaanded</h3>\r\n<p>Administraator saab näidata teadaannet ka foorumi igal lehel, nt plaanitud hoolduse kohta. Saate selle sulgeda paremal oleva nupuga.</p>"
+            "#text": "<p>Mõned teemad on teistest olulisemad:</p>\r\n<ul>\r\n<li><strong>Kleebitud teemad</strong> püsivad oma foorumi teemade loendi alguses, nt foorumi reeglid või korduma kippuvad küsimused.</li>\r\n<li><strong>Teadaanded</strong> on oluline teave, neid näidatakse samuti teemade loendi alguses ja need on märgitud märgiga.</li>\r\n</ul>\r\n<p>Kes neid luua saab, määrab administraator (tavaliselt moderaatorid ja administraatorid). Nad valivad selle teema kirjutamisel või muutmisel valikuga <strong>[[POSTMESSAGE.PRIORITY]]</strong>. Kleebitud teemadele ja teadaannetele saate vastata nagu igale teisele teemale, välja arvatud juhul, kui teema on lukustatud.</p><p>Valikuga <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> muutub teema sel ajal taas tavaliseks teemaks, nt pärast mõnda sündmust. Valikuga <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (uue teema valikutes) kirjutavad nad teema kohe ja see avaldatakse valitud ajal, vt <a href=\"[[help:drafts]]\">Mustandid ja ajastatud teemad</a>.</p>\r\n<h3 class=\"h6 mt-3\">Foorumi teadaanded</h3>\r\n<p>Administraator saab näidata teadaannet ka foorumi igal lehel, nt plaanitud hoolduse kohta. Saate selle sulgeda paremal oleva nupuga.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12937,6 +13522,14 @@
             "#text": "Kasutajate eiramine ja blokeerimine"
           },
           {
+            "@tag": "BOOKMARKSCONTENT",
+            "#text": "<p>Järjehoidjad salvestavad üksikuid postitusi hilisemaks, nt hea vastuse, juhendi või postituse, millele soovite hiljem vastata. Erinevalt teema jälgimisest ei teavita järjehoidja teid millestki.</p><h3 class=\"h6 mt-3\">Postituse lisamine järjehoidjatesse</h3><p>Klõpsake postituse paremas ülanurgas selle numbri kõrval olevat järjehoidja ikooni (<strong>[[BOOKMARKS.ADD]]</strong>). Kui postitus on järjehoidjates, on ikoon täidetud; teine klõps eemaldab järjehoidja. Lehte uuesti ei laadita.</p><h3 class=\"h6 mt-3\">[[BOOKMARKS.TITLE]]</h3><p><a href=\"[[page:MyBookmarks]]\"><strong>[[TOOLBAR.MYBOOKMARKS]]</strong></a> teie kasutajamenüüs loetleb teie järjehoidjatesse lisatud postitused, uusim järjehoidja eespool, koos teema, foorumi, autori ja teksti algusega. Klõps avab postituse selle teemas.</p><ul><li>Kirjutage järjehoidjale <strong>[[BOOKMARKS.NOTE]]</strong>, nt miks te selle salvestasite, ja klõpsake <strong>[[BOOKMARKS.SAVE_NOTE]]</strong>.</li><li><strong>[[BOOKMARKS.REMOVE]]</strong> eemaldab järjehoidja.</li></ul><p class=\"text-body-secondary small\">Teie järjehoidjaid näete ainult teie. Järjehoidja kaob, kui selle postitus kustutatakse, ja postitusi, mida te enam lugeda ei saa, ei loetleta.</p>"
+          },
+          {
+            "@tag": "BOOKMARKSTITLE",
+            "#text": "Järjehoidjad"
+          },
+          {
             "@tag": "BUDDIESCONTENT",
             "#text": "<p>Sõprus on ühendus kahe liikme vahel. Liikme sõbraks kutsumiseks klõpsake tema profiilis või postituse kasutajamenüüs <strong>[[BUDDY.ADDBUDDY]]</strong>. Liige saab sõbrakutse ja võib selle kinnitada või tagasi lükata.</p>\r\n<p>Teie sõbrad on kasutajamenüü kirjes <strong>[[TOOLBAR.BUDDIES]]</strong>, kolmel vahekaardil:</p>\r\n<ul>\r\n<li><strong>[[FRIENDS.BUDDYLIST]]</strong> – teie sõbrad. Saatke neile privaatsõnum või eemaldage nad loendist.</li>\r\n<li><strong>[[FRIENDS.PENDING_REQUESTS]]</strong> – teiste liikmete kutsed. <strong>[[FRIENDS.APPROVE]]</strong> lisab liikme teie sõprade hulka (ja teid tema omade hulka), tagasilükkamine eemaldab kutse. <strong>[[FRIENDS.APPROVE_ALL]]</strong> kinnitab kõik kutsed korraga.</li>\r\n<li><strong>[[FRIENDS.YOUR_REQUESTS]]</strong> – teie saadetud kutsed, millele pole veel vastatud.</li>\r\n</ul>\r\n<p>Sõpru näidatakse teie profiilis. Nad saavad teiega ühendust võtta ka siis, kui blokeerite privaatsõnumid või e-kirjad, vt <a href=\"[[help:blocking]]\">Kasutajate eiramine ja blokeerimine</a>. Kui te ei soovi sõbrakutseid, saate need seal samuti blokeerida.</p>"
           },
@@ -12945,16 +13538,40 @@
             "#text": "Sõbrad"
           },
           {
+            "@tag": "CALENDARCONTENT",
+            "#text": "<p>Teemaga saab siduda sündmuse, nt kohtumise, väljalaske või tähtaja. Postituste kohal olev sündmusekaart näitab teie ajavööndis, millal ja kus see toimub.</p><h3 class=\"h6 mt-3\">Sündmuse lisamine</h3><p>Uue teema alustamisel avage redaktori all olevad valikud ja märkige <strong>[[CALENDAR.ADD_EVENT]]</strong>:</p><ul><li><strong>[[CALENDAR.START]]</strong> ja <strong>[[CALENDAR.END]]</strong> – jätke lõpp tühjaks, kui sündmusel on ainult algus.</li><li><strong>[[CALENDAR.ALL_DAY]]</strong> – ühe või mitme terve päeva pikkune sündmus ilma kellaaegadeta.</li><li><strong>[[CALENDAR.LOCATION]]</strong> – aadress või link, nt veebikohtumisele.</li></ul><p>Teema alustaja ja moderaatorid muudavad või eemaldavad sündmuse, kui nad muudavad teema esimest postitust.</p><h3 class=\"h6 mt-3\">Osalemine</h3><p>Klõpsake sündmusekaardil <strong>[[CALENDAR.IM_GOING]]</strong>, et anda teistele teada, et tulete, kaart loetleb liikmed, kes tulevad; <strong>[[CALENDAR.NOT_GOING]]</strong> eemaldab teid jälle loendist. <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> laadib sündmuse failina alla teie kalendrirakenduse jaoks (Outlook, Google Calendar, Apple Calendar, ...).</p><h3 class=\"h6 mt-3\">[[CALENDAR.TITLE]]</h3><p><a href=\"[[page:Calendar]]\"><strong>[[TOOLBAR.CALENDAR]]</strong></a> päises näitab kõigi foorumite sündmusi, mida saate lugeda, kuuvaates ja selle all loendina. Teistesse kuudesse liigute nuppudega <strong>[[CALENDAR.PREVIOUS_MONTH]]</strong> ja <strong>[[CALENDAR.NEXT_MONTH]]</strong>, sündmusel klõpsamine avab selle teema. Kes kalendrit näeb, otsustab administraator.</p>"
+          },
+          {
+            "@tag": "CALENDARTITLE",
+            "#text": "Sündmused ja kalender"
+          },
+          {
+            "@tag": "DATAEXPORTCONTENT",
+            "#text": "<p>Saate alla laadida koopia kõigist andmetest, mida foorum teie kohta hoiab, nt nende säilitamiseks, et näha, mida salvestatakse, või et viia need teise teenusesse.</p><ol><li>Avage <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (kasutajamenüü, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li><li>Klõpsake nuppu <strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> kaardil <strong>[[EDIT_SETTINGS.DATA_EXPORT]]</strong>.</li></ol><p>Saate ZIP-faili. See sisaldab:</p><ul><li><code>data.json</code> – teie konto ja profiil, seaded, teemad ja postitused, privaatsõnumid, järjehoidjad, mustandid, jälgitavad teemad ja foorumid, sõbrad, ignoreeritud kasutajad, reaktsioonid, küsitluste hääled, sündmused, hoiatused, saavutused, medalid ja pääsuvõtmed (ainult nende nimed ja kuupäevad).</li><li>Kaust <code>files</code> – teie manused, teie albumite pildid ja teie avatar.</li></ul><p>JSON on tekstivorming, mida teised programmid saavad lugeda; selle saab avada ka tekstiredaktoriga. Administraator näeb sündmuste logis, et laadisite oma andmed alla, kuid mitte nende sisu.</p><p class=\"text-body-secondary small\">Hoidke faili turvaliselt, see sisaldab teie privaatsõnumeid. Konto kustutamise kohta vt <a href=\"[[help:deleteaccount]]\">Konto peatamine või kustutamine</a>.</p>"
+          },
+          {
+            "@tag": "DATAEXPORTTITLE",
+            "#text": "Oma andmete allalaadimine"
+          },
+          {
             "@tag": "DELETEACCOUNTCONTENT",
-            "#text": "<p>Avage kasutajamenüüs (<strong>[[TOOLBAR.MYSETTINGS]]</strong>) <strong>[[ACCOUNT.DELETE_ACCOUNT]]</strong>. Teil on kaks võimalust:</p>\r\n<ul>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_SUSPEND_TITLE]]</strong> – paus: te ei saa oma kontot 30 päeva kasutada, seejärel töötab see uuesti.</li>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_DELETE_TITLE]]</strong> – teie konto suletakse ja teie postitused kustutatakse (teiste liikmete vastused jäävad alles). Te ei saa enam sisse logida, seda ei saa tagasi võtta.</li>\r\n</ul>\r\n<p>Kinnitage oma väljaga <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> ja klõpsake <strong>[[COMMON.CONTINUE]]</strong>. Teid logitakse välja.</p>\r\n<p>Kui soovite, et kõik teie andmed eemaldataks, või teil on oma andmete kohta küsimusi, võtke ühendust administraatoriga, vt <a href=\"[[help:privacy]]\">Privaatsus, küpsised ja reeglid</a>.</p>"
+            "#text": "<p>Avage kasutajamenüüs (<strong>[[TOOLBAR.MYSETTINGS]]</strong>) <strong>[[ACCOUNT.DELETE_ACCOUNT]]</strong>. Teil on kaks võimalust:</p>\r\n<ul>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_SUSPEND_TITLE]]</strong> – paus: te ei saa oma kontot 30 päeva kasutada, seejärel töötab see uuesti.</li>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_DELETE_TITLE]]</strong> – teie konto suletakse ja teie postitused kustutatakse (teiste liikmete vastused jäävad alles). Te ei saa enam sisse logida, seda ei saa tagasi võtta.</li>\r\n</ul>\r\n<p>Kinnitage oma väljaga <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> ja klõpsake <strong>[[COMMON.CONTINUE]]</strong>. Teid logitakse välja.</p>\r\n<p>Kui soovite säilitada koopia oma postitustest, sõnumitest ja failidest, laadige esmalt oma andmed alla, vt <a href=\"[[help:dataexport]]\">Oma andmete allalaadimine</a>. Kui soovite, et kõik teie andmed eemaldataks, või teil on oma andmete kohta küsimusi, võtke ühendust administraatoriga, vt <a href=\"[[help:privacy]]\">Privaatsus, küpsised ja reeglid</a>.</p>"
           },
           {
             "@tag": "DELETEACCOUNTTITLE",
             "#text": "Konto peatamine või kustutamine"
           },
           {
+            "@tag": "DRAFTSCONTENT",
+            "#text": "<p>Kui kirjutate uut teemat või vastust, salvestab foorum selle mõne sekundi tagant ja lehelt lahkumisel mustandina (mitte külalistele). See toimib ka kiirvastuse puhul. Redaktori all näete, millal mustand viimati salvestati.</p><p>Kui sulgete brauseri kogemata või ühendus katkeb, avage lihtsalt sama leht uuesti (<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong> samas foorumis või vastus samale teemale): foorum taastab teie teksti ja ütleb, mis ajast mustand pärineb. <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> redaktori all eemaldab mustandi ja tühjendab redaktori. Kui postitate teema või vastuse, kustutatakse selle mustand.</p><p>Teil on üks uue teema mustand igas foorumis ja üks vastuse mustand igas teemas.</p><h3 class=\"h6 mt-3\">[[DRAFTS.TITLE]]</h3><p><a href=\"[[page:MyDrafts]]\"><strong>[[TOOLBAR.MYDRAFTS]]</strong></a> teie kasutajamenüüs loetleb kõik teie mustandid koos foorumi või teema, pealkirja, teksti alguse ja salvestamise ajaga. <strong>[[DRAFTS.CONTINUE]]</strong> avab mustandi lehe, <strong>[[DRAFTS.DELETE]]</strong> eemaldab selle.</p><h3 class=\"h6 mt-3\">[[DRAFTS.SCHEDULED_TOPICS]]</h3><p>Administraatorid, moderaatorid ja liikmed, kes saavad luua kleebitud teemasid, saavad uue teema avaldada hiljem: valige uue teema valikutes väljal <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> kuupäev ja kellaaeg (teie ajavööndis). Teema salvestatakse ja avaldatakse sel ajal teie nimel, foorumi jälgijaid teavitatakse siis. Sündmus lisatakse pärast teema avaldamist, esimest postitust muutes.</p><p>Seni on see loendis <strong>[[TOOLBAR.MYDRAFTS]]</strong> jaotises <strong>[[DRAFTS.SCHEDULED_TOPICS]]</strong>:</p><ul><li><strong>[[DRAFTS.PUBLISH_NOW]]</strong> avaldab selle kohe.</li><li><strong>[[DRAFTS.EDIT_SCHEDULED]]</strong> viib selle foorumi mustandina tagasi uue teema lehele, muutke seda ja valige aeg uuesti.</li><li><strong>[[DRAFTS.DELETE]]</strong> kustutab selle.</li></ul><p class=\"text-body-secondary small\">Kui te selleks ajaks enam foorumisse postitada ei saa, teemat ei avaldata.</p>"
+          },
+          {
+            "@tag": "DRAFTSTITLE",
+            "#text": "Mustandid ja ajastatud teemad"
+          },
+          {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Saate oma postitusi muuta ja kustutada, kui foorum seda lubab. Avage postituse menüü (kolm punkti selle paremas ülanurgas) ja valige <strong>[[BUTTON.BUTTON_EDIT]]</strong> või <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Lukustatud teemades pole see võimalik ja administraator võib seda piirata teatud arvu päevadega pärast postitamist.</p>\r\n<h3 class=\"h6 mt-3\">Muutmine</h3>\r\n<p>Muutmise leht on nagu uue postituse leht. Kui teie alustasite teemat, saate muuta ka selle pealkirja, kirjeldust ja silte. Sisestage <strong>[[POSTMESSAGE.EDITREASON]]</strong>, et lugejad teaksid, mida muutsite.</p>\r\n<p>Kui muudate postitust mõni aeg pärast selle postitamist, näitab postitus, kes seda muutis, millal ja miks. Varasemad versioonid säilitatakse, vt <a href=\"[[help:history]]\">Postituse ajalugu</a>. Teie postitusi saavad muuta ka moderaatorid, siis on postitusel märgitud, et seda muutis moderaator.</p><h3 class=\"h6 mt-3\">Vikipostitused</h3><p>Valikuga <strong>[[POSTS.WIKI_MAKE]]</strong> oma postituse menüüs (moderaatorid: iga postituse menüüs) saab postitust muuta iga liige, kes saab foorumis vastata, nt lingiloendit või juhendit, mida liikmed ajakohasena hoiavad. Postitusel on märk <strong>[[POSTS.WIKI]]</strong> ja viimati muutnud liikme nimi; kõik versioonid säilivad sõnumi ajaloos. Teema pealkiri ja sildid jäävad teema alustaja ja moderaatorite hooleks.</p>\r\n<h3 class=\"h6 mt-3\">Kustutamine</h3>\r\n<p>Sisestage <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ja klõpsake <strong>[[DELETEMESSAGE.DELETE]]</strong>. Postitust ei hävitata: selle kohal teemas näidatakse, et see on kustutatud. Saate selle taastada samas menüüs valikuga <strong>[[BUTTON.BUTTON_UNDELETE]]</strong>, välja arvatud juhul, kui selle kustutas moderaator.</p>\r\n<p>Terveid teemasid saavad kustutada ainult moderaatorid ja postitusi jäädavalt hävitada ainult administraatorid.</p>"
+            "#text": "<p>Saate oma postitusi muuta ja kustutada, kui foorum seda lubab. Avage postituse menüü (kolm punkti selle paremas ülanurgas) ja valige <strong>[[BUTTON.BUTTON_EDIT]]</strong> või <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Lukustatud teemades pole see võimalik ja administraator võib seda piirata teatud arvu päevadega pärast postitamist.</p>\r\n<h3 class=\"h6 mt-3\">Muutmine</h3>\r\n<p>Muutmise leht on nagu uue postituse leht. Kui teie alustasite teemat, saate muuta ka selle pealkirja, kirjeldust ja silte. Sisestage <strong>[[POSTMESSAGE.EDITREASON]]</strong>, et lugejad teaksid, mida muutsite.</p>\r\n<p>Kui muudate postitust mõni aeg pärast selle postitamist, näitab postitus, kes seda muutis, millal ja miks. Varasemad versioonid säilitatakse, vt <a href=\"[[help:history]]\">Postituse ajalugu</a>. Teie postitusi saavad muuta ka moderaatorid, siis on postitusel märgitud, et seda muutis moderaator.</p><p>Märgiga <strong>[[POSTS.WIKI]]</strong> postitusi saavad muuta kõik liikmed, kes saavad foorumis vastata, vt <a href=\"[[help:wiki]]\">Vikipostitused</a>.</p>\r\n<h3 class=\"h6 mt-3\">Kustutamine</h3>\r\n<p>Sisestage <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> ja klõpsake <strong>[[DELETEMESSAGE.DELETE]]</strong>. Postitust ei hävitata: selle kohal teemas näidatakse, et see on kustutatud. Saate selle taastada samas menüüs valikuga <strong>[[BUTTON.BUTTON_UNDELETE]]</strong>, välja arvatud juhul, kui selle kustutas moderaator.</p>\r\n<p>Terveid teemasid saavad kustutada ainult moderaatorid ja postitusi jäädavalt hävitada ainult administraatorid.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12970,7 +13587,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Avage kasutajamenüüs (<strong>[[TOOLBAR.MYSETTINGS]]</strong>) <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Sisestage uus aadress ja oma <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Foorum saadab uuele aadressile lingi, aadress muudetakse, kui sellel klõpsate. Teie e-posti aadressi ei näidata kunagi teistele liikmetele.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – teid ei näidata võrgus olevate liikmete loendis (kui foorum seda lubab).</li>\r\n<li>Tegevusvoog – teie teavitused mainimiste, tsitaatide ja reaktsioonide kohta, vt <a href=\"[[help:popups]]\">Teavitused</a>.</li>\r\n<li>Teie ajavöönd, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> ja (kui foorum lubab) kujundus ning keel, vt <a href=\"[[help:appearance]]\">Välimus ja keel</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Kaheastmeline autentimine</h3>\r\n<p>Lülitage kaheastmeline autentimine sisse või välja, vt <a href=\"[[help:login]]\">Sisselogimine ja konto turvalisus</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> annab sulle koopia kõigist andmetest, mida foorum sinu kohta hoiab, nt säilitamiseks või teise teenusesse viimiseks. ZIP-fail sisaldab faili data.json sinu konto, profiili, teemade, postituste, privaatsõnumite ja seadetega ning sinu üleslaaditud faile.</p>"
+            "#text": "<p>Avage kasutajamenüüs (<strong>[[TOOLBAR.MYSETTINGS]]</strong>) <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Sisestage uus aadress ja oma <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Foorum saadab uuele aadressile lingi, aadress muudetakse, kui sellel klõpsate. Teie e-posti aadressi ei näidata kunagi teistele liikmetele.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – teid ei näidata võrgus olevate liikmete loendis (kui foorum seda lubab).</li>\r\n<li>Tegevusvoog – teie teavitused mainimiste, tsitaatide ja reaktsioonide kohta, vt <a href=\"[[help:popups]]\">Teavitused</a>.</li>\r\n<li>Teie ajavöönd, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> ja (kui foorum lubab) kujundus ning keel, vt <a href=\"[[help:appearance]]\">Välimus ja keel</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Kaheastmeline autentimine ja pääsuvõtmed</h3>\r\n<p>Lülitage kaheastmeline autentimine sisse või välja, vt <a href=\"[[help:login]]\">Sisselogimine ja konto turvalisus</a>, ning lisage või eemaldage pääsuvõtmeid, vt <a href=\"[[help:passkeys]]\">Pääsuvõtmed</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\r\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> annab teile ZIP-failina koopia kõigist andmetest, mida foorum teie kohta hoiab, vt <a href=\"[[help:dataexport]]\">Oma andmete allalaadimine</a>.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12990,7 +13607,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Kui postitust on muudetud, näitab see, kes seda muutis ja millal. Klõpsake selle märke ajaloonupul, et avada <strong>[[MESSAGEHISTORY.TITLE]]</strong>: see loetleb postituse versioonid koos kuupäeva, muutja ja põhjusega.</p>\r\n<ul>\r\n<li>Valige kaks versiooni ja klõpsake <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, et näha valikut <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: eemaldatud ja lisatud tekst on esile tõstetud.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> viib tagasi postituse juurde.</li>\r\n</ul>\r\n<p>Moderaatorid saavad varasema versiooni taastada valikuga <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Foorum säilitab versioone administraatori määratud arvu päevi.</p>"
+            "#text": "<p>Kui postitust on muudetud, näitab see, kes seda muutis ja millal. Klõpsake selle märke ajaloonupul, et avada <strong>[[MESSAGEHISTORY.TITLE]]</strong>: see loetleb postituse versioonid koos kuupäeva, muutja ja põhjusega.</p>\r\n<ul>\r\n<li>Valige kaks versiooni ja klõpsake <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong>, et näha valikut <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: eemaldatud ja lisatud tekst on esile tõstetud.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> viib tagasi postituse juurde.</li>\r\n</ul>\r\n<p>Moderaatorid saavad varasema versiooni taastada valikuga <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Foorum säilitab versioone administraatori määratud arvu päevi.</p>\r\n<h3 class=\"h6 mt-3\">Muudatused pärast sinu viimast külastust</h3>\r\n<p>Kui mõni teine liige või moderaator muutis postitust pärast sinu viimast teema külastust, näitab postitus teksti kohal märkust. <strong>[[POSTS.SHOW_CHANGES]]</strong> avab ajaloo koos muudatustega pärast sinu külastust. Vastus, mis tsiteerib pärast tsiteerimist muudetud postitust, näitab vastuse all märkust, et teaksid, et tsitaat näitab vana teksti.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -13002,7 +13619,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klõpsake päises nupul <strong>[[TOOLBAR.LOGIN]]</strong> ja sisestage oma kasutajanimi või e-posti aadress ning parool.</p>\r\n<p>Kui märgite valiku <strong>[[LOGIN.AUTO]]</strong>, jääte selles arvutis kuuks ajaks sisse logituks ka pärast brauseri sulgemist. Ärge kasutage seda arvutis, mida kasutavad ka teised inimesed. Ilma selleta logitakse teid brauseri sulgemisel välja. Väljalogimiseks avage paremal üleval kasutajamenüü ja klõpsake <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Kaheastmeline autentimine</h3>\r\n<p>Kaheastmeline autentimine kaitseb teie kontot ka siis, kui keegi teab teie parooli: sisselogimisel küsib foorum lisaks koodi teie telefonis olevast autentimisrakendusest.</p>\r\n<ol>\r\n<li>Avage <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (kasutajamenüü, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klõpsake <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lisage oma autentimisrakendusse (nt Microsoft Authenticator, Google Authenticator) uus konto, skannides QR-koodi või sisestades <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Kinnitamiseks sisestage rakenduse näidatud kood.</li>\r\n</ol>\r\n<p>Edaspidi küsitakse sisselogimisel pärast parooli ka rakenduse koodi (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Saate selle samal lehel välja lülitada nupuga <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Pääsuvõti logib sind sisse ilma paroolita: telefoni või arvuti sõrmejälje, näo või PIN-koodiga või turvavõtmega. Lisa see lehel <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> nupuga <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (parooli küsitakse üks kord) ja klõpsa siis sisselogimislehel <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>. Pääsuvõtit ei saa ära arvata ega õngitseda, seega ei küsi foorum pärast seda kaheastmelise kinnitamise koodi. Kadunud seadme pääsuvõtme eemaldad samal lehel.</p>\n<h3 class=\"h6 mt-3\">Konto turvalisena hoidmine</h3>\r\n<ul>\r\n<li>Kasutage parooli, mida te mujal ei kasuta. Saate seda muuta valikuga <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Foorum ei küsi kunagi teie parooli e-posti ega privaatsõnumi teel.</li>\r\n<li>Kui unustasite parooli, vt <a href=\"[[help:recover]]\">Unustatud parooli taastamine</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Pärast mitut valet parooli lukustatakse konto mõneks minutiks.</p>"
+            "#text": "<p>Klõpsake päises nupul <strong>[[TOOLBAR.LOGIN]]</strong> ja sisestage oma kasutajanimi või e-posti aadress ning parool.</p>\r\n<p>Kui märgite valiku <strong>[[LOGIN.AUTO]]</strong>, jääte selles arvutis kuuks ajaks sisse logituks ka pärast brauseri sulgemist. Ärge kasutage seda arvutis, mida kasutavad ka teised inimesed. Ilma selleta logitakse teid brauseri sulgemisel välja. Väljalogimiseks avage paremal üleval kasutajamenüü ja klõpsake <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Kaheastmeline autentimine</h3>\r\n<p>Kaheastmeline autentimine kaitseb teie kontot ka siis, kui keegi teab teie parooli: sisselogimisel küsib foorum lisaks koodi teie telefonis olevast autentimisrakendusest.</p>\r\n<ol>\r\n<li>Avage <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (kasutajamenüü, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klõpsake <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lisage oma autentimisrakendusse (nt Microsoft Authenticator, Google Authenticator) uus konto, skannides QR-koodi või sisestades <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Kinnitamiseks sisestage rakenduse näidatud kood.</li>\r\n</ol>\r\n<p>Edaspidi küsitakse sisselogimisel pärast parooli ka rakenduse koodi (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Saate selle samal lehel välja lülitada nupuga <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\r\n<p>Pääsuvõti logib teid sisse ilma paroolita: telefoni või arvuti sõrmejälje, näo või PIN-koodiga või turvavõtmega. Klõpsake sisselogimislehel <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong>; kuidas pääsuvõtit lisada, on selgitatud jaotises <a href=\"[[help:passkeys]]\">Pääsuvõtmed</a>.</p>\r\n<h3 class=\"h6 mt-3\">Konto turvalisena hoidmine</h3>\r\n<ul>\r\n<li>Kasutage parooli, mida te mujal ei kasuta. Saate seda muuta valikuga <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Foorum ei küsi kunagi teie parooli e-posti ega privaatsõnumi teel.</li>\r\n<li>Kui unustasite parooli, vt <a href=\"[[help:recover]]\">Unustatud parooli taastamine</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Pärast mitut valet parooli lukustatakse konto mõneks minutiks.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13046,7 +13663,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderaatorid näevad päises kirjet <strong>[[TOOLBAR.MODERATE]]</strong>. Leht loetleb foorumid, mida modereerite, koos arvuga <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Modereeritud foorumites (ja liikmete puhul, kelle postitusi tuleb kontrollida) näidatakse uusi postitusi alles pärast seda, kui moderaator on need kinnitanud. Kontrollige postitust ja klõpsake <strong>[[MODERATE_FORUM.APPROVE]]</strong> või kustutage see.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Loend näitab teatatud postitusi koos põhjuste ja teatajatega. Lugege postitus läbi (ja selle ajalugu, kui seda on muudetud), tegutsege vajadusel (muutke või kustutage postitus, rääkige autoriga) ja klõpsake <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Teemade haldamine</h3>\r\n<ul>\r\n<li>Teemas pakub <strong>[[POSTS.MANAGE_TOPIC]]</strong> valikuid <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Teisaldatud teema võib vanasse foorumisse mõneks päevaks lingi jätta.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> teisaldab kõik teema postitused teise teemasse (kuupäeva järgi sorteeritult), <strong>[[SPLITTOPIC.TITLE]]</strong> teisaldab valitud postitused uude või teise teemasse. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> postituse menüüs valib selle postituse ja järgnevad postitused.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> loetleb kõik foorumi teemad: valige mitu ja lukustage, teisaldage või kustutage need korraga.</li>\r\n<li>Kleebitud teemad ja teadaanded määratakse esimese postituse muutmisel valikuga <strong>[[POSTMESSAGE.PRIORITY]]</strong>, püsivad teemad (automaatne puhastus neid ei eemalda) valikuga <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Postituste haldamine</h3>\r\n<ul>\r\n<li>Saate muuta ja kustutada teiste liikmete postitusi. Postituse kustutamisel kustutab <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ka sellele antud vastused.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> postituse menüüs teisaldab selle teise teemasse või eraldab uueks teemaks (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><a href=\"[[help:history]]\">Postituse ajaloos</a> saate taastada postituse varasema versiooni.</li>\r\n<li>Saate vastata ja muuta ka lukustatud teemades ning teie postitusi ei kontrollita rämpsposti suhtes.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> postituse menüüs hoiatab selle autorit põhjuse ja punktidega; hoiatus kuvatakse postituse all moderaatoritele ja autorile. Punktid kehtivad hoiatuse aegumiseni, kui need jõuavad foorumi piirini, liige peatatakse.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Olenevalt seadetest näevad moderaatorid ka postituste IP-aadresse. Liikmeid muudavad, peatavad ja keelustavad administraatorid.</p>"
+            "#text": "<p>Moderaatorid näevad päises kirjet <strong>[[TOOLBAR.MODERATE]]</strong>. Leht loetleb foorumid, mida modereerite, koos arvuga <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> ja <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>Modereeritud foorumites (ja liikmete puhul, kelle postitusi tuleb kontrollida) näidatakse uusi postitusi alles pärast seda, kui moderaator on need kinnitanud. Kontrollige postitust ja klõpsake <strong>[[MODERATE_FORUM.APPROVE]]</strong> või kustutage see. Paljude postituste korraga käsitlemiseks valige need (või <strong>[[MODERATE.SELECT_ALL]]</strong>) ja klõpsake <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> või <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Iga postituse kõrval näete selle autori andmeid: postituste arv, mis ajast autor on liige, märk <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (vt <a href=\"[[help:newmembers]]\">Uute liikmete piirangud</a>), <a href=\"[[help:modtools]]\">moderaatorite märkmete</a> arv ja, kui te näete IP-aadresse, postituse IP-aadress.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Loend näitab teatatud postitusi koos põhjuste ja teatajatega. Lugege postitus läbi (ja selle ajalugu, kui seda on muudetud), tegutsege vajadusel (muutke või kustutage postitus, rääkige autoriga) ja klõpsake <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Teemade haldamine</h3>\r\n<ul>\r\n<li>Teemas pakub <strong>[[POSTS.MANAGE_TOPIC]]</strong> valikuid <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> ja <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Teisaldatud teema võib vanasse foorumisse mõneks päevaks lingi jätta.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> teisaldab kõik teema postitused teise teemasse (ka teises foorumis, mida modereerite), kuupäeva järgi sorteeritult; jälgijad, sildid ja vastuste mustandid liiguvad koos nendega ning liidetud teema võib mõneks päevaks jääda lingiks teisele teemale.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> loetleb teema postitused: valitud postitused teisaldatakse uude või teise teemasse, esimene postitus jääb alles. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> postituse menüüs valib selle postituse ja järgnevad postitused.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> loetleb kõik foorumi teemad: valige mitu ja lukustage, teisaldage või kustutage need korraga.</li>\r\n<li>Kleebitud teemad ja teadaanded määratakse esimese postituse muutmisel valikuga <strong>[[POSTMESSAGE.PRIORITY]]</strong>, püsivad teemad (automaatne puhastus neid ei eemalda) valikuga <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Uusi teemasid saab avaldada ka hiljem, vt <a href=\"[[help:drafts]]\">Mustandid ja ajastatud teemad</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Postituste haldamine</h3>\r\n<ul>\r\n<li>Saate muuta ja kustutada teiste liikmete postitusi. Postituse kustutamisel kustutab <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> ka sellele antud vastused.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> postituse menüüs teisaldab selle teise teemasse või eraldab uueks teemaks (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> postituse menüüs hoiatab selle autorit, vt <a href=\"[[help:warnings]]\">Hoiatused</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> võimaldab kõigil liikmetel, kes saavad vastata, postitust muuta, vt <a href=\"[[help:wiki]]\">Vikipostitused</a>.</li>\r\n<li><a href=\"[[help:history]]\">Postituse ajaloos</a> saate taastada postituse varasema versiooni.</li>\r\n<li>Saate vastata ja muuta ka lukustatud teemades ning teie postitusi ei kontrollita rämpsposti suhtes.</li>\r\n</ul>\r\n<p>Sageli antavaid vastuseid ja märkmeid liikmete kohta selgitatakse jaotises <a href=\"[[help:modtools]]\">Valmisvastused ja moderaatorite märkmed</a>.</p>\r\n<p class=\"text-body-secondary small\">Olenevalt seadetest näevad moderaatorid ka postituste IP-aadresse. Liikmeid muudavad, peatavad ja keelustavad administraatorid.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Sinu otsused teiste liikmete postituste, teemade ja kontode kohta kirjutatakse <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> ning liige saab teavituse. Liikmed saavad neid vaidlustada. Avatud vaidlustused on lehel <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (nende arv on lehel <strong>[[TOOLBAR.MODERATE]]</strong>). Vaidlustuse otsustab foorumi teine moderaator, mitte otsuse teinud moderaator; peatamised otsustab administraator. Võta see vastu või lükka tagasi koos vastusega liikmele (tagasilükkamiseks on vastus kohustuslik).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13058,11 +13675,19 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Administraatorid</strong> haldavad foorumit: nad loovad foorumeid, otsustavad, kes mida teha tohib, seadistavad funktsioone ja haldavad liikmeid.</p>\r\n<p><strong>Moderaatorid</strong> hoolitsevad ühe või mitme foorumi eest: nad hoolitsevad, et arutelud püsiksid teemas ja sõbralikud, kontrollivad teatatud postitusi, kinnitavad postitusi modereeritud foorumites ning vajadusel muudavad, teisaldavad, lukustavad või kustutavad teemasid ja postitusi. Foorumi moderaatoreid näidatakse selle teemade loendi kohal (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Leht <strong>[[TOOLBAR.TEAM]]</strong> loetleb kõik administraatorid ja moderaatorid (kui foorum seda näitab). Kui teil on postitusega probleem, <a href=\"[[help:report]]\">teatage sellest</a>. Muude küsimustega pöörduge privaatsõnumi teel moderaatori või administraatori poole.</p>\r\n<p>Moderaatorite tööd selgitab <a href=\"[[help:moderating]]\">Moderaatori juhend</a>.</p>"
+            "#text": "<p><strong>Administraatorid</strong> haldavad foorumit: nad loovad foorumeid, otsustavad, kes mida teha tohib, seadistavad funktsioone ja haldavad liikmeid.</p>\r\n<p><strong>Moderaatorid</strong> hoolitsevad ühe või mitme foorumi eest: nad hoolitsevad, et arutelud püsiksid teemas ja sõbralikud, kontrollivad teatatud postitusi, kinnitavad postitusi modereeritud foorumites ning vajadusel muudavad, teisaldavad, lukustavad või kustutavad teemasid ja postitusi. Nad saavad ka hoiatada liikmeid, kes reegleid rikuvad, vt <a href=\"[[help:warnings]]\">Hoiatused</a>. Foorumi moderaatoreid näidatakse selle teemade loendi kohal (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Leht <strong>[[TOOLBAR.TEAM]]</strong> loetleb kõik administraatorid ja moderaatorid (kui foorum seda näitab). Kui teil on postitusega probleem, <a href=\"[[help:report]]\">teatage sellest</a>. Muude küsimustega pöörduge privaatsõnumi teel moderaatori või administraatori poole.</p>\r\n<p>Moderaatorite tööd selgitab <a href=\"[[help:moderating]]\">Moderaatori juhend</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Iga moderaatori otsus postituse, teema või liikme konto kohta kirjutatakse <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (link on lehel <strong>[[TOOLBAR.TEAM]]</strong>): kustutatud, taastatud, lukustatud, teisaldatud, liidetud, jagatud ja muudetud postitused ja teemad, hoiatused ja peatamised koos põhjusega. Hoiatusi ja peatamisi näevad ainult liige ise ja moderaatorid.</p>\r\n<p>Vahekaart <strong>[[MODERATION_LOG.MINE]]</strong> näitab otsuseid sinu postituste, teemade ja konto kohta ning iga otsuse kohta saad teavituse. Kui otsus oli vale, klõpsa <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> ja kirjuta, miks. Teine moderaator loeb vaidlustuse ning võtab selle vastu või lükkab tagasi: vastu võetud vaidlustus taastab kustutatud postituse või teema, avab teema, eemaldab hoiatuse või lõpetab peatamise. Saad teavituse koos vastusega.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
             "#text": "Moderaatorid ja administraatorid"
+          },
+          {
+            "@tag": "MODTOOLSCONTENT",
+            "#text": "<p>Kaks tööriista aitavad moderaatoreid sageli antavate vastustega ja liikmetega, kellel tuleb silm peal hoida. Neid näevad ainult administraatorid ja moderaatorid.</p><h3 class=\"h6 mt-3\">[[CANNED_REPLIES.TITLE]]</h3><p>Valmisvastused on tekstid, mida kasutate ikka ja jälle, nt „Palun kasutage kõigepealt otsingut“ või allkirjade reeglid. Hallake neid lehel <a href=\"[[page:Moderate_CannedReplies]]\"><strong>[[CANNED_REPLIES.TITLE]]</strong></a> (link on lehel <strong>[[TOOLBAR.MODERATE]]</strong>): <strong>[[CANNED_REPLIES.ADD]]</strong> pealkirja ja tekstiga (BB-koodidega), muutke või kustutage neid. Kõik foorumi moderaatorid kasutavad samu valmisvastuseid.</p><p>Vastamise lehel loetleb redaktori kohal olev nupp <strong>[[CANNED_REPLIES.TITLE]]</strong> need üles; klõps lisab teksti kursori kohale, nii et saate seda enne postitamist veel muuta.</p><h3 class=\"h6 mt-3\">[[PROFILE.NOTES_TITLE]]</h3><p>Liikme profiilil hoiab kaart <strong>[[PROFILE.NOTES_TITLE]]</strong> märkmeid liikme kohta, nt „Hoiatatud privaatsõnumiga reklaami pärast“. [[PROFILE.NOTES_INFO]] Iga märge näitab, kes selle kirjutas ja millal; seda saab kustutada selle autor või administraator.</p><p>Modereerimisjärjekord näitab postituse autori kõrval märkmete arvu, nii et teate kohe, et on midagi lugeda.</p>"
+          },
+          {
+            "@tag": "MODTOOLSTITLE",
+            "#text": "Valmisvastused ja moderaatorite märkmed"
           },
           {
             "@tag": "MYALBUMSCONTENT",
@@ -13090,7 +13715,7 @@
           },
           {
             "@tag": "MYSETTINGSCONTENT",
-            "#text": "<p>Klõpsake paremal üleval oma nimel, et avada kasutajamenüü:</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong> – ülevaade teie kontost ja tegevusest.</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong> – kõik teie konto seaded (vt allpool).</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong> – teie privaatsõnumid, vt <a href=\"[[help:messenger]]\">Privaatsõnumid</a>.</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong> – vt <a href=\"[[help:buddies]]\">Sõbrad</a>.</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong> – vt <a href=\"[[help:myalbums]]\">Albumid</a>.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – vt <a href=\"[[help:newposts]]\">Uute postituste vaatamine</a>.</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>Numbrid teie nime, kirje <strong>[[TOOLBAR.INBOX]]</strong> ja kirje <strong>[[TOOLBAR.BUDDIES]]</strong> kõrval näitavad lugemata sõnumite ja vastamata sõbrakutsete arvu.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>Leht näitab teie kasutajanime, e-posti aadressi, postituste arvu ja liitumise kuupäeva ning jaotist <strong>[[ACCOUNT.ACTIVITY]]</strong>: teie teemad ja vastused, reaktsioonid ja sõprussuhted, iga liigi jaoks oma filtriga. <strong>[[ACCOUNT.VIEW_PROFILE]]</strong> näitab teie profiili nii, nagu teised liikmed seda näevad.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>Seaded on loetletud ka kõigi kontolehtede vasakus servas:</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a> – teave teie kohta.</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a> – e-posti aadress, ajavöönd, keel, kaheastmeline autentimine.</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a> – teie üles laaditud failid.</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a> ja <a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>.</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a> – e-posti ja tõuketeavitused, jälgitavad teemad ja foorumid.</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> – sisestage oma praegune parool ja kaks korda uus parool.</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Mõnda kirjet näidatakse ainult siis, kui foorum vastavat funktsiooni kasutab (nt avatarid, allkirjad või albumid).</p>"
+            "#text": "<p>Klõpsake paremal üleval oma nimel, et avada kasutajamenüü:</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong> – ülevaade teie kontost ja tegevusest.</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong> – kõik teie konto seaded (vt allpool).</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong> – teie privaatsõnumid, vt <a href=\"[[help:messenger]]\">Privaatsõnumid</a>.</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong> – vt <a href=\"[[help:buddies]]\">Sõbrad</a>.</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong> – vt <a href=\"[[help:myalbums]]\">Albumid</a>.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – vt <a href=\"[[help:newposts]]\">Uute postituste vaatamine</a>.</li>\r\n<li><strong>[[TOOLBAR.MYDRAFTS]]</strong> – teemad ja vastused, mida te pole veel postitanud, vt <a href=\"[[help:drafts]]\">Mustandid ja ajastatud teemad</a>.</li>\r\n<li><strong>[[TOOLBAR.MYBOOKMARKS]]</strong> – postitused, mille salvestasite hilisemaks, vt <a href=\"[[help:bookmarks]]\">Järjehoidjad</a>.</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>Numbrid teie nime, kirje <strong>[[TOOLBAR.INBOX]]</strong> ja kirje <strong>[[TOOLBAR.BUDDIES]]</strong> kõrval näitavad lugemata sõnumite ja vastamata sõbrakutsete arvu.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>Leht näitab teie kasutajanime, e-posti aadressi, postituste arvu ja liitumise kuupäeva ning jaotist <strong>[[ACCOUNT.ACTIVITY]]</strong>: teie teemad ja vastused, reaktsioonid ja sõprussuhted, iga liigi jaoks oma filtriga. <strong>[[ACCOUNT.VIEW_PROFILE]]</strong> näitab teie profiili nii, nagu teised liikmed seda näevad.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>Seaded on loetletud ka kõigi kontolehtede vasakus servas:</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a> – teave teie kohta.</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a> – e-posti aadress, ajavöönd, keel, kaheastmeline autentimine, pääsuvõtmed ja teie andmete allalaadimine.</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a> – teie üles laaditud failid.</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a> ja <a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>.</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a> – e-posti ja tõuketeavitused, jälgitavad teemad ja foorumid.</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> – sisestage oma praegune parool ja kaks korda uus parool.</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Mõnda kirjet näidatakse ainult siis, kui foorum vastavat funktsiooni kasutab (nt avatarid, allkirjad või albumid).</p>"
           },
           {
             "@tag": "MYSETTINGSTITLE",
@@ -13102,15 +13727,23 @@
           },
           {
             "@tag": "NAVIGATIONCONTENT",
-            "#text": "<p>Iga lehe ülaosas olev päis sisaldab peamenüüd: <strong>[[TOOLBAR.SEARCH]]</strong>, <strong>[[TOOLBAR.MEMBERS]]</strong>, <strong>[[TOOLBAR.TEAM]]</strong> ja <strong>[[TOOLBAR.HELP]]</strong> (olenevalt foorumist ei pruugita kõiki näidata). Külalised näevad paremal <strong>[[TOOLBAR.LOGIN]]</strong> ja <strong>[[TOOLBAR.REGISTER]]</strong>. Liikmed näevad teavituste kella ja kasutajamenüüd oma nime ja avatariga, vt <a href=\"[[help:mysettings]]\">Minu konto</a>. Päise all olev praeguse lehe asukoharida viib teid tagasi foorumisse või kategooriasse.</p>\r\n<h3 class=\"h6 mt-3\">Foorumi teemade loend</h3>\r\n<p>Klõpsake foorumil, et näha selle teemasid. Kleebitud teemad ja teadaanded näidatakse esimesena. Allapoole kerimisel laaditakse automaatselt rohkem teemasid. Loendi kohal olev riba sisaldab:</p>\r\n<ul>\r\n<li><strong>[[TOPICS.SHOWTOPICS]]</strong> – näitab ainult teemasid, kuhu on valitud ajavahemikus postitatud (nt viimase päeva jooksul või pärast teie viimast külastust).</li>\r\n<li><strong>[[TOPICS.SEARCH_FORUM]]</strong> – otsib selle foorumi teemadest.</li>\r\n<li><strong>[[COMMON.FORUM_JUMP]]</strong> – viib teise foorumisse.</li>\r\n<li><strong>[[TOPICS.WATCHFORUM]]</strong> ja <strong>[[TOPICS.MARKREAD]]</strong> (liikmetele).</li>\r\n</ul>\r\n<p>Teemade ees olevad ikoonid näitavad uusi postitusi, populaarseid („kuumi“) teemasid ning lukustatud ja teisaldatud teemasid. Loendi all olev legend selgitab neid.</p>\r\n<h3 class=\"h6 mt-3\">Teema sees</h3>\r\n<p>Postitusi näidatakse lehekülgede kaupa, lehekülgede vahetaja on postituste all. Nuppudega <strong>[[POSTS.PREVTOPIC]]</strong> ja <strong>[[POSTS.NEXTTOPIC]]</strong> liigute foorumi naaberteemadesse. Postituse link avab teema selle postituse kohalt.</p>\r\n<h3 class=\"h6 mt-3\">Uued postitused ja lugemise olek</h3>\r\n<p>Foorumid ja teemad, milles on postitusi, mida te pole veel lugenud, on esile tõstetud. Liikmed saavad kõik loetuks märkida avalehel nupuga <strong>[[DEFAULT.MARKALL]]</strong> või ühe foorumi nupuga <strong>[[TOPICS.MARKREAD]]</strong>. Kust leiate kõik uued postitused korraga, on selgitatud jaotises <a href=\"[[help:newposts]]\">Uute postituste vaatamine</a>.</p>\r\n<h3 class=\"h6 mt-3\">Reaalajas uuendused</h3>\r\n<p>Kui foorum kasutab reaalajas uuendusi, ilmuvad uued teemad ja postitused ilma lehte uuesti laadimata. Teemas näete teadet <strong>[[COMMON.LIVE_NEW_REPLY]]</strong>, klõpsake sellel, et uut vastust näha.</p>\r\n<h3 class=\"h6 mt-3\">Kasutaja teave</h3>\r\n<p>Viige hiir kasutajanime kohale, et näha lühikest kaarti liikme andmetega, nt asukoht, võrgusolek ja liitumise kuupäev. Nimel klõpsamine avab liikme profiili.</p>"
+            "#text": "<p>Iga lehe ülaosas olev päis sisaldab peamenüüd: <strong>[[TOOLBAR.SEARCH]]</strong>, <strong>[[TOOLBAR.MEMBERS]]</strong>, <strong>[[TOOLBAR.TEAM]]</strong>, <strong>[[TOOLBAR.CALENDAR]]</strong> (vt <a href=\"[[help:calendar]]\">Sündmused ja kalender</a>) ja <strong>[[TOOLBAR.HELP]]</strong> (olenevalt foorumist ei pruugita kõiki näidata). Külalised näevad paremal <strong>[[TOOLBAR.LOGIN]]</strong> ja <strong>[[TOOLBAR.REGISTER]]</strong>. Liikmed näevad teavituste kella ja kasutajamenüüd oma nime ja avatariga, vt <a href=\"[[help:mysettings]]\">Minu konto</a>. Päise all olev praeguse lehe asukoharida viib teid tagasi foorumisse või kategooriasse.</p>\r\n<h3 class=\"h6 mt-3\">Foorumi teemade loend</h3>\r\n<p>Klõpsake foorumil, et näha selle teemasid. Kleebitud teemad ja teadaanded näidatakse esimesena. Allapoole kerimisel laaditakse automaatselt rohkem teemasid. Loendi kohal olev riba sisaldab:</p>\r\n<ul>\r\n<li><strong>[[TOPICS.SHOWTOPICS]]</strong> – näitab ainult teemasid, kuhu on valitud ajavahemikus postitatud (nt viimase päeva jooksul või pärast teie viimast külastust).</li>\r\n<li><strong>[[TOPICS.SEARCH_FORUM]]</strong> – otsib selle foorumi teemadest.</li>\r\n<li><strong>[[COMMON.FORUM_JUMP]]</strong> – viib teise foorumisse.</li>\r\n<li><strong>[[TOPICS.WATCHFORUM]]</strong> ja <strong>[[TOPICS.MARKREAD]]</strong> (liikmetele).</li>\r\n</ul>\r\n<p>Teemade ees olevad ikoonid näitavad uusi postitusi, populaarseid („kuumi“) teemasid ning lukustatud ja teisaldatud teemasid. Loendi all olev legend selgitab neid.</p>\r\n<h3 class=\"h6 mt-3\">Teema sees</h3>\r\n<p>Postitusi näidatakse lehekülgede kaupa, lehekülgede vahetaja on postituste all. Nuppudega <strong>[[POSTS.PREVTOPIC]]</strong> ja <strong>[[POSTS.NEXTTOPIC]]</strong> liigute foorumi naaberteemadesse. Postituse link avab teema selle postituse kohalt.</p>\r\n<h3 class=\"h6 mt-3\">Uued postitused ja lugemise olek</h3>\r\n<p>Foorumid ja teemad, milles on postitusi, mida te pole veel lugenud, on esile tõstetud. Liikmed saavad kõik loetuks märkida avalehel nupuga <strong>[[DEFAULT.MARKALL]]</strong> või ühe foorumi nupuga <strong>[[TOPICS.MARKREAD]]</strong>. Kust leiate kõik uued postitused korraga, on selgitatud jaotises <a href=\"[[help:newposts]]\">Uute postituste vaatamine</a>.</p>\r\n<h3 class=\"h6 mt-3\">Reaalajas uuendused</h3>\r\n<p>Kui foorum kasutab reaalajas uuendusi, ilmuvad uued teemad ja postitused ilma lehte uuesti laadimata. Teemas näete teadet <strong>[[COMMON.LIVE_NEW_REPLY]]</strong>, klõpsake sellel, et uut vastust näha.</p>\r\n<h3 class=\"h6 mt-3\">Kasutaja teave</h3>\r\n<p>Viige hiir kasutajanime kohale, et näha lühikest kaarti liikme andmetega, nt asukoht, võrgusolek ja liitumise kuupäev. Nimel klõpsamine avab liikme profiili.</p>"
           },
           {
             "@tag": "NAVIGATIONTITLE",
             "#text": "Foorumis liikumine"
           },
           {
+            "@tag": "NEWMEMBERSCONTENT",
+            "#text": "<p>Rämpspostirobotite ja rämpspostitajate eemal hoidmiseks võib foorum piirata uute liikmete tegevust. Te olete uus liige, kuni olete kirjutanud teatud arvu postitusi või kuni registreerumisest on möödunud teatud arv päevi – administraator otsustab, kumb kehtib ja kui palju. Administraatorid ja moderaatorid ei ole kunagi uued liikmed.</p><p>Olenevalt foorumi seadetest uued liikmed</p><ul><li>saavad 24 tunni jooksul kirjutada ainult teatud arvu teemasid ja vastuseid,</li><li>ei saa postitada linke ega pilte teistelt saitidelt (postitustes, muudatustes ja allkirjas),</li><li>ei saa saata privaatsõnumeid,</li><li>ei saa manuseid üles laadida.</li></ul><p>Kui jõuate piiranguni, annab foorum sellest teada, nt <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Piirangud lõpevad iseenesest, te ei pea midagi tegema. Seni näevad moderaatorid modereerimisjärjekorras teie postituste kõrval märki <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong>.</p>"
+          },
+          {
+            "@tag": "NEWMEMBERSTITLE",
+            "#text": "Uute liikmete piirangud"
+          },
+          {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Liikmed leiavad kõigi foorumite uued postitused kasutajamenüü kirjest <strong>[[TOOLBAR.MYTOPICS]]</strong>. Lehel on viis vahekaarti:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – teemad, kuhu on pärast teie viimast külastust uusi postitusi lisandunud.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - teemad postitustega, mida sa pole veel lugenud (viimasest kuust, muu aja vali filtriga); avalehe nupp <strong>[[MYTOPICS.UNREADTOPICS]]</strong> avab selle loendi. Teema avaneb esimese lugemata postituse juurest.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – teemad, millele pole veel vastatud.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – teemad, mida jälgite.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – teemad, mille olete ise alustanud.</li>\r\n</ul>\r\n<p>Ajafiltriga valite ajavahemiku, nt viimane tund, viimane nädal või kõik teemad. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> märgib kõik teemad loetuks.</p>\r\n<p>Avalehel olevad <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> näitavad kõigi foorumite viimaseid postitusi, ka külalistele.</p>"
+            "#text": "<p>Liikmed leiavad kõigi foorumite uued postitused kasutajamenüü kirjest <strong>[[TOOLBAR.MYTOPICS]]</strong>. Lehel on viis vahekaarti:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – teemad, kuhu on pärast teie viimast külastust uusi postitusi lisandunud.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> – teemad postitustega, mida te pole veel lugenud (viimasest kuust, muu aja valige filtriga); avalehe nupp <strong>[[MYTOPICS.UNREADTOPICS]]</strong> avab selle loendi. Teema avaneb esimese lugemata postituse juurest.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – teemad, millele pole veel vastatud.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – teemad, mida jälgite.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – teemad, mille olete ise alustanud.</li>\r\n</ul>\r\n<p>Ajafiltriga valite ajavahemiku, nt viimane tund, viimane nädal või kõik teemad. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> märgib kõik teemad loetuks.</p>\r\n<h3 class=\"h6 mt-3\">Teema märkimine lugemata</h3>\r\n<p>Nagu e-posti programmis, saate teema uuesti lugemata märkida, et selle juurde hiljem tagasi tulla:</p>\r\n<ul>\r\n<li><strong>[[POSTS.MARK_UNREAD]]</strong> postituse menüüs (ka paremklõpsu menüüs) – see postitus ja sellele järgnevad postitused muutuvad lugemata.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> teema jaotises <strong>[[POSTS.TOOLS]]</strong> – kõik teema postitused muutuvad lugemata.</li>\r\n<li>Loetud teema ümbrikuikoon foorumi teemade loendis või lehel <strong>[[TOOLBAR.MYTOPICS]]</strong> – sama, ilma loendist lahkumata.</li>\r\n</ul>\r\n<p>Teema on taas loendis <strong>[[MYTOPICS.UNREADTOPICS]]</strong> ja avaneb esimese lugemata postituse juurest.</p>\r\n<p>Avalehel olevad <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> näitavad kõigi foorumite viimaseid postitusi, ka külalistele.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13119,6 +13752,14 @@
           {
             "@tag": "NORESULTS",
             "#text": "Tulemusi ei leitud."
+          },
+          {
+            "@tag": "PASSKEYSCONTENT",
+            "#text": "<p>Pääsuvõti logib teid sisse ilma paroolita: telefoni või arvuti sõrmejälje, näo või PIN-koodiga või turvavõtmega. Pääsuvõtit hoitakse teie seadmes (või teie paroolihalduris), foorum salvestab ainult selle avaliku osa. Pääsuvõtit ei saa ära arvata ja see töötab ainult selles foorumis, seega ei saa seda ka võltsitud sisselogimislehe abil varastada.</p><h3 class=\"h6 mt-3\">Pääsuvõtme lisamine</h3><ol><li>Avage <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (kasutajamenüü, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) ja minge kaardile <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Sisestage pääsuvõtme nimi väljale <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>, nt Minu telefon, ja oma praegune parool ning klõpsake <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Kinnitage sõrmejälje, näo, seadme PIN-koodi või turvavõtmega.</li></ol><p>Saate lisada pääsuvõtme igale oma seadmele. Loend näitab, millal iga pääsuvõti lisati ja viimati kasutati; kadunud või vana seadme pääsuvõtme eemaldate nupuga <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Sisselogimine</h3><p>Klõpsake sisselogimislehel <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> ja valige oma pääsuvõti. Kuna pääsuvõti kontrollis juba teie sõrmejälge, nägu või PIN-koodi, ei küsi foorum kaheastmelise autentimise koodi; seda küsitakse ainult PIN-koodita turvavõtme puhul. Teie parool töötab edasi, nt seadmes, kus teie pääsuvõtit pole.</p><p class=\"text-body-secondary small\">Pääsuvõtmed vajavad ajakohast brauserit. Neid pakutakse ainult siis, kui foorum haldab kontosid ise (mitte siis, kui logite sisse mõne teise veebisaidi või rakenduse kaudu).</p>"
+          },
+          {
+            "@tag": "PASSKEYSTITLE",
+            "#text": "Pääsuvõtmed"
           },
           {
             "@tag": "PMCONTENT",
@@ -13146,7 +13787,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Avage foorum, kuhu teema kuulub, ja klõpsake <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Kui te nuppu ei näe, pole teil lubatud selles foorumis teemasid alustada (või te pole sisse logitud).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – teema pealkiri, see on kohustuslik. Kirjutamise ajal näitab foorum valikut <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, võib-olla on teie küsimusele juba vastatud.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – valikuline lühikirjeldus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – valikulised märksõnad, teised liikmed leiavad teemasid nende siltide järgi.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – ainult selle õigusega liikmetele, vt <a href=\"[[help:anounce]]\">Teadaanded ja kleebitud teemad</a>.</li>\r\n<li>Sõnum ise, redaktoris.</li>\r\n</ul>\r\n<p>Jaotises <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> saate lisada küsitluse (<strong>[[POLLEDIT.POLLADD]]</strong>, vt <a href=\"[[help:polls]]\">Küsitlused</a>) ja teemat jälgida (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klõpsake <strong>[[POSTMESSAGE.PREVIEW]]</strong>, et oma postitust kontrollida, ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, et see avaldada.</p>\r\n<h3 class=\"h6 mt-3\">Redaktor</h3>\r\n<p>Olenevalt foorumist näitab redaktor kirjutamise ajal vormingut või BB-koode (lühikesed märgendid nagu <code>[b]paks[/b]</code>). Tööriistariba nupud vormindavad teksti: valige tekst ja klõpsake nupul, nt paksu kirja, lingi, tsitaadi või loendi jaoks. Kõik BB-koodid ja nende tulemus on loetletud jaotises <a href=\"[[help:bbcodes]]\">BB-koodid</a>.</p>\r\n<ul>\r\n<li>Liikme mainimiseks sisestage <code>@</code> ja nimi, vt <a href=\"[[help:mentions]]\">Mainimised ja sildid</a>.</li>\r\n<li>Faile ja pilte lisatakse manuste nupuga, vt <a href=\"[[help:attachments]]\">Manused ja pildid</a>.</li>\r\n<li>BB-koodi redaktoris vormindavad Ctrl+B, Ctrl+I ja Ctrl+U valitud teksti, Ctrl+Enter saadab postituse.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Sündmused ja kalender</h3>\n<p>Valikuga <strong>[[CALENDAR.ADD_EVENT]]</strong> redaktori all olevates valikutes saab uus teema kuupäeva, nt kohtumise või väljalaske: alguse, valikulise lõpu, <strong>[[CALENDAR.ALL_DAY]]</strong> ja koha (aadressi või lingi). Sündmust näidatakse postituste kohal sinu ajavööndis; liikmed teatavad tulekust nupuga <strong>[[CALENDAR.IM_GOING]]</strong> ja <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> laadib selle sinu kalendrirakendusse. <strong>[[TOOLBAR.CALENDAR]]</strong> päises näitab kuude kaupa kõigi foorumite sündmusi, mida saad lugeda. Teema alustaja ja moderaatorid muudavad või eemaldavad sündmuse esimest postitust muutes.</p>\n<h3 class=\"h6 mt-3\">Hea teada</h3>\r\n<ul><li>Teema või vastuse kirjutamise ajal salvestatakse see mustandina (mitte külalistele). Kui avad lehe uuesti, taastatakse mustand; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> redaktori all eemaldab selle. <strong>[[TOOLBAR.MYDRAFTS]]</strong> sinu kasutajamenüüs näitab kõiki sinu mustandeid.</li>\r\n<li>Külalised (kui neil on lubatud postitada) sisestavad nime väljale <strong>[[POSTMESSAGE.FROM]]</strong>, see ei tohi olla mõne liikme nimi.</li>\r\n<li>Rämpsposti vältimiseks peate kahe postituse vahel paar sekundit ootama ja postitusel on maksimaalne pikkus.</li>\r\n<li>Mõnes foorumis kontrollib postitusi esmalt moderaator. Teie postitust näidatakse pärast selle kinnitamist.</li>\r\n</ul>"
+            "#text": "<p>Avage foorum, kuhu teema kuulub, ja klõpsake <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Kui te nuppu ei näe, pole teil lubatud selles foorumis teemasid alustada (või te pole sisse logitud).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – teema pealkiri, see on kohustuslik. Kirjutamise ajal näitab foorum valikut <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, võib-olla on teie küsimusele juba vastatud.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – valikuline lühikirjeldus.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – valikulised märksõnad, teised liikmed leiavad teemasid nende siltide järgi.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – ainult selle õigusega liikmetele, vt <a href=\"[[help:anounce]]\">Teadaanded ja kleebitud teemad</a>.</li>\r\n<li>Sõnum ise, redaktoris.</li>\r\n</ul>\r\n<p>Jaotises <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> saate lisada küsitluse (<strong>[[POLLEDIT.POLLADD]]</strong>, vt <a href=\"[[help:polls]]\">Küsitlused</a>) või sündmuse (<strong>[[CALENDAR.ADD_EVENT]]</strong>, vt <a href=\"[[help:calendar]]\">Sündmused ja kalender</a>) ning teemat jälgida (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klõpsake <strong>[[POSTMESSAGE.PREVIEW]]</strong>, et oma postitust kontrollida, ja <strong>[[POSTMESSAGE.NEWTOPIC]]</strong>, et see avaldada.</p>\r\n<h3 class=\"h6 mt-3\">Redaktor</h3>\r\n<p>Olenevalt foorumist näitab redaktor kirjutamise ajal vormingut või BB-koode (lühikesed märgendid nagu <code>[b]paks[/b]</code>). Tööriistariba nupud vormindavad teksti: valige tekst ja klõpsake nupul, nt paksu kirja, lingi, tsitaadi või loendi jaoks. Kõik BB-koodid ja nende tulemus on loetletud jaotises <a href=\"[[help:bbcodes]]\">BB-koodid</a>.</p>\r\n<ul>\r\n<li>Liikme mainimiseks sisestage <code>@</code> ja nimi, vt <a href=\"[[help:mentions]]\">Mainimised ja sildid</a>.</li>\r\n<li>Faile ja pilte lisatakse manuste nupuga, vt <a href=\"[[help:attachments]]\">Manused ja pildid</a>.</li>\r\n<li>BB-koodi redaktoris vormindavad Ctrl+B, Ctrl+I ja Ctrl+U valitud teksti, Ctrl+Enter saadab postituse.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hea teada</h3>\r\n<ul><li>Teema või vastuse kirjutamise ajal salvestatakse see mustandina (mitte külalistele). Kui avate lehe uuesti, taastatakse mustand; <strong>[[TOOLBAR.MYDRAFTS]]</strong> teie kasutajamenüüs loetleb kõik teie mustandid, vt <a href=\"[[help:drafts]]\">Mustandid ja ajastatud teemad</a>.</li>\r\n<li>Külalised (kui neil on lubatud postitada) sisestavad nime väljale <strong>[[POSTMESSAGE.FROM]]</strong>, see ei tohi olla mõne liikme nimi.</li>\r\n<li>Rämpsposti vältimiseks peate kahe postituse vahel paar sekundit ootama ja postitusel on maksimaalne pikkus. Uutel liikmetel võib olla rohkem piiranguid, vt <a href=\"[[help:newmembers]]\">Uute liikmete piirangud</a>.</li>\r\n<li>Mõnes foorumis kontrollib postitusi esmalt moderaator. Teie postitust näidatakse pärast selle kinnitamist.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>Versioonidega toote foorumis märgib uus teema, millisele versioonile see kehtib (<strong>[[VERSIONS.APPLIES_TO]]</strong>), teemade loend ja teema näitavad seda. Uuema versiooni ilmumisel märgitakse vanema versiooni teema kui <strong>[[VERSIONS.OUTDATED]]</strong>: selle vastused ei pruugi enam kehtida. Teema algataja, aktsepteeritud vastuse autor ja moderaatorid saavad kinnitada, et see kehtib ka praegusele versioonile, ning vastus aegunud teemas peaks märkima oma versiooni.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13154,7 +13795,7 @@
           },
           {
             "@tag": "PRIVACYCONTENT",
-            "#text": "<p>Foorumit kasutades nõustute selle reeglitega. Leht <a href=\"[[page:Privacy]]\">[[RULES.TITLE]]</a> sisaldab reegleid ja privaatsuspoliitikat: milliseid isikuandmeid foorum salvestab, mis eesmärgil ja millised on teie õigused (nt saada teavet oma andmete kohta või lasta need kustutada).</p>\r\n<p>Lehel <a href=\"[[page:Cookies]]\">[[COOKIES.TITLE]]</a> on loetletud foorumi küpsised, milleks neid kasutatakse ja kui kaua neid säilitatakse. Kui külastate foorumit esimest korda, teavitab teid küpsistest vastav teade.</p>\r\n<p>Teie profiil näitab ainult teie sisestatud teavet, teie e-posti aadressi ei näidata kunagi teistele liikmetele. Saate end aktiivsete kasutajate loendist peita (kui foorum seda lubab), blokeerida privaatsõnumid ja e-kirjad ning kustutada oma konto, vt <a href=\"[[help:blocking]]\">Kasutajate eiramine ja blokeerimine</a> ja <a href=\"[[help:deleteaccount]]\">Konto peatamine või kustutamine</a>.</p>"
+            "#text": "<p>Foorumit kasutades nõustute selle reeglitega. Leht <a href=\"[[page:Privacy]]\">[[RULES.TITLE]]</a> sisaldab reegleid ja privaatsuspoliitikat: milliseid isikuandmeid foorum salvestab, mis eesmärgil ja millised on teie õigused (nt saada teavet oma andmete kohta või lasta need kustutada).</p>\r\n<p>Lehel <a href=\"[[page:Cookies]]\">[[COOKIES.TITLE]]</a> on loetletud foorumi küpsised, milleks neid kasutatakse ja kui kaua neid säilitatakse. Kui külastate foorumit esimest korda, teavitab teid küpsistest vastav teade.</p>\r\n<p>Teie profiil näitab ainult teie sisestatud teavet, teie e-posti aadressi ei näidata kunagi teistele liikmetele. Saate end aktiivsete kasutajate loendist peita (kui foorum seda lubab), blokeerida privaatsõnumid ja e-kirjad, laadida alla koopia oma andmetest ning kustutada oma konto, vt <a href=\"[[help:blocking]]\">Kasutajate eiramine ja blokeerimine</a>, <a href=\"[[help:dataexport]]\">Oma andmete allalaadimine</a> ja <a href=\"[[help:deleteaccount]]\">Konto peatamine või kustutamine</a>.</p>"
           },
           {
             "@tag": "PRIVACYTITLE",
@@ -13198,7 +13839,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Teemale vastamiseks klõpsake postituste kohal või all nupul <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> või postituse all nupul <strong>[[BUTTON.BUTTON_REPLY]]</strong>. Vastamise lehel näidatakse redaktori all teema <strong>[[POSTMESSAGE.LAST10]]</strong>, nii et saate neid kirjutamise ajal lugeda.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Lühikese vastuse jaoks kasutage postituste all olevat kiirvastuse kasti või postituse nuppu <strong>[[POSTS.QUICKREPLY]]</strong>. Kirjutage oma tekst ja klõpsake <strong>[[COMMON.POST]]</strong>. Täieliku redaktori jaoks (nt failide lisamiseks) klõpsake <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tsiteerimine</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> postituse all alustab vastust, milles selle postituse tekst on tsitaadina.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> kogub mitu postitust, ka teema teistelt lehtedelt. Seejärel klõpsake ühe neist juures <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, vastus tsiteerib kõiki kogutud postitusi.</li>\r\n<li>Ainult osa tsiteerimiseks valige postituses tekst, paremklõpsake sellel ja valige <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Tsitaadi kohal on näha, kes selle kirjutas, nime kõrval olev ikoon avab tsiteeritud postituse. Tsitaat tsitaadis tsitaadis on kokku volditud: selle kuvamiseks klõpsake selle pealkirjal.</li>\r\n</ul>\r\n<p>Lühendage pikad tsitaadid osani, millele vastate. Tsiteeritud liiget teavitatakse.</p>\r\n<p>Saate vastata ainult siis, kui teil on selles foorumis selleks luba, ja mitte lukustatud teemas. Külalised saavad vastata ainult siis, kui foorum seda lubab. Mõned foorumid lukustavad oma teemad automaatselt mõne päeva järel ilma uue postituseta või mõni päev pärast nende lahendamist.</p>"
+            "#text": "<p>Teemale vastamiseks klõpsake postituste kohal või all nupul <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> või postituse all nupul <strong>[[BUTTON.BUTTON_REPLY]]</strong>. Vastamise lehel näidatakse redaktori all teema <strong>[[POSTMESSAGE.LAST10]]</strong>, nii et saate neid kirjutamise ajal lugeda.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Lühikese vastuse jaoks kasutage postituste all olevat kiirvastuse kasti või postituse nuppu <strong>[[POSTS.QUICKREPLY]]</strong>. Kirjutage oma tekst ja klõpsake <strong>[[COMMON.POST]]</strong>. Täieliku redaktori jaoks (nt failide lisamiseks) klõpsake <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tsiteerimine</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> postituse all alustab vastust, milles selle postituse tekst on tsitaadina.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> kogub mitu postitust, ka teema teistelt lehtedelt. Seejärel klõpsake ühe neist juures <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong>, vastus tsiteerib kõiki kogutud postitusi.</li>\r\n<li>Ainult osa tsiteerimiseks valige postituses tekst, paremklõpsake sellel ja valige <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Tsitaadi kohal on näha, kes selle kirjutas, nime kõrval olev ikoon avab tsiteeritud postituse. Tsitaat tsitaadis tsitaadis on kokku volditud: selle kuvamiseks klõpsake selle pealkirjal.</li>\r\n</ul>\r\n<p>Lühendage pikad tsitaadid osani, millele vastate. Tsiteeritud liiget teavitatakse.</p>\r\n<p>Saate vastata ainult siis, kui teil on selles foorumis selleks luba, ja mitte lukustatud teemas. Külalised saavad vastata ainult siis, kui foorum seda lubab. Mõned foorumid lukustavad oma teemad automaatselt mõne päeva järel ilma uue postituseta või mõni päev pärast nende lahendamist.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Vastus postitusele (postituse vastamis- või tsiteerimisnupuga) või postituse tsitaat näitab teksti kohal <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> koos autori nimega. Postitused, mis vastavad või tsiteerivad üksteist, on vestlus: <strong>[[CONVERSATION.SHOW]]</strong> koos postituste arvuga avab ainult need postitused, iga vastus selle postituse all, millele see vastab, ning nende kohal olev <strong>[[CONVERSATION.REPLY_MAP]]</strong> näitab, kes kellele vastas. Vastused teema esimesele postitusele ei ole vestlus.</p><p>Liikme mainimine (@nimi) vastab selle liikme viimasele postitusele enne seda.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -13246,7 +13887,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Kui jälgite teemat või foorumit, teavitatakse teid uutest postitustest: foorumi teavitustes ja (olenevalt teie <a href=\"[[help:mailsettings]]\">teavituste eelistustest</a>) e-posti ja tõuketeavituse teel.</p>\r\n<ul>\r\n<li><strong>Teema:</strong> klõpsake teema pealkirja all <strong>[[POSTS.TOOLS]]</strong> ja <strong>[[POSTS.WATCHTOPIC]]</strong>. Postituse kirjutamisel saate ka sisse lülitada valiku <strong>[[POSTMESSAGE.TOPICWATCH]]</strong>.</li>\r\n<li><strong>Foorum:</strong> klõpsake teemade loendi kohal olevas ribas <strong>[[TOPICS.WATCHFORUM]]</strong>. Teid teavitatakse selle foorumi uutest teemadest.</li>\r\n<li><strong>Kõik foorumid:</strong> klõpsake avalehel <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong>.</li>\r\n</ul>\r\n<p>Jälgimise lõpetamiseks klõpsake <strong>[[POSTS.UNWATCHTOPIC]]</strong> või <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Jaotisest <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> leiate kõik <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> ja <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, valige mõned ja klõpsake <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, et nende jälgimine lõpetada.</p>"
+            "#text": "<p>Kui jälgite teemat või foorumit, teavitatakse teid uutest postitustest: foorumi teavitustes ja (olenevalt teie <a href=\"[[help:mailsettings]]\">teavituste eelistustest</a>) e-posti ja tõuketeavituse teel.</p>\r\n<ul>\r\n<li><strong>Teema:</strong> klõpsake teema pealkirja all <strong>[[POSTS.TOOLS]]</strong> ja <strong>[[POSTS.WATCHTOPIC]]</strong>. Postituse kirjutamisel saate ka sisse lülitada valiku <strong>[[POSTMESSAGE.TOPICWATCH]]</strong>.</li>\r\n<li><strong>Foorum:</strong> klõpsake teemade loendi kohal olevas ribas <strong>[[TOPICS.WATCHFORUM]]</strong>. Teid teavitatakse selle foorumi uutest teemadest.</li>\r\n<li><strong>Kõik foorumid:</strong> klõpsake avalehel <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong>.</li>\r\n</ul>\r\n<p>Jälgimise lõpetamiseks klõpsake <strong>[[POSTS.UNWATCHTOPIC]]</strong> või <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Jaotisest <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> leiate kõik <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> ja <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, valige mõned ja klõpsake <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong>, et nende jälgimine lõpetada.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Kui olete sisse logitud ja võrgus, hoiab brauser koopiat teemadest, mida jälgite (uusimate postitustega teemad), et saaksite neid lugeda ilma ühenduseta: avage teema nagu tavaliselt või mis tahes foorumi leht, et näha salvestatud teemade loendit. Saate salvestada ka mis tahes muu teema, kasutades selle tööriistades valikut <strong>[[OFFLINE.SAVE]]</strong>. Võrguühenduseta kirjutatud tekst jääb teie seadmesse ja salvestatakse mustandina kohe, kui olete taas võrgus; postitate selle oma mustanditest. Väljalogimisel eemaldatakse salvestatud teemad brauserist.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -13258,7 +13899,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reaktsioonid</h3>\r\n<p>Reaktsiooniga näitate postituse autorile, et see teile meeldib, ilma vastust kirjutamata. Klõpsake postituse all naerunäonupul (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) ja valige <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> või <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klõpsake oma reaktsioonil uuesti, et see eemaldada, või mõnel teisel, et seda muuta.</li>\r\n<li>Postituse reaktsioone näidatakse koos nende arvuga, viige hiir nende kohale, et näha, kes reageeris.</li>\r\n<li>Te ei saa reageerida oma postitustele, kustutatud postitustele ega lukustatud teemades.</li>\r\n<li>Autorit teavitatakse ja reaktsioonid loetakse profiilis kokku (antud ja saadud tänud).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Maine</h3>\r\n<p>Kui foorum kasutab mainesüsteemi, näidatakse liikme mainet profiilis ribana. Liikmed, kellel endal on piisavalt mainet, saavad postituse kasutajamenüüs teise liikme mainet lisada (+1) või vähendada (-1).</p>\r\n<h3 class=\"h6 mt-3\">Vastus küsimusele</h3>\r\n<p>Teema alustanud liige saab küsimusele vastanud postituse märkida valikuga <strong>[[POSTS.MARK_ANSWER]]</strong>. Postitus saab vastuse märgi, nii et teised lugejad leiavad lahenduse kiiresti.</p>"
+            "#text": "<h3 class=\"h6\">Reaktsioonid</h3>\r\n<p>Reaktsiooniga näitate postituse autorile, et see teile meeldib, ilma vastust kirjutamata. Klõpsake postituse all naerunäonupul (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) ja valige <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> või <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klõpsake oma reaktsioonil uuesti, et see eemaldada, või mõnel teisel, et seda muuta.</li>\r\n<li>Postituse reaktsioone näidatakse koos nende arvuga, viige hiir nende kohale, et näha, kes reageeris.</li>\r\n<li>Te ei saa reageerida oma postitustele, kustutatud postitustele ega lukustatud teemades.</li>\r\n<li>Autorit teavitatakse ja reaktsioonid loetakse profiilis kokku (antud ja saadud tänud).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Maine</h3>\r\n<p>Kui foorum kasutab mainesüsteemi, näidatakse liikme mainet profiilis ribana. Liikmed, kellel endal on piisavalt mainet, saavad postituse kasutajamenüüs teise liikme mainet lisada (+1) või vähendada (-1).</p>\r\n<h3 class=\"h6 mt-3\">Vastus küsimusele</h3>\r\n<p>Teema alustanud liige saab küsimusele vastanud postituse märkida valikuga <strong>[[POSTS.MARK_ANSWER]]</strong>. Postitus saab vastuse märgi, nii et teised lugejad leiavad lahenduse kiiresti.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Liikmed, kelle vastuseid on viimase 12 kuu jooksul foorumis kõige sagedamini lahendusena aktsepteeritud ja kelle postitused on saanud teistelt liikmetelt kõige rohkem reaktsioone, on foorumi eksperdid (aktsepteeritud vastus loeb nagu viis reaktsiooni). Nende postitustel foorumis on märk <strong>[[EXPERTS.EXPERT]]</strong>, neid näidatakse foorumi teemade all ning liikme profiil näitab jaotises <strong>[[EXPERTS.KNOWN_FOR]]</strong> foorumeid tema aktsepteeritud vastuste ja reaktsioonidega.</p>"
           },
           {
             "@tag": "THANKSTITLE",
@@ -13266,7 +13907,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Teema pealkirja all olev riba sisaldab teema tööriistu:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – saadab kellelegi e-postiga lingi teemale (ainult liikmetele).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – kopeerib teema aadressi, nt et sellele teisel veebisaidil viidata.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – teid teavitatakse uutest vastustest, vt <a href=\"[[help:subscriptions]]\">Teemade ja foorumite jälgimine</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – näitab teemat printimiseks sobival kujul.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – teema voog, kui foorum pakub vooge, vt <a href=\"[[help:rss]]\">Vood</a>.</li>\r\n</ul><p>Üksiku postituse hilisemaks salvestamiseks klõpsa postituse numbri kõrval olevat järjehoidja ikooni (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> sinu kasutajamenüüs näitab järjehoidjatesse lisatud postitusi; seal saad igale lisada märkuse või selle eemaldada.</p>\r\n<p>Moderaatorid näevad ka valikut <strong>[[POSTS.MANAGE_TOPIC]]</strong> teema teisaldamiseks, lukustamiseks või kustutamiseks, vt <a href=\"[[help:moderating]]\">Moderaatori juhend</a>.</p>"
+            "#text": "<p>Teema pealkirja all olev riba sisaldab teema tööriistu:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – saadab kellelegi e-postiga lingi teemale (ainult liikmetele).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – kopeerib teema aadressi, nt et sellele teisel veebisaidil viidata.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – teid teavitatakse uutest vastustest, vt <a href=\"[[help:subscriptions]]\">Teemade ja foorumite jälgimine</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – kõik teema postitused muutuvad taas lugemata, vt <a href=\"[[help:newposts]]\">Uute postituste vaatamine</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – näitab teemat printimiseks sobival kujul.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – teema voog, kui foorum pakub vooge, vt <a href=\"[[help:rss]]\">Vood</a>.</li>\r\n</ul><p>Üksiku postituse hilisemaks salvestamiseks klõpsake postituse numbri kõrval olevat järjehoidja ikooni, vt <a href=\"[[help:bookmarks]]\">Järjehoidjad</a>.</p>\r\n<p>Moderaatorid näevad ka valikut <strong>[[POSTS.MANAGE_TOPIC]]</strong> teema teisaldamiseks, lukustamiseks, liitmiseks, jagamiseks või kustutamiseks, vt <a href=\"[[help:moderating]]\">Moderaatori juhend</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -13277,8 +13918,24 @@
             "#text": "SpinYaff abi"
           },
           {
+            "@tag": "WARNINGSCONTENT",
+            "#text": "<p>Kui postitus rikub foorumi reegleid, võib moderaator selle autorit hoiatada. Hoiatusel on põhjus ja punktid.</p><h3 class=\"h6 mt-3\">Kui saate hoiatuse</h3><ul><li>Postitus näitab hoiatust koos põhjusega ainult teile ja moderaatoritele.</li><li>Tavaliselt saate ka privaatsõnumi, milles on põhjus, punktid ja see, kui palju aktiivseid hoiatuspunkte teil nüüd on.</li><li>Punktid kehtivad teatud arvu päevi (sõnumis on öeldud, mitu), seejärel hoiatus aegub; mõned hoiatused ei aegu kunagi.</li></ul><p>Kui teie aktiivsed punktid jõuavad foorumi piirini, peatatakse teie konto mõneks päevaks: seni ei saa te foorumit kasutada ja saate selle kohta e-kirja. Lugege foorumi reegleid (vt <a href=\"[[help:privacy]]\">Privaatsus, küpsised ja reeglid</a>) ja kui teil on hoiatuse kohta küsimusi, võtke moderaatoriga privaatsõnumi teel ühendust.</p><h3 class=\"h6 mt-3\">Moderaatoritele</h3><p>Valige postituse menüüs <strong>[[WARNUSER.TITLE]]</strong> ja täitke vorm:</p><ul><li><strong>[[WARNUSER.REASON]]</strong> – miks liiget hoiatatakse; liige näeb seda.</li><li><strong>[[WARNUSER.POINTS]]</strong> – kui tõsine hoiatus on.</li><li><strong>[[WARNUSER.EXPIRE_DAYS]]</strong> – millal hoiatus aegub; 0: punktid kehtivad alati.</li><li><strong>[[WARNUSER.SEND_MESSAGE]]</strong> – liige saab põhjuse ja punktid teie privaatsõnumis.</li></ul><p>Leht näitab ka liikme varasemaid hoiatusi koos aktiivsete punktidega ja seda, mitu punkti liikme peatab; seal saab hoiatuse eemaldada, siis selle punktid enam ei kehti.</p><p>Külalisi, administraatoreid ja iseennast hoiatada ei saa, teisi moderaatoreid saavad hoiatada ainult administraatorid. Liikme peatavate punktide arvu, peatamise päevade arvu ja punktide vaikimisi kehtivusaja määrab administraator.</p>"
+          },
+          {
+            "@tag": "WARNINGSTITLE",
+            "#text": "Hoiatused"
+          },
+          {
             "@tag": "WELCOME",
             "#text": "Siit leiate vastused küsimustele tahvli toimimise kohta. "
+          },
+          {
+            "@tag": "WIKICONTENT",
+            "#text": "<p>Vikipostitust saab muuta iga liige, kes saab foorumis vastata, mitte ainult selle autor. See on mõeldud tekstidele, mida liikmed üheskoos ajakohasena hoiavad, nt lingiloend, juhend, KKK või arutelu tulemused.</p><h3 class=\"h6 mt-3\">Vikipostituse loomine</h3><p>Postituse autor või moderaator avab postituse menüü (kolm punkti selle paremas ülanurgas) ja valib <strong>[[POSTS.WIKI_MAKE]]</strong>. Postitusel on märk <strong>[[POSTS.WIKI]]</strong>. <strong>[[POSTS.WIKI_REMOVE]]</strong> samas menüüs muudab selle taas tavaliseks postituseks.</p><h3 class=\"h6 mt-3\">Vikipostituse muutmine</h3><p>Valige postituse menüüs <strong>[[BUTTON.BUTTON_EDIT]]</strong>, nagu oma postituste puhul, vt <a href=\"[[help:editdelete]]\">Postituste muutmine ja kustutamine</a>. Oma postituste muutmise ajapiirang ei kehti, kuid lukustatud teemas või foorumis vikipostitust muuta ei saa. Postitus näitab viimati muutnud liikme nime ja iga versioon säilitatakse <a href=\"[[help:history]]\">postituse ajaloos</a>, nii et moderaator saab varasema versiooni taastada.</p><p>Teema pealkiri ja sildid jäävad teema alustaja ja moderaatorite hooleks, teised liikmed muudavad ainult postituse teksti.</p>"
+          },
+          {
+            "@tag": "WIKITITLE",
+            "#text": "Vikipostitused"
           },
           {
             "@tag": "WRITINGTOPICS",
@@ -13372,12 +14029,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Lehte ei leitud"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Oih! Lehte, mida otsite, ei ole olemas."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Liiga palju päringuid"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Saatsite lühikese aja jooksul liiga palju päringuid. Palun oodake minut ja proovige uuesti."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Püüdsite siseneda alale, millele teil puudub juurdepääs."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Tagasi foorumisse"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +14127,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Peatatud"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Proovi uuesti"
           }
         ]
       },
@@ -13923,6 +14600,10 @@
         "@name": "MESSAGEHISTORY",
         "Resource": [
           {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Muudatused alates sellest, kui nägid postitust ({0})."
+          },
+          {
             "@tag": "COMPARE_TITLE",
             "#text": "Postituse muutmise ajaloo võrdlus"
           },
@@ -14341,6 +15022,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Võta vastu"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Vaidlustus võeti vastu."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Kustutas postituse teemas {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Kustutas teema {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Muutis postitust teemas {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Lukustas teema {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Liitis teema {0} teemaga {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Teisaldas postituse teemast {0} teemasse {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Teisaldas teema {0} foorumisse {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Taastas postituse teemas {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Teisaldas postitused teemast {0} teemasse {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Peatatud kuni {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Avas teema {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Lõpetas peatamise"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Hoiatus postituse eest teemas {0} ({1} punkti)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Kõik"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Vastus"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Liige loeb sinu vastust. See on vaidlustuse tagasilükkamiseks kohustuslik."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Vaidlustuse tagasilükkamiseks kirjuta palun vastus."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Vaidlustus"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Liikmed vaidlustasid need otsused. Loe vaidlustus läbi ning võta see vastu või lükka tagasi: liige saab teavituse sinu vastusega. Sinu enda otsuste vaidlustusi otsustab teine moderaator või administraator."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Vaidlustused"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Vaidlustus vastu võetud"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Vaidlusta"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Seda otsust ei saa (enam) vaidlustada."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Palun kirjuta, miks otsus oli vale."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Teine moderaator loeb sinu vaidlustuse läbi ja otsustab. Vaidlustada saab ainult üks kord."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Kui otsus sinu postituse, teema või konto kohta oli vale, saad selle {0} päeva jooksul vaidlustada: teine moderaator vaatab selle uuesti üle."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Miks oli otsus vale?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Vaidlustus avatud"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Vaidlustus tagasi lükatud"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Saada vaidlustus"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Sinu vaidlustus saadeti. Saad teavituse, kui see on otsustatud."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Moderaator"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Otsusta"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Ükski moderaator pole siin veel midagi teinud."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Pole midagi näidata"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Ükski moderaator pole sinu postituste, teemade ega kontoga midagi teinud."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Mida moderaatorid tegid postituste, teemade ja kontodega, uusimad eespool."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Vaidlustuse vastuvõtmine postitust ega teemat ei muuda: vajadusel teisalda või muuda see ise tagasi."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Liige"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Minu kohta"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderaator"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Sul pole ühtegi vaidlustust otsustada."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Avatud vaidlustusi pole"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Avatud vaidlustused"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "Veel {0} avatud vaidlustust otsustab teine moderaator (sinu enda otsused või foorumid, mida sa ei modereeri)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Sinu otsus"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Põhjus"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Lükka tagasi"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Vaidlustus lükati tagasi."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Modereerimise logi"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Vaidlustuse vastuvõtmine tühistab otsuse: postitus või teema taastatakse, teema avatakse, hoiatus eemaldatakse või peatamine lõpetatakse."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14624,12 +15522,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Sinu vaidlustus võeti vastu: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Sinu vaidlustus lükati tagasi: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Teavitusi pole"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Siin kuvatakse mainimised, tsitaadid, tänud ja vastused jälgitavates teemades."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Modereerimine"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Modereerimine: {0}"
           },
           {
             "@tag": "SHOW_ALL",
@@ -14699,6 +15613,10 @@
           {
             "@tag": "SEND_TT",
             "#text": "Saada (Enter), uus rida klahvidega Shift+Enter"
+          },
+          {
+            "@tag": "SEND_HINT",
+            "#text": "Enter saadab, Shift+Enter alustab uut rida"
           },
           {
             "@tag": "TITLE",
@@ -15020,6 +15938,10 @@
             "#text": "Külastage kasutaja {0} blogi"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Muudetud pärast sinu viimast külastust sellel teemal ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Valik"
           },
@@ -15264,6 +16186,10 @@
             "#text": "Kiirvastus"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Siin tsiteeritud kasutaja {0} postitust muudeti pärast seda vastust ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Aste"
           },
@@ -15294,6 +16220,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Jaga seda teemat: kopeeri link või saada see e-postiga."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Näita muudatusi"
           },
           {
             "@tag": "SIMILAR_TOPICS",
@@ -16526,6 +17456,10 @@
             "#text": "autor"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Otsingule „{0}“ tulemusi ei leitud. Kuvatakse tulemused otsingule „{1}“."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Märksõna(d)"
           },
@@ -16586,6 +17520,14 @@
             "#text": "Otsi terveid postitusi või ainult pealkirju"
           },
           {
+            "@tag": "SORT_NEWEST",
+            "#text": "Uuemad eespool"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Asjakohasus"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Otsing"
           },
@@ -16596,6 +17538,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Teema:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Te olete võrguühenduseta: see on koopia, mis salvestati {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Te olete võrguühenduseta. Need teemad on sellesse seadmesse salvestatud:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Te olete võrguühenduseta: tekst jääb sellesse seadmesse ja salvestatakse mustandina, kui olete taas võrgus."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Eemalda sellest seadmest"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Teema eemaldati sellest seadmest."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Proovi uuesti"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Salvesta võrguühenduseta lugemiseks"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Teema on sellesse seadmesse salvestatud: saate seda lugeda ilma ühenduseta."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Võrguühenduseta kirjutatud tekst on nüüd salvestatud mustandina (Minu mustandid)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Salvestatud võrguühenduseta lugemiseks"
           }
         ]
       },
@@ -17344,6 +18331,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Eile[/b] kell {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Iga versioon"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Kehtib versioonile"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "Toote versioon, millest teema räägib. Valige „Iga versioon“, kui see ei sõltu versioonist."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Kehtib ka versioonile {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Teema kehtib nüüd versioonile {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Kinnitab, et teema ja selle vastused kehtivad ka versioonile {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Aegunud"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Kehtib versioonile {0}, praegune versioon on {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "See teema käsitleb versiooni {0}, praegune versioon on {1}: vastused ei pruugi enam kehtida."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "See teema käsitleb versiooni {0}, praegune versioon on {1}. Palun märkige, millisele versioonile teie vastus kehtib."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Kehtib versioonile {0}"
           }
         ]
       },

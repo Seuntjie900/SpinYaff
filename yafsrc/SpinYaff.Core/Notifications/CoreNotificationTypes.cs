@@ -114,7 +114,7 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
                              EmailTemplate = "TOPICPOST",
                              EmailSubjectPage = "COMMON",
                              EmailSubjectTag = "TOPIC_NOTIFICATION_SUBJECT",
-                             Icon = "comments"
+                             Icon = "layer-group"
                          };
 
         yield return new NotificationType
@@ -210,6 +210,37 @@ public sealed class CoreNotificationTypes : INotificationTypeProvider
                              EmailSubjectPage = "COMMON",
                              EmailSubjectTag = "NOTIFICATION_ON_MODERATOR_REPORTED_MESSAGE",
                              Icon = "flag"
+                         };
+
+        // the moderation log: the member sees what a moderator did and how the appeal was decided
+        yield return new NotificationType
+                         {
+                             FilterRecipients = false,
+                             Key = NotificationTypeKeys.ModerationAction,
+                             Category = ModerationCategory,
+                             Supported = inApp,
+                             DefaultEnabled = inApp,
+                             Mandatory = inApp,
+                             TextPage = "NOTIFICATION",
+                             TitleTag = "MODERATION",
+                             InboxTextTag = "MODERATION_MSG",
+                             Icon = "gavel",
+                             RendererType = typeof(ModerationNotificationRenderer)
+                         };
+
+        yield return new NotificationType
+                         {
+                             FilterRecipients = false,
+                             Key = NotificationTypeKeys.AppealDecided,
+                             Category = ModerationCategory,
+                             Supported = inApp,
+                             DefaultEnabled = inApp,
+                             Mandatory = inApp,
+                             TextPage = "NOTIFICATION",
+                             TitleTag = "MODERATION",
+                             InboxTextTag = "APPEAL_ACCEPTED_MSG",
+                             Icon = "scale-balanced",
+                             RendererType = typeof(ModerationNotificationRenderer)
                          };
 
         yield return Account(NotificationTypeKeys.RoleAssigned, "TYPE_ROLE_ASSIGNED", "NOTIFICATION_ROLE_ASSIGNMENT", "COMMON", "NOTIFICATION_ROLE_ASSIGNMENT_SUBJECT", false);

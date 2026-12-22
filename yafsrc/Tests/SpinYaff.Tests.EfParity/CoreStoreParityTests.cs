@@ -29,6 +29,7 @@ using Autofac;
 using SpinYaff.Core.Data;
 using SpinYaff.Core.Extensions;
 using SpinYaff.Core.Model;
+using SpinYaff.Core.Services.Localization;
 using SpinYaff.Tests.EfParity.TestInfrastructure;
 using SpinYaff.Types.Interfaces;
 using SpinYaff.Types.Interfaces.Data.Stores;
@@ -415,8 +416,14 @@ public class CoreStoreParityTests
         foreach (var (letter, sorts) in new[] { ('F', new int?[] { 2, null, null, null, null }), ('#', new int?[] { 1, 2, 1, 2, 1 }), (char.MinValue, new int?[] { null, 1, null, 2, null }) })
         {
             (await this.parity.RunAsync(
-                 l => Task.FromResult(
-                     l.GetRepository<User>().ListMembersPaged(BoardId, 1, null, letter, null, 0, 10, sorts[0], sorts[1], sorts[2], sorts[3], sorts[4], 0, 3)))).ShouldBeTheSame();
+                 l =>
+                 {
+                     // "#" reads the letters of the language: without a request there is no page that loads it
+                     ((Localization)l.Get<ILocalization>()).LoadTranslation("english.json");
+
+                     return Task.FromResult(
+                         l.GetRepository<User>().ListMembersPaged(BoardId, 1, null, letter, null, 0, 10, sorts[0], sorts[1], sorts[2], sorts[3], sorts[4], 0, 3));
+                 })).ShouldBeTheSame();
         }
 
         // Contains, StartsWith and EndsWith are the same LIKE (with the case) on both

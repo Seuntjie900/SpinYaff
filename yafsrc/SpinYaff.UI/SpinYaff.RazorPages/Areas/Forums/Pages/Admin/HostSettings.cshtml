@@ -1,10 +1,16 @@
 @page "{tab=Setup}/{handler?}"
 @using SpinYaff.Core.Helpers
 @using SpinYaff.Core.Utilities
+@using SpinYaff.Types.Extensions
 @using SpinYaff.Types.Interfaces
 @using SpinYaff.Web.HtmlHelpers
 
 @model HostSettingsModel
+
+@{
+	// the tab of the route is shown by the server, a tab that is shown by the script after the first paint moves the page (layout shift)
+	string ActiveTab(string tab, string css) => string.Equals(Model.Input.LastTabId, tab, StringComparison.OrdinalIgnoreCase) ? css : null;
+}
 
 <form method="post" class="admin-edit-form admin-host-settings">
 
@@ -12,6 +18,13 @@
 		<h2 class="h4 mb-0">
 			@Html.Icon("cogs")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "TITLE")
 		</h2>
+		<a asp-page="@ForumPages.Admin_SettingsHistory.GetPageName()"
+		   button-style="OutlineSecondary"
+		   button-size="Small"
+		   Icon="clock-rotate-left"
+		   id="SettingsHistoryLink"
+		   text-localized-page="ADMIN_SETTINGSHISTORY"
+		   text-localized-tag="HISTORY"></a>
 	</div>
 
 	<div class="row g-3">
@@ -31,43 +44,43 @@
 			</select>
 			<div class="card host-settings-nav d-none d-md-block">
 				<div class="nav nav-pills flex-column p-2" id="v-pills-tab" role="tablist" data-tab-input="#Input_LastTabId">
-					<button data-bs-target="#ServerInfo" data-tab="ServerInfo" class="nav-link" data-bs-toggle="pill" role="tab" icon="server"
+					<button data-bs-target="#ServerInfo" data-tab="ServerInfo" class="nav-link @ActiveTab("ServerInfo", "active")" data-bs-toggle="pill" role="tab" icon="server"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HEADER_SERVER_INFO"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HEADER_SERVER_INFO">
 					</button>
-					<button data-bs-target="#Setup" data-tab="Setup" class="nav-link" data-bs-toggle="pill" role="tab" icon="gears"
+					<button data-bs-target="#Setup" data-tab="Setup" class="nav-link @ActiveTab("Setup", "active")" data-bs-toggle="pill" role="tab" icon="gears"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HEADER_SETUP"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HEADER_SETUP">
 					</button>
-					<button data-bs-target="#Features" data-tab="Features" class="nav-link" data-bs-toggle="pill" role="tab" icon="wand-sparkles"
+					<button data-bs-target="#Features" data-tab="Features" class="nav-link @ActiveTab("Features", "active")" data-bs-toggle="pill" role="tab" icon="wand-sparkles"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_FEATURES"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_FEATURES">
 					</button>
-					<button data-bs-target="#Display" data-tab="Display" class="nav-link" data-bs-toggle="pill" role="tab" icon="display"
+					<button data-bs-target="#Display" data-tab="Display" class="nav-link @ActiveTab("Display", "active")" data-bs-toggle="pill" role="tab" icon="display"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_DISPLAY"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_DISPLAY">
 					</button>
-					<button data-bs-target="#Adverts" data-tab="Adverts" class="nav-link" data-bs-toggle="pill" role="tab" icon="rectangle-ad"
+					<button data-bs-target="#Adverts" data-tab="Adverts" class="nav-link @ActiveTab("Adverts", "active")" data-bs-toggle="pill" role="tab" icon="rectangle-ad"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_ADVERTS"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_ADVERTS">
 					</button>
-					<button data-bs-target="#Permission" data-tab="Permission" class="nav-link" data-bs-toggle="pill" role="tab" icon="user-lock"
+					<button data-bs-target="#Permission" data-tab="Permission" class="nav-link @ActiveTab("Permission", "active")" data-bs-toggle="pill" role="tab" icon="user-lock"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_PERMISSION"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_PERMISSION">
 					</button>
-					<button data-bs-target="#Avatars" data-tab="Avatars" class="nav-link" data-bs-toggle="pill" role="tab" icon="user-tie"
+					<button data-bs-target="#Avatars" data-tab="Avatars" class="nav-link @ActiveTab("Avatars", "active")" data-bs-toggle="pill" role="tab" icon="user-tie"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_AVATARS"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_AVATARS">
 					</button>
-					<button data-bs-target="#Cache" data-tab="Cache" class="nav-link" data-bs-toggle="pill" role="tab" icon="memory"
+					<button data-bs-target="#Cache" data-tab="Cache" class="nav-link @ActiveTab("Cache", "active")" data-bs-toggle="pill" role="tab" icon="memory"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_CACHE"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_CACHE">
 					</button>
-					<button data-bs-target="#Search" data-tab="Search" class="nav-link" data-bs-toggle="pill" role="tab" icon="magnifying-glass"
+					<button data-bs-target="#Search" data-tab="Search" class="nav-link @ActiveTab("Search", "active")" data-bs-toggle="pill" role="tab" icon="magnifying-glass"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_SEARCH"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_SEARCH">
 					</button>
-					<button data-bs-target="#Log" data-tab="Log" class="nav-link" data-bs-toggle="pill" role="tab" icon="book"
+					<button data-bs-target="#Log" data-tab="Log" class="nav-link @ActiveTab("Log", "active")" data-bs-toggle="pill" role="tab" icon="book"
 					        text-localized-page="ADMIN_HOSTSETTINGS" text-localized-tag="HOST_LOG"
 							title-localized-page="ADMIN_HOSTSETTINGS" title-localized-tag="HOST_LOG">
 					</button>
@@ -83,7 +96,7 @@
 			</div>
 <div id="HostSettingsTabs" class="tab-content">
 
-<div class="tab-pane fade" id="ServerInfo" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("ServerInfo", "show active")" id="ServerInfo" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header">
 			@Html.Icon("server")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_SERVER_INFO")
@@ -134,7 +147,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Setup" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Setup", "show active")" id="Setup" role="tabpanel">
 	<div class="card mb-3 host-section" id="Section_setup">
 		<div class="card-header">
 			@Html.Icon("gears")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_SETUP")
@@ -529,7 +542,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Features" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Features", "show active")" id="Features" role="tabpanel">
 	<div class="card mb-3 host-section" id="Section_display">
 		<div class="card-header">
 			@Html.Icon("eye")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_FEATURES")
@@ -916,7 +929,8 @@
 			<label class="form-label" info-button="true"
 			       asp-for="Input.ReputationMaxNegative"
 			       localized-tag="REPUTATION_MIN"></label>
-			<input type="number" class="form-control" asp-for="Input.ReputationMaxNegative"/>
+			@* data-min (not min/max): only for the plus and minus buttons, a value without the minus is valid too *@
+			<input type="number" class="form-control" data-min="-2147483648" asp-for="Input.ReputationMaxNegative"/>
 		</div>
 		<div class="mb-3 col-md-6">
 			<label class="form-label" info-button="true"
@@ -1030,6 +1044,29 @@
 			<input type="number" class="form-control" min="0" max="3650" asp-for="Input.WarningExpireDays"/>
 		</div>
 	</div>
+	<div class="row" id="ModerationLogSettings">
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.ShowModerationLogTo"
+			       localized-tag="SHOW_MODERATION_LOG"></label>
+			<select class="form-select" asp-for="Input.ShowModerationLogTo" asp-items="Model.ShowModerationLogToList">
+			</select>
+		</div>
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.ShowModeratorNamesInLog"
+			       localized-tag="SHOW_MODERATOR_NAMES"></label>
+			<div class="form-check form-switch">
+				<input type="checkbox" class="form-check-input" asp-for="Input.ShowModeratorNamesInLog"/>
+			</div>
+		</div>
+		<div class="mb-3 col-md-4">
+			<label class="form-label" info-button="true"
+			       asp-for="Input.AppealDays"
+			       localized-tag="APPEAL_DAYS"></label>
+			<input type="number" class="form-control" min="0" max="365" asp-for="Input.AppealDays"/>
+		</div>
+	</div>
 		</div>
 	</div>
 	<div class="card mb-3 host-section" id="Section_notification">
@@ -1046,7 +1083,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Display" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Display", "show active")" id="Display" role="tabpanel">
 <div class="card mb-3">
 <div class="card-header">
 	@Html.Icon("display")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_DISPLAY")
@@ -1256,6 +1293,14 @@
 			<input type="checkbox" class="form-check-input" asp-for="Input.EnableAchievements"/>
 		</div>
 	</div>
+	<div class="mb-3 col-md-6">
+		<label class="form-label" info-button="true"
+		       asp-for="Input.ShowForumExperts"
+		       localized-tag="SHOW_FORUM_EXPERTS"></label>
+		<div class="form-check form-switch">
+			<input type="checkbox" class="form-check-input" asp-for="Input.ShowForumExperts"/>
+		</div>
+	</div>
 </div>
 <div class="row">
 	<div class="mb-3 col-md-6">
@@ -1345,7 +1390,7 @@
 </div>
 </div>
 </div>
-<div class="tab-pane fade" id="Adverts" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Adverts", "show active")" id="Adverts" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header">
 			@Html.Icon("rectangle-ad")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_ADVERTS")
@@ -1371,7 +1416,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Permission" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Permission", "show active")" id="Permission" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header">
 			@Html.Icon("user-lock")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_PERMISSION")
@@ -1478,11 +1523,18 @@
 					<select class="form-select" asp-for="Input.MembersListViewPermissions" asp-items="Model.MembersListViewPermissionsList">
 					</select>
 				</div>
+				<div class="mb-3 col-md-6">
+					<label class="form-label" info-button="true"
+					       asp-for="Input.PrintTopicViewPermissions"
+					       localized-tag="VIEWPRINTTOPIC_PERMISSION"></label>
+					<select class="form-select" asp-for="Input.PrintTopicViewPermissions" asp-items="Model.PrintTopicViewPermissionsList">
+					</select>
+				</div>
 			</div>
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Avatars" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Avatars", "show active")" id="Avatars" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header">
 			@Html.Icon("user-tie")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_AVATARS")
@@ -1548,15 +1600,22 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Cache" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Cache", "show active")" id="Cache" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
 			<span>@Html.Icon("memory")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_CACHE")</span>
-			<button button-style="None"
-			        class="btn btn-sm btn-danger"
-			        text-localized-tag="CLEAR_CACHE"
-			        Icon="trash"
-			        asp-page-handler="ResetCacheAll"></button>
+			<div class="d-flex flex-wrap gap-2">
+				<button button-style="None"
+				        class="btn btn-sm btn-danger"
+				        text-localized-tag="CLEAR_CACHE_BOARD"
+				        Icon="trash"
+				        asp-page-handler="ResetCacheBoard"></button>
+				<button button-style="None"
+				        class="btn btn-sm btn-danger"
+				        text-localized-tag="CLEAR_CACHE_ALL_BOARDS"
+				        Icon="trash"
+				        asp-page-handler="ResetCacheAllBoards"></button>
+			</div>
 		</div>
 		<div class="card-body">
 			<p class="card-text text-body-secondary mb-0">@Html.LocalizedText("ADMIN_HOSTSETTINGS", "CACHE_INFO")</p>
@@ -1678,7 +1737,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Search" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Search", "show active")" id="Search" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header">
 			@Html.Icon("magnifying-glass")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_SEARCH")
@@ -1732,7 +1791,7 @@
 		</div>
 	</div>
 </div>
-<div class="tab-pane fade" id="Log" role="tabpanel">
+<div class="tab-pane fade @ActiveTab("Log", "show active")" id="Log" role="tabpanel">
 	<div class="card mb-3">
 		<div class="card-header">
 			@Html.Icon("book")@Html.LocalizedText("ADMIN_HOSTSETTINGS", "HEADER_LOG")

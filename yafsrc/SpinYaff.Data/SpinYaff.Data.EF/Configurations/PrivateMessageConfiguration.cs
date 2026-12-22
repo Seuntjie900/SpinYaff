@@ -57,5 +57,10 @@ internal sealed class PrivateMessageConfiguration(YafDbNames names) : IEntityTyp
         builder.HasOne<User>().WithMany().HasForeignKey(x => x.ToUserId)
             .HasConstraintName(names.ForeignKey("PrivateMessage", "User", "ToUserId"))
             .OnDelete(DeleteBehavior.NoAction);
+
+        // the private messages of a user (upstream b2507db91c)
+        builder.HasIndex(x => x.FromUserId, names.Index("PrivateMessage", "FromUserId", false));
+
+        builder.HasIndex(x => x.ToUserId, names.Index("PrivateMessage", "ToUserId", false));
     }
 }

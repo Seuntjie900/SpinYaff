@@ -86,4 +86,9 @@ public record SaveForumCommand(
     /// Gets the days after the last post after which a solved topic of the forum is locked (null or 0: never).
     /// </summary>
     public int? AutoLockSolvedDays { get; init; }
+
+    /// <summary>
+    /// Gets the versions of the product the forum is about, separated by commas, the oldest first.
+    /// </summary>
+    public string Versions { get; init; }
 }

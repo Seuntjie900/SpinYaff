@@ -100,6 +100,23 @@ public class CustomBBCodeTests
     }
 
     [Test]
+    [Description("The type of a module is looked up only for a post that has its code, and once (the lookup by the name was about a fifth of a topic page)")]
+    public async Task Module_Type_Lookup_Test()
+    {
+        this.AddCode("WHISPER", @"\[whisper\](?<inner>.*?)\[/whisper\]", typeof(WhisperModule));
+
+        var moduleTypes = (System.Collections.IDictionary)typeof(SpinYaff.Core.Services.BBCodeService)
+            .GetField("ModuleTypes", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!
+            .GetValue(null)!;
+
+        (await this.Service.FormatMessageWithCustomBBCodeAsync("no code here", 1, 1)).Should().Be("no code here");
+        moduleTypes.Contains(typeof(WhisperModule).AssemblyQualifiedName!).Should().BeFalse();
+
+        (await this.Service.FormatMessageWithCustomBBCodeAsync("a [whisper]HI[/whisper]", 1, 1)).Should().Be("a hi");
+        moduleTypes[typeof(WhisperModule).AssemblyQualifiedName!].Should().Be(typeof(WhisperModule));
+    }
+
+    [Test]
     [Description("Display scripts, edit scripts (with the editor id) and css of custom BBCodes are registered on the page")]
     public void Inline_Elements_Test()
     {
@@ -147,6 +164,33 @@ public class CustomBBCodeTests
         (await this.Service.GetCustomBBCodesAsync()).Select(b => b.Name).Should().Equal("FIRST", "SECOND", "THIRD");
     }
 
+    [Test]
+    [Description("The synchronous and the asynchronous list of the custom BB codes share one cached list (each one missed the cache of the other)")]
+    public async Task Custom_BBCodes_Shared_Cache_Test()
+    {
+        using (var connection = this.board.Database.Open())
+        {
+            connection.Insert(new BBCodeModel { BoardID = TestDatabase.BoardId, Name = "FIRST", SearchRegex = "x" });
+        }
+
+        var cache = this.board.Current.Get<SpinYaff.Types.Interfaces.IDataCache>();
+        cache.Remove(SpinYaff.Types.Constants.Constants.Cache.CustomBBCode);
+
+        var fromAsync = await this.Service.GetCustomBBCodesAsync();
+
+        cache.Get(SpinYaff.Types.Constants.Constants.Cache.CustomBBCode).Should().BeOfType<List<BBCodeModel>>();
+#pragma warning disable S6966
+        this.Service.GetCustomBBCodes().Should().BeSameAs(fromAsync);
+#pragma warning restore S6966
+
+        cache.Remove(SpinYaff.Types.Constants.Constants.Cache.CustomBBCode);
+
+#pragma warning disable S6966
+        var fromSync = this.Service.GetCustomBBCodes();
+#pragma warning restore S6966
+        (await this.Service.GetCustomBBCodesAsync()).Should().BeSameAs(fromSync);
+    }
+
     private IBBCodeService Service => this.board.Resolve<IBBCodeService>();
 
     private void AddCode(string name, string search, Type module = null, string variables = null, string moduleClass = null)
@@ -164,6 +208,19 @@ public class CustomBBCodeTests
                 Variables = variables,
                 ExecOrder = 1
             });
+    }
+
+    /// <summary>
+    /// A test module: whispers the inner text (only used by one test, its type is not cached before).
+    /// </summary>
+    public class WhisperModule : BBCodeControl
+    {
+        public override Task RenderAsync(StringBuilder stringBuilder)
+        {
+            stringBuilder.Append(this.Parameters["inner"].ToLowerInvariant());
+
+            return Task.CompletedTask;
+        }
     }
 
     /// <summary>

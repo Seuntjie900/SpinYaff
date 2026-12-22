@@ -77,6 +77,12 @@ internal class TopicService : ITopicService, IHaveServiceLocator
 
         this.GetRepository<Topic>().Lock(topic.ID, flags.BitValue);
 
+        await this.Get<IModerationLog>().AddAsync(
+            actor,
+            locked ? ModerationActionType.LockTopic : ModerationActionType.UnlockTopic,
+            topic.UserID,
+            topic);
+
         return ServiceResult.Ok(true);
     }
 
@@ -93,6 +99,8 @@ internal class TopicService : ITopicService, IHaveServiceLocator
         }
 
         await this.GetRepository<Topic>().DeleteAsync(topic.ForumID, topic.ID, eraseTopic);
+
+        await this.Get<IModerationLog>().AddAsync(actor, ModerationActionType.DeleteTopic, topic.UserID, topic);
 
         return ServiceResult.Ok();
     }
@@ -130,7 +138,61 @@ internal class TopicService : ITopicService, IHaveServiceLocator
 
         await this.GetRepository<Topic>().MoveAsync(topic, topic.ForumID, forumId, leavePointer, linkDays);
 
+        var newForum = await this.GetRepository<Forum>().GetByIdAsync(forumId);
+
+        await this.Get<IModerationLog>().AddAsync(
+            actor,
+            ModerationActionType.MoveTopic,
+            topic.UserID,
+            topic,
+            details: newForum?.Name);
+
         return ServiceResult.Ok();
+    }
+
+    /// <inheritdoc />
+    public async Task<bool> CanConfirmVersionAsync(IForumActor actor, int topicId)
+    {
+        ArgumentNullException.ThrowIfNull(actor);
+
+        var topic = await this.GetRepository<Topic>().GetByIdAsync(topicId);
+        var forum = topic is null ? null : await this.GetRepository<Forum>().GetByIdAsync(topic.ForumID);
+
+        if (actor.IsGuest || forum is null || !ProductVersions.IsOutdated(topic.Version, forum.Versions)
+            || !await this.Get<IForumAccessService>().HasRightAsync(actor, forum.ID, ForumRight.Read))
+        {
+            return false;
+        }
+
+        if (await this.Get<IForumAccessService>().CanModerateAsync(actor, forum.ID))
+        {
+            return true;
+        }
+
+        if (topic.TopicFlags.IsLocked)
+        {
+            return false;
+        }
+
+        return topic.UserID == actor.UserId
+               || topic.AnswerMessageId.HasValue
+               && (await this.GetRepository<Message>().GetByIdAsync(topic.AnswerMessageId.Value))?.UserID == actor.UserId;
+    }
+
+    /// <inheritdoc />
+    public async Task<ServiceResult<string>> ConfirmVersionAsync(IForumActor actor, int topicId)
+    {
+        if (!await this.CanConfirmVersionAsync(actor, topicId))
+        {
+            return ServiceResult<string>.From(ServiceResult.AccessDenied());
+        }
+
+        var topic = await this.GetRepository<Topic>().GetByIdAsync(topicId);
+        var current = ProductVersions.Current((await this.GetRepository<Forum>().GetByIdAsync(topic.ForumID)).Versions);
+
+        await this.GetRepository<Topic>().UpdateOnlyAsync(() => new Topic { Version = current }, t => t.ID == topicId);
+
+        return ServiceResult.Ok(current);
     }
 
     /// <inheritdoc />
@@ -242,6 +304,9 @@ internal class TopicService : ITopicService, IHaveServiceLocator
 
             await this.GetRepository<Message>().UpdateFlagsAsync(source.MessageID, messageFlags.BitValue);
         }
+
+        // the accepted answers make the experts of the forums (upstream YAF.NET d5bdb7e518)
+        this.Get<IForumExpertsService>().Reset();
 
         return true;
     }

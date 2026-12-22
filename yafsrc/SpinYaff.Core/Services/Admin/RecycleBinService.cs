@@ -80,19 +80,7 @@ internal class RecycleBinService : IRecycleBinService, IHaveServiceLocator
             return false;
         }
 
-        var firstMessage = await this.GetRepository<Message>()
-                               .GetSingleAsync(m => m.TopicID == topicId && m.Position == 0);
-
-        if (firstMessage != null)
-        {
-            await this.GetRepository<Message>().RestoreAsync(topic.ForumID, topicId, firstMessage);
-        }
-
-        var flags = topic.TopicFlags;
-
-        flags.IsDeleted = false;
-
-        await this.GetRepository<Topic>().UpdateOnlyAsync(() => new Topic { Flags = flags.BitValue }, t => t.ID == topicId);
+        await this.GetRepository<Topic>().RestoreAsync(topic);
 
         return true;
     }
@@ -136,7 +124,17 @@ internal class RecycleBinService : IRecycleBinService, IHaveServiceLocator
 
         var deletedTopics = await this.GetRepository<Topic>().GetAsync(t => (t.Flags & 8) == 8 && t.NumPosts.Equals(0));
 
-        foreach (var topic in deletedTopics.Where(t => boardForums.Contains(t.ForumID)))
+        // the links of a deleted moved topic go with their topic (they are restored or erased with it)
+        var targetIds = deletedTopics.Where(t => t.TopicMovedID.HasValue).Select(t => t.TopicMovedID.Value).Distinct().ToList();
+
+        HashSet<int> deletedTargets = targetIds.Count == 0
+                                 ? []
+                                 : (await this.GetRepository<Topic>().GetAsync(t => targetIds.Contains(t.ID) && (t.Flags & 8) == 8))
+                                 .Select(t => t.ID).ToHashSet();
+
+        foreach (var topic in deletedTopics.Where(
+                     t => boardForums.Contains(t.ForumID)
+                          && (!t.TopicMovedID.HasValue || !deletedTargets.Contains(t.TopicMovedID.Value))))
         {
             await this.GetRepository<Topic>().DeleteAsync(topic.ForumID, topic.ID, true);
         }

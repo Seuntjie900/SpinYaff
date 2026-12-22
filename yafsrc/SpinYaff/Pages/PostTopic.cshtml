@@ -29,7 +29,7 @@
     <div class="post-editor-header">
         <h2 class="h4 mb-0">@Html.Icon("plus")@Html.LocalizedText("NEWTOPIC")</h2>
         <a class="post-editor-context" href="@Html.Raw(Model.Get<ILinkBuilder>().GetForumLink(Model.PageBoardContext.PageForum))">
-            @Html.Icon("comments", "text-secondary")@Model.PageBoardContext.PageForum.Name
+            @Html.Icon("layer-group", "text-secondary")@Model.PageBoardContext.PageForum.Name
         </a>
     </div>
 
@@ -40,7 +40,7 @@
                 @Html.Icon("eye")@Html.LocalizedText("POSTMESSAGE", "previewtitle")
             </div>
             <div class="card-body">
-                <message message-flags="@(new MessageFlags{IsBBCode = true})" message-id="0" display-user-id="@Model.PageBoardContext.PageUserID" message="@Model.Input.PreviewMessage"></message>
+                <message message-flags="@(new MessageFlags { IsHtml = false, IsBBCode = true })" message-id="0" display-user-id="@Model.PageBoardContext.PageUserID" message="@Model.Input.PreviewMessage"></message>
             </div>
         </div>
     }
@@ -87,7 +87,7 @@
                                 {
                                     "1" => "thumbtack",
                                     "2" => "bullhorn",
-                                    _ => "comment"
+                                    _ => "comments"
                                 };
 
                                 if (item.Selected)
@@ -115,6 +115,11 @@
                         </label>
                         <input asp-for="Input.TopicStyles" class="form-control" maxlength="100" />
                     </div>
+                }
+
+                @if (ProductVersions.Parse(Model.PageBoardContext.PageForum.Versions).Count > 0)
+                {
+                    @await Html.PartialAsync("_TopicVersionField", (Model.PageBoardContext.PageForum.Versions, Model.Input.Version))
                 }
             </div>
 

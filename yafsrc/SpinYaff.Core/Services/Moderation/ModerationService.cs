@@ -247,9 +247,23 @@ internal class ModerationService : IModerationService, IHaveServiceLocator
     }
 
     /// <inheritdoc />
-    public Task<ServiceResult> DeleteReportedMessageAsync(IForumActor actor, int forumId, int messageId)
+    public async Task<ServiceResult> DeleteReportedMessageAsync(IForumActor actor, int forumId, int messageId)
     {
-        return this.EraseMessageAsync(actor, forumId, messageId);
+        var message = await this.GetModeratedMessageAsync(actor, forumId, messageId);
+
+        var result = await this.EraseMessageAsync(actor, forumId, messageId);
+
+        if (result.Succeeded && message is not null)
+        {
+            await this.Get<IModerationLog>().AddAsync(
+                actor,
+                ModerationActionType.DeletePost,
+                message.UserID,
+                await this.GetRepository<Topic>().GetByIdAsync(message.TopicID),
+                message.ID);
+        }
+
+        return result;
     }
 
     /// <inheritdoc />

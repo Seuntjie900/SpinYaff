@@ -36,7 +36,7 @@ using Microsoft.Extensions.Logging;
 /// <summary>
 /// YAF FormatMessage provides functions related to formatting the post messages.
 /// </summary>
-internal class FormatMessage : IFormatMessage, IHaveServiceLocator
+internal partial class FormatMessage : IFormatMessage, IHaveServiceLocator
 {
     /// <summary>
     /// Initializes a new instance of the <see cref="Services.FormatMessage"/> class.
@@ -79,43 +79,45 @@ internal class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// The delimiter.
     /// </param>
     /// <returns>
-    /// Returns a string containing a forbidden BBCode or a null string
+    /// The forbidden BB codes in lower case, comma separated (list items count as LIST), or an empty string
     /// </returns>
     public string BBCodeForbiddenDetector(
         string stringToClear,
         string stringToMatch,
         char delimiter)
     {
-        var codes = stringToMatch.Split(delimiter);
+        // the allowed BB codes as the admin typed them (e.g. "URL, IMG")
+        var allowed = (stringToMatch ?? string.Empty)
+            .Split(delimiter, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         var forbiddenTagList = new List<string>();
 
-        MatchAndPerformAction(
-            @"\[.*?\]",
-            stringToClear,
-            (tag, _, _) =>
-                {
-                    var bbCode = tag.Replace("/", string.Empty).Replace("]", string.Empty);
+        // only tags are BB codes: [name], [/name] and [name=value] (text in brackets like [1] or [see below] is none)
+        foreach (Match tag in BBCodeTagRegex().Matches(stringToClear ?? string.Empty))
+        {
+            var bbCode = tag.Groups["name"].Value.ToLowerInvariant();
 
-                    // If tag contains attributes kill them for checking
-                    if (bbCode.Contains('='))
-                    {
-                        bbCode = bbCode[..bbCode.IndexOf('=')];
-                    }
+            // the items of a list belong to the list
+            if (bbCode is "*" or "li")
+            {
+                bbCode = "list";
+            }
 
-                    if (codes.Exists(allowedTag => bbCode.ToLower().Equals(allowedTag.ToLower())))
-                    {
-                        return;
-                    }
-
-                    if (!forbiddenTagList.Contains(bbCode))
-                    {
-                        forbiddenTagList.Add(bbCode);
-                    }
-                });
+            if (!allowed.Contains(bbCode) && !forbiddenTagList.Contains(bbCode))
+            {
+                forbiddenTagList.Add(bbCode);
+            }
+        }
 
         return forbiddenTagList.ToDelimitedString(",");
     }
+
+    /// <summary>
+    /// A BB code tag: an opening tag with or without a value, or a closing tag.
+    /// </summary>
+    [GeneratedRegex(@"\[/?(?<name>\*|[a-z][a-z0-9_-]*)(?:=[^\]\r\n]*)?\]", RegexOptions.IgnoreCase, 1000)]
+    private static partial Regex BBCodeTagRegex();
 
     /// <summary>
     /// Format message with all bb codes as an asynchronous operation.
@@ -125,13 +127,17 @@ internal class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// <param name="messageAuthorUserId">The message author user identifier.</param>
     /// <param name="targetBlankOverride">if set to <c>true</c> [target blank override].</param>
     /// <param name="messageLastEdited">The message last edited.</param>
+    /// <param name="messageFlags">The flags of the message, a message of the html editor of older versions is converted.</param>
     /// <returns>A Task&lt;System.String&gt; representing the asynchronous operation.</returns>
     public async Task<string> FormatMessageWithAllBBCodesAsync(string message,
         int messageId,
         int? messageAuthorUserId = null,
         bool? targetBlankOverride = false,
-        DateTime? messageLastEdited = null)
+        DateTime? messageLastEdited = null,
+        MessageFlags messageFlags = null)
     {
+        message = await this.ConvertHtmlMessageAsync(message, messageFlags);
+
         var formattedMessage = await this.FormatAsync(
             message,
             messageId,
@@ -144,6 +150,22 @@ internal class FormatMessage : IFormatMessage, IHaveServiceLocator
             messageAuthorUserId);
 
         return formattedMessage;
+    }
+
+    /// <summary>
+    /// Formats a signature for the display; all places that show a signature (below the posts of a topic, the
+    /// signature previews) use this method, so a signature looks the same everywhere. The signature is formatted like
+    /// a message: the text is HTML encoded (e.g. <c>1 &lt; 2</c> is shown as typed, HTML tags as text), the BB codes,
+    /// the bad words and the emoji short names are converted.
+    /// </summary>
+    /// <param name="signature">The signature (BB code); <c>null</c> is formatted as an empty signature.</param>
+    /// <param name="messageId">The id of the post the signature is shown below (<c>0</c> e.g. for a preview).</param>
+    /// <param name="signatureUserId">The id of the user the signature belongs to (for the custom BB codes and the
+    /// attachments).</param>
+    /// <returns>The formatted signature (HTML).</returns>
+    public Task<string> FormatSignatureAsync(string signature, int messageId, int? signatureUserId)
+    {
+        return this.FormatMessageWithAllBBCodesAsync(signature ?? string.Empty, messageId, signatureUserId);
     }
 
     /// <summary>
@@ -208,7 +230,7 @@ internal class FormatMessage : IFormatMessage, IHaveServiceLocator
         message = this.Get<IBadWordReplace>().ReplaceHtml(message);
 
         // process...
-        message = await ruleEngine.ProcessAsync(message);
+        message = this.Get<IBBCodeService>().LocalizePostedImageAlt(await ruleEngine.ProcessAsync(message));
 
         // Format Emoticons
         try
@@ -232,14 +254,18 @@ internal class FormatMessage : IFormatMessage, IHaveServiceLocator
     /// <param name="messageId">
     ///     The Message Id</param>
     /// <param name="messageAuthorId">The Message Author User Id</param>
+    /// <param name="messageFlags">The flags of the message, a message of the html editor of older versions is converted.</param>
     /// <returns>
     /// The formatted message.
     /// </returns>
     public async Task<string> FormatSyndicationMessageAsync(
         string message,
         int messageId,
-        int messageAuthorId)
+        int messageAuthorId,
+        MessageFlags messageFlags = null)
     {
+        message = await this.ConvertHtmlMessageAsync(message, messageFlags);
+
         // Remove HIDDEN Text
         message = this.RemoveHiddenBBCodeContent(message);
 
@@ -256,7 +282,24 @@ internal class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Removes nested BBCode quotes from the given message body.
+    /// Converts a message of the html editor of older versions (<see cref="MessageFlags.IsHtml"/>) to bb code.
+    /// Html is not shown as it is (it could contain scripts), the bb code is formatted and encoded like every other message.
+    /// </summary>
+    /// <param name="message">The message.</param>
+    /// <param name="messageFlags">The message flags, without flags the message is bb code.</param>
+    /// <returns>The bb code of the message.</returns>
+    private async Task<string> ConvertHtmlMessageAsync(string message, MessageFlags messageFlags)
+    {
+        if (messageFlags is not { IsHtml: true } || message.IsNotSet())
+        {
+            return message;
+        }
+
+        return await this.Get<IBBCodeService>().ConvertHtmlToBBCodeForEditAsync(message);
+    }
+
+    /// <summary>
+    /// Removes the BBCode quotes (also quotes in quotes, completely) from the given message body.
     /// </summary>
     /// <param name="body">
     /// Message body test to remove nested quotes from
@@ -269,12 +312,27 @@ internal class FormatMessage : IFormatMessage, IHaveServiceLocator
         const RegexOptions regexOptions = RegexOptions.IgnoreCase | RegexOptions.Multiline | RegexOptions.Singleline
                                          ;
 
-        var quote = new Regex(@"\[quote(\=[^\]]*)?\](.*?)\[/quote\]", regexOptions, Constants.RegexTimeout);
+        // the innermost quotes (without a quote inside), a quote in a quote is removed from the inside out,
+        // otherwise the end tag of the outer quote and the text before it would be left
+        var quote = new Regex(
+            @"\[quote(\=[^\]]*)?\]((?!\[quote[=\]]).)*?\[/quote\]",
+            regexOptions,
+            Constants.RegexTimeout);
 
         try
         {
             // remove quotes from old messages
-            return quote.Replace(body, string.Empty).TrimStart();
+            var result = body;
+            string previous;
+
+            do
+            {
+                previous = result;
+                result = quote.Replace(previous, string.Empty);
+            }
+            while (result != previous);
+
+            return result.TrimStart();
         }
         catch (RegexMatchTimeoutException ex)
         {

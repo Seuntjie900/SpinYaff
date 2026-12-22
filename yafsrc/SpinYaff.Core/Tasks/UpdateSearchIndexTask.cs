@@ -25,6 +25,7 @@
 namespace SpinYaff.Core.Tasks;
 
 using System;
+using System.Collections.Concurrent;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -38,6 +39,11 @@ using SpinYaff.Types.Models;
 /// </summary>
 internal class UpdateSearchIndexTask : LongBackgroundTask
 {
+    /// <summary>
+    /// The boards whose missing index was created again since the start of the application.
+    /// </summary>
+    private readonly static ConcurrentDictionary<int, bool> RestoredBoards = new();
+
     /// <summary>
     ///   Initializes a new instance of the <see cref = "UpdateSearchIndexTask" /> class.
     /// </summary>
@@ -84,6 +90,8 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
                 return;
             }
 
+            this.ForceUpdateOfOutdatedIndex();
+
             var forceUpdate = BoardContext.Current.BoardSettings.ForceUpdateSearchIndex;
 
             var lastSend = GetLastSend();
@@ -126,6 +134,30 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
         }
     }
 
+    /// <summary>
+    /// All posts are indexed again when the index is gone (once, it stays empty without posts or write access), or
+    /// when it was created by an older version or for another language of the board.
+    /// </summary>
+    private void ForceUpdateOfOutdatedIndex()
+    {
+        var boardSettings = BoardContext.Current.BoardSettings;
+        var format = SearchAnalyzer.GetFormat(boardSettings.Culture);
+
+        if (boardSettings.SearchIndexFormat != format)
+        {
+            boardSettings.SearchIndexFormat = format;
+            boardSettings.ForceUpdateSearchIndex = true;
+        }
+        else if (!this.Get<ISearch>().IndexExists && RestoredBoards.TryAdd(boardSettings.BoardId, true))
+        {
+            boardSettings.ForceUpdateSearchIndex = true;
+        }
+    }
+
+    /// <summary>
+    /// Gets the time of the last search index update from the board settings.
+    /// </summary>
+    /// <returns>The time of the last update, <see cref="DateTime.MinValue"/> if there was none or it can't be read.</returns>
     private static DateTime GetLastSend()
     {
         var lastSend = DateTime.MinValue;

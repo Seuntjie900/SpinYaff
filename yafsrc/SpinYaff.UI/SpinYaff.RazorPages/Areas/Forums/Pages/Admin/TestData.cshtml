@@ -32,10 +32,10 @@
                         <button data-bs-target="#View3" class="nav-link" data-bs-toggle="tab" role="tab" type="button">@Html.Icon("folder")<span>Categories</span></button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button data-bs-target="#View4" class="nav-link" data-bs-toggle="tab" role="tab" type="button">@Html.Icon("comments")<span>Forums</span></button>
+                        <button data-bs-target="#View4" class="nav-link" data-bs-toggle="tab" role="tab" type="button">@Html.Icon("layer-group")<span>Forums</span></button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button data-bs-target="#View5" class="nav-link" data-bs-toggle="tab" role="tab" type="button">@Html.Icon("comment")<span>Topics</span></button>
+                        <button data-bs-target="#View5" class="nav-link" data-bs-toggle="tab" role="tab" type="button">@Html.Icon("comments")<span>Topics</span></button>
                     </li>
                     <li class="nav-item" role="presentation">
                         <button data-bs-target="#View6" class="nav-link" data-bs-toggle="tab" role="tab" type="button">@Html.Icon("message")<span>Messages</span></button>
@@ -189,7 +189,7 @@
 
                         <div class="mb-3">
                             <label asp-for="Input.ForumsCountMessages" class="form-label">
-                                Count topics and messages in statistics:
+                                Count the posts to the post count of the users:
                             </label>
                             <div class="form-check form-switch">
                                 <input type="checkbox" asp-for="Input.ForumsCountMessages" class="form-check-input" />
@@ -351,6 +351,9 @@
                         </div>
 
                         <div class="mb-3">
+                            <label asp-for="Input.PMessagesBoardsList" class="form-label">
+                                Board of the users:
+                            </label>
                             <select asp-for="Input.PMessagesBoardsList"
                                     asp-items="Model.BoardList"
                                     class="select2-select">
@@ -379,10 +382,10 @@
 
                         <div class="mb-3">
                             <label asp-for="Input.PMessagesToAll" class="form-label">
-                                Send To All:
+                                Send To All (all users of the board instead of the 'To' user):
                             </label>
                             <div class="form-check form-switch">
-                                <input type="checkbox" asp-for="Input.PMessagesToAll" disabled="disabled" class="form-check-input" />
+                                <input type="checkbox" asp-for="Input.PMessagesToAll" class="form-check-input" />
                             </div>
                         </div>
 

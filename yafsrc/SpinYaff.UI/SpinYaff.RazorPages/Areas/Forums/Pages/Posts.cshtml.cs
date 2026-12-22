@@ -224,6 +224,9 @@ public class PostsModel : ForumPage
         // the post numbers use the page index of the context (1-based in the page data)
         this.PageBoardContext.PageData.Item4.PageIndex = page + 1;
 
+        // the reactions of all new posts with one query
+        this.Get<IReactions>().LoadReactions(newPosts.Select(x => x.Post));
+
         return new PartialViewResult
         {
             ViewName = "_LivePosts",
@@ -390,6 +393,10 @@ public class PostsModel : ForumPage
             this.PageBoardContext.PageData.Item4.PageIndex = 0;
         }
 
+        // the posts changed since the previous visit show a note (the visit before this one)
+        this.HttpContext.Items[PostChangeHelper.PreviousVisitItem] =
+            this.Get<IReadTrackCurrentUser>().GetTopicVisit(this.PageBoardContext.PageTopicID);
+
         // Mark topic read
         this.Get<IReadTrackCurrentUser>().SetTopicRead(this.PageBoardContext.PageTopicID);
         this.Size = this.PageBoardContext.BoardSettings.PostsPerPage;
@@ -458,9 +465,53 @@ public class PostsModel : ForumPage
 
         this.Messages = postList;
 
+        // the reactions of all posts of the page with one query
+        this.Get<IReactions>().LoadReactions(postList);
+
         this.Get<ISessionService>().SetPageData(this.Messages);
 
+        // an outdated topic can be confirmed for the current version of the product
+        this.ConfirmVersion = await this.Get<ITopicService>().CanConfirmVersionAsync(
+                                  this.Get<ICurrentForumUser>(),
+                                  this.PageBoardContext.PageTopicID);
+
         return this.Page();
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the user can confirm that the outdated topic applies to the current
+    /// version of the product.
+    /// </summary>
+    public bool ConfirmVersion { get; set; }
+
+    /// <summary>
+    /// Gets whether the user can confirm the version (see <see cref="ConfirmVersion"/>).
+    /// </summary>
+    /// <returns>If the user can confirm the version.</returns>
+    public bool CanConfirmVersion() => this.ConfirmVersion;
+
+    /// <summary>
+    /// Confirms that the topic applies to the current version of the product (upstream YAF.NET bd7208e134).
+    /// </summary>
+    /// <returns>The topic.</returns>
+    public async Task<IActionResult> OnPostConfirmVersionAsync()
+    {
+        var result = await this.Get<ITopicService>().ConfirmVersionAsync(
+                         this.Get<ICurrentForumUser>(),
+                         this.PageBoardContext.PageTopicID);
+
+        if (!result.Succeeded)
+        {
+            return this.Get<ILinkBuilder>().AccessDenied();
+        }
+
+        this.PageBoardContext.SessionNotify(
+            string.Format(System.Globalization.CultureInfo.CurrentCulture, this.GetText("VERSIONS", "CONFIRMED"), result.Value),
+            MessageTypes.success);
+
+        return this.Get<ILinkBuilder>().Redirect(
+            ForumPages.Posts,
+            new { t = this.PageBoardContext.PageTopic.ID, name = this.PageBoardContext.PageTopic.TopicName });
     }
 
     /// <summary>
@@ -474,11 +525,11 @@ public class PostsModel : ForumPage
             return this.Get<ILinkBuilder>().AccessDenied();
         }
 
-        // the delete button of the topic erases the topic
+        // like the delete in the moderation of the forum: the topic can be restored (Admin > Restore, an appeal)
         var result = await this.Get<ITopicService>().DeleteTopicAsync(
                          this.Get<ICurrentForumUser>(),
                          this.PageBoardContext.PageTopicID,
-                         true);
+                         false);
 
         if (!result.Succeeded)
         {

@@ -132,7 +132,7 @@
 
         var link = BoardContext.Current.Get<ILinkBuilder>().GetMessageLink(activity.Item3, activity.Item1.MessageID.Value);
 
-        var topicLink = $"<a href=\"{link}\" role=\"button\"><i class=\"far fa-comment  me-1\"></i><span class=\"ms-1\">{Html.Encode(activity.Item3.TopicName)}</span></a>";
+        var topicLink = $"<a href=\"{link}\" role=\"button\"><i class=\"far fa-comments  me-1\"></i><span class=\"ms-1\">{Html.Encode(activity.Item3.TopicName)}</span></a>";
 
         if (activity.Item1.ActivityFlags.ReceivedThanks)
         {
@@ -151,7 +151,7 @@
         }
         else if (activity.Item1.ActivityFlags.WatchForumReply)
         {
-            icon = "comments";
+            icon = "layer-group";
             message = BoardContext.Current.Get<ILocalization>().GetTextFormatted("WATCH_FORUM_MSG", userLink.RenderToString(), topicLink);
         }
         else if (activity.Item1.ActivityFlags.WatchTopicReply)

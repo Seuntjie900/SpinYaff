@@ -46,14 +46,15 @@ public class ControllerQueryServiceTests : ServiceTestBase
     public async Task The_Notification_Page_Has_The_Topics_And_The_Total()
     {
         var topic = this.Database.AddTopic(this.Actors.ForumId, this.Actors.ModeratorId, "Thanked");
+        var message = this.Database.AddMessage(topic, this.Actors.ModeratorId);
 
         using (var db = this.Database.Open())
         {
-            db.Insert(this.Activity(topic, a => a.FromUserID = this.Actors.ModeratorId));
-            db.Insert(this.Activity(topic, a => a.FromUserID = this.Actors.ModeratorId));
+            db.Insert(this.Activity(topic, a => { a.FromUserID = this.Actors.ModeratorId; a.MessageID = message; }));
+            db.Insert(this.Activity(topic, a => { a.FromUserID = this.Actors.ModeratorId; a.MessageID = message; }));
 
             // read, and an own activity without another user: not listed
-            db.Insert(this.Activity(topic, a => { a.FromUserID = this.Actors.ModeratorId; a.Notification = false; }));
+            db.Insert(this.Activity(topic, a => { a.FromUserID = this.Actors.ModeratorId; a.MessageID = message; a.Notification = false; }));
             db.Insert(this.Activity(topic, _ => { }));
         }
 

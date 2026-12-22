@@ -164,6 +164,10 @@ internal class OrmLitePrivateMessageStore : IPrivateMessageStore
 
             expression.Join<User>((from, u) => u.ID == Sql.TableAlias(from.FromUserId, "from"));
 
+            // the newest message last
+            expression.OrderBy(from => Sql.TableAlias(from.Created, "from"))
+                .ThenBy(from => Sql.TableAlias(from.ID, "from"));
+
             expression.Select<User>(u => u);
 
             return db.SelectAsync<User>(expression);

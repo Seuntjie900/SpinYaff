@@ -24,10 +24,12 @@
 
 namespace SpinYaff.Types.Interfaces.Services;
 
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 using SpinYaff.Types.Constants;
 using SpinYaff.Types.Objects;
+using SpinYaff.Types.Objects.Model;
 
 /// <summary>
 /// The Reactions interface.
@@ -69,4 +71,13 @@ public interface IReactions
     /// <param name="reaction">The reaction.</param>
     /// <returns>False when the user can't react to the message.</returns>
     Task<bool> ReactAsync(IForumActor actor, int messageId, ReactionType reaction);
+
+    /// <summary>
+    /// Loads the reactions of the messages of a page with one query (none when no message has reactions),
+    ///   <see cref="ReactionsHtml"/> uses them instead of loading the reactions of each message.
+    /// </summary>
+    /// <param name="messages">
+    /// The messages of the page, with the number of their reactions.
+    /// </param>
+    void LoadReactions(IEnumerable<PagedMessage> messages);
 }

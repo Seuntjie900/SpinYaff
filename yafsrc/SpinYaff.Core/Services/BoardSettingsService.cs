@@ -24,6 +24,8 @@
 
 namespace SpinYaff.Core.Services;
 
+using System;
+
 using Microsoft.Extensions.Logging;
 
 using SpinYaff.Configuration.Pattern;
@@ -106,12 +108,23 @@ public class BoardSettingsService : IHaveServiceLocator
     }
 
     /// <summary>
-    ///     Saves the whole setting registry to the database.
+    ///     Saves the whole setting registry to the database. The version of the database is not saved: settings that
+    ///     were loaded before an upgrade would set the old version again.
     /// </summary>
-    public void SaveRegistry(BoardSettings boardSettings)
+    /// <param name="boardSettings">The settings.</param>
+    /// <param name="source">
+    ///     The page that saves the settings: the changed values are kept in the settings history (none for the values
+    ///     the forum changes itself).
+    /// </param>
+    public void SaveRegistry(BoardSettings boardSettings, string source = null)
     {
+        if (source is not null)
+        {
+            Admin.SettingsHistoryService.Record(this, boardSettings, source, BoardContext.Current?.PageUser?.ID);
+        }
+
         // loop through all values and commit them to the DB
-        boardSettings.Registry.Keys.ForEach(
+        boardSettings.Registry.Keys.Where(key => !key.Equals("version", StringComparison.OrdinalIgnoreCase)).ForEach(
             key => this.GetRepository<Registry>().Save(key, boardSettings.Registry[key]));
 
         boardSettings.RegistryBoard.Keys.ForEach(

@@ -925,6 +925,17 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets who can view the print view of a topic (a <see cref="Types.Constants.ViewPermissions"/> value);
+    /// it shows all posts of a topic on one page, which bots use to read the content of the forum.
+    /// </summary>
+    public int PrintTopicViewPermissions
+    {
+        get => this.Registry.GetValue("PrintTopicViewPermissions", (int)ViewPermissions.RegisteredUsers);
+
+        set => this.Registry.SetValue("PrintTopicViewPermissions", value);
+    }
+
+    /// <summary>
     /// Gets or sets ActiveDiscussionsCount.
     /// </summary>
     public int ActiveDiscussionsCount
@@ -1291,9 +1302,9 @@ public class BoardSettings
     /// </summary>
     public bool AllowUsersHidePollResults
     {
-        get => this.Registry.GetValue("AllowViewPollVotesIfNoPollAcces", true);
+        get => this.Registry.GetValue("AllowUsersHidePollResults", true);
 
-        set => this.Registry.SetValue("AllowViewPollVotesIfNoPollAcces", value);
+        set => this.Registry.SetValue("AllowUsersHidePollResults", value);
     }
 
     /// <summary>
@@ -1831,6 +1842,17 @@ public class BoardSettings
     }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the experts of a forum (the members with the most accepted answers and
+    /// reactions in the forum) are shown with their posts, in the forum and in their profile.
+    /// </summary>
+    public bool ShowForumExperts
+    {
+        get => this.Registry.GetValue("ShowForumExperts", true);
+
+        set => this.Registry.SetValue("ShowForumExperts", value);
+    }
+
+    /// <summary>
     /// Gets or sets a value indicating whether Allow Negative Reputation
     /// </summary>
     public bool ReputationAllowNegative
@@ -1978,6 +2000,38 @@ public class BoardSettings
         get => this.Registry.GetValue("WarningExpireDays", 30);
 
         set => this.Registry.SetValue("WarningExpireDays", value);
+    }
+
+    /// <summary>
+    /// Gets or sets who sees the moderation log (a <see cref="Types.Constants.ViewPermissions"/> value; moderators always see it, every member
+    /// sees the actions about the member).
+    /// </summary>
+    public int ShowModerationLogTo
+    {
+        get => this.Registry.GetValue("ShowModerationLogTo", 1);
+
+        set => this.Registry.SetValue("ShowModerationLogTo", value);
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the moderation log shows the names of the moderators to the members
+    /// (moderators always see them).
+    /// </summary>
+    public bool ShowModeratorNamesInLog
+    {
+        get => this.Registry.GetValue("ShowModeratorNamesInLog", false);
+
+        set => this.Registry.SetValue("ShowModeratorNamesInLog", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the days a member can appeal against a moderation action (0: no appeals).
+    /// </summary>
+    public int AppealDays
+    {
+        get => this.Registry.GetValue("AppealDays", 14);
+
+        set => this.Registry.SetValue("AppealDays", value);
     }
 
     /// <summary>
@@ -2174,6 +2228,17 @@ public class BoardSettings
         get => this.RegistryBoard.GetValue("ForceUpdateSearchIndex", false);
 
         set => this.RegistryBoard.SetValue("ForceUpdateSearchIndex", value);
+    }
+
+    /// <summary>
+    /// Gets or sets the format of the search index the posts of the board were indexed with (the version and the
+    /// language), all posts are indexed again if it is not the current one.
+    /// </summary>
+    public string SearchIndexFormat
+    {
+        get => this.RegistryBoard.GetValue<string>("SearchIndexFormat", null);
+
+        set => this.RegistryBoard.SetValue("SearchIndexFormat", value);
     }
 
     /// <summary>

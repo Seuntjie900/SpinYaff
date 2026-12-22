@@ -18,6 +18,13 @@
         <h2 class="h4 mb-0 text-break">
             @Html.Icon("cogs")@Html.LocalizedText("ADMIN_BOARDSETTINGS", "TITLE")
         </h2>
+        <a asp-page="@ForumPages.Admin_SettingsHistory.GetPageName()"
+           button-style="OutlineSecondary"
+           button-size="Small"
+           Icon="clock-rotate-left"
+           id="SettingsHistoryLink"
+           text-localized-page="ADMIN_SETTINGSHISTORY"
+           text-localized-tag="HISTORY"></a>
     </div>
 
     <div class="row justify-content-center">
@@ -264,7 +271,7 @@
             @* new forums *@
             <div class="card mb-3">
                 <div class="card-header">
-                    @Html.Icon("comments")@Html.LocalizedText("ADMIN_BOARDSETTINGS", "SECTION_NEW_FORUMS")
+                    @Html.Icon("layer-group")@Html.LocalizedText("ADMIN_BOARDSETTINGS", "SECTION_NEW_FORUMS")
                 </div>
                 <div class="card-body">
                     <label class="form-label" info-button="true"

@@ -166,4 +166,10 @@ public class Forum : IEntity, IHaveID
     /// Gets or sets the days after the last post after which a solved topic of the forum is locked (null: never).
     /// </summary>
     public int? AutoLockSolvedDays { get; set; }
+
+    /// <summary>
+    /// Gets or sets the versions of the product the forum is about, separated by commas, the oldest first (the last one
+    /// is the current version; null: no versions).
+    /// </summary>
+    public string Versions { get; set; }
 }

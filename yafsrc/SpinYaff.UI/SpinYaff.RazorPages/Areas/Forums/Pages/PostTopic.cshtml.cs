@@ -114,7 +114,7 @@ public class PostTopicModel : ForumPage
     /// <summary>
     /// Handles the Load event of the Page control.
     /// </summary>
-    public async Task<IActionResult> OnGetAsync()
+    public IActionResult OnGet()
     {
         this.Input = new PostTopicInputModel {
             Persistent = true
@@ -126,17 +126,11 @@ public class PostTopicModel : ForumPage
             this.Input.From = this.PageBoardContext.PageUser.DisplayOrUserName();
         }
 
-        if (this.PageBoardContext.PageForumID == 0)
-        {
-            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
-        }
-
-        if (!this.PageBoardContext.ForumPostAccess)
-        {
-            return this.Get<ILinkBuilder>().AccessDenied();
-        }
-
+        // the forum and the post access are checked by OnPageHandlerExecuting
         this.Input.Priority = 0;
+
+        // a new topic applies to the current version of the product of the forum
+        this.Input.Version = ProductVersions.Current(this.PageBoardContext.PageForum.Versions);
 
         // update options...
         if (this.PageBoardContext.IsGuest)
@@ -144,16 +138,8 @@ public class PostTopicModel : ForumPage
             return this.Page();
         }
 
-        if (this.PageBoardContext.PageTopicID > 0)
-        {
-            this.Input.TopicWatch = await this.Get<ITopicService>().IsWatchingAsync(
-                                        this.Get<ICurrentForumUser>(),
-                                        this.PageBoardContext.PageTopicID);
-        }
-        else
-        {
-            this.Input.TopicWatch = this.PageBoardContext.PageUser.AutoWatchTopics;
-        }
+        // the page creates a new topic: there is no topic to watch yet
+        this.Input.TopicWatch = this.PageBoardContext.PageUser.AutoWatchTopics;
 
         // the draft the user saved in this forum
         var draft = this.Get<IDraftService>().GetTopicDraft(this.Get<ICurrentForumUser>(), this.PageBoardContext.PageForumID);
@@ -187,7 +173,8 @@ public class PostTopicModel : ForumPage
             this.Input.Persistent,
             this.Input.TopicWatch,
             this.Input.From,
-            this.Input.TagsValue);
+            this.Input.TagsValue,
+            this.Input.Version);
 
         // the form shows the guest name the way it is posted
         var validation = posting.ValidateNewTopic(actor, command);

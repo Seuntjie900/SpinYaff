@@ -162,9 +162,10 @@
                 <div class="topic-header-description">@Html.Raw(Model.Get<IBadWordReplace>().ReplaceHtml(Html.HtmlEncode(Model.PageBoardContext.PageTopic.Description).ToString()))</div>
             }
             <div class="topic-header-meta">
-                <a href="@Html.Raw(Model.Get<ILinkBuilder>().GetForumLink(Model.PageBoardContext.PageForum))">@Html.Icon("comments", "text-secondary")@Model.PageBoardContext.PageForum.Name</a>
+                <a href="@Html.Raw(Model.Get<ILinkBuilder>().GetForumLink(Model.PageBoardContext.PageForum))">@Html.Icon("layer-group", "text-secondary")@Model.PageBoardContext.PageForum.Name</a>
                 <span>@Html.Icon("comment", "text-secondary")@Model.GetText("TOPICS", "REPLIES"): @Math.Max(Model.PageBoardContext.PageTopic.NumPosts - 1, 0).ToString("N0")</span>
                 <span>@Html.Icon("eye", "text-secondary")@Model.GetText("TOPICS", "VIEWS"): @Model.PageBoardContext.PageTopic.Views.ToString("N0")</span>
+                @Html.TopicVersionBadge(Model.PageBoardContext.PageTopic.Version, Model.PageBoardContext.PageForum.Versions)
             </div>
         </div>
         <div class="topic-header-actions posts-toolbar">
@@ -292,11 +293,28 @@
                                 asp-route-t="@Model.PageBoardContext.PageTopicID"></button>
                     }
 
-                    <a text-localized-tag="PRINTTOPIC" text-localized-page="POSTS"
-                       icon="print"
-                       button-style="None"
-                       class="dropdown-item"
-                       href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.PrintTopic, new { t = Model.PageBoardContext.PageTopicID }))"></a>
+                    @if (Model.Get<IPermissions>().Check(Model.PageBoardContext.BoardSettings.PrintTopicViewPermissions))
+                    {
+                        <a text-localized-tag="PRINTTOPIC" text-localized-page="POSTS"
+                           icon="print"
+                           button-style="None"
+                           class="dropdown-item"
+                           href="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.PrintTopic, new { t = Model.PageBoardContext.PageTopicID }))"></a>
+                    }
+
+                    @* saves the print view of the topic for reading offline (shown by the script when the service worker runs) *@
+                    @if (!Model.PageBoardContext.IsGuest && Model.Get<IPermissions>().Check(Model.PageBoardContext.BoardSettings.PrintTopicViewPermissions))
+                    {
+                        <button type="button" class="dropdown-item d-none" id="OfflineSave"
+                                data-offline-id="@Model.PageBoardContext.PageTopicID"
+                                data-offline-name="@Model.PageBoardContext.PageTopic.TopicName"
+                                data-offline-forum="@Model.PageBoardContext.PageForum.Name"
+                                data-offline-last-posted="@((Model.PageBoardContext.PageTopic.LastPosted ?? Model.PageBoardContext.PageTopic.Posted).ToString("o"))"
+                                data-offline-url="@Html.Raw(Model.Get<ILinkBuilder>().GetTopicLink(Model.PageBoardContext.PageTopic))"
+                                data-offline-print-url="@(Model.Get<ILinkBuilder>().GetLink(ForumPages.PrintTopic, new { t = Model.PageBoardContext.PageTopicID }))">
+                            @Html.Icon("cloud-arrow-down")<span data-offline-text></span>
+                        </button>
+                    }
 
                     @if (Model.PageBoardContext.BoardSettings.ShowAtomLink && Model.Get<IPermissions>().Check(Model.PageBoardContext.BoardSettings.PostsFeedAccess))
                     {
@@ -311,6 +329,8 @@
         </div>
     </div>
 </form>
+
+@await Html.PartialAsync("_TopicVersionOutdated")
 
 @* the posts, the quick reply: one implementation for the topic page and the custom pages (the pager is in the toolbar below) *@
 @await Component.InvokeAsync(

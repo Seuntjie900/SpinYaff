@@ -126,7 +126,7 @@ public static class StoreSnapshots
                                run.Rows.Select(
                                    r => KeyValuePair.Create(
                                        r.Key,
-                                       (JsonNode)new JsonArray([.. MaskRows(r.Value, reference).Select(row => (JsonNode)row)])))),
+                                       (JsonNode)new JsonArray([.. MaskRows(r.Value, reference).Select(row => (JsonNode)WithoutSearchVector(row))])))),
                            ["events"] = new JsonArray([.. run.Events.Select(e => (JsonNode)e)])
                        };
 
@@ -196,6 +196,16 @@ public static class StoreSnapshots
                 ParityResult.Separator,
                 row.Split(ParityResult.Separator).Select(cell => MaskCell(cell, reference))))
             .Order(StringComparer.Ordinal)];
+    }
+
+    /// <summary>
+    /// The row without the full text column of PostgreSQL: the database computes it, the comparison leaves it out.
+    /// </summary>
+    private static string WithoutSearchVector(string row)
+    {
+        return string.Join(
+            ParityResult.Separator,
+            row.Split(ParityResult.Separator).Where(cell => !cell.StartsWith("SearchVector=", StringComparison.Ordinal)));
     }
 
     private static string MaskCell(string cell, DateTime reference)

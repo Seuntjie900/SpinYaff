@@ -83,6 +83,10 @@
                     "#text": "You have been a member since:"
                 },
                 {
+                    "@tag": "MENU_CONTENT",
+                    "#text": "My Content"
+                },
+                {
                     "@tag": "MESSENGER",
                     "#text": "Messenger:"
                 },
@@ -599,6 +603,10 @@
                     "#text": "Views Active Users list"
                 },
                 {
+                    "@tag": "ADMIN_ACCESSCHECK",
+                    "#text": "Checks the access of a member"
+                },
+                {
                     "@tag": "ADMIN_ACCESSMASKS",
                     "#text": "Views access masks"
                 },
@@ -689,6 +697,10 @@
                 {
                     "@tag": "ADMIN_BOARDSETTINGS",
                     "#text": "Views board settings"
+                },
+                {
+                    "@tag": "ADMIN_COMMUNITYHEALTH",
+                    "#text": "Views the community health"
                 },
                 {
                     "@tag": "ADMIN_DELETEFORUM",
@@ -811,6 +823,10 @@
                     "#text": "Runs SQL query"
                 },
                 {
+                    "@tag": "ADMIN_SETTINGSHISTORY",
+                    "#text": "Views the settings history"
+                },
+                {
                     "@tag": "ADMIN_SPAMLOG",
                     "#text": "Views/edits the spam log"
                 },
@@ -889,6 +905,10 @@
                 {
                     "@tag": "CHANGE_PASSWORD",
                     "#text": "Changes password"
+                },
+                {
+                    "@tag": "CONVERSATION",
+                    "#text": "Reads a conversation in a topic"
                 },
                 {
                     "@tag": "COOKIES",
@@ -999,8 +1019,16 @@
                     "#text": "Views a message history"
                 },
                 {
+                    "@tag": "MODERATE_APPEALS",
+                    "#text": "Decides appeals"
+                },
+                {
                     "@tag": "MODERATE_CANNEDREPLIES",
                     "#text": "Manages the canned replies"
+                },
+                {
+                    "@tag": "MODERATIONLOG",
+                    "#text": "Views the moderation log"
                 },
                 {
                     "@tag": "MOD_FORUMUSER",
@@ -1194,6 +1222,159 @@
                 {
                     "@tag": "USERNAME",
                     "#text": "Display Name"
+                }
+            ]
+        },
+        {
+            "@name": "ADMIN_ACCESSCHECK",
+            "Resource": [
+                {
+                    "@tag": "ADMIN_ROLE",
+                    "#text": "Administrator role: the administration pages are open, the forums need access masks like for every member."
+                },
+                {
+                    "@tag": "CHECK_ROLE",
+                    "#text": "Check role"
+                },
+                {
+                    "@tag": "CHECK_USER",
+                    "#text": "Check member"
+                },
+                {
+                    "@tag": "DETAILS_TITLE",
+                    "#text": "Access in {0}"
+                },
+                {
+                    "@tag": "DOWNLOAD_NO",
+                    "#text": "Can not download attachments (no role allows it)."
+                },
+                {
+                    "@tag": "DOWNLOAD_YES",
+                    "#text": "Can download attachments (a role allows it)."
+                },
+                {
+                    "@tag": "EDIT_FORUM",
+                    "#text": "Edit forum"
+                },
+                {
+                    "@tag": "EDIT_ROLE",
+                    "#text": "Edit role"
+                },
+                {
+                    "@tag": "EDIT_USER",
+                    "#text": "Edit member"
+                },
+                {
+                    "@tag": "FORUM",
+                    "#text": "Forum"
+                },
+                {
+                    "@tag": "GRANTED_BY",
+                    "#text": "Given by"
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "See what a member or the members of a role can do in each forum, and why. In a forum a member has all permissions of the access masks of the member's roles and of the member's own access masks together. Click a forum to see which mask gives each permission."
+                },
+                {
+                    "@tag": "LOCKED",
+                    "#text": "Locked"
+                },
+                {
+                    "@tag": "LOCKED_NOTE",
+                    "#text": "The forum is locked: new topics and replies need the moderator access."
+                },
+                {
+                    "@tag": "MODERATED_NOTE",
+                    "#text": "The forum is moderated: new posts wait for the approval of a moderator."
+                },
+                {
+                    "@tag": "NEW_MEMBER",
+                    "#text": "New member: the limits for new members apply (Host Settings > Features)."
+                },
+                {
+                    "@tag": "NOT_APPROVED",
+                    "#text": "The account is not approved yet: the member can not sign in."
+                },
+                {
+                    "@tag": "NOT_GRANTED",
+                    "#text": "No access mask gives it."
+                },
+                {
+                    "@tag": "NO_ROLES",
+                    "#text": "The member has no role: no access to any forum."
+                },
+                {
+                    "@tag": "NO_SOURCES",
+                    "#text": "No role of the member has an access mask in this forum and the member has no own access mask here: the forum is invisible to the member. Give a role an access mask in Edit forum."
+                },
+                {
+                    "@tag": "NO_SOURCES_ROLE",
+                    "#text": "The role has no access mask in this forum: the forum is invisible to its members, unless another role or an own access mask gives them access."
+                },
+                {
+                    "@tag": "PERMISSION",
+                    "#text": "Permission"
+                },
+                {
+                    "@tag": "READABLE",
+                    "#text": "Can read {0} of {1} forums."
+                },
+                {
+                    "@tag": "RESULT",
+                    "#text": "Result"
+                },
+                {
+                    "@tag": "ROLE",
+                    "#text": "Role"
+                },
+                {
+                    "@tag": "ROLES",
+                    "#text": "Roles"
+                },
+                {
+                    "@tag": "ROLE_ONLY",
+                    "#text": "Only this role: the other roles of a member and the own access masks of the member can give more permissions."
+                },
+                {
+                    "@tag": "SHOW_DETAILS",
+                    "#text": "Show why"
+                },
+                {
+                    "@tag": "SOURCE_ROLE",
+                    "#text": "{0}: {1}"
+                },
+                {
+                    "@tag": "SOURCE_USER",
+                    "#text": "Own access mask: {0}"
+                },
+                {
+                    "@tag": "SUSPENDED",
+                    "#text": "Suspended until {0}: the member can not post, reply or send messages."
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Access Check"
+                },
+                {
+                    "@tag": "UPLOAD_NO",
+                    "#text": "Can not upload files (no role allows it)."
+                },
+                {
+                    "@tag": "UPLOAD_YES",
+                    "#text": "Can upload files (a role allows it)."
+                },
+                {
+                    "@tag": "USER",
+                    "#text": "Member"
+                },
+                {
+                    "@tag": "USER_NOT_FOUND",
+                    "#text": "There is no member with this name."
+                },
+                {
+                    "@tag": "USER_PLACEHOLDER",
+                    "#text": "User name or display name"
                 }
             ]
         },
@@ -2867,6 +3048,171 @@
             ]
         },
         {
+            "@name": "ADMIN_COMMUNITYHEALTH",
+            "Resource": [
+                {
+                    "@tag": "AGE",
+                    "#text": "Age"
+                },
+                {
+                    "@tag": "AGE_0",
+                    "#text": "Less than a day"
+                },
+                {
+                    "@tag": "AGE_1",
+                    "#text": "1–3 days"
+                },
+                {
+                    "@tag": "AGE_2",
+                    "#text": "3–7 days"
+                },
+                {
+                    "@tag": "AGE_3",
+                    "#text": "7–30 days"
+                },
+                {
+                    "@tag": "AGE_4",
+                    "#text": "More than 30 days"
+                },
+                {
+                    "@tag": "ANSWERED",
+                    "#text": "Answered"
+                },
+                {
+                    "@tag": "BEFORE",
+                    "#text": "Before: {0}"
+                },
+                {
+                    "@tag": "COMPARED",
+                    "#text": "Compared with the {0} days before"
+                },
+                {
+                    "@tag": "DAYS",
+                    "#text": "{0} days"
+                },
+                {
+                    "@tag": "DAYS_PERIOD",
+                    "#text": "{0} days"
+                },
+                {
+                    "@tag": "FIRST_REPLY",
+                    "#text": "Time to the first reply"
+                },
+                {
+                    "@tag": "FORUM",
+                    "#text": "Forum"
+                },
+                {
+                    "@tag": "FORUMS",
+                    "#text": "Forums"
+                },
+                {
+                    "@tag": "HOURS",
+                    "#text": "{0} h"
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "How the community did in the last {0} days, compared with the {0} days before: the new topics and whether they got a reply, the topics still waiting for one and the regular posters who stopped posting."
+                },
+                {
+                    "@tag": "LAPSING",
+                    "#text": "Regulars who stopped posting"
+                },
+                {
+                    "@tag": "LAPSING_INFO",
+                    "#text": "Members who wrote at least {0} posts in the {1} days before and none since. A personal message can bring them back."
+                },
+                {
+                    "@tag": "LAST_POST",
+                    "#text": "Last post"
+                },
+                {
+                    "@tag": "LAST_VISIT",
+                    "#text": "Last visit"
+                },
+                {
+                    "@tag": "MEMBER",
+                    "#text": "Member"
+                },
+                {
+                    "@tag": "MINUTES",
+                    "#text": "{0} min"
+                },
+                {
+                    "@tag": "NEW_MEMBERS",
+                    "#text": "New members"
+                },
+                {
+                    "@tag": "NEW_TOPICS",
+                    "#text": "New topics"
+                },
+                {
+                    "@tag": "NO_LAPSING",
+                    "#text": "All regulars of the period before are still posting."
+                },
+                {
+                    "@tag": "NO_TOPICS",
+                    "#text": "No new topics in the last {0} days."
+                },
+                {
+                    "@tag": "NO_WAITING",
+                    "#text": "Every topic of the last {0} days got a reply."
+                },
+                {
+                    "@tag": "OF_TOPICS",
+                    "#text": "{0} of {1} topics"
+                },
+                {
+                    "@tag": "PERIOD",
+                    "#text": "Period"
+                },
+                {
+                    "@tag": "POSTERS",
+                    "#text": "Active posters"
+                },
+                {
+                    "@tag": "POSTS_BEFORE",
+                    "#text": "Posts before"
+                },
+                {
+                    "@tag": "REPLIES",
+                    "#text": "Replies"
+                },
+                {
+                    "@tag": "SEND_MESSAGE",
+                    "#text": "Message"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Community Health"
+                },
+                {
+                    "@tag": "TOPICS",
+                    "#text": "Topics"
+                },
+                {
+                    "@tag": "UNANSWERED",
+                    "#text": "Without a reply"
+                },
+                {
+                    "@tag": "UNANSWERED_BY_AGE",
+                    "#text": "Topics without a reply, by age"
+                },
+                {
+                    "@tag": "UNANSWERED_DETAIL",
+                    "#text": "Open topics of all time"
+                },
+                {
+                    "@tag": "WAITING",
+                    "#text": "Waiting longest for a first reply"
+                },
+                {
+                    "@tag": "WITHIN_DAY",
+                    "#text": "Answered within 24 hours"
+                }
+            ]
+        },
+        {
             "@name": "ADMIN_DELETEFORUM",
             "Resource": [
                 {
@@ -3751,6 +4097,18 @@
                 {
                     "@tag": "TITLE",
                     "#text": "Add/Edit Forum"
+                },
+                {
+                    "@tag": "VERSIONS",
+                    "#text": "Product versions"
+                },
+                {
+                    "@tag": "VERSIONS_HELP",
+                    "#text": "The versions of the product the forum is about, separated by commas, the oldest first: the last one is the current version. A new topic tells which version it applies to; a topic about an older version is marked as outdated until its starter, the author of its accepted answer or a moderator confirms that it still applies. Empty: the topics have no version."
+                },
+                {
+                    "@tag": "VERSIONS_PLACEHOLDER",
+                    "#text": "e.g. 3.2, 4.0, 4.1"
                 }
             ]
         },
@@ -4797,7 +5155,7 @@
                 },
                 {
                     "@tag": "MSG_NOT_DELETE",
-                    "#text": "You cannot delete this Category as it has at least one forum assigned to it.\\nTo move forums click on \"Edit\" and change the category the forum is assigned to."
+                    "#text": "You cannot delete this Category as it has at least one forum assigned to it. To move forums click on \"Edit\" and change the category the forum is assigned to."
                 },
                 {
                     "@tag": "MSG_SORTING_CATEGORIES",
@@ -5218,6 +5576,14 @@
                     "#text": "The number of Sub Forums In Forums List."
                 },
                 {
+                    "@tag": "APPEAL_DAYS",
+                    "#text": "Days to appeal"
+                },
+                {
+                    "@tag": "APPEAL_DAYS_HELP",
+                    "#text": "How many days a member can appeal against a moderation action (a deleted, locked, moved or edited post or topic, a warning, a suspension). Another moderator decides the appeal. 0: no appeals."
+                },
+                {
                     "@tag": "APP_CORES",
                     "#text": "Processor Cores:"
                 },
@@ -5386,6 +5752,14 @@
                     "#text": "The cache was cleared."
                 },
                 {
+                    "@tag": "CACHE_CLEARED_ALL_BOARDS",
+                    "#text": "The cache of all boards was cleared."
+                },
+                {
+                    "@tag": "CACHE_CLEARED_BOARD",
+                    "#text": "The cache of the current board was cleared."
+                },
+                {
                     "@tag": "CACHE_INFO",
                     "#text": "The data is kept in the cache for the given time. Clear a cache to show a change right away."
                 },
@@ -5406,8 +5780,12 @@
 	                "#text": "Disabled, or the internal check: the posts of new users are checked against the Spam Check Words."
                 },
                 {
-                    "@tag": "CLEAR_CACHE",
-                    "#text": "Clear Cache"
+                    "@tag": "CLEAR_CACHE_ALL_BOARDS",
+                    "#text": "Clear cache all boards"
+                },
+                {
+                    "@tag": "CLEAR_CACHE_BOARD",
+                    "#text": "Clear cache current board"
                 },
                 {
                     "@tag": "COLLAPSED",
@@ -6562,6 +6940,14 @@
                     "#text": "If enabled it shows a Note in the footer of the Message if the Message was edited (incl. the Reason and Time)"
                 },
                 {
+                    "@tag": "SHOW_FORUM_EXPERTS",
+                    "#text": "Show the experts of the forums"
+                },
+                {
+                    "@tag": "SHOW_FORUM_EXPERTS_HELP",
+                    "#text": "The members with the most accepted answers and reactions in a forum in the last 12 months get an \"Expert\" badge with their posts in the forum, are listed below the topics of the forum and their profile shows the forums they are known for."
+                },
+                {
                     "@tag": "SHOW_FORUM_JUMP",
                     "#text": "Show Forum Jump Box:"
                 },
@@ -6624,6 +7010,22 @@
                 {
                     "@tag": "SHOW_MEDALS_HELP",
                     "#text": "Should medals of a user be visible on the posts page."
+                },
+                {
+                    "@tag": "SHOW_MODERATION_LOG",
+                    "#text": "Show the moderation log to"
+                },
+                {
+                    "@tag": "SHOW_MODERATION_LOG_HELP",
+                    "#text": "Who sees the moderation log (the link is on the Team page): what the moderators did with posts and topics in the forums the member can read. Moderators always see it. Every member sees the actions about the own posts and account and can appeal against them."
+                },
+                {
+                    "@tag": "SHOW_MODERATOR_NAMES",
+                    "#text": "Show the names of the moderators in the moderation log"
+                },
+                {
+                    "@tag": "SHOW_MODERATOR_NAMES_HELP",
+                    "#text": "Off: the members see \"A moderator\" instead of the name (also in the answers to appeals). Moderators and administrators always see the names."
                 },
                 {
                     "@tag": "SHOW_MOVED_TOPICS",
@@ -6964,6 +7366,14 @@
                 {
                     "@tag": "VIEWMEMBERLIST_PERMISSION_HELP",
                     "#text": "Allow viewing of members list to:"
+                },
+                {
+                    "@tag": "VIEWPRINTTOPIC_PERMISSION",
+                    "#text": "Print View Permissions:"
+                },
+                {
+                    "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+                    "#text": "Allow the print view of topics (all posts of a topic on one page, which bots like to use to read the content of the forum) to:"
                 },
                 {
                     "@tag": "VIEWPROFILE_PERMISSION",
@@ -7684,7 +8094,7 @@
             "Resource": [
                 {
                     "@tag": "CONFIRM_RECOVERY",
-                    "#text": "Are you sure you want to change your database recovery mode?\\nThe operation may make the DB inaccessible and may take a little while.\\nDO THIS ONLY IF YOU KNOW WHAT YOU ARE DOING!"
+                    "#text": "Are you sure you want to change your database recovery mode? The operation may make the DB inaccessible and may take a little while. DO THIS ONLY IF YOU KNOW WHAT YOU ARE DOING!"
                 },
                 {
                     "@tag": "CONFIRM_REINDEX",
@@ -8067,6 +8477,83 @@
                 {
                     "@tag": "TITLE",
                     "#text": "Run SQL Code"
+                }
+            ]
+        },
+        {
+            "@name": "ADMIN_SETTINGSHISTORY",
+            "Resource": [
+                {
+                    "@tag": "AFTER",
+                    "#text": "After"
+                },
+                {
+                    "@tag": "BEFORE",
+                    "#text": "Before"
+                },
+                {
+                    "@tag": "EMPTY_VALUE",
+                    "#text": "empty"
+                },
+                {
+                    "@tag": "FIND",
+                    "#text": "Find"
+                },
+                {
+                    "@tag": "HIDDEN",
+                    "#text": "hidden"
+                },
+                {
+                    "@tag": "HISTORY",
+                    "#text": "History"
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "Every save of the host settings, the board settings and the board announcement that changed a value, the newest first. Undo a whole save or restore a single value: a setting that was changed again later keeps its value. Passwords and keys are not shown."
+                },
+                {
+                    "@tag": "NO_MATCH",
+                    "#text": "No change of a setting matches the search."
+                },
+                {
+                    "@tag": "NO_VERSIONS",
+                    "#text": "The history starts with the next save of the settings that changes a value."
+                },
+                {
+                    "@tag": "NO_VERSIONS_HEADER",
+                    "#text": "No changes yet"
+                },
+                {
+                    "@tag": "RESTORE",
+                    "#text": "Restore"
+                },
+                {
+                    "@tag": "RESTORED",
+                    "#text": "{0} settings got their old value back."
+                },
+                {
+                    "@tag": "ROLLBACK",
+                    "#text": "Undo of"
+                },
+                {
+                    "@tag": "SEARCH",
+                    "#text": "Search a setting"
+                },
+                {
+                    "@tag": "SETTING",
+                    "#text": "Setting"
+                },
+                {
+                    "@tag": "SKIPPED",
+                    "#text": "Not restored because they were changed again later: {0}"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Settings History"
+                },
+                {
+                    "@tag": "UNDO",
+                    "#text": "Undo"
                 }
             ]
         },
@@ -8567,6 +9054,10 @@
             "@name": "ADMINMENU",
             "Resource": [
                 {
+                    "@tag": "ADMIN_ACCESSCHECK",
+                    "#text": "Access Check"
+                },
+                {
                     "@tag": "ADMIN_ACCESSMASKS",
                     "#text": "Access Masks"
                 },
@@ -8621,6 +9112,10 @@
                 {
                     "@tag": "ADMIN_BOARDSETTINGS",
                     "#text": "Board Settings"
+                },
+                {
+                    "@tag": "ADMIN_COMMUNITYHEALTH",
+                    "#text": "Community Health"
                 },
                 {
                     "@tag": "ADMIN_DIGEST",
@@ -8709,6 +9204,10 @@
                 {
                     "@tag": "ADMIN_RUNSQL",
                     "#text": "Run SQL Query"
+                },
+                {
+                    "@tag": "ADMIN_SETTINGSHISTORY",
+                    "#text": "Settings History"
                 },
                 {
                     "@tag": "ADMIN_SPAMLOG",
@@ -9054,6 +9553,10 @@
                 {
                     "@tag": "HIDDENMOD_THANKS",
                     "#text": "Hidden Content (You must be registered, and have received at least {0} reaction(s).)"
+                },
+                {
+                    "@tag": "HIDDENMOD_TITLE",
+                    "#text": "Hidden Content"
                 },
                 {
                     "@tag": "HIDEGROUPMOD_DESCRIPTION",
@@ -10111,6 +10614,10 @@
                     "#text": "Post"
                 },
                 {
+                    "@tag": "POSTED_IMAGE",
+                    "#text": "Posted image"
+                },
+                {
                     "@tag": "POWERED_BY",
                     "#text": "Powered by"
                 },
@@ -10149,6 +10656,10 @@
                 {
                     "@tag": "SHOW_TITLE",
                     "#text": "Page Size Selection"
+                },
+                {
+                    "@tag": "SKIP_TO_CONTENT",
+                    "#text": "Skip to main content"
                 },
                 {
                     "@tag": "SUBMIT",
@@ -10329,6 +10840,39 @@
                 {
                     "@tag": "YES",
                     "#text": "Yes"
+                }
+            ]
+        },
+        {
+            "@name": "CONVERSATION",
+            "Resource": [
+                {
+                    "@tag": "INFO",
+                    "#text": "The posts of the topic {0} that reply to or quote each other, each reply below the post it answers."
+                },
+                {
+                    "@tag": "IN_REPLY_TO",
+                    "#text": "In reply to"
+                },
+                {
+                    "@tag": "REPLY_MAP",
+                    "#text": "Reply map"
+                },
+                {
+                    "@tag": "SHOW",
+                    "#text": "Conversation"
+                },
+                {
+                    "@tag": "SHOW_ALL",
+                    "#text": "All posts of the topic"
+                },
+                {
+                    "@tag": "SHOW_HELP",
+                    "#text": "Only the {0} posts that reply to or quote each other"
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Conversation"
                 }
             ]
         },
@@ -12017,6 +12561,10 @@
                     "#text": "Get Location from IP Address"
                 },
                 {
+                    "@tag": "LOCATION_NOT_FOUND",
+                    "#text": "No location was found for the IP address."
+                },
+                {
                     "@tag": "HIDEME",
                     "#text": "Hide me from active users"
                 },
@@ -12269,7 +12817,7 @@
             "Resource": [
                 {
                     "@tag": "FAILED",
-                    "#text": "Failed to send email.\\n\\n{0}"
+                    "#text": "Failed to send email. {0}"
                 },
                 {
                     "@tag": "MESSAGE",
@@ -12327,6 +12875,43 @@
                 {
                     "@tag": "WARNING",
                     "#text": "Warning"
+                }
+            ]
+        },
+        {
+            "@name": "EXPERTS",
+            "Resource": [
+                {
+                    "@tag": "ANSWERS",
+                    "#text": "Accepted answers: {0}"
+                },
+                {
+                    "@tag": "EXPERT",
+                    "#text": "Expert"
+                },
+                {
+                    "@tag": "EXPERT_HELP",
+                    "#text": "One of the most helpful members in this forum in the last 12 months (accepted answers: {0}, reactions: {1})"
+                },
+                {
+                    "@tag": "FORUM_EXPERTS",
+                    "#text": "Experts in this forum"
+                },
+                {
+                    "@tag": "FORUM_EXPERTS_HELP",
+                    "#text": "the most accepted answers and reactions in the last 12 months"
+                },
+                {
+                    "@tag": "KNOWN_FOR",
+                    "#text": "Known for"
+                },
+                {
+                    "@tag": "KNOWN_FOR_HELP",
+                    "#text": "Accepted answers and reactions of other members in the last 12 months. The experts of a forum have the most of them."
+                },
+                {
+                    "@tag": "REACTIONS",
+                    "#text": "Reactions: {0}"
                 }
             ]
         },
@@ -12906,7 +13491,7 @@
                 },
                 {
                     "@tag": "ANOUNCECONTENT",
-                    "#text": "<p>Some topics are more important than others:</p>\r\n<ul>\r\n<li><strong>Sticky topics</strong> stay at the top of the topic list of their forum, e.g. the rules or frequently asked questions of the forum.</li>\r\n<li><strong>Announcements</strong> are important information, they are shown at the top of the topic list too, marked with a badge.</li>\r\n</ul>\r\n<p>Who can create them is set by the administrator (usually the moderators and administrators). They choose it with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when they write or edit the topic. You can reply to sticky topics and announcements like to any other topic, unless the topic is locked.</p><p>With <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> the topic becomes a normal topic again at that time. With <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (in the options of a new topic) they write the topic now and it is published at the chosen time; until then it is listed in <strong>[[TOOLBAR.MYDRAFTS]]</strong>, where it can be published at once, edited or deleted.</p>\r\n<h3 class=\"h6 mt-3\">Board announcements</h3>\r\n<p>The administrator can also show an announcement on every page of the forum, e.g. for a planned maintenance. You can close it with the button on its right.</p>"
+                    "#text": "<p>Some topics are more important than others:</p>\r\n<ul>\r\n<li><strong>Sticky topics</strong> stay at the top of the topic list of their forum, e.g. the rules or frequently asked questions of the forum.</li>\r\n<li><strong>Announcements</strong> are important information, they are shown at the top of the topic list too, marked with a badge.</li>\r\n</ul>\r\n<p>Who can create them is set by the administrator (usually the moderators and administrators). They choose it with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when they write or edit the topic. You can reply to sticky topics and announcements like to any other topic, unless the topic is locked.</p><p>With <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> the topic becomes a normal topic again at that time, e.g. after an event. With <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (in the options of a new topic) they write the topic now and it is published at the chosen time, see <a href=\"[[help:drafts]]\">Drafts and Scheduled Topics</a>.</p>\r\n<h3 class=\"h6 mt-3\">Board announcements</h3>\r\n<p>The administrator can also show an announcement on every page of the forum, e.g. for a planned maintenance. You can close it with the button on its right.</p>"
                 },
                 {
                     "@tag": "ANOUNCETITLE",
@@ -12945,6 +13530,14 @@
                     "#text": "Ignoring and Blocking Users"
                 },
                 {
+                    "@tag": "BOOKMARKSCONTENT",
+                    "#text": "<p>Bookmarks save single posts for later, e.g. a good answer, a guide or a post you want to reply to later. Unlike watching a topic, a bookmark does not notify you about anything.</p><h3 class=\"h6 mt-3\">Bookmarking a post</h3><p>Click the bookmark icon next to the number of the post at its top right (<strong>[[BOOKMARKS.ADD]]</strong>). The icon is filled when the post is bookmarked; a second click removes the bookmark. The page is not reloaded.</p><h3 class=\"h6 mt-3\">[[BOOKMARKS.TITLE]]</h3><p><a href=\"[[page:MyBookmarks]]\"><strong>[[TOOLBAR.MYBOOKMARKS]]</strong></a> in your user menu lists your bookmarked posts, the newest bookmark first, with the topic, the forum, the author and the beginning of the text. A click opens the post in its topic.</p><ul><li>Write a <strong>[[BOOKMARKS.NOTE]]</strong> for a bookmark, e.g. why you saved it, and click <strong>[[BOOKMARKS.SAVE_NOTE]]</strong>.</li><li><strong>[[BOOKMARKS.REMOVE]]</strong> removes a bookmark.</li></ul><p class=\"text-body-secondary small\">Only you see your bookmarks. A bookmark disappears when its post is deleted, and posts you can no longer read are not listed.</p>"
+                },
+                {
+                    "@tag": "BOOKMARKSTITLE",
+                    "#text": "Bookmarks"
+                },
+                {
                     "@tag": "BUDDIESCONTENT",
                     "#text": "<p>Friends are a connection between two members. To ask a member to become your friend, click <strong>[[BUDDY.ADDBUDDY]]</strong> in the profile or in the user menu of a post. The member gets a friend request and can approve or deny it.</p>\r\n<p>Your friends are in <strong>[[TOOLBAR.BUDDIES]]</strong> in the user menu, on three tabs:</p>\r\n<ul>\r\n<li><strong>[[FRIENDS.BUDDYLIST]]</strong> - your friends. Send them a private message or remove them from the list.</li>\r\n<li><strong>[[FRIENDS.PENDING_REQUESTS]]</strong> - the requests of other members. <strong>[[FRIENDS.APPROVE]]</strong> adds the member to your friends (and you to theirs), deny removes the request. <strong>[[FRIENDS.APPROVE_ALL]]</strong> approves all requests at once.</li>\r\n<li><strong>[[FRIENDS.YOUR_REQUESTS]]</strong> - the requests you sent and that are not answered yet.</li>\r\n</ul>\r\n<p>Friends are shown in your profile. They can contact you even if you block private messages or e-mails, see <a href=\"[[help:blocking]]\">Ignoring and Blocking Users</a>. If you do not want friend requests, you can block them there too.</p>"
                 },
@@ -12953,16 +13546,40 @@
                     "#text": "Friends"
                 },
                 {
+                    "@tag": "CALENDARCONTENT",
+                    "#text": "<p>A topic can carry an event, e.g. a meeting, a release or a deadline. The event card above the posts shows when and where it takes place, in your time zone.</p><h3 class=\"h6 mt-3\">Adding an event</h3><p>When you start a new topic, open the options below the editor and check <strong>[[CALENDAR.ADD_EVENT]]</strong>:</p><ul><li><strong>[[CALENDAR.START]]</strong> and <strong>[[CALENDAR.END]]</strong> - leave the end empty for an event with only a start.</li><li><strong>[[CALENDAR.ALL_DAY]]</strong> - an event of one or more whole days, without times.</li><li><strong>[[CALENDAR.LOCATION]]</strong> - an address or a link, e.g. to an online meeting.</li></ul><p>The topic starter and the moderators change or remove the event when they edit the first post of the topic.</p><h3 class=\"h6 mt-3\">Taking part</h3><p>Click <strong>[[CALENDAR.IM_GOING]]</strong> on the event card to tell the others that you come, the card lists the members who are going; <strong>[[CALENDAR.NOT_GOING]]</strong> takes you off the list again. <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> downloads the event as a file for your calendar app (Outlook, Google Calendar, Apple Calendar, ...).</p><h3 class=\"h6 mt-3\">[[CALENDAR.TITLE]]</h3><p><a href=\"[[page:Calendar]]\"><strong>[[TOOLBAR.CALENDAR]]</strong></a> in the header shows the events of all forums you can read in a month view and as a list below it. Go to other months with <strong>[[CALENDAR.PREVIOUS_MONTH]]</strong> and <strong>[[CALENDAR.NEXT_MONTH]]</strong>, a click on an event opens its topic. The administrator decides who sees the calendar.</p>"
+                },
+                {
+                    "@tag": "CALENDARTITLE",
+                    "#text": "Events and Calendar"
+                },
+                {
+                    "@tag": "DATAEXPORTCONTENT",
+                    "#text": "<p>You can download a copy of all data the forum keeps about you, e.g. to keep it, to see what is stored or to take it to another service.</p><ol><li>Open <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (user menu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li><li>Click <strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> in the card <strong>[[EDIT_SETTINGS.DATA_EXPORT]]</strong>.</li></ol><p>You get a ZIP file. It contains:</p><ul><li><code>data.json</code> - your account and profile, your settings, topics and posts, private messages, bookmarks, drafts, watched topics and forums, friends, ignored users, reactions, poll votes, events, warnings, achievements, medals and passkeys (only their names and dates).</li><li>The folder <code>files</code> - your attachments, the images of your albums and your avatar.</li></ul><p>JSON is a text format that other programs can read; you can also open it with a text editor. The administrator sees in the event log that you downloaded your data, not its content.</p><p class=\"text-body-secondary small\">Keep the file safe, it contains your private messages. To delete your account, see <a href=\"[[help:deleteaccount]]\">Suspending or Deleting Your Account</a>.</p>"
+                },
+                {
+                    "@tag": "DATAEXPORTTITLE",
+                    "#text": "Download Your Data"
+                },
+                {
                     "@tag": "DELETEACCOUNTCONTENT",
-                    "#text": "<p>Open <strong>[[ACCOUNT.DELETE_ACCOUNT]]</strong> in the user menu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>). You have two options:</p>\r\n<ul>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_SUSPEND_TITLE]]</strong> - a break: you cannot use your account for 30 days, then it works again.</li>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_DELETE_TITLE]]</strong> - your account is closed and your posts are deleted (the replies of other members stay). You cannot log in anymore, this cannot be undone.</li>\r\n</ul>\r\n<p>Confirm with your <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> and click <strong>[[COMMON.CONTINUE]]</strong>. You are logged out.</p>\r\n<p>If you want all your data to be removed, or have questions about your data, contact the administrator, see <a href=\"[[help:privacy]]\">Privacy, Cookies and Rules</a>.</p>"
+                    "#text": "<p>Open <strong>[[ACCOUNT.DELETE_ACCOUNT]]</strong> in the user menu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>). You have two options:</p>\r\n<ul>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_SUSPEND_TITLE]]</strong> - a break: you cannot use your account for 30 days, then it works again.</li>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_DELETE_TITLE]]</strong> - your account is closed and your posts are deleted (the replies of other members stay). You cannot log in anymore, this cannot be undone.</li>\r\n</ul>\r\n<p>Confirm with your <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> and click <strong>[[COMMON.CONTINUE]]</strong>. You are logged out.</p>\r\n<p>To keep a copy of your posts, messages and files, download your data first, see <a href=\"[[help:dataexport]]\">Download Your Data</a>. If you want all your data to be removed, or have questions about your data, contact the administrator, see <a href=\"[[help:privacy]]\">Privacy, Cookies and Rules</a>.</p>"
                 },
                 {
                     "@tag": "DELETEACCOUNTTITLE",
                     "#text": "Suspending or Deleting Your Account"
                 },
                 {
+                    "@tag": "DRAFTSCONTENT",
+                    "#text": "<p>While you write a new topic or a reply, the forum saves it as a draft every few seconds and when you leave the page (not for guests). This also works for the quick reply. Below the editor you see when the draft was saved last.</p><p>If you close the browser by mistake or lose the connection, just open the same page again (<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong> in the same forum or the reply to the same topic): the forum restores your text and tells you from when the draft is. <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> below the editor removes the draft and empties the editor. When you post the topic or the reply, its draft is deleted.</p><p>You have one draft for a new topic in each forum and one draft for a reply to each topic.</p><h3 class=\"h6 mt-3\">[[DRAFTS.TITLE]]</h3><p><a href=\"[[page:MyDrafts]]\"><strong>[[TOOLBAR.MYDRAFTS]]</strong></a> in your user menu lists all your drafts with the forum or the topic, the subject, the beginning of the text and when it was saved. <strong>[[DRAFTS.CONTINUE]]</strong> opens the page of the draft, <strong>[[DRAFTS.DELETE]]</strong> removes it.</p><h3 class=\"h6 mt-3\">[[DRAFTS.SCHEDULED_TOPICS]]</h3><p>Administrators, moderators and members who can create sticky topics can publish a new topic later: choose the date and time in <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> in the options of the new topic (in your time zone). The topic is saved and published at that time in your name, the watchers of the forum are notified then. An event is added after the topic was published, by editing the first post.</p><p>Until then <strong>[[TOOLBAR.MYDRAFTS]]</strong> lists it under <strong>[[DRAFTS.SCHEDULED_TOPICS]]</strong>:</p><ul><li><strong>[[DRAFTS.PUBLISH_NOW]]</strong> publishes it at once.</li><li><strong>[[DRAFTS.EDIT_SCHEDULED]]</strong> takes it back to the new topic page as the draft of the forum, change it and choose the time again.</li><li><strong>[[DRAFTS.DELETE]]</strong> deletes it.</li></ul><p class=\"text-body-secondary small\">If you can no longer post in the forum when the time has come, the topic is not published.</p>"
+                },
+                {
+                    "@tag": "DRAFTSTITLE",
+                    "#text": "Drafts and Scheduled Topics"
+                },
+                {
                     "@tag": "EDITDELETECONTENT",
-                    "#text": "<p>You can edit and delete your own posts if the forum allows it. Open the menu of the post (the three dots at its top right) and choose <strong>[[BUTTON.BUTTON_EDIT]]</strong> or <strong>[[BUTTON.BUTTON_DELETE]]</strong>. This is not possible in locked topics, and the administrator can limit it to a number of days after posting.</p>\r\n<h3 class=\"h6 mt-3\">Editing</h3>\r\n<p>The edit page is like the page of a new post. If you started the topic, you can also change its subject, description and tags. Enter a <strong>[[POSTMESSAGE.EDITREASON]]</strong> to tell the readers what you changed.</p>\r\n<p>If you edit a post some time after you posted it, the post shows who edited it, when and why. The earlier versions are kept, see <a href=\"[[help:history]]\">Message History</a>. Moderators can edit your posts too, the post then says it was edited by a moderator.</p><h3 class=\"h6 mt-3\">Wiki posts</h3><p>With <strong>[[POSTS.WIKI_MAKE]]</strong> in the menu of your post (moderators: of any post) every member who can reply in the forum can edit the post, e.g. a list of links or a guide that the members keep up to date. The post shows the badge <strong>[[POSTS.WIKI]]</strong> and the name of the member who edited it last; all versions are kept in the message history. The subject and the tags of the topic stay with the topic starter and the moderators.</p>\r\n<h3 class=\"h6 mt-3\">Deleting</h3>\r\n<p>Enter a <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> and click <strong>[[DELETEMESSAGE.DELETE]]</strong>. The post is not erased: its place in the topic shows that it was deleted. You can restore it with <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> in the same menu, unless a moderator deleted it.</p>\r\n<p>Only moderators can delete whole topics, and only administrators can erase posts permanently.</p>"
+                    "#text": "<p>You can edit and delete your own posts if the forum allows it. Open the menu of the post (the three dots at its top right) and choose <strong>[[BUTTON.BUTTON_EDIT]]</strong> or <strong>[[BUTTON.BUTTON_DELETE]]</strong>. This is not possible in locked topics, and the administrator can limit it to a number of days after posting.</p>\r\n<h3 class=\"h6 mt-3\">Editing</h3>\r\n<p>The edit page is like the page of a new post. If you started the topic, you can also change its subject, description and tags. Enter a <strong>[[POSTMESSAGE.EDITREASON]]</strong> to tell the readers what you changed.</p>\r\n<p>If you edit a post some time after you posted it, the post shows who edited it, when and why. The earlier versions are kept, see <a href=\"[[help:history]]\">Message History</a>. Moderators can edit your posts too, the post then says it was edited by a moderator.</p><p>Posts with the badge <strong>[[POSTS.WIKI]]</strong> can be edited by all members who can reply in the forum, see <a href=\"[[help:wiki]]\">Wiki Posts</a>.</p>\r\n<h3 class=\"h6 mt-3\">Deleting</h3>\r\n<p>Enter a <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> and click <strong>[[DELETEMESSAGE.DELETE]]</strong>. The post is not erased: its place in the topic shows that it was deleted. You can restore it with <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> in the same menu, unless a moderator deleted it.</p>\r\n<p>Only moderators can delete whole topics, and only administrators can erase posts permanently.</p>"
                 },
                 {
                     "@tag": "EDITDELETETITLE",
@@ -12978,7 +13595,7 @@
                 },
                 {
                     "@tag": "EDITSETTINGSCONTENT",
-                    "#text": "<p>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> in the user menu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Enter the new address and your <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. The forum sends a link to the new address, the address is changed when you click it. Your e-mail address is never shown to other members.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - you are not shown in the list of online members (if the forum allows it).</li>\r\n<li>The activity stream - your notifications about mentions, quotes and reactions, see <a href=\"[[help:popups]]\">Notifications</a>.</li>\r\n<li>Your time zone, the <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>, and (if the forum allows it) the theme and the language, see <a href=\"[[help:appearance]]\">Appearance and Language</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Two-factor authentication</h3>\r\n<p>Turn two-factor authentication on or off, see <a href=\"[[help:login]]\">Logging In and Account Security</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> gives you a copy of all data the forum keeps about you, e.g. to keep it or to take it to another service. The ZIP file contains data.json with your account, profile, topics, posts, private messages and settings, and the files you uploaded.</p>"
+                    "#text": "<p>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> in the user menu (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Enter the new address and your <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. The forum sends a link to the new address, the address is changed when you click it. Your e-mail address is never shown to other members.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - you are not shown in the list of online members (if the forum allows it).</li>\r\n<li>The activity stream - your notifications about mentions, quotes and reactions, see <a href=\"[[help:popups]]\">Notifications</a>.</li>\r\n<li>Your time zone, the <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong>, and (if the forum allows it) the theme and the language, see <a href=\"[[help:appearance]]\">Appearance and Language</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Two-factor authentication and passkeys</h3>\r\n<p>Turn two-factor authentication on or off, see <a href=\"[[help:login]]\">Logging In and Account Security</a>, and add or remove passkeys, see <a href=\"[[help:passkeys]]\">Passkeys</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\r\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> gives you a copy of all data the forum keeps about you as a ZIP file, see <a href=\"[[help:dataexport]]\">Download Your Data</a>.</p>"
                 },
                 {
                     "@tag": "EDITSETTINGSTITLE",
@@ -12998,7 +13615,7 @@
                 },
                 {
                     "@tag": "HISTORYCONTENT",
-                    "#text": "<p>When a post was edited, it shows who edited it and when. Click the history button of this note to open the <strong>[[MESSAGEHISTORY.TITLE]]</strong>: it lists the versions of the post with the date, the editor and the reason.</p>\r\n<ul>\r\n<li>Select two versions and click <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> to see the <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: the removed and the added text are highlighted.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> leads back to the post.</li>\r\n</ul>\r\n<p>Moderators can restore an earlier version with <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. The forum keeps the versions for a number of days set by the administrator.</p>"
+                    "#text": "<p>When a post was edited, it shows who edited it and when. Click the history button of this note to open the <strong>[[MESSAGEHISTORY.TITLE]]</strong>: it lists the versions of the post with the date, the editor and the reason.</p>\r\n<ul>\r\n<li>Select two versions and click <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> to see the <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: the removed and the added text are highlighted.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> leads back to the post.</li>\r\n</ul>\r\n<p>Moderators can restore an earlier version with <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. The forum keeps the versions for a number of days set by the administrator.</p>\r\n<h3 class=\"h6 mt-3\">Changes since your last visit</h3>\r\n<p>When another member or a moderator changed a post after your last visit of the topic, the post shows a note above its text. <strong>[[POSTS.SHOW_CHANGES]]</strong> opens the history with the changes since your visit. A reply that quotes a post which was changed after the quote shows a note below the reply, so you know the quote shows the old text.</p>"
                 },
                 {
                     "@tag": "HISTORYTITLE",
@@ -13010,7 +13627,7 @@
                 },
                 {
                     "@tag": "LOGINCONTENT",
-                    "#text": "<p>Click <strong>[[TOOLBAR.LOGIN]]</strong> in the header and enter your user name or your e-mail address and your password.</p>\r\n<p>If you check <strong>[[LOGIN.AUTO]]</strong>, you stay logged in for a month on this computer, even after you closed the browser. Do not use it on a computer other people use. Without it, you are logged out when you close the browser. To log out, open the user menu at the top right and click <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Two-factor authentication</h3>\r\n<p>Two-factor authentication protects your account even if someone knows your password: when you log in, the forum also asks for a code from an authenticator app on your phone.</p>\r\n<ol>\r\n<li>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (user menu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Click <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Add a new account in your authenticator app (e.g. Microsoft Authenticator, Google Authenticator) by scanning the QR code or entering the <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Enter the code the app shows to confirm.</li>\r\n</ol>\r\n<p>From now on the login asks for the code of the app after the password (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). You can turn it off on the same page with <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>A passkey signs you in without a password: with the fingerprint, the face or the PIN of your phone or computer, or with a security key. Add one in <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> with <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (your password is asked once), then click <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> on the login page. A passkey can not be guessed or phished, so the forum asks for no two-factor code after it. Remove the passkey of a lost device on the same page.</p>\n<h3 class=\"h6 mt-3\">Keeping your account safe</h3>\r\n<ul>\r\n<li>Use a password you do not use anywhere else. You can change it with <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>The forum never asks for your password by e-mail or private message.</li>\r\n<li>If you forgot your password, see <a href=\"[[help:recover]]\">Recover a Lost Password</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">After several wrong passwords, the account is locked for a few minutes.</p>"
+                    "#text": "<p>Click <strong>[[TOOLBAR.LOGIN]]</strong> in the header and enter your user name or your e-mail address and your password.</p>\r\n<p>If you check <strong>[[LOGIN.AUTO]]</strong>, you stay logged in for a month on this computer, even after you closed the browser. Do not use it on a computer other people use. Without it, you are logged out when you close the browser. To log out, open the user menu at the top right and click <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Two-factor authentication</h3>\r\n<p>Two-factor authentication protects your account even if someone knows your password: when you log in, the forum also asks for a code from an authenticator app on your phone.</p>\r\n<ol>\r\n<li>Open <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (user menu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Click <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Add a new account in your authenticator app (e.g. Microsoft Authenticator, Google Authenticator) by scanning the QR code or entering the <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Enter the code the app shows to confirm.</li>\r\n</ol>\r\n<p>From now on the login asks for the code of the app after the password (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). You can turn it off on the same page with <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\r\n<p>A passkey signs you in without a password: with the fingerprint, the face or the PIN of your phone or computer, or with a security key. Click <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> on the login page; how to add a passkey is explained in <a href=\"[[help:passkeys]]\">Passkeys</a>.</p>\r\n<h3 class=\"h6 mt-3\">Keeping your account safe</h3>\r\n<ul>\r\n<li>Use a password you do not use anywhere else. You can change it with <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>The forum never asks for your password by e-mail or private message.</li>\r\n<li>If you forgot your password, see <a href=\"[[help:recover]]\">Recover a Lost Password</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">After several wrong passwords, the account is locked for a few minutes.</p>"
                 },
                 {
                     "@tag": "LOGINTITLE",
@@ -13054,7 +13671,7 @@
                 },
                 {
                     "@tag": "MODERATINGCONTENT",
-                    "#text": "<p>Moderators see <strong>[[TOOLBAR.MODERATE]]</strong> in the header. The page lists the forums you moderate with the number of <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> and <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderated forums (and for members whose posts must be checked) new posts are only shown after a moderator approved them. Check the post and click <strong>[[MODERATE_FORUM.APPROVE]]</strong> or delete it.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>The list shows the reported posts with the reasons and who reported them. Read the post (and its history, if it was edited), take action if needed (edit or delete the post, talk to the author) and click <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Managing topics</h3>\r\n<ul>\r\n<li>In a topic, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offers <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> and <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. A moved topic can leave a link in the old forum for some days.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> moves all posts of the topic into another topic (sorted by their dates), <strong>[[SPLITTOPIC.TITLE]]</strong> moves selected posts to a new or another topic. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in the menu of a post selects that post and the following posts.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> lists all topics of a forum: select several and lock, move or delete them at once.</li>\r\n<li>Sticky topics and announcements are set with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when you edit the first post, persistent topics (they are not removed by the automatic cleanup) with <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Managing posts</h3>\r\n<ul>\r\n<li>You can edit and delete the posts of other members. When you delete a post, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> also deletes the replies to it.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in the menu of a post moves it to another topic or splits it into a new topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>In the <a href=\"[[help:history]]\">message history</a> you can restore an earlier version of a post.</li>\r\n<li>You can reply and edit in locked topics, and your posts are not checked for spam.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> in the menu of a post warns its author with a reason and points; the warning is shown below the post to the moderators and the author. The points count until the warning expires, when they reach the limit of the board the member is suspended.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Depending on the settings, moderators also see the IP addresses of posts. Members are edited, suspended and banned by the administrators.</p>"
+                    "#text": "<p>Moderators see <strong>[[TOOLBAR.MODERATE]]</strong> in the header. The page lists the forums you moderate with the number of <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> and <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>In moderated forums (and for members whose posts must be checked) new posts are only shown after a moderator approved them. Check the post and click <strong>[[MODERATE_FORUM.APPROVE]]</strong> or delete it. To handle many posts at once, select them (or <strong>[[MODERATE.SELECT_ALL]]</strong>) and click <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> or <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Next to each post you see its author: the number of posts, since when the author is a member, the badge <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (see <a href=\"[[help:newmembers]]\">Limits for New Members</a>), the number of <a href=\"[[help:modtools]]\">moderator notes</a> and, if you can see IP addresses, the IP address of the post.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>The list shows the reported posts with the reasons and who reported them. Read the post (and its history, if it was edited), take action if needed (edit or delete the post, talk to the author) and click <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Managing topics</h3>\r\n<ul>\r\n<li>In a topic, <strong>[[POSTS.MANAGE_TOPIC]]</strong> offers <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> and <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. A moved topic can leave a link in the old forum for some days.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> moves all posts of the topic into another topic (also in another forum you moderate), sorted by their dates; the watchers, tags and reply drafts go with them, and the merged topic can stay as a link to the other topic for some days.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> lists the posts of the topic: the selected posts are moved to a new topic or to another topic, the first post stays. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> in the menu of a post selects that post and the following posts.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> lists all topics of a forum: select several and lock, move or delete them at once.</li>\r\n<li>Sticky topics and announcements are set with <strong>[[POSTMESSAGE.PRIORITY]]</strong> when you edit the first post, persistent topics (they are not removed by the automatic cleanup) with <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. New topics can be published later, see <a href=\"[[help:drafts]]\">Drafts and Scheduled Topics</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Managing posts</h3>\r\n<ul>\r\n<li>You can edit and delete the posts of other members. When you delete a post, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> also deletes the replies to it.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> in the menu of a post moves it to another topic or splits it into a new topic (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> in the menu of a post warns its author, see <a href=\"[[help:warnings]]\">Warnings</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> lets all members who can reply edit the post, see <a href=\"[[help:wiki]]\">Wiki Posts</a>.</li>\r\n<li>In the <a href=\"[[help:history]]\">message history</a> you can restore an earlier version of a post.</li>\r\n<li>You can reply and edit in locked topics, and your posts are not checked for spam.</li>\r\n</ul>\r\n<p>Answers you give often and notes about members are explained in <a href=\"[[help:modtools]]\">Canned Replies and Moderator Notes</a>.</p>\r\n<p class=\"text-body-secondary small\">Depending on the settings, moderators also see the IP addresses of posts. Members are edited, suspended and banned by the administrators.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Your decisions about the posts, topics and accounts of other members are written to the <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, and the member gets a notification. Members can appeal against them. The open appeals are on <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (their number is on the <strong>[[TOOLBAR.MODERATE]]</strong> page). An appeal is decided by another moderator of the forum, not by the moderator who made the decision; suspensions by an administrator. Accept or reject it with an answer for the member (an answer is needed to reject it).</p>"
                 },
                 {
                     "@tag": "MODERATINGTITLE",
@@ -13066,11 +13683,19 @@
                 },
                 {
                     "@tag": "MODSADMINSCONTENT",
-                    "#text": "<p><strong>Administrators</strong> run the forum: they create the forums, decide who may do what, set up the features and manage the members.</p>\r\n<p><strong>Moderators</strong> take care of one or more forums: they keep the discussions on topic and friendly, check reported posts, approve posts in moderated forums, and edit, move, lock or delete topics and posts when needed. The moderators of a forum are shown above its topic list (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>The <strong>[[TOOLBAR.TEAM]]</strong> page lists all administrators and moderators (if the forum shows it). If you have a problem with a post, <a href=\"[[help:report]]\">report it</a>. For other questions contact a moderator or administrator by private message.</p>\r\n<p>How moderators work is explained in the <a href=\"[[help:moderating]]\">Moderator Guide</a>.</p>"
+                    "#text": "<p><strong>Administrators</strong> run the forum: they create the forums, decide who may do what, set up the features and manage the members.</p>\r\n<p><strong>Moderators</strong> take care of one or more forums: they keep the discussions on topic and friendly, check reported posts, approve posts in moderated forums, and edit, move, lock or delete topics and posts when needed. They can also warn members who break the rules, see <a href=\"[[help:warnings]]\">Warnings</a>. The moderators of a forum are shown above its topic list (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>The <strong>[[TOOLBAR.TEAM]]</strong> page lists all administrators and moderators (if the forum shows it). If you have a problem with a post, <a href=\"[[help:report]]\">report it</a>. For other questions contact a moderator or administrator by private message.</p>\r\n<p>How moderators work is explained in the <a href=\"[[help:moderating]]\">Moderator Guide</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Every decision of a moderator about a post, a topic or the account of a member is written to the <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (the link is on the <strong>[[TOOLBAR.TEAM]]</strong> page): deleted, restored, locked, moved, merged, split and edited posts and topics, warnings and suspensions, with the reason. Warnings and suspensions are only shown to the member and the moderators.</p>\r\n<p>The tab <strong>[[MODERATION_LOG.MINE]]</strong> lists the decisions about your posts, topics and account, and you get a notification for each. If a decision was wrong, click <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> and write why. Another moderator reads the appeal and accepts or rejects it: an accepted appeal restores the deleted post or topic, unlocks the topic, removes the warning or ends the suspension. You get a notification with the answer.</p>"
                 },
                 {
                     "@tag": "MODSADMINSTITLE",
                     "#text": "Moderators and Administrators"
+                },
+                {
+                    "@tag": "MODTOOLSCONTENT",
+                    "#text": "<p>Two tools help moderators with the answers they give often and with the members they have to keep an eye on. Only administrators and moderators see them.</p><h3 class=\"h6 mt-3\">[[CANNED_REPLIES.TITLE]]</h3><p>Canned replies are texts you use again and again, e.g. \"Please use the search first\" or the rules for signatures. Manage them on <a href=\"[[page:Moderate_CannedReplies]]\"><strong>[[CANNED_REPLIES.TITLE]]</strong></a> (the link is on the <strong>[[TOOLBAR.MODERATE]]</strong> page): <strong>[[CANNED_REPLIES.ADD]]</strong> with a title and the text (with BB codes), edit or delete them. All moderators of the forum share the same canned replies.</p><p>On the reply page, the button <strong>[[CANNED_REPLIES.TITLE]]</strong> above the editor lists them; a click inserts the text at the cursor, so you can still change it before you post.</p><h3 class=\"h6 mt-3\">[[PROFILE.NOTES_TITLE]]</h3><p>On the profile of a member, the card <strong>[[PROFILE.NOTES_TITLE]]</strong> keeps notes about the member, e.g. \"Warned by private message about advertising\". [[PROFILE.NOTES_INFO]] Each note shows who wrote it and when; it can be deleted by its author or an administrator.</p><p>The moderation queue shows the number of notes next to the author of a post, so you know at once that there is something to read.</p>"
+                },
+                {
+                    "@tag": "MODTOOLSTITLE",
+                    "#text": "Canned Replies and Moderator Notes"
                 },
                 {
                     "@tag": "MYALBUMSCONTENT",
@@ -13098,7 +13723,7 @@
                 },
                 {
                     "@tag": "MYSETTINGSCONTENT",
-                    "#text": "<p>Click your name at the top right to open the user menu:</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong> - the overview of your account and your activity.</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong> - all settings of your account (see below).</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong> - your private messages, see <a href=\"[[help:messenger]]\">Private Messages</a>.</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong> - see <a href=\"[[help:buddies]]\">Friends</a>.</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong> - see <a href=\"[[help:myalbums]]\">Albums</a>.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - see <a href=\"[[help:newposts]]\">Viewing New Posts</a>.</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>The numbers next to your name, <strong>[[TOOLBAR.INBOX]]</strong> and <strong>[[TOOLBAR.BUDDIES]]</strong> count the unread messages and the open friend requests.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>The page shows your user name, e-mail address, number of posts and the date you joined, and <strong>[[ACCOUNT.ACTIVITY]]</strong>: your topics and replies, the reactions and the friendships, with filters for each kind. <strong>[[ACCOUNT.VIEW_PROFILE]]</strong> shows your profile as other members see it.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>The settings are also listed on the left side of all account pages:</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a> - the information about you.</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a> - e-mail address, time zone, language, two-factor authentication.</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a> - the files you uploaded.</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a> and <a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>.</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a> - e-mail and push notifications, watched topics and forums.</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> - enter your current password and the new one twice.</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Some entries are only shown if the forum uses the feature (e.g. avatars, signatures or albums).</p>"
+                    "#text": "<p>Click your name at the top right to open the user menu:</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong> - the overview of your account and your activity.</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong> - all settings of your account (see below).</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong> - your private messages, see <a href=\"[[help:messenger]]\">Private Messages</a>.</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong> - see <a href=\"[[help:buddies]]\">Friends</a>.</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong> - see <a href=\"[[help:myalbums]]\">Albums</a>.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - see <a href=\"[[help:newposts]]\">Viewing New Posts</a>.</li>\r\n<li><strong>[[TOOLBAR.MYDRAFTS]]</strong> - the topics and replies you have not posted yet, see <a href=\"[[help:drafts]]\">Drafts and Scheduled Topics</a>.</li>\r\n<li><strong>[[TOOLBAR.MYBOOKMARKS]]</strong> - the posts you saved for later, see <a href=\"[[help:bookmarks]]\">Bookmarks</a>.</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>The numbers next to your name, <strong>[[TOOLBAR.INBOX]]</strong> and <strong>[[TOOLBAR.BUDDIES]]</strong> count the unread messages and the open friend requests.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>The page shows your user name, e-mail address, number of posts and the date you joined, and <strong>[[ACCOUNT.ACTIVITY]]</strong>: your topics and replies, the reactions and the friendships, with filters for each kind. <strong>[[ACCOUNT.VIEW_PROFILE]]</strong> shows your profile as other members see it.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>The settings are also listed on the left side of all account pages:</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a> - the information about you.</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a> - e-mail address, time zone, language, two-factor authentication, passkeys and the download of your data.</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a> - the files you uploaded.</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a> and <a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>.</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a> - e-mail and push notifications, watched topics and forums.</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> - enter your current password and the new one twice.</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Some entries are only shown if the forum uses the feature (e.g. avatars, signatures or albums).</p>"
                 },
                 {
                     "@tag": "MYSETTINGSTITLE",
@@ -13110,15 +13735,23 @@
                 },
                 {
                     "@tag": "NAVIGATIONCONTENT",
-                    "#text": "<p>The header at the top of every page contains the main menu: <strong>[[TOOLBAR.SEARCH]]</strong>, <strong>[[TOOLBAR.MEMBERS]]</strong>, <strong>[[TOOLBAR.TEAM]]</strong> and <strong>[[TOOLBAR.HELP]]</strong> (depending on the forum, not all of them are shown). Guests see <strong>[[TOOLBAR.LOGIN]]</strong> and <strong>[[TOOLBAR.REGISTER]]</strong> on the right. Members see the bell of the notifications and the user menu with their name and avatar, see <a href=\"[[help:mysettings]]\">My Account</a>. Below the header, the path of the current page (the breadcrumb) leads you back to the forum or category.</p>\r\n<h3 class=\"h6 mt-3\">The topic list of a forum</h3>\r\n<p>Click a forum to see its topics. Sticky topics and announcements are shown first. More topics are loaded automatically when you scroll down. The bar above the list contains:</p>\r\n<ul>\r\n<li><strong>[[TOPICS.SHOWTOPICS]]</strong> - shows only the topics with posts in the chosen time (e.g. the last day or since your last visit).</li>\r\n<li><strong>[[TOPICS.SEARCH_FORUM]]</strong> - searches the topics of this forum.</li>\r\n<li><strong>[[COMMON.FORUM_JUMP]]</strong> - goes to another forum.</li>\r\n<li><strong>[[TOPICS.WATCHFORUM]]</strong> and <strong>[[TOPICS.MARKREAD]]</strong> (for members).</li>\r\n</ul>\r\n<p>The icons in front of the topics show new posts, popular (\"hot\") topics, locked and moved topics. The legend below the list explains them.</p>\r\n<h3 class=\"h6 mt-3\">Inside a topic</h3>\r\n<p>The posts are shown in pages, the pager is below the posts. With <strong>[[POSTS.PREVTOPIC]]</strong> and <strong>[[POSTS.NEXTTOPIC]]</strong> you go to the neighbouring topics of the forum. A link to a post opens the topic at this post.</p>\r\n<h3 class=\"h6 mt-3\">New posts and read status</h3>\r\n<p>Forums and topics with posts you have not read yet are highlighted. Members can mark everything as read with <strong>[[DEFAULT.MARKALL]]</strong> on the start page, or one forum with <strong>[[TOPICS.MARKREAD]]</strong>. Where you find all new posts at once is explained in <a href=\"[[help:newposts]]\">Viewing New Posts</a>.</p>\r\n<h3 class=\"h6 mt-3\">Live updates</h3>\r\n<p>If the forum uses live updates, new topics and posts appear without reloading the page. In a topic you see the note <strong>[[COMMON.LIVE_NEW_REPLY]]</strong>, click it to show the new reply.</p>\r\n<h3 class=\"h6 mt-3\">User information</h3>\r\n<p>Move the mouse over a user name to see a short card with information about the member, e.g. the location, the online status and the date of joining. A click on the name opens the profile of the member.</p>"
+                    "#text": "<p>The header at the top of every page contains the main menu: <strong>[[TOOLBAR.SEARCH]]</strong>, <strong>[[TOOLBAR.MEMBERS]]</strong>, <strong>[[TOOLBAR.TEAM]]</strong>, <strong>[[TOOLBAR.CALENDAR]]</strong> (see <a href=\"[[help:calendar]]\">Events and Calendar</a>) and <strong>[[TOOLBAR.HELP]]</strong> (depending on the forum, not all of them are shown). Guests see <strong>[[TOOLBAR.LOGIN]]</strong> and <strong>[[TOOLBAR.REGISTER]]</strong> on the right. Members see the bell of the notifications and the user menu with their name and avatar, see <a href=\"[[help:mysettings]]\">My Account</a>. Below the header, the path of the current page (the breadcrumb) leads you back to the forum or category.</p>\r\n<h3 class=\"h6 mt-3\">The topic list of a forum</h3>\r\n<p>Click a forum to see its topics. Sticky topics and announcements are shown first. More topics are loaded automatically when you scroll down. The bar above the list contains:</p>\r\n<ul>\r\n<li><strong>[[TOPICS.SHOWTOPICS]]</strong> - shows only the topics with posts in the chosen time (e.g. the last day or since your last visit).</li>\r\n<li><strong>[[TOPICS.SEARCH_FORUM]]</strong> - searches the topics of this forum.</li>\r\n<li><strong>[[COMMON.FORUM_JUMP]]</strong> - goes to another forum.</li>\r\n<li><strong>[[TOPICS.WATCHFORUM]]</strong> and <strong>[[TOPICS.MARKREAD]]</strong> (for members).</li>\r\n</ul>\r\n<p>The icons in front of the topics show new posts, popular (\"hot\") topics, locked and moved topics. The legend below the list explains them.</p>\r\n<h3 class=\"h6 mt-3\">Inside a topic</h3>\r\n<p>The posts are shown in pages, the pager is below the posts. With <strong>[[POSTS.PREVTOPIC]]</strong> and <strong>[[POSTS.NEXTTOPIC]]</strong> you go to the neighbouring topics of the forum. A link to a post opens the topic at this post.</p>\r\n<h3 class=\"h6 mt-3\">New posts and read status</h3>\r\n<p>Forums and topics with posts you have not read yet are highlighted. Members can mark everything as read with <strong>[[DEFAULT.MARKALL]]</strong> on the start page, or one forum with <strong>[[TOPICS.MARKREAD]]</strong>. Where you find all new posts at once is explained in <a href=\"[[help:newposts]]\">Viewing New Posts</a>.</p>\r\n<h3 class=\"h6 mt-3\">Live updates</h3>\r\n<p>If the forum uses live updates, new topics and posts appear without reloading the page. In a topic you see the note <strong>[[COMMON.LIVE_NEW_REPLY]]</strong>, click it to show the new reply.</p>\r\n<h3 class=\"h6 mt-3\">User information</h3>\r\n<p>Move the mouse over a user name to see a short card with information about the member, e.g. the location, the online status and the date of joining. A click on the name opens the profile of the member.</p>"
                 },
                 {
                     "@tag": "NAVIGATIONTITLE",
                     "#text": "Finding Your Way Around"
                 },
                 {
+                    "@tag": "NEWMEMBERSCONTENT",
+                    "#text": "<p>To keep spam bots and spammers out, the forum can limit what new members do. You are a new member until you have written a number of posts or for a number of days after your registration, the administrator decides which and how many. Administrators and moderators are never new members.</p><p>Depending on the settings of the forum, new members</p><ul><li>can write only a number of topics and replies in 24 hours,</li><li>can not post links or images from other sites (in posts, edits and the signature),</li><li>can not send private messages,</li><li>can not upload attachments.</li></ul><p>When you hit a limit, the forum tells you so, e.g. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> The limits end by themselves, you do not have to do anything. Until then, moderators see the badge <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> next to your posts in the moderation queue.</p>"
+                },
+                {
+                    "@tag": "NEWMEMBERSTITLE",
+                    "#text": "Limits for New Members"
+                },
+                {
                     "@tag": "NEWPOSTSCONTENT",
-                    "#text": "<p>Members find the new posts of all forums in <strong>[[TOOLBAR.MYTOPICS]]</strong> in the user menu. The page has five tabs:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - the topics with new posts since your last visit.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - the topics with posts you have not read yet (of the last month, choose another time with the filter); the button <strong>[[MYTOPICS.UNREADTOPICS]]</strong> on the start page opens this list. A topic opens at its first unread post.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - the topics without a reply yet.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - the topics you watch.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - the topics you started.</li>\r\n</ul>\r\n<p>With the time filter you choose the period, e.g. the last hour, the last week or all topics. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marks all topics as read.</p>\r\n<p>The <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> on the start page show the latest posts of all forums, for guests too.</p>"
+                    "#text": "<p>Members find the new posts of all forums in <strong>[[TOOLBAR.MYTOPICS]]</strong> in the user menu. The page has five tabs:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - the topics with new posts since your last visit.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - the topics with posts you have not read yet (of the last month, choose another time with the filter); the button <strong>[[MYTOPICS.UNREADTOPICS]]</strong> on the start page opens this list. A topic opens at its first unread post.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - the topics without a reply yet.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - the topics you watch.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - the topics you started.</li>\r\n</ul>\r\n<p>With the time filter you choose the period, e.g. the last hour, the last week or all topics. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marks all topics as read.</p>\r\n<h3 class=\"h6 mt-3\">Marking a topic as unread</h3>\r\n<p>Like in a mail program, you can mark a topic as unread again to come back to it later:</p>\r\n<ul>\r\n<li><strong>[[POSTS.MARK_UNREAD]]</strong> in the menu of a post (also in the right-click menu) - this post and the posts after it are unread.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> in <strong>[[POSTS.TOOLS]]</strong> of the topic - all posts of the topic are unread.</li>\r\n<li>The envelope icon of a read topic in the topic list of a forum or in <strong>[[TOOLBAR.MYTOPICS]]</strong> - the same, without leaving the list.</li>\r\n</ul>\r\n<p>The topic is listed in <strong>[[MYTOPICS.UNREADTOPICS]]</strong> again and opens at the first unread post.</p>\r\n<p>The <strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> on the start page show the latest posts of all forums, for guests too.</p>"
                 },
                 {
                     "@tag": "NEWPOSTSTITLE",
@@ -13127,6 +13760,14 @@
                 {
                     "@tag": "NORESULTS",
                     "#text": "No Results found."
+                },
+                {
+                    "@tag": "PASSKEYSCONTENT",
+                    "#text": "<p>A passkey signs you in without a password: with the fingerprint, the face or the PIN of your phone or computer, or with a security key. The passkey is kept on your device (or in your password manager), the forum only stores its public part. A passkey can not be guessed, and it only works on this forum, so it can not be stolen by a fake login page either.</p><h3 class=\"h6 mt-3\">Adding a passkey</h3><ol><li>Open <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (user menu, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) and go to the card <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Enter a name for the passkey in <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>, e.g. My phone, and your current password, and click <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Confirm with your fingerprint, your face, the PIN of the device or your security key.</li></ol><p>You can add a passkey for each of your devices. The list shows when each passkey was added and last used; remove the passkey of a lost or old device with <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Signing in</h3><p>Click <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> on the login page and choose your passkey. Because the passkey already checked your fingerprint, face or PIN, the forum asks for no two-factor code; only a security key without a PIN still asks for it. Your password keeps working, e.g. on a device without your passkey.</p><p class=\"text-body-secondary small\">Passkeys need a current browser. They are only offered when the forum manages the accounts itself (not when you sign in through another website or application).</p>"
+                },
+                {
+                    "@tag": "PASSKEYSTITLE",
+                    "#text": "Passkeys"
                 },
                 {
                     "@tag": "PMCONTENT",
@@ -13154,7 +13795,7 @@
                 },
                 {
                     "@tag": "POSTINGCONTENT",
-                    "#text": "<p>Open the forum the topic belongs to and click <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. If you do not see the button, you are not allowed to start topics in this forum (or you are not logged in).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - the title of the topic, it is required. While you type, the forum shows <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, maybe your question was already answered.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - an optional short description.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optional keywords, other members can find topics by their tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - only for members with this right, see <a href=\"[[help:anounce]]\">Announcements and Sticky Topics</a>.</li>\r\n<li>The message itself, in the editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> you can add a poll (<strong>[[POLLEDIT.POLLADD]]</strong>, see <a href=\"[[help:polls]]\">Polls</a>) and watch the topic (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Click <strong>[[POSTMESSAGE.PREVIEW]]</strong> to check your post, and <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> to publish it.</p>\r\n<h3 class=\"h6 mt-3\">The editor</h3>\r\n<p>Depending on the forum, the editor shows the formatting while you type, or the BB codes (short tags like <code>[b]bold[/b]</code>). The buttons of the toolbar format the text: select the text and click the button, e.g. for bold text, a link, a quote or a list. All BB codes and their result are listed in <a href=\"[[help:bbcodes]]\">BB Codes</a>.</p>\r\n<ul>\r\n<li>Type <code>@</code> and a name to mention a member, see <a href=\"[[help:mentions]]\">Mentions and Tags</a>.</li>\r\n<li>Files and images are added with the attachment button, see <a href=\"[[help:attachments]]\">Attachments and Images</a>.</li>\r\n<li>In the BB code editor, Ctrl+B, Ctrl+I and Ctrl+U format the selected text, Ctrl+Enter sends the post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Events and the calendar</h3>\n<p>With <strong>[[CALENDAR.ADD_EVENT]]</strong> in the options below the editor a new topic gets a date, e.g. a meeting or a release: the start, an optional end, <strong>[[CALENDAR.ALL_DAY]]</strong> and a location (an address or a link). The event is shown above the posts in your time zone; members say they come with <strong>[[CALENDAR.IM_GOING]]</strong>, and <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> downloads it for your calendar app. <strong>[[TOOLBAR.CALENDAR]]</strong> in the header shows the events of all forums you can read by month. The topic starter and the moderators change or remove the event when they edit the first post.</p>\n<h3 class=\"h6 mt-3\">Good to know</h3>\r\n<ul><li>While you write a topic or a reply, it is saved as a draft (not for guests). When you open the page again, the draft is restored; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> below the editor removes it. <strong>[[TOOLBAR.MYDRAFTS]]</strong> in your user menu lists all your drafts.</li>\r\n<li>Guests (if they are allowed to post) enter a name in <strong>[[POSTMESSAGE.FROM]]</strong>, it must not be the name of a member.</li>\r\n<li>To prevent spam, you have to wait a few seconds between two posts, and a post has a maximum length.</li>\r\n<li>In some forums, posts are checked by a moderator first. Your post is shown after it was approved.</li>\r\n</ul>"
+                    "#text": "<p>Open the forum the topic belongs to and click <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. If you do not see the button, you are not allowed to start topics in this forum (or you are not logged in).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - the title of the topic, it is required. While you type, the forum shows <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, maybe your question was already answered.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - an optional short description.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - optional keywords, other members can find topics by their tags.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - only for members with this right, see <a href=\"[[help:anounce]]\">Announcements and Sticky Topics</a>.</li>\r\n<li>The message itself, in the editor.</li>\r\n</ul>\r\n<p>In <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> you can add a poll (<strong>[[POLLEDIT.POLLADD]]</strong>, see <a href=\"[[help:polls]]\">Polls</a>) or an event (<strong>[[CALENDAR.ADD_EVENT]]</strong>, see <a href=\"[[help:calendar]]\">Events and Calendar</a>) and watch the topic (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Click <strong>[[POSTMESSAGE.PREVIEW]]</strong> to check your post, and <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> to publish it.</p>\r\n<h3 class=\"h6 mt-3\">The editor</h3>\r\n<p>Depending on the forum, the editor shows the formatting while you type, or the BB codes (short tags like <code>[b]bold[/b]</code>). The buttons of the toolbar format the text: select the text and click the button, e.g. for bold text, a link, a quote or a list. All BB codes and their result are listed in <a href=\"[[help:bbcodes]]\">BB Codes</a>.</p>\r\n<ul>\r\n<li>Type <code>@</code> and a name to mention a member, see <a href=\"[[help:mentions]]\">Mentions and Tags</a>.</li>\r\n<li>Files and images are added with the attachment button, see <a href=\"[[help:attachments]]\">Attachments and Images</a>.</li>\r\n<li>In the BB code editor, Ctrl+B, Ctrl+I and Ctrl+U format the selected text, Ctrl+Enter sends the post.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Good to know</h3>\r\n<ul><li>While you write a topic or a reply, it is saved as a draft (not for guests). When you open the page again, the draft is restored; <strong>[[TOOLBAR.MYDRAFTS]]</strong> in your user menu lists all your drafts, see <a href=\"[[help:drafts]]\">Drafts and Scheduled Topics</a>.</li>\r\n<li>Guests (if they are allowed to post) enter a name in <strong>[[POSTMESSAGE.FROM]]</strong>, it must not be the name of a member.</li>\r\n<li>To prevent spam, you have to wait a few seconds between two posts, and a post has a maximum length. New members may have more limits, see <a href=\"[[help:newmembers]]\">Limits for New Members</a>.</li>\r\n<li>In some forums, posts are checked by a moderator first. Your post is shown after it was approved.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>In a forum about a product with versions, a new topic tells which version it applies to (<strong>[[VERSIONS.APPLIES_TO]]</strong>), the topic list and the topic show it. When a newer version comes out, a topic about an older version is marked as <strong>[[VERSIONS.OUTDATED]]</strong>: its answers may no longer apply. The starter of the topic, the author of its accepted answer and the moderators can confirm that it still applies to the current version, and a reply to an outdated topic should tell its version.</p>"
                 },
                 {
                     "@tag": "POSTINGTITLE",
@@ -13162,7 +13803,7 @@
                 },
                 {
                     "@tag": "PRIVACYCONTENT",
-                    "#text": "<p>By using the forum you agree to its rules. The <a href=\"[[page:Privacy]]\">[[RULES.TITLE]]</a> page contains the rules and the privacy policy: which personal data the forum stores, for which purposes, and your rights (e.g. to get information about your data or to have it deleted).</p>\r\n<p>The <a href=\"[[page:Cookies]]\">[[COOKIES.TITLE]]</a> lists the cookies of the forum, what they are used for and how long they are kept. When you visit the forum for the first time, a notice informs you about the cookies.</p>\r\n<p>Your profile shows only the information you enter, your e-mail address is never shown to other members. You can hide yourself from the list of active users (if the forum allows it), block private messages and e-mails, and delete your account, see <a href=\"[[help:blocking]]\">Ignoring and Blocking Users</a> and <a href=\"[[help:deleteaccount]]\">Suspending or Deleting Your Account</a>.</p>"
+                    "#text": "<p>By using the forum you agree to its rules. The <a href=\"[[page:Privacy]]\">[[RULES.TITLE]]</a> page contains the rules and the privacy policy: which personal data the forum stores, for which purposes, and your rights (e.g. to get information about your data or to have it deleted).</p>\r\n<p>The <a href=\"[[page:Cookies]]\">[[COOKIES.TITLE]]</a> lists the cookies of the forum, what they are used for and how long they are kept. When you visit the forum for the first time, a notice informs you about the cookies.</p>\r\n<p>Your profile shows only the information you enter, your e-mail address is never shown to other members. You can hide yourself from the list of active users (if the forum allows it), block private messages and e-mails, download a copy of your data and delete your account, see <a href=\"[[help:blocking]]\">Ignoring and Blocking Users</a>, <a href=\"[[help:dataexport]]\">Download Your Data</a> and <a href=\"[[help:deleteaccount]]\">Suspending or Deleting Your Account</a>.</p>"
                 },
                 {
                     "@tag": "PRIVACYTITLE",
@@ -13206,7 +13847,7 @@
                 },
                 {
                     "@tag": "REPLYINGCONTENT",
-                    "#text": "<p>To reply to a topic, click <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> above or below the posts, or <strong>[[BUTTON.BUTTON_REPLY]]</strong> below a post. The reply page shows the <strong>[[POSTMESSAGE.LAST10]]</strong> of the topic below the editor, so you can read them while you write.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>For a short answer use the quick reply box below the posts, or the <strong>[[POSTS.QUICKREPLY]]</strong> button of a post. Write your text and click <strong>[[COMMON.POST]]</strong>. For the full editor (e.g. to attach files) click <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Quoting</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> below a post starts a reply with the text of this post as a quote.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> collects several posts, also on other pages of the topic. Then click <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> on one of them, the reply quotes all collected posts.</li>\r\n<li>To quote only a part, select the text in the post, right-click it and choose <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>A quote shows who wrote it above the text, the icon next to the name opens the quoted post. A quote in a quote in a quote is folded: click its title to show it.</li>\r\n</ul>\r\n<p>Shorten long quotes to the part you answer to. The quoted member is notified.</p>\r\n<p>You can only reply if you are allowed to in this forum, and not in a locked topic. Guests can reply only if the forum allows it. Some forums lock their topics automatically after some days without a new post, or some days after they were solved.</p>"
+                    "#text": "<p>To reply to a topic, click <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> above or below the posts, or <strong>[[BUTTON.BUTTON_REPLY]]</strong> below a post. The reply page shows the <strong>[[POSTMESSAGE.LAST10]]</strong> of the topic below the editor, so you can read them while you write.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>For a short answer use the quick reply box below the posts, or the <strong>[[POSTS.QUICKREPLY]]</strong> button of a post. Write your text and click <strong>[[COMMON.POST]]</strong>. For the full editor (e.g. to attach files) click <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Quoting</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> below a post starts a reply with the text of this post as a quote.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> collects several posts, also on other pages of the topic. Then click <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> on one of them, the reply quotes all collected posts.</li>\r\n<li>To quote only a part, select the text in the post, right-click it and choose <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>A quote shows who wrote it above the text, the icon next to the name opens the quoted post. A quote in a quote in a quote is folded: click its title to show it.</li>\r\n</ul>\r\n<p>Shorten long quotes to the part you answer to. The quoted member is notified.</p>\r\n<p>You can only reply if you are allowed to in this forum, and not in a locked topic. Guests can reply only if the forum allows it. Some forums lock their topics automatically after some days without a new post, or some days after they were solved.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>A reply to a post (with the reply or quote button of the post) or a quote of a post shows <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> with the name of the author above its text. Posts that reply to or quote each other are a conversation: <strong>[[CONVERSATION.SHOW]]</strong> with the number of its posts opens only these posts, each reply below the post it answers, and the <strong>[[CONVERSATION.REPLY_MAP]]</strong> above them lists who answered whom. The replies to the first post of the topic are not a conversation.</p><p>A mention of a member (@name) answers the last post of that member before it.</p>"
                 },
                 {
                     "@tag": "REPLYINGTITLE",
@@ -13254,7 +13895,7 @@
                 },
                 {
                     "@tag": "SUBSCRIPTIONSCONTENT",
-                    "#text": "<p>When you watch a topic or a forum, you are notified about new posts: in the notifications of the forum, and (depending on your <a href=\"[[help:mailsettings]]\">notification preferences</a>) by e-mail and push notification.</p>\r\n<ul>\r\n<li><strong>A topic:</strong> click <strong>[[POSTS.TOOLS]]</strong> below the title of the topic and <strong>[[POSTS.WATCHTOPIC]]</strong>. You can also switch on <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> when you write a post.</li>\r\n<li><strong>A forum:</strong> click <strong>[[TOPICS.WATCHFORUM]]</strong> in the bar above the topic list. You are notified about new topics in this forum.</li>\r\n<li><strong>All forums:</strong> click <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> on the start page.</li>\r\n</ul>\r\n<p>To stop watching, click <strong>[[POSTS.UNWATCHTOPIC]]</strong> or <strong>[[TOPICS.UNWATCHFORUM]]</strong>. In <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> you find all <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> and <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, select some and click <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> to stop watching them.</p>"
+                    "#text": "<p>When you watch a topic or a forum, you are notified about new posts: in the notifications of the forum, and (depending on your <a href=\"[[help:mailsettings]]\">notification preferences</a>) by e-mail and push notification.</p>\r\n<ul>\r\n<li><strong>A topic:</strong> click <strong>[[POSTS.TOOLS]]</strong> below the title of the topic and <strong>[[POSTS.WATCHTOPIC]]</strong>. You can also switch on <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> when you write a post.</li>\r\n<li><strong>A forum:</strong> click <strong>[[TOPICS.WATCHFORUM]]</strong> in the bar above the topic list. You are notified about new topics in this forum.</li>\r\n<li><strong>All forums:</strong> click <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> on the start page.</li>\r\n</ul>\r\n<p>To stop watching, click <strong>[[POSTS.UNWATCHTOPIC]]</strong> or <strong>[[TOPICS.UNWATCHFORUM]]</strong>. In <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> you find all <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> and <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, select some and click <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> to stop watching them.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>While you are signed in and online, your browser keeps a copy of the topics you watch (the ones with the newest posts), so you can read them without a connection: open a topic as usual, or any page of the forum to get the list of the saved topics. You can also save any other topic with <strong>[[OFFLINE.SAVE]]</strong> in its tools. A text you write while you are offline stays on your device and is saved as a draft as soon as you are online again; you post it from your drafts. When you sign out, the saved topics are removed from the browser.</p>"
                 },
                 {
                     "@tag": "SUBSCRIPTIONSTITLE",
@@ -13266,7 +13907,7 @@
                 },
                 {
                     "@tag": "THANKSCONTENT",
-                    "#text": "<h3 class=\"h6\">Reactions</h3>\r\n<p>With a reaction you show the author of a post that you like it, without writing a reply. Click the smiley button (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) below a post and choose <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> or <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Click your reaction again to remove it, or another one to change it.</li>\r\n<li>The reactions of a post are shown with their numbers, move the mouse over them to see who reacted.</li>\r\n<li>You cannot react to your own posts, to deleted posts and in locked topics.</li>\r\n<li>The author is notified, and the reactions are counted in the profile (thanks given and received).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputation</h3>\r\n<p>If the forum uses the reputation system, the reputation of a member is shown as a bar in the profile. Members with enough reputation themselves can add (+1) or remove (-1) reputation of another member in the user menu of a post.</p>\r\n<h3 class=\"h6 mt-3\">The answer to a question</h3>\r\n<p>The member who started a topic can mark the reply that answered the question with <strong>[[POSTS.MARK_ANSWER]]</strong>. The post gets an answer badge, so other readers find the solution quickly.</p>"
+                    "#text": "<h3 class=\"h6\">Reactions</h3>\r\n<p>With a reaction you show the author of a post that you like it, without writing a reply. Click the smiley button (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) below a post and choose <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> or <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Click your reaction again to remove it, or another one to change it.</li>\r\n<li>The reactions of a post are shown with their numbers, move the mouse over them to see who reacted.</li>\r\n<li>You cannot react to your own posts, to deleted posts and in locked topics.</li>\r\n<li>The author is notified, and the reactions are counted in the profile (thanks given and received).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputation</h3>\r\n<p>If the forum uses the reputation system, the reputation of a member is shown as a bar in the profile. Members with enough reputation themselves can add (+1) or remove (-1) reputation of another member in the user menu of a post.</p>\r\n<h3 class=\"h6 mt-3\">The answer to a question</h3>\r\n<p>The member who started a topic can mark the reply that answered the question with <strong>[[POSTS.MARK_ANSWER]]</strong>. The post gets an answer badge, so other readers find the solution quickly.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>The members whose replies were accepted most often as the answer and whose posts got the most reactions of other members in a forum in the last 12 months are the experts of the forum (an accepted answer counts as much as five reactions). Their posts in the forum have the badge <strong>[[EXPERTS.EXPERT]]</strong>, they are listed below the topics of the forum, and the profile of a member shows under <strong>[[EXPERTS.KNOWN_FOR]]</strong> the forums with the accepted answers and reactions of the member.</p>"
                 },
                 {
                     "@tag": "THANKSTITLE",
@@ -13274,7 +13915,7 @@
                 },
                 {
                     "@tag": "THREADOPTCONTENT",
-                    "#text": "<p>The bar below the title of a topic contains the tools of the topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sends a link to the topic to someone by e-mail (members only).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copies the address of the topic, e.g. to link it on another website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - you are notified about new replies, see <a href=\"[[help:subscriptions]]\">Watching Topics and Forums</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - shows the topic in a version for printing.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - the feed of the topic, if the forum offers feeds, see <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>To save a single post for later, click the bookmark icon next to the number of the post (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> in your user menu lists the bookmarked posts; you can add a note to each one or remove it there.</p>\r\n<p>Moderators also see <strong>[[POSTS.MANAGE_TOPIC]]</strong> to move, lock or delete the topic, see <a href=\"[[help:moderating]]\">Moderator Guide</a>.</p>"
+                    "#text": "<p>The bar below the title of a topic contains the tools of the topic:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - sends a link to the topic to someone by e-mail (members only).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - copies the address of the topic, e.g. to link it on another website.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - you are notified about new replies, see <a href=\"[[help:subscriptions]]\">Watching Topics and Forums</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - all posts of the topic are unread again, see <a href=\"[[help:newposts]]\">Viewing New Posts</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - shows the topic in a version for printing.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - the feed of the topic, if the forum offers feeds, see <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>To save a single post for later, click the bookmark icon next to the number of the post, see <a href=\"[[help:bookmarks]]\">Bookmarks</a>.</p>\r\n<p>Moderators also see <strong>[[POSTS.MANAGE_TOPIC]]</strong> to move, lock, merge, split or delete the topic, see <a href=\"[[help:moderating]]\">Moderator Guide</a>.</p>"
                 },
                 {
                     "@tag": "THREADOPTTITLE",
@@ -13285,8 +13926,24 @@
                     "#text": "SpinYaff Help"
                 },
                 {
+                    "@tag": "WARNINGSCONTENT",
+                    "#text": "<p>When a post breaks the rules of the forum, a moderator can warn its author. A warning has a reason and points.</p><h3 class=\"h6 mt-3\">When you receive a warning</h3><ul><li>The post shows the warning with its reason, only to you and the moderators.</li><li>Usually you also get a private message with the reason, the points and how many active warning points you have now.</li><li>The points count for a number of days (the message says how many), then the warning expires; some warnings never expire.</li></ul><p>When your active points reach the limit of the forum, your account is suspended for some days: you can not use the forum until then, and you get an e-mail about it. Read the rules of the forum (see <a href=\"[[help:privacy]]\">Privacy, Cookies and Rules</a>) and contact the moderator by private message if you have questions about a warning.</p><h3 class=\"h6 mt-3\">For moderators</h3><p>Choose <strong>[[WARNUSER.TITLE]]</strong> in the menu of the post and fill in the form:</p><ul><li><strong>[[WARNUSER.REASON]]</strong> - why the member is warned, the member sees it.</li><li><strong>[[WARNUSER.POINTS]]</strong> - how serious the warning is.</li><li><strong>[[WARNUSER.EXPIRE_DAYS]]</strong> - when the warning expires; 0: the points always count.</li><li><strong>[[WARNUSER.SEND_MESSAGE]]</strong> - the member gets the reason and the points in a private message from you.</li></ul><p>The page also shows the earlier warnings of the member with the active points and how many points suspend the member; a warning can be removed there, then its points no longer count.</p><p>Guests, administrators and yourself can not be warned, other moderators only by administrators. The points that suspend a member, the days of the suspension and the default days of the points are set by the administrator.</p>"
+                },
+                {
+                    "@tag": "WARNINGSTITLE",
+                    "#text": "Warnings"
+                },
+                {
                     "@tag": "WELCOME",
                     "#text": "Here you can find answers to questions about how the board works. Use the links on the left or the search box below to find what you are looking for. "
+                },
+                {
+                    "@tag": "WIKICONTENT",
+                    "#text": "<p>A wiki post can be edited by every member who can reply in the forum, not only by its author. It is made for texts the members keep up to date together, e.g. a list of links, a guide, a FAQ or the results of a discussion.</p><h3 class=\"h6 mt-3\">Making a wiki post</h3><p>The author of a post or a moderator opens the menu of the post (the three dots at its top right) and chooses <strong>[[POSTS.WIKI_MAKE]]</strong>. The post shows the badge <strong>[[POSTS.WIKI]]</strong>. <strong>[[POSTS.WIKI_REMOVE]]</strong> in the same menu makes it a normal post again.</p><h3 class=\"h6 mt-3\">Editing a wiki post</h3><p>Choose <strong>[[BUTTON.BUTTON_EDIT]]</strong> in the menu of the post, like for your own posts, see <a href=\"[[help:editdelete]]\">Editing and Deleting Posts</a>. The time limit for editing own posts does not apply, but a wiki post can not be edited in a locked topic or forum. The post shows the name of the member who edited it last, and every version is kept in the <a href=\"[[help:history]]\">message history</a>, so a moderator can restore an earlier one.</p><p>The subject and the tags of the topic stay with the topic starter and the moderators, other members only change the text of the post.</p>"
+                },
+                {
+                    "@tag": "WIKITITLE",
+                    "#text": "Wiki Posts"
                 },
                 {
                     "@tag": "WRITINGTOPICS",
@@ -13380,12 +14037,28 @@
             "@name": "INFO",
             "Resource": [
                 {
+                    "@tag": "404_HEADER",
+                    "#text": "Page not found"
+                },
+                {
                     "@tag": "404_TITLE",
                     "#text": "Oops! The page you're looking for doesn't exist."
                 },
                 {
+                    "@tag": "429_HEADER",
+                    "#text": "Too many requests"
+                },
+                {
+                    "@tag": "429_TITLE",
+                    "#text": "You sent too many requests in a short time. Please wait a minute and try again."
+                },
+                {
 	                "@tag": "ACCESSDENIED",
 	                "#text": "You tried to enter an area where you didn't have access."
+                },
+                {
+                    "@tag": "BACK_TO_FORUM",
+                    "#text": "Back to the forum"
                 },
                 {
                     "@tag": "CONTINUE",
@@ -13466,6 +14139,10 @@
                 {
                     "@tag": "TITLE_SUSPENDED",
                     "#text": "Suspended"
+                },
+                {
+                    "@tag": "TRY_AGAIN",
+                    "#text": "Try again"
                 }
             ]
         },
@@ -13935,6 +14612,10 @@
             "@name": "MESSAGEHISTORY",
             "Resource": [
                 {
+                    "@tag": "CHANGES_SINCE",
+                    "#text": "The changes since you saw the post on {0}."
+                },
+                {
                     "@tag": "COMPARE_TITLE",
                     "#text": "Message Edit History Post Comparison"
                 },
@@ -14353,6 +15034,223 @@
             ]
         },
         {
+            "@name": "MODERATION_LOG",
+            "Resource": [
+                {
+                    "@tag": "ACCEPT",
+                    "#text": "Accept"
+                },
+                {
+                    "@tag": "ACCEPTED_DONE",
+                    "#text": "The appeal was accepted."
+                },
+                {
+                    "@tag": "ACTION_DELETEPOST",
+                    "#text": "Deleted a post in {0}"
+                },
+                {
+                    "@tag": "ACTION_DELETETOPIC",
+                    "#text": "Deleted the topic {0}"
+                },
+                {
+                    "@tag": "ACTION_EDITPOST",
+                    "#text": "Edited a post in {0}"
+                },
+                {
+                    "@tag": "ACTION_LOCKTOPIC",
+                    "#text": "Locked the topic {0}"
+                },
+                {
+                    "@tag": "ACTION_MERGETOPIC",
+                    "#text": "Merged the topic {0} into {1}"
+                },
+                {
+                    "@tag": "ACTION_MOVEPOST",
+                    "#text": "Moved a post from {0} to {1}"
+                },
+                {
+                    "@tag": "ACTION_MOVETOPIC",
+                    "#text": "Moved the topic {0} to the forum {1}"
+                },
+                {
+                    "@tag": "ACTION_RESTOREPOST",
+                    "#text": "Restored a post in {0}"
+                },
+                {
+                    "@tag": "ACTION_SPLITTOPIC",
+                    "#text": "Moved posts from {0} to {1}"
+                },
+                {
+                    "@tag": "ACTION_SUSPEND",
+                    "#text": "Suspended until {1}"
+                },
+                {
+                    "@tag": "ACTION_UNLOCKTOPIC",
+                    "#text": "Unlocked the topic {0}"
+                },
+                {
+                    "@tag": "ACTION_UNSUSPEND",
+                    "#text": "Ended the suspension"
+                },
+                {
+                    "@tag": "ACTION_WARN",
+                    "#text": "Warned for a post in {0} ({1} points)"
+                },
+                {
+                    "@tag": "ALL",
+                    "#text": "All"
+                },
+                {
+                    "@tag": "ANSWER",
+                    "#text": "Answer"
+                },
+                {
+                    "@tag": "ANSWER_HELP",
+                    "#text": "The member reads your answer. It is needed to reject an appeal."
+                },
+                {
+                    "@tag": "ANSWER_MISSING",
+                    "#text": "Please write an answer to reject the appeal."
+                },
+                {
+                    "@tag": "APPEAL",
+                    "#text": "Appeal"
+                },
+                {
+                    "@tag": "APPEALS_INFO",
+                    "#text": "Members appealed against these decisions. Read the appeal, then accept or reject it: the member gets a notification with your answer. Appeals against your own decisions are decided by another moderator or an administrator."
+                },
+                {
+                    "@tag": "APPEALS_TITLE",
+                    "#text": "Appeals"
+                },
+                {
+                    "@tag": "APPEAL_ACCEPTED",
+                    "#text": "Appeal accepted"
+                },
+                {
+                    "@tag": "APPEAL_BUTTON",
+                    "#text": "Appeal"
+                },
+                {
+                    "@tag": "APPEAL_CLOSED",
+                    "#text": "You can't appeal against this decision (anymore)."
+                },
+                {
+                    "@tag": "APPEAL_EMPTY",
+                    "#text": "Please write why the decision was wrong."
+                },
+                {
+                    "@tag": "APPEAL_HELP",
+                    "#text": "Another moderator reads your appeal and decides. You can appeal only once."
+                },
+                {
+                    "@tag": "APPEAL_INFO",
+                    "#text": "If a decision about your post, topic or account was wrong, you can appeal against it within {0} days: another moderator looks at it again."
+                },
+                {
+                    "@tag": "APPEAL_LABEL",
+                    "#text": "Why was the decision wrong?"
+                },
+                {
+                    "@tag": "APPEAL_OPEN",
+                    "#text": "Appeal open"
+                },
+                {
+                    "@tag": "APPEAL_REJECTED",
+                    "#text": "Appeal rejected"
+                },
+                {
+                    "@tag": "APPEAL_SEND",
+                    "#text": "Send appeal"
+                },
+                {
+                    "@tag": "APPEAL_SENT",
+                    "#text": "Your appeal was sent. You get a notification when it is decided."
+                },
+                {
+                    "@tag": "A_MODERATOR",
+                    "#text": "A moderator"
+                },
+                {
+                    "@tag": "DECIDE",
+                    "#text": "Decide"
+                },
+                {
+                    "@tag": "NO_ACTIONS",
+                    "#text": "No moderator has done anything here yet."
+                },
+                {
+                    "@tag": "NO_ACTIONS_HEADER",
+                    "#text": "Nothing to show"
+                },
+                {
+                    "@tag": "NO_ACTIONS_MINE",
+                    "#text": "No moderator has done anything with your posts, topics or account."
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "What the moderators did with posts, topics and accounts, the newest first."
+                },
+                {
+                    "@tag": "MANUAL_NOTE",
+                    "#text": "Accepting the appeal doesn't change the post or topic: move or edit it back yourself if needed."
+                },
+                {
+                    "@tag": "MEMBER",
+                    "#text": "Member"
+                },
+                {
+                    "@tag": "MINE",
+                    "#text": "Concerning me"
+                },
+                {
+                    "@tag": "MODERATOR",
+                    "#text": "Moderator"
+                },
+                {
+                    "@tag": "NO_APPEALS",
+                    "#text": "There are no appeals for you to decide."
+                },
+                {
+                    "@tag": "NO_APPEALS_HEADER",
+                    "#text": "No open appeals"
+                },
+                {
+                    "@tag": "OPEN_APPEALS",
+                    "#text": "Open appeals"
+                },
+                {
+                    "@tag": "OTHER_APPEALS",
+                    "#text": "{0} more open appeals are decided by another moderator (your own decisions or forums you don't moderate)."
+                },
+                {
+                    "@tag": "OWN_DECISION",
+                    "#text": "Your decision"
+                },
+                {
+                    "@tag": "REASON",
+                    "#text": "Reason"
+                },
+                {
+                    "@tag": "REJECT",
+                    "#text": "Reject"
+                },
+                {
+                    "@tag": "REJECTED_DONE",
+                    "#text": "The appeal was rejected."
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Moderation Log"
+                },
+                {
+                    "@tag": "UNDO_NOTE",
+                    "#text": "Accepting the appeal undoes the decision: the post or topic is restored, the topic unlocked, the warning removed or the suspension ended."
+                }
+            ]
+        },
+        {
             "@name": "MOVEMESSAGE",
             "Resource": [
                 {
@@ -14633,6 +15531,51 @@
             ]
         },
         {
+            "@name": "OFFLINE",
+            "Resource": [
+                {
+                    "@tag": "COPY",
+                    "#text": "You are offline: this is the copy saved on {0}."
+                },
+                {
+                    "@tag": "INFO",
+                    "#text": "You are offline. These topics are saved on this device:"
+                },
+                {
+                    "@tag": "KEPT",
+                    "#text": "You are offline: the text is kept on this device and saved as a draft when you are online again."
+                },
+                {
+                    "@tag": "REMOVE",
+                    "#text": "Remove from this device"
+                },
+                {
+                    "@tag": "REMOVED",
+                    "#text": "The topic was removed from this device."
+                },
+                {
+                    "@tag": "RETRY",
+                    "#text": "Try again"
+                },
+                {
+                    "@tag": "SAVE",
+                    "#text": "Save for reading offline"
+                },
+                {
+                    "@tag": "SAVED",
+                    "#text": "The topic is saved on this device: you can read it without a connection."
+                },
+                {
+                    "@tag": "SYNCED",
+                    "#text": "The text you wrote offline is saved as a draft now (My Drafts)."
+                },
+                {
+                    "@tag": "TITLE",
+                    "#text": "Saved for reading offline"
+                }
+            ]
+        },
+        {
             "@name": "SPLITTOPIC",
             "Resource": [
                 {
@@ -14784,6 +15727,10 @@
                 {
                     "@tag": "SEND_TT",
                     "#text": "Send (Enter), a new line with Shift+Enter"
+                },
+                {
+                    "@tag": "SEND_HINT",
+                    "#text": "Enter to send, Shift+Enter for a new line"
                 }
             ]
         },
@@ -15105,6 +16052,10 @@
                     "#text": "Visit {0}'s Blog"
                 },
                 {
+                    "@tag": "CHANGED_SINCE_VISIT",
+                    "#text": "Changed since your last visit to this topic ({0})."
+                },
+                {
                     "@tag": "CHOICE",
                     "#text": "Choice"
                 },
@@ -15345,6 +16296,10 @@
                     "#text": "Quick Reply"
                 },
                 {
+                    "@tag": "QUOTE_CHANGED",
+                    "#text": "The post of {0} quoted here was changed after this reply ({1})."
+                },
+                {
                     "@tag": "RANK",
                     "#text": "Rank"
                 },
@@ -15375,6 +16330,10 @@
                 {
                     "@tag": "SHARE_TOOLTIP",
                     "#text": "Share this topic: copy its link or send it by email."
+                },
+                {
+                    "@tag": "SHOW_CHANGES",
+                    "#text": "Show changes"
                 },
                 {
                     "@tag": "SIMILAR_TOPICS",
@@ -16607,6 +17566,10 @@
                     "#text": "by"
                 },
                 {
+                    "@tag": "CORRECTED",
+                    "#text": "No results found for \"{0}\". Showing results for \"{1}\"."
+                },
+                {
                     "@tag": "KEYWORDS",
                     "#text": "Keyword(s)"
                 },
@@ -16665,6 +17628,14 @@
                 {
                     "@tag": "SEARCH_TITLEORBOTH",
                     "#text": "Search entire Posts or Titles only"
+                },
+                {
+                    "@tag": "SORT_NEWEST",
+                    "#text": "Newest first"
+                },
+                {
+                    "@tag": "SORT_RELEVANCE",
+                    "#text": "Relevance"
                 },
                 {
                     "@tag": "TITLE",
@@ -16861,12 +17832,28 @@
             "@name": "NOTIFICATION",
             "Resource": [
                 {
+                    "@tag": "APPEAL_ACCEPTED_MSG",
+                    "#text": "Your appeal was accepted: {0}"
+                },
+                {
+                    "@tag": "APPEAL_REJECTED_MSG",
+                    "#text": "Your appeal was rejected: {0}"
+                },
+                {
                     "@tag": "EMPTY_HEADER",
                     "#text": "No notifications"
                 },
                 {
                     "@tag": "EMPTY_MESSAGE",
                     "#text": "Mentions, quotes, thanks and replies to watched topics are shown here."
+                },
+                {
+                    "@tag": "MODERATION",
+                    "#text": "Moderation"
+                },
+                {
+                    "@tag": "MODERATION_MSG",
+                    "#text": "Moderation: {0}"
                 },
                 {
                     "@tag": "SHOW_ALL",
@@ -17464,6 +18451,55 @@
                 {
                     "@tag": "YESTERDAYAT",
                     "#text": "[b]Yesterday[/b] at {0:T}"
+                }
+            ]
+        },
+        {
+            "@name": "VERSIONS",
+            "Resource": [
+                {
+                    "@tag": "ANY",
+                    "#text": "Any version"
+                },
+                {
+                    "@tag": "APPLIES_TO",
+                    "#text": "Applies to version"
+                },
+                {
+                    "@tag": "APPLIES_TO_HELP",
+                    "#text": "The version of the product the topic is about. Choose \"Any version\" when it does not depend on the version."
+                },
+                {
+                    "@tag": "CONFIRM",
+                    "#text": "Still applies to {0}"
+                },
+                {
+                    "@tag": "CONFIRMED",
+                    "#text": "The topic now applies to version {0}."
+                },
+                {
+                    "@tag": "CONFIRM_HELP",
+                    "#text": "Confirms that the topic and its answers also apply to version {0}"
+                },
+                {
+                    "@tag": "OUTDATED",
+                    "#text": "Outdated"
+                },
+                {
+                    "@tag": "OUTDATED_HELP",
+                    "#text": "Applies to version {0}, the current version is {1}"
+                },
+                {
+                    "@tag": "OUTDATED_INFO",
+                    "#text": "This topic is about version {0}, the current version is {1}: the answers may no longer apply."
+                },
+                {
+                    "@tag": "REPLY_INFO",
+                    "#text": "This topic is about version {0}, the current version is {1}. Please tell which version your answer applies to."
+                },
+                {
+                    "@tag": "VERSION_HELP",
+                    "#text": "Applies to version {0}"
                 }
             ]
         },

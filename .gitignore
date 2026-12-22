@@ -123,6 +123,7 @@ yafsrc/SpinYaff/appsettings.Development.json
 yafsrc/YAF.NET-Core.slnx
 /yafsrc/SpinYaff/.vs
 /yafsrc/SpinYaff/wwwroot/Search_Data
+/yafsrc/SpinYaff/App_Data/Search_Data
 /yafsrc/SpinYaff/wwwroot/uploads
 yafsrc/SpinYaff/yafnet.db
 yafsrc/SpinYaff/yarn.lock

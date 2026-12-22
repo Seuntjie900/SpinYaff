@@ -87,6 +87,17 @@
 <div class="info-page team-page">
     <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
         <h2 class="h4 mb-0">@Html.Icon("users")@Html.LocalizedText("TEAM", "TITLE")</h2>
+        @if (Model.PageBoardContext.IsAdmin || Model.PageBoardContext.IsModeratorInAnyForum
+             || Model.Get<IPermissions>().Check(Model.PageBoardContext.BoardSettings.ShowModerationLogTo))
+        {
+            <a asp-page="@ForumPages.ModerationLog.GetPageName()"
+               button-style="OutlineSecondary"
+               button-size="Small"
+               Icon="scale-balanced"
+               id="ModerationLogLink"
+               text-localized-page="MODERATION_LOG"
+               text-localized-tag="TITLE"></a>
+        }
     </div>
 
     <section class="mb-4" id="TeamAdmins">
@@ -105,7 +116,7 @@
                             <div class="flex-grow-1 min-w-0">
                                 <div class="fw-semibold text-break">@Html.UserLink(user)</div>
                                 <div class="small text-body-secondary">
-                                    @Html.Icon("comments")@Html.LocalizedText("TEAM", "FORUMS_ALL")
+                                    @Html.Icon("layer-group")@Html.LocalizedText("TEAM", "FORUMS_ALL")
                                 </div>
                             </div>
                         </div>
@@ -154,7 +165,7 @@
                                 <form method="post">
                                     <label class="visually-hidden" for="CompleteMods_@(index)__SelectedForumId">@Html.LocalizedText("FORUMS")</label>
                                     <select asp-for="@Model.CompleteMods[index].SelectedForumId" class="select2-image-select" asp-list="@modForums"
-                                            icon-item="comments"
+                                            icon-item="layer-group"
                                             onchange="this.form.submit();"
                                             placeholder="@placeHolder">
                                     </select>

@@ -216,7 +216,7 @@ internal partial class Album
     /// Checks the uploaded files, every file has to be an image.
     /// </summary>
     /// <param name="files">The files.</param>
-    /// <returns>Null when all files are valid, otherwise the failure (without a text for an empty or a text file).</returns>
+    /// <returns>Null when all files are valid, otherwise the failure (without a text for a file without a name).</returns>
     private ServiceResult CheckValidFiles(IReadOnlyList<IFormFile> files)
     {
         var invalid = ServiceResult.FailText(null);
@@ -225,12 +225,7 @@ internal partial class Album
         {
             var filePath = item.FileName.Trim();
 
-            if (filePath.IsNotSet() || item.Length == 0)
-            {
-                return invalid;
-            }
-
-            if (item.ContentType.Contains("text", StringComparison.CurrentCultureIgnoreCase))
+            if (filePath.IsNotSet())
             {
                 return invalid;
             }
@@ -245,6 +240,12 @@ internal partial class Album
             if (Array.IndexOf(imageExtensions, extension) == -1)
             {
                 return ServiceResult.Fail("EDIT_ALBUMIMAGES", "FILEERROR", this.unicodeEncoder.XSSEncode(extension));
+            }
+
+            // an empty file or a text file with the name of an image (the page was shown again without a message)
+            if (item.Length == 0 || item.ContentType.Contains("text", StringComparison.CurrentCultureIgnoreCase))
+            {
+                return ServiceResult.Fail("EDIT_AVATAR", "INVALID_FILE");
             }
         }
 
@@ -308,14 +309,12 @@ internal partial class Album
                 filename = filename[(pos + 1)..];
             }
 
-            // filename can be only 255 characters long (due to table column)
-            if (filename.Length > 255)
-            {
-                filename = filename[^255..];
-            }
+            // the file is saved as "{user}.{album}.{name}.yafalbum": a file name has at most 255 characters (a long
+            // name failed with an error, it was only cut to the 255 characters of the table column)
+            var maxLength = 255 - $"{actor.UserId}.{albumId.Value}.".Length - ".yafalbum".Length;
 
             // the file of an image with the same name (a phone names every photo "image.jpg") would be overwritten
-            filename = this.UniqueFileName(albumId.Value, filename);
+            filename = this.UniqueFileName(albumId.Value, filename, maxLength);
 
             // verify the size of the attachment
             if (boardSettings.AlbumImagesSizeMax > 0 && file.Length > boardSettings.AlbumImagesSizeMax)
@@ -323,16 +322,7 @@ internal partial class Album
                 return (albumId, ServiceResult.Fail(new ServiceError("EDIT_ALBUMIMAGES", "ERROR_TOOBIG", []), MessageTypes.danger));
             }
 
-            long allStats;
-
-            try
-            {
-                allStats = this.GetRepository<UserAlbumImage>().CountAlbumImages(albumId.Value);
-            }
-            catch (Exception)
-            {
-                allStats = 0;
-            }
+            var allStats = this.GetRepository<UserAlbumImage>().CountAlbumImages(albumId.Value);
 
             // Images count. If we reached limit then we exit.
             if (allStats >= usrAlbumImagesAllowed)
@@ -364,8 +354,9 @@ internal partial class Album
     /// </summary>
     /// <param name="albumId">The album id.</param>
     /// <param name="filename">The file name.</param>
+    /// <param name="maxLength">The maximum length of the file name.</param>
     /// <returns>The unique file name.</returns>
-    private string UniqueFileName(int albumId, string filename)
+    private string UniqueFileName(int albumId, string filename, int maxLength)
     {
         var taken = this.GetRepository<UserAlbumImage>().Get(i => i.AlbumID == albumId)
             .Select(i => i.FileName).ToHashSet(StringComparer.OrdinalIgnoreCase);
@@ -373,7 +364,11 @@ internal partial class Album
         var name = Path.GetFileNameWithoutExtension(filename);
         var extension = Path.GetExtension(filename);
 
-        var unique = filename;
+        // a long name is cut, the extension stays
+        extension = extension[..Math.Min(extension.Length, maxLength / 2)];
+        name = name[..Math.Max(0, Math.Min(name.Length, maxLength - extension.Length))];
+
+        var unique = $"{name}{extension}";
 
         var number = 2;
 
@@ -381,7 +376,7 @@ internal partial class Album
         {
             var suffix = $" ({number}){extension}";
 
-            unique = $"{name[..Math.Max(0, Math.Min(name.Length, 255 - suffix.Length))]}{suffix}";
+            unique = $"{name[..Math.Max(0, Math.Min(name.Length, maxLength - suffix.Length))]}{suffix}";
 
             number++;
         }

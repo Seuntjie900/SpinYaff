@@ -199,8 +199,7 @@ internal class Localization : ILocalization
     {
         this.LoadTranslation();
 
-        this.localizer.SetPage(page);
-        return this.localizer.GetNodesUsingQuery(predicate);
+        return this.localizer.GetNodesUsingQuery(page, predicate);
     }
 
     /// <summary>
@@ -292,6 +291,12 @@ internal class Localization : ILocalization
                     $"Missing Translation For {page.ToUpper()}.{tag.ToUpper()}");
 
             return $"[{page.ToUpper()}.{tag.ToUpper()}]";
+        }
+
+        // most texts have no tags: the regular expressions cost a fifth of the time of a page
+        if (!localizedText.Contains('['))
+        {
+            return localizedText;
         }
 
         localizedText = BeginNoParseRegex.Replace(localizedText, "<strong>");
@@ -416,14 +421,13 @@ internal class Localization : ILocalization
     {
         this.LoadTranslation();
 
-        this.localizer.SetPage(page);
-        this.localizer.GetText(tag, out var localizedText);
+        // the localizers are shared by all requests: the page is passed with each text
+        var localizedText = this.localizer.GetText(page, tag);
 
         // the english text if it is not translated (without the brackets GetText adds to it)
         if (localizedText == null && this.defaultLocale != null)
         {
-            this.defaultLocale.SetPage(page);
-            this.defaultLocale.GetText(tag, out localizedText);
+            localizedText = this.defaultLocale.GetText(page, tag);
         }
 
         return localizedText;
@@ -640,8 +644,8 @@ internal class Localization : ILocalization
     {
         this.LoadTranslation();
 
-        this.localizer.SetPage(page);
-        this.localizer.GetText(tag, out var localizedText);
+        // the localizers are shared by all requests: the page is passed with each text
+        var localizedText = this.localizer.GetText(page, tag);
 
         // If not default language, try to use that instead
         if (localizedText != null || this.defaultLocale == null)
@@ -649,8 +653,7 @@ internal class Localization : ILocalization
             return localizedText;
         }
 
-        this.defaultLocale.SetPage(page);
-        this.defaultLocale.GetText(tag, out localizedText);
+        localizedText = this.defaultLocale.GetText(page, tag);
 
         if (localizedText != null)
         {

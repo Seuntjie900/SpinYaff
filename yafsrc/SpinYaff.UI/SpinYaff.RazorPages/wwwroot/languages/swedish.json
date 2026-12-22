@@ -83,6 +83,10 @@
             "#text": "Du har varit medlem sedan:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Mitt innehåll"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Messenger:"
           },
@@ -599,6 +603,10 @@
             "#text": "Visar listan över aktiva användare"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Kontrollerar en medlems åtkomst"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Visar åtkomstmasker"
           },
@@ -689,6 +697,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Visar forumtavlans inställningar"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Tittar på gemenskapens hälsa"
           },
           {
             "@tag": "ADMIN_DELETEFORUM",
@@ -811,6 +823,10 @@
             "#text": "Kör en SQL-fråga"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Tittar på inställningshistoriken"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Visar/redigerar skräppostloggen"
           },
@@ -889,6 +905,10 @@
           {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Ändrar lösenordet"
+          },
+          {
+            "@tag": "CONVERSATION",
+            "#text": "Läser en konversation i ett ämne"
           },
           {
             "@tag": "COOKIES",
@@ -999,8 +1019,16 @@
             "#text": "Visar redigeringshistoriken för ett inlägg"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Avgör överklaganden"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Hanterar standardsvaren"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Tittar på modereringsloggen"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1194,6 +1222,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Visningsnamn"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Administratörsroll: administrationssidorna är öppna, forumen behöver åtkomstmasker som för alla medlemmar."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Kontrollera roll"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Kontrollera medlem"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Åtkomst i {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "Kan inte ladda ner bilagor (ingen roll tillåter det)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Kan ladda ner bilagor (en roll tillåter det)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Redigera forum"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Redigera roll"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Redigera medlem"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Ges av"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Se vad en medlem eller medlemmarna i en roll kan göra i varje forum, och varför. I ett forum har en medlem alla rättigheter från åtkomstmaskerna för sina roller och från sina egna åtkomstmasker tillsammans. Klicka på ett forum för att se vilken mask som ger varje rättighet."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Låst"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "Forumet är låst: nya ämnen och svar kräver moderatoråtkomst."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "Forumet är modererat: nya inlägg väntar på godkännande av en moderator."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Ny medlem: begränsningarna för nya medlemmar gäller (Värdinställningar > Funktioner)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "Kontot är inte godkänt ännu: medlemmen kan inte logga in."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Ingen åtkomstmask ger den."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "Medlemmen har ingen roll: ingen åtkomst till något forum."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Ingen av medlemmens roller har en åtkomstmask i det här forumet och medlemmen har ingen egen mask här: forumet är osynligt för medlemmen. Ge en roll en åtkomstmask under Redigera forum."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "Rollen har ingen åtkomstmask i det här forumet: forumet är osynligt för dess medlemmar, om inte en annan roll eller en egen mask ger dem åtkomst."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Rättighet"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Kan läsa {0} av {1} forum."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Resultat"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Roll"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Roller"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Bara den här rollen: medlemmens andra roller och egna åtkomstmasker kan ge fler rättigheter."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Visa varför"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Egen åtkomstmask: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Avstängd till {0}: medlemmen kan inte skriva inlägg, svara eller skicka meddelanden."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Åtkomstkontroll"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "Kan inte ladda upp filer (ingen roll tillåter det)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Kan ladda upp filer (en roll tillåter det)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Medlem"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "Det finns ingen medlem med det här namnet."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Användarnamn eller visningsnamn"
           }
         ]
       },
@@ -2867,6 +3048,171 @@
         ]
       },
       {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Ålder"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Mindre än en dag"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 dagar"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 dagar"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 dagar"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Mer än 30 dagar"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Besvarade"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Innan: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Jämfört med de {0} dagarna innan"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} dagar"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} dagar"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Tid till första svaret"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Forum"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} tim"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Hur gemenskapen har haft det de senaste {0} dagarna jämfört med de {0} dagarna innan: de nya ämnena och om de fick svar, ämnena som fortfarande väntar på ett svar och de stamskribenter som har slutat skriva."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Stamskribenter som har slutat skriva"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Medlemmar som skrev minst {0} inlägg under de {1} dagarna innan och inget sedan dess. Ett personligt meddelande kan få dem tillbaka."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Senaste inlägg"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Senaste besök"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Medlem"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Nya medlemmar"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Nya ämnen"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Alla stamskribenter från perioden innan skriver fortfarande."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "Inga nya ämnen de senaste {0} dagarna."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Varje ämne från de senaste {0} dagarna har fått svar."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} av {1} ämnen"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Period"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Aktiva skribenter"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Inlägg innan"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Svar"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Meddelande"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Gemenskapens hälsa"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Ämnen"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Utan svar"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Ämnen utan svar efter ålder"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Öppna ämnen från hela tiden"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Väntar längst på ett första svar"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Besvarade inom 24 timmar"
+          }
+        ]
+      },
+      {
         "@name": "ADMIN_DELETEFORUM",
         "Resource": [
           {
@@ -3751,6 +4097,18 @@
           {
             "@tag": "TITLE",
             "#text": "Lägg till/redigera forum"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Produktversioner"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Versionerna av produkten som forumet handlar om, åtskilda med kommatecken, den äldsta först: den sista är den aktuella versionen. Ett nytt ämne anger vilken version det gäller; ett ämne om en äldre version markeras som inaktuellt tills dess skapare, författaren till det accepterade svaret eller en moderator bekräftar att det fortfarande gäller. Tomt: ämnena har ingen version."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "t.ex. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -4789,7 +5147,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "Du kan inte ta bort denna kategori eftersom minst ett forum är kopplat till den.\\nFör att flytta forum klickar du på \"Redigera\" och ändrar den kategori som forumet tillhör."
+            "#text": "Du kan inte ta bort denna kategori eftersom minst ett forum är kopplat till den. För att flytta forum klickar du på \"Redigera\" och ändrar den kategori som forumet tillhör."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -5218,6 +5576,14 @@
             "#text": "Antalet underforum i listan över forum."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Dagar att överklaga"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Hur många dagar en medlem kan överklaga en modereringsåtgärd (ett raderat, låst, flyttat eller redigerat inlägg eller ämne, en varning, en avstängning). En annan moderator avgör överklagandet. 0: inga överklaganden."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Processorkärnor:"
           },
@@ -5386,6 +5752,14 @@
             "#text": "Cachen har tömts."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Cachen för alla forumtavlor har tömts."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Cachen för aktuell forumtavla har tömts."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Data finns kvar i cachen under den angivna tiden. Töm en cache för att visa en ändring direkt."
           },
@@ -5406,8 +5780,12 @@
             "#text": "Inaktiverad eller den interna kontrollen: nya användares inlägg kontrolleras mot skräppostkontrollorden."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Rensa cacheminnet"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Rensa cacheminnet för alla forumtavlor"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Rensa cacheminnet för aktuell forumtavla"
           },
           {
             "@tag": "COLLAPSED",
@@ -6570,6 +6948,14 @@
             "#text": "Om aktiverat visas en notering längst ner i inlägget om inlägget har redigerats (inkl. orsak och tid)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Visa forumens experter"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Medlemmarna med flest godkända svar och reaktioner i ett forum de senaste 12 månaderna får en ”Expert”-märkning vid sina inlägg i forumet, listas under forumets ämnen och deras profil visar de forum de är kända för."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Visa rutan Gå till forum:"
           },
@@ -6632,6 +7018,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "Ska användarens medaljer visas på ämnessidan?"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Visa modereringsloggen för"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Vem som ser modereringsloggen (länken finns på teamsidan): vad moderatorerna har gjort med inlägg och ämnen i forumen som medlemmen kan läsa. Moderatorer ser den alltid. Varje medlem ser åtgärderna som gäller de egna inläggen och kontot och kan överklaga dem."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Visa moderatorernas namn i modereringsloggen"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Av: medlemmarna ser \"En moderator\" i stället för namnet (även i svaren på överklaganden). Moderatorer och administratörer ser alltid namnen."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -6956,6 +7358,14 @@
           {
             "@tag": "VIEWMEMBERLIST_PERMISSION_HELP",
             "#text": "Tillåt visning av medlemslistan för:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Behörigheter för utskriftsvyn:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Tillåt utskriftsvyn av ämnen (alla inlägg i ett ämne på en sida, som botar gärna använder för att läsa forumets innehåll) för:"
           },
           {
             "@tag": "VIEWPROFILE_PERMISSION",
@@ -7676,7 +8086,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "Är du säker på att du vill ändra återställningsmodellen för databasen?\\nÅtgärden kan göra databasen otillgänglig och kan ta en stund.\\nGÖR DETTA ENDAST OM DU VET VAD DU GÖR!"
+            "#text": "Är du säker på att du vill ändra återställningsmodellen för databasen? Åtgärden kan göra databasen otillgänglig och kan ta en stund. GÖR DETTA ENDAST OM DU VET VAD DU GÖR!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -8059,6 +8469,83 @@
           {
             "@tag": "TITLE",
             "#text": "Kör SQL-kod"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Efter"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Före"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "tom"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Sök"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "dold"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Historik"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Varje sparning av värdinställningarna, foruminställningarna och forummeddelandet som ändrade ett värde, de senaste först. Ångra en hel sparning eller återställ ett enskilt värde: en inställning som ändrades igen senare behåller sitt värde. Lösenord och nycklar visas inte."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Ingen ändring av en inställning matchar sökningen."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "Historiken börjar med nästa sparning av inställningarna som ändrar ett värde."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Inga ändringar ännu"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Återställ"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} inställningar fick tillbaka sitt gamla värde."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Ångrat:"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Sök efter en inställning"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Inställning"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "Inte återställda eftersom de ändrades igen senare: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Inställningshistorik"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Ångra"
           }
         ]
       },
@@ -8559,6 +9046,10 @@
         "@name": "ADMINMENU",
         "Resource": [
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Åtkomstkontroll"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Åtkomstmasker"
           },
@@ -8613,6 +9104,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Inställningar för forumtavlan"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Gemenskapens hälsa"
           },
           {
             "@tag": "ADMIN_DIGEST",
@@ -8701,6 +9196,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Kör SQL-fråga"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Inställningshistorik"
           },
           {
             "@tag": "ADMIN_SPAMLOG",
@@ -9046,6 +9545,10 @@
           {
             "@tag": "HIDDENMOD_THANKS",
             "#text": "Dolt innehåll (Du måste vara registrerad och ha fått minst {0} reaktion(er).)"
+          },
+          {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Dolt innehåll"
           },
           {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
@@ -10103,6 +10606,10 @@
             "#text": "Skicka"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Publicerad bild"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Drivs av"
           },
@@ -10141,6 +10648,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Val av sidstorlek"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Hoppa till huvudinnehållet"
           },
           {
             "@tag": "SUBMIT",
@@ -10321,6 +10832,39 @@
           {
             "@tag": "YES",
             "#text": "Ja"
+          }
+        ]
+      },
+      {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "Inläggen i ämnet {0} som svarar på eller citerar varandra, varje svar under inlägget det svarar på."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "Som svar till"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Svarskarta"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Konversation"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Alla inlägg i ämnet"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Bara de {0} inlägg som svarar på eller citerar varandra"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Konversation"
           }
         ]
       },
@@ -12009,6 +12553,10 @@
             "#text": "Hämta plats från IP-adress"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "Ingen plats hittades för IP-adressen."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Göm mig från aktiva användare"
           },
@@ -12261,7 +12809,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "Det gick inte att skicka e-post.\\n\\n{0}"
+            "#text": "Det gick inte att skicka e-post. {0}"
           },
           {
             "@tag": "MESSAGE",
@@ -12319,6 +12867,43 @@
           {
             "@tag": "WARNING",
             "#text": "Varning"
+          }
+        ]
+      },
+      {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Godkända svar: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Expert"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "En av de mest hjälpsamma medlemmarna i det här forumet de senaste 12 månaderna (godkända svar: {0}, reaktioner: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Experter i det här forumet"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "flest godkända svar och reaktioner de senaste 12 månaderna"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Känd för"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Godkända svar och reaktioner från andra medlemmar de senaste 12 månaderna. Ett forums experter har flest."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reaktioner: {0}"
           }
         ]
       },
@@ -12898,7 +13483,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Vissa ämnen är viktigare än andra:</p>\r\n<ul>\r\n<li><strong>Klistrade ämnen</strong> ligger kvar överst i ämneslistan i sitt forum, t.ex. forumets regler eller vanliga frågor.</li>\r\n<li><strong>Tillkännagivanden</strong> är viktig information, de visas också överst i ämneslistan och är märkta med en etikett.</li>\r\n</ul>\r\n<p>Vem som får skapa dem bestäms av administratören (oftast moderatorerna och administratörerna). De väljer det under <strong>[[POSTMESSAGE.PRIORITY]]</strong> när de skriver eller redigerar ämnet. Du kan svara på klistrade ämnen och tillkännagivanden precis som på alla andra ämnen, om inte ämnet är låst.</p><p>Med <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> blir ämnet ett vanligt ämne igen vid den tiden. Med <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (i alternativen för ett nytt ämne) skriver de ämnet nu och det publiceras vid vald tid; till dess finns det under <strong>[[TOOLBAR.MYDRAFTS]]</strong>, där det kan publiceras direkt, redigeras eller tas bort.</p>\r\n<h3 class=\"h6 mt-3\">Forumtillkännagivanden</h3>\r\n<p>Administratören kan även visa ett tillkännagivande på varje sida i forumet, t.ex. om ett planerat underhåll. Du kan stänga det med knappen till höger om det.</p>"
+            "#text": "<p>Vissa ämnen är viktigare än andra:</p>\r\n<ul>\r\n<li><strong>Klistrade ämnen</strong> ligger kvar överst i ämneslistan i sitt forum, t.ex. forumets regler eller vanliga frågor.</li>\r\n<li><strong>Tillkännagivanden</strong> är viktig information, de visas också överst i ämneslistan och är märkta med en etikett.</li>\r\n</ul>\r\n<p>Vem som får skapa dem bestäms av administratören (oftast moderatorerna och administratörerna). De väljer det under <strong>[[POSTMESSAGE.PRIORITY]]</strong> när de skriver eller redigerar ämnet. Du kan svara på klistrade ämnen och tillkännagivanden precis som på alla andra ämnen, om inte ämnet är låst.</p><p>Med <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> blir ämnet ett vanligt ämne igen vid den tiden, t.ex. efter ett evenemang. Med <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (i alternativen för ett nytt ämne) skriver de ämnet nu och det publiceras vid vald tid, se <a href=\"[[help:drafts]]\">Utkast och schemalagda ämnen</a>.</p>\r\n<h3 class=\"h6 mt-3\">Forumtillkännagivanden</h3>\r\n<p>Administratören kan även visa ett tillkännagivande på varje sida i forumet, t.ex. om ett planerat underhåll. Du kan stänga det med knappen till höger om det.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12937,6 +13522,14 @@
             "#text": "Ignorera och blockera användare"
           },
           {
+            "@tag": "BOOKMARKSCONTENT",
+            "#text": "<p>Bokmärken sparar enskilda inlägg till senare, t.ex. ett bra svar, en guide eller ett inlägg som du vill svara på senare. Till skillnad från att bevaka ett ämne ger ett bokmärke inga aviseringar.</p><h3 class=\"h6 mt-3\">Bokmärka ett inlägg</h3><p>Klicka på bokmärkesikonen bredvid inläggets nummer uppe till höger (<strong>[[BOOKMARKS.ADD]]</strong>). Ikonen är ifylld när inlägget är bokmärkt; ett andra klick tar bort bokmärket. Sidan laddas inte om.</p><h3 class=\"h6 mt-3\">[[BOOKMARKS.TITLE]]</h3><p><a href=\"[[page:MyBookmarks]]\"><strong>[[TOOLBAR.MYBOOKMARKS]]</strong></a> i din användarmeny visar dina bokmärkta inlägg, det senaste bokmärket först, med ämnet, forumet, författaren och början av texten. Ett klick öppnar inlägget i dess ämne.</p><ul><li>Skriv en <strong>[[BOOKMARKS.NOTE]]</strong> till ett bokmärke, t.ex. varför du sparade det, och klicka på <strong>[[BOOKMARKS.SAVE_NOTE]]</strong>.</li><li><strong>[[BOOKMARKS.REMOVE]]</strong> tar bort ett bokmärke.</li></ul><p class=\"text-body-secondary small\">Bara du ser dina bokmärken. Ett bokmärke försvinner när dess inlägg raderas, och inlägg som du inte längre kan läsa visas inte.</p>"
+          },
+          {
+            "@tag": "BOOKMARKSTITLE",
+            "#text": "Bokmärken"
+          },
+          {
             "@tag": "BUDDIESCONTENT",
             "#text": "<p>Vänskap är en koppling mellan två medlemmar. För att be en medlem bli din vän klickar du på <strong>[[BUDDY.ADDBUDDY]]</strong> i profilen eller i användarmenyn i ett inlägg. Medlemmen får en vänförfrågan och kan godkänna eller avvisa den.</p>\r\n<p>Dina vänner finns under <strong>[[TOOLBAR.BUDDIES]]</strong> i användarmenyn, på tre flikar:</p>\r\n<ul>\r\n<li><strong>[[FRIENDS.BUDDYLIST]]</strong> - dina vänner. Skicka dem ett privat meddelande eller ta bort dem från listan.</li>\r\n<li><strong>[[FRIENDS.PENDING_REQUESTS]]</strong> - andra medlemmars förfrågningar. <strong>[[FRIENDS.APPROVE]]</strong> lägger till medlemmen bland dina vänner (och dig bland medlemmens), avvisa tar bort förfrågan. <strong>[[FRIENDS.APPROVE_ALL]]</strong> godkänner alla förfrågningar på en gång.</li>\r\n<li><strong>[[FRIENDS.YOUR_REQUESTS]]</strong> - förfrågningarna som du har skickat och som ännu inte har besvarats.</li>\r\n</ul>\r\n<p>Vänner visas i din profil. De kan kontakta dig även om du blockerar privata meddelanden eller e-post, se <a href=\"[[help:blocking]]\">Ignorera och blockera användare</a>. Om du inte vill ha vänförfrågningar kan du blockera dem där också.</p>"
           },
@@ -12945,16 +13538,40 @@
             "#text": "Vänner"
           },
           {
+            "@tag": "CALENDARCONTENT",
+            "#text": "<p>Ett ämne kan ha ett evenemang, t.ex. ett möte, en release eller en deadline. Evenemangskortet ovanför inläggen visar när och var det äger rum, i din tidszon.</p><h3 class=\"h6 mt-3\">Lägga till ett evenemang</h3><p>När du startar ett nytt ämne öppnar du alternativen under redigeraren och markerar <strong>[[CALENDAR.ADD_EVENT]]</strong>:</p><ul><li><strong>[[CALENDAR.START]]</strong> och <strong>[[CALENDAR.END]]</strong> - lämna slutet tomt för ett evenemang med bara en start.</li><li><strong>[[CALENDAR.ALL_DAY]]</strong> - ett evenemang på en eller flera hela dagar, utan klockslag.</li><li><strong>[[CALENDAR.LOCATION]]</strong> - en adress eller en länk, t.ex. till ett onlinemöte.</li></ul><p>Den som startade ämnet och moderatorerna ändrar eller tar bort evenemanget när de redigerar ämnets första inlägg.</p><h3 class=\"h6 mt-3\">Delta</h3><p>Klicka på <strong>[[CALENDAR.IM_GOING]]</strong> på evenemangskortet för att tala om för de andra att du kommer, kortet listar medlemmarna som kommer; <strong>[[CALENDAR.NOT_GOING]]</strong> tar bort dig från listan igen. <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> laddar ner evenemanget som en fil till din kalenderapp (Outlook, Google Kalender, Apple Kalender, ...).</p><h3 class=\"h6 mt-3\">[[CALENDAR.TITLE]]</h3><p><a href=\"[[page:Calendar]]\"><strong>[[TOOLBAR.CALENDAR]]</strong></a> i sidhuvudet visar evenemangen i alla forum du kan läsa i en månadsvy och som en lista under den. Gå till andra månader med <strong>[[CALENDAR.PREVIOUS_MONTH]]</strong> och <strong>[[CALENDAR.NEXT_MONTH]]</strong>, ett klick på ett evenemang öppnar dess ämne. Administratören bestämmer vem som ser kalendern.</p>"
+          },
+          {
+            "@tag": "CALENDARTITLE",
+            "#text": "Evenemang och kalender"
+          },
+          {
+            "@tag": "DATAEXPORTCONTENT",
+            "#text": "<p>Du kan ladda ner en kopia av alla data som forumet sparar om dig, t.ex. för att behålla dem, för att se vad som är sparat eller för att ta dem till en annan tjänst.</p><ol><li>Öppna <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (användarmenyn, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li><li>Klicka på <strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> i kortet <strong>[[EDIT_SETTINGS.DATA_EXPORT]]</strong>.</li></ol><p>Du får en ZIP-fil. Den innehåller:</p><ul><li><code>data.json</code> - ditt konto och din profil, dina inställningar, ämnen och inlägg, privata meddelanden, bokmärken, utkast, bevakade ämnen och forum, vänner, ignorerade användare, reaktioner, röster i omröstningar, evenemang, varningar, prestationer, medaljer och nycklar (bara deras namn och datum).</li><li>Mappen <code>files</code> - dina bilagor, bilderna i dina album och din avatar.</li></ul><p>JSON är ett textformat som andra program kan läsa; du kan också öppna det med en textredigerare. Administratören ser i händelseloggen att du har laddat ner dina data, men inte innehållet.</p><p class=\"text-body-secondary small\">Förvara filen säkert, den innehåller dina privata meddelanden. För att radera ditt konto, se <a href=\"[[help:deleteaccount]]\">Stänga av eller radera ditt konto</a>.</p>"
+          },
+          {
+            "@tag": "DATAEXPORTTITLE",
+            "#text": "Ladda ner dina data"
+          },
+          {
             "@tag": "DELETEACCOUNTCONTENT",
-            "#text": "<p>Öppna <strong>[[ACCOUNT.DELETE_ACCOUNT]]</strong> i användarmenyn (<strong>[[TOOLBAR.MYSETTINGS]]</strong>). Du har två alternativ:</p>\r\n<ul>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_SUSPEND_TITLE]]</strong> - en paus: du kan inte använda ditt konto i 30 dagar, sedan fungerar det igen.</li>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_DELETE_TITLE]]</strong> - ditt konto stängs och dina inlägg raderas (andra medlemmars svar finns kvar). Du kan inte logga in längre, och det går inte att ångra.</li>\r\n</ul>\r\n<p>Bekräfta med <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> och klicka på <strong>[[COMMON.CONTINUE]]</strong>. Du loggas ut.</p>\r\n<p>Om du vill att alla dina uppgifter ska tas bort, eller har frågor om dina uppgifter, kontakta administratören, se <a href=\"[[help:privacy]]\">Integritet, cookies och regler</a>.</p>"
+            "#text": "<p>Öppna <strong>[[ACCOUNT.DELETE_ACCOUNT]]</strong> i användarmenyn (<strong>[[TOOLBAR.MYSETTINGS]]</strong>). Du har två alternativ:</p>\r\n<ul>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_SUSPEND_TITLE]]</strong> - en paus: du kan inte använda ditt konto i 30 dagar, sedan fungerar det igen.</li>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_DELETE_TITLE]]</strong> - ditt konto stängs och dina inlägg raderas (andra medlemmars svar finns kvar). Du kan inte logga in längre, och det går inte att ångra.</li>\r\n</ul>\r\n<p>Bekräfta med <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> och klicka på <strong>[[COMMON.CONTINUE]]</strong>. Du loggas ut.</p>\r\n<p>För att behålla en kopia av dina inlägg, meddelanden och filer laddar du först ner dina data, se <a href=\"[[help:dataexport]]\">Ladda ner dina data</a>. Om du vill att alla dina uppgifter ska tas bort, eller har frågor om dina uppgifter, kontakta administratören, se <a href=\"[[help:privacy]]\">Integritet, cookies och regler</a>.</p>"
           },
           {
             "@tag": "DELETEACCOUNTTITLE",
             "#text": "Stänga av eller radera ditt konto"
           },
           {
+            "@tag": "DRAFTSCONTENT",
+            "#text": "<p>Medan du skriver ett nytt ämne eller ett svar sparar forumet det som utkast med några sekunders mellanrum och när du lämnar sidan (inte för gäster). Det fungerar även för snabbsvaret. Under redigeraren ser du när utkastet senast sparades.</p><p>Om du stänger webbläsaren av misstag eller tappar anslutningen öppnar du bara samma sida igen (<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong> i samma forum eller svaret i samma ämne): forumet återställer din text och talar om från när utkastet är. <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> under redigeraren tar bort utkastet och tömmer redigeraren. När du publicerar ämnet eller svaret raderas dess utkast.</p><p>Du har ett utkast för ett nytt ämne i varje forum och ett utkast för ett svar i varje ämne.</p><h3 class=\"h6 mt-3\">[[DRAFTS.TITLE]]</h3><p><a href=\"[[page:MyDrafts]]\"><strong>[[TOOLBAR.MYDRAFTS]]</strong></a> i din användarmeny visar alla dina utkast med forumet eller ämnet, rubriken, början av texten och när det sparades. <strong>[[DRAFTS.CONTINUE]]</strong> öppnar utkastets sida, <strong>[[DRAFTS.DELETE]]</strong> tar bort det.</p><h3 class=\"h6 mt-3\">[[DRAFTS.SCHEDULED_TOPICS]]</h3><p>Administratörer, moderatorer och medlemmar som får skapa klistrade ämnen kan publicera ett nytt ämne senare: välj datum och tid under <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> i alternativen för det nya ämnet (i din tidszon). Ämnet sparas och publiceras vid den tiden i ditt namn, och forumets bevakare aviseras då. Ett evenemang läggs till efter att ämnet har publicerats, genom att redigera det första inlägget.</p><p>Till dess visar <strong>[[TOOLBAR.MYDRAFTS]]</strong> det under <strong>[[DRAFTS.SCHEDULED_TOPICS]]</strong>:</p><ul><li><strong>[[DRAFTS.PUBLISH_NOW]]</strong> publicerar det direkt.</li><li><strong>[[DRAFTS.EDIT_SCHEDULED]]</strong> tar tillbaka det till sidan för nytt ämne som forumets utkast, ändra det och välj tiden igen.</li><li><strong>[[DRAFTS.DELETE]]</strong> raderar det.</li></ul><p class=\"text-body-secondary small\">Om du inte längre får skriva i forumet när tiden är inne publiceras ämnet inte.</p>"
+          },
+          {
+            "@tag": "DRAFTSTITLE",
+            "#text": "Utkast och schemalagda ämnen"
+          },
+          {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Du kan redigera och radera dina egna inlägg om forumet tillåter det. Öppna inläggets meny (de tre punkterna uppe till höger) och välj <strong>[[BUTTON.BUTTON_EDIT]]</strong> eller <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Det går inte i låsta ämnen, och administratören kan begränsa det till ett antal dagar efter publiceringen.</p>\r\n<h3 class=\"h6 mt-3\">Redigera</h3>\r\n<p>Redigeringssidan är som sidan för ett nytt inlägg. Om du startade ämnet kan du också ändra dess rubrik, beskrivning och taggar. Ange <strong>[[POSTMESSAGE.EDITREASON]]</strong> för att tala om för läsarna vad du har ändrat.</p>\r\n<p>Om du redigerar ett inlägg en tid efter att du publicerade det visar inlägget vem som redigerade det, när och varför. De tidigare versionerna sparas, se <a href=\"[[help:history]]\">Meddelandehistorik</a>. Moderatorer kan också redigera dina inlägg, och inlägget anger då att det har redigerats av en moderator.</p><h3 class=\"h6 mt-3\">Wikiinlägg</h3><p>Med <strong>[[POSTS.WIKI_MAKE]]</strong> i menyn för ditt inlägg (moderatorer: för alla inlägg) kan alla medlemmar som kan svara i forumet redigera inlägget, t.ex. en länklista eller en guide som medlemmarna håller uppdaterad. Inlägget visar märket <strong>[[POSTS.WIKI]]</strong> och namnet på den medlem som senast redigerade det; alla versioner sparas i meddelandehistoriken. Ämnets rubrik och taggar stannar hos ämnets skapare och moderatorerna.</p>\r\n<h3 class=\"h6 mt-3\">Radera</h3>\r\n<p>Ange <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> och klicka på <strong>[[DELETEMESSAGE.DELETE]]</strong>. Inlägget raderas inte helt: på dess plats i ämnet visas att det har raderats. Du kan återställa det med <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> i samma meny, om det inte var en moderator som raderade det.</p>\r\n<p>Bara moderatorer kan radera hela ämnen, och bara administratörer kan ta bort inlägg permanent.</p>"
+            "#text": "<p>Du kan redigera och radera dina egna inlägg om forumet tillåter det. Öppna inläggets meny (de tre punkterna uppe till höger) och välj <strong>[[BUTTON.BUTTON_EDIT]]</strong> eller <strong>[[BUTTON.BUTTON_DELETE]]</strong>. Det går inte i låsta ämnen, och administratören kan begränsa det till ett antal dagar efter publiceringen.</p>\r\n<h3 class=\"h6 mt-3\">Redigera</h3>\r\n<p>Redigeringssidan är som sidan för ett nytt inlägg. Om du startade ämnet kan du också ändra dess rubrik, beskrivning och taggar. Ange <strong>[[POSTMESSAGE.EDITREASON]]</strong> för att tala om för läsarna vad du har ändrat.</p>\r\n<p>Om du redigerar ett inlägg en tid efter att du publicerade det visar inlägget vem som redigerade det, när och varför. De tidigare versionerna sparas, se <a href=\"[[help:history]]\">Meddelandehistorik</a>. Moderatorer kan också redigera dina inlägg, och inlägget anger då att det har redigerats av en moderator.</p><p>Inlägg med märket <strong>[[POSTS.WIKI]]</strong> kan redigeras av alla medlemmar som kan svara i forumet, se <a href=\"[[help:wiki]]\">Wikiinlägg</a>.</p>\r\n<h3 class=\"h6 mt-3\">Radera</h3>\r\n<p>Ange <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> och klicka på <strong>[[DELETEMESSAGE.DELETE]]</strong>. Inlägget raderas inte helt: på dess plats i ämnet visas att det har raderats. Du kan återställa det med <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> i samma meny, om det inte var en moderator som raderade det.</p>\r\n<p>Bara moderatorer kan radera hela ämnen, och bara administratörer kan ta bort inlägg permanent.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12970,7 +13587,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Öppna <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> i användarmenyn (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Ange den nya adressen och <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumet skickar en länk till den nya adressen, och adressen ändras när du klickar på den. Din e-postadress visas aldrig för andra medlemmar.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du visas inte i listan över medlemmar som är online (om forumet tillåter det).</li>\r\n<li>Aktivitetsflödet - dina aviseringar om omnämnanden, citat och reaktioner, se <a href=\"[[help:popups]]\">Aviseringar</a>.</li>\r\n<li>Din tidszon, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> och (om forumet tillåter det) tema och språk, se <a href=\"[[help:appearance]]\">Utseende och språk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tvåfaktorsautentisering</h3>\r\n<p>Slå på eller av tvåfaktorsautentisering, se <a href=\"[[help:login]]\">Inloggning och kontosäkerhet</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> ger dig en kopia av alla data forumet sparar om dig, t.ex. för att spara dem eller ta dem till en annan tjänst. ZIP-filen innehåller data.json med ditt konto, din profil, dina ämnen, inlägg, privata meddelanden och inställningar samt filerna du har laddat upp.</p>"
+            "#text": "<p>Öppna <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> i användarmenyn (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Ange den nya adressen och <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. Forumet skickar en länk till den nya adressen, och adressen ändras när du klickar på den. Din e-postadress visas aldrig för andra medlemmar.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> - du visas inte i listan över medlemmar som är online (om forumet tillåter det).</li>\r\n<li>Aktivitetsflödet - dina aviseringar om omnämnanden, citat och reaktioner, se <a href=\"[[help:popups]]\">Aviseringar</a>.</li>\r\n<li>Din tidszon, <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> och (om forumet tillåter det) tema och språk, se <a href=\"[[help:appearance]]\">Utseende och språk</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Tvåfaktorsautentisering och nycklar</h3>\r\n<p>Slå på eller av tvåfaktorsautentisering, se <a href=\"[[help:login]]\">Inloggning och kontosäkerhet</a>, och lägg till eller ta bort nycklar, se <a href=\"[[help:passkeys]]\">Nycklar (passkeys)</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\r\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> ger dig en kopia av alla data forumet sparar om dig som en ZIP-fil, se <a href=\"[[help:dataexport]]\">Ladda ner dina data</a>.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12990,7 +13607,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>När ett inlägg har redigerats visar det vem som redigerade det och när. Klicka på historikknappen i den anteckningen för att öppna <strong>[[MESSAGEHISTORY.TITLE]]</strong>: där listas inläggets versioner med datum, redigerare och anledning.</p>\r\n<ul>\r\n<li>Markera två versioner och klicka på <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> för att se <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: den borttagna och den tillagda texten är markerade.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> leder tillbaka till inlägget.</li>\r\n</ul>\r\n<p>Moderatorer kan återställa en tidigare version med <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forumet sparar versionerna under ett antal dagar som administratören bestämmer.</p>"
+            "#text": "<p>När ett inlägg har redigerats visar det vem som redigerade det och när. Klicka på historikknappen i den anteckningen för att öppna <strong>[[MESSAGEHISTORY.TITLE]]</strong>: där listas inläggets versioner med datum, redigerare och anledning.</p>\r\n<ul>\r\n<li>Markera två versioner och klicka på <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> för att se <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: den borttagna och den tillagda texten är markerade.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> leder tillbaka till inlägget.</li>\r\n</ul>\r\n<p>Moderatorer kan återställa en tidigare version med <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. Forumet sparar versionerna under ett antal dagar som administratören bestämmer.</p>\r\n<h3 class=\"h6 mt-3\">Ändringar sedan ditt senaste besök</h3>\r\n<p>När en annan medlem eller en moderator har ändrat ett inlägg efter ditt senaste besök i ämnet visar inlägget en notis ovanför texten. <strong>[[POSTS.SHOW_CHANGES]]</strong> öppnar historiken med ändringarna sedan ditt besök. Ett svar som citerar ett inlägg som ändrades efter citatet visar en notis under svaret, så att du vet att citatet visar den gamla texten.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -13002,7 +13619,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Klicka på <strong>[[TOOLBAR.LOGIN]]</strong> i sidhuvudet och ange ditt användarnamn eller din e-postadress samt ditt lösenord.</p>\r\n<p>Om du markerar <strong>[[LOGIN.AUTO]]</strong> förblir du inloggad i en månad på den här datorn, även efter att du har stängt webbläsaren. Använd det inte på en dator som andra också använder. Utan det loggas du ut när du stänger webbläsaren. För att logga ut öppnar du användarmenyn uppe till höger och klickar på <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tvåfaktorsautentisering</h3>\r\n<p>Tvåfaktorsautentisering skyddar ditt konto även om någon känner till ditt lösenord: när du loggar in frågar forumet även efter en kod från en autentiseringsapp i din telefon.</p>\r\n<ol>\r\n<li>Öppna <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (användarmenyn, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klicka på <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lägg till ett nytt konto i din autentiseringsapp (t.ex. Microsoft Authenticator, Google Authenticator) genom att skanna QR-koden eller ange <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Ange koden som appen visar för att bekräfta.</li>\r\n</ol>\r\n<p>Från och med nu frågar inloggningen efter appens kod efter lösenordet (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Du kan stänga av det på samma sida med <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>En nyckel (passkey) loggar in dig utan lösenord: med fingeravtryck, ansikte eller PIN-kod på din telefon eller dator, eller med en säkerhetsnyckel. Lägg till en i <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> med <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (ditt lösenord efterfrågas en gång) och klicka sedan på <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> på inloggningssidan. En nyckel kan inte gissas eller nätfiskas, därför frågar forumet inte efter en tvåfaktorskod efteråt. Ta bort nyckeln för en förlorad enhet på samma sida.</p>\n<h3 class=\"h6 mt-3\">Håll ditt konto säkert</h3>\r\n<ul>\r\n<li>Använd ett lösenord som du inte använder någon annanstans. Du kan ändra det under <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumet ber aldrig om ditt lösenord via e-post eller privat meddelande.</li>\r\n<li>Om du har glömt ditt lösenord, se <a href=\"[[help:recover]]\">Återställ ett glömt lösenord</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Efter flera felaktiga lösenord låses kontot i några minuter.</p>"
+            "#text": "<p>Klicka på <strong>[[TOOLBAR.LOGIN]]</strong> i sidhuvudet och ange ditt användarnamn eller din e-postadress samt ditt lösenord.</p>\r\n<p>Om du markerar <strong>[[LOGIN.AUTO]]</strong> förblir du inloggad i en månad på den här datorn, även efter att du har stängt webbläsaren. Använd det inte på en dator som andra också använder. Utan det loggas du ut när du stänger webbläsaren. För att logga ut öppnar du användarmenyn uppe till höger och klickar på <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Tvåfaktorsautentisering</h3>\r\n<p>Tvåfaktorsautentisering skyddar ditt konto även om någon känner till ditt lösenord: när du loggar in frågar forumet även efter en kod från en autentiseringsapp i din telefon.</p>\r\n<ol>\r\n<li>Öppna <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (användarmenyn, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Klicka på <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Lägg till ett nytt konto i din autentiseringsapp (t.ex. Microsoft Authenticator, Google Authenticator) genom att skanna QR-koden eller ange <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Ange koden som appen visar för att bekräfta.</li>\r\n</ol>\r\n<p>Från och med nu frågar inloggningen efter appens kod efter lösenordet (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Du kan stänga av det på samma sida med <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\r\n<p>En nyckel (passkey) loggar in dig utan lösenord: med fingeravtryck, ansikte eller PIN-kod på din telefon eller dator, eller med en säkerhetsnyckel. Klicka på <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> på inloggningssidan; hur du lägger till en nyckel förklaras i <a href=\"[[help:passkeys]]\">Nycklar (passkeys)</a>.</p>\r\n<h3 class=\"h6 mt-3\">Håll ditt konto säkert</h3>\r\n<ul>\r\n<li>Använd ett lösenord som du inte använder någon annanstans. Du kan ändra det under <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>Forumet ber aldrig om ditt lösenord via e-post eller privat meddelande.</li>\r\n<li>Om du har glömt ditt lösenord, se <a href=\"[[help:recover]]\">Återställ ett glömt lösenord</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Efter flera felaktiga lösenord låses kontot i några minuter.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13046,7 +13663,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidhuvudet. Sidan listar de forum som du modererar med antalet <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> och <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererade forum (och för medlemmar vars inlägg måste granskas) visas nya inlägg först när en moderator har godkänt dem. Granska inlägget och klicka på <strong>[[MODERATE_FORUM.APPROVE]]</strong> eller radera det.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listan visar de anmälda inläggen med anledningarna och vem som anmälde dem. Läs inlägget (och dess historik, om det har redigerats), vidta åtgärder vid behov (redigera eller radera inlägget, prata med skribenten) och klicka på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hantera ämnen</h3>\r\n<ul>\r\n<li>I ett ämne erbjuder <strong>[[POSTS.MANAGE_TOPIC]]</strong> alternativen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> och <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ett flyttat ämne kan lämna en länk kvar i det gamla forumet under några dagar.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flyttar alla inlägg i ämnet till ett annat ämne (sorterade efter datum), <strong>[[SPLITTOPIC.TITLE]]</strong> flyttar valda inlägg till ett nytt eller annat ämne. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menyn för ett inlägg väljer det inlägget och de följande inläggen.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listar alla ämnen i ett forum: markera flera och lås, flytta eller radera dem på en gång.</li>\r\n<li>Klistrade ämnen och tillkännagivanden ställs in med <strong>[[POSTMESSAGE.PRIORITY]]</strong> när du redigerar det första inlägget, beständiga ämnen (de tas inte bort av den automatiska rensningen) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hantera inlägg</h3>\r\n<ul>\r\n<li>Du kan redigera och radera andra medlemmars inlägg. När du raderar ett inlägg raderar <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> även svaren på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i ett inläggs meny flyttar det till ett annat ämne eller delar ut det till ett nytt ämne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>I <a href=\"[[help:history]]\">meddelandehistoriken</a> kan du återställa en tidigare version av ett inlägg.</li>\r\n<li>Du kan svara och redigera i låsta ämnen, och dina inlägg kontrolleras inte för spam.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> i menyn för ett inlägg varnar författaren med en orsak och poäng; varningen visas under inlägget för moderatorerna och författaren. Poängen räknas tills varningen går ut, och när de når forumets gräns stängs medlemmen av.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Beroende på inställningarna ser moderatorer även inläggens IP-adresser. Medlemmar redigeras, stängs av och bannlyses av administratörerna.</p>"
+            "#text": "<p>Moderatorer ser <strong>[[TOOLBAR.MODERATE]]</strong> i sidhuvudet. Sidan listar de forum som du modererar med antalet <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> och <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>I modererade forum (och för medlemmar vars inlägg måste granskas) visas nya inlägg först när en moderator har godkänt dem. Granska inlägget och klicka på <strong>[[MODERATE_FORUM.APPROVE]]</strong> eller radera det. För att hantera många inlägg på en gång markerar du dem (eller <strong>[[MODERATE.SELECT_ALL]]</strong>) och klickar på <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> eller <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Bredvid varje inlägg ser du dess författare: antalet inlägg, sedan när författaren är medlem, märket <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (se <a href=\"[[help:newmembers]]\">Begränsningar för nya medlemmar</a>), antalet <a href=\"[[help:modtools]]\">moderatoranteckningar</a> och, om du kan se IP-adresser, inläggets IP-adress.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>Listan visar de anmälda inläggen med anledningarna och vem som anmälde dem. Läs inlägget (och dess historik, om det har redigerats), vidta åtgärder vid behov (redigera eller radera inlägget, prata med skribenten) och klicka på <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Hantera ämnen</h3>\r\n<ul>\r\n<li>I ett ämne erbjuder <strong>[[POSTS.MANAGE_TOPIC]]</strong> alternativen <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> och <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Ett flyttat ämne kan lämna en länk kvar i det gamla forumet under några dagar.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> flyttar alla inlägg i ämnet till ett annat ämne (även i ett annat forum som du modererar), sorterade efter datum; bevakarna, taggarna och svarsutkasten följer med, och det sammanslagna ämnet kan finnas kvar som en länk till det andra ämnet under några dagar.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> listar inläggen i ämnet: de valda inläggen flyttas till ett nytt ämne eller till ett annat ämne, det första inlägget stannar kvar. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> i menyn för ett inlägg väljer det inlägget och de följande inläggen.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> listar alla ämnen i ett forum: markera flera och lås, flytta eller radera dem på en gång.</li>\r\n<li>Klistrade ämnen och tillkännagivanden ställs in med <strong>[[POSTMESSAGE.PRIORITY]]</strong> när du redigerar det första inlägget, beständiga ämnen (de tas inte bort av den automatiska rensningen) med <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Nya ämnen kan publiceras senare, se <a href=\"[[help:drafts]]\">Utkast och schemalagda ämnen</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Hantera inlägg</h3>\r\n<ul>\r\n<li>Du kan redigera och radera andra medlemmars inlägg. När du raderar ett inlägg raderar <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> även svaren på det.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> i ett inläggs meny flyttar det till ett annat ämne eller delar ut det till ett nytt ämne (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> i menyn för ett inlägg varnar dess författare, se <a href=\"[[help:warnings]]\">Varningar</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> låter alla medlemmar som kan svara redigera inlägget, se <a href=\"[[help:wiki]]\">Wikiinlägg</a>.</li>\r\n<li>I <a href=\"[[help:history]]\">meddelandehistoriken</a> kan du återställa en tidigare version av ett inlägg.</li>\r\n<li>Du kan svara och redigera i låsta ämnen, och dina inlägg kontrolleras inte för spam.</li>\r\n</ul>\r\n<p>Svar som du ofta ger och anteckningar om medlemmar förklaras i <a href=\"[[help:modtools]]\">Standardsvar och moderatoranteckningar</a>.</p>\r\n<p class=\"text-body-secondary small\">Beroende på inställningarna ser moderatorer även inläggens IP-adresser. Medlemmar redigeras, stängs av och bannlyses av administratörerna.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Dina beslut om andra medlemmars inlägg, ämnen och konton skrivs i <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, och medlemmen får en avisering. Medlemmar kan överklaga dem. De öppna överklagandena finns under <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (antalet står på sidan <strong>[[TOOLBAR.MODERATE]]</strong>). Ett överklagande avgörs av en annan moderator i forumet, inte av moderatorn som fattade beslutet; avstängningar av en administratör. Godkänn eller avslå det med ett svar till medlemmen (ett svar krävs för att avslå).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13058,11 +13675,19 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Administratörer</strong> driver forumet: de skapar forumen, bestämmer vem som får göra vad, konfigurerar funktionerna och hanterar medlemmarna.</p>\r\n<p><strong>Moderatorer</strong> tar hand om ett eller flera forum: de håller diskussionerna till ämnet och vänliga, granskar anmälda inlägg, godkänner inlägg i modererade forum och redigerar, flyttar, låser eller raderar ämnen och inlägg vid behov. Ett forums moderatorer visas ovanför dess ämneslista (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Sidan <strong>[[TOOLBAR.TEAM]]</strong> listar alla administratörer och moderatorer (om forumet visar den). Om du har problem med ett inlägg, <a href=\"[[help:report]]\">anmäl det</a>. Vid andra frågor kontaktar du en moderator eller administratör via privat meddelande.</p>\r\n<p>Hur moderatorer arbetar förklaras i <a href=\"[[help:moderating]]\">Moderatorguiden</a>.</p>"
+            "#text": "<p><strong>Administratörer</strong> driver forumet: de skapar forumen, bestämmer vem som får göra vad, konfigurerar funktionerna och hanterar medlemmarna.</p>\r\n<p><strong>Moderatorer</strong> tar hand om ett eller flera forum: de håller diskussionerna till ämnet och vänliga, granskar anmälda inlägg, godkänner inlägg i modererade forum och redigerar, flyttar, låser eller raderar ämnen och inlägg vid behov. De kan också varna medlemmar som bryter mot reglerna, se <a href=\"[[help:warnings]]\">Varningar</a>. Ett forums moderatorer visas ovanför dess ämneslista (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>Sidan <strong>[[TOOLBAR.TEAM]]</strong> listar alla administratörer och moderatorer (om forumet visar den). Om du har problem med ett inlägg, <a href=\"[[help:report]]\">anmäl det</a>. Vid andra frågor kontaktar du en moderator eller administratör via privat meddelande.</p>\r\n<p>Hur moderatorer arbetar förklaras i <a href=\"[[help:moderating]]\">Moderatorguiden</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Varje beslut en moderator fattar om ett inlägg, ett ämne eller en medlems konto skrivs i <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (länken finns på sidan <strong>[[TOOLBAR.TEAM]]</strong>): raderade, återställda, låsta, flyttade, sammanslagna, delade och redigerade inlägg och ämnen, varningar och avstängningar, med anledningen. Varningar och avstängningar visas bara för medlemmen och moderatorerna.</p>\r\n<p>Fliken <strong>[[MODERATION_LOG.MINE]]</strong> visar besluten om dina inlägg, ämnen och ditt konto, och du får en avisering för vart och ett. Om ett beslut var fel klickar du på <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> och skriver varför. En annan moderator läser överklagandet och godkänner eller avslår det: ett godkänt överklagande återställer det raderade inlägget eller ämnet, låser upp ämnet, tar bort varningen eller avslutar avstängningen. Du får en avisering med svaret.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
             "#text": "Moderatorer och administratörer"
+          },
+          {
+            "@tag": "MODTOOLSCONTENT",
+            "#text": "<p>Två verktyg hjälper moderatorer med svar som de ofta ger och med medlemmar som de måste hålla ett öga på. Bara administratörer och moderatorer ser dem.</p><h3 class=\"h6 mt-3\">[[CANNED_REPLIES.TITLE]]</h3><p>Standardsvar är texter som du använder om och om igen, t.ex. ”Använd sökfunktionen först” eller reglerna för signaturer. Hantera dem under <a href=\"[[page:Moderate_CannedReplies]]\"><strong>[[CANNED_REPLIES.TITLE]]</strong></a> (länken finns på sidan <strong>[[TOOLBAR.MODERATE]]</strong>): <strong>[[CANNED_REPLIES.ADD]]</strong> med en titel och texten (med BB-koder), redigera eller radera dem. Alla moderatorer i forumet delar samma standardsvar.</p><p>På svarssidan listar knappen <strong>[[CANNED_REPLIES.TITLE]]</strong> ovanför redigeraren dem; ett klick infogar texten vid markören, så att du fortfarande kan ändra den innan du publicerar.</p><h3 class=\"h6 mt-3\">[[PROFILE.NOTES_TITLE]]</h3><p>På en medlems profil sparar kortet <strong>[[PROFILE.NOTES_TITLE]]</strong> anteckningar om medlemmen, t.ex. ”Varnad via privat meddelande för reklam”. [[PROFILE.NOTES_INFO]] Varje anteckning visar vem som skrev den och när; den kan raderas av sin författare eller av en administratör.</p><p>Modereringskön visar antalet anteckningar bredvid ett inläggs författare, så att du direkt vet att det finns något att läsa.</p>"
+          },
+          {
+            "@tag": "MODTOOLSTITLE",
+            "#text": "Standardsvar och moderatoranteckningar"
           },
           {
             "@tag": "MYALBUMSCONTENT",
@@ -13090,7 +13715,7 @@
           },
           {
             "@tag": "MYSETTINGSCONTENT",
-            "#text": "<p>Klicka på ditt namn uppe till höger för att öppna användarmenyn:</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong> - översikten över ditt konto och din aktivitet.</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong> - alla inställningar för ditt konto (se nedan).</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong> - dina privata meddelanden, se <a href=\"[[help:messenger]]\">Privata meddelanden</a>.</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong> - se <a href=\"[[help:buddies]]\">Vänner</a>.</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong> - se <a href=\"[[help:myalbums]]\">Album</a>.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - se <a href=\"[[help:newposts]]\">Visa nya inlägg</a>.</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>Siffrorna bredvid ditt namn, <strong>[[TOOLBAR.INBOX]]</strong> och <strong>[[TOOLBAR.BUDDIES]]</strong> räknar de olästa meddelandena och de obesvarade vänförfrågningarna.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>Sidan visar ditt användarnamn, din e-postadress, ditt antal inlägg och datumet då du gick med, samt <strong>[[ACCOUNT.ACTIVITY]]</strong>: dina ämnen och svar, reaktionerna och vänskaperna, med filter för varje typ. <strong>[[ACCOUNT.VIEW_PROFILE]]</strong> visar din profil så som andra medlemmar ser den.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>Inställningarna listas också till vänster på alla kontosidor:</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a> - uppgifterna om dig.</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a> - e-postadress, tidszon, språk, tvåfaktorsautentisering.</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a> - filerna som du har laddat upp.</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a> och <a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>.</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a> - e-post- och push-aviseringar, bevakade ämnen och forum.</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> - ange ditt nuvarande lösenord och det nya två gånger.</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Vissa poster visas bara om forumet använder funktionen (t.ex. avatarer, signaturer eller album).</p>"
+            "#text": "<p>Klicka på ditt namn uppe till höger för att öppna användarmenyn:</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong> - översikten över ditt konto och din aktivitet.</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong> - alla inställningar för ditt konto (se nedan).</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong> - dina privata meddelanden, se <a href=\"[[help:messenger]]\">Privata meddelanden</a>.</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong> - se <a href=\"[[help:buddies]]\">Vänner</a>.</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong> - se <a href=\"[[help:myalbums]]\">Album</a>.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - se <a href=\"[[help:newposts]]\">Visa nya inlägg</a>.</li>\r\n<li><strong>[[TOOLBAR.MYDRAFTS]]</strong> - ämnen och svar som du inte har publicerat ännu, se <a href=\"[[help:drafts]]\">Utkast och schemalagda ämnen</a>.</li>\r\n<li><strong>[[TOOLBAR.MYBOOKMARKS]]</strong> - inläggen som du har sparat till senare, se <a href=\"[[help:bookmarks]]\">Bokmärken</a>.</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>Siffrorna bredvid ditt namn, <strong>[[TOOLBAR.INBOX]]</strong> och <strong>[[TOOLBAR.BUDDIES]]</strong> räknar de olästa meddelandena och de obesvarade vänförfrågningarna.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>Sidan visar ditt användarnamn, din e-postadress, ditt antal inlägg och datumet då du gick med, samt <strong>[[ACCOUNT.ACTIVITY]]</strong>: dina ämnen och svar, reaktionerna och vänskaperna, med filter för varje typ. <strong>[[ACCOUNT.VIEW_PROFILE]]</strong> visar din profil så som andra medlemmar ser den.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>Inställningarna listas också till vänster på alla kontosidor:</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a> - uppgifterna om dig.</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a> - e-postadress, tidszon, språk, tvåfaktorsautentisering, nycklar och nedladdning av dina data.</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a> - filerna som du har laddat upp.</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a> och <a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>.</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a> - e-post- och push-aviseringar, bevakade ämnen och forum.</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> - ange ditt nuvarande lösenord och det nya två gånger.</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Vissa poster visas bara om forumet använder funktionen (t.ex. avatarer, signaturer eller album).</p>"
           },
           {
             "@tag": "MYSETTINGSTITLE",
@@ -13102,15 +13727,23 @@
           },
           {
             "@tag": "NAVIGATIONCONTENT",
-            "#text": "<p>Sidhuvudet överst på varje sida innehåller huvudmenyn: <strong>[[TOOLBAR.SEARCH]]</strong>, <strong>[[TOOLBAR.MEMBERS]]</strong>, <strong>[[TOOLBAR.TEAM]]</strong> och <strong>[[TOOLBAR.HELP]]</strong> (beroende på forumet visas inte alla). Gäster ser <strong>[[TOOLBAR.LOGIN]]</strong> och <strong>[[TOOLBAR.REGISTER]]</strong> till höger. Medlemmar ser aviseringsklockan och användarmenyn med sitt namn och sin avatar, se <a href=\"[[help:mysettings]]\">Mitt konto</a>. Under sidhuvudet leder sökvägen till den aktuella sidan (brödsmulorna) dig tillbaka till forumet eller kategorin.</p>\r\n<h3 class=\"h6 mt-3\">Ämneslistan i ett forum</h3>\r\n<p>Klicka på ett forum för att se dess ämnen. Klistrade ämnen och tillkännagivanden visas först. Fler ämnen laddas automatiskt när du skrollar nedåt. Fältet ovanför listan innehåller:</p>\r\n<ul>\r\n<li><strong>[[TOPICS.SHOWTOPICS]]</strong> - visar bara ämnen med inlägg under den valda tiden (t.ex. det senaste dygnet eller sedan ditt senaste besök).</li>\r\n<li><strong>[[TOPICS.SEARCH_FORUM]]</strong> - söker bland ämnena i det här forumet.</li>\r\n<li><strong>[[COMMON.FORUM_JUMP]]</strong> - går till ett annat forum.</li>\r\n<li><strong>[[TOPICS.WATCHFORUM]]</strong> och <strong>[[TOPICS.MARKREAD]]</strong> (för medlemmar).</li>\r\n</ul>\r\n<p>Ikonerna framför ämnena visar nya inlägg, populära (”heta”) ämnen samt låsta och flyttade ämnen. Förklaringen under listan beskriver dem.</p>\r\n<h3 class=\"h6 mt-3\">Inne i ett ämne</h3>\r\n<p>Inläggen visas sidvis, sidväljaren finns under inläggen. Med <strong>[[POSTS.PREVTOPIC]]</strong> och <strong>[[POSTS.NEXTTOPIC]]</strong> går du till de närliggande ämnena i forumet. En länk till ett inlägg öppnar ämnet vid just det inlägget.</p>\r\n<h3 class=\"h6 mt-3\">Nya inlägg och lässtatus</h3>\r\n<p>Forum och ämnen med inlägg som du inte har läst ännu är markerade. Medlemmar kan markera allt som läst med <strong>[[DEFAULT.MARKALL]]</strong> på startsidan, eller ett enskilt forum med <strong>[[TOPICS.MARKREAD]]</strong>. Var du hittar alla nya inlägg på en gång förklaras i <a href=\"[[help:newposts]]\">Visa nya inlägg</a>.</p>\r\n<h3 class=\"h6 mt-3\">Liveuppdateringar</h3>\r\n<p>Om forumet använder liveuppdateringar visas nya ämnen och inlägg utan att sidan behöver laddas om. I ett ämne ser du meddelandet <strong>[[COMMON.LIVE_NEW_REPLY]]</strong>, klicka på det för att visa det nya svaret.</p>\r\n<h3 class=\"h6 mt-3\">Användarinformation</h3>\r\n<p>För muspekaren över ett användarnamn för att se ett litet kort med information om medlemmen, t.ex. ort, onlinestatus och registreringsdatum. Ett klick på namnet öppnar medlemmens profil.</p>"
+            "#text": "<p>Sidhuvudet överst på varje sida innehåller huvudmenyn: <strong>[[TOOLBAR.SEARCH]]</strong>, <strong>[[TOOLBAR.MEMBERS]]</strong>, <strong>[[TOOLBAR.TEAM]]</strong>, <strong>[[TOOLBAR.CALENDAR]]</strong> (se <a href=\"[[help:calendar]]\">Evenemang och kalender</a>) och <strong>[[TOOLBAR.HELP]]</strong> (beroende på forumet visas inte alla). Gäster ser <strong>[[TOOLBAR.LOGIN]]</strong> och <strong>[[TOOLBAR.REGISTER]]</strong> till höger. Medlemmar ser aviseringsklockan och användarmenyn med sitt namn och sin avatar, se <a href=\"[[help:mysettings]]\">Mitt konto</a>. Under sidhuvudet leder sökvägen till den aktuella sidan (brödsmulorna) dig tillbaka till forumet eller kategorin.</p>\r\n<h3 class=\"h6 mt-3\">Ämneslistan i ett forum</h3>\r\n<p>Klicka på ett forum för att se dess ämnen. Klistrade ämnen och tillkännagivanden visas först. Fler ämnen laddas automatiskt när du skrollar nedåt. Fältet ovanför listan innehåller:</p>\r\n<ul>\r\n<li><strong>[[TOPICS.SHOWTOPICS]]</strong> - visar bara ämnen med inlägg under den valda tiden (t.ex. det senaste dygnet eller sedan ditt senaste besök).</li>\r\n<li><strong>[[TOPICS.SEARCH_FORUM]]</strong> - söker bland ämnena i det här forumet.</li>\r\n<li><strong>[[COMMON.FORUM_JUMP]]</strong> - går till ett annat forum.</li>\r\n<li><strong>[[TOPICS.WATCHFORUM]]</strong> och <strong>[[TOPICS.MARKREAD]]</strong> (för medlemmar).</li>\r\n</ul>\r\n<p>Ikonerna framför ämnena visar nya inlägg, populära (”heta”) ämnen samt låsta och flyttade ämnen. Förklaringen under listan beskriver dem.</p>\r\n<h3 class=\"h6 mt-3\">Inne i ett ämne</h3>\r\n<p>Inläggen visas sidvis, sidväljaren finns under inläggen. Med <strong>[[POSTS.PREVTOPIC]]</strong> och <strong>[[POSTS.NEXTTOPIC]]</strong> går du till de närliggande ämnena i forumet. En länk till ett inlägg öppnar ämnet vid just det inlägget.</p>\r\n<h3 class=\"h6 mt-3\">Nya inlägg och lässtatus</h3>\r\n<p>Forum och ämnen med inlägg som du inte har läst ännu är markerade. Medlemmar kan markera allt som läst med <strong>[[DEFAULT.MARKALL]]</strong> på startsidan, eller ett enskilt forum med <strong>[[TOPICS.MARKREAD]]</strong>. Var du hittar alla nya inlägg på en gång förklaras i <a href=\"[[help:newposts]]\">Visa nya inlägg</a>.</p>\r\n<h3 class=\"h6 mt-3\">Liveuppdateringar</h3>\r\n<p>Om forumet använder liveuppdateringar visas nya ämnen och inlägg utan att sidan behöver laddas om. I ett ämne ser du meddelandet <strong>[[COMMON.LIVE_NEW_REPLY]]</strong>, klicka på det för att visa det nya svaret.</p>\r\n<h3 class=\"h6 mt-3\">Användarinformation</h3>\r\n<p>För muspekaren över ett användarnamn för att se ett litet kort med information om medlemmen, t.ex. ort, onlinestatus och registreringsdatum. Ett klick på namnet öppnar medlemmens profil.</p>"
           },
           {
             "@tag": "NAVIGATIONTITLE",
             "#text": "Hitta rätt"
           },
           {
+            "@tag": "NEWMEMBERSCONTENT",
+            "#text": "<p>För att hålla spambottar och spammare borta kan forumet begränsa vad nya medlemmar får göra. Du är ny medlem tills du har skrivit ett visst antal inlägg eller under ett visst antal dagar efter din registrering, administratören bestämmer vilket och hur många. Administratörer och moderatorer är aldrig nya medlemmar.</p><p>Beroende på forumets inställningar kan nya medlemmar</p><ul><li>bara skriva ett visst antal ämnen och svar per dygn,</li><li>inte lägga upp länkar eller bilder från andra webbplatser (i inlägg, redigeringar och signaturen),</li><li>inte skicka privata meddelanden,</li><li>inte ladda upp bilagor.</li></ul><p>När du når en gräns talar forumet om det, t.ex. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Begränsningarna upphör av sig själva, du behöver inte göra något. Till dess ser moderatorerna märket <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> bredvid dina inlägg i modereringskön.</p>"
+          },
+          {
+            "@tag": "NEWMEMBERSTITLE",
+            "#text": "Begränsningar för nya medlemmar"
+          },
+          {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Medlemmar hittar de nya inläggen i alla forum under <strong>[[TOOLBAR.MYTOPICS]]</strong> i användarmenyn. Sidan har fem flikar:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - ämnen med nya inlägg sedan ditt senaste besök.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - ämnena med inlägg som du inte har läst ännu (från den senaste månaden, välj en annan period med filtret); knappen <strong>[[MYTOPICS.UNREADTOPICS]]</strong> på startsidan öppnar den här listan. Ett ämne öppnas vid det första olästa inlägget.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - ämnen som ännu inte har fått något svar.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - ämnen som du bevakar.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - ämnen som du har startat.</li>\r\n</ul>\r\n<p>Med tidsfiltret väljer du period, t.ex. den senaste timmen, den senaste veckan eller alla ämnen. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markerar alla ämnen som lästa.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> på startsidan visar de senaste inläggen i alla forum, även för gäster.</p>"
+            "#text": "<p>Medlemmar hittar de nya inläggen i alla forum under <strong>[[TOOLBAR.MYTOPICS]]</strong> i användarmenyn. Sidan har fem flikar:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> - ämnen med nya inlägg sedan ditt senaste besök.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - ämnena med inlägg som du inte har läst ännu (från den senaste månaden, välj en annan period med filtret); knappen <strong>[[MYTOPICS.UNREADTOPICS]]</strong> på startsidan öppnar den här listan. Ett ämne öppnas vid det första olästa inlägget.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> - ämnen som ännu inte har fått något svar.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> - ämnen som du bevakar.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> - ämnen som du har startat.</li>\r\n</ul>\r\n<p>Med tidsfiltret väljer du period, t.ex. den senaste timmen, den senaste veckan eller alla ämnen. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> markerar alla ämnen som lästa.</p>\r\n<h3 class=\"h6 mt-3\">Markera ett ämne som oläst</h3>\r\n<p>Som i ett e-postprogram kan du markera ett ämne som oläst igen för att komma tillbaka till det senare:</p>\r\n<ul>\r\n<li><strong>[[POSTS.MARK_UNREAD]]</strong> i ett inläggs meny (även i högerklicksmenyn) - det här inlägget och inläggen efter det blir olästa.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> under <strong>[[POSTS.TOOLS]]</strong> i ämnet - alla inlägg i ämnet blir olästa.</li>\r\n<li>Kuvertikonen för ett läst ämne i ett forums ämneslista eller under <strong>[[TOOLBAR.MYTOPICS]]</strong> - samma sak, utan att lämna listan.</li>\r\n</ul>\r\n<p>Ämnet visas igen under <strong>[[MYTOPICS.UNREADTOPICS]]</strong> och öppnas vid det första olästa inlägget.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> på startsidan visar de senaste inläggen i alla forum, även för gäster.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13119,6 +13752,14 @@
           {
             "@tag": "NORESULTS",
             "#text": "Inga resultat hittades."
+          },
+          {
+            "@tag": "PASSKEYSCONTENT",
+            "#text": "<p>En nyckel (passkey) loggar in dig utan lösenord: med fingeravtryck, ansikte eller PIN-kod på din telefon eller dator, eller med en säkerhetsnyckel. Nyckeln sparas på din enhet (eller i din lösenordshanterare), forumet sparar bara dess publika del. En nyckel kan inte gissas, och den fungerar bara på det här forumet, så den kan inte heller stjälas av en falsk inloggningssida.</p><h3 class=\"h6 mt-3\">Lägga till en nyckel</h3><ol><li>Öppna <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (användarmenyn, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) och gå till kortet <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Ange ett namn för nyckeln i <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>, t.ex. Min telefon, och ditt nuvarande lösenord, och klicka på <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Bekräfta med ditt fingeravtryck, ditt ansikte, enhetens PIN-kod eller din säkerhetsnyckel.</li></ol><p>Du kan lägga till en nyckel för var och en av dina enheter. Listan visar när varje nyckel lades till och senast användes; ta bort nyckeln för en förlorad eller gammal enhet med <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Logga in</h3><p>Klicka på <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> på inloggningssidan och välj din nyckel. Eftersom nyckeln redan har kontrollerat ditt fingeravtryck, ansikte eller din PIN-kod frågar forumet inte efter någon tvåfaktorskod; bara en säkerhetsnyckel utan PIN-kod frågar fortfarande efter den. Ditt lösenord fungerar fortfarande, t.ex. på en enhet utan din nyckel.</p><p class=\"text-body-secondary small\">Nycklar kräver en aktuell webbläsare. De erbjuds bara när forumet själv hanterar kontona (inte när du loggar in via en annan webbplats eller applikation).</p>"
+          },
+          {
+            "@tag": "PASSKEYSTITLE",
+            "#text": "Nycklar (passkeys)"
           },
           {
             "@tag": "PMCONTENT",
@@ -13146,7 +13787,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Öppna det forum som ämnet hör hemma i och klicka på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Om du inte ser knappen får du inte starta ämnen i det här forumet (eller så är du inte inloggad).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - ämnets rubrik, den är obligatorisk. Medan du skriver visar forumet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, din fråga kanske redan har besvarats.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valfri kort beskrivning.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valfria nyckelord, andra medlemmar kan hitta ämnen via deras taggar.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - bara för medlemmar med den behörigheten, se <a href=\"[[help:anounce]]\">Tillkännagivanden och klistrade ämnen</a>.</li>\r\n<li>Själva meddelandet, i redigeraren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du lägga till en omröstning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Omröstningar</a>) och bevaka ämnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicka på <strong>[[POSTMESSAGE.PREVIEW]]</strong> för att kontrollera ditt inlägg och på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> för att publicera det.</p>\r\n<h3 class=\"h6 mt-3\">Redigeraren</h3>\r\n<p>Beroende på forumet visar redigeraren formateringen medan du skriver, eller BB-koderna (korta taggar som <code>[b]fet[/b]</code>). Knapparna i verktygsfältet formaterar texten: markera texten och klicka på knappen, t.ex. för fet text, en länk, ett citat eller en lista. Alla BB-koder och deras resultat listas i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> och ett namn för att nämna en medlem, se <a href=\"[[help:mentions]]\">Omnämnanden och taggar</a>.</li>\r\n<li>Filer och bilder läggs till med bifogningsknappen, se <a href=\"[[help:attachments]]\">Bilagor och bilder</a>.</li>\r\n<li>I BB-kodredigeraren formaterar Ctrl+B, Ctrl+I och Ctrl+U den markerade texten, och Ctrl+Enter skickar inlägget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Evenemang och kalendern</h3>\n<p>Med <strong>[[CALENDAR.ADD_EVENT]]</strong> i alternativen under redigeraren får ett nytt ämne ett datum, t.ex. ett möte eller en release: start, ett valfritt slut, <strong>[[CALENDAR.ALL_DAY]]</strong> och en plats (en adress eller en länk). Evenemanget visas ovanför inläggen i din tidszon; medlemmar meddelar att de kommer med <strong>[[CALENDAR.IM_GOING]]</strong>, och <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> laddar ner det till din kalenderapp. <strong>[[TOOLBAR.CALENDAR]]</strong> i sidhuvudet visar per månad evenemangen i alla forum du kan läsa. Den som startade ämnet och moderatorerna ändrar eller tar bort evenemanget när de redigerar det första inlägget.</p>\n<h3 class=\"h6 mt-3\">Bra att veta</h3>\r\n<ul><li>Medan du skriver ett ämne eller ett svar sparas det som utkast (inte för gäster). När du öppnar sidan igen återställs utkastet; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> under redigeraren tar bort det. <strong>[[TOOLBAR.MYDRAFTS]]</strong> i din användarmeny visar alla dina utkast.</li>\r\n<li>Gäster (om de får skriva inlägg) anger ett namn i <strong>[[POSTMESSAGE.FROM]]</strong>, det får inte vara en medlems namn.</li>\r\n<li>För att förhindra spam måste du vänta några sekunder mellan två inlägg, och ett inlägg har en maximal längd.</li>\r\n<li>I vissa forum granskas inläggen först av en moderator. Ditt inlägg visas när det har godkänts.</li>\r\n</ul>"
+            "#text": "<p>Öppna det forum som ämnet hör hemma i och klicka på <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Om du inte ser knappen får du inte starta ämnen i det här forumet (eller så är du inte inloggad).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> - ämnets rubrik, den är obligatorisk. Medan du skriver visar forumet <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, din fråga kanske redan har besvarats.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> - en valfri kort beskrivning.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> - valfria nyckelord, andra medlemmar kan hitta ämnen via deras taggar.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> - bara för medlemmar med den behörigheten, se <a href=\"[[help:anounce]]\">Tillkännagivanden och klistrade ämnen</a>.</li>\r\n<li>Själva meddelandet, i redigeraren.</li>\r\n</ul>\r\n<p>Under <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> kan du lägga till en omröstning (<strong>[[POLLEDIT.POLLADD]]</strong>, se <a href=\"[[help:polls]]\">Omröstningar</a>) eller ett evenemang (<strong>[[CALENDAR.ADD_EVENT]]</strong>, se <a href=\"[[help:calendar]]\">Evenemang och kalender</a>) och bevaka ämnet (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Klicka på <strong>[[POSTMESSAGE.PREVIEW]]</strong> för att kontrollera ditt inlägg och på <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> för att publicera det.</p>\r\n<h3 class=\"h6 mt-3\">Redigeraren</h3>\r\n<p>Beroende på forumet visar redigeraren formateringen medan du skriver, eller BB-koderna (korta taggar som <code>[b]fet[/b]</code>). Knapparna i verktygsfältet formaterar texten: markera texten och klicka på knappen, t.ex. för fet text, en länk, ett citat eller en lista. Alla BB-koder och deras resultat listas i <a href=\"[[help:bbcodes]]\">BB-koder</a>.</p>\r\n<ul>\r\n<li>Skriv <code>@</code> och ett namn för att nämna en medlem, se <a href=\"[[help:mentions]]\">Omnämnanden och taggar</a>.</li>\r\n<li>Filer och bilder läggs till med bifogningsknappen, se <a href=\"[[help:attachments]]\">Bilagor och bilder</a>.</li>\r\n<li>I BB-kodredigeraren formaterar Ctrl+B, Ctrl+I och Ctrl+U den markerade texten, och Ctrl+Enter skickar inlägget.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Bra att veta</h3>\r\n<ul><li>Medan du skriver ett ämne eller ett svar sparas det som utkast (inte för gäster). När du öppnar sidan igen återställs utkastet; <strong>[[TOOLBAR.MYDRAFTS]]</strong> i din användarmeny visar alla dina utkast, se <a href=\"[[help:drafts]]\">Utkast och schemalagda ämnen</a>.</li>\r\n<li>Gäster (om de får skriva inlägg) anger ett namn i <strong>[[POSTMESSAGE.FROM]]</strong>, det får inte vara en medlems namn.</li>\r\n<li>För att förhindra spam måste du vänta några sekunder mellan två inlägg, och ett inlägg har en maximal längd. Nya medlemmar kan ha fler begränsningar, se <a href=\"[[help:newmembers]]\">Begränsningar för nya medlemmar</a>.</li>\r\n<li>I vissa forum granskas inläggen först av en moderator. Ditt inlägg visas när det har godkänts.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>I ett forum om en produkt med versioner anger ett nytt ämne vilken version det gäller (<strong>[[VERSIONS.APPLIES_TO]]</strong>), och ämneslistan och ämnet visar den. När en nyare version kommer markeras ett ämne om en äldre version som <strong>[[VERSIONS.OUTDATED]]</strong>: dess svar kanske inte längre gäller. Ämnets skapare, författaren till det accepterade svaret och moderatorerna kan bekräfta att det fortfarande gäller den aktuella versionen, och ett svar i ett inaktuellt ämne bör ange sin version.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13154,7 +13795,7 @@
           },
           {
             "@tag": "PRIVACYCONTENT",
-            "#text": "<p>Genom att använda forumet godkänner du dess regler. Sidan <a href=\"[[page:Privacy]]\">[[RULES.TITLE]]</a> innehåller reglerna och integritetspolicyn: vilka personuppgifter forumet sparar, för vilka ändamål och vilka rättigheter du har (t.ex. att få information om dina uppgifter eller få dem raderade).</p>\r\n<p>Sidan <a href=\"[[page:Cookies]]\">[[COOKIES.TITLE]]</a> listar forumets cookies, vad de används till och hur länge de sparas. När du besöker forumet första gången informerar ett meddelande dig om cookies.</p>\r\n<p>Din profil visar bara de uppgifter du själv anger, och din e-postadress visas aldrig för andra medlemmar. Du kan dölja dig i listan över aktiva användare (om forumet tillåter det), blockera privata meddelanden och e-post samt radera ditt konto, se <a href=\"[[help:blocking]]\">Ignorera och blockera användare</a> och <a href=\"[[help:deleteaccount]]\">Stänga av eller radera ditt konto</a>.</p>"
+            "#text": "<p>Genom att använda forumet godkänner du dess regler. Sidan <a href=\"[[page:Privacy]]\">[[RULES.TITLE]]</a> innehåller reglerna och integritetspolicyn: vilka personuppgifter forumet sparar, för vilka ändamål och vilka rättigheter du har (t.ex. att få information om dina uppgifter eller få dem raderade).</p>\r\n<p>Sidan <a href=\"[[page:Cookies]]\">[[COOKIES.TITLE]]</a> listar forumets cookies, vad de används till och hur länge de sparas. När du besöker forumet första gången informerar ett meddelande dig om cookies.</p>\r\n<p>Din profil visar bara de uppgifter du själv anger, och din e-postadress visas aldrig för andra medlemmar. Du kan dölja dig i listan över aktiva användare (om forumet tillåter det), blockera privata meddelanden och e-post, ladda ner en kopia av dina data och radera ditt konto, se <a href=\"[[help:blocking]]\">Ignorera och blockera användare</a>, <a href=\"[[help:dataexport]]\">Ladda ner dina data</a> och <a href=\"[[help:deleteaccount]]\">Stänga av eller radera ditt konto</a>.</p>"
           },
           {
             "@tag": "PRIVACYTITLE",
@@ -13198,7 +13839,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>För att svara i ett ämne klickar du på <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> ovanför eller under inläggen, eller på <strong>[[BUTTON.BUTTON_REPLY]]</strong> under ett inlägg. Svarssidan visar ämnets <strong>[[POSTMESSAGE.LAST10]]</strong> under redigeraren, så att du kan läsa dem medan du skriver.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>För ett kort svar använder du snabbsvarsrutan under inläggen eller ett inläggs knapp <strong>[[POSTS.QUICKREPLY]]</strong>. Skriv din text och klicka på <strong>[[COMMON.POST]]</strong>. För den fullständiga redigeraren (t.ex. för att bifoga filer) klickar du på <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citera</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> under ett inlägg påbörjar ett svar med det inläggets text som citat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> samlar flera inlägg, även på andra sidor i ämnet. Klicka sedan på <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> på ett av dem, så citerar svaret alla insamlade inlägg.</li>\r\n<li>För att citera bara en del markerar du texten i inlägget, högerklickar på den och väljer <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Ovanför ett citat står vem som skrev det, och ikonen bredvid namnet öppnar det citerade inlägget. Ett citat i ett citat i ett citat är hopfällt: klicka på rubriken för att visa det.</li>\r\n</ul>\r\n<p>Korta ned långa citat till den del du svarar på. Den citerade medlemmen får en avisering.</p>\r\n<p>Du kan bara svara om du har behörighet till det i forumet, och inte i ett låst ämne. Gäster kan bara svara om forumet tillåter det. Vissa forum låser sina ämnen automatiskt efter några dagar utan nytt inlägg, eller några dagar efter att de lösts.</p>"
+            "#text": "<p>För att svara i ett ämne klickar du på <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> ovanför eller under inläggen, eller på <strong>[[BUTTON.BUTTON_REPLY]]</strong> under ett inlägg. Svarssidan visar ämnets <strong>[[POSTMESSAGE.LAST10]]</strong> under redigeraren, så att du kan läsa dem medan du skriver.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>För ett kort svar använder du snabbsvarsrutan under inläggen eller ett inläggs knapp <strong>[[POSTS.QUICKREPLY]]</strong>. Skriv din text och klicka på <strong>[[COMMON.POST]]</strong>. För den fullständiga redigeraren (t.ex. för att bifoga filer) klickar du på <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citera</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> under ett inlägg påbörjar ett svar med det inläggets text som citat.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> samlar flera inlägg, även på andra sidor i ämnet. Klicka sedan på <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> på ett av dem, så citerar svaret alla insamlade inlägg.</li>\r\n<li>För att citera bara en del markerar du texten i inlägget, högerklickar på den och väljer <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Ovanför ett citat står vem som skrev det, och ikonen bredvid namnet öppnar det citerade inlägget. Ett citat i ett citat i ett citat är hopfällt: klicka på rubriken för att visa det.</li>\r\n</ul>\r\n<p>Korta ned långa citat till den del du svarar på. Den citerade medlemmen får en avisering.</p>\r\n<p>Du kan bara svara om du har behörighet till det i forumet, och inte i ett låst ämne. Gäster kan bara svara om forumet tillåter det. Vissa forum låser sina ämnen automatiskt efter några dagar utan nytt inlägg, eller några dagar efter att de lösts.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Ett svar på ett inlägg (med inläggets svars- eller citatknapp) eller ett citat av ett inlägg visar <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> med författarens namn ovanför texten. Inlägg som svarar på eller citerar varandra är en konversation: <strong>[[CONVERSATION.SHOW]]</strong> med antalet inlägg öppnar bara dessa inlägg, varje svar under inlägget det svarar på, och <strong>[[CONVERSATION.REPLY_MAP]]</strong> ovanför visar vem som svarade vem. Svar på ämnets första inlägg är ingen konversation.</p><p>Ett omnämnande av en medlem (@namn) svarar på medlemmens senaste inlägg före det.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -13246,7 +13887,7 @@
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>När du bevakar ett ämne eller ett forum får du en avisering om nya inlägg: bland forumets aviseringar och (beroende på dina <a href=\"[[help:mailsettings]]\">aviseringsinställningar</a>) via e-post och push-avisering.</p>\r\n<ul>\r\n<li><strong>Ett ämne:</strong> klicka på <strong>[[POSTS.TOOLS]]</strong> under ämnets rubrik och på <strong>[[POSTS.WATCHTOPIC]]</strong>. Du kan också slå på <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> när du skriver ett inlägg.</li>\r\n<li><strong>Ett forum:</strong> klicka på <strong>[[TOPICS.WATCHFORUM]]</strong> i fältet ovanför ämneslistan. Du får aviseringar om nya ämnen i det forumet.</li>\r\n<li><strong>Alla forum:</strong> klicka på <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> på startsidan.</li>\r\n</ul>\r\n<p>För att sluta bevaka klickar du på <strong>[[POSTS.UNWATCHTOPIC]]</strong> eller <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Under <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> hittar du alla <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> och <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, markera några och klicka på <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> för att sluta bevaka dem.</p>"
+            "#text": "<p>När du bevakar ett ämne eller ett forum får du en avisering om nya inlägg: bland forumets aviseringar och (beroende på dina <a href=\"[[help:mailsettings]]\">aviseringsinställningar</a>) via e-post och push-avisering.</p>\r\n<ul>\r\n<li><strong>Ett ämne:</strong> klicka på <strong>[[POSTS.TOOLS]]</strong> under ämnets rubrik och på <strong>[[POSTS.WATCHTOPIC]]</strong>. Du kan också slå på <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> när du skriver ett inlägg.</li>\r\n<li><strong>Ett forum:</strong> klicka på <strong>[[TOPICS.WATCHFORUM]]</strong> i fältet ovanför ämneslistan. Du får aviseringar om nya ämnen i det forumet.</li>\r\n<li><strong>Alla forum:</strong> klicka på <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> på startsidan.</li>\r\n</ul>\r\n<p>För att sluta bevaka klickar du på <strong>[[POSTS.UNWATCHTOPIC]]</strong> eller <strong>[[TOPICS.UNWATCHFORUM]]</strong>. Under <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> hittar du alla <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> och <strong>[[SUBSCRIPTIONS.TOPICS]]</strong>, markera några och klicka på <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> för att sluta bevaka dem.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>När du är inloggad och online sparar webbläsaren en kopia av ämnena du bevakar (de med de senaste inläggen), så att du kan läsa dem utan anslutning: öppna ämnet som vanligt, eller valfri sida i forumet för att få listan över sparade ämnen. Du kan också spara vilket annat ämne som helst med <strong>[[OFFLINE.SAVE]]</strong> i dess verktyg. En text du skriver offline stannar på enheten och sparas som utkast så snart du är online igen; du publicerar den från dina utkast. När du loggar ut tas de sparade ämnena bort från webbläsaren.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -13258,7 +13899,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reaktioner</h3>\r\n<p>Med en reaktion visar du skribenten av ett inlägg att du gillar det, utan att skriva ett svar. Klicka på smileyknappen (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) under ett inlägg och välj <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> eller <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klicka på din reaktion igen för att ta bort den, eller på en annan för att byta.</li>\r\n<li>Ett inläggs reaktioner visas med sitt antal, för muspekaren över dem för att se vem som har reagerat.</li>\r\n<li>Du kan inte reagera på dina egna inlägg, på raderade inlägg eller i låsta ämnen.</li>\r\n<li>Skribenten får en avisering, och reaktionerna räknas i profilen (givna och mottagna tack).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Rykte</h3>\r\n<p>Om forumet använder ryktessystemet visas en medlems rykte som en stapel i profilen. Medlemmar som själva har tillräckligt högt rykte kan öka (+1) eller minska (-1) en annan medlems rykte via användarmenyn i ett inlägg.</p>\r\n<h3 class=\"h6 mt-3\">Svaret på en fråga</h3>\r\n<p>Medlemmen som startade ett ämne kan markera svaret som besvarade frågan med <strong>[[POSTS.MARK_ANSWER]]</strong>. Inlägget får en svarsetikett, så att andra läsare snabbt hittar lösningen.</p>"
+            "#text": "<h3 class=\"h6\">Reaktioner</h3>\r\n<p>Med en reaktion visar du skribenten av ett inlägg att du gillar det, utan att skriva ett svar. Klicka på smileyknappen (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) under ett inlägg och välj <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> eller <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Klicka på din reaktion igen för att ta bort den, eller på en annan för att byta.</li>\r\n<li>Ett inläggs reaktioner visas med sitt antal, för muspekaren över dem för att se vem som har reagerat.</li>\r\n<li>Du kan inte reagera på dina egna inlägg, på raderade inlägg eller i låsta ämnen.</li>\r\n<li>Skribenten får en avisering, och reaktionerna räknas i profilen (givna och mottagna tack).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Rykte</h3>\r\n<p>Om forumet använder ryktessystemet visas en medlems rykte som en stapel i profilen. Medlemmar som själva har tillräckligt högt rykte kan öka (+1) eller minska (-1) en annan medlems rykte via användarmenyn i ett inlägg.</p>\r\n<h3 class=\"h6 mt-3\">Svaret på en fråga</h3>\r\n<p>Medlemmen som startade ett ämne kan markera svaret som besvarade frågan med <strong>[[POSTS.MARK_ANSWER]]</strong>. Inlägget får en svarsetikett, så att andra läsare snabbt hittar lösningen.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>De medlemmar vars svar oftast har godkänts som lösning och vars inlägg har fått flest reaktioner från andra medlemmar i ett forum de senaste 12 månaderna är forumets experter (ett godkänt svar räknas som fem reaktioner). Deras inlägg i forumet har märkningen <strong>[[EXPERTS.EXPERT]]</strong>, de listas under forumets ämnen och en medlems profil visar under <strong>[[EXPERTS.KNOWN_FOR]]</strong> de forum där medlemmen har godkända svar och reaktioner.</p>"
           },
           {
             "@tag": "THANKSTITLE",
@@ -13266,7 +13907,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>Fältet under ett ämnes rubrik innehåller ämnets verktyg:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - skickar en länk till ämnet till någon via e-post (bara för medlemmar).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierar ämnets adress, t.ex. för att länka till det från en annan webbplats.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du får en avisering om nya svar, se <a href=\"[[help:subscriptions]]\">Bevaka ämnen och forum</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - visar ämnet i en utskriftsvänlig version.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - ämnets flöde, om forumet erbjuder flöden, se <a href=\"[[help:rss]]\">Flöden</a>.</li>\r\n</ul><p>För att spara ett enskilt inlägg till senare klickar du på bokmärkesikonen bredvid inläggets nummer (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> i din användarmeny visar de bokmärkta inläggen; där kan du lägga till en anteckning till vart och ett eller ta bort det.</p>\r\n<p>Moderatorer ser även <strong>[[POSTS.MANAGE_TOPIC]]</strong> för att flytta, låsa eller radera ämnet, se <a href=\"[[help:moderating]]\">Moderatorguide</a>.</p>"
+            "#text": "<p>Fältet under ett ämnes rubrik innehåller ämnets verktyg:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> - skickar en länk till ämnet till någon via e-post (bara för medlemmar).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> - kopierar ämnets adress, t.ex. för att länka till det från en annan webbplats.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> - du får en avisering om nya svar, se <a href=\"[[help:subscriptions]]\">Bevaka ämnen och forum</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> - alla inlägg i ämnet blir olästa igen, se <a href=\"[[help:newposts]]\">Visa nya inlägg</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> - visar ämnet i en utskriftsvänlig version.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> - ämnets flöde, om forumet erbjuder flöden, se <a href=\"[[help:rss]]\">Flöden</a>.</li>\r\n</ul><p>För att spara ett enskilt inlägg till senare klickar du på bokmärkesikonen bredvid inläggets nummer, se <a href=\"[[help:bookmarks]]\">Bokmärken</a>.</p>\r\n<p>Moderatorer ser även <strong>[[POSTS.MANAGE_TOPIC]]</strong> för att flytta, låsa, slå ihop, dela eller radera ämnet, se <a href=\"[[help:moderating]]\">Moderatorguide</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -13277,8 +13918,24 @@
             "#text": "Hjälp med SpinYaff"
           },
           {
+            "@tag": "WARNINGSCONTENT",
+            "#text": "<p>När ett inlägg bryter mot forumets regler kan en moderator varna dess författare. En varning har en orsak och poäng.</p><h3 class=\"h6 mt-3\">När du får en varning</h3><ul><li>Inlägget visar varningen med dess orsak, bara för dig och moderatorerna.</li><li>Oftast får du också ett privat meddelande med orsaken, poängen och hur många aktiva varningspoäng du har nu.</li><li>Poängen räknas under ett antal dagar (meddelandet anger hur många), sedan går varningen ut; vissa varningar går aldrig ut.</li></ul><p>När dina aktiva poäng når forumets gräns stängs ditt konto av i några dagar: du kan inte använda forumet till dess, och du får ett e-postmeddelande om det. Läs forumets regler (se <a href=\"[[help:privacy]]\">Integritet, cookies och regler</a>) och kontakta moderatorn via privat meddelande om du har frågor om en varning.</p><h3 class=\"h6 mt-3\">För moderatorer</h3><p>Välj <strong>[[WARNUSER.TITLE]]</strong> i inläggets meny och fyll i formuläret:</p><ul><li><strong>[[WARNUSER.REASON]]</strong> - varför medlemmen varnas, medlemmen ser den.</li><li><strong>[[WARNUSER.POINTS]]</strong> - hur allvarlig varningen är.</li><li><strong>[[WARNUSER.EXPIRE_DAYS]]</strong> - när varningen går ut; 0: poängen räknas alltid.</li><li><strong>[[WARNUSER.SEND_MESSAGE]]</strong> - medlemmen får orsaken och poängen i ett privat meddelande från dig.</li></ul><p>Sidan visar också medlemmens tidigare varningar med de aktiva poängen och hur många poäng som stänger av medlemmen; där kan en varning tas bort, och då räknas dess poäng inte längre.</p><p>Gäster, administratörer och du själv kan inte varnas, andra moderatorer bara av administratörer. Poängen som stänger av en medlem, avstängningens längd i dagar och standardantalet dagar för poängen ställs in av administratören.</p>"
+          },
+          {
+            "@tag": "WARNINGSTITLE",
+            "#text": "Varningar"
+          },
+          {
             "@tag": "WELCOME",
             "#text": "Här hittar du svar på frågor om hur styrelsen fungerar. Använd länkarna till vänster eller sökrutan nedan för att hitta det du söker."
+          },
+          {
+            "@tag": "WIKICONTENT",
+            "#text": "<p>Ett wikiinlägg kan redigeras av alla medlemmar som kan svara i forumet, inte bara av dess författare. Det är tänkt för texter som medlemmarna håller uppdaterade tillsammans, t.ex. en länklista, en guide, vanliga frågor eller resultaten av en diskussion.</p><h3 class=\"h6 mt-3\">Göra ett wikiinlägg</h3><p>Inläggets författare eller en moderator öppnar inläggets meny (de tre punkterna uppe till höger) och väljer <strong>[[POSTS.WIKI_MAKE]]</strong>. Inlägget visar märket <strong>[[POSTS.WIKI]]</strong>. <strong>[[POSTS.WIKI_REMOVE]]</strong> i samma meny gör det till ett vanligt inlägg igen.</p><h3 class=\"h6 mt-3\">Redigera ett wikiinlägg</h3><p>Välj <strong>[[BUTTON.BUTTON_EDIT]]</strong> i inläggets meny, som för dina egna inlägg, se <a href=\"[[help:editdelete]]\">Redigera och radera inlägg</a>. Tidsgränsen för att redigera egna inlägg gäller inte, men ett wikiinlägg kan inte redigeras i ett låst ämne eller forum. Inlägget visar namnet på den medlem som senast redigerade det, och varje version sparas i <a href=\"[[help:history]]\">meddelandehistoriken</a>, så att en moderator kan återställa en tidigare version.</p><p>Ämnets rubrik och taggar stannar hos den som startade ämnet och moderatorerna, andra medlemmar ändrar bara inläggets text.</p>"
+          },
+          {
+            "@tag": "WIKITITLE",
+            "#text": "Wikiinlägg"
           },
           {
             "@tag": "WRITINGTOPICS",
@@ -13372,12 +14029,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Sidan hittades inte"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "Hoppsan! Sidan du letar efter finns inte."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "För många förfrågningar"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Du har skickat för många förfrågningar på kort tid. Vänta en minut och försök igen."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Du försökte komma åt ett område som du inte har åtkomst till."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Tillbaka till forumet"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +14127,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Avstängd"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Försök igen"
           }
         ]
       },
@@ -13923,6 +14600,10 @@
         "@name": "MESSAGEHISTORY",
         "Resource": [
           {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Ändringarna sedan du såg inlägget {0}."
+          },
+          {
             "@tag": "COMPARE_TITLE",
             "#text": "Jämförelse av inläggets redigeringshistorik"
           },
@@ -14341,6 +15022,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Godkänn"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "Överklagandet godkändes."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Raderade ett inlägg i {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Raderade ämnet {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Redigerade ett inlägg i {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Låste ämnet {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Slog ihop ämnet {0} med {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Flyttade ett inlägg från {0} till {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Flyttade ämnet {0} till forumet {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Återställde ett inlägg i {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Flyttade inlägg från {0} till {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Avstängd till {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Låste upp ämnet {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Avslutade avstängningen"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Varning för ett inlägg i {0} ({1} poäng)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Alla"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Svar"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "Medlemmen läser ditt svar. Det krävs för att avslå ett överklagande."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Skriv ett svar för att avslå överklagandet."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Överklagande"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Medlemmar har överklagat dessa beslut. Läs överklagandet och godkänn eller avslå det: medlemmen får en avisering med ditt svar. Överklaganden av dina egna beslut avgörs av en annan moderator eller en administratör."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Överklaganden"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Överklagande godkänt"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Överklaga"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Du kan inte (längre) överklaga detta beslut."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Skriv varför beslutet var fel."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "En annan moderator läser ditt överklagande och avgör det. Du kan bara överklaga en gång."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Om ett beslut om ditt inlägg, ämne eller konto var fel kan du överklaga det inom {0} dagar: en annan moderator tittar på det igen."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "Varför var beslutet fel?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Överklagande öppet"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Överklagande avslaget"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Skicka överklagande"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Ditt överklagande har skickats. Du får en avisering när det har avgjorts."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "En moderator"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Avgör"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Ingen moderator har gjort något här ännu."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Inget att visa"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Ingen moderator har gjort något med dina inlägg, ämnen eller ditt konto."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Vad moderatorerna har gjort med inlägg, ämnen och konton, de senaste först."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Att godkänna överklagandet ändrar inte inlägget eller ämnet: flytta eller redigera tillbaka det själv vid behov."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Medlem"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Om mig"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderator"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "Det finns inga överklaganden för dig att avgöra."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "Inga öppna överklaganden"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Öppna överklaganden"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "Ytterligare {0} öppna överklaganden avgörs av en annan moderator (dina egna beslut eller forum du inte modererar)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Ditt beslut"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Anledning"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Avslå"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "Överklagandet avslogs."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Modereringslogg"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Godkänns överklagandet ångras beslutet: inlägget eller ämnet återställs, ämnet låses upp, varningen tas bort eller avstängningen avslutas."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14624,12 +15522,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Ditt överklagande godkändes: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Ditt överklagande avslogs: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "Inga aviseringar"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Omnämnanden, citat, tack och svar i bevakade ämnen visas här."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderering"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderering: {0}"
           },
           {
             "@tag": "SHOW_ALL",
@@ -14699,6 +15613,10 @@
           {
             "@tag": "SEND_TT",
             "#text": "Skicka (Enter), en ny rad med Shift+Enter"
+          },
+          {
+            "@tag": "SEND_HINT",
+            "#text": "Enter för att skicka, Skift+Enter för en ny rad"
           },
           {
             "@tag": "TITLE",
@@ -15020,6 +15938,10 @@
             "#text": "Besök {0}s blogg"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Ändrat sedan ditt senaste besök i det här ämnet ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Alternativ"
           },
@@ -15264,6 +16186,10 @@
             "#text": "Snabbt svar"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "Inlägget från {0} som citeras här ändrades efter det här svaret ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Rang"
           },
@@ -15294,6 +16220,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Dela ämnet: kopiera länken eller skicka det via e-post."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Visa ändringar"
           },
           {
             "@tag": "SIMILAR_TOPICS",
@@ -16526,6 +17456,10 @@
             "#text": "av"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Inga resultat för \"{0}\". Visar resultat för \"{1}\"."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Nyckelord"
           },
@@ -16586,6 +17520,14 @@
             "#text": "Sök i hela inlägg eller endast i titlar"
           },
           {
+            "@tag": "SORT_NEWEST",
+            "#text": "Nyast först"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Relevans"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Sök"
           },
@@ -16596,6 +17538,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Ämne:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "Du är offline: det här är kopian som sparades {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Du är offline. De här ämnena är sparade på den här enheten:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "Du är offline: texten sparas på den här enheten och sparas som utkast när du är online igen."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Ta bort från den här enheten"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "Ämnet togs bort från den här enheten."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Försök igen"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Spara för läsning offline"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "Ämnet är sparat på den här enheten: du kan läsa det utan anslutning."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "Texten du skrev offline är nu sparad som utkast (Mina utkast)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Sparat för läsning offline"
           }
         ]
       },
@@ -17344,6 +18331,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]I går[/b] kl. {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Valfri version"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Gäller version"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "Den version av produkten som ämnet handlar om. Välj \"Valfri version\" om det inte beror på versionen."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Gäller fortfarande {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "Ämnet gäller nu version {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Bekräftar att ämnet och dess svar även gäller version {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Inaktuellt"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Gäller version {0}, den aktuella versionen är {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Det här ämnet handlar om version {0}, den aktuella versionen är {1}: svaren kanske inte längre gäller."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Det här ämnet handlar om version {0}, den aktuella versionen är {1}. Ange vilken version ditt svar gäller."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Gäller version {0}"
           }
         ]
       },

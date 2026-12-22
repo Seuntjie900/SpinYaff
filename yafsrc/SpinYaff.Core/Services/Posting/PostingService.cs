@@ -248,8 +248,7 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
                           actor,
                           actor.IsGuest ? guestName : actor.User.DisplayOrUserName(),
                           CleanForSpamCheck(command.Body),
-                          spamResult => $"Spam Check detected possible SPAM ({spamResult}){NewLine}{new string(' ', 27)}posted by PageUser: {(actor.IsGuest ? "Guest" : actor.User.DisplayOrUserName())}",
-                          rejectPrefix: "S");
+                          spamResult => $"Spam Check detected possible SPAM ({spamResult}){NewLine}{new string(' ', 27)}posted by PageUser: {(actor.IsGuest ? "Guest" : actor.User.DisplayOrUserName())}");
 
             var rejected = RejectionResult(verdict, TopicPage);
 
@@ -296,6 +295,14 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
                                    messageFlags);
 
         message.Topic = topic;
+
+        // the version of the product the topic applies to (upstream YAF.NET bd7208e134)
+        if (ProductVersions.Find(command.Version, forum.Versions) is { } version)
+        {
+            await this.GetRepository<Topic>().UpdateOnlyAsync(() => new Topic { Version = version }, t => t.ID == topic.ID);
+
+            topic.Version = version;
+        }
 
         if (options.ExternalLink is not null)
         {
@@ -760,6 +767,31 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
             actor.UserId,
             isPossibleSpamMessage);
 
+        if (isModeratorChanged)
+        {
+            await this.Get<IModerationLog>().AddAsync(
+                actor,
+                ModerationActionType.EditPost,
+                message.UserID,
+                topic,
+                message.ID,
+                command.EditReason);
+        }
+
+        // the version of the product the topic applies to, with the first post by the starter or a moderator (a version
+        // the forum no longer has is kept; upstream YAF.NET bd7208e134)
+        if (message.Position == 0 && canChangeTopic && ProductVersions.Parse(forum.Versions).Count > 0)
+        {
+            var version = ProductVersions.Find(command.Version, forum.Versions)
+                          ?? (topic.Version.IsSet() && string.Equals(command.Version, topic.Version, StringComparison.OrdinalIgnoreCase)
+                                  ? topic.Version
+                                  : null);
+
+            await this.GetRepository<Topic>().UpdateOnlyAsync(() => new Topic { Version = version }, t => t.ID == topic.ID);
+
+            topic.Version = version;
+        }
+
         // Update Topic Tags, only when the tags are shown in the form (topic starter or moderator),
         // otherwise editing a reply would remove the tags of the topic
         if (canChangeTopic)
@@ -1121,7 +1153,6 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
     /// <param name="userName">The name the spam check gets.</param>
     /// <param name="text">The text the spam check gets.</param>
     /// <param name="description">The log description for the spam check result.</param>
-    /// <param name="rejectPrefix">The prefix of the log entry of a rejected post.</param>
     /// <param name="flaggedSuffix">The suffix of the log entry of a flagged post.</param>
     /// <returns>The verdict.</returns>
     private async Task<SpamVerdict> CheckForSpamAsync(
@@ -1129,7 +1160,6 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
         string userName,
         string text,
         Func<string, string> description,
-        string rejectPrefix = "",
         string flaggedSuffix = ", it was flagged as unapproved post.")
     {
         if (!this.Get<ISpamCheck>().CheckPostForSpam(
@@ -1151,7 +1181,7 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
                 logger.SpamMessageDetected(actor.UserId, $"{logDescription}{flaggedSuffix}");
                 return SpamVerdict.Flagged;
             case SpamPostHandling.RejectMessage:
-                logger.SpamMessageDetected(actor.UserId, $"{rejectPrefix}{logDescription}, post was rejected");
+                logger.SpamMessageDetected(actor.UserId, $"{logDescription}, post was rejected");
                 return SpamVerdict.Rejected;
             case SpamPostHandling.DeleteBanUser:
                 logger.SpamMessageDetected(actor.UserId, $"{logDescription}, user was deleted and banned");

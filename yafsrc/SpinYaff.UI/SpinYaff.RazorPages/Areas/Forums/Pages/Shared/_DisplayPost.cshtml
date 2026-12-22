@@ -27,6 +27,9 @@
 
     var postData = new PostDataHelperWrapper(Model, discussion?.Rights);
     var moderatorAccess = postData.ModeratorAccess;
+
+    // the search words of the search result link
+    var highlightWords = HighlightHelper.GetWords(Context.Request.Query[HighlightHelper.QueryParameter]);
     List<Tuple<ProfileCustom, ProfileDefinition>> customProfile = null;
     var markAsAnswer = false;
     var reportVisible = false;
@@ -153,6 +156,18 @@
         postWarnings = topicWarnings.GetValueOrDefault(Model.MessageID);
     }
 
+    // the post was changed since the previous visit of the topic (the topic page sets the visit), the quoted posts
+    // that were changed after the quote (members only: the changes are shown in the history of the post)
+    var changedSinceVisit = !Current.IsGuest && PostChangeHelper.IsChangedSinceVisit(
+                                Model,
+                                Context.Items[PostChangeHelper.PreviousVisitItem] as DateTime?,
+                                Current.PageUserID,
+                                Current.BoardSettings.EditTimeOut);
+
+    var changedQuotes = !Current.IsGuest && Model.MessageID > 0 && !postData.PostDeleted
+                            ? Current.Get<IPostChangeService>().GetChangedQuotes(Model.Message, Model.Posted)
+                            : [];
+
     // a member marks the topic as unread from this post on (not a deleted post, not the preview)
     var markUnreadVisible = !Current.IsGuest && Model.MessageID > 0 && !postData.PostDeleted;
 
@@ -164,7 +179,31 @@
 
     var isTopicStarter = Model.TopicOwnerID.Equals(postData.UserId);
 
-    var postNumber = discussionPageIndex * Current.BoardSettings.PostsPerPage + ViewData["index"].ToType<int>() + 1;
+    // the conversation page gives the number of the post in the topic
+    var postNumber = ViewData["postNumber"] is int givenNumber
+                         ? givenNumber
+                         : discussionPageIndex * Current.BoardSettings.PostsPerPage + ViewData["index"].ToType<int>() + 1;
+
+    // the post replies to or quotes another post of the topic: the post and the link of the conversation (upstream
+    // YAF.NET 97e227c697)
+    var inConversation = ViewData["inConversation"] is true;
+    ConversationPost replyParent = null;
+    var conversationSize = 0;
+
+    if (Model.MessageID > 0 && discussionTopic is not null && Model.TopicID == discussionTopicId)
+    {
+        var conversations = Current.Get<IConversationService>().GetIndex(
+            discussionTopic,
+            Current.IsAdmin || moderatorAccess || Current.BoardSettings.ShowDeletedMessagesToAll);
+
+        if (conversations.Graph.TryGetValue(Model.MessageID, out var conversationPost))
+        {
+            conversationSize = conversations.Sizes.GetValueOrDefault(Model.MessageID);
+            replyParent = conversationPost.Parents.Count > 0 ? conversations.Graph[conversationPost.Parents[0]] : null;
+        }
+    }
+
+    var showConversationLink = conversationSize > 1 && !inConversation;
 
     var postCssClass = "card post-card mb-3";
 
@@ -495,6 +534,20 @@
                                 @Html.Icon("check")@Html.LocalizedText("POSTS", "MESSAGE_ANSWER")
                             </span>
                         }
+
+                        @if (Current.BoardSettings.ShowForumExperts && !Model.IsGuest && Current.PageForumID > 0)
+                        {
+                            @* one of the experts of the forum: the most accepted answers and reactions *@
+                            var expert = Current.Get<IForumExpertsService>().GetExpert(Current.PageForumID, Model.UserID);
+
+                            if (expert is not null)
+                            {
+                                <span class="badge post-badge post-badge-expert"
+                                      title="@(string.Format(Current.Get<ILocalization>().GetText("EXPERTS", "EXPERT_HELP"), expert.Answers, expert.Reactions))">
+                                    @Html.Icon("award")@Html.LocalizedText("EXPERTS", "EXPERT")
+                                </span>
+                            }
+                        }
                     </div>
 
                     <div class="post-author-details">
@@ -626,11 +679,43 @@
             </header>
 
             <div class="card-body post-body">
+                @if (replyParent is not null || showConversationLink)
+                {
+                    <div class="post-conversation">
+                        @if (replyParent is not null)
+                        {
+                            <span class="post-reply-to">
+                                @Html.Icon("reply")@Html.LocalizedText("CONVERSATION", "IN_REPLY_TO")
+                                <a href="@(inConversation ? $"#post{replyParent.MessageID}" : Current.Get<ILinkBuilder>().GetLink(ForumPages.Post, new { m = replyParent.MessageID, name = Model.Topic }))"
+                                   data-reply-to="@replyParent.MessageID">@(Current.BoardSettings.EnableDisplayName && replyParent.UserDisplayName.IsSet() ? replyParent.UserDisplayName : replyParent.UserName)</a>
+                            </span>
+                        }
+                        @if (showConversationLink)
+                        {
+                            <a class="post-conversation-link"
+                               href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.Conversation, new { t = Model.TopicID, m = Model.MessageID, name = Model.Topic }))"
+                               title="@(string.Format(Current.Get<ILocalization>().GetText("CONVERSATION", "SHOW_HELP"), conversationSize))">
+                                @Html.Icon("comments")@Html.LocalizedText("CONVERSATION", "SHOW")
+                                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">@conversationSize</span>
+                            </a>
+                        }
+                    </div>
+                }
+                @if (changedSinceVisit)
+                {
+                    <div class="post-changed" role="note">
+                        @Html.Icon("edit")
+                        <span>@Html.Raw(string.Format(Current.Get<ILocalization>().GetText("POSTS", "CHANGED_SINCE_VISIT"), Html.DisplayDateTime(DateTimeFormat.Both, Model.Edited).RenderToString()))</span>
+                        <a class="post-changed-link"
+                           href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.MessageHistory, new { m = Model.MessageID, since = ((DateTime)Context.Items[PostChangeHelper.PreviousVisitItem]).Ticks }))">@Html.LocalizedText("POSTS", "SHOW_CHANGES")</a>
+                    </div>
+                }
                 <div class="message">
                     <messagePostData show-attachments="true"
                                      show-edit-message="true"
                                      show-signature="true"
                                      show-answer-message-link="true"
+                                     highlight-words="highlightWords"
                                      paged-message="@Model">
                     </messagePostData>
 
@@ -647,6 +732,16 @@
                                               : string.Format(Current.Get<ILocalization>().GetText("WARNUSER", "POST_WARNING_OWN"), reason))
                             </div>
                         }
+                    }
+
+                    @foreach (var quote in changedQuotes)
+                    {
+                        <div class="post-changed post-changed-quote" role="note">
+                            @Html.Icon("quote-left")
+                            <span>@Html.Raw(string.Format(Current.Get<ILocalization>().GetText("POSTS", "QUOTE_CHANGED"), Html.Encode(quote.Name), Html.DisplayDateTime(DateTimeFormat.Both, quote.Edited).RenderToString()))</span>
+                            <a class="post-changed-link"
+                               href="@(Current.Get<ILinkBuilder>().GetLink(ForumPages.MessageHistory, new { m = quote.MessageId, since = Model.Posted.Ticks }))">@Html.LocalizedText("POSTS", "SHOW_CHANGES")</a>
+                        </div>
                     }
 
                     @if (Current.BoardSettings.UseCustomContextMenu)

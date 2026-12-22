@@ -72,6 +72,11 @@ public class SearchInputModel
     public string ResultsPerPage { get; set; }
 
     /// <summary>
+    /// Gets or sets the order of the results (see SearchSortOrder).
+    /// </summary>
+    public string SortOrder { get; set; }
+
+    /// <summary>
     /// Gets or sets the forum list selected.
     /// </summary>
     /// <value>The forum list selected.</value>

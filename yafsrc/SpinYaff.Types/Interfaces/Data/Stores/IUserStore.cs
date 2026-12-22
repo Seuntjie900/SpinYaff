@@ -79,6 +79,14 @@ internal interface IUserStore
     Task<long> BoardMembersAsync(int boardId);
 
     /// <summary>
+    /// Gets the first characters of the user names and display names of the members of the board (approved users
+    /// with an account, not the guests and not the deleted users).
+    /// </summary>
+    /// <param name="boardId">The board id.</param>
+    /// <returns>The distinct first characters.</returns>
+    List<string> GetMemberInitials(int boardId);
+
+    /// <summary>
     /// Gets the Latest Users (for the last 6 month).
     /// </summary>
     /// <param name="boardId">

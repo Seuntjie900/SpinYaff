@@ -52,12 +52,11 @@
 					</h1>
 
 					<div class="profile-meta d-flex flex-wrap align-items-center gap-2">
-						@if (Model.CombinedUser.Item2.Profile_Gender > 0)
+						@* only the genders of the list (an old or imported value failed the page) *@
+						@if (Model.CombinedUser.Item2.Profile_Gender is (int)Gender.Man or (int)Gender.Woman)
 						{
-							var genders = EnumExtensions.GetAllItems<Gender>().ToList();
-
 							<span class="profile-pill profile-pill-plain bg-body-tertiary text-body">
-								@Html.Icon(genders[Model.CombinedUser.Item2.Profile_Gender] == Gender.Man ? "mars" : "venus")
+								@Html.Icon(Model.CombinedUser.Item2.Profile_Gender == (int)Gender.Man ? "mars" : "venus")
 							</span>
 						}
 
@@ -125,7 +124,7 @@
 			<div class="profile-stats row row-cols-2 row-cols-md-4 g-2 g-md-3 my-4">
 				<div class="col">
 					<div class="stat-tile bg-body-tertiary h-100 text-center rounded">
-						@Html.Icon("comment-dots")
+						@Html.Icon("comment")
 						<div class="stat-tile-value fw-bold">@Model.Stats</div>
 						<div class="stat-tile-label">@Html.LocalizedText("PROFILE", "numposts")</div>
 					</div>
@@ -315,7 +314,7 @@
 
 	@{
 		var hasPosts = !Model.LastPosts.NullOrEmpty();
-		var hasSide = !Model.Albums.NullOrEmpty() || !Model.Friends.NullOrEmpty();
+		var hasSide = !Model.Albums.NullOrEmpty() || !Model.Friends.NullOrEmpty() || Model.KnownFor.Count > 0;
 	}
 
 	@if (Model.Notes is not null)
@@ -345,7 +344,7 @@
 									<a title="@Html.LocalizedText("COMMON", "VIEW_TOPIC")"
 									   data-bs-toggle="tooltip"
 									   class="fw-semibold"
-									   href="@Html.Raw(Model.Get<ILinkBuilder>().GetTopicLink(message.Item2))">@Html.Icon("comment", "text-secondary", "far")@(Model.Get<IBadWordReplace>().Replace(message.Item2.TopicName))</a>
+									   href="@Html.Raw(Model.Get<ILinkBuilder>().GetTopicLink(message.Item2))">@Html.Icon("comments", "text-secondary", "far")@(Model.Get<IBadWordReplace>().Replace(message.Item2.TopicName))</a>
 									<small class="text-body-secondary">
 										@Html.Raw(Model.Get<IDateTimeService>().FormatDateTime(message.Item1.Posted))
 									</small>
@@ -365,6 +364,42 @@
 		{
 			<div class="@(hasPosts ? "col-lg-4" : "col-12")">
 				<div class="@(hasPosts ? "d-flex flex-column gap-3" : "row row-cols-1 row-cols-md-2 g-3")">
+					@if (Model.KnownFor.Count > 0)
+					{
+						<div class="@(hasPosts ? "" : "col")">
+							<div class="card profile-content-card h-100" id="KnownFor">
+								<div class="card-header">
+									@Html.Icon("award", "text-secondary")@Html.LocalizedText("EXPERTS", "KNOWN_FOR")
+								</div>
+								<ul class="list-group list-group-flush">
+									@foreach (var item in Model.KnownFor)
+									{
+										<li class="list-group-item" data-forum="@item.Forum.ID">
+											<div class="d-flex flex-wrap align-items-center gap-2">
+												<a href="@(Model.Get<ILinkBuilder>().GetForumLink(item.Forum))">@item.Forum.Name</a>
+												@if (item.IsExpert)
+												{
+													<span class="badge post-badge post-badge-expert">@Html.Icon("award")@Html.LocalizedText("EXPERTS", "EXPERT")</span>
+												}
+											</div>
+											<div class="small text-body-secondary">
+												@if (item.Expertise.Answers > 0)
+												{
+													<span class="me-2">@Html.Icon("check")@string.Format(Model.GetText("EXPERTS", "ANSWERS"), item.Expertise.Answers)</span>
+												}
+												@if (item.Expertise.Reactions > 0)
+												{
+													<span>@Html.Icon("heart")@string.Format(Model.GetText("EXPERTS", "REACTIONS"), item.Expertise.Reactions)</span>
+												}
+											</div>
+										</li>
+									}
+								</ul>
+								<div class="card-footer small text-body-secondary">@Html.LocalizedText("EXPERTS", "KNOWN_FOR_HELP")</div>
+							</div>
+						</div>
+					}
+
 					@if (!Model.Friends.NullOrEmpty())
 					{
 						<div class="@(hasPosts ? "" : "col")">

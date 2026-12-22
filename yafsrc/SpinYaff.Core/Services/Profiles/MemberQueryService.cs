@@ -133,7 +133,7 @@ internal class MemberQueryService : IMemberQueryService, IHaveServiceLocator
         var moderators = await this.Get<DataBroker>().GetModeratorsAsync();
 
         // only the forums the user can read (the names of hidden forums are not shown)
-        var readableForums = (await this.GetRepository<VAccess>().GetAsync(v => v.UserID == viewer.UserId && v.ReadAccess > 0))
+        var readableForums = (await this.GetRepository<VAccess>().GetUserAccessAsync(viewer.UserId)).Where(v => v.ReadAccess > 0)
             .Select(v => v.ForumID).ToHashSet();
 
         var modsSorted = new List<SimpleModerator>();
@@ -200,8 +200,7 @@ internal class MemberQueryService : IMemberQueryService, IHaveServiceLocator
     {
         ArgumentNullException.ThrowIfNull(viewer);
 
-        if (!await this.GetRepository<VAccess>().ExistsAsync(
-                v => v.UserID == viewer.UserId && v.ForumID == forumId && v.ReadAccess > 0))
+        if (!(await this.GetRepository<VAccess>().GetUserAccessAsync(viewer.UserId)).Exists(v => v.ForumID == forumId && v.ReadAccess > 0))
         {
             return null;
         }

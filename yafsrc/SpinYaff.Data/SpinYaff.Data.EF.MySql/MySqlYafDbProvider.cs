@@ -26,6 +26,7 @@ namespace SpinYaff.Data.EF.MySql;
 
 using System;
 using System.Globalization;
+using System.Linq;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
@@ -121,11 +122,12 @@ internal class MySqlYafDbProvider : IYafDbProvider
                     property.SetColumnType("char(36)");
                 }
 
-                // OrmLite creates the varchar columns as NVARCHAR: utf8mb3, the national character set of MySQL and
-                // MariaDB (the tables and the text columns have utf8mb4; Migration01 converts the topics to utf8mb4)
+                // utf8mb4 like the tables and the text columns: OrmLite created the varchar columns as NVARCHAR
+                // (utf8mb3, the national character set of MySQL and MariaDB), which can not store an emoji; migration
+                // Utf8Mb4 converts the tables
                 if (type == typeof(string) && !property.IsMaxTextColumn && (property.IsDefaultLengthTextColumn ? 255 : property.GetMaxLength()) is { } length)
                 {
-                    property.SetColumnType(entityType.ClrType == typeof(Topic) ? $"varchar({length})" : $"nvarchar({length})");
+                    property.SetColumnType($"varchar({length})");
                 }
 
                 // OrmLite writes a default as a plain value (DEFAULT 1), the EF provider a bool as TRUE/FALSE
@@ -139,7 +141,27 @@ internal class MySqlYafDbProvider : IYafDbProvider
 
         // Migration01 makes the subject of a topic TEXT (and the topics utf8mb4_unicode_ci, Baseline.Views.sql)
         modelBuilder.Entity<Topic>().Property(t => t.TopicName).HasColumnType("text");
+
+        // the indexes of migration LookupIndexes on a foreign key column: InnoDB already keeps an index for each
+        // foreign key (named like the key, the databases of OrmLite have it too), the column would be indexed twice
+        // and the index could not be dropped again (the key needs an index)
+        foreach (var entityType in modelBuilder.Model.GetEntityTypes())
+        {
+            var covered = entityType.GetIndexes()
+                .Where(
+                    index => ForeignKeyLookupIndexes.Contains(index.GetDatabaseName())
+                             && entityType.GetForeignKeys().Any(key => key.Properties.SequenceEqual(index.Properties)))
+                .ToList();
+
+            covered.ForEach(index => entityType.RemoveIndex(index));
+        }
     }
+
+    /// <summary>
+    /// The indexes of migration LookupIndexes (version 1026) that MySQL has as the index of a foreign key.
+    /// </summary>
+    private readonly static string[] ForeignKeyLookupIndexes =
+        ["idx_privatemessage_fromuserid", "idx_privatemessage_touserid", "idx_attachment_userid", "idx_attachment_messageid", "idx_activity_topicid", "idx_activity_messageid"];
 
     /// <inheritdoc />
     public IYafFullTextSearchSql FullTextSearch => null;

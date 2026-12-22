@@ -61,6 +61,22 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
     public string AutoIdGuidFunction { get; set; } = "uuid_generate_v4()";
 
     /// <summary>
+    /// ILIKE: LIKE of PostgreSQL is case sensitive, Contains("admin") didn't find "Admin" as on the other databases.
+    /// </summary>
+    public override string LikeIgnoringCase => "ilike";
+
+    /// <summary>
+    /// Whether the default of a bool column is true: 1 or true (a default of "true" was FALSE).
+    /// </summary>
+    /// <param name="defaultValue">The default value.</param>
+    /// <returns><see langword="true"/> for a default of true.</returns>
+    private static bool IsTrueDefault(string defaultValue)
+    {
+        var value = defaultValue.Trim().Trim('\'');
+        return value == "1" || value.Equals("true", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
     /// Initializes a new instance of the <see cref="PostgreSqlDialectProvider" /> class.
     /// </summary>
     public PostgreSqlDialectProvider()
@@ -329,7 +345,7 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
         var sql = StringBuilderCache.Allocate();
         sql.Append($"{this.GetQuotedColumnName(fieldDef)} {fieldDefinition}");
 
-        if (fieldDef.IsPrimaryKey)
+        if (fieldDef.IsSinglePrimaryKey)
         {
             sql.Append(" PRIMARY KEY");
         }
@@ -348,7 +364,7 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
         {
             if (fieldDef.ColumnType == typeof(bool))
             {
-                sql.AppendFormat(this.DefaultValueFormat, defaultValue == "1" ? "TRUE" : "FALSE");
+                sql.AppendFormat(this.DefaultValueFormat, IsTrueDefault(defaultValue) ? "TRUE" : "FALSE");
             }
             else
             {
@@ -432,7 +448,7 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
         {
             if (fieldDef.ColumnType == typeof(bool))
             {
-                sql.AppendFormat(this.DefaultValueFormat, defaultValue == "1" ? "TRUE" : "FALSE");
+                sql.AppendFormat(this.DefaultValueFormat, IsTrueDefault(defaultValue) ? "TRUE" : "FALSE");
             }
             else
             {
@@ -1123,6 +1139,35 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
     private readonly static Regex StringCastRegex = new(@"'::(character varying|text|bpchar|character)\b",
         RegexOptions.Compiled, TimeSpan.FromSeconds(1));
 
+    /// <summary>
+    /// The columns of a table: Npgsql reads the nullability and the keys of the KeyInfo of GetTableColumns() with a
+    /// second connection (a clone of this one), which waits for the locks of this connection's transaction until the
+    /// command times out, e.g. after an ALTER TABLE of the table in a migration. They are read from the catalog with
+    /// this connection instead.
+    /// </summary>
+    /// <param name="db">The connection, its transaction is used.</param>
+    /// <param name="quotedTable">The quoted name of the table.</param>
+    /// <returns>The columns.</returns>
+    public override ColumnSchema[] GetSchemaColumns(IDbConnection db, string quotedTable)
+    {
+        var columns = ReadSchemaColumns(db, $"SELECT * FROM {quotedTable} WHERE 1=0", CommandBehavior.SchemaOnly);
+        var info = db.SqlList<Dictionary<string, object>>(
+            ("SELECT a.attname AS name, a.attnotnull AS not_null, EXISTS (SELECT 1 FROM pg_index i " +
+             "WHERE i.indrelid = a.attrelid AND i.indisprimary AND a.attnum = ANY(i.indkey)) AS is_key " +
+             "FROM pg_attribute a WHERE a.attrelid = {0}::regclass AND a.attnum > 0 AND NOT a.attisdropped")
+            .SqlFmt(this, quotedTable))
+            .ToDictionary(row => (string)row["name"], StringComparer.Ordinal);
+        foreach (var column in columns)
+        {
+            if (info.TryGetValue(column.ColumnName, out var row))
+            {
+                column.AllowDBNull = !(bool)row["not_null"];
+                column.IsKey = (bool)row["is_key"];
+            }
+        }
+        return columns;
+    }
+
     public override Dictionary<string, string> GetColumnDefaults(IDbConnection db, string quotedTable)
     {
         var defaults = ToColumnDefaults(db.SqlList<Dictionary<string, object>>(
@@ -1527,17 +1572,14 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
     /// <returns>System.String.</returns>
     public override string ToAlterColumnStatement(TableRef tableRef, FieldDefinition fieldDef)
     {
-        var columnDefinition = this.GetColumnDefinition(fieldDef);
         var modelName = this.QuoteTable(tableRef);
 
-        var parts = columnDefinition.SplitOnFirst(' ');
-        var columnName = parts[0];
-        var columnType = parts[1];
+        // the type of the column only: the DEFAULT or PRIMARY KEY of its definition was in TYPE, an error, and an
+        // [AutoIncrement] column is serial, which isn't a type
+        var columnName = this.GetQuotedColumnName(fieldDef);
+        var columnType = this.GetFieldTypeDefinition(fieldDef);
 
-        var notNull = columnDefinition.Contains("NOT NULL");
-
-        var nullLiteral = notNull ? " NOT NULL" : " NULL";
-        columnType = columnType.Replace(nullLiteral, string.Empty);
+        var notNull = !fieldDef.IsNullable || fieldDef.IsPrimaryKey;
 
         var nullSql = notNull
             ? "SET NOT NULL"
@@ -1896,12 +1938,13 @@ public class PostgreSqlDialectProvider : OrmLiteDialectProviderBase<PostgreSqlDi
         var columnType = this.GetColumnTypeDefinition(fieldDef.ColumnType, fieldDef.FieldLength, fieldDef.Scale);
         var newColumnName = this.NamingStrategy.GetColumnName(fieldDef.FieldName);
 
-        var sql = $"ALTER TABLE {this.QuoteTable(tableRef)} " +
-                  $"ALTER COLUMN {this.GetQuotedColumnName(oldColumn)} TYPE {columnType}";
-        sql += newColumnName != oldColumn
-            ? $", RENAME COLUMN {this.GetQuotedColumnName(oldColumn)} TO {this.GetQuotedColumnName(newColumnName)};"
-            : ";";
-        return sql;
+        var table = this.QuoteTable(tableRef);
+        var sql = $"ALTER TABLE {table} ALTER COLUMN {this.GetQuotedColumnName(oldColumn)} TYPE {columnType};";
+
+        // RENAME can't be combined with other actions of an ALTER TABLE, it's a statement of its own
+        return newColumnName != oldColumn
+            ? $"{sql} ALTER TABLE {table} RENAME COLUMN {this.GetQuotedColumnName(oldColumn)} TO {this.GetQuotedColumnName(newColumnName)};"
+            : sql;
     }
 
     public override string ToResetSequenceStatement(Type tableType, string columnName, int value)

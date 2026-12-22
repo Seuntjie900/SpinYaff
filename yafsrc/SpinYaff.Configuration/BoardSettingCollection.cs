@@ -50,22 +50,23 @@ public class BoardSettingCollection
     }
 
     /// <summary>
-    /// Gets SettingsString.
+    /// Gets the settings of type <see cref="string"/>, by property name (built once: the settings pages read it
+    /// for each setting).
     /// </summary>
     public Dictionary<string, PropertyInfo> SettingsString =>
-        this.settings.Where(x => x.PropertyType == typeof(string)).ToDictionary(x => x.Name, x => x);
+        field ??= this.settings.Where(x => x.PropertyType == typeof(string)).ToDictionary(x => x.Name, x => x);
 
     /// <summary>
     /// Gets Boolean Settings.
     /// </summary>
     public Dictionary<string, PropertyInfo> SettingsBool =>
-        this.settings.Where(x => x.PropertyType == typeof(bool)).ToDictionary(x => x.Name, x => x);
+        field ??= this.settings.Where(x => x.PropertyType == typeof(bool)).ToDictionary(x => x.Name, x => x);
 
     /// <summary>
     /// Gets Integer Settings.
     /// </summary>
     public Dictionary<string, PropertyInfo> SettingsInt =>
-        this.settings.Where(x => x.PropertyType == typeof(int)).ToDictionary(x => x.Name, x => x);
+        field ??= this.settings.Where(x => x.PropertyType == typeof(int)).ToDictionary(x => x.Name, x => x);
 
     /// <summary>
     /// Gets SettingsOther.
@@ -74,9 +75,14 @@ public class BoardSettingCollection
     {
         get
         {
+            if (field != null)
+            {
+                return field;
+            }
+
             var excludeTypes = new List<Type> { typeof(string), typeof(bool), typeof(int), typeof(double) };
 
-            return this.settings.Where(x => !excludeTypes.Contains(x.PropertyType))
+            return field = this.settings.Where(x => !excludeTypes.Contains(x.PropertyType))
                 .ToDictionary(x => x.Name, x => x);
         }
     }

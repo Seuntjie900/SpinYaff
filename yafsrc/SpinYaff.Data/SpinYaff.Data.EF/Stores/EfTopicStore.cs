@@ -120,11 +120,11 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
     {
         using var context = factory.CreateDbContext();
 
-        // only topics of forums the user (still) can read, the list shows the last post (the user of the row is the
-        // watching user, as in the OrmLite version)
+        // only topics of forums the user (still) can read, the list shows the last post; the user of the row is the
+        // starter of the topic (not the user who watches it)
         var watched = from a in context.Set<WatchTopic>()
-                      join b in context.Set<User>() on a.UserID equals b.ID
                       join c in context.Set<Topic>() on a.TopicID equals c.ID
+                      join b in context.Set<User>() on c.UserID equals b.ID
                       join d in context.Set<Forum>() on c.ForumID equals d.ID
                       join x in context.Set<ActiveAccess>() on c.ForumID equals x.ForumID
                       where a.UserID == userId && x.UserID == userId && x.ReadAccess && (c.Flags & 8) != 8 &&
@@ -197,6 +197,8 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
                                               .Select(y => (DateTime?)y.LastAccessDate).FirstOrDefault()
                                           : null,
                     TopicImage = q.c.TopicImage,
+                    Version = q.c.Version,
+                    ForumVersions = q.d.Versions,
                     TotalRows = total.Count()
                 })
         ];
@@ -500,6 +502,8 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
                                               .Select(y => (DateTime?)y.LastAccessDate).FirstOrDefault()
                                           : null,
                     TopicImage = q.c.TopicImage,
+                    Version = q.c.Version,
+                    ForumVersions = q.d.Versions,
                     TotalRows = total.Count()
                 })
         ];
@@ -772,13 +776,20 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
     /// <inheritdoc />
     public bool CheckForDuplicate(string topicSubject, int? topicId = null)
     {
-        // the same subject (ignoring the case), not a subject that only contains it; deleted topics don't count
+        // the same subject (ignoring the case), not a subject that only contains it; deleted topics and the topics of
+        // other boards don't count
         var subject = topicSubject.Trim().ToUpperInvariant();
         var excludedId = topicId ?? 0;
+        var boardId = repository.BoardID;
 
-        return repository.Exists(
-            t => t.TopicName.ToUpper() == subject && t.TopicMovedID == null && (t.Flags & 8) != 8
-                 && t.ID != excludedId);
+        using var context = factory.CreateDbContext();
+
+        return (from t in context.Set<Topic>()
+                join f in context.Set<Forum>() on t.ForumID equals f.ID
+                join c in context.Set<Category>() on f.CategoryID equals c.ID
+                where c.BoardID == boardId && t.TopicName.ToUpper() == subject && t.TopicMovedID == null &&
+                      (t.Flags & 8) != 8 && t.ID != excludedId
+                select t.ID).Any();
     }
 
     /// <inheritdoc />
@@ -836,7 +847,10 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
         var query = from forum in context.Set<Forum>()
                     join category in context.Set<Category>() on forum.CategoryID equals category.ID
                     join t in context.Set<Topic>() on forum.ID equals t.ForumID
-                    where category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8
+                    // the links of a deleted moved topic are not listed, they are restored or erased with their topic
+                    where category.BoardID == boardId && (category.Flags & 1) == 1 && (t.Flags & 8) == 8 &&
+                          (t.TopicMovedID == null ||
+                           !context.Set<Topic>().Any(d => d.ID == t.TopicMovedID && (d.Flags & 8) == 8))
                     select new { forum, t };
 
         if (filter.IsSet())
@@ -855,7 +869,10 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
         var query = from forum in context.Set<Forum>()
                     join category in context.Set<Category>() on forum.CategoryID equals category.ID
                     join topic in context.Set<Topic>() on forum.ID equals topic.ForumID
-                    where category.BoardID == boardId && (category.Flags & 1) == 1 && (topic.Flags & 8) == 8
+                    // the links of a deleted moved topic are not listed, they are restored or erased with their topic
+                    where category.BoardID == boardId && (category.Flags & 1) == 1 && (topic.Flags & 8) == 8 &&
+                          (topic.TopicMovedID == null ||
+                           !context.Set<Topic>().Any(d => d.ID == topic.TopicMovedID && (d.Flags & 8) == 8))
                     select new { forum, topic };
 
         if (filter.IsSet())
@@ -895,6 +912,8 @@ internal class EfTopicStore(IRepository<Topic> repository, IYafDbContextFactory 
                     PollID = q.topic.PollID,
                     ForumFlags = q.forum.Flags,
                     TopicImage = q.topic.TopicImage,
+                    Version = q.topic.Version,
+                    ForumVersions = q.forum.Versions,
                     NumPosts = q.topic.NumPosts,
                     TotalRows = total.Count()
                 })

@@ -74,6 +74,7 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.Albums, "ProfileViewPermissions" },
         { ForumPages.Album, "ProfileViewPermissions" },
         { ForumPages.Search, "SearchPermissions" },
+        { ForumPages.PrintTopic, "PrintTopicViewPermissions" },
         { ForumPages.Calendar, "ShowCalendarTo" }
     };
 
@@ -176,6 +177,9 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.Moderate_ReportedPosts, "MODERATE_FORUM" },
         { ForumPages.Moderate_UnapprovedPosts, "MODERATE_FORUM" },
         { ForumPages.Moderate_CannedReplies, "CANNED_REPLIES" },
+        { ForumPages.Moderate_Appeals, "MODERATION_LOG" },
+        { ForumPages.ModerationLog, "MODERATION_LOG" },
+        { ForumPages.Conversation, "CONVERSATION" },
         { ForumPages.Calendar, "CALENDAR" },
         { ForumPages.Email, "IM_EMAIL" },
         { ForumPages.PollEdit, "POLLEDIT" },
@@ -239,6 +243,9 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.Admin_Attachments, "ADMIN_ATTACHMENTS" },
         { ForumPages.Admin_Tags, "ADMIN_TAGS" },
         { ForumPages.Admin_MailQueue, "ADMIN_MAILQUEUE" },
+        { ForumPages.Admin_SettingsHistory, "ADMIN_SETTINGSHISTORY" },
+        { ForumPages.Admin_CommunityHealth, "ADMIN_COMMUNITYHEALTH" },
+        { ForumPages.Admin_AccessCheck, "ADMIN_ACCESSCHECK" },
         { ForumPages.Profile_Attachments, "ATTACHMENTS" },
         { ForumPages.Profile_BlockOptions, "BLOCK_OPTIONS" },
         { ForumPages.Profile_ChangePassword, "CHANGE_PASSWORD" },

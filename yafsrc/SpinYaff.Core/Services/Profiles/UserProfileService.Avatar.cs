@@ -91,17 +91,12 @@ internal partial class UserProfileService
         // find forbidden BBCodes in signature
         var detectedBbCode = this.Get<IFormatMessage>().BBCodeForbiddenDetector(body, rules.AllowedBbCodes, ',');
 
-        if (rules.AllowedBbCodes.IndexOf("ALL", StringComparison.Ordinal) < 0)
+        // every BB code of the signature has to be allowed (the list of the roles and the rank of the user)
+        if (detectedBbCode.IsSet())
         {
-            if (detectedBbCode.IsSet() && detectedBbCode != "ALL")
-            {
-                return Invalid<string>(EditSignaturePage, "SIGNATURE_BBCODE_WRONG", detectedBbCode);
-            }
-
-            if (detectedBbCode.IsSet() && detectedBbCode == "ALL")
-            {
-                return Invalid<string>(EditSignaturePage, "BBCODE_FORBIDDEN");
-            }
+            return rules.AllowedBbCodes.IsNotSet()
+                       ? Invalid<string>(EditSignaturePage, "BBCODE_FORBIDDEN")
+                       : Invalid<string>(EditSignaturePage, "SIGNATURE_BBCODE_WRONG", detectedBbCode.ToUpperInvariant());
         }
 
         // a new member can not add links to the own signature (upstream YAF.NET 63f1b9ead1)
@@ -385,7 +380,7 @@ internal partial class UserProfileService
             }
             else
             {
-                await this.SaveAvatarToFolderAsync(userId, upload, fileName, resizedImage);
+                await this.SaveAvatarToFolderAsync(userId, upload, resizedImage);
             }
 
             // clear the cache for this user...
@@ -431,38 +426,16 @@ internal partial class UserProfileService
         }
     }
 
-    private async Task SaveAvatarToFolderAsync(int userId, byte[] upload, string uploadName, MemoryStream resized)
+    private async Task SaveAvatarToFolderAsync(int userId, byte[] upload, MemoryStream resized)
     {
         var uploadFolderPath = Path.Combine(
             this.Get<IWebHostEnvironment>().WebRootPath,
             this.Get<BoardFolders>().Uploads);
 
-        var extensionOld = Path.GetExtension(uploadName);
-
-        var fileName = Path.Combine(uploadFolderPath, uploadName.Replace(extensionOld, ".webp"));
-
-        var pos = fileName.LastIndexOfAny(['/', '\\']);
-
-        if (pos >= 0)
-        {
-            fileName = fileName[(pos + 1)..];
-        }
-
-        // filename can be only 255 characters long (due to table column)
-        if (fileName.Length > 255)
-        {
-            fileName = fileName[^255..];
-        }
-
-        var newFileName = $"{userId}{Path.GetExtension(fileName)}";
+        // the avatar is always saved as webp, named after the user (the name of the uploaded file is not used)
+        var newFileName = $"{userId}.webp";
 
         var filePath = Path.Combine(uploadFolderPath, newFileName);
-
-        // Validate that the requested file stays inside the base directory
-        if (!filePath.StartsWith(Path.GetFullPath(filePath), StringComparison.OrdinalIgnoreCase))
-        {
-            throw new UnauthorizedAccessException("Access denied.");
-        }
 
         // Delete old avatar
         if (File.Exists(filePath))

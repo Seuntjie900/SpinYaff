@@ -402,6 +402,11 @@ public class HostSettingsInputModel
     public bool EnableAchievements { get; set; }
 
     /// <summary>
+    /// Gets or sets a value indicating whether the experts of a forum are shown.
+    /// </summary>
+    public bool ShowForumExperts { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether [reputation allow negative].
     /// </summary>
     /// <value><c>true</c> if [reputation allow negative]; otherwise, <c>false</c>.</value>
@@ -982,6 +987,22 @@ public class HostSettingsInputModel
     /// </summary>
     [System.ComponentModel.DataAnnotations.Range(0, 3650)]
     public int WarningExpireDays { get; set; }
+    /// <summary>
+    /// Gets or sets who sees the moderation log.
+    /// </summary>
+    public int ShowModerationLogTo { get; set; }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the moderation log shows the names of the moderators to the members.
+    /// </summary>
+    public bool ShowModeratorNamesInLog { get; set; }
+
+    /// <summary>
+    /// Gets or sets the days a member can appeal against a moderation action (0: no appeals).
+    /// </summary>
+    [System.ComponentModel.DataAnnotations.Range(0, 365)]
+    public int AppealDays { get; set; }
+
 
     /// <summary>
     /// Gets or sets the duration of the message notifcation.
@@ -1060,6 +1081,11 @@ public class HostSettingsInputModel
     /// </summary>
     /// <value>The members ListView permissions.</value>
     public int MembersListViewPermissions { get; set; }
+
+    /// <summary>
+    /// Gets or sets who can view the print view of a topic (a <see cref="SpinYaff.Types.Constants.ViewPermissions"/> value).
+    /// </summary>
+    public int PrintTopicViewPermissions { get; set; }
 
     /// <summary>
     /// Gets or sets the size of the avatar.

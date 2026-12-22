@@ -1,14 +1,14 @@
 {
   "Activities#0": {
-    "reference": "2026-12-08T14:31:50.0630000Z",
+    "reference": "2026-12-19T12:36:22.7500087Z",
     "error": null,
-    "elapsed": 4,
+    "elapsed": 9,
     "result": [
       {
         "Item1": {
           "ID": 1,
           "UserID": 2,
-          "Created": "R:2210",
+          "Created": "R:5504",
           "Flags": 65536,
           "ActivityFlags": {
             "CreatedTopic": false,
@@ -128,14 +128,15 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         }
       },
       {
         "Item1": {
           "ID": 5,
           "UserID": 2,
-          "Created": "R:-6897555",
+          "Created": "R:-6893005",
           "Flags": 0,
           "ActivityFlags": {
             "CreatedTopic": false,
@@ -255,14 +256,15 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         }
       },
       {
         "Item1": {
           "ID": 2,
           "UserID": 2,
-          "Created": "R:-7077555",
+          "Created": "R:-7073005",
           "Flags": 8192,
           "ActivityFlags": {
             "CreatedTopic": false,
@@ -295,8 +297,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:361324",
-          "LastVisit": "R:1324",
+          "Joined": "R:363671",
+          "LastVisit": "R:3671",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -341,7 +343,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -356,7 +358,7 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-7197555",
+          "Posted": "R:-7193005",
           "TopicName": "First",
           "Views": 0,
           "Priority": 0,
@@ -382,7 +384,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         }
       }
     ],
@@ -390,15 +393,15 @@
     "events": []
   },
   "Activities#1": {
-    "reference": "2026-12-08T14:31:50.0630000Z",
+    "reference": "2026-12-19T12:36:22.7500087Z",
     "error": null,
-    "elapsed": 4,
+    "elapsed": 9,
     "result": [
       {
         "Item1": {
           "ID": 7,
           "UserID": 2,
-          "Created": "R:-6777555",
+          "Created": "R:-6773005",
           "Flags": 2,
           "ActivityFlags": {
             "CreatedTopic": false,
@@ -456,14 +459,15 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         }
       },
       {
         "Item1": {
           "ID": 6,
           "UserID": 2,
-          "Created": "R:-6837555",
+          "Created": "R:-6833005",
           "Flags": 1,
           "ActivityFlags": {
             "CreatedTopic": true,
@@ -495,7 +499,7 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-7197555",
+          "Posted": "R:-7193005",
           "TopicName": "First",
           "Views": 0,
           "Priority": 0,
@@ -521,7 +525,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         }
       }
     ],
@@ -559,15 +564,15 @@
     "events": []
   },
   "Activities#5": {
-    "reference": "2026-12-08T14:31:50.0630000Z",
+    "reference": "2026-12-19T12:36:22.7500087Z",
     "error": null,
-    "elapsed": 5,
+    "elapsed": 10,
     "result": [
       {
         "Item1": {
           "ID": 1,
           "UserID": 2,
-          "Created": "R:2210",
+          "Created": "R:5504",
           "Flags": 65536,
           "ActivityFlags": {
             "CreatedTopic": false,
@@ -687,14 +692,15 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         }
       },
       {
         "Item1": {
           "ID": 5,
           "UserID": 2,
-          "Created": "R:-6897555",
+          "Created": "R:-6893005",
           "Flags": 0,
           "ActivityFlags": {
             "CreatedTopic": false,
@@ -814,14 +820,15 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         }
       },
       {
         "Item1": {
           "ID": 2,
           "UserID": 2,
-          "Created": "R:-7077555",
+          "Created": "R:-7073005",
           "Flags": 8192,
           "ActivityFlags": {
             "CreatedTopic": false,
@@ -854,8 +861,8 @@
           "Name": "friend",
           "DisplayName": "FRIEND",
           "Email": "friend@parity.test",
-          "Joined": "R:361324",
-          "LastVisit": "R:1324",
+          "Joined": "R:363671",
+          "LastVisit": "R:3671",
           "IP": null,
           "NumPosts": 0,
           "TimeZone": "South Africa Standard Time",
@@ -900,7 +907,7 @@
             "BlockEmails": false,
             "BitValue": 0
           },
-          "Points": 1,
+          "Points": 4,
           "Culture": null,
           "UserStyle": "color: red",
           "SuspendedReason": null,
@@ -915,7 +922,7 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-7197555",
+          "Posted": "R:-7193005",
           "TopicName": "First",
           "Views": 0,
           "Priority": 0,
@@ -941,7 +948,8 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         }
       }
     ],
@@ -1046,9 +1054,9 @@
     "events": []
   },
   "Watches#0": {
-    "reference": "2026-12-08T14:31:50.0630000Z",
+    "reference": "2026-12-19T12:36:22.7500087Z",
     "error": null,
-    "elapsed": 8,
+    "elapsed": 16,
     "result": [
       {
         "ID": 1,
@@ -1061,7 +1069,7 @@
           "Name": "Test Forum",
           "Description": "A test forum",
           "SortOrder": 1,
-          "LastPosted": "R:1435",
+          "LastPosted": "R:4681",
           "LastTopicID": 1,
           "LastMessageID": 1,
           "LastUserID": 2,
@@ -1083,10 +1091,12 @@
           "Styles": null,
           "UserID": null,
           "ModeratedPostCount": null,
-          "IsModeratedNewTopicOnly": false
+          "IsModeratedNewTopicOnly": false,
+          "AutoLockDays": null,
+          "AutoLockSolvedDays": null
         },
         "UserID": 2,
-        "Created": "R:-7197555",
+        "Created": "R:-7193005",
         "Selected": false
       }
     ],
@@ -1094,9 +1104,9 @@
     "events": []
   },
   "Watches#1": {
-    "reference": "2026-12-08T14:31:50.0630000Z",
+    "reference": "2026-12-19T12:36:22.7500087Z",
     "error": null,
-    "elapsed": 9,
+    "elapsed": 17,
     "result": [
       {
         "ID": 2,
@@ -1107,7 +1117,7 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-7137555",
+          "Posted": "R:-7133005",
           "TopicName": "Second",
           "Views": 0,
           "Priority": 0,
@@ -1133,10 +1143,11 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "UserID": 2,
-        "Created": "R:-7197555",
+        "Created": "R:-7193005",
         "Selected": false
       },
       {
@@ -1148,7 +1159,7 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-7197555",
+          "Posted": "R:-7193005",
           "TopicName": "First",
           "Views": 0,
           "Priority": 0,
@@ -1174,10 +1185,11 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "UserID": 2,
-        "Created": "R:-7197555",
+        "Created": "R:-7193005",
         "Selected": false
       }
     ],
@@ -1185,9 +1197,9 @@
     "events": []
   },
   "Watches#2": {
-    "reference": "2026-12-08T14:31:50.0630000Z",
+    "reference": "2026-12-19T12:36:22.7500087Z",
     "error": null,
-    "elapsed": 9,
+    "elapsed": 17,
     "result": [
       {
         "ID": 1,
@@ -1198,7 +1210,7 @@
           "ForumID": 1,
           "UserID": 2,
           "UserName": null,
-          "Posted": "R:-7197555",
+          "Posted": "R:-7193005",
           "TopicName": "First",
           "Views": 0,
           "Priority": 0,
@@ -1224,10 +1236,11 @@
           "Styles": null,
           "LinkDate": null,
           "UserDisplayName": null,
-          "LastUserDisplayName": null
+          "LastUserDisplayName": null,
+          "PriorityEnd": null
         },
         "UserID": 2,
-        "Created": "R:-7197555",
+        "Created": "R:-7193005",
         "Selected": false
       }
     ],

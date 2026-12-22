@@ -71,7 +71,7 @@
         "DisplayJS": "",
         "EditJS": "",
         "DisplayCSS": "",
-        "SearchRegex": "\\[audio\\](?<inner>.+?)\\[/audio\\]",
+        "SearchRegex": "\\[audio\\](?<inner>(https?://|/)[^\"'<>\\r\\n\\[\\]]+)\\[/audio\\]",
         "ReplaceRegex": "<div><audio controls autoplay><source src=\"${inner}\" type=\"audio/mpeg\"></audio></div>",
         "Variables": "",
         "UseModule": false,
@@ -89,7 +89,7 @@
         "DisplayJS": "",
         "EditJS": "",
         "DisplayCSS": "",
-        "SearchRegex": "\\[dailymotion\\](?<inner>http://(?<prefix>[A-Za-z][A-Za-z][A-Za-z]?\\.)?dailymotion.com/video/(?<id>[^_]*))[^[]*\\[/dailymotion\\]",
+        "SearchRegex": "\\[dailymotion\\](?<inner>http://(?<prefix>[A-Za-z][A-Za-z][A-Za-z]?\\.)?dailymotion.com/video/(?<id>[0-9A-Za-z]+))[^[]*\\[/dailymotion\\]",
         "ReplaceRegex": "<div data-oembed-url=\"https://dailymotion.com/video/${id}\" class=\"ratio ratio-1x1\"><iframe src=\"https://dailymotion.com/embed/video/${id}?forcedQuality=hd720\"></iframe></div><p></p>",
         "Variables": "id;prefix",
         "UseModule": false,
@@ -107,7 +107,7 @@
         "DisplayJS": "",
         "EditJS": "",
         "DisplayCSS": "",
-        "SearchRegex": "\\[facebook\\](?<url>.*?)\\[/facebook\\]",
+        "SearchRegex": "\\[facebook\\](?<url>https?://[^\"'<>\\s\\[\\]]+)\\[/facebook\\]",
         "ReplaceRegex": "<div class=\"ratio ratio-1x1\" data-oembed-url=\"${url}\"><iframe src=\"https://www.facebook.com/plugins/post.php?href=${url}\"></iframe></div><p></p>",
         "Variables": "url",
         "UseModule": false,
@@ -368,7 +368,7 @@
         "DisplayJS": "",
         "EditJS": "",
         "DisplayCSS": "",
-        "SearchRegex": "\\[dailymotion\\](?<inner>http://(?<prefix>[A-Za-z][A-Za-z][A-Za-z]?\\.)?dailymotion.com/video/(?<id>[^_]*))[^[]*\\[/dailymotion\\]",
+        "SearchRegex": "\\[dailymotion\\](?<inner>http://(?<prefix>[A-Za-z][A-Za-z][A-Za-z]?\\.)?dailymotion.com/video/(?<id>[0-9A-Za-z]+))[^[]*\\[/dailymotion\\]",
         "ReplaceRegex": "<div data-oembed-url=\"https://dailymotion.com/video/${id}\" class=\"ratio ratio-1x1\"><iframe src=\"https://dailymotion.com/embed/video/${id}?forcedQuality=hd720\"></iframe></div><p></p>",
         "Variables": "id;prefix",
         "UseModule": false,
@@ -386,7 +386,7 @@
         "DisplayJS": "",
         "EditJS": "",
         "DisplayCSS": "",
-        "SearchRegex": "\\[facebook\\](?<url>.*?)\\[/facebook\\]",
+        "SearchRegex": "\\[facebook\\](?<url>https?://[^\"'<>\\s\\[\\]]+)\\[/facebook\\]",
         "ReplaceRegex": "<div class=\"ratio ratio-1x1\" data-oembed-url=\"${url}\"><iframe src=\"https://www.facebook.com/plugins/post.php?href=${url}\"></iframe></div><p></p>",
         "Variables": "url",
         "UseModule": false,
@@ -467,7 +467,7 @@
         "DisplayJS": "",
         "EditJS": "",
         "DisplayCSS": "",
-        "SearchRegex": "\\[audio\\](?<inner>.+?)\\[/audio\\]",
+        "SearchRegex": "\\[audio\\](?<inner>(https?://|/)[^\"'<>\\r\\n\\[\\]]+)\\[/audio\\]",
         "ReplaceRegex": "<div><audio controls autoplay><source src=\"${inner}\" type=\"audio/mpeg\"></audio></div>",
         "Variables": "",
         "UseModule": false,
@@ -485,7 +485,7 @@
         "DisplayJS": "",
         "EditJS": "",
         "DisplayCSS": "",
-        "SearchRegex": "\\[dailymotion\\](?<inner>http://(?<prefix>[A-Za-z][A-Za-z][A-Za-z]?\\.)?dailymotion.com/video/(?<id>[^_]*))[^[]*\\[/dailymotion\\]",
+        "SearchRegex": "\\[dailymotion\\](?<inner>http://(?<prefix>[A-Za-z][A-Za-z][A-Za-z]?\\.)?dailymotion.com/video/(?<id>[0-9A-Za-z]+))[^[]*\\[/dailymotion\\]",
         "ReplaceRegex": "<div data-oembed-url=\"https://dailymotion.com/video/${id}\" class=\"ratio ratio-1x1\"><iframe src=\"https://dailymotion.com/embed/video/${id}?forcedQuality=hd720\"></iframe></div><p></p>",
         "Variables": "id;prefix",
         "UseModule": false,
@@ -503,7 +503,7 @@
         "DisplayJS": "",
         "EditJS": "",
         "DisplayCSS": "",
-        "SearchRegex": "\\[facebook\\](?<url>.*?)\\[/facebook\\]",
+        "SearchRegex": "\\[facebook\\](?<url>https?://[^\"'<>\\s\\[\\]]+)\\[/facebook\\]",
         "ReplaceRegex": "<div class=\"ratio ratio-1x1\" data-oembed-url=\"${url}\"><iframe src=\"https://www.facebook.com/plugins/post.php?href=${url}\"></iframe></div><p></p>",
         "Variables": "url",
         "UseModule": false,
@@ -765,11 +765,11 @@
         "BBCodeID=14\u001fBoardID=1\u001fName=ALBUMIMG\u001fDescription=[ALBUMIMG][localization=ALBUMIMG_DESCRIPTION]Enter a Album Image Number[/localization][/ALBUMIMG]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[albumimg\\](?<inner>.+?)\\[\\/albumimg\\]\u001fReplaceRegex=\u001fVariables=\u001fUseModule=1\u001fUseToolbar=0\u001fModuleClass=SpinYaff.Web.BBCodes.AlbumImage, SpinYaff.Web\u001fExecOrder=30\u001f",
         "BBCodeID=15\u001fBoardID=1\u001fName=ATTACH\u001fDescription=[ATTACH][localization=ATTACH_DESCRIPTION]Enter an Attachment ID[/localization][/ATTACH]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[attach\\](?<inner>.+?)\\[\\/attach\\]\u001fReplaceRegex=\u001fVariables=\u001fUseModule=1\u001fUseToolbar=0\u001fModuleClass=SpinYaff.Web.BBCodes.Attach, SpinYaff.Web\u001fExecOrder=31\u001f",
         "BBCodeID=16\u001fBoardID=1\u001fName=INSTAGRAM\u001fDescription=[INSTAGRAM][localization=INSTAGRAM_DESCRIPTION]Put Instagram URL Here[/localization][/INSTAGRAM]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[instagram\\](?<inner>(.*?).instagram.com/p/(?<id>[0-9A-Za-z-_]{11}))[^[]*\\[/instagram\\]|\\[instagram\\](?<inner>(.*?).instagram.com/reel/(?<id>[0-9A-Za-z-_]{11}))[^[]*\\[/instagram\\]\u001fReplaceRegex=<div class=\"ratio ratio-1x1\" data-oembed-url=\"https://www.instagram.com/p/${id}\"><iframe src=\"https://www.instagram.com/p/${id}/embed/captioned/\" ></iframe></div><p></p>\u001fVariables=id\u001fUseModule=0\u001fUseToolbar=1\u001fModuleClass=\u001fExecOrder=32\u001f",
-        "BBCodeID=17\u001fBoardID=1\u001fName=FACEBOOK\u001fDescription=[FACEBOOK][localization=FACEBOOK_DESCRIPTION]Enter the Url of the post or the Embed Code of the Post you want to embed[/localization][/FACEBOOK]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[facebook\\](?<url>.*?)\\[/facebook\\]\u001fReplaceRegex=<div class=\"ratio ratio-1x1\" data-oembed-url=\"${url}\"><iframe src=\"https://www.facebook.com/plugins/post.php?href=${url}\"></iframe></div><p></p>\u001fVariables=url\u001fUseModule=0\u001fUseToolbar=1\u001fModuleClass=\u001fExecOrder=33\u001f",
-        "BBCodeID=18\u001fBoardID=1\u001fName=AUDIO\u001fDescription=[AUDIO][localization=AUDIOMOD_DESCRIPTION]Enter an URL to an Audio File[/localization][/AUDIO]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[audio\\](?<inner>.+?)\\[/audio\\]\u001fReplaceRegex=<div><audio controls autoplay><source src=\"${inner}\" type=\"audio/mpeg\"></audio></div>\u001fVariables=\u001fUseModule=0\u001fUseToolbar=0\u001fModuleClass=\u001fExecOrder=1\u001f",
+        "BBCodeID=17\u001fBoardID=1\u001fName=FACEBOOK\u001fDescription=[FACEBOOK][localization=FACEBOOK_DESCRIPTION]Enter the Url of the post or the Embed Code of the Post you want to embed[/localization][/FACEBOOK]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[facebook\\](?<url>https?://[^\"'<>\\s\\[\\]]+)\\[/facebook\\]\u001fReplaceRegex=<div class=\"ratio ratio-1x1\" data-oembed-url=\"${url}\"><iframe src=\"https://www.facebook.com/plugins/post.php?href=${url}\"></iframe></div><p></p>\u001fVariables=url\u001fUseModule=0\u001fUseToolbar=1\u001fModuleClass=\u001fExecOrder=33\u001f",
+        "BBCodeID=18\u001fBoardID=1\u001fName=AUDIO\u001fDescription=[AUDIO][localization=AUDIOMOD_DESCRIPTION]Enter an URL to an Audio File[/localization][/AUDIO]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[audio\\](?<inner>(https?://|/)[^\"'<>\\r\\n\\[\\]]+)\\[/audio\\]\u001fReplaceRegex=<div><audio controls autoplay><source src=\"${inner}\" type=\"audio/mpeg\"></audio></div>\u001fVariables=\u001fUseModule=0\u001fUseToolbar=0\u001fModuleClass=\u001fExecOrder=1\u001f",
         "BBCodeID=19\u001fBoardID=1\u001fName=NEW\u001fDescription=new code\u001fOnClickJS=null\u001fDisplayJS=null\u001fEditJS=null\u001fDisplayCSS=null\u001fSearchRegex=x\u001fReplaceRegex=y\u001fVariables=null\u001fUseModule=0\u001fUseToolbar=1\u001fModuleClass=null\u001fExecOrder=5\u001f",
         "BBCodeID=2\u001fBoardID=1\u001fName=TWITTER\u001fDescription=[TWITTER][localization=TWITTER_DESCRIPTION]Enter the Status URL of the Tweet you want to embed[/localization][/TWITTER]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[twitter\\](?<statusID>\\d*)\\[/twitter\\]|\\[twitter\\]https://twitter.com/(.*?)/status/(?<statusID>\\d*)(.*?)\\[/twitter\\]\u001fReplaceRegex=<div class=\"ratio w-50\"  style=\"--bs-aspect-ratio: 56%;\" data-oembed-url=\"https%3A%2F%2Ftwitter.com%2Fx%2Fstatus%2F${statusID}\"><iframe src=\"https://twitframe.com/show?url=https%3A%2F%2Ftwitter.com%2Fx%2Fstatus%2F${statusID}\"></iframe></div><p></p>\u001fVariables=statusID\u001fUseModule=0\u001fUseToolbar=1\u001fModuleClass=\u001fExecOrder=100\u001f",
-        "BBCodeID=3\u001fBoardID=1\u001fName=DAILYMOTION\u001fDescription=[dailymotion][localization=DAILYMOTION_DESCRIPTION]Enter Dailymotion Url (http://www.dailymotion.com/video/xxxx)[/localization][/dailymotion]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[dailymotion\\](?<inner>http://(?<prefix>[A-Za-z][A-Za-z][A-Za-z]?\\.)?dailymotion.com/video/(?<id>[^_]*))[^[]*\\[/dailymotion\\]\u001fReplaceRegex=<div data-oembed-url=\"https://dailymotion.com/video/${id}\" class=\"ratio ratio-1x1\"><iframe src=\"https://dailymotion.com/embed/video/${id}?forcedQuality=hd720\"></iframe></div><p></p>\u001fVariables=id;prefix\u001fUseModule=0\u001fUseToolbar=0\u001fModuleClass=\u001fExecOrder=1\u001f",
+        "BBCodeID=3\u001fBoardID=1\u001fName=DAILYMOTION\u001fDescription=[dailymotion][localization=DAILYMOTION_DESCRIPTION]Enter Dailymotion Url (http://www.dailymotion.com/video/xxxx)[/localization][/dailymotion]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[dailymotion\\](?<inner>http://(?<prefix>[A-Za-z][A-Za-z][A-Za-z]?\\.)?dailymotion.com/video/(?<id>[0-9A-Za-z]+))[^[]*\\[/dailymotion\\]\u001fReplaceRegex=<div data-oembed-url=\"https://dailymotion.com/video/${id}\" class=\"ratio ratio-1x1\"><iframe src=\"https://dailymotion.com/embed/video/${id}?forcedQuality=hd720\"></iframe></div><p></p>\u001fVariables=id;prefix\u001fUseModule=0\u001fUseToolbar=0\u001fModuleClass=\u001fExecOrder=1\u001f",
         "BBCodeID=4\u001fBoardID=1\u001fName=YOUTUBE\u001fDescription=[YOUTUBE][localization=YOUTUBEMOD_DESCRIPTION]Put YouTube URL Here[/localization][/YOUTUBE]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[youtube\\](?<inner>(?<prefix>.+?)youtube.com/watch\\?v=(?<id>[0-9A-Za-z-_]{11}))[^[]*\\[/youtube\\]|\\[youtube\\](?<inner>(?<prefix>.+?)youtu.be/(?<id>[0-9A-Za-z-_]{11}))[^[]*\\[/youtube\\]\u001fReplaceRegex=\r\n          <div data-oembed-url=\"//youtube.com/embed/${id}\" class=\"ratio ratio-16x9\"><iframe src=\"//youtube.com/embed/${id}?hd=1\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe></div>\r\n      \u001fVariables=id\u001fUseModule=0\u001fUseToolbar=1\u001fModuleClass=\u001fExecOrder=1\u001f",
         "BBCodeID=5\u001fBoardID=1\u001fName=SPOILER\u001fDescription=[SPOILER][localization=SPOILERMOD_DESCRIPTION]Put Spoiler Text Here[/localization][/SPOILER]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[spoiler\\](?<inner>.+?)\\[\\/spoiler\\]\u001fReplaceRegex=\u001fVariables=\u001fUseModule=1\u001fUseToolbar=0\u001fModuleClass=SpinYaff.Web.BBCodes.SpoilerBBCodeModule, SpinYaff.Web\u001fExecOrder=50\u001f",
         "BBCodeID=6\u001fBoardID=1\u001fName=USERLINK\u001fDescription=[USERLINK][localization=USERLINKMOD_DESCRIPTION]Put User Name Here[/localization][/USERLINK]\u001fOnClickJS=\u001fDisplayJS=\u001fEditJS=\u001fDisplayCSS=\u001fSearchRegex=\\[userlink\\](?<inner>.+?)\\[\\/userlink\\]\u001fReplaceRegex=\u001fVariables=\u001fUseModule=1\u001fUseToolbar=0\u001fModuleClass=SpinYaff.Web.BBCodes.UserLinkBBCodeModule, SpinYaff.Web\u001fExecOrder=75\u001f",
@@ -826,19 +826,19 @@
     ]
   },
   "Ranks#0": {
-    "reference": "2026-12-08T14:31:43.6000000Z",
+    "reference": "2026-12-19T12:35:54.6859369Z",
     "error": null,
-    "elapsed": 6,
+    "elapsed": 25,
     "result": {
       "Item1": {
         "ID": 2,
         "BoardID": 1,
-        "ProviderUserKey": "3e7f3755-2bd1-42f8-b1bc-a107c09d14f1",
+        "ProviderUserKey": "6849833b-0cb1-45cf-ae13-48cbf0fbb79e",
         "Name": "ParityAdmin",
         "DisplayName": "ParityAdmin",
         "Email": "parityadmin@example.com",
-        "Joined": "R:1429",
-        "LastVisit": "R:1429",
+        "Joined": "R:16545",
+        "LastVisit": "R:16545",
         "IP": null,
         "NumPosts": 0,
         "TimeZone": "South Africa Standard Time",
@@ -883,7 +883,7 @@
           "BlockEmails": false,
           "BitValue": 0
         },
-        "Points": 1,
+        "Points": 4,
         "Culture": null,
         "UserStyle": "color: red",
         "SuspendedReason": null,
@@ -959,9 +959,9 @@
     ]
   },
   "Registry#0": {
-    "reference": "2026-12-08T14:31:43.6000000Z",
+    "reference": "2026-12-19T12:35:54.6859369Z",
     "error": null,
-    "elapsed": 7,
+    "elapsed": 28,
     "result": [
       {
         "ID": 6,
@@ -983,122 +983,110 @@
       },
       {
         "ID": 9,
-        "Name": "maxusers",
-        "Value": "1",
-        "BoardID": 1
-      },
-      {
-        "ID": 10,
-        "Name": "maxuserswhen",
-        "Value": "2026-12-08 14:31:45Z",
-        "BoardID": 1
-      },
-      {
-        "ID": 11,
         "Name": "bbcodedefault.media",
         "Value": "133479C7BCA8E79A2E4EF2AEA670B85DD1A8DADA138E8E5E13F086ECD87151B6",
         "BoardID": 1
       },
       {
-        "ID": 12,
+        "ID": 10,
         "Name": "bbcodedefault.twitter",
         "Value": "3D108678D5BC4E5110D79C7FF3A1AA61D39A2482D0BA3E26DDB6D4AB72AEEB62",
         "BoardID": 1
       },
       {
-        "ID": 13,
+        "ID": 11,
         "Name": "bbcodedefault.dailymotion",
-        "Value": "F99B82B32C0795361B4410D430F39C92DB7436066DCAF0C2043BBA643F6EE93E",
+        "Value": "2F05245F6CC7C2479BE004DC8EDED72492D18446B76F37F87861681F832B394F",
         "BoardID": 1
       },
       {
-        "ID": 14,
+        "ID": 12,
         "Name": "bbcodedefault.youtube",
         "Value": "0342E48EF70CFCAA9FC708F8F3B0CAACFEA834886CAC8A327C628FBA26A9D342",
         "BoardID": 1
       },
       {
-        "ID": 15,
+        "ID": 13,
         "Name": "bbcodedefault.spoiler",
         "Value": "4E1CCC4526E3E40223D6E3B833AEACFEFD3D9986E1795D3C205338C4F4916C1D",
         "BoardID": 1
       },
       {
-        "ID": 16,
+        "ID": 14,
         "Name": "bbcodedefault.userlink",
         "Value": "D8FBBBE8D41F74259B366832F70A076B3F128BFD2C5A44F74FA2A773796841F7",
         "BoardID": 1
       },
       {
-        "ID": 17,
+        "ID": 15,
         "Name": "bbcodedefault.vimeo",
         "Value": "4535284498714566535A92C7DDB60352C2EB2545DEAB26D9AD82C7F0970F36B4",
         "BoardID": 1
       },
       {
-        "ID": 18,
+        "ID": 16,
         "Name": "bbcodedefault.hide",
         "Value": "43A74FAB6BF8A98D3E064E366AAEE30577ABCA44060C6DB4742779F4815A1220",
         "BoardID": 1
       },
       {
-        "ID": 19,
+        "ID": 17,
         "Name": "bbcodedefault.group-hide",
         "Value": "1D3210174FDCDAB5E79E78189947CF1E836206CE15C8DC56BCD462D1184BE054",
         "BoardID": 1
       },
       {
-        "ID": 20,
+        "ID": 18,
         "Name": "bbcodedefault.hide-thanks",
         "Value": "67051EA66BAE60C9F0A127886195648AD379E208E84A090EE86BDEFDBA393FA9",
         "BoardID": 1
       },
       {
-        "ID": 21,
+        "ID": 19,
         "Name": "bbcodedefault.hide-reply-thanks",
         "Value": "827C6270E41210D82A10DFCF8548B2EA142B916D34687F50A7CC8C5B10F57D8F",
         "BoardID": 1
       },
       {
-        "ID": 22,
+        "ID": 20,
         "Name": "bbcodedefault.hide-reply",
         "Value": "B29740FF7EE31C6CF94E0853B55F9A17BAC1117F3AC050ABB7E7CC8C68DC80C6",
         "BoardID": 1
       },
       {
-        "ID": 23,
+        "ID": 21,
         "Name": "bbcodedefault.hide-posts",
         "Value": "9BCA52C8D65D2BA025A70F6774827786201522276FF0435252EBE7D3A9C134BB",
         "BoardID": 1
       },
       {
-        "ID": 24,
+        "ID": 22,
         "Name": "bbcodedefault.albumimg",
         "Value": "54CEC90D30D34B09E24DEA11ACE461D9758139B3F78D17F778204D5B4CA30A84",
         "BoardID": 1
       },
       {
-        "ID": 25,
+        "ID": 23,
         "Name": "bbcodedefault.attach",
         "Value": "086174AC9708AC0704084325293AC5357166AE52B5057D8379E39898E799A181",
         "BoardID": 1
       },
       {
-        "ID": 26,
+        "ID": 24,
         "Name": "bbcodedefault.instagram",
         "Value": "917CB36B6F3D7FB9B579B0BBEB8391A24DE87D35ADC5DD55CDCD5C7D99FEE8DC",
         "BoardID": 1
       },
       {
-        "ID": 27,
+        "ID": 25,
         "Name": "bbcodedefault.facebook",
-        "Value": "1EC1EBCE33E63E37C095D50FC2AA01AC007668D1E160603CFD6CB4ADE0E10090",
+        "Value": "7533924D7D43868A5E22B02FAA3AE85F7A9A733B96594E6C0B39308638992CF1",
         "BoardID": 1
       },
       {
-        "ID": 28,
+        "ID": 26,
         "Name": "bbcodedefault.audio",
-        "Value": "1349699627B1D8801F407B02D3F510DB85C515E29ED0A662C2EA2D17579F57F1",
+        "Value": "65402EA518859B919502723BE447A6FC6DB9D34CFE70870ED3629D14307F3203",
         "BoardID": 1
       }
     ],
@@ -1106,10 +1094,10 @@
     "events": []
   },
   "Registry#1": {
-    "reference": "2026-12-08T14:31:43.6000000Z",
+    "reference": "2026-12-19T12:35:54.6859369Z",
     "error": null,
-    "elapsed": 7,
-    "result": 1012,
+    "elapsed": 28,
+    "result": 1030,
     "rows": {},
     "events": []
   },
@@ -1122,43 +1110,41 @@
     "events": []
   },
   "Registry#3": {
-    "reference": "2026-12-08T14:31:43.6000000Z",
+    "reference": "2026-12-19T12:35:54.6859369Z",
     "error": null,
-    "elapsed": 7,
+    "elapsed": 28,
     "result": true,
     "rows": {
       "Registry": [
-        "RegistryID=1\u001fName=version\u001fValue=1012\u001fBoardID=null\u001f",
-        "RegistryID=10\u001fName=maxuserswhen\u001fValue=<recent>\u001fBoardID=1\u001f",
-        "RegistryID=11\u001fName=bbcodedefault.media\u001fValue=133479C7BCA8E79A2E4EF2AEA670B85DD1A8DADA138E8E5E13F086ECD87151B6\u001fBoardID=1\u001f",
-        "RegistryID=12\u001fName=bbcodedefault.twitter\u001fValue=3D108678D5BC4E5110D79C7FF3A1AA61D39A2482D0BA3E26DDB6D4AB72AEEB62\u001fBoardID=1\u001f",
-        "RegistryID=13\u001fName=bbcodedefault.dailymotion\u001fValue=F99B82B32C0795361B4410D430F39C92DB7436066DCAF0C2043BBA643F6EE93E\u001fBoardID=1\u001f",
-        "RegistryID=14\u001fName=bbcodedefault.youtube\u001fValue=0342E48EF70CFCAA9FC708F8F3B0CAACFEA834886CAC8A327C628FBA26A9D342\u001fBoardID=1\u001f",
-        "RegistryID=15\u001fName=bbcodedefault.spoiler\u001fValue=4E1CCC4526E3E40223D6E3B833AEACFEFD3D9986E1795D3C205338C4F4916C1D\u001fBoardID=1\u001f",
-        "RegistryID=16\u001fName=bbcodedefault.userlink\u001fValue=D8FBBBE8D41F74259B366832F70A076B3F128BFD2C5A44F74FA2A773796841F7\u001fBoardID=1\u001f",
-        "RegistryID=17\u001fName=bbcodedefault.vimeo\u001fValue=4535284498714566535A92C7DDB60352C2EB2545DEAB26D9AD82C7F0970F36B4\u001fBoardID=1\u001f",
-        "RegistryID=18\u001fName=bbcodedefault.hide\u001fValue=43A74FAB6BF8A98D3E064E366AAEE30577ABCA44060C6DB4742779F4815A1220\u001fBoardID=1\u001f",
-        "RegistryID=19\u001fName=bbcodedefault.group-hide\u001fValue=1D3210174FDCDAB5E79E78189947CF1E836206CE15C8DC56BCD462D1184BE054\u001fBoardID=1\u001f",
-        "RegistryID=2\u001fName=applicationid\u001fValue=2b1bbf7a-af7b-4883-8683-0d4db93cd12e\u001fBoardID=null\u001f",
-        "RegistryID=20\u001fName=bbcodedefault.hide-thanks\u001fValue=67051EA66BAE60C9F0A127886195648AD379E208E84A090EE86BDEFDBA393FA9\u001fBoardID=1\u001f",
-        "RegistryID=21\u001fName=bbcodedefault.hide-reply-thanks\u001fValue=827C6270E41210D82A10DFCF8548B2EA142B916D34687F50A7CC8C5B10F57D8F\u001fBoardID=1\u001f",
-        "RegistryID=22\u001fName=bbcodedefault.hide-reply\u001fValue=B29740FF7EE31C6CF94E0853B55F9A17BAC1117F3AC050ABB7E7CC8C68DC80C6\u001fBoardID=1\u001f",
-        "RegistryID=23\u001fName=bbcodedefault.hide-posts\u001fValue=9BCA52C8D65D2BA025A70F6774827786201522276FF0435252EBE7D3A9C134BB\u001fBoardID=1\u001f",
-        "RegistryID=24\u001fName=bbcodedefault.albumimg\u001fValue=54CEC90D30D34B09E24DEA11ACE461D9758139B3F78D17F778204D5B4CA30A84\u001fBoardID=1\u001f",
-        "RegistryID=25\u001fName=bbcodedefault.attach\u001fValue=086174AC9708AC0704084325293AC5357166AE52B5057D8379E39898E799A181\u001fBoardID=1\u001f",
-        "RegistryID=26\u001fName=bbcodedefault.instagram\u001fValue=917CB36B6F3D7FB9B579B0BBEB8391A24DE87D35ADC5DD55CDCD5C7D99FEE8DC\u001fBoardID=1\u001f",
-        "RegistryID=27\u001fName=bbcodedefault.facebook\u001fValue=1EC1EBCE33E63E37C095D50FC2AA01AC007668D1E160603CFD6CB4ADE0E10090\u001fBoardID=1\u001f",
-        "RegistryID=28\u001fName=bbcodedefault.audio\u001fValue=1349699627B1D8801F407B02D3F510DB85C515E29ED0A662C2EA2D17579F57F1\u001fBoardID=1\u001f",
-        "RegistryID=29\u001fName=parity\u001fValue=changed\u001fBoardID=1\u001f",
+        "RegistryID=1\u001fName=version\u001fValue=1030\u001fBoardID=null\u001f",
+        "RegistryID=10\u001fName=bbcodedefault.twitter\u001fValue=3D108678D5BC4E5110D79C7FF3A1AA61D39A2482D0BA3E26DDB6D4AB72AEEB62\u001fBoardID=1\u001f",
+        "RegistryID=11\u001fName=bbcodedefault.dailymotion\u001fValue=2F05245F6CC7C2479BE004DC8EDED72492D18446B76F37F87861681F832B394F\u001fBoardID=1\u001f",
+        "RegistryID=12\u001fName=bbcodedefault.youtube\u001fValue=0342E48EF70CFCAA9FC708F8F3B0CAACFEA834886CAC8A327C628FBA26A9D342\u001fBoardID=1\u001f",
+        "RegistryID=13\u001fName=bbcodedefault.spoiler\u001fValue=4E1CCC4526E3E40223D6E3B833AEACFEFD3D9986E1795D3C205338C4F4916C1D\u001fBoardID=1\u001f",
+        "RegistryID=14\u001fName=bbcodedefault.userlink\u001fValue=D8FBBBE8D41F74259B366832F70A076B3F128BFD2C5A44F74FA2A773796841F7\u001fBoardID=1\u001f",
+        "RegistryID=15\u001fName=bbcodedefault.vimeo\u001fValue=4535284498714566535A92C7DDB60352C2EB2545DEAB26D9AD82C7F0970F36B4\u001fBoardID=1\u001f",
+        "RegistryID=16\u001fName=bbcodedefault.hide\u001fValue=43A74FAB6BF8A98D3E064E366AAEE30577ABCA44060C6DB4742779F4815A1220\u001fBoardID=1\u001f",
+        "RegistryID=17\u001fName=bbcodedefault.group-hide\u001fValue=1D3210174FDCDAB5E79E78189947CF1E836206CE15C8DC56BCD462D1184BE054\u001fBoardID=1\u001f",
+        "RegistryID=18\u001fName=bbcodedefault.hide-thanks\u001fValue=67051EA66BAE60C9F0A127886195648AD379E208E84A090EE86BDEFDBA393FA9\u001fBoardID=1\u001f",
+        "RegistryID=19\u001fName=bbcodedefault.hide-reply-thanks\u001fValue=827C6270E41210D82A10DFCF8548B2EA142B916D34687F50A7CC8C5B10F57D8F\u001fBoardID=1\u001f",
+        "RegistryID=2\u001fName=applicationid\u001fValue=<guid>\u001fBoardID=null\u001f",
+        "RegistryID=20\u001fName=bbcodedefault.hide-reply\u001fValue=B29740FF7EE31C6CF94E0853B55F9A17BAC1117F3AC050ABB7E7CC8C68DC80C6\u001fBoardID=1\u001f",
+        "RegistryID=21\u001fName=bbcodedefault.hide-posts\u001fValue=9BCA52C8D65D2BA025A70F6774827786201522276FF0435252EBE7D3A9C134BB\u001fBoardID=1\u001f",
+        "RegistryID=22\u001fName=bbcodedefault.albumimg\u001fValue=54CEC90D30D34B09E24DEA11ACE461D9758139B3F78D17F778204D5B4CA30A84\u001fBoardID=1\u001f",
+        "RegistryID=23\u001fName=bbcodedefault.attach\u001fValue=086174AC9708AC0704084325293AC5357166AE52B5057D8379E39898E799A181\u001fBoardID=1\u001f",
+        "RegistryID=24\u001fName=bbcodedefault.instagram\u001fValue=917CB36B6F3D7FB9B579B0BBEB8391A24DE87D35ADC5DD55CDCD5C7D99FEE8DC\u001fBoardID=1\u001f",
+        "RegistryID=25\u001fName=bbcodedefault.facebook\u001fValue=7533924D7D43868A5E22B02FAA3AE85F7A9A733B96594E6C0B39308638992CF1\u001fBoardID=1\u001f",
+        "RegistryID=26\u001fName=bbcodedefault.audio\u001fValue=65402EA518859B919502723BE447A6FC6DB9D34CFE70870ED3629D14307F3203\u001fBoardID=1\u001f",
+        "RegistryID=27\u001fName=parity\u001fValue=changed\u001fBoardID=1\u001f",
+        "RegistryID=28\u001fName=globalparity\u001fValue=\u001fBoardID=null\u001f",
+        "RegistryID=29\u001fName=bannedusers\u001fValue=1\u001fBoardID=1\u001f",
         "RegistryID=3\u001fName=forumemail\u001fValue=forum@example.com\u001fBoardID=null\u001f",
-        "RegistryID=30\u001fName=globalparity\u001fValue=\u001fBoardID=null\u001f",
-        "RegistryID=31\u001fName=bannedusers\u001fValue=1\u001fBoardID=1\u001f",
         "RegistryID=4\u001fName=forumlogo\u001fValue=YAFLogo.svg\u001fBoardID=null\u001f",
         "RegistryID=5\u001fName=baseurlmask\u001fValue=https://localhost\u001fBoardID=null\u001f",
         "RegistryID=6\u001fName=culture\u001fValue=en-US\u001fBoardID=1\u001f",
         "RegistryID=7\u001fName=language\u001fValue=english.json\u001fBoardID=1\u001f",
         "RegistryID=8\u001fName=forumdefaultaccessmask\u001fValue=3\u001fBoardID=1\u001f",
-        "RegistryID=9\u001fName=maxusers\u001fValue=1\u001fBoardID=1\u001f"
+        "RegistryID=9\u001fName=bbcodedefault.media\u001fValue=133479C7BCA8E79A2E4EF2AEA670B85DD1A8DADA138E8E5E13F086ECD87151B6\u001fBoardID=1\u001f"
       ]
     },
     "events": []

@@ -32,7 +32,7 @@
     <div class="post-editor-header">
         <h2 class="h4 mb-0">@Html.Icon("pen")@Html.LocalizedText("POSTMESSAGE", "EDIT")</h2>
         <a class="post-editor-context" href="@Html.Raw(Model.Get<ILinkBuilder>().GetTopicLink(Model.PageBoardContext.PageTopic))">
-            @Html.Icon("comment", "text-secondary")@Model.PageBoardContext.PageTopic.TopicName
+            @Html.Icon("comments", "text-secondary")@Model.PageBoardContext.PageTopic.TopicName
         </a>
     </div>
 
@@ -43,7 +43,7 @@
                 @Html.Icon("eye")@Html.LocalizedText("previewtitle")
             </div>
             <div class="card-body">
-                <message message-flags="@(new MessageFlags{IsBBCode = true})" message-id="@Model.PageBoardContext.PageMessage.ID" display-user-id="@Model.PageBoardContext.PageMessage.UserID" message="@Model.Input.PreviewMessage"></message>
+                <message message-flags="@(new MessageFlags { IsHtml = false, IsBBCode = true })" message-id="@Model.PageBoardContext.PageMessage.ID" display-user-id="@Model.PageBoardContext.PageMessage.UserID" message="@Model.Input.PreviewMessage"></message>
             </div>
         </div>
     }
@@ -86,7 +86,7 @@
                                 {
                                     "1" => "thumbtack",
                                     "2" => "bullhorn",
-                                    _ => "comment"
+                                    _ => "comments"
                                 };
 
                                 if (item.Selected)
@@ -114,6 +114,11 @@
                         </label>
                         <input asp-for="Input.TopicStyles" class="form-control" maxlength="100"/>
                     </div>
+                }
+
+                @if (Model.CanEditVersion)
+                {
+                    @await Html.PartialAsync("_TopicVersionField", (Model.PageBoardContext.PageForum.Versions, Model.Input.Version))
                 }
             </div>
 

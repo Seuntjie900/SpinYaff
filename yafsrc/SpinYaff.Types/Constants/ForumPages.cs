@@ -658,5 +658,35 @@ public enum ForumPages
     /// <summary>
     /// The Admin mail queue page (host admin).
     /// </summary>
-    Admin_MailQueue
+    Admin_MailQueue,
+
+    /// <summary>
+    /// The moderation log (the decisions of the moderators and the appeals of the members).
+    /// </summary>
+    ModerationLog,
+
+    /// <summary>
+    /// The open appeals a moderator can decide.
+    /// </summary>
+    Moderate_Appeals,
+
+    /// <summary>
+    /// The history of the host and board settings (admin).
+    /// </summary>
+    Admin_SettingsHistory,
+
+    /// <summary>
+    /// The health of the community of the board (admin).
+    /// </summary>
+    Admin_CommunityHealth,
+
+    /// <summary>
+    /// The access check of a member or a role (admin).
+    /// </summary>
+    Admin_AccessCheck,
+
+    /// <summary>
+    /// The conversation page: the posts of a topic that reply to or quote each other.
+    /// </summary>
+    Conversation
 }

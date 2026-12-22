@@ -384,6 +384,111 @@ public class LocalizationTests
         new Localization(string.Empty).Culture.Name.Should().Be("zh");
     }
 
+    [Test]
+    [Description("The localizer is shared by all requests: texts of different pages read at the same time are the texts of their page")]
+    public void Localizer_Concurrent_Pages_Test()
+    {
+        var file = Path.Combine(this.webRoot, "languages", "pages.json");
+
+        File.WriteAllText(
+            file,
+            """
+            {
+              "Resources": {
+                "@language": "English",
+                "@code": "en",
+                "page": [
+                  { "@name": "FIRST", "Resource": [ { "@tag": "TITLE", "#text": "first" } ] },
+                  { "@name": "SECOND", "Resource": [ { "@tag": "TITLE", "#text": "second" }, { "@tag": "EMPTY", "#text": "" } ] },
+                  { "@name": "THIRD", "Resource": [ { "@tag": "ONLY", "#text": "third" }, { "@tag": "EMPTY", "#text": "not used" } ] }
+                ]
+              }
+            }
+            """);
+
+        var localizer = new Localizer(file, false);
+
+        localizer.GetText("first", "title").Should().Be("first", "page and tag are case insensitive");
+        localizer.GetText("SECOND", "ONLY").Should().Be("third", "a text the page doesn't have is taken from another page");
+        localizer.GetText("SECOND", "EMPTY").Should().BeNull("an empty text of the page is missing, not taken from another page");
+        localizer.GetText("MISSING", "TITLE").Should().Be("first", "the first page with the text");
+        localizer.GetText("FIRST", "NONE").Should().BeNull();
+
+        var wrong = 0;
+
+        System.Threading.Tasks.Parallel.For(
+            0,
+            200_000,
+            i =>
+            {
+                var page = i % 2 == 0 ? "FIRST" : "SECOND";
+
+                if (localizer.GetText(page, "TITLE") != page.ToLowerInvariant())
+                {
+                    System.Threading.Interlocked.Increment(ref wrong);
+                }
+            });
+
+        wrong.Should().Be(0);
+    }
+
+    [Test]
+    [Description("The index of the texts is built once for all requests (each request creates a localizer), and again when the file has changed")]
+    public void Localizer_Index_Is_Shared_Test()
+    {
+        var file = Path.Combine(this.webRoot, "languages", GermanFile);
+
+        static object Index(Localizer localizer) =>
+            typeof(Localizer).GetField("textIndex", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)!
+                .GetValue(localizer);
+
+        var first = new Localizer(file, false);
+        var second = new Localizer(file, false);
+
+        Index(second).Should().BeSameAs(Index(first));
+
+        File.WriteAllText(file, File.ReadAllText(file).Replace("Themen", "Beiträge"));
+        File.SetLastWriteTimeUtc(file, DateTime.UtcNow.AddMinutes(1));
+
+        var changed = new Localizer(file, false);
+
+        Index(changed).Should().NotBeSameAs(Index(first));
+        changed.GetText("TOPICS", "TITLE").Should().Be("Beiträge");
+    }
+
+    [Test]
+    [Description("The localizer reads the text of a page, another file can be loaded, a missing file is refused")]
+    public void Localizer_Page_Text_And_Other_File_Test()
+    {
+        var languages = Path.Combine(this.webRoot, "languages");
+
+        var localizer = new Localizer(Path.Combine(languages, GermanFile), false);
+
+        localizer.GetText("TOPICS", "TITLE").Should().Be("Themen");
+        localizer.GetText("COMMON", "OK").Should().Be("Okay");
+        localizer.GetText("COMMON", "EMPTY").Should().BeNull("an empty text is missing");
+        localizer.CurrentCulture.Name.Should().Be("de");
+
+        localizer.LoadFile(Path.Combine(languages, "english.json"));
+
+        localizer.GetText("COMMON", "OK").Should().Be("OK");
+        localizer.CurrentCulture.Name.Should().Be("en");
+
+        var missing = () => localizer.LoadFile(Path.Combine(languages, "missing.json"));
+
+        missing.Should().Throw<ArgumentException>().WithMessage("Invalid language file*");
+    }
+
+    [Test]
+    [Description("A user culture of the same language that is no culture uses the culture of the board")]
+    public void Invalid_User_Culture_Test()
+    {
+        this.UseGerman();
+        this.board.PageUser.Culture = "de-!!";
+
+        new Localization(string.Empty).Culture.Name.Should().Be("de-DE");
+    }
+
     private void UseGerman()
     {
         this.board.BoardSettings.Language = GermanFile;

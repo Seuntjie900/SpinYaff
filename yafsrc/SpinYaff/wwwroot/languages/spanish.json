@@ -83,6 +83,10 @@
             "#text": "Es miembro desde:"
           },
           {
+            "@tag": "MENU_CONTENT",
+            "#text": "Mi contenido"
+          },
+          {
             "@tag": "MESSENGER",
             "#text": "Mensajería:"
           },
@@ -599,6 +603,10 @@
             "#text": "Ver lista de usuarios activos"
           },
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Comprueba el acceso de un miembro"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Ver máscaras de acceso"
           },
@@ -689,6 +697,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Ver configuración del foro"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Ve la salud de la comunidad"
           },
           {
             "@tag": "ADMIN_DELETEFORUM",
@@ -811,6 +823,10 @@
             "#text": "Ejecutar una consulta SQL"
           },
           {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Ve el historial de ajustes"
+          },
+          {
             "@tag": "ADMIN_SPAMLOG",
             "#text": "Ver/editar el registro de spam"
           },
@@ -889,6 +905,10 @@
           {
             "@tag": "CHANGE_PASSWORD",
             "#text": "Cambiar contraseña"
+          },
+          {
+            "@tag": "CONVERSATION",
+            "#text": "Lee una conversación en un tema"
           },
           {
             "@tag": "COOKIES",
@@ -999,8 +1019,16 @@
             "#text": "Ver historial de mensajes"
           },
           {
+            "@tag": "MODERATE_APPEALS",
+            "#text": "Resuelve apelaciones"
+          },
+          {
             "@tag": "MODERATE_CANNEDREPLIES",
             "#text": "Gestiona las respuestas predefinidas"
+          },
+          {
+            "@tag": "MODERATIONLOG",
+            "#text": "Ve el registro de moderación"
           },
           {
             "@tag": "MOD_FORUMUSER",
@@ -1194,6 +1222,159 @@
           {
             "@tag": "USERNAME",
             "#text": "Nombre visible"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_ACCESSCHECK",
+        "Resource": [
+          {
+            "@tag": "ADMIN_ROLE",
+            "#text": "Rol de administrador: las páginas de administración están abiertas, los foros necesitan máscaras de acceso como para cualquier miembro."
+          },
+          {
+            "@tag": "CHECK_ROLE",
+            "#text": "Comprobar rol"
+          },
+          {
+            "@tag": "CHECK_USER",
+            "#text": "Comprobar miembro"
+          },
+          {
+            "@tag": "DETAILS_TITLE",
+            "#text": "Acceso en {0}"
+          },
+          {
+            "@tag": "DOWNLOAD_NO",
+            "#text": "No puede descargar adjuntos (ningún rol lo permite)."
+          },
+          {
+            "@tag": "DOWNLOAD_YES",
+            "#text": "Puede descargar adjuntos (un rol lo permite)."
+          },
+          {
+            "@tag": "EDIT_FORUM",
+            "#text": "Editar foro"
+          },
+          {
+            "@tag": "EDIT_ROLE",
+            "#text": "Editar rol"
+          },
+          {
+            "@tag": "EDIT_USER",
+            "#text": "Editar miembro"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Foro"
+          },
+          {
+            "@tag": "GRANTED_BY",
+            "#text": "Otorgado por"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Mira qué puede hacer un miembro o los miembros de un rol en cada foro, y por qué. En un foro, un miembro tiene todos los permisos de las máscaras de acceso de sus roles y de sus propias máscaras de acceso juntos. Haz clic en un foro para ver qué máscara da cada permiso."
+          },
+          {
+            "@tag": "LOCKED",
+            "#text": "Bloqueado"
+          },
+          {
+            "@tag": "LOCKED_NOTE",
+            "#text": "El foro está bloqueado: los temas y respuestas nuevos necesitan el acceso de moderador."
+          },
+          {
+            "@tag": "MODERATED_NOTE",
+            "#text": "El foro está moderado: los mensajes nuevos esperan la aprobación de un moderador."
+          },
+          {
+            "@tag": "NEW_MEMBER",
+            "#text": "Miembro nuevo: se aplican los límites para miembros nuevos (Configuración del host > Funciones)."
+          },
+          {
+            "@tag": "NOT_APPROVED",
+            "#text": "La cuenta aún no está aprobada: el miembro no puede iniciar sesión."
+          },
+          {
+            "@tag": "NOT_GRANTED",
+            "#text": "Ninguna máscara de acceso lo otorga."
+          },
+          {
+            "@tag": "NO_ROLES",
+            "#text": "El miembro no tiene ningún rol: sin acceso a ningún foro."
+          },
+          {
+            "@tag": "NO_SOURCES",
+            "#text": "Ningún rol del miembro tiene una máscara de acceso en este foro y el miembro no tiene aquí una máscara propia: el foro es invisible para el miembro. Da a un rol una máscara de acceso en Editar foro."
+          },
+          {
+            "@tag": "NO_SOURCES_ROLE",
+            "#text": "El rol no tiene máscara de acceso en este foro: el foro es invisible para sus miembros, salvo que otro rol o una máscara propia les dé acceso."
+          },
+          {
+            "@tag": "PERMISSION",
+            "#text": "Permiso"
+          },
+          {
+            "@tag": "READABLE",
+            "#text": "Puede leer {0} de {1} foros."
+          },
+          {
+            "@tag": "RESULT",
+            "#text": "Resultado"
+          },
+          {
+            "@tag": "ROLE",
+            "#text": "Rol"
+          },
+          {
+            "@tag": "ROLES",
+            "#text": "Roles"
+          },
+          {
+            "@tag": "ROLE_ONLY",
+            "#text": "Solo este rol: los otros roles de un miembro y sus propias máscaras de acceso pueden dar más permisos."
+          },
+          {
+            "@tag": "SHOW_DETAILS",
+            "#text": "Mostrar por qué"
+          },
+          {
+            "@tag": "SOURCE_ROLE",
+            "#text": "{0}: {1}"
+          },
+          {
+            "@tag": "SOURCE_USER",
+            "#text": "Máscara de acceso propia: {0}"
+          },
+          {
+            "@tag": "SUSPENDED",
+            "#text": "Suspendido hasta {0}: el miembro no puede publicar, responder ni enviar mensajes."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Comprobación de acceso"
+          },
+          {
+            "@tag": "UPLOAD_NO",
+            "#text": "No puede subir archivos (ningún rol lo permite)."
+          },
+          {
+            "@tag": "UPLOAD_YES",
+            "#text": "Puede subir archivos (un rol lo permite)."
+          },
+          {
+            "@tag": "USER",
+            "#text": "Miembro"
+          },
+          {
+            "@tag": "USER_NOT_FOUND",
+            "#text": "No hay ningún miembro con este nombre."
+          },
+          {
+            "@tag": "USER_PLACEHOLDER",
+            "#text": "Nombre de usuario o nombre visible"
           }
         ]
       },
@@ -2269,7 +2450,7 @@
           },
           {
             "@tag": "CONFIRM_RESTORE",
-            "#text": "¿Restaurar la versión del foro? Se perderán tus cambios en esta extensión BBCode."
+            "#text": "¿Restaurar la versión del foro? Se perderán sus cambios en esta extensión BBCode."
           },
           {
             "@tag": "MSG_REQUIRED",
@@ -2863,6 +3044,171 @@
           {
             "@tag": "YES",
             "#text": "Sí"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_COMMUNITYHEALTH",
+        "Resource": [
+          {
+            "@tag": "AGE",
+            "#text": "Antigüedad"
+          },
+          {
+            "@tag": "AGE_0",
+            "#text": "Menos de un día"
+          },
+          {
+            "@tag": "AGE_1",
+            "#text": "1–3 días"
+          },
+          {
+            "@tag": "AGE_2",
+            "#text": "3–7 días"
+          },
+          {
+            "@tag": "AGE_3",
+            "#text": "7–30 días"
+          },
+          {
+            "@tag": "AGE_4",
+            "#text": "Más de 30 días"
+          },
+          {
+            "@tag": "ANSWERED",
+            "#text": "Respondidos"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Antes: {0}"
+          },
+          {
+            "@tag": "COMPARED",
+            "#text": "Comparado con los {0} días anteriores"
+          },
+          {
+            "@tag": "DAYS",
+            "#text": "{0} días"
+          },
+          {
+            "@tag": "DAYS_PERIOD",
+            "#text": "{0} días"
+          },
+          {
+            "@tag": "FIRST_REPLY",
+            "#text": "Tiempo hasta la primera respuesta"
+          },
+          {
+            "@tag": "FORUM",
+            "#text": "Foro"
+          },
+          {
+            "@tag": "FORUMS",
+            "#text": "Foros"
+          },
+          {
+            "@tag": "HOURS",
+            "#text": "{0} h"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Cómo le fue a la comunidad en los últimos {0} días, comparado con los {0} días anteriores: los temas nuevos y si recibieron respuesta, los temas que todavía la esperan y los participantes habituales que dejaron de publicar."
+          },
+          {
+            "@tag": "LAPSING",
+            "#text": "Habituales que dejaron de publicar"
+          },
+          {
+            "@tag": "LAPSING_INFO",
+            "#text": "Miembros que escribieron al menos {0} mensajes en los {1} días anteriores y ninguno desde entonces. Un mensaje personal puede traerlos de vuelta."
+          },
+          {
+            "@tag": "LAST_POST",
+            "#text": "Último mensaje"
+          },
+          {
+            "@tag": "LAST_VISIT",
+            "#text": "Última visita"
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Miembro"
+          },
+          {
+            "@tag": "MINUTES",
+            "#text": "{0} min"
+          },
+          {
+            "@tag": "NEW_MEMBERS",
+            "#text": "Miembros nuevos"
+          },
+          {
+            "@tag": "NEW_TOPICS",
+            "#text": "Temas nuevos"
+          },
+          {
+            "@tag": "NO_LAPSING",
+            "#text": "Todos los habituales del periodo anterior siguen publicando."
+          },
+          {
+            "@tag": "NO_TOPICS",
+            "#text": "No hay temas nuevos en los últimos {0} días."
+          },
+          {
+            "@tag": "NO_WAITING",
+            "#text": "Todos los temas de los últimos {0} días recibieron respuesta."
+          },
+          {
+            "@tag": "OF_TOPICS",
+            "#text": "{0} de {1} temas"
+          },
+          {
+            "@tag": "PERIOD",
+            "#text": "Periodo"
+          },
+          {
+            "@tag": "POSTERS",
+            "#text": "Participantes activos"
+          },
+          {
+            "@tag": "POSTS_BEFORE",
+            "#text": "Mensajes antes"
+          },
+          {
+            "@tag": "REPLIES",
+            "#text": "Respuestas"
+          },
+          {
+            "@tag": "SEND_MESSAGE",
+            "#text": "Mensaje"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Salud de la comunidad"
+          },
+          {
+            "@tag": "TOPICS",
+            "#text": "Temas"
+          },
+          {
+            "@tag": "UNANSWERED",
+            "#text": "Sin respuesta"
+          },
+          {
+            "@tag": "UNANSWERED_BY_AGE",
+            "#text": "Temas sin respuesta, por antigüedad"
+          },
+          {
+            "@tag": "UNANSWERED_DETAIL",
+            "#text": "Temas abiertos de siempre"
+          },
+          {
+            "@tag": "WAITING",
+            "#text": "Los que más esperan una primera respuesta"
+          },
+          {
+            "@tag": "WITHIN_DAY",
+            "#text": "Respondidos en 24 horas"
           }
         ]
       },
@@ -3751,6 +4097,18 @@
           {
             "@tag": "TITLE",
             "#text": "Añadir/editar foro"
+          },
+          {
+            "@tag": "VERSIONS",
+            "#text": "Versiones del producto"
+          },
+          {
+            "@tag": "VERSIONS_HELP",
+            "#text": "Las versiones del producto del que trata el foro, separadas por comas, la más antigua primero: la última es la versión actual. Un tema nuevo indica a qué versión se aplica; un tema sobre una versión anterior se marca como obsoleto hasta que su autor, el autor de la respuesta aceptada o un moderador confirme que sigue siendo válido. Vacío: los temas no tienen versión."
+          },
+          {
+            "@tag": "VERSIONS_PLACEHOLDER",
+            "#text": "p. ej. 3.2, 4.0, 4.1"
           }
         ]
       },
@@ -4789,7 +5147,7 @@
           },
           {
             "@tag": "MSG_NOT_DELETE",
-            "#text": "No puede eliminar esta categoría porque tiene al menos un foro asignado.\\nPara mover los foros, haga clic en \"Editar\" y cambie la categoría a la que está asignado el foro."
+            "#text": "No puede eliminar esta categoría porque tiene al menos un foro asignado. Para mover los foros, haga clic en \"Editar\" y cambie la categoría a la que está asignado el foro."
           },
           {
             "@tag": "MSG_SORTING_CATEGORIES",
@@ -5218,6 +5576,14 @@
             "#text": "El número de subforos en la lista de foros."
           },
           {
+            "@tag": "APPEAL_DAYS",
+            "#text": "Días para apelar"
+          },
+          {
+            "@tag": "APPEAL_DAYS_HELP",
+            "#text": "Cuántos días puede un miembro apelar una acción de moderación (un mensaje o tema eliminado, cerrado, movido o editado, una advertencia, una suspensión). Otro moderador resuelve la apelación. 0: sin apelaciones."
+          },
+          {
             "@tag": "APP_CORES",
             "#text": "Núcleos del procesador:"
           },
@@ -5386,6 +5752,14 @@
             "#text": "Se vació la caché."
           },
           {
+            "@tag": "CACHE_CLEARED_ALL_BOARDS",
+            "#text": "Se vació la caché de todos los tableros."
+          },
+          {
+            "@tag": "CACHE_CLEARED_BOARD",
+            "#text": "Se vació la caché del tablero actual."
+          },
+          {
             "@tag": "CACHE_INFO",
             "#text": "Los datos se mantienen en la caché durante el tiempo indicado. Vacíe una caché para mostrar un cambio de inmediato."
           },
@@ -5406,8 +5780,12 @@
             "#text": "Desactivado, o la comprobación interna: los mensajes de los usuarios nuevos se comprueban con las palabras de spam."
           },
           {
-            "@tag": "CLEAR_CACHE",
-            "#text": "Vaciar caché"
+            "@tag": "CLEAR_CACHE_ALL_BOARDS",
+            "#text": "Vaciar caché de todos los tableros"
+          },
+          {
+            "@tag": "CLEAR_CACHE_BOARD",
+            "#text": "Vaciar caché del tablero actual"
           },
           {
             "@tag": "COLLAPSED",
@@ -6570,6 +6948,14 @@
             "#text": "Si está activado, muestra una nota al pie del mensaje si el mensaje se ha editado (con el motivo y la hora)"
           },
           {
+            "@tag": "SHOW_FORUM_EXPERTS",
+            "#text": "Mostrar los expertos de los foros"
+          },
+          {
+            "@tag": "SHOW_FORUM_EXPERTS_HELP",
+            "#text": "Los miembros con más respuestas aceptadas y reacciones en un foro en los últimos 12 meses reciben una insignia \"Experto\" junto a sus mensajes en el foro, aparecen debajo de los temas del foro y su perfil muestra los foros por los que son conocidos."
+          },
+          {
             "@tag": "SHOW_FORUM_JUMP",
             "#text": "Mostrar el selector de foros:"
           },
@@ -6632,6 +7018,22 @@
           {
             "@tag": "SHOW_MEDALS_HELP",
             "#text": "¿Mostrar en la página del tema las medallas de un usuario?"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG",
+            "#text": "Mostrar el registro de moderación a"
+          },
+          {
+            "@tag": "SHOW_MODERATION_LOG_HELP",
+            "#text": "Quién ve el registro de moderación (el enlace está en la página del equipo): lo que hicieron los moderadores con mensajes y temas en los foros que el miembro puede leer. Los moderadores siempre lo ven. Cada miembro ve las acciones sobre sus propios mensajes y su cuenta y puede apelarlas."
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES",
+            "#text": "Mostrar los nombres de los moderadores en el registro de moderación"
+          },
+          {
+            "@tag": "SHOW_MODERATOR_NAMES_HELP",
+            "#text": "Desactivado: los miembros ven \"Un moderador\" en lugar del nombre (también en las respuestas a las apelaciones). Los moderadores y administradores siempre ven los nombres."
           },
           {
             "@tag": "SHOW_MOVED_TOPICS",
@@ -6956,6 +7358,14 @@
           {
             "@tag": "VIEWMEMBERLIST_PERMISSION_HELP",
             "#text": "Permitir ver la lista de miembros a:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "Permisos de la vista de impresión:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "Permitir la vista de impresión de los temas (todos los mensajes de un tema en una página, que los bots suelen usar para leer el contenido del foro) a:"
           },
           {
             "@tag": "VIEWPROFILE_PERMISSION",
@@ -7676,7 +8086,7 @@
         "Resource": [
           {
             "@tag": "CONFIRM_RECOVERY",
-            "#text": "¿Seguro que quiere cambiar el modo de recuperación de la base de datos?\\nLa operación puede dejar la BD inaccesible y tardar un poco.\\n¡HÁGALO SOLO SI SABE LO QUE ESTÁ HACIENDO!"
+            "#text": "¿Seguro que quiere cambiar el modo de recuperación de la base de datos? La operación puede dejar la BD inaccesible y tardar un poco. ¡HÁGALO SOLO SI SABE LO QUE ESTÁ HACIENDO!"
           },
           {
             "@tag": "CONFIRM_REINDEX",
@@ -8059,6 +8469,83 @@
           {
             "@tag": "TITLE",
             "#text": "Ejecutar código SQL"
+          }
+        ]
+      },
+      {
+        "@name": "ADMIN_SETTINGSHISTORY",
+        "Resource": [
+          {
+            "@tag": "AFTER",
+            "#text": "Después"
+          },
+          {
+            "@tag": "BEFORE",
+            "#text": "Antes"
+          },
+          {
+            "@tag": "EMPTY_VALUE",
+            "#text": "vacío"
+          },
+          {
+            "@tag": "FIND",
+            "#text": "Buscar"
+          },
+          {
+            "@tag": "HIDDEN",
+            "#text": "oculto"
+          },
+          {
+            "@tag": "HISTORY",
+            "#text": "Historial"
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Cada guardado de los ajustes del host, de los ajustes del foro y del anuncio del foro que cambió un valor, los más recientes primero. Deshaz un guardado completo o restaura un solo valor: un ajuste que se cambió de nuevo más tarde conserva su valor. Las contraseñas y las claves no se muestran."
+          },
+          {
+            "@tag": "NO_MATCH",
+            "#text": "Ningún cambio de ajuste coincide con la búsqueda."
+          },
+          {
+            "@tag": "NO_VERSIONS",
+            "#text": "El historial empieza con el próximo guardado de los ajustes que cambie un valor."
+          },
+          {
+            "@tag": "NO_VERSIONS_HEADER",
+            "#text": "Aún no hay cambios"
+          },
+          {
+            "@tag": "RESTORE",
+            "#text": "Restaurar"
+          },
+          {
+            "@tag": "RESTORED",
+            "#text": "{0} ajustes recuperaron su valor anterior."
+          },
+          {
+            "@tag": "ROLLBACK",
+            "#text": "Deshecho:"
+          },
+          {
+            "@tag": "SEARCH",
+            "#text": "Buscar un ajuste"
+          },
+          {
+            "@tag": "SETTING",
+            "#text": "Ajuste"
+          },
+          {
+            "@tag": "SKIPPED",
+            "#text": "No se restauraron porque se cambiaron de nuevo más tarde: {0}"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Historial de ajustes"
+          },
+          {
+            "@tag": "UNDO",
+            "#text": "Deshacer"
           }
         ]
       },
@@ -8559,6 +9046,10 @@
         "@name": "ADMINMENU",
         "Resource": [
           {
+            "@tag": "ADMIN_ACCESSCHECK",
+            "#text": "Comprobación de acceso"
+          },
+          {
             "@tag": "ADMIN_ACCESSMASKS",
             "#text": "Máscaras de acceso"
           },
@@ -8613,6 +9104,10 @@
           {
             "@tag": "ADMIN_BOARDSETTINGS",
             "#text": "Configuración del tablero"
+          },
+          {
+            "@tag": "ADMIN_COMMUNITYHEALTH",
+            "#text": "Salud de la comunidad"
           },
           {
             "@tag": "ADMIN_DIGEST",
@@ -8701,6 +9196,10 @@
           {
             "@tag": "ADMIN_RUNSQL",
             "#text": "Ejecutar consulta SQL"
+          },
+          {
+            "@tag": "ADMIN_SETTINGSHISTORY",
+            "#text": "Historial de ajustes"
           },
           {
             "@tag": "ADMIN_SPAMLOG",
@@ -9046,6 +9545,10 @@
           {
             "@tag": "HIDDENMOD_THANKS",
             "#text": "Contenido oculto (debe estar registrado y haber recibido al menos {0} reacción(es).)"
+          },
+          {
+            "@tag": "HIDDENMOD_TITLE",
+            "#text": "Contenido oculto"
           },
           {
             "@tag": "HIDEGROUPMOD_DESCRIPTION",
@@ -9494,7 +9997,7 @@
           },
           {
             "@tag": "ATTENDING_REMOVED",
-            "#text": "Ya no estás en la lista de miembros que asistirán."
+            "#text": "Ya no está en la lista de miembros que asistirán."
           },
           {
             "@tag": "END",
@@ -9787,7 +10290,7 @@
           },
           {
             "@tag": "SUSPENDED",
-            "#text": "Tu cuenta está suspendida, puedes leer el chat pero no escribir."
+            "#text": "Su cuenta está suspendida, puede leer el chat pero no escribir."
           },
           {
             "@tag": "TITLE",
@@ -10103,6 +10606,10 @@
             "#text": "Publicar"
           },
           {
+            "@tag": "POSTED_IMAGE",
+            "#text": "Imagen publicada"
+          },
+          {
             "@tag": "POWERED_BY",
             "#text": "Con la tecnología de"
           },
@@ -10141,6 +10648,10 @@
           {
             "@tag": "SHOW_TITLE",
             "#text": "Selección de tamaño de página"
+          },
+          {
+            "@tag": "SKIP_TO_CONTENT",
+            "#text": "Saltar al contenido principal"
           },
           {
             "@tag": "SUBMIT",
@@ -10321,6 +10832,39 @@
           {
             "@tag": "YES",
             "#text": "Sí"
+          }
+        ]
+      },
+      {
+        "@name": "CONVERSATION",
+        "Resource": [
+          {
+            "@tag": "INFO",
+            "#text": "Los mensajes del tema {0} que se responden o se citan entre sí, cada respuesta debajo del mensaje al que responde."
+          },
+          {
+            "@tag": "IN_REPLY_TO",
+            "#text": "En respuesta a"
+          },
+          {
+            "@tag": "REPLY_MAP",
+            "#text": "Mapa de respuestas"
+          },
+          {
+            "@tag": "SHOW",
+            "#text": "Conversación"
+          },
+          {
+            "@tag": "SHOW_ALL",
+            "#text": "Todos los mensajes del tema"
+          },
+          {
+            "@tag": "SHOW_HELP",
+            "#text": "Solo los {0} mensajes que se responden o se citan"
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Conversación"
           }
         ]
       },
@@ -12009,6 +12553,10 @@
             "#text": "Obtener la ubicación de la dirección IP"
           },
           {
+            "@tag": "LOCATION_NOT_FOUND",
+            "#text": "No se encontró ninguna ubicación para la dirección IP."
+          },
+          {
             "@tag": "HIDEME",
             "#text": "Ocultarme de los usuarios activos"
           },
@@ -12107,7 +12655,7 @@
           },
           {
             "@tag": "DATA_EXPORT_HELP",
-            "#text": "Descarga una copia de los datos que el foro guarda sobre ti: tu cuenta y perfil, tus temas y mensajes, mensajes privados, marcadores, borradores, suscripciones, amigos y los archivos que subiste. Recibes un archivo ZIP con los datos en JSON y tus archivos."
+            "#text": "Descargue una copia de los datos que el foro guarda sobre usted: su cuenta y perfil, sus temas y mensajes, mensajes privados, marcadores, borradores, suscripciones, amigos y los archivos que subió. Recibe un archivo ZIP con los datos en JSON y sus archivos."
           },
           {
             "@tag": "DISABLE_2FA",
@@ -12139,7 +12687,7 @@
           },
           {
             "@tag": "PASSKEYS_HELP",
-            "#text": "Inicia sesión sin contraseña: con la huella, la cara o el PIN de tu dispositivo o con una llave de seguridad. La llave de acceso permanece en el dispositivo, el foro solo guarda su clave pública."
+            "#text": "Inicie sesión sin contraseña: con la huella, la cara o el PIN de su dispositivo o con una llave de seguridad. La llave de acceso permanece en el dispositivo, el foro solo guarda su clave pública."
           },
           {
             "@tag": "PASSKEY_ADD",
@@ -12147,7 +12695,7 @@
           },
           {
             "@tag": "PASSKEY_ADDED",
-            "#text": "La llave de acceso se ha añadido. Ya puedes iniciar sesión con ella."
+            "#text": "La llave de acceso se ha añadido. Ya puede iniciar sesión con ella."
           },
           {
             "@tag": "PASSKEY_CREATED",
@@ -12155,7 +12703,7 @@
           },
           {
             "@tag": "PASSKEY_FAILED",
-            "#text": "No se pudo añadir la llave de acceso. Inténtalo de nuevo."
+            "#text": "No se pudo añadir la llave de acceso. Inténtelo de nuevo."
           },
           {
             "@tag": "PASSKEY_LAST_USED",
@@ -12163,7 +12711,7 @@
           },
           {
             "@tag": "PASSKEY_LIMIT",
-            "#text": "Puedes tener como máximo {0} llaves de acceso. Elimina una primero."
+            "#text": "Puede tener como máximo {0} llaves de acceso. Elimine una primero."
           },
           {
             "@tag": "PASSKEY_NAME",
@@ -12261,7 +12809,7 @@
         "Resource": [
           {
             "@tag": "FAILED",
-            "#text": "No se pudo enviar el correo.\\n\\n{0}"
+            "#text": "No se pudo enviar el correo. {0}"
           },
           {
             "@tag": "MESSAGE",
@@ -12319,6 +12867,43 @@
           {
             "@tag": "WARNING",
             "#text": "Advertencia"
+          }
+        ]
+      },
+      {
+        "@name": "EXPERTS",
+        "Resource": [
+          {
+            "@tag": "ANSWERS",
+            "#text": "Respuestas aceptadas: {0}"
+          },
+          {
+            "@tag": "EXPERT",
+            "#text": "Experto"
+          },
+          {
+            "@tag": "EXPERT_HELP",
+            "#text": "Uno de los miembros más útiles de este foro en los últimos 12 meses (respuestas aceptadas: {0}, reacciones: {1})"
+          },
+          {
+            "@tag": "FORUM_EXPERTS",
+            "#text": "Expertos de este foro"
+          },
+          {
+            "@tag": "FORUM_EXPERTS_HELP",
+            "#text": "más respuestas aceptadas y reacciones en los últimos 12 meses"
+          },
+          {
+            "@tag": "KNOWN_FOR",
+            "#text": "Conocido por"
+          },
+          {
+            "@tag": "KNOWN_FOR_HELP",
+            "#text": "Respuestas aceptadas y reacciones de otros miembros en los últimos 12 meses. Los expertos de un foro tienen la mayoría."
+          },
+          {
+            "@tag": "REACTIONS",
+            "#text": "Reacciones: {0}"
           }
         ]
       },
@@ -12898,7 +13483,7 @@
           },
           {
             "@tag": "ANOUNCECONTENT",
-            "#text": "<p>Algunos temas son más importantes que otros:</p>\r\n<ul>\r\n<li><strong>Los temas fijos</strong> permanecen en la parte superior de la lista de temas de su foro, p. ej. las normas o las preguntas frecuentes del foro.</li>\r\n<li><strong>Los anuncios</strong> son información importante, también se muestran en la parte superior de la lista de temas, marcados con una insignia.</li>\r\n</ul>\r\n<p>Quién puede crearlos lo define el administrador (normalmente los moderadores y administradores). Lo eligen con <strong>[[POSTMESSAGE.PRIORITY]]</strong> al escribir o editar el tema. Puede responder a los temas fijos y a los anuncios como a cualquier otro tema, salvo que el tema esté cerrado.</p><p>Con <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> el tema vuelve a ser un tema normal a esa hora. Con <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (en las opciones de un tema nuevo) escriben el tema ahora y se publica a la hora elegida; hasta entonces aparece en <strong>[[TOOLBAR.MYDRAFTS]]</strong>, donde se puede publicar de inmediato, editar o eliminar.</p>\r\n<h3 class=\"h6 mt-3\">Anuncios del foro</h3>\r\n<p>El administrador también puede mostrar un anuncio en todas las páginas del foro, p. ej. por un mantenimiento previsto. Puede cerrarlo con el botón a su derecha.</p>"
+            "#text": "<p>Algunos temas son más importantes que otros:</p>\r\n<ul>\r\n<li><strong>Los temas fijos</strong> permanecen en la parte superior de la lista de temas de su foro, p. ej. las normas o las preguntas frecuentes del foro.</li>\r\n<li><strong>Los anuncios</strong> son información importante, también se muestran en la parte superior de la lista de temas, marcados con una insignia.</li>\r\n</ul>\r\n<p>Quién puede crearlos lo define el administrador (normalmente los moderadores y administradores). Lo eligen con <strong>[[POSTMESSAGE.PRIORITY]]</strong> al escribir o editar el tema. Puede responder a los temas fijos y a los anuncios como a cualquier otro tema, salvo que el tema esté cerrado.</p><p>Con <strong>[[POSTMESSAGE.PRIORITY_END]]</strong> el tema vuelve a ser un tema normal a esa hora, p. ej. después de un evento. Con <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> (en las opciones de un tema nuevo) escriben el tema ahora y se publica a la hora elegida, vea <a href=\"[[help:drafts]]\">Borradores y temas programados</a>.</p>\r\n<h3 class=\"h6 mt-3\">Anuncios del foro</h3>\r\n<p>El administrador también puede mostrar un anuncio en todas las páginas del foro, p. ej. por un mantenimiento previsto. Puede cerrarlo con el botón a su derecha.</p>"
           },
           {
             "@tag": "ANOUNCETITLE",
@@ -12937,6 +13522,14 @@
             "#text": "Ignorar y bloquear usuarios"
           },
           {
+            "@tag": "BOOKMARKSCONTENT",
+            "#text": "<p>Los marcadores guardan mensajes concretos para más tarde, p. ej. una buena respuesta, una guía o un mensaje al que quiere responder más adelante. A diferencia de vigilar un tema, un marcador no le notifica nada.</p><h3 class=\"h6 mt-3\">Guardar un mensaje en marcadores</h3><p>Haga clic en el icono de marcador junto al número del mensaje, arriba a la derecha (<strong>[[BOOKMARKS.ADD]]</strong>). El icono aparece relleno cuando el mensaje está guardado; un segundo clic quita el marcador. La página no se recarga.</p><h3 class=\"h6 mt-3\">[[BOOKMARKS.TITLE]]</h3><p><a href=\"[[page:MyBookmarks]]\"><strong>[[TOOLBAR.MYBOOKMARKS]]</strong></a> en su menú de usuario enumera los mensajes guardados, el marcador más reciente primero, con el tema, el foro, el autor y el comienzo del texto. Un clic abre el mensaje en su tema.</p><ul><li>Escriba una <strong>[[BOOKMARKS.NOTE]]</strong> para un marcador, p. ej. por qué lo guardó, y haga clic en <strong>[[BOOKMARKS.SAVE_NOTE]]</strong>.</li><li><strong>[[BOOKMARKS.REMOVE]]</strong> quita un marcador.</li></ul><p class=\"text-body-secondary small\">Solo usted ve sus marcadores. Un marcador desaparece cuando se elimina su mensaje, y los mensajes que ya no puede leer no se muestran.</p>"
+          },
+          {
+            "@tag": "BOOKMARKSTITLE",
+            "#text": "Marcadores"
+          },
+          {
             "@tag": "BUDDIESCONTENT",
             "#text": "<p>La amistad es un vínculo entre dos miembros. Para pedir a un miembro que sea su amigo, haga clic en <strong>[[BUDDY.ADDBUDDY]]</strong> en su perfil o en el menú de usuario de un mensaje. El miembro recibe una solicitud de amistad y puede aprobarla o rechazarla.</p>\r\n<p>Sus amigos están en <strong>[[TOOLBAR.BUDDIES]]</strong> del menú de usuario, en tres pestañas:</p>\r\n<ul>\r\n<li><strong>[[FRIENDS.BUDDYLIST]]</strong> – sus amigos. Envíeles un mensaje privado o quítelos de la lista.</li>\r\n<li><strong>[[FRIENDS.PENDING_REQUESTS]]</strong> – las solicitudes de otros miembros. <strong>[[FRIENDS.APPROVE]]</strong> añade al miembro a sus amigos (y a usted a los suyos), rechazar elimina la solicitud. <strong>[[FRIENDS.APPROVE_ALL]]</strong> aprueba todas las solicitudes a la vez.</li>\r\n<li><strong>[[FRIENDS.YOUR_REQUESTS]]</strong> – las solicitudes que ha enviado y que aún no tienen respuesta.</li>\r\n</ul>\r\n<p>Los amigos se muestran en su perfil. Pueden contactarle aunque bloquee los mensajes privados o los correos electrónicos, vea <a href=\"[[help:blocking]]\">Ignorar y bloquear usuarios</a>. Si no quiere recibir solicitudes de amistad, también puede bloquearlas allí.</p>"
           },
@@ -12945,16 +13538,40 @@
             "#text": "Amigos"
           },
           {
+            "@tag": "CALENDARCONTENT",
+            "#text": "<p>Un tema puede llevar un evento, p. ej. una reunión, un lanzamiento o una fecha límite. La tarjeta del evento encima de los mensajes muestra cuándo y dónde tiene lugar, en su zona horaria.</p><h3 class=\"h6 mt-3\">Añadir un evento</h3><p>Al crear un tema nuevo, abra las opciones debajo del editor y marque <strong>[[CALENDAR.ADD_EVENT]]</strong>:</p><ul><li><strong>[[CALENDAR.START]]</strong> y <strong>[[CALENDAR.END]]</strong> – deje vacío el fin para un evento que solo tiene inicio.</li><li><strong>[[CALENDAR.ALL_DAY]]</strong> – un evento de uno o varios días completos, sin horas.</li><li><strong>[[CALENDAR.LOCATION]]</strong> – una dirección o un enlace, p. ej. a una reunión en línea.</li></ul><p>El autor del tema y los moderadores cambian o quitan el evento al editar el primer mensaje del tema.</p><h3 class=\"h6 mt-3\">Participar</h3><p>Haga clic en <strong>[[CALENDAR.IM_GOING]]</strong> en la tarjeta del evento para indicar a los demás que asistirá; la tarjeta enumera los miembros que asisten. <strong>[[CALENDAR.NOT_GOING]]</strong> le quita de nuevo de la lista. <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> descarga el evento como archivo para su aplicación de calendario (Outlook, Google Calendar, Apple Calendar, ...).</p><h3 class=\"h6 mt-3\">[[CALENDAR.TITLE]]</h3><p><a href=\"[[page:Calendar]]\"><strong>[[TOOLBAR.CALENDAR]]</strong></a> en la cabecera muestra los eventos de todos los foros que puede leer en una vista mensual y, debajo, como lista. Pase a otros meses con <strong>[[CALENDAR.PREVIOUS_MONTH]]</strong> y <strong>[[CALENDAR.NEXT_MONTH]]</strong>; un clic en un evento abre su tema. El administrador decide quién ve el calendario.</p>"
+          },
+          {
+            "@tag": "CALENDARTITLE",
+            "#text": "Eventos y calendario"
+          },
+          {
+            "@tag": "DATAEXPORTCONTENT",
+            "#text": "<p>Puede descargar una copia de todos los datos que el foro guarda sobre usted, p. ej. para conservarlos, para ver qué se almacena o para llevarlos a otro servicio.</p><ol><li>Abra <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (menú de usuario, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li><li>Haga clic en <strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> en la tarjeta <strong>[[EDIT_SETTINGS.DATA_EXPORT]]</strong>.</li></ol><p>Recibe un archivo ZIP. Contiene:</p><ul><li><code>data.json</code> – su cuenta y su perfil, sus ajustes, temas y mensajes, mensajes privados, marcadores, borradores, temas y foros vigilados, amigos, usuarios ignorados, reacciones, votos en encuestas, eventos, advertencias, logros, medallas y llaves de acceso (solo sus nombres y fechas).</li><li>La carpeta <code>files</code> – sus adjuntos, las imágenes de sus álbumes y su avatar.</li></ul><p>JSON es un formato de texto que otros programas pueden leer; también puede abrirlo con un editor de texto. El administrador ve en el registro de eventos que usted descargó sus datos, pero no su contenido.</p><p class=\"text-body-secondary small\">Guarde el archivo en un lugar seguro, contiene sus mensajes privados. Para eliminar su cuenta, vea <a href=\"[[help:deleteaccount]]\">Suspender o eliminar su cuenta</a>.</p>"
+          },
+          {
+            "@tag": "DATAEXPORTTITLE",
+            "#text": "Descargar sus datos"
+          },
+          {
             "@tag": "DELETEACCOUNTCONTENT",
-            "#text": "<p>Abra <strong>[[ACCOUNT.DELETE_ACCOUNT]]</strong> en el menú de usuario (<strong>[[TOOLBAR.MYSETTINGS]]</strong>). Tiene dos opciones:</p>\r\n<ul>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_SUSPEND_TITLE]]</strong> – una pausa: no puede usar su cuenta durante 30 días, después vuelve a funcionar.</li>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_DELETE_TITLE]]</strong> – su cuenta se cierra y sus mensajes se eliminan (las respuestas de otros miembros se mantienen). Ya no podrá iniciar sesión, esto no se puede deshacer.</li>\r\n</ul>\r\n<p>Confirme con su <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> y haga clic en <strong>[[COMMON.CONTINUE]]</strong>. Se cerrará su sesión.</p>\r\n<p>Si quiere que se eliminen todos sus datos, o tiene preguntas sobre sus datos, póngase en contacto con el administrador, vea <a href=\"[[help:privacy]]\">Privacidad, cookies y normas</a>.</p>"
+            "#text": "<p>Abra <strong>[[ACCOUNT.DELETE_ACCOUNT]]</strong> en el menú de usuario (<strong>[[TOOLBAR.MYSETTINGS]]</strong>). Tiene dos opciones:</p>\r\n<ul>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_SUSPEND_TITLE]]</strong> – una pausa: no puede usar su cuenta durante 30 días, después vuelve a funcionar.</li>\r\n<li><strong>[[DELETE_ACCOUNT.OPTION_DELETE_TITLE]]</strong> – su cuenta se cierra y sus mensajes se eliminan (las respuestas de otros miembros se mantienen). Ya no podrá iniciar sesión, esto no se puede deshacer.</li>\r\n</ul>\r\n<p>Confirme con su <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong> y haga clic en <strong>[[COMMON.CONTINUE]]</strong>. Se cerrará su sesión.</p>\r\n<p>Para conservar una copia de sus mensajes, mensajes privados y archivos, descargue antes sus datos, vea <a href=\"[[help:dataexport]]\">Descargar sus datos</a>. Si quiere que se eliminen todos sus datos, o tiene preguntas sobre sus datos, póngase en contacto con el administrador, vea <a href=\"[[help:privacy]]\">Privacidad, cookies y normas</a>.</p>"
           },
           {
             "@tag": "DELETEACCOUNTTITLE",
             "#text": "Suspender o eliminar su cuenta"
           },
           {
+            "@tag": "DRAFTSCONTENT",
+            "#text": "<p>Mientras escribe un tema nuevo o una respuesta, el foro lo guarda como borrador cada pocos segundos y al salir de la página (no para invitados). Esto también funciona en la respuesta rápida. Debajo del editor ve cuándo se guardó el borrador por última vez.</p><p>Si cierra el navegador por error o pierde la conexión, simplemente vuelva a abrir la misma página (<strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong> en el mismo foro o la respuesta al mismo tema): el foro restaura su texto y le indica de cuándo es el borrador. <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> debajo del editor elimina el borrador y vacía el editor. Al publicar el tema o la respuesta, su borrador se elimina.</p><p>Tiene un borrador para un tema nuevo en cada foro y un borrador para una respuesta en cada tema.</p><h3 class=\"h6 mt-3\">[[DRAFTS.TITLE]]</h3><p><a href=\"[[page:MyDrafts]]\"><strong>[[TOOLBAR.MYDRAFTS]]</strong></a> en su menú de usuario enumera todos sus borradores con el foro o el tema, el asunto, el comienzo del texto y cuándo se guardó. <strong>[[DRAFTS.CONTINUE]]</strong> abre la página del borrador, <strong>[[DRAFTS.DELETE]]</strong> lo elimina.</p><h3 class=\"h6 mt-3\">[[DRAFTS.SCHEDULED_TOPICS]]</h3><p>Los administradores, los moderadores y los miembros que pueden crear temas fijos pueden publicar un tema nuevo más tarde: elija la fecha y la hora en <strong>[[POSTTOPIC.PUBLISH_AT]]</strong> en las opciones del tema nuevo (en su zona horaria). El tema se guarda y se publica a esa hora en su nombre; entonces se avisa a quienes vigilan el foro. Un evento se añade después de publicar el tema, editando el primer mensaje.</p><p>Hasta entonces, <strong>[[TOOLBAR.MYDRAFTS]]</strong> lo muestra en <strong>[[DRAFTS.SCHEDULED_TOPICS]]</strong>:</p><ul><li><strong>[[DRAFTS.PUBLISH_NOW]]</strong> lo publica de inmediato.</li><li><strong>[[DRAFTS.EDIT_SCHEDULED]]</strong> lo devuelve a la página del tema nuevo como borrador del foro; modifíquelo y vuelva a elegir la hora.</li><li><strong>[[DRAFTS.DELETE]]</strong> lo elimina.</li></ul><p class=\"text-body-secondary small\">Si cuando llega la hora ya no puede publicar en el foro, el tema no se publica.</p>"
+          },
+          {
+            "@tag": "DRAFTSTITLE",
+            "#text": "Borradores y temas programados"
+          },
+          {
             "@tag": "EDITDELETECONTENT",
-            "#text": "<p>Puede editar y eliminar sus propios mensajes si el foro lo permite. Abra el menú del mensaje (los tres puntos arriba a la derecha) y elija <strong>[[BUTTON.BUTTON_EDIT]]</strong> o <strong>[[BUTTON.BUTTON_DELETE]]</strong>. No es posible en temas cerrados, y el administrador puede limitarlo a un número de días después de la publicación.</p>\r\n<h3 class=\"h6 mt-3\">Editar</h3>\r\n<p>La página de edición es como la de un mensaje nuevo. Si usted creó el tema, también puede cambiar su asunto, su descripción y sus etiquetas. Introduzca una <strong>[[POSTMESSAGE.EDITREASON]]</strong> para indicar a los lectores qué ha cambiado.</p>\r\n<p>Si edita un mensaje algún tiempo después de publicarlo, el mensaje muestra quién lo editó, cuándo y por qué. Las versiones anteriores se conservan, vea <a href=\"[[help:history]]\">Historial de mensajes</a>. Los moderadores también pueden editar sus mensajes, en ese caso el mensaje indica que lo editó un moderador.</p><h3 class=\"h6 mt-3\">Mensajes wiki</h3><p>Con <strong>[[POSTS.WIKI_MAKE]]</strong> en el menú de su mensaje (moderadores: de cualquier mensaje) cualquier miembro que pueda responder en el foro puede editar el mensaje, por ejemplo una lista de enlaces o una guía que los miembros mantienen al día. El mensaje muestra la insignia <strong>[[POSTS.WIKI]]</strong> y el nombre del miembro que lo editó por última vez; todas las versiones se guardan en el historial del mensaje. El título y las etiquetas del tema quedan en manos del autor del tema y de los moderadores.</p>\r\n<h3 class=\"h6 mt-3\">Eliminar</h3>\r\n<p>Introduzca una <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> y haga clic en <strong>[[DELETEMESSAGE.DELETE]]</strong>. El mensaje no se borra definitivamente: su lugar en el tema indica que fue eliminado. Puede restaurarlo con <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> en el mismo menú, salvo que lo haya eliminado un moderador.</p>\r\n<p>Solo los moderadores pueden eliminar temas completos, y solo los administradores pueden borrar mensajes definitivamente.</p>"
+            "#text": "<p>Puede editar y eliminar sus propios mensajes si el foro lo permite. Abra el menú del mensaje (los tres puntos arriba a la derecha) y elija <strong>[[BUTTON.BUTTON_EDIT]]</strong> o <strong>[[BUTTON.BUTTON_DELETE]]</strong>. No es posible en temas cerrados, y el administrador puede limitarlo a un número de días después de la publicación.</p>\r\n<h3 class=\"h6 mt-3\">Editar</h3>\r\n<p>La página de edición es como la de un mensaje nuevo. Si usted creó el tema, también puede cambiar su asunto, su descripción y sus etiquetas. Introduzca una <strong>[[POSTMESSAGE.EDITREASON]]</strong> para indicar a los lectores qué ha cambiado.</p>\r\n<p>Si edita un mensaje algún tiempo después de publicarlo, el mensaje muestra quién lo editó, cuándo y por qué. Las versiones anteriores se conservan, vea <a href=\"[[help:history]]\">Historial de mensajes</a>. Los moderadores también pueden editar sus mensajes, en ese caso el mensaje indica que lo editó un moderador.</p><p>Los mensajes con la insignia <strong>[[POSTS.WIKI]]</strong> los pueden editar todos los miembros que pueden responder en el foro, vea <a href=\"[[help:wiki]]\">Mensajes wiki</a>.</p>\r\n<h3 class=\"h6 mt-3\">Eliminar</h3>\r\n<p>Introduzca una <strong>[[DELETEMESSAGE.DELETE_REASON]]</strong> y haga clic en <strong>[[DELETEMESSAGE.DELETE]]</strong>. El mensaje no se borra definitivamente: su lugar en el tema indica que fue eliminado. Puede restaurarlo con <strong>[[BUTTON.BUTTON_UNDELETE]]</strong> en el mismo menú, salvo que lo haya eliminado un moderador.</p>\r\n<p>Solo los moderadores pueden eliminar temas completos, y solo los administradores pueden borrar mensajes definitivamente.</p>"
           },
           {
             "@tag": "EDITDELETETITLE",
@@ -12970,7 +13587,7 @@
           },
           {
             "@tag": "EDITSETTINGSCONTENT",
-            "#text": "<p>Abra <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> en el menú de usuario (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Introduzca la nueva dirección y su <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. El foro envía un enlace a la nueva dirección, la dirección se cambia cuando hace clic en él. Su dirección de correo electrónico nunca se muestra a otros miembros.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – no aparece en la lista de miembros conectados (si el foro lo permite).</li>\r\n<li>El flujo de actividad – sus notificaciones sobre menciones, citas y reacciones, vea <a href=\"[[help:popups]]\">Notificaciones</a>.</li>\r\n<li>Su zona horaria, el ajuste <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> y (si el foro lo permite) el tema visual y el idioma, vea <a href=\"[[help:appearance]]\">Apariencia e idioma</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Autenticación en dos pasos</h3>\r\n<p>Active o desactive la autenticación en dos pasos, vea <a href=\"[[help:login]]\">Inicio de sesión y seguridad de la cuenta</a>.</p>\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> te da una copia de todos los datos que el foro guarda sobre ti, p. ej. para conservarlos o llevarlos a otro servicio. El archivo ZIP contiene data.json con tu cuenta, perfil, temas, mensajes, mensajes privados y ajustes, y los archivos que subiste.</p>"
+            "#text": "<p>Abra <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> en el menú de usuario (<strong>[[TOOLBAR.MYSETTINGS]]</strong>).</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.CHANGE_EMAIL]]</h3>\r\n<p>Introduzca la nueva dirección y su <strong>[[EDIT_PROFILE.CURRENT_PASSWORD]]</strong>. El foro envía un enlace a la nueva dirección, la dirección se cambia cuando hace clic en él. Su dirección de correo electrónico nunca se muestra a otros miembros.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_PROFILE.FORUM_SETTINGS]]</h3>\r\n<ul>\r\n<li><strong>[[EDIT_PROFILE.HIDEME]]</strong> – no aparece en la lista de miembros conectados (si el foro lo permite).</li>\r\n<li>El flujo de actividad – sus notificaciones sobre menciones, citas y reacciones, vea <a href=\"[[help:popups]]\">Notificaciones</a>.</li>\r\n<li>Su zona horaria, el ajuste <strong>[[EDIT_PROFILE.SELECT_PAGESIZE]]</strong> y (si el foro lo permite) el tema visual y el idioma, vea <a href=\"[[help:appearance]]\">Apariencia e idioma</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Autenticación en dos pasos y llaves de acceso</h3>\r\n<p>Active o desactive la autenticación en dos pasos, vea <a href=\"[[help:login]]\">Inicio de sesión y seguridad de la cuenta</a>, y añada o elimine llaves de acceso, vea <a href=\"[[help:passkeys]]\">Llaves de acceso</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.DATA_EXPORT]]</h3>\r\n<p><strong>[[EDIT_SETTINGS.DATA_EXPORT_BUTTON]]</strong> le da una copia de todos los datos que el foro guarda sobre usted en un archivo ZIP, vea <a href=\"[[help:dataexport]]\">Descargar sus datos</a>.</p>"
           },
           {
             "@tag": "EDITSETTINGSTITLE",
@@ -12990,7 +13607,7 @@
           },
           {
             "@tag": "HISTORYCONTENT",
-            "#text": "<p>Cuando un mensaje ha sido editado, muestra quién lo editó y cuándo. Haga clic en el botón de historial de esa nota para abrir el <strong>[[MESSAGEHISTORY.TITLE]]</strong>: enumera las versiones del mensaje con la fecha, quién lo editó y el motivo.</p>\r\n<ul>\r\n<li>Seleccione dos versiones y haga clic en <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> para ver los <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: el texto eliminado y el añadido aparecen resaltados.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> le lleva de vuelta al mensaje.</li>\r\n</ul>\r\n<p>Los moderadores pueden restaurar una versión anterior con <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. El foro conserva las versiones durante un número de días que define el administrador.</p>"
+            "#text": "<p>Cuando un mensaje ha sido editado, muestra quién lo editó y cuándo. Haga clic en el botón de historial de esa nota para abrir el <strong>[[MESSAGEHISTORY.TITLE]]</strong>: enumera las versiones del mensaje con la fecha, quién lo editó y el motivo.</p>\r\n<ul>\r\n<li>Seleccione dos versiones y haga clic en <strong>[[MESSAGEHISTORY.COMPARE_VERSIONS]]</strong> para ver los <strong>[[MESSAGEHISTORY.TEXT_CHANGES]]</strong>: el texto eliminado y el añadido aparecen resaltados.</li>\r\n<li><strong>[[MESSAGEHISTORY.TOMESSAGE]]</strong> le lleva de vuelta al mensaje.</li>\r\n</ul>\r\n<p>Los moderadores pueden restaurar una versión anterior con <strong>[[MESSAGEHISTORY.RESTORE_MESSAGE]]</strong>. El foro conserva las versiones durante un número de días que define el administrador.</p>\r\n<h3 class=\"h6 mt-3\">Cambios desde tu última visita</h3>\r\n<p>Cuando otro miembro o un moderador modificó un mensaje después de tu última visita al tema, el mensaje muestra una nota encima del texto. <strong>[[POSTS.SHOW_CHANGES]]</strong> abre el historial con los cambios desde tu visita. Una respuesta que cita un mensaje modificado después de la cita muestra una nota debajo de la respuesta, para que sepas que la cita muestra el texto antiguo.</p>"
           },
           {
             "@tag": "HISTORYTITLE",
@@ -13002,7 +13619,7 @@
           },
           {
             "@tag": "LOGINCONTENT",
-            "#text": "<p>Haga clic en <strong>[[TOOLBAR.LOGIN]]</strong> en la cabecera e introduzca su nombre de usuario o su dirección de correo electrónico y su contraseña.</p>\r\n<p>Si marca <strong>[[LOGIN.AUTO]]</strong>, permanecerá conectado durante un mes en este equipo, incluso después de cerrar el navegador. No lo use en un equipo que utilicen otras personas. Sin esta opción, se cierra la sesión al cerrar el navegador. Para cerrar sesión, abra el menú de usuario arriba a la derecha y haga clic en <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Autenticación en dos pasos</h3>\r\n<p>La autenticación en dos pasos protege su cuenta aunque alguien conozca su contraseña: al iniciar sesión, el foro también pide un código de una aplicación de autenticación en su teléfono.</p>\r\n<ol>\r\n<li>Abra <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menú de usuario, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Haga clic en <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Añada una nueva cuenta en su aplicación de autenticación (p. ej. Microsoft Authenticator, Google Authenticator) escaneando el código QR o introduciendo el <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Introduzca el código que muestra la aplicación para confirmar.</li>\r\n</ol>\r\n<p>A partir de ese momento, el inicio de sesión pide el código de la aplicación después de la contraseña (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Puede desactivarla en la misma página con <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\n<p>Una llave de acceso te permite iniciar sesión sin contraseña: con la huella, la cara o el PIN de tu teléfono u ordenador, o con una llave de seguridad. Añade una en <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> con <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong> (la contraseña se pide una vez) y después haz clic en <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> en la página de inicio de sesión. Una llave de acceso no se puede adivinar ni robar con phishing, por eso el foro no pide después un código de dos factores. Elimina la llave de acceso de un dispositivo perdido en la misma página.</p>\n<h3 class=\"h6 mt-3\">Mantener segura su cuenta</h3>\r\n<ul>\r\n<li>Use una contraseña que no utilice en ningún otro sitio. Puede cambiarla con <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>El foro nunca le pide su contraseña por correo electrónico ni por mensaje privado.</li>\r\n<li>Si ha olvidado su contraseña, vea <a href=\"[[help:recover]]\">Recuperar una contraseña olvidada</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Después de varias contraseñas incorrectas, la cuenta se bloquea durante unos minutos.</p>"
+            "#text": "<p>Haga clic en <strong>[[TOOLBAR.LOGIN]]</strong> en la cabecera e introduzca su nombre de usuario o su dirección de correo electrónico y su contraseña.</p>\r\n<p>Si marca <strong>[[LOGIN.AUTO]]</strong>, permanecerá conectado durante un mes en este equipo, incluso después de cerrar el navegador. No lo use en un equipo que utilicen otras personas. Sin esta opción, se cierra la sesión al cerrar el navegador. Para cerrar sesión, abra el menú de usuario arriba a la derecha y haga clic en <strong>[[TOOLBAR.LOGOUT]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Autenticación en dos pasos</h3>\r\n<p>La autenticación en dos pasos protege su cuenta aunque alguien conozca su contraseña: al iniciar sesión, el foro también pide un código de una aplicación de autenticación en su teléfono.</p>\r\n<ol>\r\n<li>Abra <strong>[[ACCOUNT.EDIT_SETTINGS]]</strong> (menú de usuario, <strong>[[TOOLBAR.MYSETTINGS]]</strong>).</li>\r\n<li>Haga clic en <strong>[[EDIT_SETTINGS.ENABLE_2FA]]</strong>.</li>\r\n<li>Añada una nueva cuenta en su aplicación de autenticación (p. ej. Microsoft Authenticator, Google Authenticator) escaneando el código QR o introduciendo el <strong>[[EDIT_SETTINGS.SETUP_CODE]]</strong>.</li>\r\n<li>Introduzca el código que muestra la aplicación para confirmar.</li>\r\n</ol>\r\n<p>A partir de ese momento, el inicio de sesión pide el código de la aplicación después de la contraseña (<strong>[[LOGIN.TWO_FA_VALIDATION]]</strong>). Puede desactivarla en la misma página con <strong>[[EDIT_SETTINGS.DISABLE_2FA]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[EDIT_SETTINGS.PASSKEYS]]</h3>\r\n<p>Una llave de acceso le permite iniciar sesión sin contraseña: con la huella dactilar, la cara o el PIN de su teléfono u ordenador, o con una llave de seguridad. Haga clic en <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> en la página de inicio de sesión; cómo añadir una llave de acceso se explica en <a href=\"[[help:passkeys]]\">Llaves de acceso</a>.</p>\r\n<h3 class=\"h6 mt-3\">Mantener segura su cuenta</h3>\r\n<ul>\r\n<li>Use una contraseña que no utilice en ningún otro sitio. Puede cambiarla con <strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong>.</li>\r\n<li>El foro nunca le pide su contraseña por correo electrónico ni por mensaje privado.</li>\r\n<li>Si ha olvidado su contraseña, vea <a href=\"[[help:recover]]\">Recuperar una contraseña olvidada</a>.</li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Después de varias contraseñas incorrectas, la cuenta se bloquea durante unos minutos.</p>"
           },
           {
             "@tag": "LOGINTITLE",
@@ -13046,7 +13663,7 @@
           },
           {
             "@tag": "MODERATINGCONTENT",
-            "#text": "<p>Los moderadores ven <strong>[[TOOLBAR.MODERATE]]</strong> en la cabecera. La página enumera los foros que modera con el número de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> y de <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>En los foros moderados (y para los miembros cuyos mensajes deben revisarse) los mensajes nuevos solo se muestran después de que un moderador los haya aprobado. Revise el mensaje y haga clic en <strong>[[MODERATE_FORUM.APPROVE]]</strong> o elimínelo.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>La lista muestra los mensajes denunciados con los motivos y quién los denunció. Lea el mensaje (y su historial, si fue editado), actúe si es necesario (edite o elimine el mensaje, hable con el autor) y haga clic en <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionar temas</h3>\r\n<ul>\r\n<li>En un tema, <strong>[[POSTS.MANAGE_TOPIC]]</strong> ofrece <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> y <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un tema movido puede dejar un enlace en el foro anterior durante algunos días.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> mueve todos los mensajes del tema a otro tema (ordenados por fecha), <strong>[[SPLITTOPIC.TITLE]]</strong> mueve los mensajes seleccionados a un tema nuevo o a otro tema. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> en el menú de un mensaje selecciona ese mensaje y los siguientes.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumera todos los temas de un foro: seleccione varios y ciérrelos, muévalos o elimínelos a la vez.</li>\r\n<li>Los temas fijos y los anuncios se establecen con <strong>[[POSTMESSAGE.PRIORITY]]</strong> al editar el primer mensaje, los temas persistentes (no se eliminan con la limpieza automática) con <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionar mensajes</h3>\r\n<ul>\r\n<li>Puede editar y eliminar los mensajes de otros miembros. Al eliminar un mensaje, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> elimina también las respuestas a él.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> en el menú de un mensaje lo mueve a otro tema o lo separa en un tema nuevo (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li>En el <a href=\"[[help:history]]\">historial de mensajes</a> puede restaurar una versión anterior de un mensaje.</li>\r\n<li>Puede responder y editar en temas cerrados, y sus mensajes no se revisan en busca de spam.</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> en el menú de un mensaje advierte a su autor con un motivo y puntos; la advertencia se muestra debajo del mensaje a los moderadores y al autor. Los puntos cuentan hasta que caduca la advertencia, cuando alcanzan el límite del foro el miembro se suspende.</li>\n</ul>\r\n<p class=\"text-body-secondary small\">Según la configuración, los moderadores también ven las direcciones IP de los mensajes. Los miembros los editan, suspenden y expulsan los administradores.</p>"
+            "#text": "<p>Los moderadores ven <strong>[[TOOLBAR.MODERATE]]</strong> en la cabecera. La página enumera los foros que modera con el número de <strong>[[MODERATE_DEFAULT.UNAPPROVED]]</strong> y de <strong>[[MODERATE_DEFAULT.REPORTED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.UNAPPROVED]]</h3>\r\n<p>En los foros moderados (y para los miembros cuyos mensajes deben revisarse) los mensajes nuevos solo se muestran después de que un moderador los haya aprobado. Revise el mensaje y haga clic en <strong>[[MODERATE_FORUM.APPROVE]]</strong> o elimínelo. Para tratar muchos mensajes a la vez, selecciónelos (o <strong>[[MODERATE.SELECT_ALL]]</strong>) y haga clic en <strong>[[MODERATE_FORUM.APPROVE_SELECTED]]</strong> o <strong>[[MODERATE_FORUM.DELETE_SELECTED]]</strong>.</p>\r\n<p>Junto a cada mensaje ve a su autor: el número de mensajes, desde cuándo es miembro, la insignia <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> (vea <a href=\"[[help:newmembers]]\">Límites para miembros nuevos</a>), el número de <a href=\"[[help:modtools]]\">notas de moderadores</a> y, si puede ver direcciones IP, la dirección IP del mensaje.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATE_DEFAULT.REPORTED]]</h3>\r\n<p>La lista muestra los mensajes denunciados con los motivos y quién los denunció. Lea el mensaje (y su historial, si fue editado), actúe si es necesario (edite o elimine el mensaje, hable con el autor) y haga clic en <strong>[[MODERATE_FORUM.RESOLVED]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Gestionar temas</h3>\r\n<ul>\r\n<li>En un tema, <strong>[[POSTS.MANAGE_TOPIC]]</strong> ofrece <strong>[[BUTTON.BUTTON_MOVETOPIC]]</strong>, <strong>[[BUTTON.BUTTON_LOCKTOPIC]]</strong> / <strong>[[BUTTON.BUTTON_UNLOCKTOPIC]]</strong> y <strong>[[BUTTON.BUTTON_DELETETOPIC]]</strong>. Un tema movido puede dejar un enlace en el foro anterior durante algunos días.</li><li><strong>[[MERGETOPIC.TITLE]]</strong> mueve todos los mensajes del tema a otro tema (también en otro foro que modere), ordenados por fecha; los seguidores, las etiquetas y los borradores de respuesta van con ellos, y el tema fusionado puede quedar durante algunos días como enlace al otro tema.</li><li><strong>[[SPLITTOPIC.TITLE]]</strong> enumera los mensajes del tema: los mensajes seleccionados se mueven a un tema nuevo o a otro tema, el primer mensaje se queda. <strong>[[SPLITTOPIC.FROM_HERE]]</strong> en el menú de un mensaje selecciona ese mensaje y los siguientes.</li>\r\n<li><strong>[[MODERATE_DEFAULT.MODERATE_TOPICS]]</strong> enumera todos los temas de un foro: seleccione varios y ciérrelos, muévalos o elimínelos a la vez.</li>\r\n<li>Los temas fijos y los anuncios se establecen con <strong>[[POSTMESSAGE.PRIORITY]]</strong> al editar el primer mensaje, los temas persistentes (no se eliminan con la limpieza automática) con <strong>[[POSTMESSAGE.PERSISTENCY]]</strong>. Los temas nuevos se pueden publicar más tarde, vea <a href=\"[[help:drafts]]\">Borradores y temas programados</a>.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Gestionar mensajes</h3>\r\n<ul>\r\n<li>Puede editar y eliminar los mensajes de otros miembros. Al eliminar un mensaje, <strong>[[DELETEMESSAGE.DELETE_ALL]]</strong> elimina también las respuestas a él.</li>\r\n<li><strong>[[BUTTON.BUTTON_MOVE]]</strong> en el menú de un mensaje lo mueve a otro tema o lo separa en un tema nuevo (<strong>[[MOVEMESSAGE.MOVE_TITLE]]</strong>, <strong>[[MOVEMESSAGE.SPLIT_TITLE]]</strong>).</li>\r\n<li><strong>[[WARNUSER.TITLE]]</strong> en el menú de un mensaje advierte a su autor, vea <a href=\"[[help:warnings]]\">Advertencias</a>.</li>\r\n<li><strong>[[POSTS.WIKI_MAKE]]</strong> permite que todos los miembros que pueden responder editen el mensaje, vea <a href=\"[[help:wiki]]\">Mensajes wiki</a>.</li>\r\n<li>En el <a href=\"[[help:history]]\">historial de mensajes</a> puede restaurar una versión anterior de un mensaje.</li>\r\n<li>Puede responder y editar en temas cerrados, y sus mensajes no se revisan en busca de spam.</li>\r\n</ul>\r\n<p>Las respuestas que da a menudo y las notas sobre los miembros se explican en <a href=\"[[help:modtools]]\">Respuestas predefinidas y notas de moderadores</a>.</p>\r\n<p class=\"text-body-secondary small\">Según la configuración, los moderadores también ven las direcciones IP de los mensajes. Los miembros los editan, suspenden y expulsan los administradores.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.APPEALS_TITLE]]</h3>\r\n<p>Tus decisiones sobre los mensajes, temas y cuentas de otros miembros se registran en el <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a>, y el miembro recibe una notificación. Los miembros pueden apelarlas. Las apelaciones abiertas están en <a href=\"[[page:Moderate_Appeals]]\"><strong>[[MODERATION_LOG.APPEALS_TITLE]]</strong></a> (su número aparece en la página <strong>[[TOOLBAR.MODERATE]]</strong>). Una apelación la resuelve otro moderador del foro, no el moderador que tomó la decisión; las suspensiones, un administrador. Acéptala o recházala con una respuesta para el miembro (para rechazarla hace falta una respuesta).</p>"
           },
           {
             "@tag": "MODERATINGTITLE",
@@ -13058,11 +13675,19 @@
           },
           {
             "@tag": "MODSADMINSCONTENT",
-            "#text": "<p><strong>Los administradores</strong> dirigen el foro: crean los foros, deciden quién puede hacer qué, configuran las funciones y gestionan los miembros.</p>\r\n<p><strong>Los moderadores</strong> se ocupan de uno o varios foros: mantienen las discusiones en el tema y en un tono amable, revisan los mensajes denunciados, aprueban mensajes en los foros moderados, y editan, mueven, cierran o eliminan temas y mensajes cuando es necesario. Los moderadores de un foro se muestran encima de su lista de temas (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>La página <strong>[[TOOLBAR.TEAM]]</strong> enumera todos los administradores y moderadores (si el foro la muestra). Si tiene un problema con un mensaje, <a href=\"[[help:report]]\">denúncielo</a>. Para otras preguntas, póngase en contacto con un moderador o un administrador por mensaje privado.</p>\r\n<p>Cómo trabajan los moderadores se explica en la <a href=\"[[help:moderating]]\">Guía del moderador</a>.</p>"
+            "#text": "<p><strong>Los administradores</strong> dirigen el foro: crean los foros, deciden quién puede hacer qué, configuran las funciones y gestionan los miembros.</p>\r\n<p><strong>Los moderadores</strong> se ocupan de uno o varios foros: mantienen las discusiones en el tema y en un tono amable, revisan los mensajes denunciados, aprueban mensajes en los foros moderados, y editan, mueven, cierran o eliminan temas y mensajes cuando es necesario. También pueden advertir a los miembros que infringen las normas, vea <a href=\"[[help:warnings]]\">Advertencias</a>. Los moderadores de un foro se muestran encima de su lista de temas (<strong>[[DEFAULT.MODERATORS]]</strong>).</p>\r\n<p>La página <strong>[[TOOLBAR.TEAM]]</strong> enumera todos los administradores y moderadores (si el foro la muestra). Si tiene un problema con un mensaje, <a href=\"[[help:report]]\">denúncielo</a>. Para otras preguntas, póngase en contacto con un moderador o un administrador por mensaje privado.</p>\r\n<p>Cómo trabajan los moderadores se explica en la <a href=\"[[help:moderating]]\">Guía del moderador</a>.</p>\r\n<h3 class=\"h6 mt-3\">[[MODERATION_LOG.TITLE]]</h3>\r\n<p>Cada decisión de un moderador sobre un mensaje, un tema o la cuenta de un miembro se registra en el <a href=\"[[page:ModerationLog]]\"><strong>[[MODERATION_LOG.TITLE]]</strong></a> (el enlace está en la página <strong>[[TOOLBAR.TEAM]]</strong>): mensajes y temas eliminados, restaurados, cerrados, movidos, fusionados, divididos y editados, advertencias y suspensiones, con el motivo. Las advertencias y suspensiones solo se muestran al miembro y a los moderadores.</p>\r\n<p>La pestaña <strong>[[MODERATION_LOG.MINE]]</strong> muestra las decisiones sobre tus mensajes, temas y tu cuenta, y recibes una notificación por cada una. Si una decisión fue incorrecta, haz clic en <strong>[[MODERATION_LOG.APPEAL_BUTTON]]</strong> y escribe por qué. Otro moderador lee la apelación y la acepta o la rechaza: una apelación aceptada restaura el mensaje o tema eliminado, abre el tema, retira la advertencia o termina la suspensión. Recibes una notificación con la respuesta.</p>"
           },
           {
             "@tag": "MODSADMINSTITLE",
             "#text": "Moderadores y administradores"
+          },
+          {
+            "@tag": "MODTOOLSCONTENT",
+            "#text": "<p>Dos herramientas ayudan a los moderadores con las respuestas que dan a menudo y con los miembros a los que deben vigilar. Solo los administradores y los moderadores las ven.</p><h3 class=\"h6 mt-3\">[[CANNED_REPLIES.TITLE]]</h3><p>Las respuestas predefinidas son textos que usa una y otra vez, p. ej. «Por favor, use primero la búsqueda» o las normas para las firmas. Gestiónelas en <a href=\"[[page:Moderate_CannedReplies]]\"><strong>[[CANNED_REPLIES.TITLE]]</strong></a> (el enlace está en la página <strong>[[TOOLBAR.MODERATE]]</strong>): <strong>[[CANNED_REPLIES.ADD]]</strong> con un título y el texto (con códigos BB), edítelas o elimínelas. Todos los moderadores del foro comparten las mismas respuestas predefinidas.</p><p>En la página de respuesta, el botón <strong>[[CANNED_REPLIES.TITLE]]</strong> encima del editor las enumera; un clic inserta el texto en la posición del cursor, así que todavía puede cambiarlo antes de publicar.</p><h3 class=\"h6 mt-3\">[[PROFILE.NOTES_TITLE]]</h3><p>En el perfil de un miembro, la tarjeta <strong>[[PROFILE.NOTES_TITLE]]</strong> guarda notas sobre el miembro, p. ej. «Advertido por mensaje privado por publicidad». [[PROFILE.NOTES_INFO]] Cada nota muestra quién la escribió y cuándo; la puede eliminar su autor o un administrador.</p><p>La cola de moderación muestra el número de notas junto al autor de un mensaje, así sabe enseguida que hay algo que leer.</p>"
+          },
+          {
+            "@tag": "MODTOOLSTITLE",
+            "#text": "Respuestas predefinidas y notas de moderadores"
           },
           {
             "@tag": "MYALBUMSCONTENT",
@@ -13090,7 +13715,7 @@
           },
           {
             "@tag": "MYSETTINGSCONTENT",
-            "#text": "<p>Haga clic en su nombre arriba a la derecha para abrir el menú de usuario:</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong> – el resumen de su cuenta y de su actividad.</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong> – todos los ajustes de su cuenta (vea más abajo).</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong> – sus mensajes privados, vea <a href=\"[[help:messenger]]\">Mensajes privados</a>.</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong> – vea <a href=\"[[help:buddies]]\">Amigos</a>.</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong> – vea <a href=\"[[help:myalbums]]\">Álbumes</a>.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – vea <a href=\"[[help:newposts]]\">Ver los mensajes nuevos</a>.</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>Los números junto a su nombre, a <strong>[[TOOLBAR.INBOX]]</strong> y a <strong>[[TOOLBAR.BUDDIES]]</strong> cuentan los mensajes no leídos y las solicitudes de amistad pendientes.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>La página muestra su nombre de usuario, su dirección de correo electrónico, su número de mensajes y la fecha de registro, y <strong>[[ACCOUNT.ACTIVITY]]</strong>: sus temas y respuestas, las reacciones y las amistades, con filtros para cada tipo. <strong>[[ACCOUNT.VIEW_PROFILE]]</strong> muestra su perfil tal como lo ven otros miembros.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>Los ajustes también aparecen en el lado izquierdo de todas las páginas de la cuenta:</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a> – la información sobre usted.</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a> – dirección de correo electrónico, zona horaria, idioma, autenticación en dos pasos.</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a> – los archivos que ha subido.</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a> y <a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>.</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a> – notificaciones por correo electrónico y push, temas y foros seguidos.</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> – introduzca su contraseña actual y dos veces la nueva.</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Algunas entradas solo se muestran si el foro usa la función (p. ej. avatares, firmas o álbumes).</p>"
+            "#text": "<p>Haga clic en su nombre arriba a la derecha para abrir el menú de usuario:</p>\r\n<ul>\r\n<li><strong>[[TOOLBAR.MYPROFILE]]</strong> – el resumen de su cuenta y de su actividad.</li>\r\n<li><strong>[[TOOLBAR.MYSETTINGS]]</strong> – todos los ajustes de su cuenta (vea más abajo).</li>\r\n<li><strong>[[TOOLBAR.INBOX]]</strong> – sus mensajes privados, vea <a href=\"[[help:messenger]]\">Mensajes privados</a>.</li>\r\n<li><strong>[[TOOLBAR.BUDDIES]]</strong> – vea <a href=\"[[help:buddies]]\">Amigos</a>.</li>\r\n<li><strong>[[TOOLBAR.MYALBUMS]]</strong> – vea <a href=\"[[help:myalbums]]\">Álbumes</a>.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – vea <a href=\"[[help:newposts]]\">Ver los mensajes nuevos</a>.</li>\r\n<li><strong>[[TOOLBAR.MYDRAFTS]]</strong> – los temas y respuestas que aún no ha publicado, vea <a href=\"[[help:drafts]]\">Borradores y temas programados</a>.</li>\r\n<li><strong>[[TOOLBAR.MYBOOKMARKS]]</strong> – los mensajes que ha guardado para más tarde, vea <a href=\"[[help:bookmarks]]\">Marcadores</a>.</li>\r\n<li><strong>[[TOOLBAR.LOGOUT]]</strong></li>\r\n</ul>\r\n<p>Los números junto a su nombre, a <strong>[[TOOLBAR.INBOX]]</strong> y a <strong>[[TOOLBAR.BUDDIES]]</strong> cuentan los mensajes no leídos y las solicitudes de amistad pendientes.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYPROFILE]]</h3>\r\n<p>La página muestra su nombre de usuario, su dirección de correo electrónico, su número de mensajes y la fecha de registro, y <strong>[[ACCOUNT.ACTIVITY]]</strong>: sus temas y respuestas, las reacciones y las amistades, con filtros para cada tipo. <strong>[[ACCOUNT.VIEW_PROFILE]]</strong> muestra su perfil tal como lo ven otros miembros.</p>\r\n<h3 class=\"h6 mt-3\">[[TOOLBAR.MYSETTINGS]]</h3>\r\n<p>Los ajustes también aparecen en el lado izquierdo de todas las páginas de la cuenta:</p>\r\n<ul>\r\n<li><a href=\"[[help:editprofile]]\">[[ACCOUNT.EDIT_PROFILE]]</a> – la información sobre usted.</li>\r\n<li><a href=\"[[help:editsettings]]\">[[ACCOUNT.EDIT_SETTINGS]]</a> – dirección de correo electrónico, zona horaria, idioma, autenticación en dos pasos, llaves de acceso y la descarga de sus datos.</li>\r\n<li><a href=\"[[help:myattachments]]\">[[ATTACHMENTS.TITLE]]</a> – los archivos que ha subido.</li>\r\n<li><a href=\"[[help:mypics]]\">[[ACCOUNT.EDIT_AVATAR]]</a> y <a href=\"[[help:mypics]]\">[[ACCOUNT.SIGNATURE]]</a>.</li>\r\n<li><a href=\"[[help:mailsettings]]\">[[ACCOUNT.SUBSCRIPTIONS]]</a> – notificaciones por correo electrónico y push, temas y foros seguidos.</li>\r\n<li><a href=\"[[help:blocking]]\">[[BLOCK_OPTIONS.TITLE]]</a></li>\r\n<li><strong>[[ACCOUNT.CHANGE_PASSWORD]]</strong> – introduzca su contraseña actual y dos veces la nueva.</li>\r\n<li><a href=\"[[help:deleteaccount]]\">[[ACCOUNT.DELETE_ACCOUNT]]</a></li>\r\n</ul>\r\n<p class=\"text-body-secondary small\">Algunas entradas solo se muestran si el foro usa la función (p. ej. avatares, firmas o álbumes).</p>"
           },
           {
             "@tag": "MYSETTINGSTITLE",
@@ -13102,15 +13727,23 @@
           },
           {
             "@tag": "NAVIGATIONCONTENT",
-            "#text": "<p>La cabecera en la parte superior de cada página contiene el menú principal: <strong>[[TOOLBAR.SEARCH]]</strong>, <strong>[[TOOLBAR.MEMBERS]]</strong>, <strong>[[TOOLBAR.TEAM]]</strong> y <strong>[[TOOLBAR.HELP]]</strong> (según el foro, no se muestran todos). Los invitados ven <strong>[[TOOLBAR.LOGIN]]</strong> y <strong>[[TOOLBAR.REGISTER]]</strong> a la derecha. Los miembros ven la campana de las notificaciones y el menú de usuario con su nombre y su avatar, vea <a href=\"[[help:mysettings]]\">Mi cuenta</a>. Debajo de la cabecera, la ruta de la página actual (las migas de pan) le lleva de vuelta al foro o a la categoría.</p>\r\n<h3 class=\"h6 mt-3\">La lista de temas de un foro</h3>\r\n<p>Haga clic en un foro para ver sus temas. Los temas fijos y los anuncios se muestran primero. Al desplazarse hacia abajo se cargan más temas automáticamente. La barra sobre la lista contiene:</p>\r\n<ul>\r\n<li><strong>[[TOPICS.SHOWTOPICS]]</strong> – muestra solo los temas con mensajes en el período elegido (p. ej. el último día o desde su última visita).</li>\r\n<li><strong>[[TOPICS.SEARCH_FORUM]]</strong> – busca en los temas de este foro.</li>\r\n<li><strong>[[COMMON.FORUM_JUMP]]</strong> – lleva a otro foro.</li>\r\n<li><strong>[[TOPICS.WATCHFORUM]]</strong> y <strong>[[TOPICS.MARKREAD]]</strong> (para miembros).</li>\r\n</ul>\r\n<p>Los iconos delante de los temas indican mensajes nuevos, temas populares («calientes»), temas cerrados y movidos. La leyenda debajo de la lista los explica.</p>\r\n<h3 class=\"h6 mt-3\">Dentro de un tema</h3>\r\n<p>Los mensajes se muestran en páginas, el paginador está debajo de los mensajes. Con <strong>[[POSTS.PREVTOPIC]]</strong> y <strong>[[POSTS.NEXTTOPIC]]</strong> pasa a los temas vecinos del foro. Un enlace a un mensaje abre el tema en ese mensaje.</p>\r\n<h3 class=\"h6 mt-3\">Mensajes nuevos y estado de lectura</h3>\r\n<p>Los foros y temas con mensajes que aún no ha leído aparecen resaltados. Los miembros pueden marcar todo como leído con <strong>[[DEFAULT.MARKALL]]</strong> en la página de inicio, o un solo foro con <strong>[[TOPICS.MARKREAD]]</strong>. Dónde encontrar todos los mensajes nuevos de una vez se explica en <a href=\"[[help:newposts]]\">Ver los mensajes nuevos</a>.</p>\r\n<h3 class=\"h6 mt-3\">Actualizaciones en directo</h3>\r\n<p>Si el foro usa actualizaciones en directo, los temas y mensajes nuevos aparecen sin recargar la página. En un tema verá el aviso <strong>[[COMMON.LIVE_NEW_REPLY]]</strong>, haga clic en él para mostrar la nueva respuesta.</p>\r\n<h3 class=\"h6 mt-3\">Información de los usuarios</h3>\r\n<p>Pase el ratón sobre un nombre de usuario para ver una pequeña ficha con información sobre el miembro, p. ej. la ubicación, el estado de conexión y la fecha de registro. Un clic en el nombre abre el perfil del miembro.</p>"
+            "#text": "<p>La cabecera en la parte superior de cada página contiene el menú principal: <strong>[[TOOLBAR.SEARCH]]</strong>, <strong>[[TOOLBAR.MEMBERS]]</strong>, <strong>[[TOOLBAR.TEAM]]</strong>, <strong>[[TOOLBAR.CALENDAR]]</strong> (vea <a href=\"[[help:calendar]]\">Eventos y calendario</a>) y <strong>[[TOOLBAR.HELP]]</strong> (según el foro, no se muestran todos). Los invitados ven <strong>[[TOOLBAR.LOGIN]]</strong> y <strong>[[TOOLBAR.REGISTER]]</strong> a la derecha. Los miembros ven la campana de las notificaciones y el menú de usuario con su nombre y su avatar, vea <a href=\"[[help:mysettings]]\">Mi cuenta</a>. Debajo de la cabecera, la ruta de la página actual (las migas de pan) le lleva de vuelta al foro o a la categoría.</p>\r\n<h3 class=\"h6 mt-3\">La lista de temas de un foro</h3>\r\n<p>Haga clic en un foro para ver sus temas. Los temas fijos y los anuncios se muestran primero. Al desplazarse hacia abajo se cargan más temas automáticamente. La barra sobre la lista contiene:</p>\r\n<ul>\r\n<li><strong>[[TOPICS.SHOWTOPICS]]</strong> – muestra solo los temas con mensajes en el período elegido (p. ej. el último día o desde su última visita).</li>\r\n<li><strong>[[TOPICS.SEARCH_FORUM]]</strong> – busca en los temas de este foro.</li>\r\n<li><strong>[[COMMON.FORUM_JUMP]]</strong> – lleva a otro foro.</li>\r\n<li><strong>[[TOPICS.WATCHFORUM]]</strong> y <strong>[[TOPICS.MARKREAD]]</strong> (para miembros).</li>\r\n</ul>\r\n<p>Los iconos delante de los temas indican mensajes nuevos, temas populares («calientes»), temas cerrados y movidos. La leyenda debajo de la lista los explica.</p>\r\n<h3 class=\"h6 mt-3\">Dentro de un tema</h3>\r\n<p>Los mensajes se muestran en páginas, el paginador está debajo de los mensajes. Con <strong>[[POSTS.PREVTOPIC]]</strong> y <strong>[[POSTS.NEXTTOPIC]]</strong> pasa a los temas vecinos del foro. Un enlace a un mensaje abre el tema en ese mensaje.</p>\r\n<h3 class=\"h6 mt-3\">Mensajes nuevos y estado de lectura</h3>\r\n<p>Los foros y temas con mensajes que aún no ha leído aparecen resaltados. Los miembros pueden marcar todo como leído con <strong>[[DEFAULT.MARKALL]]</strong> en la página de inicio, o un solo foro con <strong>[[TOPICS.MARKREAD]]</strong>. Dónde encontrar todos los mensajes nuevos de una vez se explica en <a href=\"[[help:newposts]]\">Ver los mensajes nuevos</a>.</p>\r\n<h3 class=\"h6 mt-3\">Actualizaciones en directo</h3>\r\n<p>Si el foro usa actualizaciones en directo, los temas y mensajes nuevos aparecen sin recargar la página. En un tema verá el aviso <strong>[[COMMON.LIVE_NEW_REPLY]]</strong>, haga clic en él para mostrar la nueva respuesta.</p>\r\n<h3 class=\"h6 mt-3\">Información de los usuarios</h3>\r\n<p>Pase el ratón sobre un nombre de usuario para ver una pequeña ficha con información sobre el miembro, p. ej. la ubicación, el estado de conexión y la fecha de registro. Un clic en el nombre abre el perfil del miembro.</p>"
           },
           {
             "@tag": "NAVIGATIONTITLE",
             "#text": "Cómo orientarse"
           },
           {
+            "@tag": "NEWMEMBERSCONTENT",
+            "#text": "<p>Para mantener alejados a los bots de spam y a los spammers, el foro puede limitar lo que hacen los miembros nuevos. Usted es un miembro nuevo hasta que haya escrito un número de mensajes o durante un número de días después de su registro; el administrador decide cuál de las dos cosas y cuántos. Los administradores y los moderadores nunca son miembros nuevos.</p><p>Según la configuración del foro, los miembros nuevos</p><ul><li>solo pueden escribir un número limitado de temas y respuestas en 24 horas,</li><li>no pueden publicar enlaces ni imágenes de otros sitios (en mensajes, ediciones y en la firma),</li><li>no pueden enviar mensajes privados,</li><li>no pueden subir adjuntos.</li></ul><p>Cuando alcanza un límite, el foro se lo indica, p. ej. <strong>[[NEW_MEMBER.NO_LINKS]]</strong> Los límites terminan por sí solos, no tiene que hacer nada. Hasta entonces, los moderadores ven la insignia <strong>[[MODERATE_FORUM.NEW_MEMBER]]</strong> junto a sus mensajes en la cola de moderación.</p>"
+          },
+          {
+            "@tag": "NEWMEMBERSTITLE",
+            "#text": "Límites para miembros nuevos"
+          },
+          {
             "@tag": "NEWPOSTSCONTENT",
-            "#text": "<p>Los miembros encuentran los mensajes nuevos de todos los foros en <strong>[[TOOLBAR.MYTOPICS]]</strong> del menú de usuario. La página tiene cinco pestañas:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – los temas con mensajes nuevos desde su última visita.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - los temas con mensajes que aún no ha leído (del último mes, elija otro periodo con el filtro); el botón <strong>[[MYTOPICS.UNREADTOPICS]]</strong> de la página de inicio abre esta lista. Un tema se abre en su primer mensaje no leído.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – los temas que aún no tienen respuesta.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – los temas que sigue.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – los temas que ha creado.</li>\r\n</ul>\r\n<p>Con el filtro de tiempo elige el período, p. ej. la última hora, la última semana o todos los temas. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marca todos los temas como leídos.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> en la página de inicio muestra los últimos mensajes de todos los foros, también para los invitados.</p>"
+            "#text": "<p>Los miembros encuentran los mensajes nuevos de todos los foros en <strong>[[TOOLBAR.MYTOPICS]]</strong> del menú de usuario. La página tiene cinco pestañas:</p>\r\n<ul>\r\n<li><strong>[[MYTOPICS.ACTIVETOPICS]]</strong> – los temas con mensajes nuevos desde su última visita.</li><li><strong>[[MYTOPICS.UNREADTOPICS]]</strong> - los temas con mensajes que aún no ha leído (del último mes, elija otro periodo con el filtro); el botón <strong>[[MYTOPICS.UNREADTOPICS]]</strong> de la página de inicio abre esta lista. Un tema se abre en su primer mensaje no leído.</li>\r\n<li><strong>[[MYTOPICS.UNANSWEREDTOPICS]]</strong> – los temas que aún no tienen respuesta.</li>\r\n<li><strong>[[MYTOPICS.WATCHTOPICS]]</strong> – los temas que sigue.</li>\r\n<li><strong>[[TOOLBAR.MYTOPICS]]</strong> – los temas que ha creado.</li>\r\n</ul>\r\n<p>Con el filtro de tiempo elige el período, p. ej. la última hora, la última semana o todos los temas. <strong>[[DEFAULT.MARK_ALL_ASREAD]]</strong> marca todos los temas como leídos.</p>\r\n<h3 class=\"h6 mt-3\">Marcar un tema como no leído</h3>\r\n<p>Como en un programa de correo, puede volver a marcar un tema como no leído para retomarlo más tarde:</p>\r\n<ul>\r\n<li><strong>[[POSTS.MARK_UNREAD]]</strong> en el menú de un mensaje (también en el menú del clic derecho) – este mensaje y los siguientes quedan sin leer.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> en <strong>[[POSTS.TOOLS]]</strong> del tema – todos los mensajes del tema quedan sin leer.</li>\r\n<li>El icono del sobre de un tema leído en la lista de temas de un foro o en <strong>[[TOOLBAR.MYTOPICS]]</strong> – lo mismo, sin salir de la lista.</li>\r\n</ul>\r\n<p>El tema vuelve a aparecer en <strong>[[MYTOPICS.UNREADTOPICS]]</strong> y se abre en el primer mensaje no leído.</p>\r\n<p><strong>[[DEFAULT.ACTIVE_DISCUSSIONS]]</strong> en la página de inicio muestra los últimos mensajes de todos los foros, también para los invitados.</p>"
           },
           {
             "@tag": "NEWPOSTSTITLE",
@@ -13119,6 +13752,14 @@
           {
             "@tag": "NORESULTS",
             "#text": "No se han encontrado resultados."
+          },
+          {
+            "@tag": "PASSKEYSCONTENT",
+            "#text": "<p>Una llave de acceso le permite iniciar sesión sin contraseña: con la huella dactilar, la cara o el PIN de su teléfono u ordenador, o con una llave de seguridad. La llave de acceso se guarda en su dispositivo (o en su gestor de contraseñas), el foro solo almacena su parte pública. Una llave de acceso no se puede adivinar y solo funciona en este foro, por lo que tampoco se la puede robar una página de inicio de sesión falsa.</p><h3 class=\"h6 mt-3\">Añadir una llave de acceso</h3><ol><li>Abra <a href=\"[[page:Profile_EditSettings]]\"><strong>[[ACCOUNT.EDIT_SETTINGS]]</strong></a> (menú de usuario, <strong>[[TOOLBAR.MYSETTINGS]]</strong>) y vaya a la tarjeta <strong>[[EDIT_SETTINGS.PASSKEYS]]</strong>.</li><li>Introduzca un nombre para la llave de acceso en <strong>[[EDIT_SETTINGS.PASSKEY_NAME]]</strong>, p. ej. Mi teléfono, y su contraseña actual, y haga clic en <strong>[[EDIT_SETTINGS.PASSKEY_ADD]]</strong>.</li><li>Confirme con su huella dactilar, su cara, el PIN del dispositivo o su llave de seguridad.</li></ol><p>Puede añadir una llave de acceso para cada uno de sus dispositivos. La lista muestra cuándo se añadió cada llave de acceso y cuándo se usó por última vez; elimine la llave de acceso de un dispositivo perdido o antiguo con <strong>[[EDIT_SETTINGS.PASSKEY_REMOVE]]</strong>.</p><h3 class=\"h6 mt-3\">Iniciar sesión</h3><p>Haga clic en <strong>[[LOGIN.PASSKEY_SIGNIN]]</strong> en la página de inicio de sesión y elija su llave de acceso. Como la llave de acceso ya ha comprobado su huella, su cara o su PIN, el foro no pide ningún código de dos factores; solo una llave de seguridad sin PIN lo sigue pidiendo. Su contraseña sigue funcionando, p. ej. en un dispositivo sin su llave de acceso.</p><p class=\"text-body-secondary small\">Las llaves de acceso requieren un navegador actual. Solo se ofrecen cuando el foro gestiona las cuentas por sí mismo (no cuando inicia sesión a través de otro sitio web o aplicación).</p>"
+          },
+          {
+            "@tag": "PASSKEYSTITLE",
+            "#text": "Llaves de acceso"
           },
           {
             "@tag": "PMCONTENT",
@@ -13146,7 +13787,7 @@
           },
           {
             "@tag": "POSTINGCONTENT",
-            "#text": "<p>Abra el foro al que pertenece el tema y haga clic en <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Si no ve el botón, no tiene permiso para crear temas en este foro (o no ha iniciado sesión).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – el título del tema, es obligatorio. Mientras escribe, el foro muestra <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, quizá su pregunta ya tenga respuesta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – una breve descripción opcional.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – palabras clave opcionales, otros miembros pueden encontrar los temas por sus etiquetas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – solo para miembros con este permiso, vea <a href=\"[[help:anounce]]\">Anuncios y temas fijos</a>.</li>\r\n<li>El mensaje en sí, en el editor.</li>\r\n</ul>\r\n<p>En <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puede añadir una encuesta (<strong>[[POLLEDIT.POLLADD]]</strong>, vea <a href=\"[[help:polls]]\">Encuestas</a>) y seguir el tema (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Haga clic en <strong>[[POSTMESSAGE.PREVIEW]]</strong> para revisar su mensaje y en <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> para publicarlo.</p>\r\n<h3 class=\"h6 mt-3\">El editor</h3>\r\n<p>Según el foro, el editor muestra el formato mientras escribe, o los códigos BB (etiquetas cortas como <code>[b]negrita[/b]</code>). Los botones de la barra de herramientas dan formato al texto: seleccione el texto y haga clic en el botón, p. ej. para texto en negrita, un enlace, una cita o una lista. Todos los códigos BB y su resultado se enumeran en <a href=\"[[help:bbcodes]]\">Códigos BB</a>.</p>\r\n<ul>\r\n<li>Escriba <code>@</code> y un nombre para mencionar a un miembro, vea <a href=\"[[help:mentions]]\">Menciones y etiquetas</a>.</li>\r\n<li>Los archivos y las imágenes se añaden con el botón de adjuntos, vea <a href=\"[[help:attachments]]\">Adjuntos e imágenes</a>.</li>\r\n<li>En el editor de códigos BB, Ctrl+B, Ctrl+I y Ctrl+U dan formato al texto seleccionado, Ctrl+Intro envía el mensaje.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Eventos y el calendario</h3>\n<p>Con <strong>[[CALENDAR.ADD_EVENT]]</strong> en las opciones debajo del editor un tema nuevo recibe una fecha, p. ej. una reunión o un lanzamiento: el inicio, un fin opcional, <strong>[[CALENDAR.ALL_DAY]]</strong> y un lugar (una dirección o un enlace). El evento se muestra encima de los mensajes en tu zona horaria; los miembros indican que asistirán con <strong>[[CALENDAR.IM_GOING]]</strong>, y <strong>[[CALENDAR.ADD_TO_CALENDAR]]</strong> lo descarga para tu aplicación de calendario. <strong>[[TOOLBAR.CALENDAR]]</strong> en la cabecera muestra por meses los eventos de todos los foros que puedes leer. El autor del tema y los moderadores cambian o quitan el evento al editar el primer mensaje.</p>\n<h3 class=\"h6 mt-3\">Conviene saber</h3>\r\n<ul><li>Mientras escribe un tema o una respuesta, se guarda como borrador (no para invitados). Cuando vuelva a abrir la página, se restaura el borrador; <strong>[[POSTMESSAGE.DRAFT_DISCARD]]</strong> debajo del editor lo elimina. <strong>[[TOOLBAR.MYDRAFTS]]</strong> en su menú de usuario muestra todos sus borradores.</li>\r\n<li>Los invitados (si pueden escribir) introducen un nombre en <strong>[[POSTMESSAGE.FROM]]</strong>, que no puede ser el nombre de un miembro.</li>\r\n<li>Para evitar el spam, debe esperar unos segundos entre dos mensajes, y un mensaje tiene una longitud máxima.</li>\r\n<li>En algunos foros, los mensajes los revisa primero un moderador. Su mensaje se muestra después de ser aprobado.</li>\r\n</ul>"
+            "#text": "<p>Abra el foro al que pertenece el tema y haga clic en <strong>[[BUTTON.BUTTON_NEWTOPIC]]</strong>. Si no ve el botón, no tiene permiso para crear temas en este foro (o no ha iniciado sesión).</p>\r\n<ul>\r\n<li><strong>[[POSTMESSAGE.SUBJECT]]</strong> – el título del tema, es obligatorio. Mientras escribe, el foro muestra <strong>[[POSTS.SIMILAR_TOPICS]]</strong>, quizá su pregunta ya tenga respuesta.</li>\r\n<li><strong>[[POSTMESSAGE.DESCRIPTION]]</strong> – una breve descripción opcional.</li>\r\n<li><strong>[[POSTTOPIC.TAGS]]</strong> – palabras clave opcionales, otros miembros pueden encontrar los temas por sus etiquetas.</li>\r\n<li><strong>[[POSTMESSAGE.PRIORITY]]</strong> – solo para miembros con este permiso, vea <a href=\"[[help:anounce]]\">Anuncios y temas fijos</a>.</li>\r\n<li>El mensaje en sí, en el editor.</li>\r\n</ul>\r\n<p>En <strong>[[POSTMESSAGE.NEWPOSTOPTIONS]]</strong> puede añadir una encuesta (<strong>[[POLLEDIT.POLLADD]]</strong>, vea <a href=\"[[help:polls]]\">Encuestas</a>) o un evento (<strong>[[CALENDAR.ADD_EVENT]]</strong>, vea <a href=\"[[help:calendar]]\">Eventos y calendario</a>) y seguir el tema (<strong>[[POSTMESSAGE.TOPICWATCH]]</strong>). Haga clic en <strong>[[POSTMESSAGE.PREVIEW]]</strong> para revisar su mensaje y en <strong>[[POSTMESSAGE.NEWTOPIC]]</strong> para publicarlo.</p>\r\n<h3 class=\"h6 mt-3\">El editor</h3>\r\n<p>Según el foro, el editor muestra el formato mientras escribe, o los códigos BB (etiquetas cortas como <code>[b]negrita[/b]</code>). Los botones de la barra de herramientas dan formato al texto: seleccione el texto y haga clic en el botón, p. ej. para texto en negrita, un enlace, una cita o una lista. Todos los códigos BB y su resultado se enumeran en <a href=\"[[help:bbcodes]]\">Códigos BB</a>.</p>\r\n<ul>\r\n<li>Escriba <code>@</code> y un nombre para mencionar a un miembro, vea <a href=\"[[help:mentions]]\">Menciones y etiquetas</a>.</li>\r\n<li>Los archivos y las imágenes se añaden con el botón de adjuntos, vea <a href=\"[[help:attachments]]\">Adjuntos e imágenes</a>.</li>\r\n<li>En el editor de códigos BB, Ctrl+B, Ctrl+I y Ctrl+U dan formato al texto seleccionado, Ctrl+Intro envía el mensaje.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Conviene saber</h3>\r\n<ul><li>Mientras escribe un tema o una respuesta, se guarda como borrador (no para invitados). Cuando vuelva a abrir la página, se restaura el borrador; <strong>[[TOOLBAR.MYDRAFTS]]</strong> en su menú de usuario muestra todos sus borradores, vea <a href=\"[[help:drafts]]\">Borradores y temas programados</a>.</li>\r\n<li>Los invitados (si pueden escribir) introducen un nombre en <strong>[[POSTMESSAGE.FROM]]</strong>, que no puede ser el nombre de un miembro.</li>\r\n<li>Para evitar el spam, debe esperar unos segundos entre dos mensajes, y un mensaje tiene una longitud máxima. Los miembros nuevos pueden tener más límites, vea <a href=\"[[help:newmembers]]\">Límites para miembros nuevos</a>.</li>\r\n<li>En algunos foros, los mensajes los revisa primero un moderador. Su mensaje se muestra después de ser aprobado.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[ADMIN_EDITFORUM.VERSIONS]]</h3>\r\n<p>En un foro sobre un producto con versiones, un tema nuevo indica a qué versión se aplica (<strong>[[VERSIONS.APPLIES_TO]]</strong>), la lista de temas y el tema la muestran. Cuando sale una versión más reciente, un tema sobre una versión anterior se marca como <strong>[[VERSIONS.OUTDATED]]</strong>: sus respuestas pueden ya no ser válidas. El autor del tema, el autor de la respuesta aceptada y los moderadores pueden confirmar que sigue siendo válido para la versión actual, y una respuesta en un tema obsoleto debería indicar su versión.</p>"
           },
           {
             "@tag": "POSTINGTITLE",
@@ -13154,7 +13795,7 @@
           },
           {
             "@tag": "PRIVACYCONTENT",
-            "#text": "<p>Al usar el foro acepta sus normas. La página <a href=\"[[page:Privacy]]\">[[RULES.TITLE]]</a> contiene las normas y la política de privacidad: qué datos personales guarda el foro, con qué fines, y sus derechos (p. ej. obtener información sobre sus datos o hacer que se eliminen).</p>\r\n<p>La página <a href=\"[[page:Cookies]]\">[[COOKIES.TITLE]]</a> enumera las cookies del foro, para qué se usan y cuánto tiempo se conservan. La primera vez que visita el foro, un aviso le informa sobre las cookies.</p>\r\n<p>Su perfil solo muestra la información que usted introduce, su dirección de correo electrónico nunca se muestra a otros miembros. Puede ocultarse de la lista de usuarios activos (si el foro lo permite), bloquear los mensajes privados y los correos electrónicos, y eliminar su cuenta, vea <a href=\"[[help:blocking]]\">Ignorar y bloquear usuarios</a> y <a href=\"[[help:deleteaccount]]\">Suspender o eliminar su cuenta</a>.</p>"
+            "#text": "<p>Al usar el foro acepta sus normas. La página <a href=\"[[page:Privacy]]\">[[RULES.TITLE]]</a> contiene las normas y la política de privacidad: qué datos personales guarda el foro, con qué fines, y sus derechos (p. ej. obtener información sobre sus datos o hacer que se eliminen).</p>\r\n<p>La página <a href=\"[[page:Cookies]]\">[[COOKIES.TITLE]]</a> enumera las cookies del foro, para qué se usan y cuánto tiempo se conservan. La primera vez que visita el foro, un aviso le informa sobre las cookies.</p>\r\n<p>Su perfil solo muestra la información que usted introduce, su dirección de correo electrónico nunca se muestra a otros miembros. Puede ocultarse de la lista de usuarios activos (si el foro lo permite), bloquear los mensajes privados y los correos electrónicos, descargar una copia de sus datos y eliminar su cuenta, vea <a href=\"[[help:blocking]]\">Ignorar y bloquear usuarios</a>, <a href=\"[[help:dataexport]]\">Descargar sus datos</a> y <a href=\"[[help:deleteaccount]]\">Suspender o eliminar su cuenta</a>.</p>"
           },
           {
             "@tag": "PRIVACYTITLE",
@@ -13198,7 +13839,7 @@
           },
           {
             "@tag": "REPLYINGCONTENT",
-            "#text": "<p>Para responder a un tema, haga clic en <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> encima o debajo de los mensajes, o en <strong>[[BUTTON.BUTTON_REPLY]]</strong> debajo de un mensaje. La página de respuesta muestra los <strong>[[POSTMESSAGE.LAST10]]</strong> del tema debajo del editor, para que pueda leerlos mientras escribe.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Para una respuesta breve, use el cuadro de respuesta rápida debajo de los mensajes, o el botón <strong>[[POSTS.QUICKREPLY]]</strong> de un mensaje. Escriba su texto y haga clic en <strong>[[COMMON.POST]]</strong>. Para el editor completo (p. ej. para adjuntar archivos), haga clic en <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citar</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> debajo de un mensaje inicia una respuesta con el texto de ese mensaje como cita.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> reúne varios mensajes, también de otras páginas del tema. Después haga clic en <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> en uno de ellos, la respuesta cita todos los mensajes reunidos.</li>\r\n<li>Para citar solo una parte, seleccione el texto en el mensaje, haga clic derecho sobre él y elija <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Encima de una cita aparece quién la escribió, el icono junto al nombre abre el mensaje citado. Una cita dentro de una cita dentro de otra cita está plegada: haga clic en su título para mostrarla.</li>\r\n</ul>\r\n<p>Acorte las citas largas a la parte a la que responde. El miembro citado recibe una notificación.</p>\r\n<p>Solo puede responder si tiene permiso en este foro, y no en un tema cerrado. Los invitados solo pueden responder si el foro lo permite. Algunos foros cierran sus temas automáticamente tras algunos días sin mensajes nuevos, o algunos días después de resolverse.</p>"
+            "#text": "<p>Para responder a un tema, haga clic en <strong>[[BUTTON.BUTTON_POSTREPLY]]</strong> encima o debajo de los mensajes, o en <strong>[[BUTTON.BUTTON_REPLY]]</strong> debajo de un mensaje. La página de respuesta muestra los <strong>[[POSTMESSAGE.LAST10]]</strong> del tema debajo del editor, para que pueda leerlos mientras escribe.</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.QUICKREPLY]]</h3>\r\n<p>Para una respuesta breve, use el cuadro de respuesta rápida debajo de los mensajes, o el botón <strong>[[POSTS.QUICKREPLY]]</strong> de un mensaje. Escriba su texto y haga clic en <strong>[[COMMON.POST]]</strong>. Para el editor completo (p. ej. para adjuntar archivos), haga clic en <strong>[[COMMON.TT_EDITOR]]</strong>.</p>\r\n<h3 class=\"h6 mt-3\">Citar</h3>\r\n<ul>\r\n<li><strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> debajo de un mensaje inicia una respuesta con el texto de ese mensaje como cita.</li>\r\n<li><strong>[[BUTTON.BUTTON_MULTI_QUOTE]]</strong> reúne varios mensajes, también de otras páginas del tema. Después haga clic en <strong>[[BUTTON.BUTTON_QUOTE_TT]]</strong> en uno de ellos, la respuesta cita todos los mensajes reunidos.</li>\r\n<li>Para citar solo una parte, seleccione el texto en el mensaje, haga clic derecho sobre él y elija <strong>[[COMMON.SELECTED_QUOTE]]</strong>.</li>\r\n<li>Encima de una cita aparece quién la escribió, el icono junto al nombre abre el mensaje citado. Una cita dentro de una cita dentro de otra cita está plegada: haga clic en su título para mostrarla.</li>\r\n</ul>\r\n<p>Acorte las citas largas a la parte a la que responde. El miembro citado recibe una notificación.</p>\r\n<p>Solo puede responder si tiene permiso en este foro, y no en un tema cerrado. Los invitados solo pueden responder si el foro lo permite. Algunos foros cierran sus temas automáticamente tras algunos días sin mensajes nuevos, o algunos días después de resolverse.</p>\r\n<h3 class=\"h6 mt-3\">[[CONVERSATION.TITLE]]</h3>\r\n<p>Una respuesta a un mensaje (con el botón de responder o citar del mensaje) o una cita de un mensaje muestra <strong>[[CONVERSATION.IN_REPLY_TO]]</strong> con el nombre del autor encima de su texto. Los mensajes que se responden o se citan entre sí forman una conversación: <strong>[[CONVERSATION.SHOW]]</strong> con el número de sus mensajes abre solo esos mensajes, cada respuesta debajo del mensaje al que responde, y el <strong>[[CONVERSATION.REPLY_MAP]]</strong> encima de ellos muestra quién respondió a quién. Las respuestas al primer mensaje del tema no son una conversación.</p><p>Una mención de un miembro (@nombre) responde al último mensaje de ese miembro anterior a ella.</p>"
           },
           {
             "@tag": "REPLYINGTITLE",
@@ -13242,11 +13883,11 @@
           },
           {
             "@tag": "SEARCHLONGER",
-            "#text": "La búsqueda introducida es muy corta, debes tener al menos 3 letras."
+            "#text": "La búsqueda introducida es muy corta, debe tener al menos 3 letras."
           },
           {
             "@tag": "SUBSCRIPTIONSCONTENT",
-            "#text": "<p>Cuando sigue un tema o un foro, se le avisa de los mensajes nuevos: en las notificaciones del foro y (según sus <a href=\"[[help:mailsettings]]\">preferencias de notificación</a>) por correo electrónico y notificación push.</p>\r\n<ul>\r\n<li><strong>Un tema:</strong> haga clic en <strong>[[POSTS.TOOLS]]</strong> debajo del título del tema y en <strong>[[POSTS.WATCHTOPIC]]</strong>. También puede activar <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> al escribir un mensaje.</li>\r\n<li><strong>Un foro:</strong> haga clic en <strong>[[TOPICS.WATCHFORUM]]</strong> en la barra sobre la lista de temas. Se le avisa de los temas nuevos de este foro.</li>\r\n<li><strong>Todos los foros:</strong> haga clic en <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> en la página de inicio.</li>\r\n</ul>\r\n<p>Para dejar de seguir, haga clic en <strong>[[POSTS.UNWATCHTOPIC]]</strong> o <strong>[[TOPICS.UNWATCHFORUM]]</strong>. En <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> encuentra todos los <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> y <strong>[[SUBSCRIPTIONS.TOPICS]]</strong> seguidos: seleccione algunos y haga clic en <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> para dejar de seguirlos.</p>"
+            "#text": "<p>Cuando sigue un tema o un foro, se le avisa de los mensajes nuevos: en las notificaciones del foro y (según sus <a href=\"[[help:mailsettings]]\">preferencias de notificación</a>) por correo electrónico y notificación push.</p>\r\n<ul>\r\n<li><strong>Un tema:</strong> haga clic en <strong>[[POSTS.TOOLS]]</strong> debajo del título del tema y en <strong>[[POSTS.WATCHTOPIC]]</strong>. También puede activar <strong>[[POSTMESSAGE.TOPICWATCH]]</strong> al escribir un mensaje.</li>\r\n<li><strong>Un foro:</strong> haga clic en <strong>[[TOPICS.WATCHFORUM]]</strong> en la barra sobre la lista de temas. Se le avisa de los temas nuevos de este foro.</li>\r\n<li><strong>Todos los foros:</strong> haga clic en <strong>[[DEFAULT.WATCHFORUM_ALL]]</strong> en la página de inicio.</li>\r\n</ul>\r\n<p>Para dejar de seguir, haga clic en <strong>[[POSTS.UNWATCHTOPIC]]</strong> o <strong>[[TOPICS.UNWATCHFORUM]]</strong>. En <strong>[[ACCOUNT.SUBSCRIPTIONS]]</strong> encuentra todos los <strong>[[SUBSCRIPTIONS.FORUMS]]</strong> y <strong>[[SUBSCRIPTIONS.TOPICS]]</strong> seguidos: seleccione algunos y haga clic en <strong>[[SUBSCRIPTIONS.UNSUBSCRIBE]]</strong> para dejar de seguirlos.</p>\r\n<h3 class=\"h6 mt-3\">[[OFFLINE.TITLE]]</h3>\r\n<p>Mientras tenga la sesión iniciada y esté en línea, su navegador guarda una copia de los temas que sigue (los que tienen los mensajes más recientes), para que pueda leerlos sin conexión: abra el tema como de costumbre, o cualquier página del foro para ver la lista de temas guardados. También puede guardar cualquier otro tema con <strong>[[OFFLINE.SAVE]]</strong> en sus herramientas. Un texto que escriba sin conexión se queda en su dispositivo y se guarda como borrador en cuanto vuelva a estar en línea; lo publica desde sus borradores. Al cerrar la sesión, los temas guardados se quitan del navegador.</p>"
           },
           {
             "@tag": "SUBSCRIPTIONSTITLE",
@@ -13258,7 +13899,7 @@
           },
           {
             "@tag": "THANKSCONTENT",
-            "#text": "<h3 class=\"h6\">Reacciones</h3>\r\n<p>Con una reacción le muestra al autor de un mensaje que le gusta, sin escribir una respuesta. Haga clic en el botón con la carita (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) debajo de un mensaje y elija <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> o <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Haga clic de nuevo en su reacción para quitarla, o en otra para cambiarla.</li>\r\n<li>Las reacciones de un mensaje se muestran con su número, pase el ratón sobre ellas para ver quién ha reaccionado.</li>\r\n<li>No puede reaccionar a sus propios mensajes, a mensajes eliminados ni en temas cerrados.</li>\r\n<li>El autor recibe una notificación, y las reacciones se cuentan en el perfil (agradecimientos dados y recibidos).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputación</h3>\r\n<p>Si el foro usa el sistema de reputación, la reputación de un miembro se muestra como una barra en su perfil. Los miembros que tienen suficiente reputación pueden sumar (+1) o restar (-1) reputación a otro miembro en el menú de usuario de un mensaje.</p>\r\n<h3 class=\"h6 mt-3\">La respuesta a una pregunta</h3>\r\n<p>El miembro que creó un tema puede marcar la respuesta que resolvió la pregunta con <strong>[[POSTS.MARK_ANSWER]]</strong>. El mensaje recibe una insignia de respuesta, así otros lectores encuentran la solución rápidamente.</p>"
+            "#text": "<h3 class=\"h6\">Reacciones</h3>\r\n<p>Con una reacción le muestra al autor de un mensaje que le gusta, sin escribir una respuesta. Haga clic en el botón con la carita (<strong>[[BUTTON.BUTTON_REACT_TT]]</strong>) debajo de un mensaje y elija <strong>[[BUTTON.REACTION_LIKE]]</strong>, <strong>[[BUTTON.REACTION_LOVE]]</strong>, <strong>[[BUTTON.REACTION_LAUGH]]</strong>, <strong>[[BUTTON.REACTION_HOORAY]]</strong> o <strong>[[BUTTON.REACTION_WOW]]</strong>.</p>\r\n<ul>\r\n<li>Haga clic de nuevo en su reacción para quitarla, o en otra para cambiarla.</li>\r\n<li>Las reacciones de un mensaje se muestran con su número, pase el ratón sobre ellas para ver quién ha reaccionado.</li>\r\n<li>No puede reaccionar a sus propios mensajes, a mensajes eliminados ni en temas cerrados.</li>\r\n<li>El autor recibe una notificación, y las reacciones se cuentan en el perfil (agradecimientos dados y recibidos).</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">Reputación</h3>\r\n<p>Si el foro usa el sistema de reputación, la reputación de un miembro se muestra como una barra en su perfil. Los miembros que tienen suficiente reputación pueden sumar (+1) o restar (-1) reputación a otro miembro en el menú de usuario de un mensaje.</p>\r\n<h3 class=\"h6 mt-3\">La respuesta a una pregunta</h3>\r\n<p>El miembro que creó un tema puede marcar la respuesta que resolvió la pregunta con <strong>[[POSTS.MARK_ANSWER]]</strong>. El mensaje recibe una insignia de respuesta, así otros lectores encuentran la solución rápidamente.</p>\r\n<h3 class=\"h6 mt-3\">[[EXPERTS.FORUM_EXPERTS]]</h3>\r\n<p>Los miembros cuyas respuestas fueron aceptadas más veces como solución y cuyos mensajes recibieron más reacciones de otros miembros en un foro en los últimos 12 meses son los expertos del foro (una respuesta aceptada cuenta como cinco reacciones). Sus mensajes en el foro llevan la insignia <strong>[[EXPERTS.EXPERT]]</strong>, aparecen debajo de los temas del foro y el perfil de un miembro muestra en <strong>[[EXPERTS.KNOWN_FOR]]</strong> los foros con sus respuestas aceptadas y reacciones.</p>"
           },
           {
             "@tag": "THANKSTITLE",
@@ -13266,7 +13907,7 @@
           },
           {
             "@tag": "THREADOPTCONTENT",
-            "#text": "<p>La barra debajo del título de un tema contiene las herramientas del tema:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – envía a alguien un enlace al tema por correo electrónico (solo miembros).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – copia la dirección del tema, p. ej. para enlazarlo en otro sitio web.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – se le avisa de las nuevas respuestas, vea <a href=\"[[help:subscriptions]]\">Seguir temas y foros</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – muestra el tema en una versión para imprimir.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – el feed del tema, si el foro ofrece feeds, vea <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Para guardar un mensaje para más tarde, haga clic en el icono de marcador junto al número del mensaje (<strong>[[BOOKMARKS.ADD]]</strong>). <strong>[[TOOLBAR.MYBOOKMARKS]]</strong> en su menú de usuario muestra los mensajes guardados; allí puede añadir una nota a cada uno o quitarlo.</p>\r\n<p>Los moderadores también ven <strong>[[POSTS.MANAGE_TOPIC]]</strong> para mover, cerrar o eliminar el tema, vea <a href=\"[[help:moderating]]\">Guía del moderador</a>.</p>"
+            "#text": "<p>La barra debajo del título de un tema contiene las herramientas del tema:</p>\r\n<h3 class=\"h6 mt-3\">[[POSTS.SHARE]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.EMAILTOPIC]]</strong> – envía a alguien un enlace al tema por correo electrónico (solo miembros).</li>\r\n<li><strong>[[POSTS.LINKBACK_TOPIC]]</strong> – copia la dirección del tema, p. ej. para enlazarlo en otro sitio web.</li>\r\n</ul>\r\n<h3 class=\"h6 mt-3\">[[POSTS.TOOLS]]</h3>\r\n<ul>\r\n<li><strong>[[POSTS.WATCHTOPIC]]</strong> / <strong>[[POSTS.UNWATCHTOPIC]]</strong> – se le avisa de las nuevas respuestas, vea <a href=\"[[help:subscriptions]]\">Seguir temas y foros</a>.</li>\r\n<li><strong>[[POSTS.MARK_TOPIC_UNREAD]]</strong> – todos los mensajes del tema vuelven a estar sin leer, vea <a href=\"[[help:newposts]]\">Ver los mensajes nuevos</a>.</li>\r\n<li><strong>[[POSTS.PRINTTOPIC]]</strong> – muestra el tema en una versión para imprimir.</li>\r\n<li><strong>[[POSTS.ATOMTOPIC]]</strong> – el feed del tema, si el foro ofrece feeds, vea <a href=\"[[help:rss]]\">Feeds</a>.</li>\r\n</ul><p>Para guardar un mensaje para más tarde, haga clic en el icono de marcador junto al número del mensaje, vea <a href=\"[[help:bookmarks]]\">Marcadores</a>.</p>\r\n<p>Los moderadores también ven <strong>[[POSTS.MANAGE_TOPIC]]</strong> para mover, cerrar, fusionar, dividir o eliminar el tema, vea <a href=\"[[help:moderating]]\">Guía del moderador</a>.</p>"
           },
           {
             "@tag": "THREADOPTTITLE",
@@ -13277,8 +13918,24 @@
             "#text": "Ayuda en SpinYaff"
           },
           {
+            "@tag": "WARNINGSCONTENT",
+            "#text": "<p>Cuando un mensaje infringe las normas del foro, un moderador puede advertir a su autor. Una advertencia tiene un motivo y puntos.</p><h3 class=\"h6 mt-3\">Cuando recibe una advertencia</h3><ul><li>El mensaje muestra la advertencia con su motivo, solo a usted y a los moderadores.</li><li>Normalmente también recibe un mensaje privado con el motivo, los puntos y cuántos puntos de advertencia activos tiene ahora.</li><li>Los puntos cuentan durante un número de días (el mensaje indica cuántos), después la advertencia caduca; algunas advertencias no caducan nunca.</li></ul><p>Cuando sus puntos activos alcanzan el límite del foro, su cuenta se suspende durante algunos días: hasta entonces no puede usar el foro, y recibe un correo electrónico al respecto. Lea las normas del foro (vea <a href=\"[[help:privacy]]\">Privacidad, cookies y normas</a>) y póngase en contacto con el moderador por mensaje privado si tiene preguntas sobre una advertencia.</p><h3 class=\"h6 mt-3\">Para moderadores</h3><p>Elija <strong>[[WARNUSER.TITLE]]</strong> en el menú del mensaje y rellene el formulario:</p><ul><li><strong>[[WARNUSER.REASON]]</strong> – por qué se advierte al miembro; el miembro lo ve.</li><li><strong>[[WARNUSER.POINTS]]</strong> – la gravedad de la advertencia.</li><li><strong>[[WARNUSER.EXPIRE_DAYS]]</strong> – cuándo caduca la advertencia; 0: los puntos cuentan siempre.</li><li><strong>[[WARNUSER.SEND_MESSAGE]]</strong> – el miembro recibe el motivo y los puntos en un mensaje privado suyo.</li></ul><p>La página también muestra las advertencias anteriores del miembro con los puntos activos y cuántos puntos suspenden al miembro; allí se puede quitar una advertencia, y entonces sus puntos dejan de contar.</p><p>No se puede advertir a los invitados, a los administradores ni a uno mismo; a otros moderadores, solo los administradores. Los puntos que suspenden a un miembro, los días de la suspensión y los días predeterminados de los puntos los establece el administrador.</p>"
+          },
+          {
+            "@tag": "WARNINGSTITLE",
+            "#text": "Advertencias"
+          },
+          {
             "@tag": "WELCOME",
-            "#text": "Aquí podrás encontrar respuestas a preguntas sobre el funcionamiento del tablero. Usa los enlaces de la izquierda o la caja de búsqueda para encontrar lo que estás buscando."
+            "#text": "Aquí podrá encontrar respuestas a preguntas sobre el funcionamiento del tablero. Use los enlaces de la izquierda o la caja de búsqueda para encontrar lo que está buscando."
+          },
+          {
+            "@tag": "WIKICONTENT",
+            "#text": "<p>Un mensaje wiki lo puede editar cualquier miembro que pueda responder en el foro, no solo su autor. Está pensado para textos que los miembros mantienen al día entre todos, p. ej. una lista de enlaces, una guía, unas preguntas frecuentes o los resultados de una discusión.</p><h3 class=\"h6 mt-3\">Convertir un mensaje en wiki</h3><p>El autor de un mensaje o un moderador abre el menú del mensaje (los tres puntos arriba a la derecha) y elige <strong>[[POSTS.WIKI_MAKE]]</strong>. El mensaje muestra la insignia <strong>[[POSTS.WIKI]]</strong>. <strong>[[POSTS.WIKI_REMOVE]]</strong> en el mismo menú lo convierte de nuevo en un mensaje normal.</p><h3 class=\"h6 mt-3\">Editar un mensaje wiki</h3><p>Elija <strong>[[BUTTON.BUTTON_EDIT]]</strong> en el menú del mensaje, como para sus propios mensajes, vea <a href=\"[[help:editdelete]]\">Editar y eliminar mensajes</a>. El límite de tiempo para editar los propios mensajes no se aplica, pero un mensaje wiki no se puede editar en un tema o foro cerrado. El mensaje muestra el nombre del miembro que lo editó por última vez, y cada versión se guarda en el <a href=\"[[help:history]]\">historial de mensajes</a>, así que un moderador puede restaurar una anterior.</p><p>El asunto y las etiquetas del tema quedan en manos del autor del tema y de los moderadores; los demás miembros solo cambian el texto del mensaje.</p>"
+          },
+          {
+            "@tag": "WIKITITLE",
+            "#text": "Mensajes wiki"
           },
           {
             "@tag": "WRITINGTOPICS",
@@ -13372,12 +14029,28 @@
         "@name": "INFO",
         "Resource": [
           {
+            "@tag": "404_HEADER",
+            "#text": "Página no encontrada"
+          },
+          {
             "@tag": "404_TITLE",
             "#text": "¡Ups! La página que busca no existe."
           },
           {
+            "@tag": "429_HEADER",
+            "#text": "Demasiadas solicitudes"
+          },
+          {
+            "@tag": "429_TITLE",
+            "#text": "Ha enviado demasiadas solicitudes en poco tiempo. Espere un minuto y vuelva a intentarlo."
+          },
+          {
             "@tag": "ACCESSDENIED",
             "#text": "Ha intentado entrar en un área a la que no tiene acceso."
+          },
+          {
+            "@tag": "BACK_TO_FORUM",
+            "#text": "Volver al foro"
           },
           {
             "@tag": "CONTINUE",
@@ -13454,6 +14127,10 @@
           {
             "@tag": "TITLE_SUSPENDED",
             "#text": "Suspendido"
+          },
+          {
+            "@tag": "TRY_AGAIN",
+            "#text": "Volver a intentarlo"
           }
         ]
       },
@@ -13700,7 +14377,7 @@
           },
           {
             "@tag": "PASSKEY_FAILED",
-            "#text": "El inicio de sesión con la llave de acceso falló. Inténtalo de nuevo o usa tu contraseña."
+            "#text": "El inicio de sesión con la llave de acceso falló. Inténtelo de nuevo o use su contraseña."
           },
           {
             "@tag": "PASSKEY_SIGNIN",
@@ -13922,6 +14599,10 @@
       {
         "@name": "MESSAGEHISTORY",
         "Resource": [
+          {
+            "@tag": "CHANGES_SINCE",
+            "#text": "Los cambios desde que viste el mensaje el {0}."
+          },
           {
             "@tag": "COMPARE_TITLE",
             "#text": "Comparación de versiones del historial de ediciones"
@@ -14341,6 +15022,223 @@
         ]
       },
       {
+        "@name": "MODERATION_LOG",
+        "Resource": [
+          {
+            "@tag": "ACCEPT",
+            "#text": "Aceptar"
+          },
+          {
+            "@tag": "ACCEPTED_DONE",
+            "#text": "La apelación fue aceptada."
+          },
+          {
+            "@tag": "ACTION_DELETEPOST",
+            "#text": "Eliminó un mensaje en {0}"
+          },
+          {
+            "@tag": "ACTION_DELETETOPIC",
+            "#text": "Eliminó el tema {0}"
+          },
+          {
+            "@tag": "ACTION_EDITPOST",
+            "#text": "Editó un mensaje en {0}"
+          },
+          {
+            "@tag": "ACTION_LOCKTOPIC",
+            "#text": "Cerró el tema {0}"
+          },
+          {
+            "@tag": "ACTION_MERGETOPIC",
+            "#text": "Fusionó el tema {0} con {1}"
+          },
+          {
+            "@tag": "ACTION_MOVEPOST",
+            "#text": "Movió un mensaje de {0} a {1}"
+          },
+          {
+            "@tag": "ACTION_MOVETOPIC",
+            "#text": "Movió el tema {0} al foro {1}"
+          },
+          {
+            "@tag": "ACTION_RESTOREPOST",
+            "#text": "Restauró un mensaje en {0}"
+          },
+          {
+            "@tag": "ACTION_SPLITTOPIC",
+            "#text": "Movió mensajes de {0} a {1}"
+          },
+          {
+            "@tag": "ACTION_SUSPEND",
+            "#text": "Suspendido hasta {1}"
+          },
+          {
+            "@tag": "ACTION_UNLOCKTOPIC",
+            "#text": "Abrió el tema {0}"
+          },
+          {
+            "@tag": "ACTION_UNSUSPEND",
+            "#text": "Terminó la suspensión"
+          },
+          {
+            "@tag": "ACTION_WARN",
+            "#text": "Advertencia por un mensaje en {0} ({1} puntos)"
+          },
+          {
+            "@tag": "ALL",
+            "#text": "Todos"
+          },
+          {
+            "@tag": "ANSWER",
+            "#text": "Respuesta"
+          },
+          {
+            "@tag": "ANSWER_HELP",
+            "#text": "El miembro lee tu respuesta. Es obligatoria para rechazar una apelación."
+          },
+          {
+            "@tag": "ANSWER_MISSING",
+            "#text": "Escribe una respuesta para rechazar la apelación."
+          },
+          {
+            "@tag": "APPEAL",
+            "#text": "Apelación"
+          },
+          {
+            "@tag": "APPEALS_INFO",
+            "#text": "Los miembros apelaron estas decisiones. Lee la apelación y acéptala o recházala: el miembro recibe una notificación con tu respuesta. Las apelaciones contra tus propias decisiones las resuelve otro moderador o un administrador."
+          },
+          {
+            "@tag": "APPEALS_TITLE",
+            "#text": "Apelaciones"
+          },
+          {
+            "@tag": "APPEAL_ACCEPTED",
+            "#text": "Apelación aceptada"
+          },
+          {
+            "@tag": "APPEAL_BUTTON",
+            "#text": "Apelar"
+          },
+          {
+            "@tag": "APPEAL_CLOSED",
+            "#text": "Esta decisión no se puede apelar (o ya no)."
+          },
+          {
+            "@tag": "APPEAL_EMPTY",
+            "#text": "Escribe por qué la decisión fue incorrecta."
+          },
+          {
+            "@tag": "APPEAL_HELP",
+            "#text": "Otro moderador lee tu apelación y decide. Solo puedes apelar una vez."
+          },
+          {
+            "@tag": "APPEAL_INFO",
+            "#text": "Si una decisión sobre tu mensaje, tema o cuenta fue incorrecta, puedes apelarla en un plazo de {0} días: otro moderador la revisa de nuevo."
+          },
+          {
+            "@tag": "APPEAL_LABEL",
+            "#text": "¿Por qué fue incorrecta la decisión?"
+          },
+          {
+            "@tag": "APPEAL_OPEN",
+            "#text": "Apelación abierta"
+          },
+          {
+            "@tag": "APPEAL_REJECTED",
+            "#text": "Apelación rechazada"
+          },
+          {
+            "@tag": "APPEAL_SEND",
+            "#text": "Enviar apelación"
+          },
+          {
+            "@tag": "APPEAL_SENT",
+            "#text": "Tu apelación fue enviada. Recibirás una notificación cuando se resuelva."
+          },
+          {
+            "@tag": "A_MODERATOR",
+            "#text": "Un moderador"
+          },
+          {
+            "@tag": "DECIDE",
+            "#text": "Resolver"
+          },
+          {
+            "@tag": "NO_ACTIONS",
+            "#text": "Ningún moderador ha hecho nada aquí todavía."
+          },
+          {
+            "@tag": "NO_ACTIONS_HEADER",
+            "#text": "Nada que mostrar"
+          },
+          {
+            "@tag": "NO_ACTIONS_MINE",
+            "#text": "Ningún moderador ha hecho nada con tus mensajes, temas o tu cuenta."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "Lo que hicieron los moderadores con mensajes, temas y cuentas, los más recientes primero."
+          },
+          {
+            "@tag": "MANUAL_NOTE",
+            "#text": "Aceptar la apelación no cambia el mensaje ni el tema: muévelo o edítalo de vuelta tú mismo si hace falta."
+          },
+          {
+            "@tag": "MEMBER",
+            "#text": "Miembro"
+          },
+          {
+            "@tag": "MINE",
+            "#text": "Sobre mí"
+          },
+          {
+            "@tag": "MODERATOR",
+            "#text": "Moderador"
+          },
+          {
+            "@tag": "NO_APPEALS",
+            "#text": "No hay apelaciones que debas resolver."
+          },
+          {
+            "@tag": "NO_APPEALS_HEADER",
+            "#text": "No hay apelaciones abiertas"
+          },
+          {
+            "@tag": "OPEN_APPEALS",
+            "#text": "Apelaciones abiertas"
+          },
+          {
+            "@tag": "OTHER_APPEALS",
+            "#text": "Otras {0} apelaciones abiertas las resuelve otro moderador (tus propias decisiones o foros que no moderas)."
+          },
+          {
+            "@tag": "OWN_DECISION",
+            "#text": "Tu decisión"
+          },
+          {
+            "@tag": "REASON",
+            "#text": "Motivo"
+          },
+          {
+            "@tag": "REJECT",
+            "#text": "Rechazar"
+          },
+          {
+            "@tag": "REJECTED_DONE",
+            "#text": "La apelación fue rechazada."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Registro de moderación"
+          },
+          {
+            "@tag": "UNDO_NOTE",
+            "#text": "Aceptar la apelación anula la decisión: el mensaje o tema se restaura, el tema se abre, la advertencia se retira o la suspensión termina."
+          }
+        ]
+      },
+      {
         "@name": "MOVEMESSAGE",
         "Resource": [
           {
@@ -14624,12 +15522,28 @@
         "@name": "NOTIFICATION",
         "Resource": [
           {
+            "@tag": "APPEAL_ACCEPTED_MSG",
+            "#text": "Tu apelación fue aceptada: {0}"
+          },
+          {
+            "@tag": "APPEAL_REJECTED_MSG",
+            "#text": "Tu apelación fue rechazada: {0}"
+          },
+          {
             "@tag": "EMPTY_HEADER",
             "#text": "No hay notificaciones"
           },
           {
             "@tag": "EMPTY_MESSAGE",
             "#text": "Aquí se muestran menciones, citas, agradecimientos y respuestas a temas vigilados."
+          },
+          {
+            "@tag": "MODERATION",
+            "#text": "Moderación"
+          },
+          {
+            "@tag": "MODERATION_MSG",
+            "#text": "Moderación: {0}"
           },
           {
             "@tag": "SHOW_ALL",
@@ -14699,6 +15613,10 @@
           {
             "@tag": "SEND_TT",
             "#text": "Enviar (Intro), nueva línea con Mayús+Intro"
+          },
+          {
+            "@tag": "SEND_HINT",
+            "#text": "Intro para enviar, Mayús+Intro para una nueva línea"
           },
           {
             "@tag": "TITLE",
@@ -15020,6 +15938,10 @@
             "#text": "Visitar el blog de {0}"
           },
           {
+            "@tag": "CHANGED_SINCE_VISIT",
+            "#text": "Modificado desde tu última visita a este tema ({0})."
+          },
+          {
             "@tag": "CHOICE",
             "#text": "Opción"
           },
@@ -15264,6 +16186,10 @@
             "#text": "Respuesta rápida"
           },
           {
+            "@tag": "QUOTE_CHANGED",
+            "#text": "El mensaje de {0} citado aquí se modificó después de esta respuesta ({1})."
+          },
+          {
             "@tag": "RANK",
             "#text": "Rango"
           },
@@ -15294,6 +16220,10 @@
           {
             "@tag": "SHARE_TOOLTIP",
             "#text": "Compartir este tema: copiar su enlace o enviarlo por correo electrónico."
+          },
+          {
+            "@tag": "SHOW_CHANGES",
+            "#text": "Mostrar cambios"
           },
           {
             "@tag": "SIMILAR_TOPICS",
@@ -16526,6 +17456,10 @@
             "#text": "por"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "No hay resultados para \"{0}\". Se muestran los resultados de \"{1}\"."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Palabra(s) clave"
           },
@@ -16586,6 +17520,14 @@
             "#text": "Buscar en los mensajes completos o solo en los títulos"
           },
           {
+            "@tag": "SORT_NEWEST",
+            "#text": "Más recientes"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Relevancia"
+          },
+          {
             "@tag": "TITLE",
             "#text": "Buscar"
           },
@@ -16596,6 +17538,51 @@
           {
             "@tag": "TOPIC",
             "#text": "Tema:"
+          }
+        ]
+      },
+      {
+        "@name": "OFFLINE",
+        "Resource": [
+          {
+            "@tag": "COPY",
+            "#text": "No tiene conexión: esta es la copia guardada el {0}."
+          },
+          {
+            "@tag": "INFO",
+            "#text": "No tiene conexión. Estos temas están guardados en este dispositivo:"
+          },
+          {
+            "@tag": "KEPT",
+            "#text": "No tiene conexión: el texto se conserva en este dispositivo y se guarda como borrador cuando vuelva a estar en línea."
+          },
+          {
+            "@tag": "REMOVE",
+            "#text": "Quitar de este dispositivo"
+          },
+          {
+            "@tag": "REMOVED",
+            "#text": "El tema se ha quitado de este dispositivo."
+          },
+          {
+            "@tag": "RETRY",
+            "#text": "Reintentar"
+          },
+          {
+            "@tag": "SAVE",
+            "#text": "Guardar para leer sin conexión"
+          },
+          {
+            "@tag": "SAVED",
+            "#text": "El tema se ha guardado en este dispositivo: puede leerlo sin conexión."
+          },
+          {
+            "@tag": "SYNCED",
+            "#text": "El texto que escribió sin conexión se ha guardado como borrador (Mis borradores)."
+          },
+          {
+            "@tag": "TITLE",
+            "#text": "Guardado para leer sin conexión"
           }
         ]
       },
@@ -17344,6 +18331,55 @@
           {
             "@tag": "YESTERDAYAT",
             "#text": "[b]Ayer[/b] a las {0:T}"
+          }
+        ]
+      },
+      {
+        "@name": "VERSIONS",
+        "Resource": [
+          {
+            "@tag": "ANY",
+            "#text": "Cualquier versión"
+          },
+          {
+            "@tag": "APPLIES_TO",
+            "#text": "Se aplica a la versión"
+          },
+          {
+            "@tag": "APPLIES_TO_HELP",
+            "#text": "La versión del producto de la que trata el tema. Elija \"Cualquier versión\" si no depende de la versión."
+          },
+          {
+            "@tag": "CONFIRM",
+            "#text": "Sigue siendo válido para {0}"
+          },
+          {
+            "@tag": "CONFIRMED",
+            "#text": "El tema ahora se aplica a la versión {0}."
+          },
+          {
+            "@tag": "CONFIRM_HELP",
+            "#text": "Confirma que el tema y sus respuestas también son válidos para la versión {0}"
+          },
+          {
+            "@tag": "OUTDATED",
+            "#text": "Obsoleto"
+          },
+          {
+            "@tag": "OUTDATED_HELP",
+            "#text": "Se aplica a la versión {0}, la versión actual es {1}"
+          },
+          {
+            "@tag": "OUTDATED_INFO",
+            "#text": "Este tema trata de la versión {0}, la versión actual es {1}: es posible que las respuestas ya no sean válidas."
+          },
+          {
+            "@tag": "REPLY_INFO",
+            "#text": "Este tema trata de la versión {0}, la versión actual es {1}. Indique a qué versión se aplica su respuesta."
+          },
+          {
+            "@tag": "VERSION_HELP",
+            "#text": "Se aplica a la versión {0}"
           }
         ]
       },

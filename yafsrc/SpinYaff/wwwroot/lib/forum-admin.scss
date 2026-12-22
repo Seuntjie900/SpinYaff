@@ -11,6 +11,7 @@
 @use "forum/button-scroll.scss";
 @use "forum/board-logo.scss";
 @use "forum/achievements.scss";
+@use "forum/user-card.scss";
 
 // Main
 #YafBody {
@@ -1304,6 +1305,12 @@
         border-top: 1px solid var(--bs-border-color);
     }
 
+    // the shown tab is loaded after the page, until then the space keeps the footer out of the window,
+    // otherwise the footer moves when the tab is loaded (layout shift)
+    .tab-pane.active:empty {
+        min-height: 100vh;
+    }
+
     .edit-user-nav {
         .nav-link {
             text-align: start;
@@ -1629,5 +1636,73 @@
     .admin-languages .language-card {
         transition: none;
         transform: none;
+    }
+}
+
+// Admin settings history
+.settings-history {
+    .settings-changes {
+        table-layout: fixed;
+        min-width: 40rem;
+
+        th:nth-child(1) {
+            width: 30%;
+        }
+
+        th:nth-child(2),
+        th:nth-child(3) {
+            width: 30%;
+        }
+
+        td {
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .settings-value {
+        white-space: pre-wrap;
+        word-break: break-word;
+    }
+
+    pre.settings-value {
+        max-height: 12rem;
+        overflow: auto;
+        font-size: .8125rem;
+        padding: .375rem .5rem;
+        border-radius: var(--bs-border-radius-sm);
+        background-color: var(--bs-tertiary-bg);
+    }
+
+    .settings-old .settings-value {
+        text-decoration: line-through;
+        text-decoration-color: rgba(var(--bs-danger-rgb), .5);
+    }
+}
+
+// Admin community health
+.community-health {
+    .health-value {
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .health-bars td,
+    .health-bars th {
+        padding-top: .375rem;
+        padding-bottom: .375rem;
+    }
+
+    .health-bar {
+        height: .75rem;
+        border-radius: 4px;
+        background-color: var(--bs-tertiary-bg);
+        overflow: hidden;
+    }
+
+    .health-bar-fill {
+        height: 100%;
+        min-width: 2px;
+        border-radius: 0 4px 4px 0;
+        background-color: var(--bs-primary);
     }
 }

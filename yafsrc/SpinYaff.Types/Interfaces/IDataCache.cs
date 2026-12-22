@@ -70,4 +70,9 @@ public interface IDataCache : IObjectStore
     /// The timeout.
     /// </param>
     void Set(string key, object value, TimeSpan timeout);
+
+    /// <summary>
+    /// Removes the cached values of all boards (<c>Clear()</c> removes only the values of the current board).
+    /// </summary>
+    void ClearAllBoards();
 }

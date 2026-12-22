@@ -98,8 +98,8 @@ public class TopicMergeServiceTests : ServiceTestBase
     }
 
     [Test]
-    [Description("The watches and tags of the merged topic go to the other topic without duplicates, the poll and answer too if it has none")]
-    public async Task Merge_Moves_Watches_Tags_Poll_And_Answer_Test()
+    [Description("The watches, tags and reply drafts of the merged topic go to the other topic without duplicates, the poll and answer too if it has none")]
+    public async Task Merge_Moves_Watches_Tags_Drafts_Poll_And_Answer_Test()
     {
         var target = this.AddTopic(this.Actors.MemberId, ("a1", 1));
         var source = this.AddTopic(this.Actors.ModeratorId, ("b2", 2), ("b3", 3));
@@ -115,6 +115,12 @@ public class TopicMergeServiceTests : ServiceTestBase
         this.Resolve<IRepository<TopicTag>>().Insert(new TopicTag { TopicID = target, TagID = shared });
         this.Resolve<IRepository<TopicTag>>().Insert(new TopicTag { TopicID = source, TagID = shared });
         this.Resolve<IRepository<TopicTag>>().Insert(new TopicTag { TopicID = source, TagID = own });
+
+        var drafts = this.Resolve<IRepository<Draft>>();
+
+        drafts.Insert(new Draft { UserID = this.Actors.MemberId, TopicID = target, MessageText = "member target", Updated = DateTime.UtcNow });
+        drafts.Insert(new Draft { UserID = this.Actors.MemberId, TopicID = source, MessageText = "member source", Updated = DateTime.UtcNow });
+        drafts.Insert(new Draft { UserID = this.Actors.ModeratorId, TopicID = source, MessageText = "moderator source", Updated = DateTime.UtcNow });
 
         var poll = this.Resolve<IRepository<Poll>>().Insert(new Poll { Question = "Why?", UserID = this.Actors.ModeratorId });
 
@@ -132,6 +138,11 @@ public class TopicMergeServiceTests : ServiceTestBase
 
         (await this.Resolve<IRepository<TopicTag>>().GetAsync(t => t.TopicID == target)).Select(t => t.TagID).Should()
             .BeEquivalentTo([shared, own]);
+
+        (await drafts.GetAsync(d => d.TopicID == target)).Select(d => (d.UserID, d.MessageText)).Should().BeEquivalentTo(
+            [(this.Actors.MemberId, "member target"), (this.Actors.ModeratorId, "moderator source")],
+            "a draft of the other topic is kept");
+        (await drafts.GetAsync(d => d.TopicID == source)).Should().BeEmpty();
 
         var topic = this.Topic(target);
 

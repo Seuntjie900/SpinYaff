@@ -11,7 +11,7 @@
 
 	<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
 		<h2 class="h4 mb-0 text-break">
-			@Html.Icon("comments")
+			@Html.Icon("layer-group")
 			@if (Model.Input.Id > 0 && !Model.Input.Copy)
 			{
 				@Html.LocalizedText("ADMIN_EDITFORUM", "HEADER1")<strong class="ms-1">@Model.Input.Name</strong>
@@ -90,7 +90,7 @@
 							        data-allow-clear="true">
 								@foreach (var item in Model.ParentForums)
 								{
-									<option value="@item.Value" item="@item" icon-name="comments">
+									<option value="@item.Value" item="@item" icon-name="layer-group">
 										@item.Text
 									</option>
 								}
@@ -198,6 +198,13 @@
 							<input type="number" asp-for="Input.AutoLockSolvedDays" class="form-control" min="0" max="3650"
 							       placeholder="@Model.GetText("ADMIN_EDITFORUM", "AUTOLOCK_NEVER")"/>
 						</div>
+					</div>
+					<div class="mt-3 forum-versions">
+						<label class="form-label" info-button="true"
+						       asp-for="Input.Versions"
+						       localized-tag="VERSIONS" localized-page="ADMIN_EDITFORUM"></label>
+						<input type="text" asp-for="Input.Versions" class="form-control" maxlength="255" autocomplete="off"
+						       placeholder="@Model.GetText("ADMIN_EDITFORUM", "VERSIONS_PLACEHOLDER")"/>
 					</div>
 				</div>
 			</div>
