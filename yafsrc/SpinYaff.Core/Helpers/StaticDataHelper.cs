@@ -25,6 +25,7 @@
 namespace SpinYaff.Core.Helpers;
 
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Text.Json;
@@ -39,6 +40,18 @@ using SpinYaff.Types.Objects.Language;
 /// </summary>
 public static class StaticDataHelper
 {
+    /// <summary>
+    /// The language and the code of the language files (by path), read again when a file has changed (upstream
+    /// YAF.NET 21f86162f4).
+    /// </summary>
+    private readonly static ConcurrentDictionary<string, LanguageFileHeader> LanguageFileHeaders =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The language files with their translated texts of <see cref="LanguageFiles"/>.
+    /// </summary>
+    private static LanguageFilesCache languageFilesCache;
+
     /// <summary>
     /// Loads the help menu json.
     /// </summary>
@@ -200,14 +213,50 @@ public static class StaticDataHelper
     /// </returns>
     public static IReadOnlyCollection<Culture> LanguageFiles()
     {
-        var list = new List<Culture>();
-
         var webRootPath = BoardContext.Current.Get<BoardInfo>().WebRootPath;
 
         // Get all language files info
         var dir = new DirectoryInfo(Path.Combine(webRootPath, BoardContext.Current.Get<BoardFolders>().Languages));
 
         var files = dir.GetFiles("*.json");
+
+        // the files are only read again when one of them has changed (reading all of them took about 150 ms)
+        var signature = string.Join(
+            "|",
+            files.OrderBy(file => file.FullName, StringComparer.OrdinalIgnoreCase)
+                .Select(file => $"{file.FullName}:{file.LastWriteTimeUtc.Ticks}:{file.Length}"));
+
+        var cached = languageFilesCache;
+
+        if (cached?.Signature != signature)
+        {
+            cached = new LanguageFilesCache(signature, ReadLanguageFiles(files));
+            languageFilesCache = cached;
+        }
+
+        // copies, a caller may change them
+        return cached.Files.ConvertAll(
+            culture => new Culture
+            {
+                CultureTag = culture.CultureTag,
+                CultureFile = culture.CultureFile,
+                CultureEnglishName = culture.CultureEnglishName,
+                CultureNativeName = culture.CultureNativeName,
+                CultureDisplayName = culture.CultureDisplayName,
+                TranslatedPercentage = culture.TranslatedPercentage,
+                TranslatedCount = culture.TranslatedCount,
+                TagsCount = culture.TagsCount
+            });
+    }
+
+    /// <summary>
+    /// Reads the language files and counts their translated texts.
+    /// </summary>
+    /// <param name="files">The language files.</param>
+    /// <returns>The language files with how much of them is translated.</returns>
+    private static List<Culture> ReadLanguageFiles(FileInfo[] files)
+    {
+        var list = new List<Culture>();
 
         var resources = new List<LanguageResource>();
 
@@ -301,9 +350,9 @@ public static class StaticDataHelper
         files.ForEach(
             file =>
                 {
-                    var json = ReadLanguageFile(file.FullName);
+                    var code = GetLanguageFileHeader(file).Code;
 
-                    tags.Add(file.Name, json.Resources.Code.IsSet() ? json.Resources.Code : "en-US");
+                    tags.Add(file.Name, code.IsSet() ? code : "en-US");
                 });
 
         var cultures = CultureInfo.GetCultures(CultureTypes.SpecificCultures);
@@ -347,9 +396,9 @@ public static class StaticDataHelper
         files.ForEach(
             file =>
                 {
-                    var json = ReadLanguageFile(file.FullName);
+                    var code = GetLanguageFileHeader(file).Code;
 
-                    tags.Add(file.Name, json.Resources.Code.IsSet() ? json.Resources.Code : "en-US");
+                    tags.Add(file.Name, code.IsSet() ? code : "en-US");
                 });
 
         var cultures = CultureInfo.GetCultures(CultureTypes.SpecificCultures);
@@ -390,9 +439,9 @@ public static class StaticDataHelper
         // Extract available language tags into the array
         files.ForEach(file =>
             {
-                var json = ReadLanguageFile(file.FullName);
+                var code = GetLanguageFileHeader(file).Code;
 
-                tags.Add(file.Name, json.Resources.Code.IsSet() ? json.Resources.Code : "en-US");
+                tags.Add(file.Name, code.IsSet() ? code : "en-US");
             });
 
         var cultures = CultureInfo.GetCultures(CultureTypes.SpecificCultures);
@@ -447,8 +496,7 @@ public static class StaticDataHelper
 
         try
         {
-            var resource = BoardContext.Current.Get<ILocalization>().LoadLanguageFile(files[0].FullName);
-            rawTag = resource.Resources.Code;
+            rawTag = GetLanguageFileHeader(files[0]).Code;
         }
         catch (Exception)
         {
@@ -617,4 +665,120 @@ public static class StaticDataHelper
 
         return JsonSerializer.Deserialize<LanguageResource>(file, JsonDefaults.Default);
     }
+
+    /// <summary>
+    /// Gets the language and the code of a language file: read once, and again when the file has changed. The lists
+    /// of the cultures read every language file (about 750 KB each) on each call before.
+    /// </summary>
+    /// <param name="file">The language file.</param>
+    /// <returns>The language and the code of the file.</returns>
+    private static LanguageFileHeader GetLanguageFileHeader(FileInfo file)
+    {
+        if (LanguageFileHeaders.TryGetValue(file.FullName, out var header)
+            && header.LastWriteTimeUtc == file.LastWriteTimeUtc && header.Length == file.Length)
+        {
+            return header;
+        }
+
+        var (language, code) = LoadLanguageFileHeader(file.FullName);
+
+        header = new LanguageFileHeader(file.LastWriteTimeUtc, file.Length, language, code);
+
+        LanguageFileHeaders[file.FullName] = header;
+
+        return header;
+    }
+
+    /// <summary>
+    /// Reads the language and the code of a language file (<c>@language</c> and <c>@code</c>): only the start of the
+    /// file, they are written before the texts; the whole file is read if they are not found there.
+    /// </summary>
+    /// <param name="fileName">The path of the file.</param>
+    /// <returns>The language (e.g. English) and the code (e.g. en), null if the file doesn't have them.</returns>
+    private static (string Language, string Code) LoadLanguageFileHeader(string fileName)
+    {
+        var buffer = new byte[16 * 1024];
+        int length;
+
+        using (var stream = File.OpenRead(fileName))
+        {
+            length = stream.ReadAtLeast(buffer, buffer.Length, false);
+        }
+
+        var json = buffer.AsSpan(0, length);
+
+        if (json.StartsWith((ReadOnlySpan<byte>)[0xEF, 0xBB, 0xBF]))
+        {
+            json = json[3..];
+        }
+
+        var reader = new Utf8JsonReader(
+            json,
+            length < buffer.Length,
+            new JsonReaderState(new JsonReaderOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }));
+
+        string language = null, code = null;
+
+        try
+        {
+            // the properties of "Resources" (depth 2), until the end of the start of the file
+            while (reader.Read())
+            {
+                if (reader.TokenType != JsonTokenType.PropertyName || reader.CurrentDepth != 2)
+                {
+                    continue;
+                }
+
+                var name = reader.GetString();
+
+                if (!reader.Read())
+                {
+                    break;
+                }
+
+                if (reader.TokenType == JsonTokenType.String && name!.Equals("@language", StringComparison.OrdinalIgnoreCase))
+                {
+                    language = reader.GetString();
+                }
+                else if (reader.TokenType == JsonTokenType.String && name!.Equals("@code", StringComparison.OrdinalIgnoreCase))
+                {
+                    code = reader.GetString();
+                }
+                else if (!reader.TrySkip())
+                {
+                    // the texts go beyond the start of the file
+                    break;
+                }
+
+                if (language != null && code != null)
+                {
+                    return (language, code);
+                }
+            }
+        }
+        catch (JsonException)
+        {
+            // read the whole file
+        }
+
+        var resource = ReadLanguageFile(fileName);
+
+        return (resource.Resources.Language, resource.Resources.Code);
+    }
+
+    /// <summary>
+    /// The language and the code of a language file.
+    /// </summary>
+    /// <param name="LastWriteTimeUtc">The time the file was written.</param>
+    /// <param name="Length">The length of the file.</param>
+    /// <param name="Language">The language (e.g. English).</param>
+    /// <param name="Code">The code (e.g. en).</param>
+    private sealed record LanguageFileHeader(DateTime LastWriteTimeUtc, long Length, string Language, string Code);
+
+    /// <summary>
+    /// The language files of <see cref="LanguageFiles"/>.
+    /// </summary>
+    /// <param name="Signature">The paths, times and lengths of the files.</param>
+    /// <param name="Files">The language files.</param>
+    private sealed record LanguageFilesCache(string Signature, List<Culture> Files);
 }

@@ -52,6 +52,27 @@ internal class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
+    /// Gets the board configuration (a single instance; its area is read for each link).
+    /// The services of the links are resolved once, a page builds hundreds of links.
+    /// </summary>
+    private BoardConfiguration Configuration => field ??= this.Get<BoardConfiguration>();
+
+    /// <summary>
+    /// Gets the link generator (a single instance).
+    /// </summary>
+    private LinkGenerator LinkGenerator => field ??= this.Get<LinkGenerator>();
+
+    /// <summary>
+    /// Gets the registry of the pages (a single instance).
+    /// </summary>
+    private IPageRegistry PageRegistry => field ??= this.Get<IPageRegistry>();
+
+    /// <summary>
+    /// Gets the accessor of the current http context (a single instance).
+    /// </summary>
+    private IHttpContextAccessor HttpContextAccessor => field ??= this.Get<IHttpContextAccessor>();
+
+    /// <summary>
     /// Gets full URL to the Root of the Forum
     /// </summary>
     public string ForumUrl => this.Get<ILinkBuilder>().GetAbsoluteLink(ForumPages.Index);
@@ -256,13 +277,13 @@ internal class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     {
         var routeValues = this.GetRouteValues(page, values, keepArea: true);
 
-        var linkGenerator = this.Get<LinkGenerator>();
+        var linkGenerator = this.LinkGenerator;
 
         // IUrlHelper requires a current HttpContext, which isn't available outside an
         // HTTP request (e.g. background tasks like the digest sender). LinkGenerator can
         // build the same page links without one, falling back to ambient request values
         // (area/pathbase/etc.) only when an HttpContext is actually present.
-        var httpContext = this.Get<IHttpContextAccessor>().HttpContext;
+        var httpContext = this.HttpContextAccessor.HttpContext;
 
         return httpContext is not null
             ? linkGenerator.GetPathByPage(httpContext, page.PagePath, values: routeValues)
@@ -361,7 +382,7 @@ internal class LinkBuilder : IHaveServiceLocator, ILinkBuilder
         // outside a page or controller (e.g. a middleware) redirect to the full link, including the values
         var link = this.GetLink(page, values);
 
-        this.Get<IHttpContextAccessor>().HttpContext?.Response.Redirect(link.IsSet() ? link : page.PagePath);
+        this.HttpContextAccessor.HttpContext?.Response.Redirect(link.IsSet() ? link : page.PagePath);
 
         return new EmptyResult();
     }
@@ -396,11 +417,11 @@ internal class LinkBuilder : IHaveServiceLocator, ILinkBuilder
             routeValues["name"] = UrlRewriteHelper.CleanStringForUrl(routeValues["name"]?.ToString() ?? string.Empty);
         }
 
-        var area = this.GetArea(page);
+        var pageArea = this.GetArea(page);
 
-        if (area is not null && (!keepArea || !routeValues.ContainsKey("area")))
+        if (pageArea is not null && (!keepArea || !routeValues.ContainsKey("area")))
         {
-            routeValues.AddOrUpdate("area", area);
+            routeValues.AddOrUpdate("area", pageArea);
         }
 
         return routeValues;
@@ -413,12 +434,12 @@ internal class LinkBuilder : IHaveServiceLocator, ILinkBuilder
     /// <returns>The area, or null when the link has no area.</returns>
     private string GetArea(PageKey page)
     {
-        if (this.Get<IPageRegistry>().TryGet(page, out var descriptor) && descriptor.Area is not null)
+        if (this.PageRegistry.TryGet(page, out var descriptor) && descriptor.Area is not null)
         {
             return descriptor.Area;
         }
 
-        var forumArea = this.Get<BoardConfiguration>().Area;
+        var forumArea = this.Configuration.Area;
 
         return forumArea.IsSet() ? forumArea : null;
     }

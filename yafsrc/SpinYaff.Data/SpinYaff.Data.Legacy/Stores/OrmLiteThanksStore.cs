@@ -103,6 +103,16 @@ internal class OrmLiteThanksStore : IThanksStore
     }
 
     /// <inheritdoc />
+    public List<Tuple<Thanks, User>> MessagesGetThanksList(List<int> messageIds)
+    {
+        var expression = OrmLiteConfig.DialectProvider.SqlExpression<Thanks>();
+
+        expression.Join<User>((a, b) => a.ThanksFromUserID == b.ID).Where<Thanks>(b => Sql.In(b.MessageID, messageIds));
+
+        return repository.DbAccess.Execute(db => db.Connection.SelectMulti<Thanks, User>(expression));
+    }
+
+    /// <inheritdoc />
     public void RemoveMessageThanks(int fromUserId, int messageId)
     {
         repository.Delete(t => t.ThanksFromUserID == fromUserId && t.MessageID == messageId);

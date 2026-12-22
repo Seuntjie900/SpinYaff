@@ -46,6 +46,7 @@ using Lucene.Net.Util;
 
 using Microsoft.Extensions.Logging;
 
+using SpinYaff.Core.Model;
 using SpinYaff.Configuration;
 using SpinYaff.Core.Context;
 using SpinYaff.Types.Constants;
@@ -1023,7 +1024,7 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
         }
 
         // Insert forum access here
-        var userAccessList = await this.GetRepository<VAccess>().GetAsync(v => v.UserID == BoardContext.Current.PageUserID);
+        var userAccessList = await this.GetRepository<VAccess>().GetUserAccessAsync(BoardContext.Current.PageUserID);
 
         // filter forum
         if (forumId > 0)
@@ -1345,7 +1346,7 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
         }
 
         // Insert forum access here
-        var userAccessList = this.GetRepository<VAccess>().Get(v => v.UserID == BoardContext.Current.PageUserID);
+        var userAccessList = this.GetRepository<VAccess>().GetUserAccess(BoardContext.Current.PageUserID);
 
         if (!userAccessList.Exists(access => access.ReadAccess > 0))
         {

@@ -269,23 +269,28 @@ internal class Localizer
             throw new ArgumentException($"Invalid language file {this.fileName}");
         }
 
-        // the file is read once (not for every request), a changed file (e.g. by the language editor) again,
-        // the texts are only read
+        // the file and its index are built once (not for every request), a changed file (e.g. by the language editor)
+        // again; the texts and the index are only read (upstream YAF.NET 1d9d795e3d)
         // the pages of the extensions (ILanguageResourceSource) are added, the sources are a part of the key
         var sources = BoardContext.Current.Get<IEnumerable<ILanguageResourceSource>>()?.ToList() ?? [];
         var languageFile = Path.GetFileName(this.fileName);
 
-        var json = BoardContext.Current.Get<IDataCache>().GetOrSet(
+        var file = BoardContext.Current.Get<IDataCache>().GetOrSet(
             $"LanguageFile.{this.fileName}.{File.GetLastWriteTimeUtc(this.fileName).Ticks}{LanguageResourceMerger.GetCacheKey(sources, languageFile)}",
-            () => LanguageResourceMerger.Merge(
-                BoardContext.Current.Get<ILocalization>().LoadLanguageFile(this.fileName),
-                languageFile,
-                sources,
-                warning => BoardContext.Current.Get<ILogger<Localizer>>().LogWarning("{Warning}", warning)),
+            () =>
+            {
+                var resources = LanguageResourceMerger.Merge(
+                    BoardContext.Current.Get<ILocalization>().LoadLanguageFile(this.fileName),
+                    languageFile,
+                    sources,
+                    warning => BoardContext.Current.Get<ILogger<Localizer>>().LogWarning("{Warning}", warning));
+
+                return new LanguageFile(resources, BuildIndex(resources));
+            },
             TimeSpan.FromHours(1));
 
-        this.localizationLanguageResources = json;
-        this.textIndex = BuildIndex(json);
+        this.localizationLanguageResources = file.Resources;
+        this.textIndex = file.Index;
 
         var userLanguageCode = this.localizationLanguageResources.Resources.Code.IsSet()
                                    ? this.localizationLanguageResources.Resources.Code.Trim()
@@ -334,6 +339,13 @@ internal class Localizer
 
         return new TextIndex(pages, anyPage);
     }
+
+    /// <summary>
+    /// A language file and the index of its texts, cached for all requests.
+    /// </summary>
+    /// <param name="Resources">The texts of the language file.</param>
+    /// <param name="Index">The index of the texts.</param>
+    private sealed record LanguageFile(LanguageResource Resources, TextIndex Index);
 
     /// <summary>
     /// The texts of a language file by page and tag.

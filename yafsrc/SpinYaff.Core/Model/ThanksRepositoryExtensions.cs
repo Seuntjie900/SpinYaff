@@ -109,6 +109,25 @@ public static class ThanksRepositoryExtensions
         }
 
         /// <summary>
+        /// Gets the thanks of the posts with the users who gave them.
+        /// </summary>
+        /// <param name="messageIds">
+        /// The message ids.
+        /// </param>
+        /// <returns>
+        /// The thanks of each post (posts without thanks are left out), each with the user who gave it.
+        /// </returns>
+        public ILookup<int, Tuple<Thanks, User>> MessagesGetThanksList(List<int> messageIds)
+        {
+            if (messageIds.Count == 0)
+            {
+                return Enumerable.Empty<Tuple<Thanks, User>>().ToLookup(t => t.Item1.MessageID);
+            }
+
+            return repository.Stores.Get<IThanksStore>().MessagesGetThanksList(messageIds).ToLookup(t => t.Item1.MessageID);
+        }
+
+        /// <summary>
         /// Gets the UserIDs and UserNames who have thanked the message
         ///   with the provided messageID.
         /// </summary>

@@ -245,7 +245,7 @@ internal class ForumAccessService : IForumAccessService, IHaveServiceLocator
     {
         if (!this.accessByUser.TryGetValue(userId, out var access))
         {
-            access = await this.GetRepository<VAccess>().GetAsync(v => v.UserID == userId);
+            access = await this.GetRepository<VAccess>().GetUserAccessAsync(userId);
             this.accessByUser[userId] = access;
         }
 

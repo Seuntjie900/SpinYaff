@@ -44,9 +44,43 @@ using SpinYaff.Types.Models;
 public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
 {
     /// <summary>
+    /// The metadata of the registration of <see cref="BoardContext"/> that returns the instance of
+    /// <see cref="BoardContextPageProvider"/>: <see cref="Current"/> gets it from the provider then, without the
+    /// three resolves of the registration (it is used more than a thousand times on a page).
+    /// </summary>
+    public const string PageProviderMetadata = "SpinYaff.BoardContextPageProvider";
+
+    /// <summary>
+    /// The metadata of the registration of <see cref="Configuration.BoardSettings"/> that returns the instance of
+    /// <see cref="CurrentBoardSettings"/>: <see cref="BoardSettings"/> gets it from the provider then, without the
+    /// resolves of the registration (it is read hundreds of times on a page).
+    /// </summary>
+    public const string CurrentBoardSettingsMetadata = "SpinYaff.CurrentBoardSettings";
+
+    /// <summary>
+    /// The provider of <see cref="Current"/> for the current container.
+    /// </summary>
+    private static CurrentProvider currentProvider;
+
+    /// <summary>
     /// The context lifetime container.
     /// </summary>
     private readonly ILifetimeScope contextLifetimeContainer;
+
+    /// <summary>
+    /// The service locator of the request, see <see cref="ServiceLocator"/>.
+    /// </summary>
+    private IServiceLocator serviceLocator;
+
+    /// <summary>
+    /// The provider of the board settings of the request, see <see cref="BoardSettings"/>.
+    /// </summary>
+    private CurrentBoardSettings boardSettingsProvider;
+
+    /// <summary>
+    /// Whether the registration of the board settings was checked for <see cref="CurrentBoardSettingsMetadata"/>.
+    /// </summary>
+    private bool boardSettingsProviderChecked;
 
     /// <summary>
     /// The unread notifications by category.
@@ -85,14 +119,41 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// <summary>
     /// Gets the instance of the Forum Context
     /// </summary>
-    public static BoardContext Current => GlobalContainer.AutoFacContainer.Resolve<BoardContext>();
+    public static BoardContext Current
+    {
+        get
+        {
+            var container = GlobalContainer.AutoFacContainer;
+            var provider = currentProvider;
+
+            if (provider is null || !ReferenceEquals(provider.Container, container))
+            {
+                provider = new CurrentProvider(container, FindPageProvider(container));
+                currentProvider = provider;
+            }
+
+            return provider.PageProvider?.Instance ?? container.Resolve<BoardContext>();
+        }
+    }
 
     /// <summary>
     /// Gets or sets the Current Board Settings
     /// </summary>
     public BoardSettings BoardSettings
     {
-        get => this.Get<BoardSettings>();
+        get
+        {
+            if (!this.boardSettingsProviderChecked)
+            {
+                // the instance of the provider is read every time: the settings are cached, a reset loads them again
+                this.boardSettingsProvider = HasMetadata<BoardSettings>(this.contextLifetimeContainer, CurrentBoardSettingsMetadata)
+                                                 ? this.contextLifetimeContainer.Resolve<CurrentBoardSettings>()
+                                                 : null;
+                this.boardSettingsProviderChecked = true;
+            }
+
+            return this.boardSettingsProvider?.Instance ?? this.Get<BoardSettings>();
+        }
 
         set => this.Get<CurrentBoardSettings>().Instance = value;
     }
@@ -137,7 +198,7 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
     /// <summary>
     /// Gets the Provides access to the Service Locator
     /// </summary>
-    public IServiceLocator ServiceLocator => this.contextLifetimeContainer.Resolve<IServiceLocator>();
+    public IServiceLocator ServiceLocator => this.serviceLocator ??= this.contextLifetimeContainer.Resolve<IServiceLocator>();
 
     /// <summary>
     /// Gets the Current Page Control Settings from Forum Control
@@ -263,6 +324,8 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
 
         if (disposing)
         {
+            // the service locator of a disposed context throws, like the one of its scope
+            this.serviceLocator = null;
             this.contextLifetimeContainer.Dispose();
         }
     }
@@ -313,4 +376,37 @@ public class BoardContext : UserPageBase, IDisposable, IHaveServiceLocator
 
         return counts;
     }
+
+    /// <summary>
+    /// Gets the provider of the board context if the registration of <see cref="BoardContext"/> is the one of the
+    /// provider (<see cref="PageProviderMetadata"/>).
+    /// </summary>
+    /// <param name="container">The container.</param>
+    /// <returns>The provider, or <see langword="null"/> if the board context is registered otherwise.</returns>
+    private static BoardContextPageProvider FindPageProvider(ILifetimeScope container)
+    {
+        return container != null && HasMetadata<BoardContext>(container, PageProviderMetadata)
+                   ? container.Resolve<BoardContextPageProvider>()
+                   : null;
+    }
+
+    /// <summary>
+    /// Checks if the default registration of a service has metadata.
+    /// </summary>
+    /// <typeparam name="TService">The service.</typeparam>
+    /// <param name="container">The container.</param>
+    /// <param name="metadata">The key of the metadata.</param>
+    /// <returns>Whether the registration of the service has the metadata.</returns>
+    private static bool HasMetadata<TService>(ILifetimeScope container, string metadata)
+    {
+        return container.ComponentRegistry.TryGetRegistration(new Autofac.Core.TypedService(typeof(TService)), out var registration)
+               && registration.Metadata.ContainsKey(metadata);
+    }
+
+    /// <summary>
+    /// The provider of the board context of a container.
+    /// </summary>
+    /// <param name="Container">The container.</param>
+    /// <param name="PageProvider">The provider, <see langword="null"/> if the board context is resolved.</param>
+    private sealed record CurrentProvider(ILifetimeScope Container, BoardContextPageProvider PageProvider);
 }
