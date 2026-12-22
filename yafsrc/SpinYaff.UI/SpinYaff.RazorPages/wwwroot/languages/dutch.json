@@ -17440,6 +17440,10 @@
             "#text": "door"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Geen resultaten gevonden voor \"{0}\". Resultaten voor \"{1}\" worden getoond."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Trefwoord(en)"
           },
@@ -17498,6 +17502,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Volledige berichten of alleen titels doorzoeken"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Nieuwste eerst"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Relevantie"
           },
           {
             "@tag": "TITLE",

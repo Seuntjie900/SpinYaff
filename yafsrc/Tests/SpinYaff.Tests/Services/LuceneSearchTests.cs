@@ -26,6 +26,8 @@ namespace SpinYaff.Tests.Services;
 
 using System.Globalization;
 using System.IO;
+using System.Reflection;
+using System.Threading;
 using System.Threading.Tasks;
 
 using Autofac;
@@ -43,6 +45,7 @@ using NSubstitute;
 using SpinYaff.Core.BBCode;
 using SpinYaff.Core.Services;
 using SpinYaff.Tests.TestInfrastructure;
+using SpinYaff.Types.Constants;
 using SpinYaff.Types.Exceptions;
 using SpinYaff.Types.Flags;
 using SpinYaff.Types.Interfaces;
@@ -59,7 +62,7 @@ public class LuceneSearchTests
 {
     private string webRoot;
 
-    private readonly List<Search> searches = [];
+    private IWebHostEnvironment environment;
 
     private TestBoardContext board;
 
@@ -81,8 +84,9 @@ public class LuceneSearchTests
         this.webRoot = Path.Combine(Path.GetTempPath(), $"yaf-search-{Guid.NewGuid():N}");
         Directory.CreateDirectory(this.webRoot);
 
-        var environment = Substitute.For<IWebHostEnvironment>();
-        environment.WebRootPath.Returns(this.webRoot);
+        this.environment = Substitute.For<IWebHostEnvironment>();
+        this.environment.WebRootPath.Returns(Path.Combine(this.webRoot, "wwwroot"));
+        this.environment.ContentRootPath.Returns(this.webRoot);
 
         this.searchLogger = Substitute.For<ILogger<Search>>();
         this.searchLogger.IsEnabled(Arg.Any<LogLevel>()).Returns(true);
@@ -90,7 +94,7 @@ public class LuceneSearchTests
         this.board = new TestBoardContext(
             b =>
             {
-                b.RegisterInstance(environment).As<IWebHostEnvironment>();
+                b.RegisterInstance(this.environment).As<IWebHostEnvironment>();
                 b.RegisterInstance(this.searchLogger).As<ILogger<Search>>();
 
                 // the real formatting, it html encodes the message after the highlighting
@@ -123,17 +127,17 @@ public class LuceneSearchTests
     [TearDown]
     public void TearDown()
     {
-        // an open searcher keeps the index files open, they could not be deleted
-        this.searches.ForEach(s => s.Dispose());
-        this.searches.Clear();
-
         this.board?.Dispose();
+
+        // the searchers of the index are shared, they keep the files open
+        Search.WaitForPendingWrites(TimeSpan.FromSeconds(10));
+        Search.CloseSearchers();
 
         try
         {
             Directory.Delete(this.webRoot, true);
         }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        catch (IOException)
         {
             // index files may still be mapped, the temp folder is cleaned up eventually
         }
@@ -154,6 +158,38 @@ public class LuceneSearchTests
         hit.ForumId.Should().Be(this.forumA);
         hit.Message.Should().Contain("<mark>fox</mark>");
         hit.ForumUrl.Should().Be($"/forum/{this.forumA}");
+    }
+
+    [Test]
+    [Description("A post is indexed while another writer (another request or the index task) holds the index for a moment")]
+    public async Task Add_Waits_For_Another_Writer_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "the first fox");
+
+        var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "App_Data", "Search_Data"));
+        var analyzer = new StandardAnalyzer(LuceneVersion.LUCENE_48);
+        var other = new IndexWriter(directory, new IndexWriterConfig(LuceneVersion.LUCENE_48, analyzer));
+
+        // the other writer is closed a moment later
+        var release = Task.Run(
+            async () =>
+            {
+                await Task.Delay(1000);
+                other.Dispose();
+                analyzer.Dispose();
+                directory.Dispose();
+            });
+
+        this.Index(2, 10, this.forumA, "Topic", "the second fox");
+
+        await release;
+
+        var (_, total) = await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10);
+
+        total.Should().Be(2, "the second post is indexed after the other writer is closed");
+
+        this.searchLogger.ReceivedCalls().SelectMany(call => call.GetArguments()).OfType<SpinYaff.Types.Models.EventLog>()
+            .Should().BeEmpty("the lock of the other writer is no error");
     }
 
     [Test]
@@ -410,6 +446,84 @@ public class LuceneSearchTests
     }
 
     [Test]
+    [Description("Saving a post doesn't wait for the search index: the change is written in the background, also while another writer holds the index")]
+    public async Task Add_Does_Not_Wait_For_The_Index_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "the first fox");
+
+        var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "App_Data", "Search_Data"));
+        var analyzer = new StandardAnalyzer(LuceneVersion.LUCENE_48);
+        var other = new IndexWriter(directory, new IndexWriterConfig(LuceneVersion.LUCENE_48, analyzer));
+
+        try
+        {
+            var watch = System.Diagnostics.Stopwatch.StartNew();
+
+            var search = new Search(this.board.Current.ServiceLocator);
+            search.AddSearchIndexItem(this.Message(2, 10, this.forumA, "Topic", "the second fox"));
+            search.UpdateSearchIndexItem(this.Message(1, 10, this.forumA, "Topic", "the edited fox"), true);
+            search.DeleteSearchIndexRecordByMessageId(3);
+            search.Dispose();
+
+            watch.ElapsedMilliseconds.Should().BeLessThan(1000, "the other writer holds the index for 2 seconds");
+
+            await Task.Delay(2000);
+        }
+        finally
+        {
+            other.Dispose();
+            analyzer.Dispose();
+            directory.Dispose();
+        }
+
+        (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(2);
+        this.NewSearch().CountHits("edited").Should().Be(1);
+    }
+
+    [Test]
+    [Description("When the application stops it waits for the changes in the queue (at most the timeout)")]
+    public void Wait_For_Pending_Writes_Test()
+    {
+        var search = new Search(this.board.Current.ServiceLocator);
+        search.AddSearchIndexItem(this.Message(1, 10, this.forumA, "Topic", "the pending fox"));
+        search.Dispose();
+
+        Search.WaitForPendingWrites(TimeSpan.FromSeconds(30)).Should().BeTrue();
+
+        using var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "App_Data", "Search_Data"));
+        using var reader = DirectoryReader.Open(directory);
+        reader.NumDocs.Should().Be(1);
+    }
+
+    [Test]
+    [Description("The changes of several requests are written in the order they were made")]
+    public void Changes_Are_Written_In_Order_Test()
+    {
+        for (var i = 1; i <= 20; i++)
+        {
+            var search = new Search(this.board.Current.ServiceLocator);
+            search.AddSearchIndexItem(this.Message(i, 10 + i % 2, this.forumA, "Topic", "ordered fox"));
+            search.UpdateSearchIndexItem(this.Message(i, 10 + i % 2, this.forumA, "Topic", "ordered fox again"));
+
+            if (i % 2 == 0)
+            {
+                search.DeleteSearchIndexRecordByMessageId(i);
+            }
+
+            search.Dispose();
+        }
+
+        // the odd messages are in topic 11, the even ones are deleted
+        new Search(this.board.Current.ServiceLocator).DeleteSearchIndexRecordByTopicId(11);
+
+        this.NewSearch().CountHits("fox").Should().Be(0);
+
+        new Search(this.board.Current.ServiceLocator).AddSearchIndexItem(this.Message(99, 12, this.forumA, "Topic", "last fox"));
+
+        this.NewSearch().CountHits("fox").Should().Be(1);
+    }
+
+    [Test]
     [Description("Messages without topic tags can be added to the index")]
     public void Add_Without_Tags_Test()
     {
@@ -519,6 +633,91 @@ public class LuceneSearchTests
     }
 
     [Test]
+    [Description("The similar topics of a topic page stop at the number of topics that are shown")]
+    public void Search_Similar_Max_Results_Test()
+    {
+        this.Index(1, 10, this.forumA, "Bread baking", "a");
+        this.Index(2, 20, this.forumA, "Baking bread at home", "b");
+        this.Index(3, 30, this.forumA, "Bread for everyone", "c");
+
+        var search = this.NewSearch();
+
+        search.SearchSimilar(string.Empty, "bread", "Topic", 2).Should().HaveCount(2);
+        search.SearchSimilar(string.Empty, "bread", "Topic", 0).Should().BeEmpty();
+        search.SearchSimilar(string.Empty, "bread", "Topic").Should().HaveCount(3);
+    }
+
+    [Test]
+    [Description("The searcher of the index is shared by the instances and released after each search (a new reader was opened for every search); a change is found by the next search")]
+    public void Searcher_Is_Shared_Test()
+    {
+        this.Index(1, 10, this.forumA, "Bread baking", "fresh bread");
+
+        var first = this.NewSearch();
+        var second = this.NewSearch();
+
+        first.CountHits("bread").Should().Be(1);
+        var reader = CurrentReader();
+        var references = reader.RefCount;
+
+        second.CountHits("bread").Should().Be(1);
+        second.SearchSimilar(string.Empty, "bread", "Topic").Should().HaveCount(1);
+        first.CountHits("bread").Should().Be(1);
+
+        CurrentReader().Should().BeSameAs(reader);
+        reader.RefCount.Should().Be(references, "every search released the searcher");
+
+        this.Index(2, 20, this.forumA, "Baking bread at home", "more bread");
+
+        second.CountHits("bread").Should().Be(2);
+        CurrentReader().Should().NotBeSameAs(reader);
+    }
+
+    /// <summary>
+    /// Gets the reader of the shared searcher of the index (it is acquired and released again).
+    /// </summary>
+    /// <returns>The reader.</returns>
+    private static IndexReader CurrentReader()
+    {
+        var searchers = (System.Collections.IDictionary)typeof(Search)
+            .GetField("Searchers", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!
+            .GetValue(null)!;
+
+        searchers.Count.Should().Be(1);
+
+        var shared = searchers.Values.Cast<object>().Single();
+        var manager = (Lucene.Net.Search.SearcherManager)shared.GetType().GetProperty("Manager")!.GetValue(shared)!;
+        var searcher = manager.Acquire();
+
+        try
+        {
+            return searcher.IndexReader;
+        }
+        finally
+        {
+            manager.Release(searcher);
+        }
+    }
+
+    [Test]
+    [Description("The hits of the similar topics are posts: the links are built only for the first post of a topic (every topic page built two links for each of up to 1000 hits)")]
+    public void Search_Similar_Builds_Links_Once_Per_Topic_Test()
+    {
+        for (var id = 1; id <= 30; id++)
+        {
+            this.Index(id, id <= 20 ? 20 : 30, this.forumA, id <= 20 ? "Baking bread at home" : "Bread for everyone", $"post {id}");
+        }
+
+        var search = this.NewSearch();
+        this.board.LinkBuilder.ClearReceivedCalls();
+
+        search.SearchSimilar(string.Empty, "bread", "Topic").Select(s => s.TopicId).Should().BeEquivalentTo([20, 30]);
+
+        this.board.LinkBuilder.ReceivedCalls().Count(c => c.GetMethodInfo().Name == nameof(ILinkBuilder.GetTopicLink))
+            .Should().Be(2);
+    }
+
+    [Test]
     [Description("Similar topics treat the title as plain text: query syntax characters and operator words do not throw")]
     public void Search_Similar_Title_With_Query_Syntax_Test()
     {
@@ -606,7 +805,7 @@ public class LuceneSearchTests
     {
         this.Index(1, 10, this.forumA, "first", "the first fox");
 
-        await File.WriteAllTextAsync(Path.Combine(this.webRoot, "Search_Data", "write.lock"), string.Empty);
+        await File.WriteAllTextAsync(Path.Combine(this.webRoot, "App_Data", "Search_Data", "write.lock"), string.Empty);
 
         this.Index(2, 11, this.forumA, "second", "the second fox");
 
@@ -614,46 +813,13 @@ public class LuceneSearchTests
     }
 
     [Test]
-    [Description("Instances (of requests and background tasks) writing to the index at the same time don't remove each other's write lock: every post is indexed, no error is logged")]
-    public async Task Concurrent_Writers_Test()
-    {
-        // created up front, the list of the searches to dispose is not thread safe
-        var searches = Enumerable.Range(0, 4).Select(_ => this.NewSearch()).ToList();
-
-        await Task.WhenAll(
-            searches.Select(
-                (search, s) => Task.Run(
-                    async () =>
-                    {
-                        for (var i = 1; i <= 10; i++)
-                        {
-                            var message = this.Message(s * 10 + i, 10 + s, this.forumA, "concurrent", "concurrent fox");
-
-                            if (s % 2 == 0)
-                            {
-                                search.UpdateSearchIndexItem(message, true);
-                            }
-                            else
-                            {
-                                await search.AddSearchIndexAsync([message]);
-                            }
-                        }
-                    })));
-
-        (await this.NewSearch().SearchPagedAsync(0, "concurrent", 0, 100)).Item2.Should().Be(40);
-
-        this.searchLogger.ReceivedCalls()
-            .SelectMany(call => call.GetArguments())
-            .OfType<SpinYaff.Types.Models.EventLog>()
-            .Should().BeEmpty();
-    }
-
-    [Test]
     [Description("When the search index folder can't be created the posts are not indexed, the cause is logged instead of a lock error and nothing throws")]
     public async Task Search_Index_Folder_Not_Writable_Test()
     {
+        Directory.CreateDirectory(Path.Combine(this.webRoot, "App_Data"));
+
         // a file with the name of the folder: the folder can't be created (like without write access to wwwroot)
-        var folder = Path.Combine(this.webRoot, "Search_Data");
+        var folder = Path.Combine(this.webRoot, "App_Data", "Search_Data");
         await File.WriteAllTextAsync(folder, string.Empty);
 
         var search = this.NewSearch();
@@ -679,6 +845,33 @@ public class LuceneSearchTests
         logged[0].Message.Should().Contain(folder).And.Contain(Environment.UserName);
 
         (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(0);
+    }
+
+    [Test]
+    [Description("A change that can't be written completes after its error is reported: who waits for it (e.g. the stop of the application) finds the error in the event log")]
+    public async Task Failed_Change_Completes_After_Its_Error_Is_Reported_Test()
+    {
+        // the queue is internal
+        var type = typeof(Search).Assembly.GetType("SpinYaff.Core.Services.SearchIndexQueue", true);
+        Func<IndexWriter> openWriter = () => throw new IOException("not writable");
+        var queue = Activator.CreateInstance(type, openWriter);
+
+        using var enqueued = new ManualResetEventSlim();
+        Task<bool> change = null;
+        bool? completedBeforeReport = null;
+
+        Action<IndexWriter> write = _ => { };
+        Action<Exception> failed = _ =>
+        {
+            enqueued.Wait(TimeSpan.FromSeconds(10));
+            completedBeforeReport = change.IsCompleted;
+        };
+
+        change = (Task<bool>)type.GetMethod("Enqueue", BindingFlags.Public | BindingFlags.Instance)!.Invoke(queue, [write, failed]);
+        enqueued.Set();
+
+        (await change!).Should().BeFalse();
+        completedBeforeReport.Should().BeFalse();
     }
 
     [Test]
@@ -746,12 +939,175 @@ public class LuceneSearchTests
         }
     }
 
+    [Test]
+    [Description("Sorted by relevance a match in the title comes first, sorted by the date the newest post")]
+    public async Task Sort_By_Relevance_Test()
+    {
+        this.Index(1, 10, this.forumA, "Fox hunting", "the fox and the other fox");
+        this.Index(2, 20, this.forumA, "Animals", "a long text about many animals of the forest, one of them is a fox, others are not");
+
+        (await this.SearchAsync("fox", SearchSortOrder.Relevance)).SearchResults.Select(r => r.MessageId).Should().Equal(1, 2);
+        (await this.SearchAsync("fox", SearchSortOrder.Newest)).SearchResults.Select(r => r.MessageId).Should().Equal(2, 1);
+    }
+
+    [Test]
+    [Description("Posts that match equally well are sorted newest first")]
+    public async Task Sort_By_Relevance_Newest_First_Test()
+    {
+        for (var i = 1; i <= 3; i++)
+        {
+            this.Index(i, 10 + i, this.forumA, "Topic", "same fox");
+        }
+
+        (await this.SearchAsync("fox", SearchSortOrder.Relevance)).SearchResults.Select(r => r.MessageId).Should().Equal(3, 2, 1);
+    }
+
+    [TestCase("de-DE", "die alten Häuser am See", "Haus", "H&#228;user")]
+    [TestCase("de-DE", "viele neue Beiträgen hier", "Beitrag", "Beitr&#228;gen")]
+    [TestCase("en-US", "he was running home", "run", "running")]
+    [TestCase("fr-FR", "les petites maisons", "maison", "maisons")]
+    [Description("Other forms of a word are found in the language of the board and highlighted")]
+    public async Task Word_Forms_Test(string culture, string text, string search, string marked)
+    {
+        this.board.BoardSettings.Culture = culture;
+        this.Index(1, 10, this.forumA, "Topic", text);
+
+        var results = await this.SearchAsync(search);
+
+        results.SearchResults.Should().ContainSingle().Which.Message.Should().Contain($"<mark>{marked}</mark>");
+        results.Corrections.Should().BeNull();
+    }
+
+    [Test]
+    [Description("A quoted phrase only finds the words as they are written, the same word is better than another form of it")]
+    public async Task Word_Forms_Phrase_And_Order_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "one house here");
+        this.Index(2, 20, this.forumA, "Topic", "two houses here");
+
+        (await this.SearchAsync("house", SearchSortOrder.Relevance)).SearchResults.Select(r => r.MessageId).Should().Equal(1, 2);
+        (await this.SearchAsync("\"one house\"")).SearchResults.Select(r => r.MessageId).Should().Equal(1);
+        (await this.SearchAsync("\"one houses\"")).SearchResults.Should().BeEmpty();
+        (await this.SearchAsync("Message:house")).TotalRecords.Should().Be(2);
+    }
+
+    [Test]
+    [Description("A language without an analyzer finds the words as they are written")]
+    public async Task Language_Without_Analyzer_Test()
+    {
+        this.board.BoardSettings.Culture = "et-EE";
+        this.Index(1, 10, this.forumA, "Topic", "kaks maja");
+
+        (await this.SearchAsync("maja")).TotalRecords.Should().Be(1);
+    }
+
+    [TestCase("", TestName = "Maximum_Only_Counts_Visible_Posts_Test")]
+    [TestCase("Message", TestName = "Maximum_Only_Counts_Visible_Posts_Single_Field_Test")]
+    [Description("Newer posts the user can't see don't use up the maximum number of results")]
+    public async Task Maximum_Only_Counts_Visible_Posts(string field)
+    {
+        this.board.BoardSettings.ReturnSearchMax = 2;
+
+        this.Index(1, 10, this.forumA, "Visible", "limited fox");
+        this.Index(2, 20, this.hiddenForum, "Staff", "limited fox");
+        this.Index(3, 30, this.hiddenForum, "Staff", "limited fox");
+        this.Index(4, 40, this.forumA, "Waiting", "limited fox", new MessageFlags { IsApproved = false });
+        this.Index(5, 50, this.forumA, "Deleted", "limited fox", new MessageFlags { IsApproved = true, IsDeleted = true });
+
+        var (results, total) = await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10, field);
+
+        results.Select(r => r.MessageId).Should().Equal(1);
+        total.Should().Be(1);
+    }
+
+    [Test]
+    [Description("If nothing is found the misspelled words are corrected, the correct words stay")]
+    public async Task Correction_Test()
+    {
+        this.Index(1, 10, this.forumA, "Database", "the restore of a backup");
+
+        var results = await this.SearchAsync("(+databse +backup) AND Author:\"Alice\"");
+
+        results.SearchResults.Select(r => r.MessageId).Should().Equal(1);
+        results.Corrections.Should().BeEquivalentTo(new Dictionary<string, string> { ["databse"] = "database" });
+
+        (await this.SearchAsync("Topic:databse")).SearchResults.Should().ContainSingle();
+        (await this.SearchAsync("xyzxyzxyz")).Corrections.Should().BeNull();
+
+        // not for the search of other code
+        (await this.NewSearch().SearchPagedAsync(0, "databse", 0, 10)).Item2.Should().Be(0);
+    }
+
+    [Test]
+    [Description("A word that is only in posts the user can't see is not suggested")]
+    public async Task Correction_Does_Not_Show_Hidden_Words_Test()
+    {
+        this.Index(1, 10, this.hiddenForum, "Staff", "the acquisition of a company");
+        this.Index(2, 20, this.forumA, "Waiting", "acquisitions", new MessageFlags { IsApproved = false });
+
+        var results = await this.SearchAsync("aquisition");
+
+        results.SearchResults.Should().BeEmpty();
+        results.Corrections.Should().BeNull();
+    }
+
+    [Test]
+    [Description("The index of older versions is moved out of the web root and still works")]
+    public async Task Old_Index_Is_Moved_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "the moved fox");
+        Search.CloseSearchers();
+
+        // another application with the index in its web root
+        var root = Path.Combine(this.webRoot, "old");
+        var oldFolder = Path.Combine(root, "wwwroot", "Search_Data");
+        Directory.CreateDirectory(Path.GetDirectoryName(oldFolder)!);
+        Directory.Move(Path.Combine(this.webRoot, "App_Data", "Search_Data"), oldFolder);
+
+        this.environment.ContentRootPath.Returns(root);
+        this.environment.WebRootPath.Returns(Path.Combine(root, "wwwroot"));
+
+        var search = this.NewSearch();
+
+        search.IndexExists.Should().BeTrue();
+        (await search.SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(1);
+        Directory.Exists(oldFolder).Should().BeFalse();
+        Directory.Exists(Path.Combine(root, "App_Data", "Search_Data")).Should().BeTrue();
+    }
+
+    [Test]
+    [Description("The index stays in the web root if the new folder can't be written")]
+    public async Task Old_Index_Stays_Without_Write_Access_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "the old fox");
+        Search.CloseSearchers();
+
+        var root = Path.Combine(this.webRoot, "readonly");
+        var oldFolder = Path.Combine(root, "wwwroot", "Search_Data");
+        Directory.CreateDirectory(Path.GetDirectoryName(oldFolder)!);
+        Directory.Move(Path.Combine(this.webRoot, "App_Data", "Search_Data"), oldFolder);
+
+        // a file with the name of the folder: it can't be created
+        await File.WriteAllTextAsync(Path.Combine(root, "App_Data"), string.Empty);
+
+        this.environment.ContentRootPath.Returns(root);
+        this.environment.WebRootPath.Returns(Path.Combine(root, "wwwroot"));
+
+        (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(1);
+        Directory.Exists(oldFolder).Should().BeTrue();
+    }
+
+    private Task<SearchGridDataSet> SearchAsync(string term, SearchSortOrder sort = SearchSortOrder.Newest)
+    {
+        return this.NewSearch().SearchAsync(new SearchTopic { SearchTerm = term, PageSize = 10, Sort = sort });
+    }
+
     /// <summary>
     /// Indexes a message like older versions did, without the flags.
     /// </summary>
     private void IndexWithoutFlags(int messageId, int forumId, string text)
     {
-        using var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "Search_Data"));
+        using var directory = Lucene.Net.Store.FSDirectory.Open(Path.Combine(this.webRoot, "App_Data", "Search_Data"));
         using var analyzer = new StandardAnalyzer(LuceneVersion.LUCENE_48);
         using var writer = new IndexWriter(directory, new IndexWriterConfig(LuceneVersion.LUCENE_48, analyzer));
 
@@ -775,10 +1131,49 @@ public class LuceneSearchTests
         writer.Commit();
     }
 
+    [Test]
+    [Description("Instances (of requests and background tasks) writing to the index at the same time don't remove each other's write lock: every post is indexed, no error is logged")]
+    public async Task Concurrent_Writers_Test()
+    {
+        // created up front, the list of the searches to dispose is not thread safe
+        var searches = Enumerable.Range(0, 4).Select(_ => this.NewSearch()).ToList();
+
+        await Task.WhenAll(
+            searches.Select(
+                (search, s) => Task.Run(
+                    async () =>
+                    {
+                        for (var i = 1; i <= 10; i++)
+                        {
+                            var message = this.Message(s * 10 + i, 10 + s, this.forumA, "concurrent", "concurrent fox");
+
+                            if (s % 2 == 0)
+                            {
+                                search.UpdateSearchIndexItem(message, true);
+                            }
+                            else
+                            {
+                                await search.AddSearchIndexAsync([message]);
+                            }
+                        }
+                    })));
+
+        (await this.NewSearch().SearchPagedAsync(0, "concurrent", 0, 100)).Item2.Should().Be(40);
+
+        this.searchLogger.ReceivedCalls()
+            .SelectMany(call => call.GetArguments())
+            .OfType<SpinYaff.Types.Models.EventLog>()
+            .Should().BeEmpty();
+    }
+
+    /// <summary>
+    /// A new search service, after the changes of the instances before are written (by the background worker).
+    /// </summary>
     private Search NewSearch()
     {
         var search = new Search(this.board.Current.ServiceLocator);
-        this.searches.Add(search);
+        search.Optimize();
+
         return search;
     }
 
@@ -788,6 +1183,7 @@ public class LuceneSearchTests
         var message = this.Message(messageId, topicId, forumId, topic, text);
         message.Flags = (flags ?? new MessageFlags { IsHtml = false, IsApproved = true }).BitValue;
         search.AddSearchIndexItem(message);
+        search.Optimize();
         search.Dispose();
     }
 

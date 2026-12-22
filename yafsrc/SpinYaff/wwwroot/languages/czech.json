@@ -17440,6 +17440,10 @@
             "#text": "od"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Pro „{0}“ nebylo nic nalezeno. Zobrazují se výsledky pro „{1}“."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Klíčová slova"
           },
@@ -17498,6 +17502,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Prohledat celé příspěvky nebo jen názvy"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Nejnovější"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Relevance"
           },
           {
             "@tag": "TITLE",

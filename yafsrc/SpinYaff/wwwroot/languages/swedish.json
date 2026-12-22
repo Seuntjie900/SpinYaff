@@ -17440,6 +17440,10 @@
             "#text": "av"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Inga resultat för \"{0}\". Visar resultat för \"{1}\"."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Nyckelord"
           },
@@ -17498,6 +17502,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Sök i hela inlägg eller endast i titlar"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Nyast först"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Relevans"
           },
           {
             "@tag": "TITLE",

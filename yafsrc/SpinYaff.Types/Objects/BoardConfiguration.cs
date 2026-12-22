@@ -266,6 +266,14 @@ public class BoardConfiguration
     public string BackupFolder { get; set; } = "App_Data/Backups";
 
     /// <summary>
+    /// Gets or sets the folder of the search index (relative to the application folder or absolute). It contains the
+    /// texts of all posts, it should not be in the web root.
+    /// ** Defaults to: 'App_Data/Search_Data'  **
+    /// </summary>
+    /// <value>The folder of the search index.</value>
+    public string SearchIndexFolder { get; set; } = "App_Data/Search_Data";
+
+    /// <summary>
     /// SQL Server only: the same backup folder as SQL Server sees it. SQL Server writes the backup file itself,
     /// on its own disk, so this folder must be shared with the application (e.g. a docker volume mounted into
     /// both containers, or the same folder when both run on the same machine). Without this setting the

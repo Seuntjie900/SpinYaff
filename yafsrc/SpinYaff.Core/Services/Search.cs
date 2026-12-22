@@ -35,8 +35,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
 
-using Lucene.Net.Analysis;
-using Lucene.Net.Analysis.Standard;
 using Lucene.Net.Documents;
 using Lucene.Net.Index;
 using Lucene.Net.Queries;
@@ -57,19 +55,15 @@ using SpinYaff.Types.Models;
 using SpinYaff.Types.Objects;
 
 /// <summary>
-/// The YAF Search Functions
+/// The full text search of the posts, a Lucene index in the search index folder. The results only contain the
+/// posts the current user can see.
 /// </summary>
 /// <seealso cref="ISearch" />
 /// <seealso cref="SpinYaff.Types.Interfaces.IHaveServiceLocator" />
 internal class Search : ISearch, IHaveServiceLocator, IDisposable
 {
     /// <summary>
-    /// The write lock file.
-    /// </summary>
-    private const string WriteLockFile = "write.lock";
-
-    /// <summary>
-    /// the Search Version
+    /// The Lucene version of the analyzer and the query parser.
     /// </summary>
     private const LuceneVersion MatchVersion = LuceneVersion.LUCENE_48;
 
@@ -90,33 +84,66 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     private readonly string searchIndexFolder;
 
     /// <summary>
-    /// The standardAnalyzer.
+    /// The fields that are searched without a field in the search (and the name of the author).
     /// </summary>
-    private readonly StandardAnalyzer standardAnalyzer;
+    private readonly static string[] DefaultFields = ["Message", "Topic", "TopicTags"];
 
     /// <summary>
-    /// The indexWriter.
+    /// The maximum number of results without a setting.
     /// </summary>
-    private IndexWriter indexWriter;
+    private const int DefaultHitsLimit = 1000;
 
     /// <summary>
-    /// The searcher manager.
+    /// Words that are shorter are not corrected.
+    /// </summary>
+    private const int MinCorrectionLength = 4;
+
+    /// <summary>
+    /// The maximum number of words of a search that are corrected.
+    /// </summary>
+    private const int MaxCorrections = 5;
+
+    /// <summary>
+    /// How long a writer waits for the lock of the index that another writer holds.
+    /// </summary>
+    private const long WriteLockTimeoutMilliseconds = 10000;
+
+    /// <summary>
+    /// The queues of the changes, one per index folder: the changes of all requests are written by its worker.
+    /// </summary>
+    private readonly static ConcurrentDictionary<string, SearchIndexQueue> Queues = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The searchers of the index folders, shared by all requests: a new reader of the index was opened for every
+    /// search (e.g. the similar topics of every topic page).
+    /// </summary>
+    private readonly static ConcurrentDictionary<string, SharedSearcher> Searchers = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// The time after which a shared searcher checks the index for changes that were not written by this
+    /// application (milliseconds).
+    /// </summary>
+    private const long SearcherCheckInterval = 5000;
+
+    /// <summary>
+    /// The queue of the changes of the index folder.
+    /// </summary>
+    private readonly SearchIndexQueue queue;
+
+    /// <summary>
+    /// The last change of this instance, a search waits for it (it finds what the same request has written).
+    /// </summary>
+    private Task<bool> lastWrite = Task.FromResult(true);
+
+    /// <summary>
+    /// The searcher manager of the last search.
     /// </summary>
     private SearcherManager searcherManager;
 
     /// <summary>
-    /// The write locks of the index folders, shared by all instances of the process. The service is created per
-    /// request and per background task, so several instances can write to the same index at the same time; only one
-    /// index writer can be open on a folder, so each instance writes (opens, uses, commits and closes its writer)
-    /// while it holds the lock of the folder.
+    /// The fields that the similar topics read of every hit, to check if it is shown.
     /// </summary>
-    private static readonly ConcurrentDictionary<string, object> IndexWriteLocks =
-        new(StringComparer.OrdinalIgnoreCase);
-
-    /// <summary>
-    /// The write lock of the search index folder of this instance.
-    /// </summary>
-    private readonly object indexWriteLock;
+    private static readonly HashSet<string> SimilarCheckFields = ["Topic", "ForumId", "Flags"];
 
     /// <summary>
     /// Initializes a new instance of the <see cref="Services.Search" /> class.
@@ -126,16 +153,20 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     {
         this.ServiceLocator = serviceLocator;
 
-        this.standardAnalyzer = new StandardAnalyzer(MatchVersion);
+        var environment = this.Get<IWebHostEnvironment>();
 
-        this.searchIndexFolder = Path.GetFullPath(
-            Path.Combine(this.Get<IWebHostEnvironment>().WebRootPath, "Search_Data"));
+        this.searchIndexFolder = SearchIndexFolder.Get(
+            environment.ContentRootPath,
+            environment.WebRootPath,
+            this.Get<BoardConfiguration>().SearchIndexFolder);
 
-        this.indexWriteLock = IndexWriteLocks.GetOrAdd(this.searchIndexFolder, _ => new object());
+        this.queue = Queues.GetOrAdd(
+            Path.GetFullPath(this.searchIndexFolder),
+            folder => new SearchIndexQueue(() => OpenWriter(folder)));
     }
 
     /// <summary>
-    /// Gets the ServiceLocator.
+    /// Gets the service locator.
     /// </summary>
     public IServiceLocator ServiceLocator { get; }
 
@@ -143,211 +174,181 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     public bool HasOwnIndex => true;
 
     /// <summary>
-    /// Gets the writer, opened when it is needed. Only used while the instance holds <see cref="indexWriteLock"/>:
-    /// the writer is closed before the lock is released, so no other instance of the process has a writer open on
-    /// the folder.
+    /// Gets a value indicating whether the search index exists.
     /// </summary>
-    private IndexWriter Writer
+    public bool IndexExists
     {
         get
         {
-            if (this.indexWriter is { IsClosed: false })
-            {
-                return this.indexWriter;
-            }
+            using var directory = FSDirectory.Open(this.searchIndexFolder);
 
-            // without write access Lucene only reports a "Lock obtain timed out" error
-            this.EnsureSearchIndexFolderIsWritable();
-
-            IndexWriter writer;
-
-            try
-            {
-                writer = this.OpenWriter();
-            }
-            catch (LockObtainFailedException) when (this.RemoveStaleWriteLock())
-            {
-                writer = this.OpenWriter();
-            }
-
-            this.indexWriter = writer;
-
-            return writer;
+            return DirectoryReader.IndexExists(directory);
         }
     }
 
     /// <summary>
-    /// Commits the changes to the search index and closes the writer.
+    /// Gets the language of the board, null if there is no analyzer for it.
+    /// </summary>
+    private string Language => SearchAnalyzer.GetLanguage(this.Get<BoardSettings>().Culture);
+
+    /// <summary>
+    /// Opens a writer of the index (a stale write lock is removed if the lock can't be obtained).
+    /// </summary>
+    /// <param name="folder">The search index folder.</param>
+    /// <returns>The writer.</returns>
+    /// <exception cref="SearchIndexNotWritableException">The search index folder is not writable.</exception>
+    private static IndexWriter OpenWriter(string folder)
+    {
+        // without write access Lucene only reports a "Lock obtain timed out" error
+        EnsureSearchIndexFolderIsWritable(folder);
+
+        // the lock file is not deleted: it is the lock of a writer that is still open (the worker of another process,
+        // e.g. while the application pool is recycled), the native lock of a writer that was not closed ends with
+        // its process
+
+        try
+        {
+            return new IndexWriter(FSDirectory.Open(folder), CreateWriterConfig());
+        }
+        catch (LockObtainFailedException)
+        {
+            var directoryInfo = new DirectoryInfo(folder);
+            var directory = FSDirectory.Open(directoryInfo, new SimpleFSLockFactory(directoryInfo));
+            IndexWriter.Unlock(directory);
+
+            return new IndexWriter(FSDirectory.Open(folder), CreateWriterConfig());
+        }
+    }
+
+    /// <summary>
+    /// The configuration of a writer: the worker opens a writer for a moment, it waits for the lock of another one
+    /// (e.g. of another process) instead of failing at once.
+    /// </summary>
+    /// <returns>The configuration.</returns>
+    private static IndexWriterConfig CreateWriterConfig()
+    {
+        return new IndexWriterConfig(MatchVersion, SearchAnalyzer.Instance) { WriteLockTimeout = WriteLockTimeoutMilliseconds };
+    }
+
+    /// <summary>
+    /// Waits until the changes that are queued now are written to the indexes (when the application stops).
+    /// </summary>
+    /// <param name="timeout">How long to wait at most.</param>
+    /// <returns><see langword="true"/> if all changes are written.</returns>
+    public static bool WaitForPendingWrites(TimeSpan timeout)
+    {
+        return Task.WaitAll([.. Queues.Values.Select(queue => queue.WhenWritten())], timeout);
+    }
+
+    /// <summary>
+    /// Waits until the changes that are queued now (of all requests) are written to the index.
     /// </summary>
     public void Optimize()
     {
-        lock (this.indexWriteLock)
-        {
-            this.CloseWriter(true);
-        }
+        this.queue.WhenWritten().GetAwaiter().GetResult();
     }
 
     /// <summary>
-    /// Clears the search Index.
+    /// Deletes all documents of the search index, waits until it is done.
     /// </summary>
     /// <returns>
-    /// Returns if clearing was successful
+    /// <see langword="true"/> if the index was cleared; <see langword="false"/> if it failed (e.g. the folder is not writable).
     /// </returns>
     public bool ClearSearchIndex()
     {
-        lock (this.indexWriteLock)
-        {
-            try
-            {
-                this.Writer.DeleteAll();
-            }
-            catch (SearchIndexNotWritableException ex)
-            {
-                this.LogNotWritable(ex);
-                return false;
-            }
-            catch (Exception ex)
-            {
-                this.Get<ILogger<Search>>().Log(null, this, ex);
-                this.CloseWriter(false);
-                return false;
-            }
-
-            return this.CloseWriter(true);
-        }
+        return this.Enqueue(writer => writer.DeleteAll()).GetAwaiter().GetResult();
     }
 
     /// <summary>
-    /// Delete Search Index Record by Message Id.
+    /// Deletes the document of a message from the search index (in the background).
     /// </summary>
     /// <param name="messageId">
     /// The message id.
     /// </param>
     public void DeleteSearchIndexRecordByMessageId(int messageId)
     {
-        // remove older index entry
         var searchQuery = new TermQuery(new Term("MessageId", messageId.ToString()));
 
-        this.DeleteDocuments(searchQuery);
+        this.Enqueue(writer => writer.DeleteDocuments(searchQuery));
     }
 
     /// <summary>
-    /// Delete Search Index Record by Topic Id.
+    /// Deletes the documents of all messages of a topic from the search index (in the background).
     /// </summary>
     /// <param name="topicId">
     /// The topic Id.
     /// </param>
     public void DeleteSearchIndexRecordByTopicId(int topicId)
     {
-        // remove older index entry
         var searchQuery = new TermQuery(new Term("TopicId", topicId.ToString()));
 
-        this.DeleteDocuments(searchQuery);
+        this.Enqueue(writer => writer.DeleteDocuments(searchQuery));
     }
 
     /// <summary>
-    /// Adds the search index
+    /// Adds or updates the documents of messages in the search index.
     /// </summary>
     /// <param name="messageList">
-    ///     The message list.
+    ///     The messages.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A task that completes when the messages are written and committed.
     /// </returns>
     public Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
     {
-        // all messages are written with one writer, committed once at the end
-        lock (this.indexWriteLock)
-        {
-            try
-            {
-                messageList.ForEach(this.WriteUpdatedDocument);
-            }
-            catch (SearchIndexNotWritableException ex)
-            {
-                this.LogNotWritable(ex);
-            }
-            finally
-            {
-                this.CloseWriter(true);
-            }
-        }
+        var language = this.Language;
 
-        return Task.CompletedTask;
+        // the documents are created by the worker, one at a time (the caller waits, its services stay available)
+        return this.Enqueue(
+            writer =>
+            {
+                foreach (var message in messageList)
+                {
+                    writer.UpdateDocument(new Term("MessageId", message.MessageId.ToString()), this.CreateDocument(message, language));
+                }
+            });
     }
 
     /// <summary>
-    /// The add search index item.
+    /// Adds the document of a message to the search index. The request doesn't wait for the index: the document is
+    /// written and committed in the background, together with the other changes that are waiting.
     /// </summary>
     /// <param name="message">
     /// The message.
     /// </param>
     public void AddSearchIndexItem(SearchMessage message)
     {
-        lock (this.indexWriteLock)
-        {
-            try
-            {
-                var doc = this.CreateDocument(message);
+        var doc = this.CreateDocument(message, this.Language);
 
-                try
-                {
-                    this.Writer.AddDocument(doc);
-                }
-                catch (OutOfMemoryException)
-                {
-                    this.CloseWriter(false);
-                    this.Writer.AddDocument(doc);
-                }
-            }
-            catch (SearchIndexNotWritableException ex)
-            {
-                this.LogNotWritable(ex);
-            }
-            finally
-            {
-                this.CloseWriter(true);
-            }
-        }
+        this.Enqueue(writer => writer.AddDocument(doc));
     }
 
     /// <summary>
-    /// Updates the Search Index Item or if not found adds it.
+    /// Updates the document of a message in the search index, or adds it if it is not found. The request doesn't
+    /// wait for the index: the document is written and committed in the background.
     /// </summary>
     /// <param name="message">
     /// The message.
     /// </param>
     /// <param name="dispose">
-    /// Not used: the change is always committed and the writer closed, it can't stay open while other instances
-    /// write to the index.
+    /// Not used: every change is committed by the background worker (<see cref="Optimize"/> waits for it).
     /// </param>
     public void UpdateSearchIndexItem(SearchMessage message, bool dispose = false)
     {
-        lock (this.indexWriteLock)
-        {
-            try
-            {
-                this.WriteUpdatedDocument(message);
-            }
-            catch (SearchIndexNotWritableException ex)
-            {
-                this.LogNotWritable(ex);
-            }
-            finally
-            {
-                this.CloseWriter(true);
-            }
-        }
+        var doc = this.CreateDocument(message, this.Language);
+        var term = new Term("MessageId", message.MessageId.ToString());
+
+        this.Enqueue(writer => writer.UpdateDocument(term, doc));
     }
 
     /// <summary>
-    /// Only Get Number of Search Results (Hits)
+    /// Gets the number of messages that match a query (at most 1000), without checking the access of the user.
     /// </summary>
     /// <param name="input">
-    /// The input.
+    /// The query (searched in the message text).
     /// </param>
     /// <returns>
-    /// The <see cref="int"/>.
+    /// The number of hits, 0 if there is no index.
     /// </returns>
     public int CountHits(string input)
     {
@@ -360,51 +361,74 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
 
         try
         {
-            var parser = new QueryParser(MatchVersion, "Message", this.standardAnalyzer);
+            var parser = new QueryParser(MatchVersion, "Message", SearchAnalyzer.Instance);
             var query = ParseQuery(input, parser);
 
             return searcher.Search(query, 1000).TotalHits;
         }
         finally
         {
-            // an acquired searcher keeps the index files open until it is released
             this.searcherManager.Release(searcher);
         }
     }
 
     /// <summary>
-    /// Searches for similar words
+    /// Searches the messages that contain any of the words of a text (e.g. the similar topics of a topic title).
     /// </summary>
     /// <param name="filter">
-    /// The filter.
+    /// The id of the topic whose messages are excluded; empty for none.
     /// </param>
     /// <param name="input">
-    /// The input.
+    /// The text (not query syntax).
     /// </param>
     /// <param name="fieldName">
     /// Name of the field.
     /// </param>
     /// <returns>
-    /// Returns the list of search results.
+    /// The messages the current user can see (at most the maximum of search results of the board).
     /// </returns>
     public List<SearchMessage> SearchSimilar(string filter, string input, string fieldName = "")
     {
-        return input.IsNotSet()
-                   ? []
-                   : this.SearchSimilarIndex(filter, input, fieldName);
+        return this.SearchSimilar(filter, input, fieldName, int.MaxValue);
     }
 
     /// <summary>
-    /// Searches the paged.
+    /// Searches for similar words (the similar topics), at most a number of topics: the search stops when it has
+    /// them.
     /// </summary>
-    /// <param name="forumId">The forum identifier.</param>
-    /// <param name="input">The input.</param>
+    /// <param name="filter">
+    /// The id of the topic whose messages are excluded; empty for none.
+    /// </param>
+    /// <param name="input">
+    /// The text (not query syntax).
+    /// </param>
+    /// <param name="fieldName">
+    /// Name of the field.
+    /// </param>
+    /// <param name="maxResults">
+    /// The maximum number of results.
+    /// </param>
+    /// <returns>
+    /// The messages the current user can see.
+    /// </returns>
+    public List<SearchMessage> SearchSimilar(string filter, string input, string fieldName, int maxResults)
+    {
+        return input.IsNotSet() || maxResults <= 0
+                   ? []
+                   : this.SearchSimilarIndex(filter, input, fieldName, maxResults);
+    }
+
+    /// <summary>
+    /// Searches the messages and returns a page of the results. An error is logged and returns no results.
+    /// </summary>
+    /// <param name="forumId">The id of the forum to search in; 0 for all forums.</param>
+    /// <param name="input">The query.</param>
     /// <param name="pageIndex">Index of the page.</param>
     /// <param name="pageSize">Size of the page.</param>
     /// <param name="fieldName">Name of the field.</param>
     /// <param name="groupByTopic">Only return the latest matching post of each topic.</param>
     /// <returns>
-    /// Returns the search results
+    /// The messages of the page and the number of hits the current user can see.
     /// </returns>
     public async Task<Tuple<List<SearchMessage>, int>> SearchPagedAsync(
         int forumId,
@@ -421,7 +445,9 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
 
         try
         {
-            return await this.SearchIndexAsync(forumId, input, fieldName, pageIndex, pageSize, groupByTopic);
+            var results = await this.SearchIndexAsync(forumId, input, fieldName, pageIndex, pageSize, groupByTopic);
+
+            return Tuple.Create(results.SearchResults, results.TotalRecords);
         }
         catch (Exception exception)
         {
@@ -432,19 +458,57 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Searches the default.
+    /// Searches the messages (the first 1000 results).
     /// </summary>
-    /// <param name="forumId">The forum identifier.</param>
-    /// <param name="input">The input.</param>
+    /// <param name="forumId">The id of the forum to search in; 0 for all forums.</param>
+    /// <param name="input">The query.</param>
     /// <param name="fieldName">Name of the field.</param>
     /// <returns>
-    /// Returns the search results
+    /// The messages and the number of hits the current user can see.
     /// </returns>
     public async Task<Tuple<List<SearchMessage>, int>> SearchDefaultAsync(int forumId, string input, string fieldName = "")
     {
-        return input.IsNotSet()
-                   ? new Tuple<List<SearchMessage>, int>([], 0)
-                   : await this.SearchIndexAsync(forumId, input, fieldName);
+        if (input.IsNotSet())
+        {
+            return new Tuple<List<SearchMessage>, int>([], 0);
+        }
+
+        var results = await this.SearchIndexAsync(forumId, input, fieldName);
+
+        return Tuple.Create(results.SearchResults, results.TotalRecords);
+    }
+
+    /// <summary>
+    /// Searches the messages and returns a page of the results, in the order of the search. If nothing is found the
+    /// misspelled words are corrected. An error is logged and returns no results.
+    /// </summary>
+    /// <param name="searchTopic">The search.</param>
+    /// <returns>
+    /// The messages of the page and the number of hits the current user can see.
+    /// </returns>
+    public async Task<SearchGridDataSet> SearchAsync(SearchTopic searchTopic)
+    {
+        if (searchTopic.SearchTerm.IsSet())
+        {
+            try
+            {
+                return await this.SearchIndexAsync(
+                    searchTopic.ForumId,
+                    searchTopic.SearchTerm,
+                    string.Empty,
+                    searchTopic.Page,
+                    searchTopic.PageSize,
+                    searchTopic.SearchType == SearchResultType.Topics,
+                    searchTopic.Sort,
+                    true);
+            }
+            catch (Exception exception)
+            {
+                this.Get<ILogger<Search>>().Error(exception, "Search Error");
+            }
+        }
+
+        return CreateResults([], 0, searchTopic.Page, searchTopic.PageSize);
     }
 
     /// <summary>
@@ -457,25 +521,56 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Releases unmanaged and - optionally - managed resources.
+    /// Releases the instance: the searchers of the index are shared, they stay open (see <see cref="CloseSearchers"/>).
+    /// The changes of the instance are still written by the background worker.
     /// </summary>
     /// <param name="disposing"><c>true</c> to release both managed and unmanaged resources; <c>false</c> to release only unmanaged resources.</param>
     protected virtual void Dispose(bool disposing)
     {
-        lock (this.indexWriteLock)
+        this.searcherManager = null;
+    }
+
+    /// <summary>
+    /// Closes the shared searchers of all index folders (when the application stops; a search afterwards opens the
+    /// index again). Searches that are running keep their searcher until they are done.
+    /// </summary>
+    public static void CloseSearchers()
+    {
+        foreach (var (folder, shared) in Searchers)
         {
-            this.CloseWriter(true);
+            CloseSearcher(folder, shared);
+        }
+    }
+
+    /// <summary>
+    /// Closes the shared searcher of an index folder.
+    /// </summary>
+    /// <param name="folder">The index folder.</param>
+    /// <param name="shared">The searcher.</param>
+    private static void CloseSearcher(string folder, SharedSearcher shared)
+    {
+        if (!Searchers.TryRemove(new KeyValuePair<string, SharedSearcher>(folder, shared)))
+        {
+            return;
         }
 
-        this.searcherManager?.Dispose();
+        try
+        {
+            shared.Manager.Dispose();
+        }
+        catch (Exception)
+        {
+            // the index files may be gone already
+        }
     }
 
     /// <summary>
     /// Creates the index document for a message.
     /// </summary>
     /// <param name="message">The message.</param>
+    /// <param name="language">The language of the board, null for none.</param>
     /// <returns>Returns the document</returns>
-    private Document CreateDocument(SearchMessage message)
+    private Document CreateDocument(SearchMessage message, string language)
     {
         // hidden content (hide, hide-reply, hide-thanks, group-hide...) is only shown to some users, it is not
         // indexed: otherwise every user could find posts by it and see it in the highlighted part of the result
@@ -486,7 +581,7 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
         var userStyle = message.UserStyle ?? string.Empty;
         var description = message.Description ?? message.Topic ?? string.Empty;
 
-        return
+        Document document =
         [
             new StringField("MessageId", message.MessageId.ToString(), Field.Store.YES),
             new TextField("Message", text ?? string.Empty, Field.Store.YES),
@@ -503,6 +598,22 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
             new TextField("Description", description, Field.Store.YES),
             new TextField("TopicTags", message.TopicTags ?? string.Empty, Field.Store.YES)
         ];
+
+        if (language != null)
+        {
+            document.Add(new TextField(SearchAnalyzer.GetStemField("Message", language), text ?? string.Empty, Field.Store.NO));
+            document.Add(new TextField(SearchAnalyzer.GetStemField("Topic", language), message.Topic ?? string.Empty, Field.Store.NO));
+        }
+
+        var flags = new MessageFlags(message.Flags);
+
+        if (!flags.IsApproved || flags.IsDeleted)
+        {
+            // only found by the moderators of the forum
+            document.Add(new StringField("Hidden", "1", Field.Store.NO));
+        }
+
+        return document;
     }
 
     /// <summary>
@@ -531,7 +642,7 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     /// Gets the highlighted text.
     /// </summary>
     /// <param name="highlighter">The highlighter.</param>
-    /// <param name="analyzer">The analyzer.</param>
+    /// <param name="language">The language of the board, null for none.</param>
     /// <param name="field">The field.</param>
     /// <param name="fieldContent">Content of the field.</param>
     /// <returns>
@@ -539,11 +650,17 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     /// </returns>
     private static string GetHighlight(
         Highlighter highlighter,
-        Analyzer analyzer,
+        string language,
         string field,
         string fieldContent)
     {
-        var stream = analyzer.GetTokenStream(field, new StringReader(fieldContent));
+        var stemField = SearchAnalyzer.GetStemField(field, language);
+
+        using var stream = new SearchHighlightTokenStream(
+            SearchAnalyzer.Instance,
+            stemField == null ? [field] : [field, stemField],
+            fieldContent);
+
         return highlighter.GetBestFragments(stream, fieldContent, 20, ".");
     }
 
@@ -587,20 +704,41 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <param name="searcher">The searcher.</param>
     /// <param name="hits">The hits.</param>
     /// <param name="userAccessList">The user access list.</param>
+    /// <param name="maxResults">The maximum number of results.</param>
     /// <returns>
     /// Returns the search list
     /// </returns>
     private List<SearchMessage> MapSearchToDataList(
         IndexSearcher searcher,
         IEnumerable<ScoreDoc> hits,
-        List<VAccess> userAccessList)
+        List<VAccess> userAccessList,
+        int maxResults)
     {
-        var results = hits.Select(hit => this.MapSearchDocumentToData(searcher.Doc(hit.Doc), userAccessList))
-            .ToList();
+        // the hits are posts, the result has the first post of each topic: a post of a topic that is already in the
+        // result is skipped before its links are built (the similar topics of every topic page read up to
+        // ReturnSearchMax hits, 1000, and built two links for each)
+        var results = new List<SearchMessage>();
+        var topics = new HashSet<string>();
 
-        return results.Count != 0
-                   ? [.. results.Where(item => item != null).GroupBy(x => x.Topic).Select(y => y.FirstOrDefault())]
-                   : [];
+        foreach (var docId in hits.Select(hit => hit.Doc))
+        {
+            // the fields of the check only, not the text of the post
+            var fields = searcher.Doc(docId, SimilarCheckFields);
+
+            if (!CanSeeDocument(fields, userAccessList) || !topics.Add(HttpUtility.HtmlEncode(fields.Get("Topic"))))
+            {
+                continue;
+            }
+
+            results.Add(this.MapSearchDocumentToData(searcher.Doc(docId), userAccessList));
+
+            if (results.Count >= maxResults)
+            {
+                break;
+            }
+        }
+
+        return results;
     }
 
     /// <summary>
@@ -667,70 +805,69 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Adds the document of the message to the index or replaces its document, with a new writer if the first
-    /// attempt fails. The caller holds <see cref="indexWriteLock"/> and closes the writer.
-    /// </summary>
-    /// <param name="message">
-    ///     The message.
-    /// </param>
-    private void WriteUpdatedDocument(SearchMessage message)
-    {
-        var doc = this.CreateDocument(message);
-
-        try
-        {
-            this.Writer.UpdateDocument(
-                new Term("MessageId", message.MessageId.ToString()),
-                doc,
-                this.standardAnalyzer);
-        }
-        catch (Exception ex) when (ex is not SearchIndexNotWritableException)
-        {
-            this.Get<ILogger<Search>>().Log(null, this, ex);
-            this.CloseWriter(false);
-            this.Writer.UpdateDocument(
-                new Term("MessageId", message.MessageId.ToString()),
-                doc,
-                this.standardAnalyzer);
-        }
-    }
-
-    /// <summary>
-    /// The get searcher.
+    /// Creates a new searcher manager of the index folder and acquires a searcher (release it with the searcher
+    /// manager), after the changes of this instance are written.
     /// </summary>
     /// <returns>
-    /// The <see cref="IndexSearcher"/>.
+    /// The searcher, or <see langword="null"/> if there is no index.
     /// </returns>
     private IndexSearcher GetSearcher()
     {
-        if (!DirectoryReader.IndexExists(FSDirectory.Open(this.searchIndexFolder)))
+        // a request finds what it has written itself (e.g. the post it has just saved)
+        this.lastWrite.GetAwaiter().GetResult();
+
+        for (var attempt = 0; attempt < 2; attempt++)
         {
-            return null;
+            // read before the refresh: a batch that is written during the refresh is read by the next search
+            var commits = this.queue.Commits;
+
+            if (!Searchers.TryGetValue(this.searchIndexFolder, out var shared))
+            {
+                if (!DirectoryReader.IndexExists(FSDirectory.Open(this.searchIndexFolder)))
+                {
+                    return null;
+                }
+
+                lock (Searchers)
+                {
+                    shared = Searchers.GetOrAdd(
+                        this.searchIndexFolder,
+                        folder => new SharedSearcher(new SearcherManager(FSDirectory.Open(folder), null), commits));
+                }
+            }
+
+            try
+            {
+                shared.Refresh(commits);
+
+                this.searcherManager = shared.Manager;
+
+                return shared.Manager.Acquire();
+            }
+            catch (Exception ex) when (ex is IOException or ObjectDisposedException)
+            {
+                // the index was removed or the searcher closed: open it again
+                CloseSearcher(this.searchIndexFolder, shared);
+            }
         }
 
-        this.searcherManager?.Dispose();
-
-        this.searcherManager = this.indexWriter is { IsClosed: false }
-                                   ? new SearcherManager(this.indexWriter, false, null)
-                                   : new SearcherManager(FSDirectory.Open(this.searchIndexFolder), null);
-
-        this.searcherManager.MaybeRefreshBlocking();
-
-        return this.searcherManager.Acquire();
+        return null;
     }
 
     /// <summary>
     /// Maps the search document to data.
     /// </summary>
     /// <param name="highlighter">The highlighter.</param>
-    /// <param name="analyzer">The analyzer.</param>
+    /// <param name="language">
+    /// The language of the board, null for none.
+    /// </param>
     /// <param name="doc">The document (one the user can see).</param>
     /// <returns>
     /// Returns the Search Message
     /// </returns>
     private async Task<SearchMessage> MapSearchDocumentToDataAsync(
         Highlighter highlighter,
-        Analyzer analyzer,
+        string language,
         Document doc)
     {
         var flags = doc.Get("Flags").ToType<int>();
@@ -739,7 +876,7 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
 
         try
         {
-            message = GetHighlight(highlighter, analyzer, "Message", message);
+            message = GetHighlight(highlighter, language, "Message", message);
         }
         catch (Exception)
         {
@@ -769,7 +906,7 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
 
         try
         {
-            topic = ReplaceHighlightMarkers(GetHighlight(highlighter, analyzer, "Topic", encodedTopic));
+            topic = ReplaceHighlightMarkers(GetHighlight(highlighter, language, "Topic", encodedTopic));
         }
         catch (Exception)
         {
@@ -857,72 +994,32 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     }
 
     /// <summary>
-    /// Maps the search to data list.
-    /// </summary>
-    /// <param name="highlighter">The highlighter.</param>
-    /// <param name="analyzer">The analyzer.</param>
-    /// <param name="searcher">The searcher.</param>
-    /// <param name="hits">The hits.</param>
-    /// <param name="pageIndex">Index of the page.</param>
-    /// <param name="pageSize">Size of the page.</param>
-    /// <param name="userAccessList">The user access list.</param>
-    /// <param name="groupByTopic">Only return the latest matching post of each topic.</param>
-    /// <returns>
-    /// Returns the search list of the page and the number of hits the user can see
-    /// </returns>
-    private async Task<Tuple<List<SearchMessage>, int>> MapSearchToDataListAsync(
-        Highlighter highlighter,
-        Analyzer analyzer,
-        IndexSearcher searcher,
-        IEnumerable<ScoreDoc> hits,
-        int pageIndex,
-        int pageSize,
-        List<VAccess> userAccessList,
-        bool groupByTopic)
-    {
-        // only the hits the user can see are counted (and paged), only the page is formatted
-        var visible = hits.Select(hit => searcher.Doc(hit.Doc)).Where(doc => CanSeeDocument(doc, userAccessList))
-            .OrderByDescending(doc => doc.Get("MessageId").ToType<int>()).ToList();
-
-        if (groupByTopic)
-        {
-            // the hits are sorted newest first, the latest post of each topic stays
-            visible = [.. visible.DistinctBy(doc => doc.Get("TopicId"))];
-        }
-
-        var results = new List<SearchMessage>();
-
-        foreach (var doc in visible.Skip(pageSize * pageIndex).Take(pageSize))
-        {
-            results.Add(await this.MapSearchDocumentToDataAsync(highlighter, analyzer, doc));
-        }
-
-        return new Tuple<List<SearchMessage>, int>(results, visible.Count);
-    }
-
-    /// <summary>
     /// Searches the index.
     /// </summary>
-    /// <param name="forumId">The forum identifier.</param>
-    /// <param name="searchQuery">The search query.</param>
-    /// <param name="searchField">The search field.</param>
+    /// <param name="forumId">The id of the forum to search in; 0 for all forums.</param>
+    /// <param name="searchQuery">The query.</param>
+    /// <param name="searchField">The field that is searched, empty for all.</param>
     /// <param name="pageIndex">Index of the page.</param>
     /// <param name="pageSize">Size of the page.</param>
-    /// <param name="groupByTopic">Only return the latest matching post of each topic.</param>
+    /// <param name="groupByTopic">Only return the first matching post of each topic.</param>
+    /// <param name="sortOrder">The order of the results.</param>
+    /// <param name="correct">Correct misspelled words if nothing is found.</param>
     /// <returns>
-    /// Returns the Search results
+    /// The messages of the page and the number of hits the current user can see.
     /// </returns>
-    private async Task<Tuple<List<SearchMessage>, int>> SearchIndexAsync(
+    private async Task<SearchGridDataSet> SearchIndexAsync(
         int forumId,
         string searchQuery,
         string searchField = "",
         int pageIndex = 0,
         int pageSize = 1000,
-        bool groupByTopic = false)
+        bool groupByTopic = false,
+        SearchSortOrder sortOrder = SearchSortOrder.Newest,
+        bool correct = false)
     {
         if (searchQuery.Replace("*", string.Empty).Replace("?", string.Empty).IsNotSet())
         {
-            return new Tuple<List<SearchMessage>, int>([], 0);
+            return CreateResults([], 0, pageIndex, pageSize);
         }
 
         // Insert forum access here
@@ -934,129 +1031,313 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
             userAccessList = userAccessList.FindAll(v => v.ForumID == forumId);
         }
 
+        if (!userAccessList.Exists(access => access.ReadAccess > 0))
+        {
+            return CreateResults([], 0, pageIndex, pageSize);
+        }
+
+        var filter = CreateAccessFilter(userAccessList);
+
         var searcher = this.GetSearcher();
 
         if (searcher == null)
         {
-            return new Tuple<List<SearchMessage>, int>([], 0);
+            return CreateResults([], 0, pageIndex, pageSize);
         }
 
-        var hitsLimit = this.Get<BoardSettings>().ReturnSearchMax;
-
-        if (hitsLimit == 0)
+        try
         {
-            hitsLimit = pageSize;
-        }
+            var settings = this.Get<BoardSettings>();
 
-        var analyzer = new StandardAnalyzer(MatchVersion);
+            var authorField = settings.EnableDisplayName ? "AuthorDisplay" : "Author";
+            string[] fields = searchField.IsSet() ? [searchField] : [.. DefaultFields, authorField];
 
-        var formatter = new SimpleHTMLFormatter(HighlightStart.ToString(), HighlightEnd.ToString());
-        var fragmenter = new SimpleFragmenter(hitsLimit);
+            var hitsLimit = settings.ReturnSearchMax;
 
-        QueryScorer scorer;
-
-        // search by single field
-        if (searchField.IsSet())
-        {
-            var parser = new QueryParser(MatchVersion, searchField, analyzer);
-            var query = ParseQuery(searchQuery, parser);
-            scorer = new QueryScorer(query);
-
-            var hits = searcher.Search(query, hitsLimit).ScoreDocs;
-
-            var highlighter = new Highlighter(formatter, scorer) { TextFragmenter = fragmenter };
-
-            var results = await this.MapSearchToDataListAsync(
-                highlighter,
-                analyzer,
-                searcher,
-                hits,
-                pageIndex,
-                pageSize,
-                userAccessList,
-                groupByTopic);
-
-            analyzer.Dispose();
-
-            this.searcherManager.Release(searcher);
-
-            return results;
-        }
-        else
-        {
-            var parser = new MultiFieldQueryParser(
-                MatchVersion,
-                [
-                    "Message", "Topic",
-                        this.Get<BoardSettings>().EnableDisplayName ? "AuthorDisplay" : "Author", "TopicTags"
-                ],
-                analyzer);
-
-            var query = ParseQuery(searchQuery, parser);
-            scorer = new QueryScorer(query);
-
-            // sort by date
-            var sort = new Sort(new SortField("MessageId", StringInt32Parser.Instance, true));
-
-            var fil = new BooleanFilter();
-
-            // search this forum
-            if (forumId > 0)
+            if (hitsLimit == 0)
             {
-                fil.Add(new FilterClause(new TermsFilter(new Term("ForumId", forumId.ToString())), Occur.SHOULD));
+                hitsLimit = pageSize;
             }
-            else
+
+            var parser = new SearchQueryParser(fields, this.Language);
+            var query = ParseQuery(searchQuery, parser);
+
+            var visible = FindVisible(searcher, query, filter, hitsLimit, sortOrder, userAccessList);
+
+            Dictionary<string, string> corrections = null;
+
+            if (correct && visible.Count == 0)
             {
-                // filter user access
-                if (userAccessList.HasItems())
+                corrections = this.FindCorrections(searcher, parser.Words, fields, filter);
+
+                if (corrections.Count > 0)
                 {
-                    userAccessList.Where(a => a.ReadAccess == 0).ForEach(
-                        access => fil.Add(
-                            new FilterClause(
-                                new TermsFilter(new Term("ForumId", access.ForumID.ToString())),
-                                Occur.MUST_NOT)));
+                    query = ParseQuery(CorrectQuery(searchQuery, corrections), new SearchQueryParser(fields, this.Language));
+                    visible = FindVisible(searcher, query, filter, hitsLimit, sortOrder, userAccessList);
                 }
             }
 
-            var hits = searcher.Search(query, fil.Any() ? fil : null, hitsLimit, sort).ScoreDocs;
+            if (groupByTopic)
+            {
+                // the first post of each topic stays (the latest or the best match)
+                visible = [.. visible.DistinctBy(doc => doc.Get("TopicId"))];
+            }
 
-            var highlighter = new Highlighter(formatter, scorer) { TextFragmenter = fragmenter };
+            var highlighter = new Highlighter(
+                                  new SimpleHTMLFormatter(HighlightStart.ToString(), HighlightEnd.ToString()),
+                                  new QueryScorer(query)) { TextFragmenter = new SimpleFragmenter(hitsLimit) };
 
-            var results = await this.MapSearchToDataListAsync(
-                highlighter,
-                analyzer,
-                searcher,
-                hits,
-                pageIndex,
-                pageSize,
-                userAccessList,
-                groupByTopic);
+            var messages = new List<SearchMessage>();
 
-            this.searcherManager.Release(searcher);
+            // only the page is formatted
+            foreach (var doc in visible.Skip(pageSize * pageIndex).Take(pageSize))
+            {
+                messages.Add(await this.MapSearchDocumentToDataAsync(highlighter, this.Language, doc));
+            }
+
+            var results = CreateResults(messages, visible.Count, pageIndex, pageSize);
+
+            if (visible.Count > 0 && corrections is { Count: > 0 })
+            {
+                results.Corrections = corrections;
+            }
 
             return results;
+        }
+        finally
+        {
+            this.searcherManager.Release(searcher);
         }
     }
 
     /// <summary>
-    /// Searches for similar words
+    /// Creates the results of a search.
+    /// </summary>
+    /// <param name="messages">The messages of the page.</param>
+    /// <param name="total">The number of all results.</param>
+    /// <param name="pageIndex">Index of the page.</param>
+    /// <param name="pageSize">Size of the page.</param>
+    /// <returns>The results.</returns>
+    private static SearchGridDataSet CreateResults(List<SearchMessage> messages, int total, int pageIndex, int pageSize)
+    {
+        return new SearchGridDataSet
+               {
+                   PageNumber = pageIndex, TotalRecords = total, PageSize = pageSize, SearchResults = messages
+               };
+    }
+
+    /// <summary>
+    /// Finds the posts the user can see.
+    /// </summary>
+    /// <param name="searcher">The searcher.</param>
+    /// <param name="query">The query.</param>
+    /// <param name="filter">The filter, see <see cref="CreateAccessFilter"/>.</param>
+    /// <param name="hitsLimit">The maximum number of results.</param>
+    /// <param name="sortOrder">The order of the results.</param>
+    /// <param name="userAccessList">The access of the user.</param>
+    /// <returns>The documents.</returns>
+    private static List<Document> FindVisible(
+        IndexSearcher searcher,
+        Query query,
+        Filter filter,
+        int hitsLimit,
+        SearchSortOrder sortOrder,
+        List<VAccess> userAccessList)
+    {
+        var newest = new SortField("MessageId", StringInt32Parser.Instance, true);
+        var sort = sortOrder == SearchSortOrder.Relevance ? new Sort(SortField.FIELD_SCORE, newest) : new Sort(newest);
+
+        // checked again: documents of older versions don't have the field of the hidden posts
+        return
+        [
+            .. searcher.Search(query, filter, hitsLimit, sort).ScoreDocs.Select(hit => searcher.Doc(hit.Doc))
+                .Where(doc => CanSeeDocument(doc, userAccessList))
+        ];
+    }
+
+    /// <summary>
+    /// Creates the filter of the posts the user can see: the maximum number of results only counts these.
+    /// </summary>
+    /// <param name="userAccessList">The access of the user (at least one forum can be read).</param>
+    /// <returns>The filter.</returns>
+    private static BooleanFilter CreateAccessFilter(List<VAccess> userAccessList)
+    {
+        var readable = ForumTerms(userAccessList.Where(access => access.ReadAccess > 0));
+
+        // the posts that are not approved or deleted are only for the moderators of the forum
+        var hidden = new BooleanFilter { new FilterClause(new TermsFilter(new Term("Hidden", "1")), Occur.MUST) };
+        var moderated = ForumTerms(userAccessList.Where(access => access.ModeratorAccess > 0));
+
+        if (moderated.Count > 0)
+        {
+            hidden.Add(new FilterClause(new TermsFilter(moderated), Occur.MUST_NOT));
+        }
+
+        return
+        [
+            new FilterClause(new TermsFilter(readable), Occur.MUST),
+            new FilterClause(hidden, Occur.MUST_NOT)
+        ];
+    }
+
+    /// <summary>
+    /// Gets the terms of forums.
+    /// </summary>
+    /// <param name="forums">The access to the forums.</param>
+    /// <returns>The terms.</returns>
+    private static List<Term> ForumTerms(IEnumerable<VAccess> forums)
+    {
+        return [.. forums.Select(access => new Term("ForumId", access.ForumID.ToString()))];
+    }
+
+    /// <summary>
+    /// Finds the corrections of the words that are in no post the user can see: the most similar word that is in one
+    /// (a word that is only in hidden posts is never shown).
+    /// </summary>
+    /// <param name="searcher">The searcher.</param>
+    /// <param name="words">The words of the search.</param>
+    /// <param name="fields">The fields that are searched.</param>
+    /// <param name="filter">The filter of the posts the user can see.</param>
+    /// <returns>The words and their corrections.</returns>
+    private Dictionary<string, string> FindCorrections(
+        IndexSearcher searcher,
+        IEnumerable<string> words,
+        string[] fields,
+        Filter filter)
+    {
+        var corrections = new Dictionary<string, string>();
+
+        foreach (var word in words.Where(word => word.Length >= MinCorrectionLength && word.All(char.IsLetter))
+                     .Take(MaxCorrections))
+        {
+            if (IsFound(word))
+            {
+                continue;
+            }
+
+            var correction = FindSimilarWords(searcher.IndexReader, word).Find(IsFound);
+
+            if (correction != null)
+            {
+                corrections[word] = correction;
+            }
+        }
+
+        return corrections;
+
+        bool IsFound(string word)
+        {
+            var query = new SearchQueryParser(fields, this.Language).Parse(QueryParserBase.Escape(word));
+
+            return searcher.Search(query, filter, 1).TotalHits > 0;
+        }
+    }
+
+    /// <summary>
+    /// Finds similar words in the index (the first letter is the same).
+    /// </summary>
+    /// <param name="reader">The reader.</param>
+    /// <param name="word">The word.</param>
+    /// <returns>The words, the most similar and most frequent first.</returns>
+    private static List<string> FindSimilarWords(IndexReader reader, string word)
+    {
+        var candidates = new Dictionary<string, (float Similarity, int Count)>();
+
+        foreach (var field in new[] { "Topic", "Message" })
+        {
+            var terms = MultiFields.GetTerms(reader, field);
+
+            if (terms == null)
+            {
+                continue;
+            }
+
+            var similar = new FuzzyTermsEnum(
+                terms,
+                new AttributeSource(),
+                new Term(field, word),
+                word.Length < 6 ? 1 : 2,
+                1,
+                true);
+
+            while (similar.MoveNext())
+            {
+                var text = similar.Term.Utf8ToString();
+                var similarity = similar.Attributes.AddAttribute<IBoostAttribute>().Boost;
+                var count = candidates.TryGetValue(text, out var known) ? known.Count : 0;
+
+                candidates[text] = (similarity, count + similar.DocFreq);
+            }
+        }
+
+        return
+        [
+            .. candidates.Where(candidate => candidate.Key != word)
+                .OrderByDescending(candidate => candidate.Value.Similarity)
+                .ThenByDescending(candidate => candidate.Value.Count)
+                .Take(10).Select(candidate => candidate.Key)
+        ];
+    }
+
+    /// <summary>
+    /// Replaces the corrected words in a search (not the names of the fields).
+    /// </summary>
+    /// <param name="searchQuery">The search.</param>
+    /// <param name="corrections">The words and their corrections.</param>
+    /// <returns>The corrected search.</returns>
+    private static string CorrectQuery(string searchQuery, Dictionary<string, string> corrections)
+    {
+        var result = new StringBuilder(searchQuery.Length);
+        var i = 0;
+
+        while (i < searchQuery.Length)
+        {
+            var end = i;
+
+            while (end < searchQuery.Length && char.IsLetterOrDigit(searchQuery[end]))
+            {
+                end++;
+            }
+
+            if (end == i)
+            {
+                result.Append(searchQuery[i++]);
+                continue;
+            }
+
+            var word = searchQuery[i..end];
+            var isField = end < searchQuery.Length && searchQuery[end] == ':';
+
+            result.Append(isField ? word : corrections.GetValueOrDefault(word.ToLowerInvariant(), word));
+            i = end;
+        }
+
+        return result.ToString();
+    }
+
+    /// <summary>
+    /// Searches the messages that contain any of the words of a text.
     /// </summary>
     /// <param name="filter">
-    /// The filter.
+    /// The id of the topic whose messages are excluded; empty for none.
     /// </param>
     /// <param name="searchQuery">
-    /// The search query.
+    /// The text (not query syntax).
     /// </param>
     /// <param name="searchField">
     /// The search field.
     /// </param>
+    /// <param name="maxResults">
+    /// The maximum number of results.
+    /// </param>
     /// <returns>
-    /// Returns the Search results
+    /// The messages the current user can see.
     /// </returns>
     private List<SearchMessage> SearchSimilarIndex(
         string filter,
         string searchQuery,
-        string searchField)
+        string searchField,
+        int maxResults)
     {
         if (searchQuery.Replace("*", string.Empty).Replace("?", string.Empty).IsNotSet())
         {
@@ -1066,6 +1347,13 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
         // Insert forum access here
         var userAccessList = this.GetRepository<VAccess>().Get(v => v.UserID == BoardContext.Current.PageUserID);
 
+        if (!userAccessList.Exists(access => access.ReadAccess > 0))
+        {
+            return [];
+        }
+
+        var accessFilter = CreateAccessFilter(userAccessList);
+
         var searcher = this.GetSearcher();
 
         if (searcher == null)
@@ -1073,140 +1361,77 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
             return [];
         }
 
-        var booleanFilter = new BooleanFilter
-                                {
-                                    new FilterClause(new TermsFilter(new Term("TopicId", filter)), Occur.MUST_NOT)
-                                };
-
-        var hitsLimit = this.Get<BoardSettings>().ReturnSearchMax;
-
-        // the input is a plain topic title, not query syntax: build the (OR) query from the analyzed
-        // words directly. The QueryParser would throw a ParseException for special characters (e.g. the
-        // ':' in a time) and always throws an internal IOException ("read past eof") on every topic view
-        var query = new QueryBuilder(this.standardAnalyzer).CreateBooleanQuery(searchField, searchQuery);
-
-        if (query == null)
+        try
         {
-            // only stop words
+            if (filter.IsSet())
+            {
+                accessFilter.Add(new FilterClause(new TermsFilter(new Term("TopicId", filter)), Occur.MUST_NOT));
+            }
+
+            var hitsLimit = this.Get<BoardSettings>().ReturnSearchMax;
+
+            if (hitsLimit == 0)
+            {
+                hitsLimit = DefaultHitsLimit;
+            }
+
+            // the input is a plain topic title, not query syntax: build the (OR) query from the analyzed
+            // words directly. The QueryParser would throw a ParseException for special characters (e.g. the
+            // ':' in a time) and always throws an internal IOException ("read past eof") on every topic view
+            var builder = new QueryBuilder(SearchAnalyzer.Instance);
+            var query = builder.CreateBooleanQuery(searchField, searchQuery);
+
+            if (query == null)
+            {
+                // only stop words
+                return [];
+            }
+
+            // also the topics with other forms of the words
+            var stemField = SearchAnalyzer.GetStemField(searchField, this.Language);
+
+            if (stemField != null && builder.CreateBooleanQuery(stemField, searchQuery) is { } stemQuery)
+            {
+                query = new BooleanQuery(true) { { query, Occur.SHOULD }, { stemQuery, Occur.SHOULD } };
+            }
+
+            var hits = searcher.Search(query, accessFilter, hitsLimit).ScoreDocs;
+
+            return this.MapSearchToDataList(searcher, hits, userAccessList, maxResults);
+        }
+        finally
+        {
             this.searcherManager.Release(searcher);
-            return [];
-        }
-
-        var hits = filter.IsSet()
-                       ? searcher.Search(query, booleanFilter, hitsLimit).ScoreDocs
-                       : searcher.Search(query, hitsLimit).ScoreDocs;
-
-        var results = this.MapSearchToDataList(searcher, hits, userAccessList);
-
-        this.searcherManager.Release(searcher);
-
-        return results;
-    }
-
-    /// <summary>
-    /// Opens a writer on the search index folder.
-    /// </summary>
-    /// <returns>Returns the writer</returns>
-    private IndexWriter OpenWriter()
-    {
-        var indexConfig = new IndexWriterConfig(MatchVersion, this.standardAnalyzer);
-
-        return new IndexWriter(FSDirectory.Open(this.searchIndexFolder), indexConfig);
-    }
-
-    /// <summary>
-    /// Removes the write lock of the index when it is stale: left by a process that ended without closing its writer.
-    /// The lock of a live writer (of another process: the writers of this process are closed before the
-    /// <see cref="indexWriteLock"/> is released) is kept open by it and can't be deleted.
-    /// </summary>
-    /// <returns>Returns if the writer can be opened again: the lock was stale or is gone</returns>
-    private bool RemoveStaleWriteLock()
-    {
-        var lockFile = Path.Combine(this.searchIndexFolder, WriteLockFile);
-
-        try
-        {
-            if (File.Exists(lockFile))
-            {
-                File.Delete(lockFile);
-
-                this.Get<ILogger<Search>>().Warn($"Removed the stale write lock of the search index \"{lockFile}\".");
-            }
-
-            return true;
-        }
-        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
-        {
-            // the lock is held by a writer of another process
-            return false;
         }
     }
 
     /// <summary>
-    /// Closes the writer, if one is open, and releases its write lock. The caller holds <see cref="indexWriteLock"/>.
+    /// Queues a change of the index, an error is logged.
     /// </summary>
-    /// <param name="commit">Commit the changes first.</param>
-    /// <returns>Returns if the changes were committed and the writer closed without an error</returns>
-    private bool CloseWriter(bool commit)
+    /// <param name="write">Writes the change.</param>
+    /// <returns>A task that completes when the change is committed (<see langword="true"/>) or failed.</returns>
+    private Task<bool> Enqueue(Action<IndexWriter> write)
     {
-        var writer = this.indexWriter;
-        this.indexWriter = null;
+        // the logger of the request, the worker writes after the request has ended
+        var logger = this.Get<ILogger<Search>>();
 
-        if (writer is not { IsClosed: false })
-        {
-            return true;
-        }
-
-        try
-        {
-            if (commit)
+        var task = this.queue.Enqueue(
+            write,
+            ex =>
             {
-                writer.Commit();
-            }
+                if (ex is SearchIndexNotWritableException)
+                {
+                    logger.Error(ex, ex.Message);
+                }
+                else
+                {
+                    logger.Log(null, this, ex);
+                }
+            });
 
-            writer.Dispose(true);
+        this.lastWrite = task;
 
-            return true;
-        }
-        catch (Exception ex)
-        {
-            this.Get<ILogger<Search>>().Log(null, this, ex);
-
-            try
-            {
-                // drops the changes and releases the write lock, so the next writer can be opened
-                writer.Rollback();
-            }
-            catch (Exception)
-            {
-                // the writer is closed already
-            }
-
-            return false;
-        }
-    }
-
-    /// <summary>
-    /// Deletes the documents matching the query from the search index.
-    /// </summary>
-    /// <param name="query">The query.</param>
-    private void DeleteDocuments(Query query)
-    {
-        lock (this.indexWriteLock)
-        {
-            try
-            {
-                this.Writer.DeleteDocuments(query);
-            }
-            catch (SearchIndexNotWritableException ex)
-            {
-                this.LogNotWritable(ex);
-            }
-            finally
-            {
-                this.CloseWriter(true);
-            }
-        }
+        return task;
     }
 
     /// <summary>
@@ -1215,14 +1440,14 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     /// <exception cref="SearchIndexNotWritableException">
     /// The folder can't be created or written by the user the forum runs as.
     /// </exception>
-    private void EnsureSearchIndexFolderIsWritable()
+    internal static void EnsureSearchIndexFolderIsWritable(string searchIndexFolder)
     {
         try
         {
-            System.IO.Directory.CreateDirectory(this.searchIndexFolder);
+            System.IO.Directory.CreateDirectory(searchIndexFolder);
 
             // the index writer creates the write lock and the index files in the folder
-            var testFile = Path.Combine(this.searchIndexFolder, $"write-test-{Guid.NewGuid():N}.tmp");
+            var testFile = Path.Combine(searchIndexFolder, $"write-test-{Guid.NewGuid():N}.tmp");
 
             using (new FileStream(testFile, FileMode.CreateNew, FileAccess.Write, FileShare.None, 1, FileOptions.DeleteOnClose))
             {
@@ -1232,18 +1457,9 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
         catch (Exception ex) when (ex is UnauthorizedAccessException or IOException)
         {
             throw new SearchIndexNotWritableException(
-                $"The search index folder \"{this.searchIndexFolder}\" cannot be written by the user \"{Environment.UserName}\" the forum runs as ({ex.Message}). Grant this user write access to the folder (and to its parent folder, if the folder does not exist yet). Until then new and changed posts are not added to the search index.",
+                $"The search index folder \"{searchIndexFolder}\" cannot be written by the user \"{Environment.UserName}\" the forum runs as ({ex.Message}). Grant this user write access to the folder (and to its parent folder, if the folder does not exist yet). Until then new and changed posts are not added to the search index.",
                 ex);
         }
-    }
-
-    /// <summary>
-    /// Logs that the search index could not be updated, because its folder is not writable.
-    /// </summary>
-    /// <param name="exception">The exception.</param>
-    private void LogNotWritable(SearchIndexNotWritableException exception)
-    {
-        this.Get<ILogger<Search>>().Error(exception, exception.Message);
     }
 
     /// <summary>
@@ -1275,6 +1491,51 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
         public TermsEnum GetTermsEnum(Terms terms)
         {
             return terms.GetEnumerator();
+        }
+    }
+
+    /// <summary>
+    /// The searcher of an index folder that all requests share. It is refreshed when the queue of the folder has
+    /// written a batch, and every few seconds for changes of others (reading the generation of the index costs
+    /// about as much as a search).
+    /// </summary>
+    /// <param name="manager">The searcher manager.</param>
+    /// <param name="commits">The number of batches the queue had written when the searcher was opened.</param>
+    private sealed class SharedSearcher(SearcherManager manager, long commits)
+    {
+        /// <summary>
+        /// The number of batches of the queue that the searcher reads.
+        /// </summary>
+        private long commits = commits;
+
+        /// <summary>
+        /// The time of the last refresh (<see cref="Environment.TickCount64"/>).
+        /// </summary>
+        private long refreshed = Environment.TickCount64;
+
+        /// <summary>
+        /// Gets the searcher manager.
+        /// </summary>
+        public SearcherManager Manager { get; } = manager;
+
+        /// <summary>
+        /// Refreshes the searcher if the queue has written since the last refresh, or after the check interval.
+        /// </summary>
+        /// <param name="queueCommits">The number of batches the queue has written.</param>
+        public void Refresh(long queueCommits)
+        {
+            var now = Environment.TickCount64;
+
+            if (queueCommits == Interlocked.Read(ref this.commits)
+                && now - Interlocked.Read(ref this.refreshed) < SearcherCheckInterval)
+            {
+                return;
+            }
+
+            this.Manager.MaybeRefreshBlocking();
+
+            Interlocked.Exchange(ref this.commits, queueCommits);
+            Interlocked.Exchange(ref this.refreshed, now);
         }
     }
 }
