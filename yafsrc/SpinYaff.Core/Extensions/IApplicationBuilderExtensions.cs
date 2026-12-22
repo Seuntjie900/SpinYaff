@@ -34,12 +34,14 @@ using Microsoft.AspNetCore.Rewrite;
 using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 
 using UAParser.Extensions;
 
 using SpinYaff.Core.Extensibility;
 using SpinYaff.Core.Middleware;
+using SpinYaff.Core.Services;
 using SpinYaff.Types;
 using SpinYaff.Types.Objects;
 
@@ -120,6 +122,8 @@ public static class IApplicationBuilderExtensions
 
             SetConfig(serviceLocator.Get<BoardConfiguration>());
 
+            WriteSearchIndexOnStop(app);
+
             app.UseMiddleware<InitializeDb>();
 
             app.Use(
@@ -193,6 +197,8 @@ public static class IApplicationBuilderExtensions
             var area = boardConfiguration.Area;
 
             SetConfig(boardConfiguration);
+
+            WriteSearchIndexOnStop(app);
 
             isForumRequest ??= context => YafRequestMatcher.IsYafRequest(context, area);
 
@@ -278,6 +284,20 @@ public static class IApplicationBuilderExtensions
             return app.MapWhen(ctx => ctx.Request.Path.StartsWithSegments("/robots.txt"), b =>
                 b.UseMiddleware<RobotsTxtMiddleware>(env.EnvironmentName));
         }
+    }
+
+    /// <summary>
+    /// When the application stops, waits (at most 10 seconds) until the search index changes of the last requests
+    /// are written: the background worker writes them after the request. When it has stopped, the shared searchers
+    /// of the index are closed (upstream YAF.NET 3ee9db9fdf, 8410e19c33).
+    /// </summary>
+    /// <param name="app">The application builder.</param>
+    private static void WriteSearchIndexOnStop(IApplicationBuilder app)
+    {
+        var lifetime = app.ApplicationServices.GetService<IHostApplicationLifetime>();
+
+        lifetime?.ApplicationStopping.Register(() => Search.WaitForPendingWrites(TimeSpan.FromSeconds(10)));
+        lifetime?.ApplicationStopped.Register(Search.CloseSearchers);
     }
 
     /// <summary>

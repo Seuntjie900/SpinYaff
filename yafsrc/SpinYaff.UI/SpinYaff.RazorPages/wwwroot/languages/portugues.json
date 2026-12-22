@@ -17440,6 +17440,10 @@
             "#text": "por"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Nenhum resultado para \"{0}\". A mostrar resultados para \"{1}\"."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Palavra(s)-chave"
           },
@@ -17498,6 +17502,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Pesquisar nas mensagens completas ou apenas nos títulos"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Mais recentes"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Relevância"
           },
           {
             "@tag": "TITLE",

@@ -25,9 +25,11 @@
 namespace SpinYaff.Types.Interfaces.Services;
 
 using System.Collections.Generic;
+using System.Linq;
 using System.ComponentModel;
 using System.Threading.Tasks;
 
+using SpinYaff.Types.Constants;
 using SpinYaff.Types.Objects;
 
 /// <summary>
@@ -65,6 +67,17 @@ public interface ISearchQuery
     List<SearchMessage> SearchSimilar(string filter, string input, string fieldName = "");
 
     /// <summary>
+    /// Searches for similar words, at most the given number of results (upstream YAF.NET 8410e19c33).
+    /// </summary>
+    /// <param name="filter">The filter.</param>
+    /// <param name="input">The input.</param>
+    /// <param name="fieldName">Name of the field.</param>
+    /// <param name="maxResults">The maximum number of results.</param>
+    /// <returns>The results.</returns>
+    List<SearchMessage> SearchSimilar(string filter, string input, string fieldName, int maxResults) =>
+        [.. this.SearchSimilar(filter, input, fieldName).Take(maxResults)];
+
+    /// <summary>
     /// Searches the paged.
     /// </summary>
     /// <param name="forumId">The forum identifier.</param>
@@ -94,4 +107,28 @@ public interface ISearchQuery
     /// Returns the search results
     /// </returns>
     Task<Tuple<List<SearchMessage>, int>> SearchDefaultAsync(int forumId, string input, string fieldName = "");
+
+    /// <summary>
+    /// Searches the messages and returns a page of the results, in the order of the search (upstream YAF.NET
+    /// 8363c88129; the provider may sort by relevance and correct misspelled words).
+    /// </summary>
+    /// <param name="searchTopic">The search.</param>
+    /// <returns>The messages of the page and the number of hits the current user can see.</returns>
+    async Task<SearchGridDataSet> SearchAsync(SearchTopic searchTopic)
+    {
+        var (messages, total) = await this.SearchPagedAsync(
+            searchTopic.ForumId,
+            searchTopic.SearchTerm,
+            searchTopic.Page,
+            searchTopic.PageSize,
+            groupByTopic: searchTopic.SearchType == SearchResultType.Topics);
+
+        return new SearchGridDataSet
+               {
+                   PageNumber = searchTopic.Page,
+                   TotalRecords = total,
+                   PageSize = searchTopic.PageSize,
+                   SearchResults = messages
+               };
+    }
 }

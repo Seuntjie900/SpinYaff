@@ -17440,6 +17440,10 @@
             "#text": "av"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Ingen resultater for \"{0}\". Viser resultater for \"{1}\"."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Søkeord"
           },
@@ -17498,6 +17502,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Søk i hele innlegg eller bare i titler"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Nyeste først"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Relevans"
           },
           {
             "@tag": "TITLE",

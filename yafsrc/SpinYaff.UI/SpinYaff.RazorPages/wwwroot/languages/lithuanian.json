@@ -17440,6 +17440,10 @@
             "#text": "autorius"
           },
           {
+            "@tag": "CORRECTED",
+            "#text": "Pagal „{0}“ nieko nerasta. Rodomi „{1}“ rezultatai."
+          },
+          {
             "@tag": "KEYWORDS",
             "#text": "Raktažodis (-iai)"
           },
@@ -17498,6 +17502,14 @@
           {
             "@tag": "SEARCH_TITLEORBOTH",
             "#text": "Ieškoti visuose pranešimuose ar tik pavadinimuose"
+          },
+          {
+            "@tag": "SORT_NEWEST",
+            "#text": "Naujausi pirmiau"
+          },
+          {
+            "@tag": "SORT_RELEVANCE",
+            "#text": "Aktualumas"
           },
           {
             "@tag": "TITLE",
