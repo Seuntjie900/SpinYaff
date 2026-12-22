@@ -24,12 +24,20 @@
 
 namespace SpinYaff.Web.TagHelpers;
 
+using SpinYaff.Web.Helpers;
+
 /// <summary>
-///  PageUser Profile Menu in the PageUser Control Panel
+/// Renders the <c>&lt;profileMenu&gt;</c> tag: the navigation of the account pages and the own content (messages,
+/// friends, topics, drafts, ...) of the current user.
 /// </summary>
 [HtmlTargetElement("profileMenu")]
 public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocalization
 {
+    /// <summary>
+    /// The id of the menu, the button on small screens opens it.
+    /// </summary>
+    private const string MenuId = "ProfileMenu";
+
     /// <summary>
     ///   Gets Localization.
     /// </summary>
@@ -46,7 +54,8 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     public IServiceLocator ServiceLocator => this.PageContext.ServiceLocator;
 
     /// <summary>
-    /// The process.
+    /// Renders the links in groups (account, content, settings), only the pages the board settings and the
+    /// permissions of the user allow. On small screens the menu is closed, a button with the current page opens it.
     /// </summary>
     /// <param name="context">
     /// The context.
@@ -54,206 +63,129 @@ public class ProfileMenuTagHelper : TagHelper, IHaveServiceLocator, IHaveLocaliz
     /// <param name="output">
     /// The output.
     /// </param>
+    /// <returns>A completed task.</returns>
     public override Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
     {
-        output.TagName = null;
+        output.TagName = HtmlTag.Div;
+        output.TagMode = TagMode.StartTagAndEndTag;
+        output.Attributes.SetAttribute(HtmlAttribute.Class, "profile-menu");
 
-        var html = new TagBuilder(HtmlTag.Div);
+        var accountTitle = this.GetText("TOOLBAR", "MYPROFILE");
+        var items = new ProfileMenuItems(this.PageContext);
+        var account = items.GetAccountItems();
+        var content = items.GetContentItems();
+        var settings = items.GetSettingsItems();
 
-        html.AddCssClass("nav nav-pills flex-lg-column");
+        var activePage = items.GetActivePage();
+        var current = account.Concat(content).Concat(settings).FirstOrDefault(item => item.Page == activePage);
 
-        html.InnerHtml.AppendHtml(this.RenderMenuItem(
-            "nav-link",
-            ForumPages.MyAccount,
-            this.GetText("YOUR_ACCOUNT"),
-            "address-card"));
+        output.Content.AppendHtml(
+            RenderToggle(current?.Icon ?? "address-card", current?.Text ?? accountTitle));
 
-        html.InnerHtml.AppendHtml(this.RenderMenuItem(
-            "nav-link",
-            ForumPages.UserProfile,
-            this.GetText("VIEW_PROFILE"),
-            "user",
-            new { u = this.PageContext.PageUserID, name = this.PageContext.MembershipUser.UserName }));
+        var nav = new TagBuilder("nav");
 
-        var headerProfile = new TagBuilder(HtmlTag.H6);
-        headerProfile.AddCssClass("dropdown-header");
-        headerProfile.InnerHtml.Append(this.GetText("PERSONAL_PROFILE"));
+        nav.AddCssClass("collapse d-lg-block");
+        nav.MergeAttribute(HtmlAttribute.Id, MenuId);
+        nav.MergeAttribute("aria-label", accountTitle);
 
-        html.InnerHtml.AppendHtml(this.RenderMenuItem(
-            "nav-link",
-            ForumPages.Profile_EditProfile,
-            this.GetText("EDIT_PROFILE"),
-            "user-edit"));
+        nav.InnerHtml.AppendHtml(RenderGroup(items, "Account", accountTitle, account, activePage));
+        nav.InnerHtml.AppendHtml(
+            RenderGroup(items, "Content", this.GetText("ACCOUNT", "MENU_CONTENT"), content, activePage));
+        nav.InnerHtml.AppendHtml(
+            RenderGroup(items, "Settings", this.GetText("TOOLBAR", "MYSETTINGS"), settings, activePage));
 
-        html.InnerHtml.AppendHtml(this.RenderMenuItem(
-            "nav-link",
-            ForumPages.Profile_EditSettings,
-            this.GetText("ACCOUNT", "EDIT_SETTINGS"),
-            "user-cog"));
+        output.Content.AppendHtml(nav);
 
-        if (!this.PageContext.IsGuest && this.PageContext.UploadAccess && this.GetRepository<Attachment>()
-                .Exists(x => x.UserID == this.PageContext.PageUserID))
-        {
-            html.InnerHtml.AppendHtml(this.RenderMenuItem(
-                "nav-link",
-                ForumPages.Profile_Attachments,
-                this.GetText("ATTACHMENTS", "TITLE"),
-                "paperclip"));
-        }
-
-        if (!this.PageContext.IsGuest
-            && this.PageContext.BoardSettings.EnableBuddyList && this.PageContext.UserHasBuddies)
-        {
-            html.InnerHtml.AppendHtml(this.RenderMenuItem(
-                "nav-link",
-                ForumPages.MyFriends,
-                this.GetText("EDIT_BUDDIES"),
-                "users"));
-        }
-
-        if (!this.PageContext.IsGuest && this.PageContext.BoardSettings.EnableAlbum)
-        {
-            html.InnerHtml.AppendHtml(
-                this.RenderMenuItem(
-                    "nav-link",
-                    ForumPages.Albums,
-                    this.GetText("EDIT_ALBUMS"),
-                    "images",
-                    new { u = this.PageContext.PageUserID }));
-        }
-
-        if (this.PageContext.BoardSettings.AvatarUpload
-            || this.PageContext.BoardSettings.AvatarGallery)
-        {
-            html.InnerHtml.AppendHtml(this.RenderMenuItem(
-                "nav-link",
-                ForumPages.Profile_EditAvatar,
-                this.GetText("ACCOUNT", "EDIT_AVATAR"),
-                "user-tie"));
-        }
-
-        if (this.PageContext.BoardSettings.AllowSignatures)
-        {
-            html.InnerHtml.AppendHtml(this.RenderMenuItem(
-                "nav-link",
-                ForumPages.Profile_EditSignature,
-                this.GetText("ACCOUNT", "SIGNATURE"),
-                "signature"));
-        }
-
-        html.InnerHtml.AppendHtml(this.RenderMenuItem(
-            "nav-link",
-            ForumPages.Profile_Subscriptions,
-            this.GetText("ACCOUNT", "SUBSCRIPTIONS"),
-            "envelope"));
-
-        html.InnerHtml.AppendHtml(this.RenderMenuItem(
-            "nav-link",
-            ForumPages.Profile_BlockOptions,
-            this.GetText("BLOCK_OPTIONS", "TITLE"),
-            "user-lock"));
-
-        // the host application manages the accounts: no password change and account deletion in the forum
-        var hostManagesAccounts = this.Get<BoardConfiguration>().HostManagesAccounts;
-
-        if (!hostManagesAccounts)
-        {
-            // Render Change Password Item
-            html.InnerHtml.AppendHtml(this.RenderMenuItem(
-                "nav-link",
-                ForumPages.Profile_ChangePassword,
-                this.GetText("ACCOUNT", "CHANGE_PASSWORD"),
-                "lock"));
-        }
-
-        if (!this.PageContext.PageUser.UserFlags.IsHostAdmin && !hostManagesAccounts)
-        {
-            // Render Delete Account Item
-            html.InnerHtml.AppendHtml(this.RenderMenuItem(
-                "nav-link text-danger",
-                ForumPages.Profile_DeleteAccount,
-                this.GetText("ACCOUNT", "DELETE_ACCOUNT"),
-                "user-alt-slash"));
-        }
-
-        output.Content.AppendHtml(html);
         return Task.CompletedTask;
     }
 
     /// <summary>
-    /// The render menu item.
+    /// Renders the button that opens the menu on small screens, with the icon and the name of the current page.
     /// </summary>
-    /// <param name="cssClass">
-    /// The CSS class.
-    /// </param>
-    /// <param name="page">
-    /// The page.
-    /// </param>
-    /// <param name="getText">
-    /// The get text.
-    /// </param>
     /// <param name="iconName">
-    /// The icon name.
+    /// The name of the icon without the <c>fa-</c> prefix.
     /// </param>
-    /// <param name="parameter">
-    /// The URL Parameter
+    /// <param name="text">
+    /// The name of the current page.
     /// </param>
-    private TagBuilder RenderMenuItem(
-        string cssClass,
-        ForumPages page,
-        string getText,
-        string iconName,
-        object parameter = null)
+    /// <returns>The button.</returns>
+    private static TagBuilder RenderToggle(string iconName, string text)
     {
-        var link = new TagBuilder(HtmlTag.A);
+        var button = new TagBuilder(HtmlTag.Button);
 
-        if (BoardContext.Current.CurrentForumPage.PageName == page ||
-            (BoardContext.Current.CurrentForumPage.PageName == ForumPages.Notification && page == ForumPages.MyAccount))
-        {
-            link.AddCssClass($"{cssClass} active");
-        }
-        else
-        {
-            link.AddCssClass(cssClass);
-        }
+        button.AddCssClass("profile-menu-toggle btn btn-outline-secondary d-lg-none collapsed");
+        button.MergeAttribute(HtmlAttribute.Type, "button");
+        button.MergeAttribute("data-bs-toggle", "collapse");
+        button.MergeAttribute("data-bs-target", $"#{MenuId}");
+        button.MergeAttribute("aria-controls", MenuId);
+        button.MergeAttribute("aria-expanded", "false");
 
-        link.MergeAttribute(
-            HtmlAttribute.Href,
-            parameter is not null
-                ? this.Get<ILinkBuilder>().GetLink(page, parameter)
-                : this.Get<ILinkBuilder>().GetLink(page));
-
-        link.MergeAttribute("data-bs-toggle", "tooltip");
-        link.MergeAttribute(HtmlAttribute.Title, getText);
-
-        // the text is hidden on small screens and the tooltip removes the title, the name for screen readers
-        link.MergeAttribute("aria-label", getText);
-
-        var icon = new TagBuilder(HtmlTag.I);
-
-        icon.MergeAttribute("aria-hidden", "true");
-
-        if (page == ForumPages.Profile_DeleteAccount)
-        {
-            icon.AddCssClass(
-                $"fas fa-{iconName} me-1 text-danger");
-        }
-        else
-        {
-            icon.AddCssClass(
-                $"fas fa-{iconName} me-1 {(BoardContext.Current.CurrentForumPage.PageName == page ? "text-light" : "text-secondary")}");
-        }
-
-        link.InnerHtml.AppendHtml(icon);
+        button.InnerHtml.AppendHtml(ProfileMenuItems.RenderIcon(iconName));
 
         var span = new TagBuilder(HtmlTag.Span);
+        span.AddCssClass("profile-menu-text");
+        span.InnerHtml.Append(text);
 
-        span.AddCssClass("d-none d-lg-inline-block");
+        button.InnerHtml.AppendHtml(span);
+        button.InnerHtml.AppendHtml(ProfileMenuItems.RenderIcon("chevron-down"));
 
-        span.InnerHtml.Append(getText);
+        return button;
+    }
 
-        link.InnerHtml.AppendHtml(span);
+    /// <summary>
+    /// Renders a group of links with its heading.
+    /// </summary>
+    /// <param name="menu">
+    /// The links of the menu.
+    /// </param>
+    /// <param name="name">
+    /// The name of the group (the id of the heading).
+    /// </param>
+    /// <param name="title">
+    /// The heading.
+    /// </param>
+    /// <param name="items">
+    /// The links of the group.
+    /// </param>
+    /// <param name="activePage">
+    /// The page whose link is active.
+    /// </param>
+    /// <returns>The group.</returns>
+    private static TagBuilder RenderGroup(
+        ProfileMenuItems menu,
+        string name,
+        string title,
+        List<ProfileMenuItem> items,
+        ForumPages? activePage)
+    {
+        var headerId = $"{MenuId}{name}";
 
-        return link;
+        var group = new TagBuilder(HtmlTag.Div);
+        group.AddCssClass("profile-menu-group");
+
+        var header = new TagBuilder(HtmlTag.Div);
+        header.AddCssClass("profile-menu-header");
+        header.MergeAttribute(HtmlAttribute.Id, headerId);
+        header.InnerHtml.Append(title);
+
+        var list = new TagBuilder(HtmlTag.Ul);
+        list.AddCssClass("nav nav-pills flex-column");
+        list.MergeAttribute("aria-labelledby", headerId);
+
+        items.ForEach(
+            item =>
+                {
+                    var listItem = new TagBuilder(HtmlTag.Li);
+
+                    listItem.AddCssClass("nav-item");
+                    listItem.InnerHtml.AppendHtml(menu.RenderLink(item, item.Page == activePage, "nav-link"));
+
+                    list.InnerHtml.AppendHtml(listItem);
+                });
+
+        group.InnerHtml.AppendHtml(header);
+        group.InnerHtml.AppendHtml(list);
+
+        return group;
     }
 }
