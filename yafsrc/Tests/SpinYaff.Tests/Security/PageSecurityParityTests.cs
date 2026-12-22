@@ -357,6 +357,8 @@ public class PageSecurityParityTests
             ForumPages.UserProfile or ForumPages.Albums or ForumPages.Album => permissions.HandleRequest(
                 (ViewPermissions)current.BoardSettings.ProfileViewPermissions),
             ForumPages.Search => permissions.HandleRequest((ViewPermissions)current.BoardSettings.SearchPermissions),
+            ForumPages.PrintTopic => permissions.HandleRequest(
+                (ViewPermissions)current.BoardSettings.PrintTopicViewPermissions),
             _ => null
         };
 

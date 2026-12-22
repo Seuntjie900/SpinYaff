@@ -1083,6 +1083,11 @@ public class HostSettingsInputModel
     public int MembersListViewPermissions { get; set; }
 
     /// <summary>
+    /// Gets or sets who can view the print view of a topic (a <see cref="SpinYaff.Types.Constants.ViewPermissions"/> value).
+    /// </summary>
+    public int PrintTopicViewPermissions { get; set; }
+
+    /// <summary>
     /// Gets or sets the size of the avatar.
     /// </summary>
     /// <value>The size of the avatar.</value>

@@ -1059,12 +1059,12 @@
             "#text": "يشاهد إنجازاته"
           },
           {
-            "@tag": "MYBOOKMARKS",
-            "#text": "يشاهد إشاراته المرجعية"
-          },
-          {
             "@tag": "MYDRAFTS",
             "#text": "يشاهد مسوداته"
+          },
+          {
+            "@tag": "MYBOOKMARKS",
+            "#text": "يشاهد إشاراته المرجعية"
           },
           {
             "@tag": "MYTOPICS",
@@ -7354,6 +7354,14 @@
           {
             "@tag": "VIEWMEMBERLIST_PERMISSION_HELP",
             "#text": "السماح بعرض قائمة الأعضاء لـ:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION",
+            "#text": "أذونات عرض الطباعة:"
+          },
+          {
+            "@tag": "VIEWPRINTTOPIC_PERMISSION_HELP",
+            "#text": "السماح بعرض الطباعة للمواضيع (جميع مشاركات الموضوع في صفحة واحدة، والتي تستخدمها الروبوتات لقراءة محتوى المنتدى) لـ:"
           },
           {
             "@tag": "VIEWPROFILE_PERMISSION",

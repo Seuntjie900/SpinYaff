@@ -74,6 +74,7 @@ public class BuiltInPageDescriptorProvider : IPageDescriptorProvider
         { ForumPages.Albums, "ProfileViewPermissions" },
         { ForumPages.Album, "ProfileViewPermissions" },
         { ForumPages.Search, "SearchPermissions" },
+        { ForumPages.PrintTopic, "PrintTopicViewPermissions" },
         { ForumPages.Calendar, "ShowCalendarTo" }
     };
 
