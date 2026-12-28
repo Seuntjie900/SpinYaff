@@ -127,8 +127,8 @@ public class LoginModel : AccountPage
         switch (outcome.State)
         {
             case SignInState.Deleted:
-                // Ignore Deleted User
-                return this.Page();
+                // a deleted account: the same message as for a wrong password
+                return this.PageBoardContext.Notify(this.GetText("LOGIN", "PASSWORD_ERROR"), MessageTypes.danger);
 
             case SignInState.NotApproved:
                 this.Email = outcome.User.Email;
