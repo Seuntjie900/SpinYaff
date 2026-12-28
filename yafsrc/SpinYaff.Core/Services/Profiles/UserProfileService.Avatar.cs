@@ -351,7 +351,8 @@ internal partial class UserProfileService
             {
                 if (image is null)
                 {
-                    throw new InvalidOperationException("Invalid image file.");
+                    return ServiceResult<AvatarUploadOutcome>.From(
+                        ServiceResult.Fail(new ServiceError(EditAvatarPage, "INVALID_FILE", []), MessageTypes.danger));
                 }
 
                 if (image.Width > x || image.Height > y)
