@@ -135,6 +135,16 @@ public class UsersKillModel : AdminPage
         {
             this.PageBoardContext.SessionNotify(this.Localization.GetErrorText(result.Error), result.Severity);
 
+            // only the report failed, the account is deleted
+            if (result.Error.Tag == "BOT_REPORTED_FAILED" && this.Input.SuspendOrDelete == "delete")
+            {
+                this.PageBoardContext.SessionNotify(
+                    this.GetTextFormatted("MSG_USER_KILLED", this.HtmlEncode(name)),
+                    MessageTypes.success);
+
+                return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Users);
+            }
+
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
                 new { u = this.Input.UserId, tab = "View9" });

@@ -162,16 +162,11 @@ internal partial class UserAdminService
             await this.GetRepository<Message>().DeleteAsync(x.Topic.ForumID, x.Topic.ID, x, true, string.Empty, true, true);
         }
 
-        if (command.ReportUser && this.Get<BoardSettings>().StopForumSpamApiKey.IsSet() && ipAddresses.Count != 0)
-        {
-            var reported = await this.ReportUserAsync(admin, user.Item1, ipAddresses.FirstOrDefault());
+        // if the report fails the user is suspended or deleted anyway, the posts are already deleted
+        var reportFailed = command.ReportUser && this.Get<BoardSettings>().StopForumSpamApiKey.IsSet() && ipAddresses.Count != 0
+                           && !await this.ReportUserAsync(admin, user.Item1, ipAddresses.FirstOrDefault());
 
-            if (!reported)
-            {
-                return ServiceResult<bool>.From(
-                    ServiceResult.Fail(new ServiceError("ADMIN_EDITUSER", "BOT_REPORTED_FAILED", []), MessageTypes.danger));
-            }
-        }
+        var deleted = false;
 
         switch (command.Action)
         {
@@ -181,7 +176,7 @@ internal partial class UserAdminService
                     // all is good, user can be deleted
                     await this.Get<IAspNetUsersHelper>().DeleteUserAsync(userId);
 
-                    return ServiceResult.Ok(true);
+                    deleted = true;
                 }
 
                 break;
@@ -200,7 +195,10 @@ internal partial class UserAdminService
                 break;
         }
 
-        return ServiceResult.Ok(false);
+        return reportFailed
+                   ? ServiceResult<bool>.From(
+                       ServiceResult.Fail(new ServiceError("ADMIN_EDITUSER", "BOT_REPORTED_FAILED", []), MessageTypes.danger))
+                   : ServiceResult.Ok(deleted);
     }
 
     /// <summary>
@@ -228,7 +226,7 @@ internal partial class UserAdminService
     /// <param name="admin">The admin.</param>
     /// <param name="user">The user.</param>
     /// <param name="ip">The address of the user.</param>
-    /// <returns>False when the report failed with an exception.</returns>
+    /// <returns>False when the report failed (the API key is refused or the service can't be reached).</returns>
     private async Task<bool> ReportUserAsync(IForumActor admin, User user, string ip)
     {
         try
@@ -244,15 +242,18 @@ internal partial class UserAdminService
                     "User Reported to StopForumSpam.com",
                     $"User (Name:{user.Name}/ID:{user.ID}/IP:{ip}/Email:{user.Email}) Reported to StopForumSpam.com by {admin.DisplayName}",
                     EventLogTypes.SpamBotReported);
+
+                return true;
             }
 
-            return true;
+            // the reason why the report is refused is logged by the service
+            return false;
         }
         catch (Exception exception)
         {
             this.Get<ILogger<UserAdminService>>().Log(
                 admin.UserId,
-                $"User (Name{user.Name}/ID:{user.ID}) Report to StopForumSpam.com Failed",
+                $"User (Name:{user.Name}/ID:{user.ID}) Report to StopForumSpam.com Failed",
                 exception);
 
             return false;
