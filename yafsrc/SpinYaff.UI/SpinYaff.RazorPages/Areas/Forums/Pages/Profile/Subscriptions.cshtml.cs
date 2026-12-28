@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 Bjï¿½rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -317,7 +317,7 @@ public class SubscriptionsModel : ProfilePage
     /// </param>
     public async Task<IActionResult> OnPostUnsubscribeForumsAsync(int forums = 0, int topics = 0)
     {
-        var items = this.Input.Forums.Where(x => x.Selected).Select(x => x.ID).ToList();
+        var items = (this.Input.Forums ?? []).Where(x => x.Selected).Select(x => x.ID).ToList();
 
         if (items.Count != 0)
         {
@@ -346,7 +346,7 @@ public class SubscriptionsModel : ProfilePage
     /// </param>
     public async Task<IActionResult> OnPostUnsubscribeTopicsAsync(int forums = 0, int topics = 0)
     {
-        var items = this.Input.Topics.Where(x => x.Selected).Select(x => x.ID).ToList();
+        var items = (this.Input.Topics ?? []).Where(x => x.Selected).Select(x => x.ID).ToList();
 
         if (items.Count != 0)
         {
