@@ -75,7 +75,7 @@ public static class LoggerExtensions
 
             using (logger.BeginScope(logEntry))
             {
-                logger.Log(LogLevel.Error, message);
+                logger.Log(LogLevel.Error, ex, message);
             }
         }
 
@@ -206,7 +206,7 @@ public static class LoggerExtensions
 
             using (logger.BeginScope(logEntry))
             {
-                logger.Log(LogLevel.Information, message);
+                logger.Log(eventType.ToLogLevel(), exception, message);
             }
         }
 
@@ -247,7 +247,7 @@ public static class LoggerExtensions
 
             using (logger.BeginScope(logEntry))
             {
-                logger.Log(LogLevel.Error, description);
+                logger.Log(eventType.ToLogLevel(), description);
             }
         }
 
@@ -269,6 +269,34 @@ public static class LoggerExtensions
             {
                 logger.Log(LogLevel.Warning, message);
             }
+        }
+    }
+
+    /// <param name="eventType">
+    /// The event log type.
+    /// </param>
+    extension(EventLogTypes eventType)
+    {
+        /// <summary>
+        /// Gets the log level an entry of the event log type is passed to the loggers with (the other loggers of
+        /// ASP.NET Core, e.g. the console or OpenTelemetry, filter by it): errors as <see cref="LogLevel.Error"/>,
+        /// warnings as <see cref="LogLevel.Warning"/>, debug and trace entries as <see cref="LogLevel.Debug"/> and
+        /// <see cref="LogLevel.Trace"/>, all other events (e.g. a failed login, a banned IP address or a suspended
+        /// user) as <see cref="LogLevel.Information"/>.
+        /// </summary>
+        /// <returns>
+        /// The log level.
+        /// </returns>
+        public LogLevel ToLogLevel()
+        {
+            return eventType switch
+            {
+                EventLogTypes.Error or EventLogTypes.SqlError => LogLevel.Error,
+                EventLogTypes.Warning => LogLevel.Warning,
+                EventLogTypes.Debug => LogLevel.Debug,
+                EventLogTypes.Trace => LogLevel.Trace,
+                _ => LogLevel.Information
+            };
         }
     }
 }
