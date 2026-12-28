@@ -33,7 +33,6 @@
 			<dependency id="Microsoft.AspNet.WebApi.Client" version="6.0.0" exclude="Build,Analyzers" />
 			<dependency id="Microsoft.Bcl.AsyncInterfaces" version="11.0.0" exclude="Build,Analyzers" />
 			<dependency id="Microsoft.Extensions.DependencyInjection.Abstractions" version="11.0.1" exclude="Build,Analyzers" />
-			<dependency id="Microsoft.AspNetCore.Identity.UI" version="11.0.1" exclude="Build,Analyzers" />
 			<dependency id="OEmbed.Core" version="2.0.7" exclude="Build,Analyzers" />
 			<dependency id="OpenTelemetry.Exporter.OpenTelemetryProtocol" version="1.21.0" exclude="Build,Analyzers" />
 			<dependency id="OpenTelemetry.Extensions.Hosting" version="1.21.0" exclude="Build,Analyzers" />
