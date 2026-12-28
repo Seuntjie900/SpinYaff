@@ -78,7 +78,9 @@ public class InstallWizard(DatabaseFixture fixture, TestConfig testSettings)
         await createBoard.FillBoardDetailsAsync(testSettings.TestApplicationName, testSettings.TestForumMail,
             testSettings.AdminUserName, testSettings.AdminEmail, testSettings.AdminPassword);
 
-        await createBoard.ClickNextAsync();
+        // the board with its texts and settings is saved before the next page is sent (with a slow disk SQLite took longer
+        // than the default timeout of 30 seconds)
+        await createBoard.ClickNextAsync(timeoutMs: 180_000);
 
         // Step 5: Complete
         var complete = new CompletePage(fixture.Page);
