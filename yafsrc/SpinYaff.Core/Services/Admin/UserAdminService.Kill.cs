@@ -188,7 +188,10 @@ internal partial class UserAdminService
             case KillUserAction.Suspend:
                 if (userId > 0)
                 {
-                    await this.GetRepository<User>().SuspendAsync(userId, DateTime.UtcNow.AddYears(5));
+                    await this.GetRepository<User>().SuspendAsync(
+                        userId,
+                        DateTime.UtcNow.AddYears(5),
+                        suspendBy: admin.UserId);
 
                     // the cached data of the user (otherwise the suspension works only after the cache expires)
                     this.Get<IRaiseEvent>().Raise(new UpdateUserEvent(userId));
