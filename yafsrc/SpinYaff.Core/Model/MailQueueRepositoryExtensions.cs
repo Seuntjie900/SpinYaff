@@ -183,6 +183,10 @@ public static class MailQueueRepositoryExtensions
         /// <returns>The number of mails.</returns>
         public Task<int> RetryNowAsync(IList<int> ids, DateTime now)
         {
+            // whole seconds like the time of the sender, with the fraction the mails were not due yet when it was woken up
+            // (SQL Server and PostgreSQL) and waited for the next run of the background task
+            now = MailQueueProcessor.Truncate(now);
+
             if (ids is null)
             {
                 return repository.UpdateOnlyAsync(
