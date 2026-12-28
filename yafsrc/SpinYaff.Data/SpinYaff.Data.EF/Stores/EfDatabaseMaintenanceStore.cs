@@ -144,7 +144,10 @@ internal class EfDatabaseMaintenanceStore(IYafDbContextFactory factory) : IDatab
             return await OptimizeAsync(context, sql, objectQualifier, sql.Shrink);
         }
 
-        return await RunAsync(context, sql, sql.Shrink(Database(context), Tables(context)));
+        // SQL Server returns a row for each file, it starts with the id of the database (no message)
+        await RunAsync(context, sql, sql.Shrink(Database(context), Tables(context)));
+
+        return null;
     }
 
     /// <inheritdoc />
