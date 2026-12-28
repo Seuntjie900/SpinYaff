@@ -451,13 +451,15 @@ internal partial class FormatMessage : IFormatMessage, IHaveServiceLocator
     }
 
     /// <summary>
-    /// Surrounds a word list with prefix/postfix. Case insensitive.
+    /// Surrounds the words of a list in the text of a message with a prefix and a postfix (e.g. to highlight them), the
+    /// tags, attributes and entities of the message stay as they are. Case insensitive, words with up to 3 characters
+    /// are skipped.
     /// </summary>
     /// <param name="message">
-    /// The message.
+    /// The message (HTML).
     /// </param>
     /// <param name="wordList">
-    /// The word List.
+    /// The words (HTML encoded).
     /// </param>
     /// <param name="prefix">
     /// The prefix.
@@ -481,15 +483,16 @@ internal partial class FormatMessage : IFormatMessage, IHaveServiceLocator
 
         try
         {
-            wordList.Where(w => w.Length > 3).ForEach(
-                word => MatchAndPerformAction(
-                    $"({word.ToLower().ToRegExString()})",
+            foreach (var word in wordList.Where(w => w.Length > 3))
+            {
+                // a tag or an entity is matched as a whole, so a word is never marked inside of it
+                message = Regex.Replace(
                     message,
-                    (_, index, length) =>
-                        {
-                            message = message.Insert(index + length, postfix);
-                            message = message.Insert(index, prefix);
-                        }));
+                    $"(?<word>{word.ToRegExString()})|<[^>]*>|&#?[a-z0-9]+;",
+                    match => match.Groups["word"].Success ? $"{prefix}{match.Value}{postfix}" : match.Value,
+                    RegexOptions.IgnoreCase,
+                    Constants.RegexTimeout);
+            }
         }
         catch (RegexMatchTimeoutException ex)
         {
@@ -498,40 +501,6 @@ internal partial class FormatMessage : IFormatMessage, IHaveServiceLocator
         }
 
         return message;
-    }
-
-    /// <summary>
-    /// The match and perform action.
-    /// </summary>
-    /// <param name="matchRegEx">
-    /// The match regex.
-    /// </param>
-    /// <param name="text">
-    /// The text.
-    /// </param>
-    /// <param name="matchAction">
-    /// The match action.
-    /// </param>
-    private static void MatchAndPerformAction(
-        string matchRegEx,
-        string text,
-        Action<string, int, int> matchAction)
-    {
-        ArgumentNullException.ThrowIfNull(matchRegEx);
-        ArgumentNullException.ThrowIfNull(text);
-        ArgumentNullException.ThrowIfNull(matchAction);
-
-        const RegexOptions regexOptions = RegexOptions.IgnoreCase;
-
-        var matches = Regex.Matches(text, matchRegEx, regexOptions, Constants.RegexTimeout)
-            .OrderByDescending(x => x.Index);
-
-        matches.ForEach(
-            match =>
-                {
-                    var inner = text.Substring(match.Index + 1, match.Length - 1).Trim().ToLower();
-                    matchAction(inner, match.Index, match.Length);
-                });
     }
 
     /// <summary>
