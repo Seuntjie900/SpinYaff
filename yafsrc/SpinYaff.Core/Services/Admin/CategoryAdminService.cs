@@ -89,6 +89,12 @@ internal class CategoryAdminService : ICategoryAdminService, IHaveServiceLocator
         ArgumentNullException.ThrowIfNull(admin);
         ArgumentNullException.ThrowIfNull(command);
 
+        // the browser accepts spaces for a required field
+        if (command.Name.IsNotSet())
+        {
+            return ServiceResult.Fail("ADMIN_EDITCATEGORY", "MSG_VALUE");
+        }
+
         var categoryId = command.Id ?? 0;
 
         // the name must be unique in the board (also when an existing category is renamed)

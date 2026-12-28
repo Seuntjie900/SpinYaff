@@ -267,6 +267,12 @@ internal class GroupAdminService : IGroupAdminService, IHaveServiceLocator
             isGuest = group.GroupFlags.IsGuest;
         }
 
+        // the browser accepts spaces for a required field
+        if (roleName.IsNotSet())
+        {
+            return ServiceResult<int>.From(ServiceResult.Fail("ADMIN_EDITGROUP", "MSG_NAME"));
+        }
+
         // the admin flag of the last admin group is kept (without it the board has no admins, the group can't be
         // deleted for the same reason)
         if (roleId.HasValue && !command.IsAdmin
