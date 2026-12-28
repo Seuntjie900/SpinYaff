@@ -210,9 +210,9 @@ internal partial class FormatMessage : IFormatMessage, IHaveServiceLocator
         // do html damage control
         message = this.RepairHtml(message);
 
-        // get the rules engine from the creator...
+        // get the rules engine from the creator, it is cached for all posts (the fourth flag is the editor, see BBCodeService)...
         var ruleEngine = this.ProcessReplaceRuleFactory(
-            [true, targetBlankOverride, useNoFollow]);
+            [true, targetBlankOverride, useNoFollow, false, messageId > 0]);
 
         // see if the rules are already populated...
         if (!ruleEngine.HasRules)
@@ -231,6 +231,8 @@ internal partial class FormatMessage : IFormatMessage, IHaveServiceLocator
 
         // process...
         message = this.Get<IBBCodeService>().LocalizePostedImageAlt(await ruleEngine.ProcessAsync(message));
+
+        message = this.Get<IBBCodeService>().SetImageGallery(message, messageId);
 
         // Format Emoticons
         try
