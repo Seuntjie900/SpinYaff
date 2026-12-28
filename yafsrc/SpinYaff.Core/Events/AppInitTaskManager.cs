@@ -87,7 +87,12 @@ internal class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpCont
     public IServiceLocator ServiceLocator { get; set; }
 
     /// <summary>
-    /// Start a non-running task -- will set the <see cref="HttpContext"/> instance.
+    /// Only one request starts a task.
+    /// </summary>
+    private readonly System.Threading.Lock startLock = new();
+
+    /// <summary>
+    /// Start a non-running task (a finished task that was not cleaned up yet is replaced) -- will set the <see cref="HttpContext"/> instance.
     /// </summary>
     /// <param name="instanceName">
     /// Unique name of this task
@@ -108,34 +113,26 @@ internal class AppInitTaskManager : BaseTaskModuleManager, IHandleEvent<HttpCont
             return false;
         }
 
-        // add and start this module...
-        if (this.TaskExists(instanceName))
+        lock (this.startLock)
         {
-            return false;
+            // a finished task stays in the list until the clean up task removes it, it does not block a new one
+            if (this.TryGetTask(instanceName, out var finished) && finished.IsRunning)
+            {
+                return false;
+            }
+
+            var task = startTask();
+
+            this.Get<IInjectServices>().Inject(task);
+
+            // added when it runs: the clean up task removes the tasks that are not running
+            task.Run();
+            this.TaskManager[instanceName] = task;
+
+            finished?.Dispose();
+
+            return true;
         }
-
-        var injectServices = this.Get<IInjectServices>();
-
-        this.TaskManager.AddOrUpdate(
-            instanceName,
-            _ =>
-                {
-                    var task = startTask();
-                    injectServices.Inject(task);
-                    task.Run();
-                    return task;
-                },
-            (_, task) =>
-                {
-                    task?.Dispose();
-
-                    var newTask = startTask();
-                    injectServices.Inject(newTask);
-                    newTask.Run();
-                    return newTask;
-                });
-
-        return true;
     }
 
     /// <summary>
