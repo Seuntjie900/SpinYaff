@@ -287,6 +287,9 @@ public static class ServiceCollectionExtensionsExtensions
 
             services.AddYafInstallLanguages();
 
+            // the application maps the address of the health checks (e.g. /health)
+            services.AddHealthChecks().AddCheck<DatabaseHealthCheck>(DatabaseHealthCheck.Name, timeout: TimeSpan.FromSeconds(10));
+
             // Mail Configuration
             services.Configure<MailConfiguration>(configuration.GetSection("MailConfiguration"));
 

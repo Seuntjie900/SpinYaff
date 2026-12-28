@@ -40,4 +40,9 @@ RUN dotnet publish "SpinYaff-SqlServer.csproj" -c Release -o /app/publish /p:Use
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
+
+# asks /health (the database answers), the state is shown by "docker ps"
+COPY docker/healthcheck.sh /healthcheck.sh
+HEALTHCHECK --interval=30s --timeout=15s --start-period=60s --retries=3 CMD ["bash", "/healthcheck.sh"]
+
 ENTRYPOINT ["dotnet", "SpinYaff.dll"]
