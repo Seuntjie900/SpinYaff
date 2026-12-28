@@ -45,6 +45,16 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
     private readonly static ConcurrentDictionary<int, bool> RestoredBoards = new();
 
     /// <summary>
+    /// How long the task waits after an update that failed (e.g. the folder is not writable), before it is done again.
+    /// </summary>
+    private readonly static TimeSpan RetryDelay = TimeSpan.FromMinutes(10);
+
+    /// <summary>
+    /// The time (UTC) of the next update of a board after one that failed (every start of the task is a new instance).
+    /// </summary>
+    private readonly static ConcurrentDictionary<int, DateTime> RetryAt = new();
+
+    /// <summary>
     ///   Initializes a new instance of the <see cref = "UpdateSearchIndexTask" /> class.
     /// </summary>
     public UpdateSearchIndexTask()
@@ -70,10 +80,14 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
     public override string TaskDescription => "Updates the search index.";
 
     /// <summary>
-    /// The run once.
+    /// Updates the search index if it is time; nothing is done during the installation. A failure is logged, the update
+    /// is done again later.
     /// </summary>
     public async override Task RunOnceAsync()
     {
+        // restores the state before the update if it fails
+        Action failed = null;
+
         try
         {
             Thread.BeginCriticalRegion();
@@ -90,9 +104,18 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
                 return;
             }
 
+            var boardId = BoardContext.Current.BoardSettings.BoardId;
+
+            if (RetryAt.TryGetValue(boardId, out var retryAt) && this.TimeProvider.GetUtcNow().UtcDateTime < retryAt)
+            {
+                return;
+            }
+
             this.ForceUpdateOfOutdatedIndex();
 
             var forceUpdate = BoardContext.Current.BoardSettings.ForceUpdateSearchIndex;
+
+            var lastUpdate = BoardContext.Current.BoardSettings.LastSearchIndexUpdated;
 
             var lastSend = GetLastSend();
 
@@ -100,6 +123,14 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
             {
                 return;
             }
+
+            // the start of the update saved it as done
+            failed = () =>
+            {
+                RetryAt[boardId] = this.TimeProvider.GetUtcNow().UtcDateTime.Add(RetryDelay);
+
+                RequestUpdateAgain(lastUpdate, forceUpdate);
+            };
 
             // reload all
             if (forceUpdate)
@@ -119,19 +150,63 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
                      where forum.LastPosted.HasValue && forum.LastPosted.Value > lastSend
                      select this.GetRepository<Message>().GetAllSearchMessagesByForum(forum.ID, topicTags, changedSince))
             {
-                await this.Get<ISearch>().AddSearchIndexAsync(messages);
+                // the error is logged by the search
+                if (!await this.Get<ISearch>().AddSearchIndexAsync(messages))
+                {
+                    failed();
+                    return;
+                }
             }
+
+            RetryAt.TryRemove(boardId, out _);
 
             this.Get<ILogger<UpdateSearchIndexTask>>().Info("search index updated");
         }
         catch (Exception x)
         {
             this.Logger.Error(x, $"Error In {this.TaskName} Task");
+
+            this.RestoreState(failed);
         }
         finally
         {
             Thread.EndCriticalRegion();
         }
+    }
+
+    /// <summary>
+    /// Restores the state before an update that failed with an error (e.g. of the database, saving the state can fail
+    /// as well).
+    /// </summary>
+    /// <param name="failed">Restores the state, null if the update was not started.</param>
+    private void RestoreState(Action failed)
+    {
+        try
+        {
+            failed?.Invoke();
+        }
+        catch (Exception x)
+        {
+            this.Logger.Error(x, $"Error In {this.TaskName} Task");
+        }
+    }
+
+    /// <summary>
+    /// Saves that the update is still to be done.
+    /// </summary>
+    /// <param name="lastUpdate">The time of the last update that was done.</param>
+    /// <param name="forceUpdate">Whether all posts are to be indexed again.</param>
+    private static void RequestUpdateAgain(string lastUpdate, bool forceUpdate)
+    {
+        var boardSettings = BoardContext.Current.BoardSettings;
+
+        boardSettings.LastSearchIndexUpdated = lastUpdate;
+        boardSettings.ForceUpdateSearchIndex = forceUpdate || boardSettings.ForceUpdateSearchIndex;
+
+        BoardContext.Current.Get<BoardSettingsService>().SaveBoardValues(
+            boardSettings,
+            nameof(BoardSettings.LastSearchIndexUpdated),
+            nameof(BoardSettings.ForceUpdateSearchIndex));
     }
 
     /// <summary>

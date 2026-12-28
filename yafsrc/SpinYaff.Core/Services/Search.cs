@@ -282,9 +282,9 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
     ///     The messages.
     /// </param>
     /// <returns>
-    /// A task that completes when the messages are written and committed.
+    /// A task that completes when the messages are written and committed (<see langword="true"/>) or failed.
     /// </returns>
-    public Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
+    public Task<bool> AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
     {
         var language = this.Language;
 

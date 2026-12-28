@@ -70,9 +70,10 @@ public interface ISearchIndexer
     ///     The message list.
     /// </param>
     /// <returns>
-    /// The <see cref="Task"/>.
+    /// A task that completes when the messages are written and committed (<see langword="true"/>), or when it failed
+    /// (<see langword="false"/>, the error is logged).
     /// </returns>
-    Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList);
+    Task<bool> AddSearchIndexAsync(IEnumerable<SearchMessage> messageList);
 
     /// <summary>
     /// The add search index item.
