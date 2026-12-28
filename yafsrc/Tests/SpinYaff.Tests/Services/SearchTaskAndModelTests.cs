@@ -193,6 +193,7 @@ public class SearchTaskAndModelTests
     }
 
     [TestCase(true, true)]
+    [TestCase(true, false)]
     [TestCase(false, true)]
     [Description("An update that could not be written (e.g. the disk is full or the folder is not writable) is done again later, not with every run (it was saved as done)")]
     public async Task Failed_Update_Is_Done_Again_Test(bool forced, bool indexExists)

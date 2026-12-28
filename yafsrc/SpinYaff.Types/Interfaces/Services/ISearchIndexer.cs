@@ -42,7 +42,7 @@ public interface ISearchIndexer
     void Optimize();
 
     /// <summary>
-    /// Clears the search Index.
+    /// Clears the search Index (a damaged index is created again).
     /// </summary>
     /// <returns>Returns if clearing was successful</returns>
     bool ClearSearchIndex();
@@ -101,7 +101,8 @@ public interface ISearchIndexer
     bool HasOwnIndex { get; }
 
     /// <summary>
-    /// Gets a value indicating whether the search index exists (a provider without an own index always has one).
+    /// Gets a value indicating whether the search index exists and can be opened (a provider without an own index
+    /// always has one).
     /// </summary>
     bool IndexExists => true;
 }

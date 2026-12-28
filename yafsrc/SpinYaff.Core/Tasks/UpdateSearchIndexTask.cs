@@ -40,11 +40,6 @@ using SpinYaff.Types.Models;
 internal class UpdateSearchIndexTask : LongBackgroundTask
 {
     /// <summary>
-    /// The boards whose missing index was created again since the start of the application.
-    /// </summary>
-    private readonly static ConcurrentDictionary<int, bool> RestoredBoards = new();
-
-    /// <summary>
     /// How long the task waits after an update that failed (e.g. the folder is not writable), before it is done again.
     /// </summary>
     private readonly static TimeSpan RetryDelay = TimeSpan.FromMinutes(10);
@@ -136,6 +131,13 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
             if (forceUpdate)
             {
                 lastSend = DateTime.MinValue;
+
+                // a damaged index can't be written, it is created again
+                if (!this.Get<ISearch>().IndexExists && !this.Get<ISearch>().ClearSearchIndex())
+                {
+                    failed();
+                    return;
+                }
             }
 
             var forums = this.GetRepository<Forum>().ListAll(BoardContext.Current.PageBoardID);
@@ -210,7 +212,7 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
     }
 
     /// <summary>
-    /// All posts are indexed again when the index is gone (once, it stays empty without posts or write access), or
+    /// All posts are indexed again when the index is gone or damaged, or
     /// when it was created by an older version or for another language of the board.
     /// </summary>
     private void ForceUpdateOfOutdatedIndex()
@@ -223,7 +225,7 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
             boardSettings.SearchIndexFormat = format;
             boardSettings.ForceUpdateSearchIndex = true;
         }
-        else if (!this.Get<ISearch>().IndexExists && RestoredBoards.TryAdd(boardSettings.BoardId, true))
+        else if (!this.Get<ISearch>().IndexExists)
         {
             boardSettings.ForceUpdateSearchIndex = true;
         }
