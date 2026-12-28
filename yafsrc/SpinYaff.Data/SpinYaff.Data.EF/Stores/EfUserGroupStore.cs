@@ -96,50 +96,28 @@ internal class EfUserGroupStore(IRepository<UserGroup> repository, IYafDbContext
                 groupId = BoardContext.Current.GetRepository<Group>()
                     .Insert(new Group { Name = role, BoardID = boardId, Flags = 0 });
 
-                try
-                {
-                    List<ForumAccess> list;
+                List<ForumAccess> list;
 
-                    using (var context = factory.CreateDbContext())
+                using (var context = factory.CreateDbContext())
+                {
+                    list =
+                    [
+                        .. (from a in context.Set<ForumAccess>()
+                            join b in context.Set<Group>() on a.GroupID equals b.ID
+                            where b.BoardID == boardId && (b.Flags & 4) == 4
+                            group a by a.ForumID into g
+                            select new ForumAccess { ForumID = g.Key, AccessMaskID = g.Min(a => a.AccessMaskID) })
+                    ];
+                }
+
+                // -- the new group gets the access of the start group(s)
+                var forumAccessList = list.Select(
+                    access => new ForumAccess
                     {
-                        list =
-                        [
-                            .. (from a in context.Set<ForumAccess>()
-                                join b in context.Set<Group>() on a.GroupID equals b.ID
-                                where b.BoardID == boardId && (b.Flags & 4) == 4
-                                group a by a.ForumID into g
-                                select new ForumAccess { ForumID = g.Key, AccessMaskID = g.Min(a => a.AccessMaskID) })
-                        ];
-                    }
+                        GroupID = groupId.Value, ForumID = access.ForumID, AccessMaskID = access.AccessMaskID
+                    }).ToList();
 
-                    // -- the new group gets the access of the start group(s)
-                    var forumAccessList = list.Select(
-                        access => new ForumAccess
-                        {
-                            GroupID = groupId.Value, ForumID = access.ForumID, AccessMaskID = access.AccessMaskID
-                        }).ToList();
-
-                    BoardContext.Current.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
-                }
-                catch (Exception)
-                {
-                    var guestAccessMask = BoardContext.Current.GetRepository<AccessMask>()
-                        .GetSingle(a => a.BoardID == boardId && (a.Flags & 4) == 4);
-
-                    var forums = BoardContext.Current.GetRepository<Forum>().ListAll(boardId);
-
-                    var forumAccessList = new List<ForumAccess>();
-
-                    forums.ForEach(
-                        forum => forumAccessList.Add(
-                            new ForumAccess {
-                                AccessMaskID = guestAccessMask.ID,
-                                ForumID = forum.Item1.ID,
-                                GroupID = groupId.Value
-                            }));
-
-                    BoardContext.Current.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
-                }
+                BoardContext.Current.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
             }
             else
             {
