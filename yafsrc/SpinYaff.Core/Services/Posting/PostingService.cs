@@ -767,6 +767,20 @@ internal partial class PostingService : IPostingService, IHaveServiceLocator
             actor.UserId,
             isPossibleSpamMessage);
 
+        // the first post: the topic is persistent too (the prune checks the topic, not its posts)
+        if (message.Position == 0 && isAdminOrModerator)
+        {
+            var topicFlags = topic.TopicFlags;
+
+            topicFlags.IsPersistent = command.Persistent;
+
+            var flags = topicFlags.BitValue;
+
+            await this.GetRepository<Topic>().UpdateOnlyAsync(() => new Topic { Flags = flags }, t => t.ID == topic.ID);
+
+            topic.Flags = flags;
+        }
+
         if (isModeratorChanged)
         {
             await this.Get<IModerationLog>().AddAsync(
