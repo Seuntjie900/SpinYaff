@@ -96,7 +96,7 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
 
             var lastSend = GetLastSend();
 
-            if (!IsTimeToUpdateSearchIndex(lastSend))
+            if (!this.IsTimeToUpdateSearchIndex(lastSend))
             {
                 return;
             }
@@ -187,15 +187,17 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
     /// <returns>
     /// The <see cref="bool"/>.
     /// </returns>
-    private static bool IsTimeToUpdateSearchIndex(DateTime lastSend)
+    private bool IsTimeToUpdateSearchIndex(DateTime lastSend)
     {
         var boardSettings = BoardContext.Current.BoardSettings;
+
+        var now = this.TimeProvider.GetUtcNow().UtcDateTime;
 
         var sendEveryXHours = boardSettings.UpdateSearchIndexEveryXHours;
 
         if (boardSettings.ForceUpdateSearchIndex)
         {
-            boardSettings.LastSearchIndexUpdated = DateTime.UtcNow.ToString(CultureInfo.InvariantCulture);
+            boardSettings.LastSearchIndexUpdated = now.ToString(CultureInfo.InvariantCulture);
             boardSettings.ForceUpdateSearchIndex = false;
 
             BoardContext.Current.Get<BoardSettingsService>().SaveBoardValues(
@@ -207,15 +209,15 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
         }
 
         // the last update is stored in utc like the post times, the update runs at night (server time)
-        var updateIndex = lastSend < DateTime.UtcNow.AddHours(-sendEveryXHours)
-                          && DateTime.Now < DateTime.Today.AddHours(6);
+        var updateIndex = lastSend < now.AddHours(-sendEveryXHours)
+                          && this.TimeProvider.GetLocalNow().Hour < 6;
 
         if (!updateIndex)
         {
             return false;
         }
 
-        boardSettings.LastSearchIndexUpdated = DateTime.UtcNow.ToString(CultureInfo.InvariantCulture);
+        boardSettings.LastSearchIndexUpdated = now.ToString(CultureInfo.InvariantCulture);
 
         BoardContext.Current.Get<BoardSettingsService>().SaveBoardValues(boardSettings, nameof(BoardSettings.LastSearchIndexUpdated));
 

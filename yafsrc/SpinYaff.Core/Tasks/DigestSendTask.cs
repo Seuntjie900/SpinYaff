@@ -65,11 +65,6 @@ internal class DigestSendTask : LongBackgroundTask
     public override string TaskDescription => "Sends digest emails.";
 
     /// <summary>
-    /// Gets or sets the clock that decides whether the digest is due (the system clock, tests set a fixed time).
-    /// </summary>
-    public TimeProvider TimeProvider { get; set; } = TimeProvider.System;
-
-    /// <summary>
     /// The run once.
     /// </summary>
     public override Task RunOnceAsync()
