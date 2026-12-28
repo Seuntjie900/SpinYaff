@@ -160,7 +160,7 @@ public static class IApplicationBuilderExtensions
             app.UseAuthentication();
             app.UseAuthorization();
 
-            app.UseStatusCodePagesWithReExecute("/error");
+            app.UseStatusCodePagesWithReExecute(GetErrorPath(serviceLocator.Get<BoardConfiguration>().Area));
 
             if (Config.UseRateLimiter)
             {
@@ -264,7 +264,7 @@ public static class IApplicationBuilderExtensions
 
                     forum.UseResponseCaching();
 
-                    forum.UseStatusCodePagesWithReExecute(area.IsSet() ? $"/{area}/error" : "/error");
+                    forum.UseStatusCodePagesWithReExecute(GetErrorPath(area));
 
                     if (Config.UseRateLimiter)
                     {
@@ -284,6 +284,16 @@ public static class IApplicationBuilderExtensions
             return app.MapWhen(ctx => ctx.Request.Path.StartsWithSegments("/robots.txt"), b =>
                 b.UseMiddleware<RobotsTxtMiddleware>(env.EnvironmentName));
         }
+    }
+
+    /// <summary>
+    /// Gets the path of the error page: below the area of the forum, if it has one.
+    /// </summary>
+    /// <param name="area">The area of the forum, can be empty.</param>
+    /// <returns>The path.</returns>
+    private static string GetErrorPath(string area)
+    {
+        return area.IsSet() ? $"/{area}/error" : "/error";
     }
 
     /// <summary>
