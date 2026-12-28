@@ -1143,9 +1143,13 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
                         () => new Message { Position = -1 },
                         x => x.TopicID == topicId && x.Posted > message.Posted && x.ID != message.ID);
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    // ignore
+                    // the post is erased anyway
+                    BoardContext.Current.Get<ILogger<IRepository<Message>>>().Log(
+                        $"The positions of the posts of the topic {topicId} could not be updated",
+                        EventLogTypes.Warning,
+                        exception: ex);
                 }
             }
 
@@ -1216,9 +1220,13 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
                 await this.UpdateTopicPostCountAsync(topicId);
             }
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // Ignore if Post count is wrong
+            // the post is deleted or restored anyway
+            BoardContext.Current.Get<ILogger<IRepository<Message>>>().Log(
+                $"The number of posts of the topic {topicId} could not be updated",
+                EventLogTypes.Warning,
+                exception: ex);
         }
     }
 
@@ -1265,9 +1273,13 @@ internal class EfMessageStore(IRepository<Message> repository, IYafDbContextFact
             // -- update topic Post Count
             await this.UpdateTopicPostCountAsync(topicId);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // Ignore if Post count is wrong
+            // the post is deleted or restored anyway
+            BoardContext.Current.Get<ILogger<IRepository<Message>>>().Log(
+                $"The number of posts of the topic {topicId} could not be updated",
+                EventLogTypes.Warning,
+                exception: ex);
         }
     }
 
