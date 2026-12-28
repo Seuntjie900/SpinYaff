@@ -131,7 +131,12 @@ internal class CategoryAdminService : ICategoryAdminService, IHaveServiceLocator
             return ServiceResult<string>.From(ServiceResult.AccessDenied());
         }
 
-        // a category with forums is not deleted
+        // a category with forums is not deleted (e.g. another admin added a forum while the list was open)
+        if (await this.GetRepository<Forum>().ExistsAsync(x => x.CategoryID == categoryId))
+        {
+            return ServiceResult<string>.From(ServiceResult.Fail("ADMIN_FORUMS", "MSG_NOT_DELETE"));
+        }
+
         return await this.GetRepository<Category>().DeleteByIdAsync(categoryId)
                    ? ServiceResult.Ok(category.Name)
                    : ServiceResult<string>.From(ServiceResult.Fail("ADMIN_FORUMS", "MSG_NOT_DELETE"));
