@@ -108,6 +108,37 @@ public class DbLoggerTests
     }
 
     [Test]
+    [Description("The stack trace of an error contains the inner exceptions with their messages")]
+    public void Inner_Exception_Test()
+    {
+        Exception exception;
+
+        try
+        {
+            try
+            {
+                throw new ArgumentException("the real cause");
+            }
+            catch (ArgumentException inner)
+            {
+                throw new InvalidOperationException("wrapper", inner);
+            }
+        }
+        catch (InvalidOperationException ex)
+        {
+            exception = ex;
+        }
+
+        this.logger.Error(exception, "error message");
+
+        var error = Description(this.Entries().Single());
+        error["ExceptionMessage"].ToString().Should().Be("wrapper");
+        error["ExceptionStackTrace"].ToString().Should()
+            .Contain("System.ArgumentException: the real cause")
+            .And.Contain(nameof(this.Inner_Exception_Test));
+    }
+
+    [Test]
     [Description("Info, warnings and errors are only written when enabled in the board settings")]
     public void Disabled_Levels_Test()
     {

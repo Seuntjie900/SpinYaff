@@ -284,6 +284,8 @@ internal class DbLogger : ILogger, IHaveServiceLocator
             userAgent = httpContext.Request.Headers.UserAgent.ToString();
         }
 
+        // the stack trace is the whole text of the exception, with the inner exceptions (often the real cause, e.g.
+        // the SQL error)
         var formattedDescription = new EventLogDescription
                                        {
                                            Message = message,
@@ -291,7 +293,7 @@ internal class DbLogger : ILogger, IHaveServiceLocator
                                            Url = url,
                                            UserAgent = userAgent,
                                            ExceptionMessage = exception?.Message,
-                                           ExceptionStackTrace = exception?.StackTrace,
+                                           ExceptionStackTrace = exception?.ToString(),
                                            ExceptionSource = exception?.Source
                                        }.ToJson();
 
