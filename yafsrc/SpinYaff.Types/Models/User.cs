@@ -40,19 +40,9 @@ public class User : IEntity, IHaveBoardID, IHaveID
     /// </summary>
     public User()
     {
-        try
-        {
-            this.Points = 1;
-            this.PageSize = 5;
-            this.Activity = true;
-        }
-        catch (Exception)
-        {
-            this.UserFlags.IsGuest = true;
-            this.ProviderUserKey = null;
-            this.PageSize = 5;
-            this.Activity = true;
-        }
+        this.Points = 1;
+        this.PageSize = 5;
+        this.Activity = true;
     }
 
     /// <summary>
