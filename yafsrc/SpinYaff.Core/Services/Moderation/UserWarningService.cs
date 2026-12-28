@@ -366,6 +366,13 @@ internal class UserWarningService : IUserWarningService, IHaveServiceLocator
     private async Task<DateTime> SuspendAsync(IForumActor actor, User author, int activePoints, BoardSettings settings)
     {
         var until = DateTime.UtcNow.AddDays(Math.Clamp(settings.WarningSuspendDays, 1, 3650));
+
+        // a longer suspension (e.g. by an admin) stays as it is
+        if (author.Suspended > until)
+        {
+            return author.Suspended.Value;
+        }
+
         var reason = string.Format(this.Get<ILocalization>().GetText("WARNUSER", "SUSPEND_REASON"), activePoints);
 
         await this.GetRepository<User>().SuspendAsync(author.ID, until, reason, actor.UserId);
