@@ -96,4 +96,18 @@ public interface ITaskModuleManager
     /// The try remove task.
     /// </returns>
     bool TryRemoveTask(string instanceName);
+
+    /// <summary>
+    /// Removes a task from the list, unless another task has replaced it (does not stop it).
+    /// </summary>
+    /// <param name="instanceName">
+    /// The instance name.
+    /// </param>
+    /// <param name="task">
+    /// The task to remove.
+    /// </param>
+    /// <returns>
+    /// <c>true</c> if the task was removed.
+    /// </returns>
+    bool TryRemoveTask(string instanceName, IBackgroundTask task);
 }

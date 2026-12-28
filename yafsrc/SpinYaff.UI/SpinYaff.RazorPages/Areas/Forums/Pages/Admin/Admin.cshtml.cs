@@ -202,6 +202,11 @@ public class AdminModel : AdminPage
             return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.HostAdminPermissionsAreRequired);
         }
 
+        if (mask.IsNotSet())
+        {
+            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+        }
+
         // an address that is banned already is not banned again
         if (!await this.Get<IAdminDashboardService>().BanIpAsync(this.Get<ICurrentForumUser>(), mask))
         {

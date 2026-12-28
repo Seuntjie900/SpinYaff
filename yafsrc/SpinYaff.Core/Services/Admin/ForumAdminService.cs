@@ -162,6 +162,12 @@ internal class ForumAdminService : IForumAdminService, IHaveServiceLocator
             return Invalid("MSG_CATEGORY");
         }
 
+        // the browser accepts spaces for a required field
+        if (command.Name.IsNotSet())
+        {
+            return Invalid("MSG_NAME_FORUM");
+        }
+
         var forumId = command.Id;
         var parentId = command.ParentId is > 0 ? command.ParentId : null;
 

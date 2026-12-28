@@ -34,8 +34,6 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Extensions.Logging;
 
-using SkiaSharp;
-
 using SpinYaff.Core.Helpers;
 using SpinYaff.Core.Model;
 using SpinYaff.Types.EventProxies;
@@ -347,11 +345,12 @@ internal partial class UserProfileService
             MemoryStream resizedImage = null;
             (int Width, int Height)? resizedFrom = null;
 
-            using (var image = SKBitmap.Decode(upload))
+            using (var image = ImageHelper.Decode(new MemoryStream(upload)))
             {
                 if (image is null)
                 {
-                    throw new InvalidOperationException("Invalid image file.");
+                    return ServiceResult<AvatarUploadOutcome>.From(
+                        ServiceResult.Fail(new ServiceError(EditAvatarPage, "INVALID_FILE", []), MessageTypes.danger));
                 }
 
                 if (image.Width > x || image.Height > y)
@@ -412,7 +411,7 @@ internal partial class UserProfileService
     {
         if (resized is null)
         {
-            using var image = SKBitmap.Decode(upload);
+            using var image = ImageHelper.Decode(new MemoryStream(upload));
 
             var memoryStream = new MemoryStream();
 
@@ -447,7 +446,7 @@ internal partial class UserProfileService
 
         if (resized is null)
         {
-            using var avatarImage = SKBitmap.Decode(upload);
+            using var avatarImage = ImageHelper.Decode(new MemoryStream(upload));
             using var memory = new MemoryStream();
             await using var fs = new FileStream(filePath, FileMode.Create, FileAccess.ReadWrite);
 

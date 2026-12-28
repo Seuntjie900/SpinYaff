@@ -140,7 +140,7 @@ internal class ModerationLogService(IServiceLocator serviceLocator) : IModeratio
             // the forums the actor moderates, the ones the actor can read (not the warnings and suspensions of others)
             List<int?> moderated = [.. (await this.Get<IForumAccessService>().GetForumIdsWithRightAsync(actor, ForumRight.Moderate)).Select(id => (int?)id)];
             List<int?> readable = [.. (await this.Get<IForumAccessService>().GetForumIdsWithRightAsync(actor, ForumRight.Read)).Select(id => (int?)id)];
-            List<int> personal = [(int)ModerationActionType.Warn, (int)ModerationActionType.Suspend, (int)ModerationActionType.Unsuspend];
+            List<int> personal = [.. Enum.GetValues<ModerationActionType>().Where(ModerationLogHelper.IsPersonal).Select(action => (int)action)];
 
             actions = await this.GetRepository<ModerationAction>().GetAsync(
                           a => a.BoardID == boardId && (status == none || a.AppealStatus == status)

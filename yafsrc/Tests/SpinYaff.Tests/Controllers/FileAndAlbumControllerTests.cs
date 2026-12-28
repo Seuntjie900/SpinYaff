@@ -148,6 +148,99 @@ public class FileAndAlbumControllerTests
         decoded.Width.Should().Be(20, "the image was resized");
     }
 
+    [TestCase(1, "RGBW")]
+    [TestCase(2, "GRWB")]
+    [TestCase(3, "WBGR")]
+    [TestCase(4, "BWRG")]
+    [TestCase(5, "RBGW")]
+    [TestCase(6, "BRWG")]
+    [TestCase(7, "WGBR")]
+    [TestCase(8, "GWRB")]
+    [Description("A photo of a phone is saved turned with its orientation in the file, it must not lie on its side when it is made smaller")]
+    public async Task Upload_Rotated_Photo_Test(int orientation, string corners)
+    {
+        this.board.BoardSettings.UseFileTable = true;
+        this.board.BoardSettings.ImageAttachmentResizeWidth = 40;
+        this.board.BoardSettings.ImageAttachmentResizeHeight = 40;
+
+        var status = await this.UploadAsync(Photo(orientation), "photo.jpg", "image/jpeg");
+
+        using var stored = SKBitmap.Decode(await this.DownloadAsync(status.fileID));
+
+        (stored.Width, stored.Height).Should().Be(orientation > 4 ? (20, 40) : (40, 20));
+
+        // top left, top right, bottom left, bottom right
+        var right = stored.Width - 4;
+        var bottom = stored.Height - 4;
+
+        string.Concat(
+            NameOf(stored.GetPixel(3, 3)),
+            NameOf(stored.GetPixel(right, 3)),
+            NameOf(stored.GetPixel(3, bottom)),
+            NameOf(stored.GetPixel(right, bottom))).Should().Be(corners);
+
+        return;
+
+        static string NameOf(SKColor color)
+        {
+            return (color.Red > 128, color.Green > 128, color.Blue > 128) switch
+            {
+                (true, true, true) => "W",
+                (true, _, _) => "R",
+                (_, true, _) => "G",
+                _ => "B"
+            };
+        }
+    }
+
+    [TestCase(1000, 2, 40, 1)]
+    [TestCase(2, 1000, 1, 40)]
+    [Description("A very flat or narrow image is made smaller too")]
+    public async Task Upload_Flat_Image_Test(int width, int height, int newWidth, int newHeight)
+    {
+        this.board.BoardSettings.UseFileTable = true;
+        this.board.BoardSettings.ImageAttachmentResizeWidth = 40;
+        this.board.BoardSettings.ImageAttachmentResizeHeight = 40;
+
+        var status = await this.UploadAsync(Png(width, height), "line.png", "image/png");
+
+        using var stored = SKBitmap.Decode(await this.DownloadAsync(status.fileID));
+
+        (stored.Width, stored.Height).Should().Be((newWidth, newHeight));
+    }
+
+    /// <summary>
+    /// A jpeg of 80 x 40 with a red, green, blue and white corner and the orientation in its EXIF data.
+    /// </summary>
+    private static byte[] Photo(int orientation)
+    {
+        using var bitmap = new SKBitmap(80, 40);
+        using (var canvas = new SKCanvas(bitmap))
+        {
+            foreach (var (x, y, color) in new[]
+                     {
+                         (0, 0, new SKColor(255, 0, 0)), (40, 0, new SKColor(0, 255, 0)),
+                         (0, 20, new SKColor(0, 0, 255)), (40, 20, SKColors.White)
+                     })
+            {
+                using var paint = new SKPaint { Color = color };
+                canvas.DrawRect(x, y, 40, 20, paint);
+            }
+        }
+
+        using var data = bitmap.Encode(SKEncodedImageFormat.Jpeg, 100);
+        var jpeg = data.ToArray();
+
+        // the EXIF segment (big endian) with one entry, directly behind the start of the file
+        byte[] exif =
+        [
+            0xFF, 0xE1, 0, 34, (byte)'E', (byte)'x', (byte)'i', (byte)'f', 0, 0, (byte)'M', (byte)'M', 0, 42, 0, 0, 0, 8,
+            0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, (byte)orientation, 0, 0, 0, 0, 0, 0
+        ];
+
+        return [.. jpeg[..2], .. exif, .. jpeg[2..]];
+    }
+
     [Test]
     [Description("Small images are stored unchanged")]
     public async Task Upload_Not_Resized_Test()
@@ -453,6 +546,29 @@ public class FileAndAlbumControllerTests
         this.Repository<UserAlbum>().GetById(foreign).Title.Should().Be("Album");
         this.Repository<UserAlbumImage>().GetById(ownImage).Caption.Should().Be("Beach");
         this.Repository<UserAlbumImage>().GetById(foreignImage).Caption.Should().BeNull();
+    }
+
+    [Test]
+    [Description("The editor of an album without title contains the placeholder (add title), it is not saved when it is not changed")]
+    public void Album_Placeholder_Is_Not_Saved_Test()
+    {
+        var album = this.AddAlbum(this.alice);
+        var image = this.AddAlbumImage(album, "a.png", "image/png");
+
+        // the texts of the German language file
+        this.board.Localization
+            .Add("DEFAULT", "ALBUM_CHANGE_TITLE", "Titel hinzufügen")
+            .Add("DEFAULT", "ALBUM_IMAGE_CHANGE_CAPTION", "Bildunterschrift hinzufügen")
+            .Add("DEFAULT", "ALBUM_IMAGE_CHANGE_CAPTION2", "Bildunterschrift ändern");
+
+        var controller = this.board.CreateController<AlbumController>();
+
+        controller.ChangeAlbumTitle(album, "Titel hinzufügen").Should().BeOfType<OkResult>();
+        controller.ChangeImageCaption(image, " Bildunterschrift hinzufügen ").Should().BeOfType<OkResult>();
+        controller.ChangeImageCaption(image, "Bildunterschrift ändern").Should().BeOfType<OkResult>();
+
+        this.Repository<UserAlbum>().GetById(album).Title.Should().Be("Album");
+        this.Repository<UserAlbumImage>().GetById(image).Caption.Should().BeNull();
     }
 
     [Test]

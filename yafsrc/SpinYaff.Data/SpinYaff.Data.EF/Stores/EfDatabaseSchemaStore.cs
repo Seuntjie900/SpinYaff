@@ -85,8 +85,9 @@ internal class EfDatabaseSchemaStore(IYafDbContextFactory factory) : IDatabaseSc
 
             return true;
         }
-        catch (System.Data.Common.DbException x)
+        catch (Exception x) when (x is System.Data.Common.DbException or ArgumentException or InvalidOperationException)
         {
+            // unable to connect, or a wrong or missing connection string
             // the message of the OrmLite engine: the one of the database
             errorMessage = x.Message;
 

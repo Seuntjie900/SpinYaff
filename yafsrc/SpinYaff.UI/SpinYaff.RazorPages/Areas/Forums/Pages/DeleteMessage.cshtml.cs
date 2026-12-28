@@ -183,6 +183,12 @@ public class DeleteMessageModel : ForumPage
     /// </summary>
     public async Task<IActionResult> OnPostDeleteAsync()
     {
+        // the post was erased in the meantime (e.g. by a moderator)
+        if (this.PageBoardContext.PageMessage is null)
+        {
+            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+        }
+
         // the options are only used for moderators (linked posts) and admins (erase), the service checks that
         var result = await this.Get<IPostingService>().DeleteMessageAsync(
                          this.Get<ICurrentForumUser>(),
@@ -215,6 +221,12 @@ public class DeleteMessageModel : ForumPage
     /// </summary>
     public async Task<IActionResult> OnPostRestoreAsync()
     {
+        // the post was erased in the meantime (e.g. by a moderator)
+        if (this.PageBoardContext.PageMessage is null)
+        {
+            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+        }
+
         var result = await this.Get<IPostingService>().RestoreMessageAsync(
                          this.Get<ICurrentForumUser>(),
                          this.PageBoardContext.PageMessage.ID);

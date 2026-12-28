@@ -102,11 +102,9 @@ public class SimpleModerator
     public string Avatar { get; set; }
 
     /// <summary>
-    /// Gets or sets a value indicating whether [avatar image].
+    /// Gets or sets the uploaded avatar image: <see langword="null"/> if there is none, otherwise an empty array (the
+    /// list of the moderators is cached, it does not contain the image data).
     /// </summary>
-    /// <value>
-    ///   <c>true</c> if [avatar image]; otherwise, <c>false</c>.
-    /// </value>
     public byte[] AvatarImage { get; set; }
 
     /// <summary>

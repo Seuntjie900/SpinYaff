@@ -3,6 +3,9 @@
 ###############################################################################
 * text=auto
 
+# the scripts of the docker images
+*.sh     text eol=lf
+
 
 *.cs     diff=csharp
 *.sln    merge=union

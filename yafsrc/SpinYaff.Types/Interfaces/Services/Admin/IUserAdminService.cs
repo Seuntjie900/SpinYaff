@@ -170,7 +170,8 @@ public interface IUserAdminService
     /// <param name="userId">The opened user.</param>
     /// <param name="command">The options.</param>
     /// <returns>True when the account was deleted; the admin, the guest and admins cannot be deleted (nothing is
-    /// changed); a failed report fails after the bans and the deleted posts.</returns>
+    /// changed); a failed report (<c>BOT_REPORTED_FAILED</c>) fails after everything else was done, also the deletion or
+    /// the suspension of the account.</returns>
     Task<ServiceResult<bool>> KillAsync(IForumActor admin, int userId, KillUserCommand command);
 
     /// <summary>

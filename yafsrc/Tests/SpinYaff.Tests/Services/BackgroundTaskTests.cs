@@ -276,6 +276,42 @@ public class BackgroundTaskTests
     }
 
     [Test]
+    [Description("A finished task that is not cleaned up yet does not block a new one with the same name, and only the finished one is removed by the clean up")]
+    public async Task Finished_Task_Is_Replaced_Test()
+    {
+        var manager = this.NewManager();
+        manager.Handle(new HttpContextInitEvent(this.board.HttpContext));
+
+        // the clean up task is started with the application, it would remove the finished task
+        manager.TryGetTask(nameof(CleanUpTask), out var cleanUp).Should().BeTrue();
+        cleanUp.Dispose();
+        manager.TryRemoveTask(nameof(CleanUpTask));
+
+        var release = new TaskCompletionSource();
+
+        var first = new LongTask(Task.CompletedTask);
+        var second = new LongTask(release.Task);
+
+        manager.StartTask("test-long", () => first).Should().BeTrue();
+        await WaitUntil(() => !first.IsRunning);
+
+        manager.TaskExists("test-long").Should().BeTrue("no clean up task runs");
+        manager.StartTask("test-long", () => second).Should().BeTrue("the first task is finished");
+
+        manager.TryRemoveTask("test-long", first).Should().BeFalse("it was replaced");
+        manager.TryGetTask("test-long", out var current).Should().BeTrue();
+        current.Should().BeSameAs(second);
+        manager.StartTask("test-long", () => new LongTask(release.Task)).Should().BeFalse("the second task is running");
+
+        release.SetResult();
+        await WaitUntil(() => !second.IsRunning);
+        second.Runs.Should().Be(1);
+
+        manager.TryRemoveTask("test-long", second).Should().BeTrue();
+        manager.TaskCount.Should().Be(0);
+    }
+
+    [Test]
     [Description("A long task runs in a trace of its own, and a failed run is recorded on its span (it was lost before)")]
     public async Task Long_Task_Starts_A_Trace_Test()
     {

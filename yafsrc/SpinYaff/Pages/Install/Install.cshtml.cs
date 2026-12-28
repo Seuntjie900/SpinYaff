@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 Bjï¿½rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -51,13 +51,6 @@ public class InstallModel : InstallPage
     /// <returns>IActionResult.</returns>
     public IActionResult OnGet()
     {
-        var cachePage = this.Get<IDataCache>().Get("Install");
-
-        if (this.IsForumInstalled && cachePage is null)
-        {
-            return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
-        }
-
         this.Get<ILocalization>().TransPage = "INSTALL";
 
         // fake the board settings
@@ -279,7 +272,7 @@ public class InstallModel : InstallPage
     {
         this.Get<IDataCache>().Remove("Install");
 
-        return this.Redirect(ForumPages.Index.GetPageName());
+        return this.Get<ILinkBuilder>().Redirect(ForumPages.Index);
     }
 
     /// <summary>

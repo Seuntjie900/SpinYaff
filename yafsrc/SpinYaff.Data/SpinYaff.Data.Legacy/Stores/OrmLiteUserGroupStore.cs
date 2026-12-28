@@ -104,46 +104,30 @@ internal class OrmLiteUserGroupStore : IUserGroupStore
                 groupId = BoardContext.Current.GetRepository<Group>()
                     .Insert(new Group { Name = role, BoardID = boardId, Flags = 0 });
 
-                try
+                var expression = OrmLiteConfig.DialectProvider.SqlExpression<ForumAccess>();
+
+                expression.Join<Group>((a, b) => b.ID == a.GroupID)
+                    .Where<ForumAccess, Group>((a, b) => b.BoardID == boardId && (b.Flags & 4) == 4)
+                    .GroupBy(a => a.ForumID).Select<ForumAccess>(
+                        a => new { a.ForumID, AccessMaskID = Sql.Min(a.AccessMaskID) });
+
+                var list = repository.DbAccess.Execute(
+                    db => db.Connection.Select(expression));
+
+                // -- the new group gets the access of the start group(s)
+                var forumAccessList = list.Select(
+                    access => new ForumAccess
+                    {
+                        GroupID = groupId.Value, ForumID = access.ForumID, AccessMaskID = access.AccessMaskID
+                    }).ToList();
+
+                // -- without a start group: no rights, but the forums are listed on the page of the group
+                if (forumAccessList.Count == 0)
                 {
-                    var expression = OrmLiteConfig.DialectProvider.SqlExpression<ForumAccess>();
-
-                    expression.Join<Group>((a, b) => b.ID == a.GroupID)
-                        .Where<ForumAccess, Group>((a, b) => b.BoardID == boardId && (b.Flags & 4) == 4)
-                        .GroupBy(a => a.ForumID).Select<ForumAccess>(
-                            a => new { a.ForumID, AccessMaskID = Sql.Min(a.AccessMaskID) });
-
-                    var list = repository.DbAccess.Execute(
-                        db => db.Connection.Select(expression));
-
-                    // -- the new group gets the access of the start group(s)
-                    var forumAccessList = list.Select(
-                        access => new ForumAccess
-                        {
-                            GroupID = groupId.Value, ForumID = access.ForumID, AccessMaskID = access.AccessMaskID
-                        }).ToList();
-
-                    BoardContext.Current.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
+                    forumAccessList = BoardContext.Current.GetRepository<ForumAccess>().GetNoAccessList(boardId, groupId.Value);
                 }
-                catch (Exception)
-                {
-                    var guestAccessMask = BoardContext.Current.GetRepository<AccessMask>()
-                        .GetSingle(a => a.BoardID == boardId && (a.Flags & 4) == 4);
 
-                    var forums = BoardContext.Current.GetRepository<Forum>().ListAll(boardId);
-
-                    var forumAccessList = new List<ForumAccess>();
-
-                    forums.ForEach(
-                        forum => forumAccessList.Add(
-                            new ForumAccess {
-                                AccessMaskID = guestAccessMask.ID,
-                                ForumID = forum.Item1.ID,
-                                GroupID = groupId.Value
-                            }));
-
-                    BoardContext.Current.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
-                }
+                BoardContext.Current.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
             }
             else
             {

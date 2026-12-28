@@ -72,6 +72,11 @@ public abstract class BaseBackgroundTask : IBackgroundTask, IHaveServiceLocator
     public ILogger<BaseBackgroundTask> Logger { get; set; }
 
     /// <summary>
+    /// Gets or sets the clock of the task, e.g. to decide whether its work is due (the system clock, tests set their own).
+    /// </summary>
+    public TimeProvider TimeProvider { get; set; } = TimeProvider.System;
+
+    /// <summary>
     /// Gets or sets the name of the task.
     /// </summary>
     /// <value>
@@ -116,7 +121,7 @@ public abstract class BaseBackgroundTask : IBackgroundTask, IHaveServiceLocator
             {
                 if (!this.isRunning && value)
                 {
-                    this.started = DateTime.UtcNow;
+                    this.started = this.TimeProvider.GetUtcNow().UtcDateTime;
                 }
 
                 this.isRunning = value;

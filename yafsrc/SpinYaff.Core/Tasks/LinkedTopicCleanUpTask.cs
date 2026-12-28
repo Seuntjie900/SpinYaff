@@ -68,7 +68,7 @@ internal class LinkedTopicCleanUpTask : IntermittentBackgroundTask
     {
         try
         {
-            var linkDate = DateTime.UtcNow;
+            var linkDate = this.TimeProvider.GetUtcNow().UtcDateTime;
 
             var topics = await this.GetRepository<Topic>().GetAsync(
                 x => x.TopicMovedID != null && x.LinkDate != null && x.LinkDate < linkDate);

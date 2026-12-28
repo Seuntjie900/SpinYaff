@@ -71,7 +71,8 @@ internal class OrmLiteEventLogStore : IEventLogStore
 
                 var guestUserId = BoardContext.Current.GuestUserID;
 
-                expression.Join<User>((e, u) => u.ID == (e.UserID ?? guestUserId));
+                // an entry can be written after its user was deleted (e.g. by the spam check), it is listed without a user
+                expression.LeftJoin<User>((e, u) => u.ID == (e.UserID ?? guestUserId));
 
                 var board = boardId ?? repository.BoardID;
 
@@ -119,7 +120,11 @@ internal class OrmLiteEventLogStore : IEventLogStore
                 // Set Paging
                 expression.Page(pageIndex + 1, pageSize);
 
-                return db.Connection.Select<PagedEventLog>(expression);
+                var entries = db.Connection.Select<PagedEventLog>(expression);
+
+                entries.FindAll(e => e.Name is null).ForEach(e => e.UserID = 0);
+
+                return entries;
             });
     }
 
@@ -133,7 +138,8 @@ internal class OrmLiteEventLogStore : IEventLogStore
 
                 var guestUserId = BoardContext.Current.GuestUserID;
 
-                expression.Join<User>((e, u) => u.ID == (e.UserID ?? guestUserId));
+                // an entry can be written after its user was deleted (e.g. by the spam check), it is listed without a user
+                expression.LeftJoin<User>((e, u) => u.ID == (e.UserID ?? guestUserId));
 
                 expression.Where<EventLog, User>(
                     (a, b) => (a.BoardID == boardId || (a.BoardID == null && b.BoardID == boardId))

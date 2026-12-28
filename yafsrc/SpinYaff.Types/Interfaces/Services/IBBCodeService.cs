@@ -119,6 +119,20 @@ public interface IBBCodeService
     string LocalizePostedImageAlt(string html);
 
     /// <summary>
+    /// Sets the gallery of the images of a post (the replace rules are cached for all posts).
+    /// </summary>
+    /// <param name="html">
+    /// The html of the message.
+    /// </param>
+    /// <param name="messageId">
+    /// The message id.
+    /// </param>
+    /// <returns>
+    /// The html with the gallery of the post.
+    /// </returns>
+    string SetImageGallery(string html, int messageId);
+
+    /// <summary>
     /// Converts a string containing BBCode to the equivalent HTML string.
     /// </summary>
     /// <param name="inputString">
