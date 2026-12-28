@@ -132,6 +132,21 @@ public class BoardSettingsService : IHaveServiceLocator
 
         // Reset Board Settings
         this.Get<CurrentBoardSettings>().Reset();
+
+        if (source is not null)
+        {
+            this.ClearReplaceRules();
+        }
+    }
+
+    /// <summary>
+    /// Removes the cached rules of the BB codes after a change of the settings: they contain settings (e.g. the height
+    /// of the images, or if the links open in a new window).
+    /// </summary>
+    internal void ClearReplaceRules()
+    {
+        this.Get<IObjectStore>().RemoveOf<object>(
+            k => k.Key.StartsWith(string.Format(Constants.Cache.ReplaceRules, string.Empty)));
     }
 
     /// <summary>

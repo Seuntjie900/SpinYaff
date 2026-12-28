@@ -218,6 +218,7 @@ internal class SettingsHistoryService(IServiceLocator serviceLocator) : ISetting
             Record(this, boardSettings, nameof(ForumPages.Admin_SettingsHistory), admin.UserId, version.ID);
 
             this.Get<BoardSettingsService>().SaveRegistry(boardSettings);
+            this.Get<BoardSettingsService>().ClearReplaceRules();
         }
 
         return (restored, skipped);
