@@ -211,11 +211,12 @@ internal partial class UserAdminService
     /// <returns>The addresses.</returns>
     private static List<string> IpAddresses(List<Message> posts, User user)
     {
-        var list = posts.Select(m => m.IP).OrderBy(x => x).Distinct().ToList();
+        // a post can have no address (e.g. an imported post)
+        var list = posts.Select(m => m.IP).Where(ip => ip.IsSet()).OrderBy(x => x).Distinct().ToList();
 
-        if (list.Count.Equals(0))
+        if (list.Count.Equals(0) && user is not null && user.IP.IsSet())
         {
-            list.Add(user?.IP);
+            list.Add(user.IP);
         }
 
         return list;
