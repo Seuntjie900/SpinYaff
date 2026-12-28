@@ -42,7 +42,7 @@ This version changes the database (version 1024 to 1030). Make a backup before t
 * Images in posts open in the lightbox, one gallery per post; photos of phones are upright after the upload
 * Real-time updates also work on the page of a single post
 * Push notifications: about one in 256 was lost, and subscriptions with invalid keys are deleted
-* Search: a damaged index is created again, a failed update is repeated, the lock of another process is no longer removed
+* Search: a damaged index is created again, a failed update is repeated, the lock of another process is no longer removed, a topic page opened while the first index is written logs no error
 * Upgrade from 2.x: the passwords of a membership provider with `useSalt="false"` work; only one request upgrades the database
 * Edit post: the persistent option of the first post changes the topic, which is what the prune checks
 * Deleting a topic, moving all of its posts, and merging topics (the reply drafts are kept) work without errors or double entries

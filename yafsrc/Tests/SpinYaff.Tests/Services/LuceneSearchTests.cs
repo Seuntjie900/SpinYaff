@@ -856,6 +856,49 @@ public class LuceneSearchTests
     }
 
     [Test]
+    [Description("A page that searches while the worker writes the first commit of a new index finds nothing, it logs no damaged index")]
+    public async Task First_Commit_Is_Not_A_Damaged_Index_Test()
+    {
+        var search = this.NewSearch();
+        var queue = (SearchIndexQueue)typeof(Search)
+            .GetField("queue", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(search)!;
+
+        using var writing = new ManualResetEventSlim();
+        using var go = new ManualResetEventSlim();
+
+        var write = queue.Enqueue(
+            _ =>
+            {
+                writing.Set();
+                go.Wait(TimeSpan.FromSeconds(30));
+            },
+            _ => { });
+
+        writing.Wait(TimeSpan.FromSeconds(30)).Should().BeTrue();
+
+        // the file with the list of the segments is there, but not complete
+        var segments = Path.Combine(this.webRoot, "App_Data", "Search_Data", "segments_1");
+        await File.WriteAllBytesAsync(segments, []);
+
+        try
+        {
+            search.CountHits("fox").Should().Be(0);
+            this.LoggedErrors().Should().BeEmpty();
+        }
+        finally
+        {
+            File.Delete(segments);
+            go.Set();
+        }
+
+        (await write).Should().BeTrue();
+
+        this.Index(1, 10, this.forumA, "first fox", "the first fox");
+        (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(1);
+        this.LoggedErrors().Should().BeEmpty();
+    }
+
+    [Test]
     [Description("The lock of another writer that is still open (e.g. of another process) is never removed: two writers damage the index")]
     public void Lock_Of_Another_Writer_Is_Not_Removed_Test()
     {

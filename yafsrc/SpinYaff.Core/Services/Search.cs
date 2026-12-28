@@ -866,6 +866,8 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
 
             if (!Searchers.TryGetValue(this.searchIndexFolder, out var shared))
             {
+                var lastQueued = this.queue.WhenWritten();
+
                 if (!DirectoryReader.IndexExists(FSDirectory.Open(this.searchIndexFolder)))
                 {
                     return null;
@@ -882,8 +884,12 @@ internal class Search : ISearch, IHaveServiceLocator, IDisposable
                 }
                 catch (IOException ex)
                 {
-                    // the index is damaged: nothing is found (the search and every topic page failed)
-                    this.Get<ILogger<Search>>().Log(null, this, ex);
+                    // a new index can't be read while the worker writes its first commit: there is no index yet
+                    if (lastQueued.IsCompleted && lastQueued == this.queue.WhenWritten())
+                    {
+                        // the index is damaged: nothing is found (the search and every topic page failed)
+                        this.Get<ILogger<Search>>().Log(null, this, ex);
+                    }
 
                     return null;
                 }
