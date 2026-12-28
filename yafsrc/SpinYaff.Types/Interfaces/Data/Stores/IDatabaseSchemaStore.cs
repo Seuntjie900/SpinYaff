@@ -46,7 +46,8 @@ internal interface IDatabaseSchemaStore
     /// <summary>
     /// Opens a connection to the database (the install wizard and the start of the forum, 50-12).
     /// </summary>
-    /// <param name="errorMessage">The error of the database, when it failed.</param>
+    /// <param name="errorMessage">The error, when it failed (also for a connection string that is wrong or not
+    /// set).</param>
     /// <returns><see langword="true"/> when the connection was opened.</returns>
     bool TestConnection(out string errorMessage);
 }

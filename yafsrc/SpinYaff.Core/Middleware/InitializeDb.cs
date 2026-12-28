@@ -138,7 +138,7 @@ internal class InitializeDb : IHaveServiceLocator
                 return;
             }
 
-            if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection") == null)
+            if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection").IsNotSet())
             {
                 // attempt to create a connection string...
                 response.Redirect(this.PagePath("/Install/Install"));
@@ -292,7 +292,7 @@ internal class InitializeDb : IHaveServiceLocator
         }
 
         // without a database the request shows the error (the next request tries again)
-        if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection") == null
+        if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection").IsNotSet()
             || !this.SchemaStore.TestConnection(out _))
         {
             return false;
