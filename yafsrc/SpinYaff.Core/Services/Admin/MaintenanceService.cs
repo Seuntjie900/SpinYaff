@@ -104,7 +104,7 @@ internal class MaintenanceService : IMaintenanceService, IHaveServiceLocator
         }
         catch (Exception ex)
         {
-            return ServiceResult<string>.From(ServiceResult.FailText($"Failure: {ex}"));
+            return ServiceResult<string>.From(ServiceResult.FailText($"Failure: {ex.Message}"));
         }
     }
 
