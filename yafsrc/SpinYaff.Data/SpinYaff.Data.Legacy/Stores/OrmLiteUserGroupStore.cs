@@ -121,6 +121,12 @@ internal class OrmLiteUserGroupStore : IUserGroupStore
                         GroupID = groupId.Value, ForumID = access.ForumID, AccessMaskID = access.AccessMaskID
                     }).ToList();
 
+                // -- without a start group: no rights, but the forums are listed on the page of the group
+                if (forumAccessList.Count == 0)
+                {
+                    forumAccessList = BoardContext.Current.GetRepository<ForumAccess>().GetNoAccessList(boardId, groupId.Value);
+                }
+
                 BoardContext.Current.GetRepository<ForumAccess>().BulkInsert(forumAccessList);
             }
             else

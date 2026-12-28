@@ -43,6 +43,35 @@ public static class ForumAccessRepositoryExtensions
         extension(IRepository<ForumAccess> repository)
     {
         /// <summary>
+        /// Gets the access of a group without any rights ("No Access") in every forum of the board.
+        /// </summary>
+        /// <param name="boardId">The board id.</param>
+        /// <param name="groupId">The group id.</param>
+        /// <returns>The access rows (not saved), empty if the board has no access mask without rights.</returns>
+        internal List<ForumAccess> GetNoAccessList(int boardId, int groupId)
+        {
+            var noAccessMask = BoardContext.Current.GetRepository<AccessMask>()
+                .GetSingle(m => m.BoardID == boardId && m.Flags == 0);
+
+            if (noAccessMask is null)
+            {
+                return [];
+            }
+
+            var categoryIds = BoardContext.Current.GetRepository<Category>().Get(c => c.BoardID == boardId)
+                .Select(c => c.ID).ToList();
+
+            return
+            [
+                .. BoardContext.Current.GetRepository<Forum>().Get(f => categoryIds.Contains(f.CategoryID)).Select(
+                    forum => new ForumAccess
+                    {
+                        GroupID = groupId, ForumID = forum.ID, AccessMaskID = noAccessMask.ID
+                    })
+            ];
+        }
+
+        /// <summary>
         /// Assign New Role with Initial Access Mask for all forums.
         /// </summary>
         /// <param name="groupId">
