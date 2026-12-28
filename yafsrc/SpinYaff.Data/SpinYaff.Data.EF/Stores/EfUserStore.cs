@@ -871,8 +871,8 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
         await using var context = factory.CreateDbContext();
 
         // the users with the moderator access of a group or of their own access mask of the forum
-        // (Moderate > Forum users, only the groups were listed and notified); OrmLite did not read the avatar image
-        // (the column was selected as "AvtatarImage"), it stays empty
+        // (Moderate > Forum users, only the groups were listed and notified); the avatar image itself is not loaded (the
+        // list is cached), only if there is one
         var results = await (from usr in context.Set<User>()
                              join access in context.Set<VAccessFull>() on usr.ID equals access.UserID
                              join f in context.Set<Forum>() on access.ForumID equals f.ID
@@ -897,6 +897,13 @@ internal class EfUserStore(IRepository<User> repository, IYafDbContextFactory fa
                                  Style = usr.UserStyle,
                                  Suspended = usr.Suspended
                              }).ToListAsync();
+
+        var moderatorIds = results.Select(x => x.ModeratorID).Distinct().ToList();
+
+        var withImage = (await context.Set<User>().Where(u => moderatorIds.Contains(u.ID) && u.AvatarImage != null)
+                             .Select(u => u.ID).ToListAsync()).ToHashSet();
+
+        results.FindAll(x => withImage.Contains(x.ModeratorID)).ForEach(x => x.AvatarImage = []);
 
         return [.. results.OrderByDescending(x => x.Name)];
     }

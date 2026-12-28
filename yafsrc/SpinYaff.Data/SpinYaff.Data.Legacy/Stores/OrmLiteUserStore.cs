@@ -1020,7 +1020,6 @@ internal class OrmLiteUserStore : IUserStore
                     usr.Email,
                     ModeratorBlockFlags = usr.BlockFlags,
                     usr.Avatar,
-                    AvtatarImage = usr.AvatarImage,
                     usr.DisplayName,
                     Style = usr.UserStyle,
                     usr.Suspended
@@ -1028,6 +1027,16 @@ internal class OrmLiteUserStore : IUserStore
 
             return db.SelectAsync<SimpleModerator>(expression);
         });
+
+        // the avatar image itself is not loaded (the list is cached), only if there is one
+        var moderatorIds = results.Select(x => x.ModeratorID).Distinct().ToList();
+
+        var withImage = (await repository.DbAccess.ExecuteAsync(
+                             db => db.ColumnAsync<int>(
+                                 db.From<User>().Where(u => Sql.In(u.ID, moderatorIds) && u.AvatarImage != null)
+                                     .Select(u => u.ID)))).ToHashSet();
+
+        results.FindAll(x => withImage.Contains(x.ModeratorID)).ForEach(x => x.AvatarImage = []);
 
         return [.. results.OrderByDescending(x => x.Name)];
     }
