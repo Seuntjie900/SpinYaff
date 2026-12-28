@@ -1409,6 +1409,12 @@ internal class OrmLiteMessageStore : IMessageStore
     /// </param>
     private async Task MoveAsync(Message message, int moveToTopicId)
     {
+        // the old topic is erased with its last visible post, also the deleted posts that are not moved yet
+        if (!await repository.ExistsAsync(x => x.ID == message.ID))
+        {
+            return;
+        }
+
         var moveToMessage = await repository.GetSingleAsync(x => x.Position == 0 && x.TopicID == moveToTopicId);
 
         var replyToId = moveToMessage?.ID;
