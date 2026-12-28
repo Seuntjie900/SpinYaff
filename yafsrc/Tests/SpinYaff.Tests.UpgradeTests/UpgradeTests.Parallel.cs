@@ -72,7 +72,7 @@ public partial class UpgradeTests
 
         Convert.ToInt32(
                 await database.ScalarAsync(
-                    "select count(*) from [yaf_EventLog] where [Description] like '%YAF.NET Upgraded to Version%'"))
+                    "select count(*) from [yaf_EventLog] where [Description] like '%SpinYaff Upgraded to Version%'"))
             .Should().Be(1, "only one request upgrades the database");
     }
 

@@ -189,7 +189,9 @@ public sealed class UpgradeHost : IAsyncDisposable
     {
         var client = new HttpClient(new CookieHandler(this.App.GetTestServer().CreateHandler()))
         {
-            BaseAddress = new Uri("https://localhost/")
+            BaseAddress = new Uri("https://localhost/"),
+            // the first request upgrades the database, with a slow disk this takes longer than the default of 100 seconds
+            Timeout = TimeSpan.FromMinutes(15)
         };
 
         client.DefaultRequestHeaders.UserAgent.ParseAdd(
