@@ -53,7 +53,7 @@ internal class ScheduledTopicsTask : IntermittentBackgroundTask
     {
         try
         {
-            var now = DateTime.UtcNow;
+            var now = this.TimeProvider.GetUtcNow().UtcDateTime;
             var service = this.Get<IScheduledTopicService>();
 
             await service.EndPrioritiesAsync(now);

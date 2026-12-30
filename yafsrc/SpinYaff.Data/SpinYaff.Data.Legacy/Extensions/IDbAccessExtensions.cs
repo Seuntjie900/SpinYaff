@@ -401,7 +401,10 @@ public static class IDbAccessExtensions
                             $"Not Supported by {OrmLiteConfig.DialectProvider.SQLServerName()} Server");
                     }
 
-                    return await db.ScalarAsync<string>(sql);
+                    // SQL Server returns a row for each file, it starts with the id of the database (no message)
+                    await db.ScalarAsync<string>(sql);
+
+                    return null;
                 });
         }
 

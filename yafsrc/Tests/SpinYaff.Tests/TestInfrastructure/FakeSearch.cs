@@ -45,6 +45,21 @@ public class FakeSearch : ISearch
     public List<int> DeletedMessageIds { get; } = [];
 
     /// <summary>
+    /// Gets or sets a value indicating whether there is a search index.
+    /// </summary>
+    public bool IndexExists { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets a value indicating whether the index can be written.
+    /// </summary>
+    public bool IsWritable { get; set; } = true;
+
+    /// <summary>
+    /// Gets or sets the number of attempts to write the index.
+    /// </summary>
+    public int Writes { get; set; }
+
+    /// <summary>
     /// Gets the topic IDs removed with <see cref="DeleteSearchIndexRecordByTopicId"/>.
     /// </summary>
     public List<int> DeletedTopicIds { get; } = [];
@@ -58,7 +73,14 @@ public class FakeSearch : ISearch
 
     public bool ClearSearchIndex()
     {
+        if (!this.IsWritable)
+        {
+            return false;
+        }
+
         this.Indexed.Clear();
+        this.IndexExists = true;
+
         return true;
     }
 
@@ -78,10 +100,16 @@ public class FakeSearch : ISearch
         }
     }
 
-    public Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
+    public Task<bool> AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
     {
-        messageList.ForEach(this.AddSearchIndexItem);
-        return Task.CompletedTask;
+        this.Writes++;
+
+        if (this.IsWritable)
+        {
+            messageList.ForEach(this.AddSearchIndexItem);
+        }
+
+        return Task.FromResult(this.IsWritable);
     }
 
     public void AddSearchIndexItem(SearchMessage message)

@@ -261,6 +261,14 @@ internal class ScheduledTopicService : IScheduledTopicService, IHaveServiceLocat
 
         foreach (var scheduled in due.OrderBy(s => s.PublishAt).ThenBy(s => s.ID))
         {
+            // the topic of a suspended user waits until the suspension is over
+            var user = await this.GetRepository<User>().GetByIdAsync(scheduled.UserID);
+
+            if (user?.Suspended > now)
+            {
+                continue;
+            }
+
             count += await this.PublishAsync(scheduled) is null ? 0 : 1;
         }
 
@@ -311,7 +319,7 @@ internal class ScheduledTopicService : IScheduledTopicService, IHaveServiceLocat
         var logger = this.Get<ILogger<ScheduledTopicService>>();
 
         var user = await this.GetRepository<User>().GetByIdAsync(scheduled.UserID);
-        var author = user is null ? null : this.Get<IForumActorFactory>().ForUser(user.ID, user.BoardID);
+        var author = user is null || user.UserFlags.IsDeleted ? null : this.Get<IForumActorFactory>().ForUser(user.ID, user.BoardID);
 
         if (author is null || author.IsGuest)
         {

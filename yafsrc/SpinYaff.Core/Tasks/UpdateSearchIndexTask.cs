@@ -40,9 +40,14 @@ using SpinYaff.Types.Models;
 internal class UpdateSearchIndexTask : LongBackgroundTask
 {
     /// <summary>
-    /// The boards whose missing index was created again since the start of the application.
+    /// How long the task waits after an update that failed (e.g. the folder is not writable), before it is done again.
     /// </summary>
-    private readonly static ConcurrentDictionary<int, bool> RestoredBoards = new();
+    private readonly static TimeSpan RetryDelay = TimeSpan.FromMinutes(10);
+
+    /// <summary>
+    /// The time (UTC) of the next update of a board after one that failed (every start of the task is a new instance).
+    /// </summary>
+    private readonly static ConcurrentDictionary<int, DateTime> RetryAt = new();
 
     /// <summary>
     ///   Initializes a new instance of the <see cref = "UpdateSearchIndexTask" /> class.
@@ -70,10 +75,14 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
     public override string TaskDescription => "Updates the search index.";
 
     /// <summary>
-    /// The run once.
+    /// Updates the search index if it is time; nothing is done during the installation. A failure is logged, the update
+    /// is done again later.
     /// </summary>
     public async override Task RunOnceAsync()
     {
+        // restores the state before the update if it fails
+        Action failed = null;
+
         try
         {
             Thread.BeginCriticalRegion();
@@ -90,21 +99,45 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
                 return;
             }
 
+            var boardId = BoardContext.Current.BoardSettings.BoardId;
+
+            if (RetryAt.TryGetValue(boardId, out var retryAt) && this.TimeProvider.GetUtcNow().UtcDateTime < retryAt)
+            {
+                return;
+            }
+
             this.ForceUpdateOfOutdatedIndex();
 
             var forceUpdate = BoardContext.Current.BoardSettings.ForceUpdateSearchIndex;
 
+            var lastUpdate = BoardContext.Current.BoardSettings.LastSearchIndexUpdated;
+
             var lastSend = GetLastSend();
 
-            if (!IsTimeToUpdateSearchIndex(lastSend))
+            if (!this.IsTimeToUpdateSearchIndex(lastSend))
             {
                 return;
             }
+
+            // the start of the update saved it as done
+            failed = () =>
+            {
+                RetryAt[boardId] = this.TimeProvider.GetUtcNow().UtcDateTime.Add(RetryDelay);
+
+                RequestUpdateAgain(lastUpdate, forceUpdate);
+            };
 
             // reload all
             if (forceUpdate)
             {
                 lastSend = DateTime.MinValue;
+
+                // a damaged index can't be written, it is created again
+                if (!this.Get<ISearch>().IndexExists && !this.Get<ISearch>().ClearSearchIndex())
+                {
+                    failed();
+                    return;
+                }
             }
 
             var forums = this.GetRepository<Forum>().ListAll(BoardContext.Current.PageBoardID);
@@ -119,14 +152,23 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
                      where forum.LastPosted.HasValue && forum.LastPosted.Value > lastSend
                      select this.GetRepository<Message>().GetAllSearchMessagesByForum(forum.ID, topicTags, changedSince))
             {
-                await this.Get<ISearch>().AddSearchIndexAsync(messages);
+                // the error is logged by the search
+                if (!await this.Get<ISearch>().AddSearchIndexAsync(messages))
+                {
+                    failed();
+                    return;
+                }
             }
+
+            RetryAt.TryRemove(boardId, out _);
 
             this.Get<ILogger<UpdateSearchIndexTask>>().Info("search index updated");
         }
         catch (Exception x)
         {
             this.Logger.Error(x, $"Error In {this.TaskName} Task");
+
+            this.RestoreState(failed);
         }
         finally
         {
@@ -135,7 +177,42 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
     }
 
     /// <summary>
-    /// All posts are indexed again when the index is gone (once, it stays empty without posts or write access), or
+    /// Restores the state before an update that failed with an error (e.g. of the database, saving the state can fail
+    /// as well).
+    /// </summary>
+    /// <param name="failed">Restores the state, null if the update was not started.</param>
+    private void RestoreState(Action failed)
+    {
+        try
+        {
+            failed?.Invoke();
+        }
+        catch (Exception x)
+        {
+            this.Logger.Error(x, $"Error In {this.TaskName} Task");
+        }
+    }
+
+    /// <summary>
+    /// Saves that the update is still to be done.
+    /// </summary>
+    /// <param name="lastUpdate">The time of the last update that was done.</param>
+    /// <param name="forceUpdate">Whether all posts are to be indexed again.</param>
+    private static void RequestUpdateAgain(string lastUpdate, bool forceUpdate)
+    {
+        var boardSettings = BoardContext.Current.BoardSettings;
+
+        boardSettings.LastSearchIndexUpdated = lastUpdate;
+        boardSettings.ForceUpdateSearchIndex = forceUpdate || boardSettings.ForceUpdateSearchIndex;
+
+        BoardContext.Current.Get<BoardSettingsService>().SaveBoardValues(
+            boardSettings,
+            nameof(BoardSettings.LastSearchIndexUpdated),
+            nameof(BoardSettings.ForceUpdateSearchIndex));
+    }
+
+    /// <summary>
+    /// All posts are indexed again when the index is gone or damaged, or
     /// when it was created by an older version or for another language of the board.
     /// </summary>
     private void ForceUpdateOfOutdatedIndex()
@@ -148,7 +225,7 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
             boardSettings.SearchIndexFormat = format;
             boardSettings.ForceUpdateSearchIndex = true;
         }
-        else if (!this.Get<ISearch>().IndexExists && RestoredBoards.TryAdd(boardSettings.BoardId, true))
+        else if (!this.Get<ISearch>().IndexExists)
         {
             boardSettings.ForceUpdateSearchIndex = true;
         }
@@ -187,15 +264,17 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
     /// <returns>
     /// The <see cref="bool"/>.
     /// </returns>
-    private static bool IsTimeToUpdateSearchIndex(DateTime lastSend)
+    private bool IsTimeToUpdateSearchIndex(DateTime lastSend)
     {
         var boardSettings = BoardContext.Current.BoardSettings;
+
+        var now = this.TimeProvider.GetUtcNow().UtcDateTime;
 
         var sendEveryXHours = boardSettings.UpdateSearchIndexEveryXHours;
 
         if (boardSettings.ForceUpdateSearchIndex)
         {
-            boardSettings.LastSearchIndexUpdated = DateTime.UtcNow.ToString(CultureInfo.InvariantCulture);
+            boardSettings.LastSearchIndexUpdated = now.ToString(CultureInfo.InvariantCulture);
             boardSettings.ForceUpdateSearchIndex = false;
 
             BoardContext.Current.Get<BoardSettingsService>().SaveBoardValues(
@@ -207,15 +286,15 @@ internal class UpdateSearchIndexTask : LongBackgroundTask
         }
 
         // the last update is stored in utc like the post times, the update runs at night (server time)
-        var updateIndex = lastSend < DateTime.UtcNow.AddHours(-sendEveryXHours)
-                          && DateTime.Now < DateTime.Today.AddHours(6);
+        var updateIndex = lastSend < now.AddHours(-sendEveryXHours)
+                          && this.TimeProvider.GetLocalNow().Hour < 6;
 
         if (!updateIndex)
         {
             return false;
         }
 
-        boardSettings.LastSearchIndexUpdated = DateTime.UtcNow.ToString(CultureInfo.InvariantCulture);
+        boardSettings.LastSearchIndexUpdated = now.ToString(CultureInfo.InvariantCulture);
 
         BoardContext.Current.Get<BoardSettingsService>().SaveBoardValues(boardSettings, nameof(BoardSettings.LastSearchIndexUpdated));
 

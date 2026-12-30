@@ -80,9 +80,9 @@ internal class OrmLiteUserStore : IUserStore
         // -- does user have rank from his board?
         if (rankInfo.Item2.BoardID != rankInfo.Item1.BoardID)
         {
-            // -- get the highest rank user can get
+            // -- get the highest rank of the board of the user
             var result = await BoardContext.Current.GetRepository<Rank>().GetAsync(x =>
-                x.BoardID == rankInfo.Item2.BoardID && (x.Flags & 2) == 2 &&
+                x.BoardID == rankInfo.Item1.BoardID && (x.Flags & 2) == 2 &&
                 x.MinPosts <= rankInfo.Item1.NumPosts);
 
             newRank = result.MaxBy(x => x.MinPosts);
@@ -1020,7 +1020,6 @@ internal class OrmLiteUserStore : IUserStore
                     usr.Email,
                     ModeratorBlockFlags = usr.BlockFlags,
                     usr.Avatar,
-                    AvtatarImage = usr.AvatarImage,
                     usr.DisplayName,
                     Style = usr.UserStyle,
                     usr.Suspended
@@ -1028,6 +1027,16 @@ internal class OrmLiteUserStore : IUserStore
 
             return db.SelectAsync<SimpleModerator>(expression);
         });
+
+        // the avatar image itself is not loaded (the list is cached), only if there is one
+        var moderatorIds = results.Select(x => x.ModeratorID).Distinct().ToList();
+
+        var withImage = (await repository.DbAccess.ExecuteAsync(
+                             db => db.ColumnAsync<int>(
+                                 db.From<User>().Where(u => Sql.In(u.ID, moderatorIds) && u.AvatarImage != null)
+                                     .Select(u => u.ID)))).ToHashSet();
+
+        results.FindAll(x => withImage.Contains(x.ModeratorID)).ForEach(x => x.AvatarImage = []);
 
         return [.. results.OrderByDescending(x => x.Name)];
     }

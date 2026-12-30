@@ -151,6 +151,12 @@ public class PollEditModel : ForumPage
     /// </summary>
     private IActionResult ReturnToPage()
     {
+        // the topic was erased in the meantime (e.g. by a moderator)
+        if (!this.TopicUnapproved && this.PageBoardContext.PageTopic is null)
+        {
+            return this.Get<ILinkBuilder>().RedirectInfoPage(InfoMessage.Invalid);
+        }
+
         return this.TopicUnapproved
                    ?
                    // Tell user that his message will have to be approved by a moderator

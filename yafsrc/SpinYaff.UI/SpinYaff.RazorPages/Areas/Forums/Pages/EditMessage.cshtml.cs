@@ -348,7 +348,11 @@ public class EditMessageModel : ForumPage
         this.Input.Priority = this.PageBoardContext.PageTopic.Priority;
 
         this.Input.ReasonEditor = HttpUtility.HtmlDecode(this.PageBoardContext.PageMessage.EditReason);
-        this.Input.Persistent = this.PageBoardContext.PageMessage.MessageFlags.IsPersistent;
+
+        // the first post shows the option of the topic
+        this.Input.Persistent = this.PageBoardContext.PageMessage.Position == 0
+                                    ? this.PageBoardContext.PageTopic.TopicFlags.IsPersistent
+                                    : this.PageBoardContext.PageMessage.MessageFlags.IsPersistent;
 
         var topicsList = this.Get<ITopicQueryService>().GetTopicTags(this.PageBoardContext.PageTopicID);
 

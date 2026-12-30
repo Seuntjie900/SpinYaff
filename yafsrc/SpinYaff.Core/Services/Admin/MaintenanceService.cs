@@ -104,7 +104,7 @@ internal class MaintenanceService : IMaintenanceService, IHaveServiceLocator
         }
         catch (Exception ex)
         {
-            return ServiceResult<string>.From(ServiceResult.FailText($"Failure: {ex}"));
+            return ServiceResult<string>.From(ServiceResult.FailText($"Failure: {ex.Message}"));
         }
     }
 
@@ -137,7 +137,8 @@ internal class MaintenanceService : IMaintenanceService, IHaveServiceLocator
                          {
                              var output = await this.Store.ShrinkAsync(this.Get<BoardConfiguration>().DatabaseObjectQualifier);
 
-                             size = await this.Store.GetSizeAsync();
+                             // the database user can't always read the size, the shrink is done anyway
+                             size = await this.GetDatabaseSizeAsync(host) ?? 0;
 
                              return output;
                          });

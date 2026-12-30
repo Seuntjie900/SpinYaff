@@ -1252,9 +1252,13 @@ internal class OrmLiteMessageStore : IMessageStore
                         () => new Message { Position = -1 },
                         x => x.TopicID == topicId && x.Posted > message.Posted && x.ID != message.ID);
                 }
-                catch (Exception)
+                catch (Exception ex)
                 {
-                    // ignore
+                    // the post is erased anyway
+                    BoardContext.Current.Get<ILogger<IRepository<Message>>>().Log(
+                        $"The positions of the posts of the topic {topicId} could not be updated",
+                        EventLogTypes.Warning,
+                        exception: ex);
                 }
             }
 
@@ -1282,7 +1286,9 @@ internal class OrmLiteMessageStore : IMessageStore
             // -- finally delete the message we want to delete
             await repository.DeleteByIdAsync(message.ID);
 
-            if (await repository.CountAsync(x => x.TopicID == topicId && (x.Flags & 8) != 8) == 0)
+            // (the topic is already being deleted when its posts are erased with it)
+            if (!isTopicDeleteAction
+                && await repository.CountAsync(x => x.TopicID == topicId && (x.Flags & 8) != 8) == 0)
             {
                 await BoardContext.Current.GetRepository<Topic>().DeleteAsync(
                     forum.ID,
@@ -1332,9 +1338,13 @@ internal class OrmLiteMessageStore : IMessageStore
                 await this.UpdateTopicPostCountAsync(topicId);
             }
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // Ignore if Post count is wrong
+            // the post is deleted or restored anyway
+            BoardContext.Current.Get<ILogger<IRepository<Message>>>().Log(
+                $"The number of posts of the topic {topicId} could not be updated",
+                EventLogTypes.Warning,
+                exception: ex);
         }
     }
 
@@ -1390,9 +1400,13 @@ internal class OrmLiteMessageStore : IMessageStore
             // -- update topic Post Count
             await this.UpdateTopicPostCountAsync(topicId);
         }
-        catch (Exception)
+        catch (Exception ex)
         {
-            // Ignore if Post count is wrong
+            // the post is deleted or restored anyway
+            BoardContext.Current.Get<ILogger<IRepository<Message>>>().Log(
+                $"The number of posts of the topic {topicId} could not be updated",
+                EventLogTypes.Warning,
+                exception: ex);
         }
     }
 
@@ -1407,6 +1421,12 @@ internal class OrmLiteMessageStore : IMessageStore
     /// </param>
     private async Task MoveAsync(Message message, int moveToTopicId)
     {
+        // the old topic is erased with its last visible post, also the deleted posts that are not moved yet
+        if (!await repository.ExistsAsync(x => x.ID == message.ID))
+        {
+            return;
+        }
+
         var moveToMessage = await repository.GetSingleAsync(x => x.Position == 0 && x.TopicID == moveToTopicId);
 
         var replyToId = moveToMessage?.ID;

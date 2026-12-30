@@ -101,32 +101,26 @@ internal class EfDatabaseMaintenanceStore(IYafDbContextFactory factory) : IDatab
 
         var result = new StringBuilder();
 
-        try
+        // an error (e.g. the database user is not allowed to read the statistics) is shown by the page
+        await using var command = await CommandAsync(context, sql.FragmentationInfo);
+        await using var reader = await command.ExecuteReaderAsync();
+
+        while (await reader.ReadAsync())
         {
-            await using var command = await CommandAsync(context, sql.FragmentationInfo);
-            await using var reader = await command.ExecuteReaderAsync();
+            // a row was a dictionary on the OrmLite engine: a column name once (the SQL Server statement has one twice)
+            var names = new HashSet<string>(StringComparer.Ordinal);
 
-            while (await reader.ReadAsync())
+            for (var i = 0; i < reader.FieldCount; i++)
             {
-                // a row was a dictionary on the OrmLite engine: a column name once (the SQL Server statement has one twice)
-                var names = new HashSet<string>(StringComparer.Ordinal);
-
-                for (var i = 0; i < reader.FieldCount; i++)
+                if (!names.Add(reader.GetName(i)))
                 {
-                    if (!names.Add(reader.GetName(i)))
-                    {
-                        continue;
-                    }
-
-                    result.AppendFormat("{0} : {1} ", reader.GetName(i), reader.IsDBNull(i) ? null : reader.GetValue(i));
+                    continue;
                 }
 
-                result.Append("\r\n");
+                result.AppendFormat("{0} : {1} ", reader.GetName(i), reader.IsDBNull(i) ? null : reader.GetValue(i));
             }
-        }
-        catch (Exception)
-        {
-            return NotSupportedText(sql);
+
+            result.Append("\r\n");
         }
 
         return result.ToString();
@@ -144,7 +138,10 @@ internal class EfDatabaseMaintenanceStore(IYafDbContextFactory factory) : IDatab
             return await OptimizeAsync(context, sql, objectQualifier, sql.Shrink);
         }
 
-        return await RunAsync(context, sql, sql.Shrink(Database(context), Tables(context)));
+        // SQL Server returns a row for each file, it starts with the id of the database (no message)
+        await RunAsync(context, sql, sql.Shrink(Database(context), Tables(context)));
+
+        return null;
     }
 
     /// <inheritdoc />

@@ -3,6 +3,65 @@ SpinYaff Changelog
 
 SpinYaff 5.0.0 is the first release of the fork. The versions before it are the releases of YAF.NET (YetAnotherForum.NET).
 
+# SpinYaff v5.0.3-beta.4
+This version changes the database (version 1024 to 1030). Make a backup before the update: a database that was upgraded can't be used by an older version, and on MySQL and MariaDB the upgrade converts its tables to utf8mb4.
+
+## 🔒 Security
+* The default pages of ASP.NET Core Identity (`/Identity/Account/Register`, ...) are no longer reachable, a guest could create an account there with registrations turned off. `SpinYaff.Core` no longer references the package Microsoft.AspNetCore.Identity.UI
+* The Atom feed of the posts showed topics of forums the reader has no access to, if the address also had the id of a post the reader can see (only with "Show Atom link" turned on; GHSA-3xm6-vr7h-vch9)
+* Values in an HTML attribute of a BB code are encoded, a nested BB code can't add attributes to a post
+* The lightbox shows the caption of an image as text
+* Code blocks are always shown as text, code that was saved unencoded no longer runs as HTML; posts of the HTML editor of older versions are converted to BB code when they are shown
+
+## 🛠️ Improvements
+* Moderation log and appeals: every decision of a moderator about a post, topic or account of another member is logged, the member is notified and can appeal
+* Settings history: the changes of the host settings, board settings and board announcement are kept as versions an admin can revert
+* Community Health (Admin > Community Health): how the community did in the last 7, 30 or 90 days compared with the period before
+* Access Check (Admin > Users and Roles > Access Check): what a member or a role can do in every forum, and which access masks give it
+* Version-aware topics: a forum can name the versions of its product, a topic applies to one of them and is marked when it is outdated
+* Forum experts: members with many accepted answers and reactions in a forum have an "Expert" badge there
+* Conversations in a topic: a reply shows what it answers, and the posts that answer each other can be read on their own
+* Reading offline: the watched topics and the ones a member saves can be read without a connection
+* Changed since your last visit: a post that was edited after the last visit is marked, with a link to the changes
+* Search: sorted by relevance or date, finds other forms of a word in 18 languages, corrects misspelled words and highlights the words in the post
+* Print view permission: Host Settings > Permissions chooses who can open the print view of a topic (registered users by default, before it was everyone)
+* The forum list and the user card are redesigned like the topic list; new user and profile menus with the counts of what is unread; consistent icons for forums, topics and posts
+* Private messages: a hint shows the keys, the text box grows with the text
+* Performance: fewer queries on the topic page, faster texts, sign-in and access rights, a shared search index reader with a background writer, new database indexes
+* Health check: `/health` answers if the forum and its database work, the Docker images use it; the Docker compose files keep the keys of the login cookies in the volume `yaf-keys`, so an update no longer signs out all users
+* Accessibility: a "Skip to main content" link, better contrast in the dark mode, larger touch targets and text alternatives of images
+* Error pages explain 403, 404 and 429 and show why the database can't be reached
+* Admin > Host Settings: the cache of the current board or of all boards can be cleared
+* Members: disabled letters without members, an "All" button, and names in both cases on PostgreSQL
+* Help: new topics for the features of the last versions
+* GeoIP: the list of countries matches the database, the country lookup is under the Apache License
+* WYSIWYG editor: SCEditor 3.2.26, BB codes inside a note are shown formatted
+
+## 🐞 Bug fixes
+* MySQL / MariaDB: a text with an emoji can be saved in every column
+* Images in posts open in the lightbox, one gallery per post; photos of phones are upright after the upload
+* Real-time updates also work on the page of a single post
+* Push notifications: about one in 256 was lost, and subscriptions with invalid keys are deleted
+* Search: a damaged index is created again, a failed update is repeated, the lock of another process is no longer removed, a topic page opened while the first index is written logs no error
+* Upgrade from 2.x: the passwords of a membership provider with `useSalt="false"` work; only one request upgrades the database
+* Edit post: the persistent option of the first post changes the topic, which is what the prune checks
+* Deleting a topic, moving all of its posts, and merging topics (the reply drafts are kept) work without errors or double entries
+* Roles: a group created for a new role never gets more access than intended
+* Scheduled topics of a suspended or deleted member are not published; a warning no longer shortens a longer suspension
+* Kill User: the user is suspended or deleted even if the report to StopForumSpam fails
+* Friends: removing a friend ends the friendship for both members
+* Messages: all messages for the next page are shown, not only the first
+* Admin pages: names of spaces, values that were deleted in the meantime and empty fields are refused with a message instead of an error; the settings for images and links in posts are used at once
+* Event log: the inner exceptions are saved, entries of deleted users are listed, and the entries are passed to the console and OpenTelemetry with the right level. With a minimum log level above Information, entries such as failed logins no longer reach the event log
+* Forum in an area: the redirects to the login, the error page and the installed forum keep the area
+* Install: a missing or wrong connection string shows the install wizard or the error page
+* Dates with the Persian calendar are read and saved correctly
+* Many smaller fixes in posts, notifications, feeds, avatars, albums, signatures and the admin pages
+
+## 📦 For websites built on SpinYaff
+* `ISearchIndexer.AddSearchIndexAsync` returns `Task<bool>`; `IBBCodeService.SetImageGallery` and an overload of `ITaskModuleManager.TryRemoveTask` are new: an own implementation of these interfaces has to be adapted
+* `AddYafCore` registers the health check `spinyaff-database`; a website maps the address itself (`app.UseHealthChecks("/health")`)
+
 # SpinYaff v5.0.3-beta.3
 ## 🐞 Bug fixes
 * TopicDiscussion view component: a custom page (also in another area) embeds the discussion of any topic. It crashed because the posts used the topic and forum of the page, which has none. Now the posts, the post, quote and reply links, the quick reply (it returns to `returnUrl`, also from the quick reply dialog) and the link to the full editor go to the embedded topic and its forum. The edit, delete, move, wiki and warning items and the IP address follow the user's rights in that forum. The links of the component name the forum's area. The topic page is unchanged

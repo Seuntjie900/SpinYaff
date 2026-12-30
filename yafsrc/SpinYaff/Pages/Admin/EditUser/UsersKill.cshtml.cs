@@ -1,5 +1,5 @@
 /* Yet Another Forum.NET
- * Copyright (C) 2003-2005 Bjørnar Henden
+ * Copyright (C) 2003-2005 Bjï¿½rnar Henden
  * Copyright (C) 2006-2013 Jaben Cargman
  * Copyright (C) 2014-2026 Ingo Herbote
  * https://www.yetanotherforum.net/
@@ -98,9 +98,7 @@ public class UsersKillModel : AdminPage
                          UserId = userId
                      };
 
-        this.BindData(userId);
-
-        return this.Page();
+        return this.BindData(userId);
     }
 
     /// <summary>
@@ -137,6 +135,16 @@ public class UsersKillModel : AdminPage
         {
             this.PageBoardContext.SessionNotify(this.Localization.GetErrorText(result.Error), result.Severity);
 
+            // only the report failed, the account is deleted
+            if (result.Error.Tag == "BOT_REPORTED_FAILED" && this.Input.SuspendOrDelete == "delete")
+            {
+                this.PageBoardContext.SessionNotify(
+                    this.GetTextFormatted("MSG_USER_KILLED", this.HtmlEncode(name)),
+                    MessageTypes.success);
+
+                return this.Get<ILinkBuilder>().Redirect(ForumPages.Admin_Users);
+            }
+
             return this.Get<ILinkBuilder>().Redirect(
                 ForumPages.Admin_EditUser,
                 new { u = this.Input.UserId, tab = "View9" });
@@ -158,9 +166,18 @@ public class UsersKillModel : AdminPage
     /// <summary>
     /// Binds the data.
     /// </summary>
-    private void BindData(int userId)
+    private IActionResult BindData(int userId)
     {
         var user = this.Get<IUserAdminService>().GetOpenedUser(this.Get<ICurrentForumUser>(), userId);
+
+        if (user is null)
+        {
+            return this.Get<ILinkBuilder>().Redirect(
+                ForumPages.Admin_EditUser,
+                new {
+                    u = userId
+                });
+        }
 
         this.EditUser = user.Item1;
 
@@ -177,5 +194,7 @@ public class UsersKillModel : AdminPage
                     "SUSPEND_ACCOUNT_USER"),
                 "suspend")
         ];
+
+        return this.Page();
     }
 }

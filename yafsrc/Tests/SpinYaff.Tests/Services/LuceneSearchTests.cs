@@ -812,6 +812,125 @@ public class LuceneSearchTests
         (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(2);
     }
 
+    [TestCase("segments_*", 0, TestName = "Damaged_Index_Empty_Segments_Test")]
+    [TestCase("segments_*", 20, TestName = "Damaged_Index_Cut_Segments_Test")]
+    [TestCase("_*.cfs", -1, TestName = "Damaged_Index_Missing_File_Test")]
+    [TestCase("_*.cfs", 0, TestName = "Damaged_Index_Empty_File_Test")]
+    [Description("A damaged index (e.g. the disk was full or the server crashed) finds nothing instead of an error on the search and every topic page, and can be created again")]
+    public async Task Damaged_Index_Test(string pattern, int length)
+    {
+        this.Index(1, 10, this.forumA, "first fox", "the first fox");
+        this.Index(2, 11, this.forumA, "second fox", "the second fox");
+        Search.CloseSearchers();
+
+        foreach (var file in Directory.GetFiles(Path.Combine(this.webRoot, "App_Data", "Search_Data"), pattern))
+        {
+            if (length < 0)
+            {
+                File.Delete(file);
+            }
+            else
+            {
+                await using var stream = new FileStream(file, FileMode.Open);
+                stream.SetLength(length);
+            }
+        }
+
+        var search = this.NewSearch();
+
+        search.IndexExists.Should().BeFalse("the index task creates an index again that does not exist");
+        (await search.SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(0);
+        search.SearchSimilar("10", "fox", "Topic").Should().BeEmpty();
+        search.CountHits("fox").Should().Be(0);
+
+        // the posts are not written into a new index without the other posts
+        search.UpdateSearchIndexItem(this.Message(3, 12, this.forumA, "third fox", "the third fox"));
+        search.Optimize();
+        search.IndexExists.Should().BeFalse();
+
+        search.ClearSearchIndex().Should().BeTrue(string.Join("\n", this.LoggedErrors()));
+        search.IndexExists.Should().BeTrue();
+
+        this.Index(1, 10, this.forumA, "first fox", "the first fox");
+        (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(1);
+    }
+
+    [Test]
+    [Description("A page that searches while the worker writes the first commit of a new index finds nothing, it logs no damaged index")]
+    public async Task First_Commit_Is_Not_A_Damaged_Index_Test()
+    {
+        var search = this.NewSearch();
+        var queue = (SearchIndexQueue)typeof(Search)
+            .GetField("queue", BindingFlags.Instance | BindingFlags.NonPublic)!.GetValue(search)!;
+
+        using var writing = new ManualResetEventSlim();
+        using var go = new ManualResetEventSlim();
+
+        var write = queue.Enqueue(
+            _ =>
+            {
+                writing.Set();
+                go.Wait(TimeSpan.FromSeconds(30));
+            },
+            _ => { });
+
+        writing.Wait(TimeSpan.FromSeconds(30)).Should().BeTrue();
+
+        // the file with the list of the segments is there, but not complete
+        var segments = Path.Combine(this.webRoot, "App_Data", "Search_Data", "segments_1");
+        await File.WriteAllBytesAsync(segments, []);
+
+        try
+        {
+            search.CountHits("fox").Should().Be(0);
+            this.LoggedErrors().Should().BeEmpty();
+        }
+        finally
+        {
+            File.Delete(segments);
+            go.Set();
+        }
+
+        (await write).Should().BeTrue();
+
+        this.Index(1, 10, this.forumA, "first fox", "the first fox");
+        (await this.NewSearch().SearchPagedAsync(0, "fox", 0, 10)).Item2.Should().Be(1);
+        this.LoggedErrors().Should().BeEmpty();
+    }
+
+    [Test]
+    [Description("The lock of another writer that is still open (e.g. of another process) is never removed: two writers damage the index")]
+    public void Lock_Of_Another_Writer_Is_Not_Removed_Test()
+    {
+        this.Index(1, 10, this.forumA, "Topic", "the first fox");
+
+        var folder = Path.Combine(this.webRoot, "App_Data", "Search_Data");
+
+        using var directory = Lucene.Net.Store.FSDirectory.Open(folder);
+        using var analyzer = new StandardAnalyzer(LuceneVersion.LUCENE_48);
+
+        using (var other = new IndexWriter(directory, new IndexWriterConfig(LuceneVersion.LUCENE_48, analyzer)))
+        {
+            this.NewSearch().ClearSearchIndex().Should().BeFalse("the other writer holds the lock");
+
+            other.AddDocument([new TextField("Message", "the fox of the other writer", Field.Store.YES)]);
+            other.Commit();
+        }
+
+        this.LoggedErrors().Should().ContainSingle().Which.Should().BeOfType<Lucene.Net.Store.LockObtainFailedException>();
+        this.NewSearch().CountHits("fox").Should().Be(2);
+    }
+
+    private List<Exception> LoggedErrors()
+    {
+        return
+        [
+            .. this.searchLogger.ReceivedCalls()
+                .Where(call => call.GetMethodInfo().Name == nameof(Microsoft.Extensions.Logging.ILogger.Log))
+                .Select(call => call.GetArguments()[3]).OfType<Exception>()
+        ];
+    }
+
     [Test]
     [Description("When the search index folder can't be created the posts are not indexed, the cause is logged instead of a lock error and nothing throws")]
     public async Task Search_Index_Folder_Not_Writable_Test()

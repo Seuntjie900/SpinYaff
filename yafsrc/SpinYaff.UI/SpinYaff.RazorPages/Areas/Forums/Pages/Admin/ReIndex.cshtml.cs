@@ -170,19 +170,20 @@ public class ReIndexModel : AdminPage
             return this.PageBoardContext.Notify(this.Localization.GetErrorText(shrink.Error), shrink.Severity);
         }
 
-        var result = new StringBuilder();
-
-        result.Append(shrink.Value.Output);
-        result.Append("&nbsp;");
-        result.AppendLine(this.GetTextFormatted("INDEX_SHRINK", shrink.Value.Size));
-        result.Append("&nbsp;");
-
         this.IndexStatistics = string.Empty;
 
         // the size after the shrink
         await this.BindDataAsync();
 
-        return this.PageBoardContext.Notify(result.ToString(), MessageTypes.success);
+        // no size: the database user can't read it
+        var result = this.DatabaseSize.HasValue
+                         ? this.GetTextFormatted("INDEX_SHRINK", this.DatabaseSize.Value)
+                         : "Done";
+
+        // MySQL: the number of tables or their errors
+        return this.PageBoardContext.Notify(
+            shrink.Value.Output.IsSet() ? $"{shrink.Value.Output}. {result}" : result,
+            MessageTypes.success);
     }
 
     /// <summary>

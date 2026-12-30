@@ -133,18 +133,15 @@ internal class InitializeDb : IHaveServiceLocator
         {
             if (this.Get<IDataCache>().Get("Install") != null)
             {
-                response.Redirect(this.Get<BoardConfiguration>().Area.IsSet()
-                    ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
-                    : "/Install/Install");
+                response.Redirect(this.PagePath("/Install/Install"));
 
                 return;
             }
 
-            if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection") == null)
+            if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection").IsNotSet())
             {
                 // attempt to create a connection string...
-                response.Redirect(this.Get<BoardConfiguration>().Area.IsSet() ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
-                    : "/Install/Install");
+                response.Redirect(this.PagePath("/Install/Install"));
 
                 return;
             }
@@ -155,7 +152,7 @@ internal class InitializeDb : IHaveServiceLocator
                 // unable to connect to the DB...
                 context.Session.SetString("StartupException", errorString);
 
-                response.Redirect(ForumPages.Error.GetPageName());
+                response.Redirect(this.PagePath(ForumPages.Error.GetPageName()));
                 return;
             }
 
@@ -171,9 +168,7 @@ internal class InitializeDb : IHaveServiceLocator
                 case DbVersionType.NewInstall:
                     // fake the board settings
                     BoardContext.Current.BoardSettings = new BoardSettings();
-                    response.Redirect(this.Get<BoardConfiguration>().Area.IsSet()
-                        ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
-                        : "/Install/Install");
+                    response.Redirect(this.PagePath("/Install/Install"));
                     return;
                 case DbVersionType.Newer:
                     // the pages failed with sql errors of missing or changed columns, an upgrade can't be undone
@@ -181,7 +176,7 @@ internal class InitializeDb : IHaveServiceLocator
                         "StartupException",
                         $"The database belongs to a newer version of SpinYaff (database version {this.GetRepository<Registry>().GetCurrentVersion()}, this SpinYaff {this.Get<BoardInfo>().AppVersionName} needs version {this.Get<BoardInfo>().AppVersion}). This version can't use it: run the forum with the version the database was upgraded to, or restore a backup of the database from before the upgrade.");
 
-                    response.Redirect(ForumPages.Error.GetPageName());
+                    response.Redirect(this.PagePath(ForumPages.Error.GetPageName()));
                     return;
             }
 
@@ -192,9 +187,7 @@ internal class InitializeDb : IHaveServiceLocator
                 if (!this.Get<InstallService>().IsForumInstalled)
                 {
                     BoardContext.Current.BoardSettings = new BoardSettings();
-                    response.Redirect(this.Get<BoardConfiguration>().Area.IsSet()
-                        ? $"/{this.Get<BoardConfiguration>().Area}/Install/Install"
-                        : "/Install/Install");
+                    response.Redirect(this.PagePath("/Install/Install"));
                     return;
                 }
 
@@ -208,6 +201,18 @@ internal class InitializeDb : IHaveServiceLocator
         }
 
         await this.requestDelegate(context);
+    }
+
+    /// <summary>
+    /// Gets the path of a forum page: below the area of the forum, if it has one.
+    /// </summary>
+    /// <param name="page">The page, e.g. <c>/Error</c>.</param>
+    /// <returns>The path of the page.</returns>
+    private string PagePath(string page)
+    {
+        var area = this.Get<BoardConfiguration>().Area;
+
+        return area.IsSet() ? $"/{area}{page}" : page;
     }
 
     /// <summary>
@@ -287,7 +292,7 @@ internal class InitializeDb : IHaveServiceLocator
         }
 
         // without a database the request shows the error (the next request tries again)
-        if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection") == null
+        if (this.Get<IConfiguration>().GetConnectionString("DefaultConnection").IsNotSet()
             || !this.SchemaStore.TestConnection(out _))
         {
             return false;

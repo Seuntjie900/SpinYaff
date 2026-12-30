@@ -97,7 +97,7 @@ internal class DatabaseBackupTask : IntermittentBackgroundTask
         {
             var boardSettings = this.Get<BoardSettings>();
 
-            if (!IsBackupDue(boardSettings.DatabaseBackupEnabled, boardSettings.LastDatabaseBackup, DateTime.Now))
+            if (!IsBackupDue(boardSettings.DatabaseBackupEnabled, boardSettings.LastDatabaseBackup, this.TimeProvider.GetLocalNow().DateTime))
             {
                 return;
             }

@@ -103,9 +103,9 @@ internal class DatabaseSearch(IServiceLocator serviceLocator) : ISearch, IHaveSe
     }
 
     /// <inheritdoc />
-    public Task AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
+    public Task<bool> AddSearchIndexAsync(IEnumerable<SearchMessage> messageList)
     {
-        return Task.CompletedTask;
+        return Task.FromResult(true);
     }
 
     /// <inheritdoc />

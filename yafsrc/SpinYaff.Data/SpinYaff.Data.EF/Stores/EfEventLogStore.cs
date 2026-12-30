@@ -62,7 +62,10 @@ internal class EfEventLogStore(IRepository<EventLog> repository, IYafDbContextFa
         // the entries of the board, entries without a board (older versions, background tasks) by
         // the board of their user, without a user they are listed for every board
         var query = from a in context.Set<EventLog>()
-                    join b in context.Set<User>() on a.UserID ?? guestUserId equals b.ID
+                    join u in context.Set<User>() on a.UserID ?? guestUserId equals u.ID into users
+
+                    // an entry can be written after its user was deleted (e.g. by the spam check), it is listed without a user
+                    from b in users.DefaultIfEmpty()
                     where (a.BoardID == board || (a.BoardID == null && b.BoardID == board))
                           && a.EventTime >= sinceDate && a.EventTime <= toDate
                     select new { Log = a, User = b };
@@ -87,7 +90,7 @@ internal class EfEventLogStore(IRepository<EventLog> repository, IYafDbContextFa
             .. query.OrderByDescending(x => x.Log.ID).OrmLitePage(pageIndex, pageSize).Select(
                 x => new PagedEventLog
                 {
-                    UserID = x.Log.UserID ?? 0,
+                    UserID = x.User == null ? 0 : x.Log.UserID ?? 0,
                     ID = x.Log.ID,
                     EventTime = x.Log.EventTime,
                     Source = x.Log.Source,
@@ -97,7 +100,7 @@ internal class EfEventLogStore(IRepository<EventLog> repository, IYafDbContextFa
                     DisplayName = x.User.DisplayName,
                     Suspended = x.User.Suspended,
                     UserStyle = x.User.UserStyle,
-                    Flags = x.User.Flags,
+                    Flags = x.User == null ? 0 : x.User.Flags,
                     TotalRows = totalRows
                 })
         ];
@@ -111,7 +114,8 @@ internal class EfEventLogStore(IRepository<EventLog> repository, IYafDbContextFa
         var guestUserId = BoardContext.Current.GuestUserID;
 
         return (from a in context.Set<EventLog>()
-                join b in context.Set<User>() on a.UserID ?? guestUserId equals b.ID
+                join u in context.Set<User>() on a.UserID ?? guestUserId equals u.ID into users
+                from b in users.DefaultIfEmpty()
                 where (a.BoardID == boardId || (a.BoardID == null && b.BoardID == boardId))
                       && a.EventTime >= sinceDate && a.EventTime <= toDate
                 group a by a.Type into g

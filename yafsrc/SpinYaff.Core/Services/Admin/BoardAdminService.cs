@@ -154,6 +154,14 @@ internal class BoardAdminService : IBoardAdminService, IHaveServiceLocator
             return ServiceResult<int>.From(ServiceResult.AccessDenied());
         }
 
+        // the browser accepts spaces for a required field
+        var missing = GetMissingField(command);
+
+        if (missing is not null)
+        {
+            return ServiceResult<int>.From(ServiceResult.Fail("ADMIN_EDITBOARD", missing));
+        }
+
         if (!command.Id.HasValue && command.CreateAdminUser && command.Password != command.ConfirmPassword)
         {
             return ServiceResult<int>.From(ServiceResult.Fail("ADMIN_EDITBOARD", "MSG_PASS_MATCH"));
@@ -167,7 +175,7 @@ internal class BoardAdminService : IBoardAdminService, IHaveServiceLocator
             // Save current board settings (the description is optional, an empty field is not sent)
             this.GetRepository<Board>().Save(
                 command.Id.Value,
-                command.Name?.Trim() ?? string.Empty,
+                command.Name.Trim(),
                 command.Description?.Trim() ?? string.Empty,
                 langFile,
                 command.Culture);
@@ -180,6 +188,36 @@ internal class BoardAdminService : IBoardAdminService, IHaveServiceLocator
         return error is null
                    ? ServiceResult.Ok(boardId)
                    : ServiceResult<int>.From(ServiceResult.FailText($"Create User Failed: {error.Description}"));
+    }
+
+    /// <summary>
+    /// Gets the warning for the first required field without a value.
+    /// </summary>
+    /// <param name="command">The board to save.</param>
+    /// <returns>The tag of the text, <see langword="null"/> if all required fields have a value.</returns>
+    private static string GetMissingField(SaveBoardCommand command)
+    {
+        if (command.Name.IsNotSet())
+        {
+            return "MSG_NAME_BOARD";
+        }
+
+        if (command.Id.HasValue || !command.CreateAdminUser)
+        {
+            return null;
+        }
+
+        if (command.UserName.IsNotSet())
+        {
+            return "MSG_NAME_ADMIN";
+        }
+
+        if (command.UserEmail.IsNotSet())
+        {
+            return "MSG_EMAIL_ADMIN";
+        }
+
+        return command.Password.IsNotSet() ? "MSG_PASS_ADMIN" : null;
     }
 
     /// <summary>

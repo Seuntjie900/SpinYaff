@@ -77,6 +77,17 @@ public class CustomBBCodeTests
     }
 
     [Test]
+    [Description("The variables of a module may contain inner, a name twice or an empty name (every post with the code failed)")]
+    public async Task Module_Variables_With_Inner_Test()
+    {
+        this.AddCode("SHOUT", @"\[shout=(?<level>\d)\](?<inner>.*?)\[/shout\]", typeof(ShoutModule), "inner;level;level;;");
+
+        var html = await this.Service.FormatMessageWithCustomBBCodeAsync("a [shout=2]hi[/shout]", 5, 7);
+
+        html.Should().Be("a <b data-level=\"2\" data-message=\"5\">HI</b>");
+    }
+
+    [Test]
     [Description("One custom BBCode with an invalid search expression does not break the other BBCodes or the post")]
     public async Task Invalid_Search_Regex_Test()
     {

@@ -108,6 +108,37 @@ public class DbLoggerTests
     }
 
     [Test]
+    [Description("The stack trace of an error contains the inner exceptions with their messages")]
+    public void Inner_Exception_Test()
+    {
+        Exception exception;
+
+        try
+        {
+            try
+            {
+                throw new ArgumentException("the real cause");
+            }
+            catch (ArgumentException inner)
+            {
+                throw new InvalidOperationException("wrapper", inner);
+            }
+        }
+        catch (InvalidOperationException ex)
+        {
+            exception = ex;
+        }
+
+        this.logger.Error(exception, "error message");
+
+        var error = Description(this.Entries().Single());
+        error["ExceptionMessage"].ToString().Should().Be("wrapper");
+        error["ExceptionStackTrace"].ToString().Should()
+            .Contain("System.ArgumentException: the real cause")
+            .And.Contain(nameof(this.Inner_Exception_Test));
+    }
+
+    [Test]
     [Description("Info, warnings and errors are only written when enabled in the board settings")]
     public void Disabled_Levels_Test()
     {
@@ -193,6 +224,18 @@ public class DbLoggerTests
             "Login Failure: bob",
             typeof(DbLoggerTests).FullName.Truncate(47),
             "unknown");
+    }
+
+    [Test]
+    [Description("Log of an exception with a Type as source uses the full name of the type")]
+    public void Log_Exception_Type_Source_Test()
+    {
+        this.logger.Log(1, typeof(DbLoggerTests), new InvalidOperationException("boom"));
+        this.logger.Log(1, "Some Source", new InvalidOperationException("boom"));
+
+        this.Entries().Select(e => e.Source).Should().Equal(
+            typeof(DbLoggerTests).FullName.Truncate(47),
+            "Some Source");
     }
 
     [Test]

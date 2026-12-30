@@ -136,6 +136,33 @@ public class SearchTaskAndModelTests
         this.board.Search.Indexed.Should().BeEmpty();
     }
 
+    [TestCase(5, 25, true)]
+    [TestCase(5, 23, false)]
+    [TestCase(6, 25, false)]
+    [Description("The update is due when the last one is older than the hours of the setting, and only before 6 am (server time)")]
+    public async Task Nightly_Window_Test(int hour, int hoursSinceUpdate, bool due)
+    {
+        var clock = new ManualTimeProvider
+        {
+            UtcNow = new DateTimeOffset(new DateTime(2026, 11, 20, hour, 30, 0, DateTimeKind.Local)).ToUniversalTime()
+        };
+
+        var lastUpdate = clock.UtcNow.UtcDateTime.AddHours(-hoursSinceUpdate).ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+        this.board.BoardSettings.LastSearchIndexUpdated = lastUpdate;
+        this.board.BoardSettings.UpdateSearchIndexEveryXHours = 24;
+        this.board.BoardSettings.SearchIndexFormat = "1:en";
+
+        var task = this.NewTask();
+
+        task.TimeProvider = clock;
+
+        await task.RunOnceAsync();
+
+        this.board.BoardSettings.LastSearchIndexUpdated.Should().Be(
+            due ? clock.UtcNow.UtcDateTime.ToString(System.Globalization.CultureInfo.InvariantCulture) : lastUpdate);
+    }
+
     [Test]
     [Description("After the update of the forum or a change of its language all posts are indexed again, once")]
     public async Task Outdated_Index_Test()
@@ -163,6 +190,55 @@ public class SearchTaskAndModelTests
         await this.NewTask().RunOnceAsync();
         this.board.Search.Indexed.Keys.Should().BeEquivalentTo([message]);
         this.board.BoardSettings.SearchIndexFormat.Should().Be("1:de");
+    }
+
+    [TestCase(true, true)]
+    [TestCase(true, false)]
+    [TestCase(false, true)]
+    [Description("An update that could not be written (e.g. the disk is full or the folder is not writable) is done again later, not with every run (it was saved as done)")]
+    public async Task Failed_Update_Is_Done_Again_Test(bool forced, bool indexExists)
+    {
+        var alice = this.db.AddUser("Alice");
+        var forum = this.db.AddForum();
+        var message = this.db.AddMessage(this.db.AddTopic(forum, alice, "Searchable"), alice, "a post");
+        await this.board.Current.GetRepository<Forum>().UpdateOnlyAsync(() => new Forum { LastPosted = DateTime.UtcNow }, f => f.ID == forum);
+
+        // at night
+        var clock = new ManualTimeProvider
+        {
+            UtcNow = new DateTimeOffset(new DateTime(2026, 11, 20, 2, 30, 0, DateTimeKind.Local)).ToUniversalTime()
+        };
+
+        const string LastUpdate = "01/02/2026 03:04:05";
+
+        this.board.BoardSettings.LastSearchIndexUpdated = LastUpdate;
+        this.board.BoardSettings.UpdateSearchIndexEveryXHours = 24;
+        this.board.BoardSettings.SearchIndexFormat = "1:en";
+        this.board.BoardSettings.ForceUpdateSearchIndex = forced;
+        this.board.Search.IsWritable = false;
+        this.board.Search.IndexExists = indexExists;
+
+        var task = this.NewTask();
+        task.TimeProvider = clock;
+
+        await task.RunOnceAsync();
+
+        this.board.BoardSettings.ForceUpdateSearchIndex.Should().Be(forced);
+        this.board.BoardSettings.LastSearchIndexUpdated.Should().Be(LastUpdate);
+
+        var writes = this.board.Search.Writes;
+
+        clock.UtcNow = clock.UtcNow.AddMinutes(9);
+        await task.RunOnceAsync();
+        this.board.Search.Writes.Should().Be(writes, "it is not tried again with every run");
+
+        this.board.Search.IsWritable = true;
+        clock.UtcNow = clock.UtcNow.AddMinutes(2);
+        await task.RunOnceAsync();
+
+        this.board.Search.Indexed.Keys.Should().BeEquivalentTo([message]);
+        this.board.BoardSettings.ForceUpdateSearchIndex.Should().BeFalse();
+        this.board.BoardSettings.LastSearchIndexUpdated.Should().NotBe(LastUpdate);
     }
 
     [Test]

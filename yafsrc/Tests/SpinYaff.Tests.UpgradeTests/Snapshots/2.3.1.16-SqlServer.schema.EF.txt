@@ -132,7 +132,6 @@ IndexNotInModel: Index IX_yaf_User_Flags of yaf_User isn't in User: (Flags). It'
 IndexNotInModel: Index IX_yaf_User_FlagsNJoinded of yaf_User isn't in User: (BoardID) INCLUDE (UserID, Joined, Flags). It's kept, add [Index(Name = "IX_yaf_User_FlagsNJoinded", Include = ["ID", "Joined", "Flags"])] to User.BoardID so the model has it
 IndexNotInModel: Index IX_yaf_User_Joined of yaf_User isn't in User: (Joined). It's kept, add [Index(Name = "IX_yaf_User_Joined")] to User.Joined so the model has it
 IndexNotInModel: Index IX_yaf_User_Name of yaf_User isn't in User: (Name). It's kept, add [Index(Name = "IX_yaf_User_Name")] to User.Name so the model has it
-IndexNotInModel: Index IX_yaf_User_ProviderUserKey of yaf_User isn't in User: (ProviderUserKey). It's kept, add [Index(Name = "IX_yaf_User_ProviderUserKey")] to User.ProviderUserKey so the model has it
 IndexNotInModel: Index IX_yaf_User_UserStyle of yaf_User isn't in User: (UserStyle). It's kept, add [Index(Name = "IX_yaf_User_UserStyle")] to User.UserStyle so the model has it
 IndexNotInModel: Index IX_yaf_UserAlbumImage_AlbumID of yaf_UserAlbumImage isn't in UserAlbumImage: (AlbumID). It's kept, add [Index(Name = "IX_yaf_UserAlbumImage_AlbumID")] to UserAlbumImage.AlbumID so the model has it
 IndexNotInModel: Index IX_yaf_UserGroup_UserID of yaf_UserGroup isn't in UserGroup: (UserID). It's kept, add [Index(Name = "IX_yaf_UserGroup_UserID")] to UserGroup.UserID so the model has it
